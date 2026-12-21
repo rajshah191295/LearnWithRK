@@ -45,7 +45,7 @@ function keyName(node) {
 }
 
 // Collect [start, end, value, raw-quote] for every prose string literal in the file.
-export function scan(src) {
+export function scan(src, force) {
   const ast = acorn.parse(src, { ecmaVersion: 'latest', sourceType: 'script', allowHashBang: true });
   const out = [];
   walk.fullAncestor(ast, (node, _state, ancestors) => {
@@ -75,7 +75,7 @@ export function scan(src) {
         if (k && /^(className|id|src|href)$/.test(k)) return;
       }
     }
-    if (!isProse(value)) return;
+    if (!isProse(value) && !(force && Object.prototype.hasOwnProperty.call(force, value))) return;
     out.push({ start: node.start, end: node.end, value, template: node.type === 'TemplateElement' });
   });
   return out.sort((a, b) => a.start - b.start);
@@ -104,11 +104,18 @@ function main() {
     console.log(`${path.basename(dictPath)}: ${Object.keys(dict).length} strings, ${added} new, ${missing} untranslated`);
   } else if (cmd === 'apply') {
     let missing = 0;
+    // Per-file extras: short words the prose filter skips (" of ", " day"), listed by file.
+    const forcePath = dictPath.replace(/\.ja\.json$/, '.force.json');
+    const forceAll = fs.existsSync(forcePath) ? JSON.parse(fs.readFileSync(forcePath, 'utf8')) : {};
+    const patchPath = dictPath.replace(/\.ja\.json$/, '.patch.json');
+    const patches = fs.existsSync(patchPath) ? JSON.parse(fs.readFileSync(patchPath, 'utf8')) : {};
     for (const f of files) {
       const src = fs.readFileSync(f, 'utf8');
+      const norm = f.replace(/\\/g, '/');
+      const force = Object.entries(forceAll).filter(([k]) => norm.endsWith('/' + k)).map(([, v]) => v)[0];
       let res = '', at = 0;
-      for (const s of scan(src)) {
-        const ja = dict[s.value];
+      for (const s of scan(src, force)) {
+        const ja = force && Object.prototype.hasOwnProperty.call(force, s.value) ? force[s.value] : dict[s.value];
         if (ja == null) { if (!(s.value in dict) || ja === null) missing++; continue; }
         if (ja === '=') continue;
         res += src.slice(at, s.start);
@@ -116,6 +123,14 @@ function main() {
         at = s.end;
       }
       res += src.slice(at);
+      // Per-file text patches for the Japanese copy (e.g. a regex that reads English page text).
+      for (const [k, pairs] of Object.entries(patches)) {
+        if (!norm.endsWith('/' + k)) continue;
+        for (const [from, to] of pairs) {
+          if (!res.includes(from)) console.log(`  ! patch not found in ${k}: ${from}`);
+          res = res.split(from).join(to);
+        }
+      }
       // A syntax check: the Japanese copy must still parse.
       acorn.parse(res, { ecmaVersion: 'latest', sourceType: 'script', allowHashBang: true });
       fs.writeFileSync(f.replace(/\.js$/, '.ja.js'), res);

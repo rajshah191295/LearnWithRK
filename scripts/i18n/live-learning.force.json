@@ -1,0 +1,16 @@
+{
+ "assets/js/player.js": {
+  " of ": " / ",
+  " watched</small>": " 本視聴済み</small>"
+ },
+ "assets/js/home.js": {
+  " watched</span>": " 本視聴済み</span>",
+  " live demos": " のライブデモ"
+ },
+ "people/scenes.js": {
+  "interrupted": "遮りました",
+  "stopped sharing": "話してくれなくなりました",
+  "paused": "間を取って",
+  "signed off": "その場で承認"
+ }
+}

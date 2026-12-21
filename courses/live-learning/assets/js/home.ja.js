@@ -12,16 +12,16 @@
   cards.forEach(function (c) {
     var key = keyOf(c);
     var pill = c.querySelector('.tc-top .pill');
-    var m = pill && pill.textContent.match(/(\d+) live demos/);
+    var m = pill && pill.textContent.match(/(\d+) のライブデモ/);
     var total = totals[key] || (m ? +m[1] : 0);
-    if (m && totals[key]) pill.innerHTML = pill.innerHTML.replace(/\d+ live demos/, totals[key] + ' live demos');
+    if (m && totals[key]) pill.innerHTML = pill.innerHTML.replace(/\d+ のライブデモ/, totals[key] + ' live demos');
     lessons += total;
     var w = (watched[key] || []).length;
     done += w;
     if (w && total) {
       var p = document.createElement('div');
       p.className = 'card-prog';
-      p.innerHTML = '<div class="sp-bar"><i style="width:' + Math.min(100, w / total * 100) + '%"></i></div><span>' + w + ' / ' + total + ' watched</span>';
+      p.innerHTML = '<div class="sp-bar"><i style="width:' + Math.min(100, w / total * 100) + '%"></i></div><span>' + w + ' / ' + total + ' 本視聴済み</span>';
       var cta = c.querySelector('.cta');
       cta.parentNode.insertBefore(p, cta);
     }

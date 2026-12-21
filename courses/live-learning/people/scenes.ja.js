@@ -238,10 +238,10 @@
         a.text('fb-tag', 'listening'); tone(a, 'fb-tag', 'blue');
         talk(a, 'fb-bl', '“' + FB_NEG[0]); fbRow(a, 0, FB_NEG[0]);
       }, wait: 2600 },
-      { line: fbAt('行動：', 'interrupted'), say: '<b>行動</b>：実際に見たこと、聞いたこと。レッテルも動機の推測もなしです。', run: function (a) {
+      { line: fbAt('行動：', '遮りました'), say: '<b>行動</b>：実際に見たこと、聞いたこと。レッテルも動機の推測もなしです。', run: function (a) {
         talk(a, 'fb-bl', FB_NEG[1] + '”'); fbRow(a, 1, FB_NEG[1]);
       }, wait: 2800 },
-      { line: fbAt('影響：', 'stopped sharing'), say: '<b>影響</b>：それがクライアント、チーム、仕事に与えた影響です。', run: function (a) {
+      { line: fbAt('影響：', '話してくれなくなりました'), say: '<b>影響</b>：それがクライアント、チーム、仕事に与えた影響です。', run: function (a) {
         talk(a, 'fb-bl', '“' + FB_NEG[2] + '”'); fbRow(a, 2, FB_NEG[2]);
       }, wait: 2800 },
       { line: fbAt('1. 尋ねる：'), say: '次に<b>相手の見方を尋ねます</b>：あなたが見落とした事情があるかもしれません。', run: function (a) {
@@ -257,7 +257,7 @@
         a.show('fb-next'); a.flash('fb-next');
         mood(a, 'fb-maya', 'hap'); mood(a, 'fb-leo', 'hap');
       }, wait: 3000 },
-      { line: fbAt('# 称賛', '今日の', 'paused', 'signed off'), say: '<b>称賛</b>にも SBI を使います。具体的な称賛は、何を繰り返せばよいかを正確に示します。', run: function (a) {
+      { line: fbAt('# 称賛', '今日の', '間を取って', 'その場で承認'), say: '<b>称賛</b>にも SBI を使います。具体的な称賛は、何を繰り返せばよいかを正確に示します。', run: function (a) {
         a.hide('fb-next fb-bm'); tone(a, 'fb-sbi', 'green'); a.set('fb-h', 'SBI による称賛');
         FB_POS.forEach(function (t, k) { a.later(k * 300, function () { fbRow(a, k, t); }); });
         talk(a, 'fb-bl', '「今日のデモで、あなたは間を取って質問を受け付けましたね…」');

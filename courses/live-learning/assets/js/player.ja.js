@@ -505,7 +505,7 @@
     if (sideH) sideH.appendChild(meter);
     function paintProgress() {
       var done = scenes.filter(function (s) { return watched.indexOf(s.id) !== -1; }).length;
-      meter.innerHTML = '<div class="sp-bar"><i style="width:' + (done / scenes.length * 100) + '%"></i></div><small>' + done + ' / ' + scenes.length + ' watched</small>';
+      meter.innerHTML = '<div class="sp-bar"><i style="width:' + (done / scenes.length * 100) + '%"></i></div><small>' + done + ' / ' + scenes.length + ' 本視聴済み</small>';
       list.querySelectorAll('a').forEach(function (a) { a.classList.toggle('done', watched.indexOf(a.dataset.id) !== -1); });
     }
     function markWatched(id) {
@@ -556,7 +556,7 @@
       lv.textContent = s.level || '';
       lv.hidden = !s.level;
       renderDeeper(dp, deeper[s.id]);
-      document.getElementById('scene-count').textContent = (idx + 1) + ' of ' + scenes.length;
+      document.getElementById('scene-count').textContent = (idx + 1) + ' / ' + scenes.length;
       document.title = s.title + ' · ' + cfg.title + ' · Live Learning';
       list.querySelectorAll('a').forEach(function (a) { a.classList.toggle('on', a.dataset.id === s.id); });
       pager('prev-scene', scenes[idx - 1], '← 前へ');

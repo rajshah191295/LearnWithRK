@@ -318,7 +318,7 @@
  "<div class=\"empty\">Service reference not loaded.</div>": "<div class=\"empty\">サービスのリファレンスが読み込まれていません。</div>",
  "</div></div>\n  <details class=\"acc\"><summary>Official resources (": "</div></div>\n  <details class=\"acc\"><summary>公式リソース (",
  "<div class=\"small\"><a href=\"": "=",
- "</div></details>\n  <div><div class=\"row between\"><h2>Glossary</h2><input type=\"search\" id=\"glossSearch\" placeholder=\"Search…\" style=\"width:min(280px,100%)\"></div><div class=\"terms\" id=\"glossList\" style=\"margin-top:10px\">": "</div></details>\n  <div><div class=\"row between\"><h2>用語集</h2><input type=\"search\" id=\"glossSearch\" placeholder=\"Search…\" style=\"width:min(280px,100%)\"></div><div class=\"terms\" id=\"glossList\" style=\"margin-top:10px\">",
+ "</div></details>\n  <div><div class=\"row between\"><h2>Glossary</h2><input type=\"search\" id=\"glossSearch\" placeholder=\"Search…\" style=\"width:min(280px,100%)\"></div><div class=\"terms\" id=\"glossList\" style=\"margin-top:10px\">": "</div></details>\n  <div><div class=\"row between\"><h2>用語集</h2><input type=\"search\" id=\"glossSearch\" placeholder=\"検索…\" style=\"width:min(280px,100%)\"></div><div class=\"terms\" id=\"glossList\" style=\"margin-top:10px\">",
  "<div class=\"term\" data-term=\"": "=",
  "#home": "=",
  "Progress cleared for ": "進捗を消去しました： ",

@@ -95,6 +95,24 @@ body { font-family: var(--rk-font); }
 [data-rk-course="aws-ai-strategist"] .rail { top: 0; }
 [data-rk-course="japanese-jlpt"] .container { padding-left: var(--rk-pad); padding-right: var(--rk-pad); }
 
+/* ---- one title bar: the courses' own title bars become plain section menus ---- */
+/* Live Learning: its top bar only repeated "Live Learning / track" (the RK menu and the sidebar show that). */
+[data-rk-course="live-learning"] .topbar { display: none; }
+/* JLPT: drop the logo/title, keep the level links as a slim tab row (scrolls sideways on phones). */
+[data-rk-course="japanese-jlpt"]:root:root:root { --header-h: 46px; }
+[data-rk-course="japanese-jlpt"] .site-header { background: var(--rk-surface-2); backdrop-filter: none; -webkit-backdrop-filter: none; }
+[data-rk-course="japanese-jlpt"] .site-header .brand,
+[data-rk-course="japanese-jlpt"] .site-header .nav-toggle { display: none !important; }
+[data-rk-course="japanese-jlpt"] .site-header > .container { justify-content: flex-start; gap: 0; }
+[data-rk-course="japanese-jlpt"] .site-header .header-controls { margin-left: 0; flex: 1; min-width: 0; }
+[data-rk-course="japanese-jlpt"] .site-header .nav-links {
+  display: flex; position: static; flex-direction: row; align-items: center; gap: 2px;
+  margin: 0; padding: 0; background: none; border: 0; box-shadow: none;
+  overflow-x: auto; scrollbar-width: none; max-width: 100%;
+}
+[data-rk-course="japanese-jlpt"] .site-header .nav-links::-webkit-scrollbar { display: none; }
+[data-rk-course="japanese-jlpt"] .site-header .nav-links a { padding: 6px 11px; font-size: 0.88rem; }
+
 /* ---- RK bar ---- */
 .rk-bar {
   position: relative; z-index: 1000;

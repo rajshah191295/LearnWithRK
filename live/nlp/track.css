@@ -1,0 +1,196 @@
+/* NLP track — stage visuals for scenes.js. Every class is prefixed nlp-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+.nlp-off { opacity: 0 !important; }
+.nlp-center { text-align: center; }
+.nlp-r { text-align: right; }
+.nlp-mono { font: 12.5px/1.55 var(--mono); color: var(--text); white-space: nowrap; }
+.nlp-mono b { color: var(--c, var(--accent)); }
+.nlp-big { font-size: 14px; margin-top: 8px; }
+.nlp-tick { font: 500 11px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.nlp-note { font: 600 11.5px/36px var(--mono); color: var(--c, var(--muted)); white-space: nowrap; }
+
+/* ---------- generic token chip ---------- */
+.nlp-tok {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 9px;
+  font: 600 15px/1 var(--mono); color: var(--text); white-space: nowrap; z-index: 2;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 13%, var(--card));
+}
+.nlp-tok.nlp-sm { font-size: 13.5px; border-radius: 8px; }
+.nlp-tok.nlp-xs { font-size: 12.5px; border-radius: 7px; border-width: 1.5px; }
+.nlp-tok.nlp-struck { opacity: .45; text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--red); }
+.nlp-sep { display: flex; align-items: center; justify-content: center; font: 700 16px/1 var(--sans); color: var(--muted); }
+
+/* ---------- preprocessing ---------- */
+.nlp-stp {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 999px;
+  font: 600 12px/1 var(--mono); color: var(--muted); white-space: nowrap;
+  border: 1.5px solid var(--line-strong); background: var(--card);
+}
+.nlp-stp.nlp-done { color: var(--green); border-color: color-mix(in srgb, var(--green) 55%, transparent); }
+.nlp-stp.nlp-act {
+  color: var(--badge-ink); background: var(--accent); border-color: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+.nlp-text {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 12px;
+  font: 600 20px/1 var(--mono); color: var(--text); white-space: pre;
+  border: 2px solid var(--line-strong); background: var(--card);
+}
+.nlp-up { color: var(--amber); background: color-mix(in srgb, var(--amber) 16%, transparent); border-radius: 4px; }
+.nlp-pn { color: var(--red); background: color-mix(in srgb, var(--red) 16%, transparent); border-radius: 4px; text-decoration: line-through; }
+.nlp-out {
+  display: flex; align-items: center; justify-content: center; gap: 14px; box-sizing: border-box; border-radius: 12px;
+  font: 13px/1.5 var(--mono); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--green)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--green)) 9%, var(--card));
+}
+.nlp-out code { font: 700 15px/1 var(--mono); color: var(--c, var(--green)); }
+.nlp-ck { font: 600 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+
+/* ---------- tf-idf ---------- */
+.nlp-doc {
+  display: flex; align-items: center; gap: 10px; box-sizing: border-box; padding: 0 12px; border-radius: 10px;
+  font: 600 14px/1 var(--mono); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}
+.nlp-doc i { font: 600 11px/1 var(--mono); font-style: normal; color: var(--muted); }
+.nlp-doc.nlp-train { justify-content: space-between; font-size: 13px; }
+.nlp-doc.nlp-train b { color: var(--c); font-size: 18px; }
+.nlp-hdr {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 8px;
+  font: 700 14px/1 var(--mono); color: var(--c, var(--text));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.nlp-cell {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 8px;
+  font: 700 15px/1 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+}
+.nlp-cell.green { background: color-mix(in srgb, var(--c) 26%, var(--card)); }
+.nlp-cell.nlp-zero { color: var(--muted); background: var(--card); border-color: var(--line); }
+.nlp-cell.nlp-idf { gap: 4px; }
+.nlp-cell.nlp-idf small { font: 600 11px/1 var(--mono); color: var(--muted); }
+.nlp-cell.nlp-idf b { color: var(--c); }
+
+/* ---------- n-grams ---------- */
+.nlp-win {
+  box-sizing: border-box; border-radius: 11px; z-index: 3; pointer-events: none;
+  border: 2.5px solid var(--amber); background: color-mix(in srgb, var(--amber) 10%, transparent);
+}
+.stage .item.nlp-win { transition: left calc(.2s / var(--spd)) ease, opacity var(--t), transform var(--t); }
+.nlp-bg {
+  display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; padding: 0 9px; border-radius: 7px;
+  font: 12.5px/1 var(--mono); color: var(--text);
+  background: color-mix(in srgb, var(--blue) 9%, transparent);
+}
+.nlp-bg b { color: var(--blue); }
+.nlp-bg.nlp-hit { background: color-mix(in srgb, var(--purple) 20%, transparent); box-shadow: inset 0 0 0 1.5px var(--purple); }
+.nlp-bg.nlp-hit b { color: var(--purple); }
+.nlp-brow { display: flex; align-items: center; gap: 10px; font: 13px/1 var(--mono); color: var(--text); }
+.nlp-bl { width: 76px; flex: none; text-align: right; font-weight: 600; white-space: nowrap; }
+.nlp-bt { width: 180px; flex: none; height: 18px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.nlp-bt i { display: block; height: 100%; width: 0; border-radius: 5px; background: var(--c, var(--accent)); transition: width calc(.8s / var(--spd)) ease; }
+.nlp-brow b { font-weight: 600; white-space: nowrap; color: var(--c, var(--text)); }
+.nlp-out .nlp-ln { white-space: nowrap; }
+.nlp-out:has(.nlp-ln) { flex-direction: column; gap: 6px; }
+.nlp-ln.hidden { transform: none; }
+.nlp-bad { color: var(--red); }
+.nlp-good { color: var(--green); }
+
+/* ---------- sentiment ---------- */
+.nlp-wrow {
+  display: flex; align-items: center; gap: 6px; box-sizing: border-box; padding: 0 6px; border-radius: 6px;
+  font: 12.5px/1 var(--mono); color: var(--text);
+}
+.nlp-wrow.glow { background: color-mix(in srgb, var(--c, var(--gray)) 16%, transparent); box-shadow: inset 0 0 0 1.5px var(--c, var(--gray)) !important; }
+.nlp-fn { width: 72px; flex: none; white-space: nowrap; }
+.nlp-dv { position: relative; width: 112px; flex: none; height: 12px; border-radius: 4px; background: var(--surface-2); }
+.nlp-dv::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1.5px; background: var(--line-strong); }
+.nlp-dv i { position: absolute; top: 0; height: 100%; border-radius: 3px; background: var(--c, var(--gray)); }
+.nlp-wrow b { flex: 1; text-align: right; font-weight: 700; color: var(--c, var(--text)); }
+.nlp-box {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; border-radius: 14px;
+  text-align: center; font: 700 14px/1.25 var(--mono); color: var(--c, var(--text));
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.nlp-box small { font: 600 11px/1 var(--mono); color: var(--muted); }
+.nlp-ws { display: flex; gap: 8px; align-items: flex-start; }
+.nlp-w {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  font: 600 14px/1 var(--mono); color: var(--muted); padding: 4px 6px; border-radius: 6px; white-space: nowrap;
+}
+.nlp-w em { font: 700 11.5px/1 var(--mono); font-style: normal; visibility: hidden; }
+.nlp-w.nlp-pos { color: var(--text); background: color-mix(in srgb, var(--green) 16%, transparent); box-shadow: inset 0 0 0 1.5px var(--green); }
+.nlp-w.nlp-neg { color: var(--text); background: color-mix(in srgb, var(--red) 16%, transparent); box-shadow: inset 0 0 0 1.5px var(--red); }
+.nlp-w.nlp-pos em { visibility: visible; color: var(--green); }
+.nlp-w.nlp-neg em { visibility: visible; color: var(--red); }
+.nlp-bichip { margin-left: 6px; }
+.nlp-res {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 999px;
+  font: 700 14px/1 var(--mono); background: var(--c, var(--gray)); color: var(--badge-ink);
+}
+.nlp-axis { fill: none; stroke: var(--line-strong); stroke-width: 2; stroke-linecap: round; }
+.nlp-half { fill: none; stroke: var(--line-strong); stroke-width: 1.2; stroke-dasharray: 4 4; transition: opacity var(--t); }
+.nlp-curve { fill: none; stroke: var(--purple); stroke-width: 3; stroke-linejoin: round; transition: opacity var(--t); }
+.nlp-guide {
+  fill: none; stroke: var(--amber); stroke-width: 1.8; stroke-dasharray: 5 4;
+  transition: d var(--t) cubic-bezier(.2, .8, .2, 1), opacity var(--t);
+}
+.nlp-dot {
+  box-sizing: border-box; border-radius: 50%; z-index: 3;
+  background: var(--c, var(--green)); border: 2px solid var(--card);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--green)) 30%, transparent);
+}
+
+/* ---------- NER ---------- */
+.nlp-tag {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 6px;
+  font: 700 12px/1 var(--mono); color: var(--c, var(--gray)); z-index: 2;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.nlp-tag.gray { color: var(--muted); }
+.nlp-scan {
+  box-sizing: border-box; border-radius: 12px; z-index: 1;
+  border: 2px dashed var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+.nlp-span {
+  box-sizing: border-box; border-radius: 14px; z-index: 1;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 70%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, transparent);
+}
+.nlp-spl {
+  position: absolute; left: 10px; top: -11px; padding: 4px 8px; border-radius: 6px;
+  font: 700 11px/1 var(--mono); letter-spacing: .04em; background: var(--c, var(--gray)); color: var(--badge-ink);
+}
+.nlp-ef.hidden { opacity: 0; transform: none; }
+.nlp-ef { transition: opacity var(--t); }
+.nlp-ef i { color: var(--text) !important; font-weight: 600; }
+.nlp-lab { color: var(--badge-ink); background: var(--c, var(--gray)); font-size: 11.5px; }
+
+/* ---------- seq2seq ---------- */
+.nlp-cell2 {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; border-radius: 10px;
+  font: 700 12px/1 var(--mono); color: var(--muted); z-index: 2;
+  border: 2px solid var(--line-strong); background: var(--card);
+}
+.nlp-cell2 small { font: 600 11px/1 var(--mono); color: var(--c, var(--muted)); }
+.nlp-cell2.nlp-on { color: var(--text); border-color: var(--blue); box-shadow: 0 0 0 5px color-mix(in srgb, var(--blue) 25%, transparent); }
+.nlp-cell2.nlp-done { color: var(--text); border-color: color-mix(in srgb, var(--blue) 55%, transparent); }
+.nlp-cell2.nlp-ctx { border-color: color-mix(in srgb, var(--c, var(--purple)) 70%, transparent); background: color-mix(in srgb, var(--c, var(--purple)) 10%, var(--card)); }
+.nlp-hv { display: flex; gap: 2px; opacity: 0; transition: opacity var(--t); }
+.nlp-hv i { display: block; width: 8px; height: 10px; border-radius: 2px; background: var(--blue); }
+.nlp-ctx .nlp-hv i { background: var(--c, var(--purple)); }
+.nlp-on .nlp-hv, .nlp-done .nlp-hv, .nlp-ctx .nlp-hv { opacity: 1; }
+.wire.nlp-hw { stroke: var(--blue); }
+.wire.nlp-fb { stroke: var(--green); stroke-width: 1.8; }
+.wire.nlp-fb.drawn { opacity: .75; }
+.nlp-beam { fill: none; stroke: var(--purple); stroke-width: 2; stroke-dasharray: 6 5; opacity: .7; transition: opacity var(--t); }
+.nlp-att { line-height: 1.5; }
+.nlp-att b { color: var(--purple); }

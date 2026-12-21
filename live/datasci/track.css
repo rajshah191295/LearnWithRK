@@ -1,0 +1,167 @@
+/* Data Science track — tables, charts and evaluation visuals on the stage.
+ * Every class is prefixed `ds2-`. Colours are read as var(--c, fallback) so the shared
+ * tone classes (blue/green/...) keep working; nothing here declares --c.
+ * Table geometry: border 2px, title 26px, header 22px, data rows 26px (border-box). */
+
+/* ---------- tables ---------- */
+.ds2-t {
+  background: var(--card);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  border-radius: 10px; overflow: hidden;
+  font: 13px/1 var(--mono); color: var(--text);
+  box-shadow: 0 8px 20px -14px rgba(15, 20, 40, .45);
+}
+.ds2-t .tn {
+  box-sizing: border-box; height: 26px; line-height: 26px; padding: 0 10px; white-space: nowrap;
+  font-weight: 600; color: var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 13%, var(--card));
+}
+.ds2-t .tr {
+  box-sizing: border-box; display: flex; height: 26px; overflow: hidden;
+  border-top: 1px solid var(--line);
+  transition: background-color var(--t), opacity var(--t), height var(--t), border-color var(--t);
+}
+.ds2-t .tr.th { height: 22px; font-size: 11.5px; font-weight: 600; color: var(--muted); background: color-mix(in srgb, var(--gray) 6%, var(--card)); }
+.ds2-t .td {
+  box-sizing: border-box; flex: none; padding: 0 8px; line-height: 25px; white-space: nowrap; overflow: hidden;
+  transition: background-color var(--t), color var(--t), opacity var(--t);
+}
+.ds2-t .tr.th .td { line-height: 21px; }
+.ds2-t.ds2-small .td { padding: 0 5px; }
+.ds2-t.ds2-small .tr.th { font-size: 11px; }
+
+/* row states */
+.ds2-t .tr.ds2-warn { background: color-mix(in srgb, var(--amber) 22%, var(--card)); }
+.ds2-t .tr.ds2-tint { background: color-mix(in srgb, var(--c, var(--gray)) 18%, var(--card)); }
+.ds2-t .tr.ds2-fold { height: 0; opacity: 0; border-top-width: 0; }
+.ds2-t .tr.dim { opacity: .3; }
+
+/* cell states */
+.ds2-t .td.ds2-ix { color: var(--muted); font-weight: 600; background: color-mix(in srgb, var(--gray) 8%, transparent); }
+.ds2-t .td.ds2-gh { opacity: 0; }
+.ds2-t .td.ds2-nan { color: var(--muted); font-style: italic; }
+.ds2-t .td.ds2-bad { background: color-mix(in srgb, var(--red) 20%, transparent); color: var(--red); font-weight: 600; font-style: normal; }
+.ds2-t .td.ds2-warn { background: color-mix(in srgb, var(--amber) 24%, transparent); color: var(--amber); font-weight: 600; }
+.ds2-t .td.ds2-ok { background: color-mix(in srgb, var(--green) 18%, transparent); color: var(--green); font-weight: 600; }
+.ds2-t .td.ds2-no { color: var(--muted); }
+.ds2-t .td.ds2-hl { background: color-mix(in srgb, var(--blue) 18%, transparent); color: var(--blue); font-weight: 600; }
+.ds2-t .td.ds2-one { background: color-mix(in srgb, var(--blue) 18%, transparent); color: var(--blue); font-weight: 700; }
+
+/* checklist fields / status pills */
+.ds2-fl { transition: opacity var(--t), transform var(--t), background-color var(--t), box-shadow var(--t); }
+.field.ds2-cur { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c, var(--blue)) 70%, transparent); }
+.ds2-st {
+  font: 600 12px/1 var(--sans) !important; padding: 4px 8px !important; border-radius: 999px !important;
+  background: color-mix(in srgb, var(--c, var(--red)) 18%, var(--card)); color: var(--c, var(--red));
+  transition: background-color var(--t), color var(--t);
+}
+
+/* ---------- charts ---------- */
+.ds2-svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.ds2-off { opacity: 0 !important; }
+.ds2-axis { fill: none; stroke: var(--line-strong); stroke-width: 2; stroke-linecap: round; }
+.ds2-tick { text-align: center; font: 500 11px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.ds2-axl { font: 600 11px/1 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; }
+.ds2-bar {
+  box-sizing: border-box; border-radius: 6px 6px 2px 2px;
+  background: color-mix(in srgb, var(--c, var(--blue)) 55%, var(--card));
+  border: 2px solid var(--c, var(--blue));
+  transform: scaleY(0); transform-origin: 50% 100%;
+}
+.ds2-bar.on { transform: scaleY(1); }
+.ds2-bar span {
+  position: absolute; left: 0; right: 0; top: -19px; text-align: center;
+  font: 600 12px/1 var(--mono); color: var(--text);
+}
+.ds2-dot {
+  box-sizing: border-box; border-radius: 50%;
+  background: color-mix(in srgb, var(--c, var(--gray)) 78%, var(--card));
+  border: 2px solid var(--c, var(--gray));
+}
+.ds2-dot.ds2-hollow { background: var(--card); }
+.ds2-ring { fill: color-mix(in srgb, var(--red) 10%, transparent); stroke: var(--red); stroke-width: 2; stroke-dasharray: 6 4; transition: opacity var(--t); }
+.wire.ds2-ln { stroke: var(--purple); stroke-width: 2.6; stroke-linejoin: round; transition: stroke-dashoffset calc(1.4s / var(--spd)) ease, opacity var(--t); }
+
+/* EDA side cards */
+.ds2-q {
+  display: flex; justify-content: space-between; gap: 8px; font: 12.5px/1 var(--mono);
+  padding: 5px 8px; margin-top: 2px; border-radius: 7px; border: 1.5px solid transparent;
+}
+.ds2-q i { font-style: normal; color: var(--muted); }
+.ds2-q b { font-weight: 600; }
+.ds2-q.ds2-cur, .ds2-kv.ds2-cur {
+  background: color-mix(in srgb, var(--c, var(--purple)) 13%, transparent);
+  border-color: color-mix(in srgb, var(--c, var(--purple)) 55%, transparent);
+}
+.ds2-kv {
+  display: flex; justify-content: space-between; font: 12px/1 var(--mono);
+  padding: 3px 8px; height: 18px; box-sizing: border-box; border-radius: 6px; border: 1.5px solid transparent;
+  transition: background-color var(--t), border-color var(--t);
+}
+.ds2-kv i { font-style: normal; color: var(--muted); }
+.ds2-kv b { font-weight: 600; }
+.ds2-kv.ds2-cur { --c: var(--red); }
+
+/* feature recipe card */
+.ds2-exl { font: 13px/1.2 var(--mono); padding: 5px 8px; margin-top: 5px; border-radius: 7px; background: color-mix(in srgb, var(--c, var(--purple)) 10%, transparent); min-height: 26px; box-sizing: border-box; white-space: nowrap; }
+
+/* ---------- cross-validation ---------- */
+.ds2-sq {
+  width: 16px; height: 16px; border-radius: 4px; box-sizing: border-box;
+  background: color-mix(in srgb, var(--c, var(--gray)) 55%, var(--card));
+  border: 1.5px solid var(--c, var(--gray));
+}
+.ds2-sq.ds2-lock { opacity: .35; }
+.ds2-fl2 {
+  text-align: center; font: 600 11px/18px var(--mono); color: var(--muted); border-radius: 5px;
+  transition: opacity var(--t), background-color var(--t), color var(--t);
+}
+.ds2-fl2.ds2-cur { background: var(--amber); color: var(--badge-ink); }
+.ds2-curve {
+  fill: none; stroke: var(--c, var(--amber)); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round;
+  transition: d calc(.9s / var(--spd)) cubic-bezier(.3, .7, .3, 1), stroke var(--t);
+}
+.ds2-mk {
+  fill: none; stroke: var(--line-strong); stroke-width: 1.6; stroke-dasharray: 5 4;
+  transition: d calc(.9s / var(--spd)) cubic-bezier(.3, .7, .3, 1);
+}
+.wire.ds2-ec { stroke: var(--c, var(--blue)); stroke-width: 2.6; stroke-linejoin: round; transition: stroke-dashoffset calc(1.2s / var(--spd)) ease, opacity var(--t); }
+.ds2-etxt { text-align: center; font: 12px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.ds2-etxt b { color: var(--text); }
+
+/* ---------- model evaluation ---------- */
+.ds2-zone {
+  border-radius: 8px; background: color-mix(in srgb, var(--purple) 10%, transparent);
+  border: 1.5px dashed color-mix(in srgb, var(--purple) 45%, transparent);
+  transition: left var(--t) cubic-bezier(.2, .8, .2, 1), width var(--t) cubic-bezier(.2, .8, .2, 1), opacity var(--t), transform var(--t);
+}
+.ds2-thr { width: 2px; height: 90px; background: var(--text); border-radius: 2px; }
+.ds2-thrl {
+  width: 68px; text-align: center; font: 600 11.5px/16px var(--mono); border-radius: 6px;
+  background: var(--text); color: var(--stage);
+}
+.ds2-dot.ds2-pp { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c, var(--gray)) 30%, transparent); }
+.ds2-cm { display: grid; grid-template-columns: 66px 88px 88px; grid-template-rows: 22px 72px 72px; gap: 5px; }
+.ds2-cmh { font: 600 11.5px/22px var(--mono); color: var(--muted); text-align: center; }
+.ds2-cmr { font: 600 11.5px/72px var(--mono); color: var(--muted); text-align: right; padding-right: 4px; white-space: nowrap; }
+.ds2-cc {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border-radius: 10px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+}
+.ds2-cc b { font: 700 24px/1 var(--mono); color: var(--c, var(--text)); }
+.ds2-cc i { font: 600 11px/1 var(--mono); font-style: normal; color: var(--muted); }
+.ds2-mrow {
+  display: grid; grid-template-columns: 82px 128px 1fr 44px; align-items: center; gap: 10px;
+  font: 13px/1 var(--mono); padding: 5px 8px; margin-top: 4px; border-radius: 7px;
+  background: color-mix(in srgb, var(--c, var(--blue)) 8%, transparent);
+}
+.ds2-mrow i { font-style: normal; color: var(--muted); }
+.ds2-mrow span { font-size: 12px; white-space: nowrap; }
+.ds2-mrow b { font-weight: 700; text-align: right; }
+.ds2-meter { height: 10px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.ds2-meter u { display: block; height: 100%; width: 0; border-radius: 99px; background: var(--c, var(--blue)); transition: width calc(.8s / var(--spd)) ease; }
+.ds2-diag { fill: none; stroke: var(--line-strong); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.ds2-area { fill: color-mix(in srgb, var(--green) 16%, transparent); stroke: none; transition: opacity calc(.8s / var(--spd)); }
+.wire.ds2-roc { stroke: var(--green); stroke-width: 2.8; stroke-linejoin: round; transition: stroke-dashoffset calc(1.2s / var(--spd)) ease, opacity var(--t); }
+.ds2-rl { text-align: left; color: var(--amber); font-weight: 700; }
+.ds2-nw .field i, .ds2-nw .field b { white-space: nowrap; }

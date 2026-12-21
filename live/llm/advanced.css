@@ -1,0 +1,96 @@
+/* Transformers & LLMs track — advanced lessons (advanced.js). Every class is prefixed xl-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+/* ---------- matrices (LoRA) ---------- */
+.xl-mat {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  box-sizing: border-box; border-radius: 8px; text-align: center; color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background-color: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--c, var(--gray)) 16%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--c, var(--gray)) 16%, transparent) 1px, transparent 1px);
+  background-size: 15px 15px;
+}
+.xl-mt { font: 700 20px/1.1 var(--mono); color: var(--c, var(--text)); }
+.xl-mat small { font: 600 12px/1.3 var(--mono); color: var(--muted); }
+.xl-lock {
+  font: 600 12px/1 var(--mono); font-style: normal; padding: 4px 8px; border-radius: 999px;
+  color: var(--c, var(--gray)); background: var(--card);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+}
+.xl-thin { font: 700 12px/1 var(--mono); gap: 0; background-size: 6px 6px; white-space: nowrap; }
+.xl-vert { writing-mode: vertical-rl; }
+.xl-delta { border-style: dashed; background-image: none; }
+.xl-delta.xl-learned {
+  background-image:
+    repeating-linear-gradient(45deg, color-mix(in srgb, var(--c, var(--amber)) 14%, transparent) 0 8px, transparent 8px 16px);
+}
+.xl-op { display: grid; place-items: center; font: 700 30px/1 var(--mono); color: var(--muted); }
+
+/* ---------- labelled bar rows (LoRA params, MoE router) ---------- */
+.xl-prow {
+  display: flex; align-items: center; gap: 10px; box-sizing: border-box; padding: 0 10px; border-radius: 8px;
+  font: 600 12.5px/1 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.xl-bl { width: 112px; flex: none; white-space: nowrap; }
+.xl-el { width: 24px; flex: none; color: var(--c, var(--muted)); }
+.xl-bar { flex: 1; height: 11px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+.xl-bar i { display: block; height: 100%; width: 0; min-width: 3px; border-radius: 6px; background: var(--c, var(--accent)); transition: width calc(.8s / var(--spd)) ease; }
+.xl-bv { flex: none; min-width: 34px; text-align: right; white-space: nowrap; padding: 2px 3px; border-radius: 4px; }
+
+/* ---------- MoE ---------- */
+.xl-tok {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  box-sizing: border-box; border-radius: 10px; color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--blue)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--blue)) 12%, var(--card));
+}
+.xl-tok b { font: 700 15px/1 var(--mono); }
+.xl-tok small { font: 600 12px/1 var(--mono); color: var(--c, var(--blue)); white-space: nowrap; }
+.xl-exp {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  box-sizing: border-box; border-radius: 10px; color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--purple)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--purple)) 10%, var(--card));
+}
+.xl-exp > b { font: 700 14px/1 var(--mono); color: var(--c, var(--purple)); }
+.xl-exp small { font: 500 12px/1 var(--mono); color: var(--muted); }
+.xl-w { font: 700 12px/1 var(--mono); min-height: 13px; padding: 1px 4px; border-radius: 4px; }
+.xl-eq { font: 500 14px/1.45 var(--mono); color: var(--text); white-space: nowrap; padding: 2px 4px; border-radius: 5px; }
+.xl-eq b { color: var(--c, var(--accent)); }
+.xl-segs { display: flex; gap: 3px; margin: 2px 0 4px; }
+.xl-segs i {
+  flex: 1; font: 600 12px/22px var(--mono); font-style: normal; text-align: center; border-radius: 5px;
+  color: var(--muted); background: var(--surface-2); border: 1.5px solid var(--line);
+  transition: background-color var(--t), color var(--t), border-color var(--t);
+}
+.xl-segs i.xl-on { background: var(--c, var(--purple)); color: var(--badge-ink); border-color: var(--c, var(--purple)); }
+
+/* ---------- agents ---------- */
+.xl-right { text-align: right; }
+.xl-msg {
+  display: flex; align-items: center; gap: 8px; box-sizing: border-box; padding: 0 10px; border-radius: 8px;
+  font: 500 12px/1.2 var(--mono); color: var(--text); white-space: nowrap; overflow: hidden;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  border-left: 5px solid var(--c, var(--gray));
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.xl-msg b { flex: none; width: 66px; font-weight: 700; color: var(--c, var(--gray)); }
+.xl-msg span { overflow: hidden; text-overflow: ellipsis; }
+.xl-tool {
+  display: flex; flex-direction: column; justify-content: center; gap: 4px; box-sizing: border-box; padding: 0 12px;
+  border-radius: 10px; color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--amber)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--amber)) 9%, var(--card));
+}
+.xl-tool b { font: 700 13px/1 var(--mono); color: var(--c, var(--amber)); }
+.xl-tool small { font: 500 12px/1 var(--sans); color: var(--muted); }
+.xl-json {
+  margin: 0; font: 500 12.5px/1.45 var(--mono); color: var(--text); white-space: pre; min-height: 18px;
+  padding: 2px 4px; border-radius: 5px;
+}
+.xl-stop { justify-content: center; box-sizing: border-box; }
+.xl-nw .field b { white-space: nowrap; }

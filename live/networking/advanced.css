@@ -1,0 +1,117 @@
+/* Networking track — stage visuals for advanced.js. Every class is prefixed xnw-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* hide/show for SVG shapes (the shared .hidden also scales, which misplaces SVG) */
+.xnw-off { opacity: 0 !important; }
+
+/* generic box: bold title + status line */
+.xnw-box {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  box-sizing: border-box; border-radius: 12px; padding: 4px 6px; text-align: center; z-index: 2;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .45);
+}
+.xnw-box b { font: 700 14px/1.1 var(--sans); color: var(--text); white-space: nowrap; }
+.xnw-box small { font: 600 12px/1.1 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; }
+.xnw-box.gray small { color: var(--muted); }
+
+/* key / value rows */
+.xnw-kv {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  font: 12.5px/1.2 var(--mono); padding: 4px 7px; margin-top: 4px; border-radius: 6px; white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent);
+}
+.xnw-kv i { font-style: normal; color: var(--muted); }
+.xnw-kv b { font-weight: 700; color: var(--c, var(--text)); padding: 0 4px; border-radius: 4px; }
+
+/* NAT translation table */
+.xnw-tr {
+  display: grid; grid-template-columns: 1fr 16px 1fr; align-items: center; gap: 4px;
+  font: 12px/1 var(--mono); padding: 5px 6px; margin-top: 3px; border-radius: 6px; white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent);
+  transition: opacity var(--t), transform var(--t), background-color var(--t), box-shadow var(--t);
+}
+.xnw-tr i { font-style: normal; text-align: center; color: var(--muted); }
+.xnw-tr.xnw-th { background: transparent; color: var(--muted); font-weight: 600; padding-top: 0; padding-bottom: 0; }
+.xnw-tr.xnw-hit { background: color-mix(in srgb, var(--c, var(--amber)) 22%, transparent); box-shadow: inset 0 0 0 1.5px var(--c, var(--amber)); font-weight: 700; }
+
+/* packet header panel */
+.xnw-pk {
+  display: flex; align-items: center; gap: 14px; box-sizing: border-box; padding: 8px 12px; border-radius: 12px;
+  border: 1.5px solid var(--line-strong); background: var(--card); font: 12.5px/1.2 var(--mono); white-space: nowrap;
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .45);
+}
+.xnw-pl { font: 600 12px var(--sans); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.xnw-f { color: var(--muted); }
+.xnw-f b { color: var(--text); font-weight: 700; padding: 1px 4px; border-radius: 4px; }
+.xnw-st {
+  margin-left: auto; font: 700 12px/1 var(--mono); padding: 5px 8px; border-radius: 999px; white-space: nowrap; text-align: center;
+  color: var(--c, var(--gray)); border: 1.5px solid var(--c, var(--gray));
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+  transition: opacity var(--t), transform var(--t), color var(--t), border-color var(--t), background-color var(--t);
+}
+.xnw-st:empty { visibility: hidden; }
+.item.xnw-st { margin-left: 0; box-sizing: border-box; }
+.packet.xnw-pa { background: var(--blue); color: var(--badge-ink); }
+.wire.xnw-dash { stroke-dasharray: .12 .08; stroke-dashoffset: 0; stroke: var(--purple); }
+
+/* congestion window chart */
+.xnw-ax { fill: none; stroke: var(--line-strong); stroke-width: 2; stroke-linecap: round; transition: opacity var(--t); }
+.xnw-tick { font: 500 12px/1.2 var(--mono); color: var(--muted); text-align: center; white-space: nowrap; }
+.xnw-tick.xnw-r { text-align: right; }
+.xnw-bar {
+  box-sizing: border-box; border-radius: 4px 4px 0 0; z-index: 2; transform-origin: 50% 100%;
+  background: color-mix(in srgb, var(--c, var(--blue)) 70%, var(--card));
+  border: 1.5px solid var(--c, var(--blue)); border-bottom: 0;
+}
+.stage .xnw-bar.xnw-flat { transform: scaleY(0); opacity: 0; }
+.xnw-bv { font: 700 12px/1.2 var(--mono); color: var(--text); text-align: center; z-index: 3; }
+.xnw-ss { border-top: 2px dashed var(--amber); z-index: 1; }
+.xnw-ssl { font: 600 12px/1.15 var(--mono); color: var(--amber); white-space: nowrap; }
+.xnw-ssl b { font-size: 13px; }
+.xnw-loss {
+  font: 700 12px/1 var(--mono); text-align: center; padding: 3px 0; border-radius: 6px; z-index: 4; white-space: nowrap;
+  color: var(--badge-ink); background: var(--red);
+}
+.wire.xnw-saw { stroke: var(--amber); stroke-width: 3; stroke-linejoin: round; transition: stroke-dashoffset calc(1.6s / var(--spd)) ease, opacity calc(.25s / var(--spd)); }
+.xnw-mini {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 8px;
+  font: 600 12px/1 var(--mono); color: var(--text); border: 1.5px solid var(--line-strong); background: var(--surface-2);
+}
+.xnw-fl { font: 12.5px/1.2 var(--mono); color: var(--muted); text-align: center; white-space: nowrap; }
+.xnw-fl b { color: var(--text); }
+
+/* HTTP version lanes */
+.xnw-lane { box-sizing: border-box; border-radius: 14px; border: 1.5px solid var(--line); background: color-mix(in srgb, var(--surface-2) 55%, transparent); }
+.xnw-lt { font: 700 15px/1.2 var(--sans); color: var(--text); white-space: nowrap; }
+.xnw-sc {
+  font: 600 12px/1 var(--mono); padding: 5px 7px; border-radius: 6px; white-space: nowrap;
+  color: var(--c, var(--muted)); background: color-mix(in srgb, var(--c, var(--gray)) 13%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+}
+.xnw-tag {
+  font: 600 12px/1 var(--mono); text-align: center; padding: 4px 0; border-radius: 999px; white-space: nowrap;
+  color: var(--muted); border: 1.5px solid var(--line-strong); background: var(--card);
+}
+.xnw-cell {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 6px;
+  font: 700 12px/1 var(--mono); color: var(--c, var(--text));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+}
+.xnw-cell.xnw-done { background: var(--c, var(--gray)); color: var(--badge-ink); border-color: var(--c, var(--gray)); }
+.xnw-cell.xnw-wait {
+  color: var(--text); border: 1.5px dashed var(--amber);
+  background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--amber) 22%, var(--card)) 0 5px, var(--card) 5px 10px);
+}
+.xnw-cell.xnw-lost { color: var(--badge-ink); background: var(--red); border-color: var(--red); text-decoration: line-through; }
+.xnw-cell.xnw-re { border-style: dashed; }
+.xnw-lg { display: flex; gap: 8px; flex-wrap: wrap; }
+.xnw-lk {
+  font: 600 12px/1 var(--mono); padding: 5px 9px; border-radius: 999px; white-space: nowrap;
+  color: var(--c, var(--text)); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 13%, var(--card));
+}
+.xnw-lk.xnw-lw { color: var(--text); border: 1.5px dashed var(--amber); background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--amber) 22%, var(--card)) 0 5px, var(--card) 5px 10px); }
+.xnw-lk.xnw-lx { color: var(--badge-ink); background: var(--red); border-color: var(--red); text-decoration: line-through; }

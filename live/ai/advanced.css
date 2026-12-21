@@ -1,0 +1,94 @@
+/* AI track — ADVANCED lessons (gradient boosting, regularization & dropout, diffusion).
+ * Every class is prefixed `xai-`. Colours are read as var(--c, fallback) so the shared
+ * tone classes (blue/green/...) keep working; nothing here declares --c. */
+
+/* hide/show for SVG shapes (the shared .hidden also scales, which misplaces SVG) */
+.xai-off { opacity: 0 !important; }
+
+/* axes, ticks, labels */
+.xai-axis { fill: none; stroke: var(--line-strong); stroke-width: 2; stroke-linecap: round; transition: opacity var(--t); }
+.xai-axis.xai-thin { stroke-width: 1.5; stroke-dasharray: 4 4; }
+.xai-tick { text-align: center; font: 500 12px/1 var(--mono); color: var(--muted); }
+.xai-flab { font: 700 13px/1 var(--mono); color: var(--c, var(--purple)); }
+
+/* curves and shapes whose geometry lives in CSS `d` */
+.xai-curve {
+  fill: none; stroke: var(--c, var(--blue)); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round;
+  transition: d calc(.9s / var(--spd)) cubic-bezier(.2, .8, .2, 1), opacity var(--t);
+}
+.xai-curve.xai-faint { opacity: .3; }
+.xai-resid {
+  fill: none; stroke: var(--c, var(--red)); stroke-width: 2; stroke-dasharray: 4 3;
+  transition: d calc(.9s / var(--spd)) cubic-bezier(.2, .8, .2, 1), opacity var(--t);
+}
+.xai-bar {
+  fill: color-mix(in srgb, var(--c, var(--red)) 45%, transparent); stroke: var(--c, var(--red)); stroke-width: 1.5;
+  transition: d calc(.9s / var(--spd)) cubic-bezier(.2, .8, .2, 1), opacity var(--t);
+}
+.xai-stump {
+  fill: none; stroke: var(--c, var(--amber)); stroke-width: 2.5; stroke-dasharray: 7 4; stroke-linejoin: round;
+  transition: d var(--t) ease, opacity var(--t);
+}
+
+/* points */
+.xai-dot {
+  box-sizing: border-box; border-radius: 50%;
+  background: color-mix(in srgb, var(--c, var(--gray)) 78%, var(--card));
+  border: 2px solid var(--c, var(--gray));
+}
+.xai-dot.xai-hollow { background: var(--card); border-width: 2.5px; }
+
+/* gradient boosting: ensemble card + meter */
+.xai-tree { transition: opacity var(--t), transform var(--t), box-shadow var(--t); }
+.xai-tree.xai-hot { box-shadow: inset 0 0 0 2px var(--amber); }
+.xai-meter { height: 8px; border-radius: 4px; margin-top: 8px; background: var(--surface-2); overflow: hidden; }
+.xai-meter span {
+  display: block; height: 100%; border-radius: 4px; background: var(--c, var(--red));
+  transition: width calc(.9s / var(--spd)) ease;
+}
+
+/* regularization: results table */
+.xai-tr {
+  display: grid; grid-template-columns: 82px 1fr 1fr 1fr; gap: 6px; align-items: center;
+  font: 13px/1.2 var(--mono); padding: 5px 6px; border-radius: 7px; margin-top: 4px;
+  transition: opacity var(--t), transform var(--t);
+}
+.xai-tr span { font-weight: 700; color: var(--c, var(--text)); }
+.xai-tr b { font-weight: 600; text-align: right; }
+.xai-tr.red, .xai-tr.green { background: color-mix(in srgb, var(--c) 11%, transparent); }
+.xai-tr.xai-th { margin-top: 0; padding-top: 0; }
+.xai-tr.xai-th b { font: 600 12px/1.2 var(--sans); color: var(--muted); }
+
+/* regularization: dropout network */
+.xai-edge {
+  fill: none; stroke: var(--line-strong); stroke-width: 1.5; opacity: .75;
+  transition: opacity var(--t), stroke var(--t);
+}
+.xai-edge.xai-cut { opacity: .1; }
+.xai-neu {
+  box-sizing: border-box; border-radius: 50%; display: grid; place-items: center;
+  font: 700 13px/1 var(--mono); color: var(--c, var(--text));
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+  border: 2px solid var(--c, var(--gray));
+}
+.xai-neu.xai-drop {
+  opacity: .4; border-style: dashed; color: var(--muted);
+  background: repeating-linear-gradient(45deg, var(--surface-2) 0 4px, var(--card) 4px 8px);
+}
+.xai-neu.xai-scaled { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--purple)) 25%, transparent); }
+
+/* diffusion: pixel frames */
+.xai-frame {
+  padding: 4px; border-radius: 8px; border: 1.5px solid var(--line-strong); background: var(--card);
+}
+.xai-px { display: grid; grid-template-columns: repeat(8, 11px); grid-auto-rows: 11px; gap: 1px; }
+.xai-px i { display: block; border-radius: 2px; transition: background-color var(--t); }
+.xai-px i.xai-star { outline: 2.5px solid var(--amber); outline-offset: 0; position: relative; z-index: 1; }
+.xai-cap { text-align: center; font: 500 12px/1.2 var(--sans); color: var(--muted); white-space: nowrap; }
+.xai-formula {
+  font: 600 13px/1 var(--mono); color: var(--c, var(--text)); white-space: nowrap;
+  padding: 6px 10px; border-radius: 8px; background: var(--surface-2);
+}
+.xai-formula sub { font-size: 10px; }
+.xai-arr { stroke: var(--c, var(--line-strong)); stroke-width: 2.4; }
+.xai-sub sub { font-size: 10px; }

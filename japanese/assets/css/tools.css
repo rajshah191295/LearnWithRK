@@ -1,0 +1,184 @@
+/* ==========================================================================
+   Study tools: flashcards (vocab, kanji) and quiz.
+   Built on the tokens in style.css. Markup is rendered by flashcards.js /
+   quiz.js into .tool-app.
+   ========================================================================== */
+
+.tool-head { margin-bottom: 18px; }
+.tool-loading { color: var(--muted); padding: 40px 0; text-align: center; }
+.tool-error {
+  background: var(--warn-soft); color: var(--warn); border-radius: var(--radius);
+  padding: 14px 16px; font-weight: 600;
+}
+
+/* ---------- control bar ---------- */
+
+.tl-bar {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 10px; box-shadow: var(--shadow); margin-bottom: 16px;
+}
+.tl-bar select, .tl-bar input[type="search"] {
+  border: 1px solid var(--border); background: var(--bg); color: var(--text);
+  border-radius: 10px; padding: 8px 10px; font: inherit; font-size: 0.9rem; min-width: 0;
+}
+.tl-bar select { flex: 1 1 240px; max-width: 100%; }
+.tl-bar input[type="search"] { flex: 1 1 180px; }
+.tl-bar select:focus, .tl-bar input:focus { outline: none; border-color: var(--accent); }
+.tl-bar .spacer { flex: 1; }
+.tl-toggle {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 600; color: var(--muted);
+  border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; cursor: pointer; background: var(--surface);
+  user-select: none;
+}
+.tl-toggle input { accent-color: var(--accent); margin: 0; }
+
+.tl-status { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 0.86rem; color: var(--muted); margin: 0 2px 8px; }
+.tl-status b { color: var(--text); }
+.tl-progress { height: 6px; background: var(--bg-2); border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
+.tl-progress > i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 999px; transition: width 0.2s ease; }
+
+/* ---------- flashcard ---------- */
+
+.fc-stage { perspective: 1400px; }
+.fc-card {
+  position: relative; width: 100%; min-height: 340px;
+  transform-style: preserve-3d; transition: transform 0.45s cubic-bezier(.2,.7,.2,1);
+  cursor: pointer; border: 0; padding: 0; background: none; font: inherit; color: inherit; text-align: inherit; display: block;
+}
+.fc-card.flipped { transform: rotateY(180deg); }
+.fc-face {
+  position: absolute; inset: 0;
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 34px 28px 30px; text-align: center; overflow: auto;
+}
+.fc-face::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--accent); border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+.fc-back { transform: rotateY(180deg); align-items: stretch; text-align: left; justify-content: flex-start; }
+.fc-tag { position: absolute; top: 16px; left: 18px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
+.fc-hint { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; font-size: 0.78rem; color: var(--faint); }
+.fc-known-badge { position: absolute; top: 14px; right: 16px; font-size: 0.72rem; font-weight: 800; color: var(--ok); background: var(--ok-soft); border-radius: 999px; padding: 3px 9px; }
+
+.fc-jp { font-family: var(--font-jp); font-weight: 700; font-size: clamp(2rem, 7vw, 3.4rem); line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; }
+.fc-kanji { font-family: var(--font-display); font-weight: 800; font-size: clamp(5rem, 22vw, 8.5rem); line-height: 1; }
+.fc-romaji { font-style: italic; color: var(--muted); font-size: 1.05rem; margin-top: 10px; }
+.fc-kana { font-family: var(--font-jp); color: var(--muted); font-size: 1.2rem; margin-top: 8px; }
+.fc-meaning-front { font-size: clamp(1.3rem, 4vw, 1.9rem); font-weight: 700; line-height: 1.35; }
+
+.fc-back-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px dashed var(--border); }
+.fc-back-head .fc-jp { font-size: clamp(1.6rem, 5vw, 2.2rem); }
+.fc-back-head .fc-romaji, .fc-back-head .fc-kana { margin-top: 0; }
+.fc-langs { display: grid; gap: 8px; }
+.fc-lang { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: baseline; font-size: 1.02rem; }
+.fc-lang b { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.05em; color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 2px 0; text-align: center; }
+.fc-note { margin-top: 12px; font-size: 0.88rem; color: var(--muted); background: var(--bg-2); border-radius: 10px; padding: 8px 10px; }
+.fc-src { margin-top: auto; padding-top: 14px; font-size: 0.82rem; }
+.fc-src a { font-weight: 600; }
+
+.fc-words { display: grid; gap: 10px; }
+.fc-word { border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; background: var(--surface-2); }
+.fc-word-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.fc-word-top .w { font-family: var(--font-jp); font-weight: 700; font-size: 1.25rem; }
+.fc-word-top .k { font-family: var(--font-jp); color: var(--muted); }
+.fc-word-top .r { font-style: italic; color: var(--muted); font-size: 0.88rem; }
+.fc-word .m { font-size: 0.9rem; margin-top: 4px; }
+.fc-word .m span { color: var(--muted); }
+
+.fc-actions { display: grid; grid-template-columns: auto 1fr 1fr auto; gap: 10px; margin: 18px 0 0; }
+.fc-actions .btn { padding: 12px 14px; }
+.fc-actions .fc-again { border-color: var(--bad); color: var(--bad); }
+.fc-actions .fc-again:hover { background: var(--bad-soft); }
+.fc-actions .fc-know { background: var(--ok); border-color: var(--ok); color: #fff; }
+:root[data-theme="dark"] .fc-actions .fc-know { color: #0d1f12; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fc-actions .fc-know { color: #0d1f12; } }
+.fc-actions .fc-know:hover { background: color-mix(in srgb, var(--ok) 88%, #000); }
+.fc-keys { text-align: center; color: var(--faint); font-size: 0.78rem; margin-top: 12px; }
+.fc-keys kbd, .qz-keys kbd {
+  font-family: var(--font-sans); font-size: 0.72rem; border: 1px solid var(--border-strong); border-bottom-width: 2px;
+  border-radius: 5px; padding: 0 5px; background: var(--surface); color: var(--muted);
+}
+.fc-empty { text-align: center; padding: 50px 20px; color: var(--muted); background: var(--surface); border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); }
+@media (max-width: 560px) {
+  .fc-card { min-height: 380px; }
+  .fc-face { padding: 30px 18px 34px; }
+  .fc-actions { grid-template-columns: 1fr 1fr; }
+  .fc-actions .fc-prev, .fc-actions .fc-next { order: 2; }
+}
+
+/* ---------- quiz: setup ---------- */
+
+.qz-setup { display: grid; gap: 16px; }
+.qz-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+.qz-panel h2 { margin: 0 0 4px; font-size: 1.05rem; font-family: var(--font-sans); }
+.qz-panel > p { margin: 0 0 12px; color: var(--muted); font-size: 0.88rem; }
+.qz-group { margin-top: 14px; }
+.qz-group-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.qz-group-head h3 { margin: 0; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.qz-group-head button { border: 0; background: none; color: var(--accent); font: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+.qz-banks { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+.qz-bank {
+  display: flex; gap: 10px; align-items: flex-start; cursor: pointer;
+  border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; background: var(--surface-2);
+}
+.qz-bank:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.qz-bank input { accent-color: var(--accent); margin-top: 4px; }
+.qz-bank .t { font-family: var(--font-jp); font-weight: 700; font-size: 0.92rem; line-height: 1.35; }
+.qz-bank .s { display: block; color: var(--muted); font-size: 0.78rem; }
+.qz-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.qz-start-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.qz-start-row .sum { color: var(--muted); font-size: 0.9rem; }
+
+/* ---------- quiz: question ---------- */
+
+.qz-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); padding: 24px; position: relative; overflow: hidden; }
+.qz-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--accent); }
+.qz-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font-size: 0.8rem; color: var(--muted); margin-bottom: 14px; }
+.qz-meta .unit { font-weight: 600; }
+.qz-q { font-family: var(--font-jp); font-size: clamp(1.15rem, 3.2vw, 1.5rem); font-weight: 600; line-height: 1.6; margin: 0; }
+.qz-qr { font-style: italic; color: var(--muted); font-size: 0.92rem; margin-top: 6px; }
+.qz-opts { display: grid; gap: 10px; margin-top: 20px; }
+.qz-opt {
+  display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: center; text-align: left;
+  border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text);
+  border-radius: 12px; padding: 12px 14px; font: inherit; cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+.qz-opt:hover:not([disabled]) { border-color: var(--accent); }
+.qz-opt .num { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: var(--bg-2); font-weight: 800; font-size: 0.85rem; color: var(--muted); }
+.qz-opt .t { font-family: var(--font-jp); font-size: 1.08rem; font-weight: 600; }
+.qz-opt .r { display: block; font-style: italic; color: var(--muted); font-size: 0.82rem; }
+.qz-opt .e { display: none; color: var(--muted); font-size: 0.84rem; }
+.qz-opt[disabled] { cursor: default; }
+.qz-opt.correct { border-color: var(--ok); background: var(--ok-soft); }
+.qz-opt.correct .num { background: var(--ok); color: #fff; }
+.qz-opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.qz-opt.wrong .num { background: var(--bad); color: #fff; }
+.qz-opt.revealed .e { display: block; }
+.qz-feedback { margin-top: 18px; border-radius: 12px; padding: 14px 16px; background: var(--bg-2); font-size: 0.94rem; }
+.qz-feedback .verdict { font-weight: 800; margin-bottom: 6px; }
+.qz-feedback .verdict.ok { color: var(--ok); }
+.qz-feedback .verdict.no { color: var(--bad); }
+.qz-feedback p { margin: 6px 0 0; }
+.qz-feedback .src { font-size: 0.84rem; }
+.qz-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+.qz-keys { color: var(--faint); font-size: 0.78rem; }
+
+/* ---------- quiz: results ---------- */
+
+.qz-result { text-align: center; padding: 10px 0 4px; }
+.qz-score { font-family: var(--font-display); font-weight: 800; font-size: clamp(3rem, 12vw, 5rem); line-height: 1; color: var(--accent); }
+.qz-result p { color: var(--muted); }
+.qz-result .qz-row { justify-content: center; margin-top: 14px; }
+.qz-review { margin-top: 24px; display: grid; gap: 10px; text-align: left; }
+.qz-review-item { border: 1px solid var(--border); border-left: 4px solid var(--bad); border-radius: 12px; padding: 12px 14px; background: var(--surface-2); }
+.qz-review-item .q { font-family: var(--font-jp); font-weight: 600; }
+.qz-review-item .a { margin-top: 6px; font-size: 0.9rem; }
+.qz-review-item .a b { color: var(--ok); font-family: var(--font-jp); }
+.qz-review-item .a s { color: var(--bad); font-family: var(--font-jp); }
+.qz-review-item .src { font-size: 0.8rem; margin-top: 4px; }
+.qz-u { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 5px; background: var(--accent-soft); border-radius: 4px; padding: 0 2px; }
+.qz-langs { display: grid; gap: 6px; margin-top: 8px; }
+.qz-lang { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: baseline; }
+.qz-lang b { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.05em; color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 2px 0; text-align: center; }

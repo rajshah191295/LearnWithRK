@@ -1,0 +1,167 @@
+/* How Human Behaviour Works — stage visuals for scenes.js. Every class is prefixed bh-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* hide/show for SVG shapes (the shared .hidden also scales, which misplaces SVG) */
+.bh-off { opacity: 0 !important; }
+.stage .bh-dim { opacity: .3; }
+.bh-zone .region-l { font-size: 12px; }
+.bh-zone { transition: border-color var(--t), background-color var(--t), opacity var(--t); }
+.bh-zone.bh-focus { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, transparent); }
+
+.bh-txt { font: 500 12.5px/1.3 var(--sans); color: var(--c, var(--muted)); white-space: nowrap; }
+.bh-txt b { color: var(--text); }
+.bh-txt.bh-c { text-align: center; }
+.bh-txt.bh-strong { font-weight: 700; }
+.bh-cap { font: 12px/1.3 var(--sans); color: var(--muted); margin-top: 6px; white-space: nowrap; }
+
+/* ---------- people, bubbles, emoji objects ---------- */
+.bh-p svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.bh-p svg * { fill: var(--c, var(--gray)); transition: fill var(--t); }
+.bh-lie svg { transform: rotate(90deg); }
+.bh-bub {
+  position: absolute; box-sizing: border-box; text-align: center; z-index: 3;
+  font: 700 12.5px/1 var(--sans); padding: 5px 6px; border-radius: 9px; white-space: nowrap; color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+}
+.bh-bub::after {
+  content: ""; position: absolute; left: 50%; bottom: -5px; width: 8px; height: 8px; margin-left: -4px; transform: rotate(45deg);
+  background: inherit; border-right: inherit; border-bottom: inherit;
+}
+.bh-emo { display: flex; align-items: center; justify-content: center; line-height: 1; }
+.bh-letter {
+  font: 700 13px/1 var(--sans); padding: 9px 10px; border-radius: 8px; text-align: center; white-space: nowrap; z-index: 4;
+  background: var(--red); color: var(--badge-ink); box-shadow: 0 10px 22px -10px var(--red);
+}
+.bh-tip {
+  box-sizing: border-box; font: 600 12.5px/1 var(--sans); padding: 7px 10px; border-radius: 999px; white-space: nowrap; text-align: center;
+  color: var(--green); background: color-mix(in srgb, var(--green) 14%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--green) 60%, transparent);
+}
+.bh-keep {
+  font: 700 12px/1 var(--sans); padding: 6px 8px; border-radius: 999px; text-align: center; white-space: nowrap; z-index: 4;
+  background: var(--green); color: var(--badge-ink);
+}
+
+/* shared meters / bars */
+.bh-meter { display: grid; grid-template-columns: 76px 1fr 44px; align-items: center; gap: 8px; font: 12px/1 var(--mono); margin-top: 8px; }
+.bh-meter > i { font-style: normal; color: var(--muted); }
+.bh-meter > b { text-align: right; }
+.bh-track { display: block; height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.bh-track i { display: block; height: 100%; border-radius: 5px; background: var(--c, var(--accent)); transition: width calc(.8s / var(--spd)) ease; }
+.bh-axis { fill: none; stroke: var(--line-strong); stroke-width: 2; stroke-linecap: round; }
+.stage .bh-bar {
+  box-sizing: border-box; border-radius: 4px 4px 0 0;
+  background: color-mix(in srgb, var(--c, var(--blue)) 65%, var(--card)); border: 1.5px solid var(--c, var(--blue)); border-bottom: 0;
+  transition: top calc(.8s / var(--spd)) ease, height calc(.8s / var(--spd)) ease, opacity var(--t), transform var(--t);
+}
+.bh-key { display: inline-block; width: 11px; height: 11px; border-radius: 3px; vertical-align: -1px; margin: 0 5px 0 10px; background: var(--c, var(--blue)); }
+.bh-key:first-child { margin-left: 0; }
+
+/* ---------- Maslow ---------- */
+.bh-lay { fill: var(--surface-2); stroke: var(--stage); stroke-width: 4; stroke-linejoin: round; transition: fill var(--t), opacity var(--t); }
+.bh-lay.bh-on { fill: color-mix(in srgb, var(--c, var(--gray)) 30%, var(--card)); }
+.bh-lay.bh-alert { fill: color-mix(in srgb, var(--red) 50%, var(--card)); }
+.bh-lay.bh-glow { fill: color-mix(in srgb, var(--c, var(--gray)) 48%, var(--card)); }
+.bh-lab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-align: center; color: var(--muted); opacity: .6; }
+.bh-lab b { font: 700 13px/1.15 var(--sans); white-space: nowrap; }
+.bh-lab small { font: 500 12px/1.15 var(--mono); white-space: nowrap; }
+.stage .bh-lab.bh-on { opacity: 1; color: var(--text); }
+.stage .bh-lab.bh-on.bh-dim { opacity: .3; }
+.bh-kv { margin-top: 6px; padding: 6px 8px; border-radius: 7px; background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent); }
+.bh-kv i { display: block; font: 12px/1.2 var(--mono); font-style: normal; color: var(--muted); }
+.bh-kv b { display: block; font: 600 13.5px/1.3 var(--sans); color: var(--text); white-space: nowrap; margin-top: 2px; }
+.bh-mini { display: block; overflow: visible; margin-top: 4px; }
+.bh-hump { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, transparent); stroke: var(--c, var(--gray)); stroke-width: 2.2; transition: opacity var(--t); }
+
+/* ---------- habit loop ---------- */
+.bh-node {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  box-sizing: border-box; border-radius: 12px; padding: 4px 6px; text-align: center; z-index: 2;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .45);
+}
+.bh-node b { font: 700 13.5px/1.1 var(--sans); color: var(--text); white-space: nowrap; }
+.bh-node small { font: 600 12px/1.1 var(--sans); color: var(--c, var(--muted)); white-space: nowrap; }
+.bh-node.gray small { color: var(--muted); }
+.wire.bh-ring { stroke: var(--line-strong); stroke-width: 3; transition: stroke-dashoffset calc(1.2s / var(--spd)) ease, opacity var(--t), stroke-width var(--t), stroke var(--t); }
+.wire.bh-ring.bh-w2 { stroke-width: 7; stroke: color-mix(in srgb, var(--accent) 55%, var(--line-strong)); }
+.wire.bh-ring.bh-w3 { stroke-width: 13; stroke: var(--accent); }
+.bh-chev { fill: none; stroke: var(--text); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: .75; transition: opacity var(--t); }
+.stage .bh-tok {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; z-index: 5;
+  font-size: 17px; line-height: 1; border-radius: 999px;
+  background: color-mix(in srgb, var(--c, var(--blue)) 20%, var(--card)); border: 2px solid var(--c, var(--blue));
+  offset-rotate: 0deg;
+  transition: offset-distance calc(.7s / var(--spd)) cubic-bezier(.45, .05, .35, 1), opacity var(--t), transform var(--t);
+}
+.bh-big { font: 800 26px/1 var(--mono); text-align: center; color: var(--text); }
+.bh-big small { display: block; font: 600 12px/1.3 var(--sans); color: var(--muted); margin-top: 3px; }
+
+/* ---------- cognitive biases ---------- */
+.bh-news {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; z-index: 4;
+  font: 800 15px/1 var(--sans); border-radius: 7px; color: var(--c, var(--gray));
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); border: 1.5px solid var(--c, var(--gray));
+}
+.stage .bh-news.bh-rej { opacity: .4; }
+.bh-funnel { fill: color-mix(in srgb, var(--purple) 10%, transparent); stroke: var(--purple); stroke-width: 2.2; stroke-linejoin: round; transition: opacity var(--t); }
+.bh-pin { box-sizing: border-box; border-radius: 50%; z-index: 3; background: var(--c, var(--gray)); border: 2px solid var(--card); box-shadow: 0 0 0 1.5px var(--c, var(--gray)); }
+.bh-head { font: 800 12.5px/1 var(--sans); letter-spacing: .04em; padding: 5px 0; text-align: center; border-radius: 5px; background: var(--red); color: var(--badge-ink); white-space: nowrap; }
+.bh-quiet {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; box-sizing: border-box; border-radius: 8px;
+  border: 1.5px dashed var(--line-strong); background: var(--card);
+}
+.bh-quiet b { font: 700 12.5px/1 var(--sans); white-space: nowrap; }
+.bh-quiet small { font: 12px/1 var(--sans); color: var(--muted); white-space: nowrap; }
+
+/* ---------- two systems ---------- */
+.bh-sub { font: 12px/1.3 var(--mono); color: var(--muted); white-space: nowrap; }
+.bh-q p { margin: 3px 0 0; font: 14px/1.35 var(--sans); white-space: nowrap; }
+.bh-ans {
+  box-sizing: border-box; font: 600 14px/1 var(--mono); padding: 9px 12px; border-radius: 10px; text-align: center; white-space: nowrap;
+  border: 2px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card)); color: var(--text);
+}
+.bh-ans b { color: var(--c, var(--text)); }
+.bh-wk { font: 13.5px/1 var(--mono); padding: 6px 8px; margin-top: 5px; border-radius: 6px; background: var(--surface-2); white-space: nowrap; }
+.bh-wk.bh-bad { color: var(--red); font-weight: 700; }
+.bh-wk.bh-good { color: var(--green); font-weight: 700; background: color-mix(in srgb, var(--green) 14%, var(--surface-2)); }
+
+/* ---------- conditioning ---------- */
+.wire.bh-cw { stroke: var(--muted); stroke-width: 2.4; }
+.bh-resp {
+  box-sizing: border-box; font: 600 12.5px/1 var(--sans); padding: 8px 10px; border-radius: 999px; text-align: center; white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+}
+.bh-lever {
+  box-sizing: border-box; font: 600 12.5px/1 var(--sans); padding: 8px 10px; border-radius: 8px; white-space: nowrap;
+  border: 2px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.bh-lever b { color: var(--c, var(--text)); }
+.bh-dot {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 50%;
+  font: 700 12px/1 var(--sans); color: transparent; background: var(--surface-2); border: 1.5px solid var(--line-strong);
+  transition: background-color var(--t), border-color var(--t), color var(--t);
+}
+.bh-dot.bh-lit { background: color-mix(in srgb, var(--c, var(--gray)) 28%, var(--card)); border-color: var(--c, var(--gray)); }
+.bh-dot.bh-lit.bh-win { color: var(--badge-ink); background: var(--amber); border-color: var(--amber); }
+.bh-line { font: 13px/1.3 var(--sans); margin-top: 7px; white-space: nowrap; }
+
+/* ---------- social influence ---------- */
+.bh-paper { box-sizing: border-box; background: var(--card); border: 1.5px solid var(--line-strong); border-radius: 10px; }
+.bh-paper svg { display: block; }
+.bh-paper text { fill: var(--muted); font: 600 12px var(--sans); }
+.bh-paper .bh-ln { fill: none; stroke: var(--text); stroke-width: 4; stroke-linecap: round; transition: stroke var(--t); }
+.bh-paper .bh-ln.bh-ok { stroke: var(--green); }
+.bh-paper .bh-sep { fill: none; stroke: var(--line-strong); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.bh-shop {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box;
+  border-radius: 8px 8px 4px 4px; border: 2px solid var(--c, var(--gray)); border-top-width: 7px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.bh-shop b { font: 700 13px/1 var(--sans); white-space: nowrap; }
+.bh-shop small { font: 12px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.bh-hrow { display: grid; grid-template-columns: 70px 1fr 38px; align-items: center; gap: 8px; font: 12.5px/1 var(--mono); }
+.bh-hrow > b { text-align: right; color: var(--c, var(--text)); }
+.packet.bh-dotp { padding: 0; width: 10px; height: 10px; background: var(--purple); }

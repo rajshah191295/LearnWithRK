@@ -1,0 +1,125 @@
+/* How Human Behaviour Works — stage visuals for advanced.js. Every class is prefixed xbh-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* hide/show for SVG shapes (the shared .hidden also scales, which misplaces SVG) */
+.xbh-off { opacity: 0 !important; }
+
+/* generic box: bold title + status line */
+.xbh-box {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  box-sizing: border-box; border-radius: 12px; padding: 4px 6px; text-align: center; z-index: 2;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .45);
+}
+.xbh-box b { font: 700 14px/1.1 var(--sans); color: var(--text); white-space: nowrap; }
+.xbh-box small { font: 600 12px/1.1 var(--sans); color: var(--c, var(--muted)); white-space: nowrap; }
+.xbh-box.gray small { color: var(--muted); }
+
+/* wire variants */
+.wire.xbh-hot { stroke: var(--red); stroke-width: 2.8; }
+.wire.xbh-cool { stroke: var(--blue); stroke-width: 2.4; }
+.wire.xbh-hot.xbh-ok { stroke: var(--green); }
+.wire.xbh-c0 { stroke: var(--blue); stroke-width: 2.4; }
+.wire.xbh-c1 { stroke: var(--green); stroke-width: 2.4; }
+.wire.xbh-c2 { stroke: var(--purple); stroke-width: 2.4; }
+
+/* wire labels */
+.xbh-wl { font: 500 12px/1.25 var(--sans); color: var(--muted); white-space: nowrap; }
+.xbh-wl b { color: var(--c, var(--text)); font-weight: 700; }
+.xbh-wl.red { text-align: right; }
+
+/* key / value rows + meters */
+.xbh-kv {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  font: 12.5px/1.2 var(--mono); padding: 4px 7px; margin-top: 4px; border-radius: 6px; white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent);
+  transition: background-color var(--t);
+}
+.xbh-kv > i { font-style: normal; color: var(--muted); }
+.xbh-kv b { font-weight: 700; color: var(--c, var(--text)); }
+.xbh-meter { display: block; flex: 1; min-width: 50px; height: 10px; border-radius: 5px; background: color-mix(in srgb, var(--line-strong) 35%, transparent); overflow: hidden; }
+.xbh-meter > i { display: block; height: 100%; border-radius: 5px; background: var(--c, var(--accent)); transition: width var(--t); }
+.xbh-sub { font: 500 12px/1.3 var(--sans); color: var(--muted); margin: -2px 0 4px; }
+
+/* emotions: the stimulus */
+.xbh-stim { display: block; margin: 2px auto 0; overflow: visible; }
+.xbh-stick { fill: none; stroke: #8a6a45; stroke-width: 7; stroke-linecap: round; transition: stroke var(--t), stroke-width var(--t); }
+.xbh-stick.xbh-snake { stroke: var(--red); stroke-width: 9; }
+.xbh-twig { fill: none; stroke: #8a6a45; stroke-width: 4; stroke-linecap: round; transition: opacity var(--t); }
+.xbh-what {
+  margin-top: 6px; text-align: center; font: 700 14px/1 var(--sans); padding: 7px 0; border-radius: 8px;
+  color: var(--c, var(--muted)); background: color-mix(in srgb, var(--c, var(--gray)) 12%, transparent);
+  transition: color var(--t), background-color var(--t);
+}
+
+/* motivation: dials, tank */
+.xbh-dialcard {
+  display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; padding: 8px 10px 8px 14px; border-radius: 14px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .45);
+}
+.xbh-dt b { display: block; font: 700 15px/1.2 var(--sans); color: var(--c, var(--text)); }
+.xbh-dt small { display: block; margin-top: 4px; font: 500 12.5px/1.2 var(--sans); color: var(--muted); white-space: nowrap; }
+.xbh-dial { overflow: visible; }
+.xbh-arc { fill: none; stroke: color-mix(in srgb, var(--c, var(--gray)) 35%, transparent); stroke-width: 7; stroke-linecap: round; }
+.xbh-needle { stroke: var(--c, var(--text)); stroke-width: 3.5; stroke-linecap: round; transform-box: view-box; transform-origin: 36px 38px; transition: transform var(--t); }
+.xbh-hub { fill: var(--c, var(--text)); }
+.xbh-th { font: 700 14px/1.2 var(--sans); color: var(--c, var(--text)); text-align: center; }
+.xbh-vtank {
+  position: relative; margin: 8px auto 0; width: 54px; height: 104px; border-radius: 10px; overflow: hidden;
+  border: 2px solid color-mix(in srgb, var(--c, var(--purple)) 55%, transparent); background: var(--surface-2);
+}
+.xbh-vtank > i { position: absolute; left: 0; right: 0; bottom: 0; background: color-mix(in srgb, var(--c, var(--purple)) 75%, var(--card)); transition: height var(--t); }
+.xbh-st { margin-top: 8px; text-align: center; font: 700 13px/1 var(--mono); color: var(--c, var(--text)); }
+.xbh-pill {
+  font: 600 12.5px/1 var(--sans); text-align: center; padding: 8px 0; border-radius: 999px; white-space: nowrap; z-index: 2;
+  color: var(--c, var(--amber)); border: 1.5px solid var(--c, var(--amber));
+  background: color-mix(in srgb, var(--c, var(--amber)) 12%, var(--card));
+}
+.packet.xbh-pk0 { background: var(--blue); color: var(--badge-ink); }
+.packet.xbh-pk1 { background: var(--green); color: var(--badge-ink); }
+.packet.xbh-pk2 { background: var(--purple); color: var(--badge-ink); }
+
+/* bars with label + value */
+.xbh-bar { display: grid; grid-template-columns: 104px 1fr 44px; gap: 8px; align-items: center; font: 12.5px/1 var(--sans); margin-top: 8px; transition: opacity var(--t), transform var(--t); }
+.xbh-bar > i { font-style: normal; color: var(--muted); white-space: nowrap; }
+.xbh-bar > b { text-align: right; font: 700 12.5px/1 var(--mono); color: var(--c, var(--text)); }
+.xbh-note {
+  box-sizing: border-box; font: 12.5px/1.2 var(--sans); padding: 8px 10px; border-radius: 9px; white-space: nowrap;
+  border-left: 4px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 11%, var(--card));
+}
+.xbh-note b { color: var(--c, var(--text)); margin-right: 4px; }
+.xbh-apply { display: flex; align-items: center; gap: 8px; }
+.xbh-apply > i { width: 70px; font: 600 12.5px/1 var(--sans); font-style: normal; color: var(--muted); }
+.xbh-apply .chip { font-family: var(--sans); font-size: 12.5px; }
+
+/* loss aversion: plot */
+.xbh-plotbg { fill: color-mix(in srgb, var(--surface-2) 55%, transparent); stroke: var(--line-strong); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.wire.xbh-axis { stroke: var(--line-strong); stroke-width: 2; }
+.wire.xbh-curve { stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; transition: stroke-dashoffset calc(1.2s / var(--spd)) ease, opacity calc(.25s / var(--spd)); }
+.wire.xbh-cg { stroke: var(--green); }
+.wire.xbh-cl { stroke: var(--red); }
+.wire.xbh-mag { stroke-width: 6; stroke-opacity: .35; }
+.xbh-tick { font: 600 12px/1.2 var(--sans); color: var(--muted); white-space: nowrap; }
+.xbh-pt { box-sizing: border-box; border-radius: 50%; z-index: 3; background: var(--c, var(--gray)); border: 2px solid var(--card); box-shadow: 0 0 0 1.5px var(--c, var(--gray)); }
+.xbh-val {
+  font: 600 12.5px/1 var(--sans); text-align: center; padding: 6px 0; border-radius: 7px; white-space: nowrap; z-index: 3;
+  color: var(--text); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.xbh-val b { color: var(--c, var(--text)); font-family: var(--mono); }
+.xbh-fr { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.xbh-fc {
+  display: flex; flex-direction: column; gap: 7px; padding: 9px 10px; border-radius: 9px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+}
+.xbh-fc b { font: 700 14px/1.1 var(--sans); color: var(--c, var(--text)); white-space: nowrap; }
+.xbh-fc small { font: 600 12px/1.1 var(--sans); color: var(--muted); white-space: nowrap; }
+.xbh-fc .xbh-meter { flex: none; }
+
+/* compact card (the coin-flip bet sits inside one plot quadrant) */
+.card.xbh-mini { padding: 7px 9px; }
+.card.xbh-mini .hd { font-size: 12.5px; line-height: 1.1; margin-bottom: 2px; }
+.card.xbh-mini .xbh-kv { margin-top: 3px; padding: 3px 7px; }

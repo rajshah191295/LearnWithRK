@@ -1,0 +1,53 @@
+/* Git track — commit-graph visuals. Uses only shared tokens, so light & dark themes both work. */
+
+/* commit: a circle with a short hash */
+.stage .cm {
+  display: grid; place-items: center; border-radius: 50%; z-index: 2;
+  font: 700 11.5px/1 var(--mono); letter-spacing: -.02em; color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+  border: 2.5px solid var(--c, var(--gray));
+  box-shadow: 0 6px 14px -8px color-mix(in srgb, var(--c, var(--gray)) 80%, transparent);
+}
+.stage .cm.ghost { border-style: dashed; opacity: .38; box-shadow: none; }
+.stage .cm.lift { transform: translateY(-7px); }
+
+/* branch label: a pill pointing at its commit (down by default, .up when it sits below) */
+.br {
+  font: 700 12px/1 var(--mono); text-align: center; padding: 6px 0; border-radius: 999px; z-index: 3;
+  background: var(--c, var(--blue)); color: var(--badge-ink);
+  box-shadow: 0 6px 14px -8px var(--c, var(--blue));
+}
+.br::after {
+  content: ""; position: absolute; left: 50%; top: 100%; margin-left: -5px;
+  border-style: solid; border-width: 5px 5px 0; border-color: var(--c, var(--blue)) transparent transparent;
+}
+.br.up::after { top: auto; bottom: 100%; border-width: 0 5px 5px; border-color: transparent transparent var(--c, var(--blue)); }
+
+/* HEAD: "you are here" — points right at a branch label (or down with .dn) */
+.headmk {
+  font: 700 12px/1 var(--mono); letter-spacing: .05em; text-align: center; padding: 6px 0; border-radius: 6px; z-index: 4;
+  background: var(--text); color: var(--card);
+}
+.headmk::after {
+  content: ""; position: absolute; left: 100%; top: 50%; margin-top: -5px;
+  border-style: solid; border-width: 5px 0 5px 6px; border-color: transparent transparent transparent var(--text);
+}
+.headmk.dn::after { left: 50%; top: 100%; margin: 0 0 0 -5px; border-width: 6px 5px 0; border-color: var(--text) transparent transparent; }
+
+/* parent links between commits */
+.wire.edge { stroke: color-mix(in srgb, var(--c, var(--gray)) 75%, transparent); stroke-width: 3; stroke-linecap: round; }
+.wire.edge.ghost { stroke-dasharray: .03 .03; opacity: .4; }
+.wire.undo { stroke: var(--green); stroke-width: 2; }
+
+/* files in the working directory / staging area */
+.file {
+  display: flex; align-items: center; gap: 8px;
+  font: 600 13px/1 var(--mono); padding: 9px 12px; border-radius: 10px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.file::before { content: ""; width: 10px; height: 12px; border-radius: 2px; background: color-mix(in srgb, var(--c, var(--gray)) 45%, transparent); }
+.file .fst { margin-left: auto; font-weight: 700; color: var(--c, var(--gray)); }
+
+.ann { font: 600 12px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.ann b { color: var(--c, var(--text)); }

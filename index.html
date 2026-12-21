@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learn with RK · Free study sites</title>
+  <meta name="description" content="Free study sites by RK: animated programming and AI lessons, AWS AI Business Strategist exam prep, and JLPT N1–N5 Japanese.">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('lwrk-theme');
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="hub.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./"><span class="mark">RK</span>Learn with RK</a>
+    <button class="theme" id="theme" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">◐</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Learn by doing, for free.</h1>
+      <p>Three study sites in one place. Pick a course to start. Your progress is saved in this browser.</p>
+    </section>
+
+    <section class="courses">
+      <a class="course c-live" href="live/">
+        <div class="badge">Programming · AI · Cloud</div>
+        <h2>Live Learning</h2>
+        <p>Watch each concept run as a looping animation, synced line by line with real code. You can pause, step through and change the speed.</p>
+        <ul class="facts">
+          <li><b>24</b> tracks</li>
+          <li><b>237</b> live lessons</li>
+          <li><b>7</b> code languages</li>
+        </ul>
+        <p class="topics">OOP · Data structures · Algorithms · SQL · Git · Neural networks · LLMs · Computer vision · NLP · MLOps · Cloud · DevOps · Security</p>
+        <span class="go">Start watching →</span>
+      </a>
+
+      <a class="course c-aib" href="aws-aib/">
+        <div class="badge">AWS certification</div>
+        <h2>AI Business Strategist (AIB-C01)</h2>
+        <p>Exam prep mapped to the official exam guide: lessons for every skill, domain quizzes, timed practice exams, flashcards and a reference sheet.</p>
+        <ul class="facts">
+          <li><b>58</b> lessons</li>
+          <li><b>160</b> quiz questions</li>
+          <li><b>5</b> full practice exams</li>
+        </ul>
+        <p class="topics">Roadmap · Weak-skill tracking · Export and import progress</p>
+        <span class="go">Start studying →</span>
+      </a>
+
+      <a class="course c-jp" href="japanese/">
+        <div class="badge">Japanese · JLPT</div>
+        <h2>Learn Japanese with Raj</h2>
+        <p>JLPT study pages for N5 to N1: vocabulary, kanji, grammar, reading and listening, explained in English, Hindi and Gujarati, with romaji under each line.</p>
+        <ul class="facts">
+          <li><b>5</b> levels</li>
+          <li><b>3,600+</b> study pages</li>
+          <li><b>3</b> explanation languages</li>
+        </ul>
+        <p class="topics">Day-by-day courses · Flashcards · Practice quiz · Mock tests</p>
+        <span class="go">Start learning →</span>
+      </a>
+    </section>
+  </main>
+
+  <footer>Learn with RK · Free to use · Hosted on GitHub Pages</footer>
+
+  <script>
+    document.getElementById('theme').addEventListener('click', function () {
+      var root = document.documentElement;
+      var cur = root.getAttribute('data-theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      var next = cur === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('lwrk-theme', next); } catch (e) {}
+    });
+  </script>
+</body>
+</html>

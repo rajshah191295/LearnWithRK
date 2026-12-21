@@ -1,0 +1,176 @@
+/* Cloud track — stage visuals for scenes.js. Every class is prefixed cl-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* hide/show without the shared .hidden scale (safe for SVG and inline parts) */
+.cl-off { opacity: 0 !important; }
+
+/* generic stage box: bold title + status line */
+.cl-box {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  box-sizing: border-box; border-radius: 12px; padding: 4px 6px; text-align: center; z-index: 2;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .45);
+}
+.cl-box b { font: 700 13px/1.1 var(--sans); color: var(--text); white-space: nowrap; }
+.cl-box small { font: 600 12px/1.15 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; }
+.cl-box.gray small { color: var(--muted); }
+.cl-box.cl-alt { border-style: dashed; opacity: .75; }
+
+.cl-note { font: 600 12px/1.2 var(--mono); color: var(--muted); text-align: center; white-space: nowrap; }
+.cl-tick { font: 500 12px/1.2 var(--mono); color: var(--muted); text-align: center; white-space: nowrap; }
+.cl-tick.cl-left { text-align: left; }
+.cl-meta { font: 500 12px/1.35 var(--mono); color: var(--muted); white-space: nowrap; margin-top: 6px; }
+.cl-big { font: 800 28px/1.1 var(--mono); color: var(--c, var(--text)); }
+.cl-key { display: inline-block; width: 11px; height: 11px; border-radius: 3px; vertical-align: -1px; margin: 0 4px 0 8px; background: var(--c, var(--gray)); }
+.cl-key:first-child { margin-left: 0; }
+.cl-x {
+  font: 700 12px/1 var(--mono); padding: 6px 0; border-radius: 7px; text-align: center; white-space: nowrap; z-index: 6;
+  background: var(--red); color: var(--badge-ink); box-shadow: 0 8px 18px -8px var(--red);
+}
+.cl-status {
+  font: 600 13px/1 var(--mono); padding: 8px 0; border-radius: 999px; text-align: center; white-space: nowrap;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card)); color: var(--text);
+}
+.cl-status b { color: var(--c, var(--text)); }
+.cl-client {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; border-radius: 10px;
+  font: 600 13px/1 var(--mono); color: var(--text); border: 1.5px solid var(--line-strong); background: var(--card);
+}
+.cl-client small { font: 500 12px/1 var(--mono); color: var(--muted); }
+.cl-track { display: block; height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.cl-track i { display: block; height: 100%; border-radius: 5px; background: var(--c, var(--accent)); transition: width calc(.9s / var(--spd)) ease, background-color var(--t); }
+
+/* flow wires */
+.wire.cl-wflow { stroke-width: 2.4; }
+.wire.cl-wnat { stroke: var(--purple); stroke-dasharray: none; }
+.wire.cl-walt { stroke-dasharray: 4 4; }
+.wire.drawn.cl-wdead { opacity: .18; }
+.packet.cl-dot { padding: 0; width: 10px; height: 10px; background: var(--c, var(--accent)); }
+
+/* ---------- service models ---------- */
+.cl-layer {
+  display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; padding: 0 12px; border-radius: 8px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+}
+.cl-layer b { font: 700 13px/1 var(--sans); color: var(--text); }
+.cl-who { font: 600 12px/1 var(--mono); color: var(--c, var(--muted)); }
+.cl-bound { height: 0; border-top: 3px dashed var(--text); z-index: 4; }
+.cl-bound span { position: absolute; right: 0; font: 700 12px/1 var(--mono); white-space: nowrap; transition: opacity var(--t); }
+.cl-bu { top: -19px; color: var(--blue); }
+.cl-bp { top: 6px; color: var(--green); }
+.cl-mcol { box-sizing: border-box; padding: 6px 8px 6px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--card); text-align: center; }
+.cl-mcol.cl-cur { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
+.cl-mhd { font: 700 13px/1.2 var(--mono); color: var(--text); margin-bottom: 6px; }
+.cl-cells { display: flex; flex-direction: column; gap: 3px; }
+.cl-cells i { display: block; height: 16px; border-radius: 4px; }
+.cl-cells i.cl-you { background: color-mix(in srgb, var(--blue) 55%, var(--card)); }
+.cl-cells i.cl-prov { background: color-mix(in srgb, var(--green) 45%, var(--card)); }
+.cl-mct { font: 600 12px/1.2 var(--mono); color: var(--muted); margin-top: 6px; white-space: nowrap; }
+.cl-exb { font: 500 13.5px/1.5 var(--sans); color: var(--text); }
+
+/* ---------- regions & zones ---------- */
+.cl-az {
+  box-sizing: border-box; padding: 26px 8px 8px; border-radius: 12px; text-align: center;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.cl-azh { position: absolute; left: 0; right: 0; top: 7px; font: 700 12.5px/1 var(--mono); color: var(--c, var(--text)); }
+.cl-az small { display: block; font: 500 12px/1.3 var(--sans); color: var(--muted); }
+.cl-inst { z-index: 3; }
+.cl-lbs {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 9px; z-index: 2;
+  font: 700 12.5px/1 var(--mono); color: var(--text); border: 2px solid var(--line-strong); background: var(--card);
+}
+.cl-mz {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 8px;
+  font: 700 12.5px/1 var(--mono); color: var(--c, var(--text));
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.region.cl-hot { border-color: var(--green); border-style: solid; }
+.cl-lr { display: grid; grid-template-columns: 76px 106px 1fr 54px; gap: 8px; align-items: center; font: 12.5px/1 var(--mono); padding: 8px 6px; margin-top: 5px; border-radius: 7px; background: var(--surface-2); }
+.cl-lr > span:first-child { font-weight: 700; }
+.cl-lr b { text-align: right; color: var(--c, var(--text)); }
+
+/* ---------- load balancing ---------- */
+.cl-lb {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 12px; z-index: 2;
+  font: 700 13px/1.25 var(--mono); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--gray) 60%, transparent); background: color-mix(in srgb, var(--gray) 12%, var(--card));
+}
+.cl-lb small { font: 500 12px/1.4 var(--mono); color: var(--muted); }
+.cl-users small { font-size: 12px; }
+.cl-ic {
+  box-sizing: border-box; padding: 9px 12px; border-radius: 11px; z-index: 2;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.cl-ih { display: flex; align-items: center; justify-content: space-between; }
+.cl-ih b { font: 700 13px/1 var(--sans); color: var(--text); }
+.cl-hc { font: 700 12px/1 var(--mono); padding: 4px 8px; border-radius: 999px; color: var(--c, var(--muted)); background: color-mix(in srgb, var(--c, var(--gray)) 16%, transparent); }
+.cl-cpu { display: grid; grid-template-columns: 32px 1fr 38px; align-items: center; gap: 6px; font: 12px/1 var(--mono); margin-top: 9px; }
+.cl-cpu > i { font-style: normal; color: var(--muted); }
+.cl-cpu b { text-align: right; }
+.cl-ph {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 11px;
+  border: 2px dashed var(--line-strong); font: 500 12px/1 var(--mono); color: var(--muted);
+}
+.cl-kpis { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.cl-kpi { padding: 6px 4px; border-radius: 7px; text-align: center; background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--surface-2)); }
+.cl-kpi i { display: block; font: 12px/1.2 var(--mono); font-style: normal; color: var(--muted); }
+.cl-kpi b { display: block; font: 800 18px/1.3 var(--mono); color: var(--c, var(--text)); }
+.cl-gauge { position: relative; height: 12px; border-radius: 6px; background: var(--surface-2); margin: 6px 0 4px; }
+.cl-gauge > i { display: block; height: 100%; border-radius: 6px; background: var(--c, var(--accent)); transition: width calc(.9s / var(--spd)) ease, background-color var(--t); }
+.cl-gauge em { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1px; border-radius: 2px; background: var(--text); }
+
+/* ---------- storage ---------- */
+.cl-req {
+  box-sizing: border-box; padding: 7px 10px; border-radius: 9px; font: 500 12px/1.45 var(--mono); color: var(--text); white-space: nowrap;
+  border: 1.5px solid var(--line-strong); background: var(--card);
+}
+.cl-okt { color: var(--green); font-weight: 700; }
+.cl-blocks { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; }
+.cl-blocks i { display: block; height: 16px; border-radius: 3px; background: var(--surface-2); border: 1.5px solid var(--line-strong); transition: background-color var(--t), border-color var(--t); }
+.cl-blocks.cl-fmt i { background: color-mix(in srgb, var(--blue) 35%, var(--card)); border-color: var(--blue); }
+.cl-use {
+  box-sizing: border-box; padding: 7px 0; border-radius: 999px; text-align: center; white-space: nowrap;
+  font: 600 12px/1.1 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+}
+.chip.cl-off { transition: opacity var(--t); }
+
+/* ---------- serverless ---------- */
+.cl-file {
+  font: 700 12px/1 var(--mono); padding: 7px 0; border-radius: 6px; text-align: center; z-index: 5;
+  color: var(--amber); border: 1.5px solid var(--amber); background: color-mix(in srgb, var(--amber) 14%, var(--card));
+}
+.cl-tl { display: grid; grid-template-columns: 40px 1fr 56px; gap: 8px; align-items: center; font: 12px/1 var(--mono); margin-top: 8px; }
+.cl-tl > span:first-child { color: var(--muted); }
+.cl-tl b { text-align: right; }
+.cl-bar { display: flex; height: 14px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.cl-bar i { display: block; height: 100%; background: var(--c, var(--gray)); transition: width calc(.9s / var(--spd)) ease; }
+.cl-cr { display: flex; justify-content: space-between; gap: 8px; font: 12px/1 var(--mono); padding: 7px 8px; margin-top: 4px; border-radius: 6px; background: var(--surface-2); white-space: nowrap; }
+.cl-cr b { color: var(--text); }
+.cl-cr.cl-tot { background: color-mix(in srgb, var(--green) 16%, transparent); font-weight: 700; font-size: 13px; }
+.cl-cr.cl-tot b { color: var(--green); }
+
+/* ---------- vpc ---------- */
+.region.cl-pub { border-color: color-mix(in srgb, var(--green) 60%, transparent); background: color-mix(in srgb, var(--green) 6%, transparent); }
+.region.cl-prv { border-color: color-mix(in srgb, var(--blue) 60%, transparent); background: color-mix(in srgb, var(--blue) 6%, transparent); }
+.cl-sgring { box-sizing: border-box; border-radius: 14px; border: 2px dashed var(--amber); z-index: 1; }
+.cl-sgring.cl-deny { border-color: var(--red); border-style: solid; }
+.cl-sgt {
+  position: absolute; right: 8px; top: -10px; font: 700 12px/1 var(--mono); padding: 3px 6px; border-radius: 5px;
+  color: var(--amber); background: var(--stage); border: 1.5px solid var(--amber);
+}
+.cl-sgring.cl-deny .cl-sgt { color: var(--red); border-color: var(--red); }
+.cl-rt { display: flex; justify-content: space-between; gap: 8px; font: 12px/1 var(--mono); padding: 7px 8px; margin-top: 5px; border-radius: 6px; background: var(--surface-2); white-space: nowrap; transition: opacity var(--t), background-color var(--t); }
+.cl-rt b { color: var(--c, var(--text)); }
+.cl-rt.cl-yes b { color: var(--green); }
+.cl-rt.cl-no b { color: var(--red); }
+.cl-rt.cl-hit { background: color-mix(in srgb, var(--red) 18%, transparent); }
+.region.cl-lbot .region-l { top: auto; bottom: 8px; }

@@ -1,0 +1,155 @@
+/* Managing Teams track — stage visuals for advanced.js. Every class is prefixed xtm-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* hide/show for SVG shapes (the shared .hidden also scales, which misplaces SVG) */
+.xtm-off { opacity: 0 !important; }
+
+/* ---------- shared bits ---------- */
+.xtm-kv {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  font: 12.5px/1.2 var(--mono); padding: 4px 7px; margin-top: 4px; border-radius: 6px; white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent);
+  transition: background-color var(--t);
+}
+.xtm-kv:first-child { margin-top: 0; }
+.xtm-kv i { font-style: normal; color: var(--muted); }
+.xtm-kv b { font-weight: 700; color: var(--c, var(--text)); padding: 0 4px; border-radius: 4px; transition: color var(--t); }
+.xtm-meter { flex: 1; display: block; height: 10px; border-radius: 5px; overflow: hidden; background: color-mix(in srgb, var(--line-strong) 35%, transparent); }
+.xtm-meter i { display: block; height: 100%; width: 0; border-radius: 5px; background: var(--c, var(--accent)); transition: width var(--t), background-color var(--t); }
+.xtm-meter.xtm-big { margin-top: 8px; height: 12px; }
+.xtm-eq { font: 600 12.5px/1.2 var(--mono); padding: 5px 7px; margin-top: 5px; border-radius: 6px; white-space: nowrap; background: var(--surface-2); color: var(--c, var(--text)); }
+.xtm-wrap { white-space: normal; font-size: 13.5px; line-height: 1.4; padding: 9px 14px; }
+.xtm-wrap b { color: var(--c, var(--text)); }
+.packet.xtm-pk { background: var(--blue); color: var(--badge-ink); }
+
+/* ---------- remote: people, clocks, time strip ---------- */
+.xtm-tick { font: 500 12px/1.2 var(--mono); color: var(--muted); text-align: center; white-space: nowrap; }
+.xtm-av {
+  box-sizing: border-box; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 3;
+  font: 700 13px/1 var(--sans); color: var(--badge-ink); background: var(--c, var(--gray));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c, var(--gray)) 22%, transparent);
+}
+.xtm-nm { font: 12px/1.25 var(--sans); white-space: nowrap; color: var(--text); }
+.xtm-nm b { font-size: 13px; }
+.xtm-nm small { font: 600 12px var(--mono); color: var(--muted); }
+.xtm-lt { font: 700 12px/1.2 var(--mono); color: var(--c, var(--accent)); }
+.xtm-clock {
+  box-sizing: border-box; border-radius: 50%; z-index: 3;
+  border: 2px solid var(--c, var(--gray)); background: var(--card);
+}
+.xtm-clock::after { content: ''; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; background: var(--text); }
+.xtm-clock i {
+  position: absolute; left: 50%; bottom: 50%; width: 2px; margin-left: -1px; border-radius: 1px;
+  transform-origin: 50% 100%; background: var(--text); transition: transform var(--t);
+}
+.xtm-clock i.h { height: 7px; width: 3px; margin-left: -1.5px; }
+.xtm-clock i.m { height: 10px; background: var(--c, var(--muted)); }
+.xtm-lane {
+  box-sizing: border-box; border-radius: 6px; border: 1px solid var(--line);
+  background-color: color-mix(in srgb, var(--surface-2) 70%, transparent);
+  background-image: repeating-linear-gradient(90deg, transparent 0 71px, color-mix(in srgb, var(--line-strong) 45%, transparent) 71px 72px);
+}
+.xtm-bar {
+  box-sizing: border-box; border-radius: 6px; z-index: 2; display: flex; align-items: center; justify-content: center;
+  font: 600 12px/1 var(--mono); color: var(--badge-ink); white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 82%, transparent);
+}
+.xtm-col {
+  box-sizing: border-box; border-radius: 8px; z-index: 1;
+  border: 2px dashed var(--c, var(--amber));
+  background: color-mix(in srgb, var(--c, var(--amber)) 13%, transparent);
+}
+.xtm-ol {
+  box-sizing: border-box; font: 700 12px/1 var(--mono); text-align: center; white-space: nowrap; color: var(--c, var(--text)); padding: 4px 0;
+  border-radius: 999px; border: 1.5px solid var(--c, var(--line-strong)); background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.xtm-now { z-index: 4; border-radius: 1px; background: var(--red); }
+.xtm-now::before { content: ''; position: absolute; left: -4px; bottom: -6px; width: 10px; height: 10px; border-radius: 50%; background: var(--red); }
+.xtm-now.xtm-hot { box-shadow: 0 0 0 3px color-mix(in srgb, var(--red) 30%, transparent); }
+.xtm-cells { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.xtm-cell {
+  display: flex; justify-content: space-between; gap: 4px; font: 12.5px/1.2 var(--mono); padding: 5px 6px; border-radius: 6px; white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 13%, transparent);
+  transition: box-shadow var(--t);
+}
+.xtm-cell i { font-style: normal; color: var(--muted); }
+.xtm-cell b { color: var(--c, var(--text)); }
+.xtm-cell.glow { box-shadow: 0 0 0 2px var(--c, var(--red)) !important; }
+.xtm-u {
+  font: 12.5px/1.25 var(--sans); padding: 4px 7px; margin-top: 4px; border-radius: 6px; white-space: nowrap;
+  border-left: 3px solid var(--c, var(--gray));
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent);
+  transition: opacity var(--t), transform var(--t);
+}
+.xtm-u b { color: var(--c, var(--text)); }
+.xtm-dec {
+  font: 12.5px/1.25 var(--sans); padding: 5px 7px; margin-top: 6px; border-radius: 6px; white-space: nowrap;
+  border: 1.5px solid var(--green); background: color-mix(in srgb, var(--green) 14%, transparent);
+  transition: opacity var(--t), transform var(--t);
+}
+.xtm-dec b { color: var(--green); }
+
+/* ---------- five dysfunctions: pyramid, team, board ---------- */
+.xtm-ly {
+  box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: 0 34px; font: 14px/1.2 var(--sans); color: var(--text);
+  clip-path: polygon(24px 0, calc(100% - 24px) 0, 100% 100%, 0 100%);
+  background: color-mix(in srgb, var(--c, var(--gray)) 22%, var(--card));
+  box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+}
+.xtm-ly small { font: 700 12px var(--mono); color: var(--c, var(--muted)); }
+.xtm-ly b { font-weight: 700; }
+.xtm-ly.xtm-bad {
+  background: repeating-linear-gradient(135deg,
+    color-mix(in srgb, var(--c, var(--red)) 30%, var(--card)) 0 9px,
+    color-mix(in srgb, var(--c, var(--red)) 16%, var(--card)) 9px 18px);
+}
+.xtm-ly.xtm-good { background: color-mix(in srgb, var(--c, var(--green)) 26%, var(--card)); }
+.xtm-say {
+  box-sizing: border-box; text-align: center; white-space: nowrap; z-index: 4;
+  font: 600 13px/1.2 var(--sans); padding: 8px 10px; border-radius: 12px;
+  background: var(--card); border: 1.5px solid var(--c, var(--line-strong)); color: var(--text);
+}
+.xtm-say i { font-weight: 500; color: var(--muted); }
+.xtm-table {
+  box-sizing: border-box; border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--amber) 45%, transparent);
+  background: color-mix(in srgb, var(--amber) 12%, var(--card));
+}
+.xtm-table.xtm-ok { border-color: color-mix(in srgb, var(--green) 60%, transparent); background: color-mix(in srgb, var(--green) 14%, var(--card)); }
+.wire.xtm-crk { stroke: var(--red); stroke-width: 3.2; stroke-linecap: round; }
+.xtm-fig { z-index: 3; transition: opacity var(--t), filter var(--t), transform var(--t); }
+.xtm-fig .hd2 { position: absolute; left: 11px; top: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--c, var(--gray)); }
+.xtm-fig .bd {
+  position: absolute; left: 1px; top: 21px; width: 38px; height: 29px; border-radius: 16px 16px 7px 7px;
+  display: flex; align-items: center; justify-content: center; font: 700 13px/1 var(--sans); font-style: normal;
+  color: var(--badge-ink); background: var(--c, var(--gray));
+}
+.xtm-fig.xtm-away { opacity: .6; filter: grayscale(.85); }
+.xtm-tag {
+  position: absolute; left: 28px; top: -6px; min-width: 12px; font: 700 13px/1 var(--sans); font-style: normal;
+  padding: 2px 3px; border-radius: 8px; text-align: center; background: var(--card); color: var(--text);
+  border: 1px solid var(--line-strong); filter: none;
+}
+.xtm-tag:empty { display: none; }
+
+/* ---------- scaling: people dots, team boxes, interfaces ---------- */
+.xtm-dot {
+  box-sizing: border-box; border-radius: 50%; z-index: 3;
+  background: var(--c, var(--gray)); border: 2px solid var(--card);
+  box-shadow: 0 0 0 1.5px var(--c, var(--gray));
+}
+.xtm-mesh { fill: none; stroke: var(--c, var(--line-strong)); stroke-width: 1.3; opacity: .6; transition: opacity var(--t); }
+.xtm-mesh.xtm-dense { stroke-width: .7; opacity: .4; }
+.xtm-team {
+  box-sizing: border-box; border-radius: 14px;
+  border: 2px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, transparent);
+}
+.xtm-tl { position: absolute; left: 10px; top: 6px; font: 700 12px/1.2 var(--sans); color: var(--c, var(--muted)); white-space: nowrap; }
+.wire.xtm-if { stroke: var(--c, var(--line-strong)); stroke-width: 2.4; }
+.xtm-api {
+  box-sizing: border-box; z-index: 4; text-align: center; white-space: nowrap;
+  font: 700 12px/1 var(--mono); padding: 4px 0; border-radius: 999px;
+  color: var(--c, var(--text)); background: var(--card); border: 1.5px solid var(--c, var(--gray));
+}

@@ -1,0 +1,162 @@
+/* Cybersecurity track — stage visuals for scenes.js. Every class is prefixed sc-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* hide/show for SVG shapes (the shared .hidden also scales, which misplaces SVG) */
+.sc-off { opacity: 0 !important; }
+
+/* generic stage box: bold title + status line */
+.sc-box {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  box-sizing: border-box; border-radius: 12px; padding: 4px 6px; text-align: center; z-index: 2;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .45);
+}
+.sc-box b { font: 700 14px/1.1 var(--sans); color: var(--text); white-space: nowrap; }
+.sc-box small { font: 600 12px/1.1 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; }
+.sc-box.gray small { color: var(--muted); }
+
+.sc-note { font: 600 12px/1.2 var(--mono); color: var(--c, var(--muted)); text-align: center; white-space: nowrap; }
+.sc-line { font: 12.5px/1.45 var(--mono); color: var(--text); white-space: nowrap; transition: opacity var(--t), color var(--t); }
+.sc-line.sc-sub { color: var(--muted); font-size: 12px; }
+.sc-line.sc-good { color: var(--green); font-weight: 700; }
+.sc-line.sc-bad { color: var(--red); font-weight: 700; }
+.sc-line.sc-ghost { opacity: 0; }
+.card .field b { white-space: nowrap; }
+
+/* mode banner + key chips */
+.sc-mode {
+  font: 700 13px/1 var(--mono); text-align: center; padding: 9px 0; border-radius: 999px; white-space: nowrap; letter-spacing: .02em;
+  color: var(--c, var(--blue)); border: 2px solid color-mix(in srgb, var(--c, var(--blue)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--blue)) 12%, var(--card));
+}
+.sc-kc {
+  box-sizing: border-box; font: 600 12.5px/1 var(--mono); text-align: center; padding: 8px 6px; border-radius: 10px; white-space: nowrap;
+  color: var(--c, var(--text)); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.sc-net { fill: none; stroke: var(--line-strong); stroke-width: 3; stroke-dasharray: 8 6; }
+.sc-tap { fill: none; stroke: var(--gray); stroke-width: 2; stroke-dasharray: 4 4; transition: opacity var(--t); }
+.packet.sc-ct { background: var(--gray); color: var(--badge-ink); }
+.packet.sc-key { background: var(--amber); color: var(--badge-ink); }
+.packet.sc-pub { background: var(--green); color: var(--badge-ink); }
+.packet.sc-enc { background: var(--purple); color: var(--badge-ink); }
+
+/* ---------- hashing ---------- */
+.sc-inp {
+  box-sizing: border-box; font: 700 14px/1 var(--mono); text-align: center; padding: 9px 0; border-radius: 9px;
+  border: 1.5px solid var(--line-strong); background: var(--card); color: var(--text);
+}
+.sc-hex { font: 600 13px/1.4 var(--mono); letter-spacing: .02em; color: var(--text); white-space: nowrap; }
+.sc-hex i { font-style: normal; border-radius: 2px; transition: background-color var(--t), color var(--t); }
+.sc-hex.sc-mark i.sc-d { background: color-mix(in srgb, var(--amber) 30%, transparent); color: var(--amber); }
+.sc-arr { fill: none; stroke: var(--line-strong); stroke-width: 2.2; transition: opacity var(--t); }
+.sc-tr {
+  display: grid; grid-template-columns: 58px 1fr 104px; align-items: center; gap: 6px;
+  font: 12.5px/1 var(--mono); padding: 7px 8px; margin-top: 4px; border-radius: 7px; white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, transparent);
+  transition: background-color var(--t), box-shadow var(--t), opacity var(--t);
+}
+.sc-tr.sc-th { background: transparent; color: var(--muted); font-size: 11.5px; font-weight: 600; padding-top: 0; padding-bottom: 0; }
+.sc-tr code { font: inherit; }
+.sc-tr em { font-style: normal; font-weight: 700; color: var(--red); transition: opacity var(--t); }
+.sc-tr.sc-same { background: color-mix(in srgb, var(--red) 16%, transparent); box-shadow: inset 0 0 0 1.5px var(--red); }
+.sc-tr.sc-uniq { background: color-mix(in srgb, var(--green) 14%, transparent); }
+.sc-tr.sc-hit { background: color-mix(in srgb, var(--red) 18%, transparent); font-weight: 700; }
+.sc-tr.sc-miss { opacity: .4; }
+.sc-rt { grid-template-columns: 1fr 104px; }
+.sc-bar { display: grid; grid-template-columns: 74px 1fr; align-items: center; gap: 8px; font: 12px/1.2 var(--mono); margin-top: 8px; }
+.sc-bar > span:last-child { display: block; }
+.sc-trk { display: block; height: 12px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+.sc-trk i { display: block; height: 100%; width: 0; border-radius: 6px; background: var(--c, var(--accent)); transition: width calc(1s / var(--spd)) ease; }
+.sc-bar small { display: block; font: 600 12px/1.3 var(--mono); color: var(--c, var(--muted)); margin-top: 3px; }
+
+/* ---------- TLS ---------- */
+.sc-life { fill: none; stroke: var(--line-strong); stroke-width: 2; stroke-dasharray: 5 5; }
+.wire.sc-msg { stroke: var(--c, var(--blue)); stroke-width: 2.4; }
+.wire.sc-msg.sc-encw { stroke: var(--purple); }
+.wire.sc-msg.sc-appw { stroke: var(--green); }
+.sc-ml { font: 600 12.5px/1.2 var(--mono); color: var(--text); text-align: center; white-space: nowrap; }
+.sc-ml.sc-e { color: var(--purple); }
+.sc-ml.sc-a { color: var(--green); }
+.sc-brk { fill: none; stroke: var(--amber); stroke-width: 2.4; stroke-linejoin: round; transition: opacity var(--t); }
+.sc-url {
+  box-sizing: border-box; font: 600 13px/1 var(--mono); padding: 8px 12px; border-radius: 999px; white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card)); color: var(--c, var(--muted));
+}
+.sc-cert {
+  box-sizing: border-box; padding: 7px 10px; border-radius: 9px; margin-top: 2px;
+  font: 600 13px/1.2 var(--mono); color: var(--text); white-space: nowrap;
+  border: 1.5px solid var(--line-strong); background: var(--card);
+  transition: border-color var(--t), background-color var(--t), box-shadow var(--t);
+}
+.sc-cert small { display: block; font: 500 12px/1.3 var(--mono); color: var(--muted); }
+.sc-cert.sc-ok { border-color: var(--green); background: color-mix(in srgb, var(--green) 14%, var(--card)); }
+.sc-cert.sc-chk { border-color: var(--amber); box-shadow: 0 0 0 4px color-mix(in srgb, var(--amber) 22%, transparent); }
+.sc-up { font: 600 12px/1.6 var(--mono); color: var(--muted); padding-left: 14px; }
+.sc-flow { display: flex; flex-direction: column; gap: 5px; }
+.sc-step { font: 12.5px/1.2 var(--mono); padding: 6px 8px; border-radius: 7px; background: var(--surface-2); white-space: nowrap; }
+.sc-step b { color: var(--c, var(--purple)); }
+.sc-wire-bytes { font: 600 12.5px/1.3 var(--mono); padding: 6px 8px; border-radius: 7px; white-space: nowrap; margin: 3px 0 8px; }
+.sc-wire-bytes.sc-leak { background: color-mix(in srgb, var(--red) 14%, transparent); color: var(--red); }
+.sc-wire-bytes.sc-safe { background: color-mix(in srgb, var(--green) 14%, transparent); color: var(--green); }
+
+/* ---------- authentication ---------- */
+.sc-otp { font: 800 26px/1.1 var(--mono); letter-spacing: .06em; text-align: center; color: var(--c, var(--text)); }
+.sc-tbar { display: block; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; margin: 6px 0 4px; }
+.sc-tbar i { display: block; height: 100%; width: 100%; background: var(--c, var(--blue)); transition: width calc(1.2s / var(--spd)) linear; }
+.sc-tl { font: 12px/1.2 var(--mono); color: var(--muted); text-align: center; white-space: nowrap; }
+.sc-flag { display: grid; grid-template-columns: 112px 1fr; gap: 6px; align-items: center; font: 12.5px/1 var(--mono); padding: 5px 8px; margin-top: 3px; border-radius: 7px; background: var(--surface-2); white-space: nowrap; }
+.sc-flag b { color: var(--green); }
+.sc-flag span { color: var(--muted); }
+.sc-jwt { font: 600 12px/1.3 var(--mono); white-space: nowrap; padding: 3px 6px; border-radius: 6px; margin-top: 2px; transition: background-color var(--t), color var(--t); }
+.sc-jwt.sc-jh { color: var(--red); }
+.sc-jwt.sc-jp { color: var(--purple); }
+.sc-jwt.sc-js { color: var(--blue); }
+.sc-jwt.sc-tamp { background: color-mix(in srgb, var(--red) 16%, transparent); color: var(--red); }
+.sc-jwt small { color: var(--muted); font-weight: 500; }
+.sc-verdict { font: 700 12.5px/1.3 var(--mono); padding: 5px 8px; margin-top: 5px; border-radius: 7px; white-space: nowrap; color: var(--c, var(--text)); background: color-mix(in srgb, var(--c, var(--gray)) 12%, transparent); }
+
+/* ---------- SQL injection ---------- */
+.sc-sql { font: 600 13px/1.6 var(--mono); color: var(--text); white-space: nowrap; }
+.sc-sql .sc-inj, .sc-src .sc-inj { color: var(--red); background: color-mix(in srgb, var(--red) 16%, transparent); border-radius: 3px; padding: 0 1px; }
+.sc-sql .sc-ph { color: var(--purple); background: color-mix(in srgb, var(--purple) 18%, transparent); border-radius: 4px; padding: 0 4px; font-weight: 800; }
+.sc-sql .sc-val { color: var(--blue); }
+.sc-sql .sc-kw { color: var(--purple); }
+.sc-red { color: var(--red); }
+.sc-grn { color: var(--green); }
+.sc-res { box-sizing: border-box; font: 700 13px/1.3 var(--mono); padding: 9px 14px; border-radius: 10px; white-space: nowrap;
+  color: var(--c, var(--text)); border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card)); }
+.sc-res small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); }
+
+/* ---------- XSS ---------- */
+.sc-ta { font: 600 12.5px/1.3 var(--mono); padding: 8px; border-radius: 7px; border: 1.5px solid var(--line-strong); background: var(--surface-2); color: var(--text); white-space: nowrap; }
+.sc-src { font: 600 13px/1.5 var(--mono); color: var(--text); white-space: nowrap; }
+.sc-src .sc-enc { color: var(--green); background: color-mix(in srgb, var(--green) 16%, transparent); border-radius: 3px; padding: 0 1px; }
+.sc-win {
+  box-sizing: border-box; border-radius: 12px; overflow: hidden; background: var(--card);
+  border: 2px solid var(--line-strong); box-shadow: 0 12px 26px -16px rgba(15, 20, 40, .55);
+}
+.sc-wbar { display: flex; align-items: center; gap: 6px; padding: 8px 10px; background: var(--surface-2); border-bottom: 1px solid var(--line); font: 600 12px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.sc-wbar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); flex: none; }
+.sc-wbody { padding: 10px 12px; }
+.sc-wbody h5 { margin: 0 0 6px; font: 700 14px/1.2 var(--sans); color: var(--text); }
+.sc-cm { font: 12.5px/1.3 var(--sans); padding: 7px 9px; border-radius: 8px; background: var(--surface-2); margin-top: 6px; color: var(--text); white-space: nowrap; min-height: 16px; transition: background-color var(--t); }
+.sc-cm b { font-weight: 700; margin-right: 4px; }
+.sc-cm code { font: 600 12px/1.3 var(--mono); }
+.sc-cm.sc-pwn { background: color-mix(in srgb, var(--red) 12%, transparent); box-shadow: inset 0 0 0 1.5px var(--red); }
+.sc-alert {
+  box-sizing: border-box; z-index: 6; padding: 12px 14px; border-radius: 10px; background: var(--card);
+  border: 1.5px solid var(--line-strong); box-shadow: 0 18px 40px -12px rgba(0, 0, 0, .55);
+  font: 13px/1.3 var(--sans); color: var(--text);
+}
+.sc-alert b { display: block; font-size: 13px; margin-bottom: 6px; }
+.sc-alert .sc-okb { float: right; margin-top: 6px; font: 600 12px/1 var(--sans); padding: 6px 14px; border-radius: 6px; background: var(--blue); color: var(--badge-ink); }
+.sc-con { box-sizing: border-box; font: 600 12px/1.3 var(--mono); padding: 7px 9px; border-radius: 7px; white-space: nowrap;
+  color: var(--c, var(--text)); background: color-mix(in srgb, var(--c, var(--gray)) 13%, var(--card)); border: 1px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent); }
+.sc-def { box-sizing: border-box; padding: 7px 10px; border-radius: 10px; white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--green)) 55%, transparent); background: color-mix(in srgb, var(--c, var(--green)) 10%, var(--card)); }
+.sc-def b { display: block; font: 700 13px/1.3 var(--sans); color: var(--c, var(--green)); }
+.sc-def span { display: block; font: 600 12px/1.4 var(--mono); color: var(--text); }

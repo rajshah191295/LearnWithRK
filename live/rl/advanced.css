@@ -1,0 +1,117 @@
+/* Reinforcement Learning track — advanced lessons (advanced.js). Every class is prefixed xr-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+.xr-center { text-align: center; justify-content: center; }
+.xr-mono { font: 12.5px/1.6 var(--mono); color: var(--text); white-space: nowrap; }
+.xr-mono b { color: var(--c, var(--accent)); }
+.xr-sub { font: 12px/1.4 var(--sans); color: var(--muted); margin-bottom: 4px; }
+.xr-muted { color: var(--muted); font-weight: 500; }
+.label.xr-sm { font-size: 12px; }
+
+/* ---------- PPO: batch table ---------- */
+.xr-tbl {
+  display: grid; grid-template-columns: 34px 26px repeat(5, 1fr); align-items: center;
+  font: 12.5px/1 var(--mono); color: var(--text); text-align: center; padding: 4px 4px; border-radius: 6px;
+  transition: opacity var(--t), transform var(--t), background-color var(--t);
+}
+.xr-tbl > span { padding: 2px 0; border-radius: 4px; }
+.xr-th { color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--line); border-radius: 0; }
+.xr-tr { margin-top: 3px; background: color-mix(in srgb, var(--c, var(--blue)) 6%, transparent); }
+.xr-tr > span:first-child { color: var(--muted); }
+.xr-tbl > span.green { color: var(--green); font-weight: 700; }
+.xr-tbl > span.red { color: var(--red); font-weight: 700; }
+.xr-tbl > span.xr-out { color: var(--amber); font-weight: 700; }
+.xr-tbl > span.xr-clip { background: color-mix(in srgb, var(--amber) 22%, transparent); font-weight: 700; }
+
+/* ---------- PPO: objective plot (inline svg) ---------- */
+.xr-plot { display: block; overflow: visible; }
+.xr-plot .xr-ax { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+.xr-plot .xr-ax.xr-thin { stroke-dasharray: 3 4; stroke-width: 1; }
+.xr-plot .xr-band { fill: color-mix(in srgb, var(--amber) 16%, transparent); }
+.xr-plot .xr-cv { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.xr-plot .xr-cv.xr-dash { stroke-width: 2; stroke-dasharray: 5 5; opacity: .55; }
+.xr-plot .xr-pos { stroke: var(--green); }
+.xr-plot .xr-neg { stroke: var(--red); }
+.xr-plot .xr-dot { stroke-width: 2.5; }
+.xr-plot .xr-dot.xr-pos { fill: color-mix(in srgb, var(--green) 35%, var(--card)); }
+.xr-plot .xr-dot.xr-neg { fill: color-mix(in srgb, var(--red) 35%, var(--card)); }
+.xr-plot .xr-tx { font: 600 12px var(--mono); fill: var(--muted); }
+.xr-plot .xr-tpos { fill: var(--green); }
+.xr-plot .xr-tneg { fill: var(--red); }
+.xr-plot .xr-dl { fill: var(--text); }
+.xr-plot g { transition: opacity var(--t), transform var(--t); transform-box: fill-box; transform-origin: center; }
+
+/* ---------- PPO: epoch pips ---------- */
+.xr-pips { display: flex; align-items: center; gap: 8px; }
+.xr-pips span {
+  width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  font: 700 13px/1 var(--mono); color: var(--muted); background: var(--surface-2); border: 1.5px solid var(--line);
+  transition: background-color var(--t), color var(--t), border-color var(--t), transform var(--t);
+}
+.xr-pips span.xr-done { color: var(--text); background: color-mix(in srgb, var(--green) 22%, var(--card)); border-color: var(--green); }
+.xr-pips span.xr-on { color: var(--badge-ink); background: var(--accent); border-color: var(--accent); transform: scale(1.12); }
+.xr-pips em { margin-left: 8px; font: 12.5px/1.3 var(--mono); font-style: normal; color: var(--muted); white-space: nowrap; }
+
+/* ---------- MCTS ---------- */
+.wire.xr-edge { stroke: var(--line-strong); stroke-width: 2; transition: stroke var(--t), stroke-width var(--t), opacity var(--t), stroke-dashoffset calc(.8s / var(--spd)) ease; }
+.wire.xr-edge.xr-hot { stroke: var(--amber); stroke-width: 3.5; }
+.wire.xr-roll { stroke: var(--purple); stroke-width: 2.5; }
+.wire.dim { opacity: .3; }
+.xr-node {
+  box-sizing: border-box; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  color: var(--text); border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .45);
+}
+.xr-node > b { font: 700 15px/1 var(--mono); color: var(--c, var(--text)); }
+.xr-node > span { font: 600 12.5px/1.1 var(--mono); padding: 1px 4px; border-radius: 4px; white-space: nowrap; }
+.xr-ph {
+  display: flex; align-items: center; gap: 8px; margin-top: 3px; padding: 2px 6px; border-radius: 7px;
+  font: 600 13px/1.3 var(--sans); color: var(--muted); transition: background-color var(--t), color var(--t);
+}
+.xr-ph i {
+  font: 700 12px/1 var(--mono); font-style: normal; width: 20px; height: 20px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--surface-2); color: var(--muted);
+}
+.xr-ph.xr-on { color: var(--text); background: color-mix(in srgb, var(--amber) 22%, transparent); }
+.xr-ph.xr-on i { background: var(--amber); color: var(--badge-ink); }
+.xr-urow {
+  font: 12.5px/1.5 var(--mono); color: var(--text); white-space: nowrap; padding: 1px 6px; margin-top: 2px; border-radius: 6px;
+  transition: background-color var(--t);
+}
+.xr-urow i { font-style: normal; font-weight: 700; color: var(--blue); display: inline-block; width: 16px; }
+.xr-urow.xr-sel { background: color-mix(in srgb, var(--amber) 28%, transparent); font-weight: 700; }
+
+/* ---------- model-based (Dyna-Q) ---------- */
+.xr-cell {
+  position: relative; box-sizing: border-box; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.xr-cell > small { position: absolute; top: 4px; left: 6px; font: 600 11px/1 var(--mono); color: var(--muted); }
+.xr-cell > b { font-size: 22px; line-height: 1; }
+.stage .item.xr-bot {
+  display: flex; align-items: center; justify-content: center; font-size: 20px; line-height: 1; z-index: 4;
+  border-radius: 50%; background: color-mix(in srgb, var(--accent) 22%, var(--card)); border: 2px solid var(--accent);
+  transition: left calc(.35s / var(--spd)) ease-in-out, top calc(.35s / var(--spd)) ease-in-out, opacity var(--t), transform var(--t);
+}
+.xr-mrow {
+  font: 12.5px/1 var(--mono); color: var(--text); white-space: nowrap; padding: 4px 7px; margin-top: 3px; border-radius: 6px;
+  background: color-mix(in srgb, var(--purple) 7%, transparent);
+  transition: opacity var(--t), transform var(--t), background-color var(--t);
+}
+.xr-mrow b { color: var(--green); }
+.xr-mrow.xr-new { background: color-mix(in srgb, var(--amber) 30%, transparent); font-weight: 700; }
+.xr-qrow {
+  display: flex; align-items: center; gap: 10px; margin-top: 6px; padding: 2px 6px; border-radius: 7px;
+  font: 600 12.5px/1.3 var(--mono); color: var(--text); transition: background-color var(--t);
+}
+.xr-qrow > span:first-child { width: 44px; color: var(--muted); }
+.xr-qrow > b { width: 48px; text-align: right; }
+.xr-qrow.xr-hi { background: color-mix(in srgb, var(--amber) 24%, transparent); }
+.xr-bar, .xr-hbar { flex: 1; height: 12px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+.xr-bar i, .xr-hbar i { display: block; height: 100%; width: 0; border-radius: 6px; background: var(--c, var(--blue)); transition: width calc(.8s / var(--spd)) ease; }
+.xr-hrow { display: flex; align-items: center; gap: 10px; margin-top: 12px; font: 600 12.5px/1.3 var(--mono); color: var(--text); }
+.xr-hrow > span:first-child { width: 172px; white-space: nowrap; }
+.xr-hrow > b { width: 44px; text-align: right; color: var(--c, var(--text)); }
+.xr-hbar { height: 16px; }

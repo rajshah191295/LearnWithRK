@@ -1,0 +1,74 @@
+/* Algorithms track — advanced lessons (quick-sort, dijkstra, dynamic-programming).
+ * Every class is prefixed xg-. Tone classes (gray/blue/green/...) set --c; these rules only read it. */
+
+/* array cell (quick sort, dp table) */
+.xg-cell {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+  font: 700 20px/1 var(--mono); color: var(--text); border-radius: 12px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .45);
+}
+.xg-idx { text-align: center; font: 500 12px/1 var(--mono); color: var(--muted); }
+.xg-ptr { text-align: center; font: 700 15px/1.15 var(--mono); color: var(--c, var(--accent)); }
+
+/* worst-case note */
+.xg-nl { font-size: 14px; line-height: 1.5; color: var(--text); }
+.xg-nl b { color: var(--c, var(--amber)); }
+
+/* weighted graph */
+.xg-node {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 50%;
+  font: 700 19px/1 var(--mono); color: var(--text);
+  border: 2.5px solid color-mix(in srgb, var(--c, var(--gray)) 75%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 18%, var(--card));
+}
+.xg-w {
+  text-align: center; font: 700 14px/22px var(--mono); color: var(--text);
+  background: var(--stage); border-radius: 6px;
+}
+.xg-dl { text-align: center; font: 700 14px/20px var(--mono); color: var(--accent); }
+.wire.xg-edge { stroke-dashoffset: 0; opacity: 1; transition: stroke var(--t), stroke-width var(--t), opacity var(--t); }
+.wire.xg-edge.xg-hot { stroke: var(--green); stroke-width: 4; }
+.wire.xg-edge.xg-try { stroke: var(--amber); stroke-width: 4.5; }
+.wire.xg-edge.xg-faint, .wire.drawn.xg-faint, .xg-w.xg-faint { opacity: .22; }
+
+/* distance table */
+.xg-tbl { padding: 8px 10px; }
+.xg-tr {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; text-align: center;
+  font: 600 15px/1 var(--mono); color: var(--text); height: 26px; border-radius: 7px; margin-top: 3px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, transparent);
+  transition: background-color var(--t);
+}
+.xg-tr.gray { background: transparent; }
+.xg-tr.xg-th { font: 600 12px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-top: 0; background: none; }
+
+/* priority-queue token */
+.xg-tok {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 9px;
+  font: 700 15px/1 var(--mono); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--blue) 65%, transparent);
+  background: color-mix(in srgb, var(--blue) 15%, var(--card));
+}
+.xg-tok.xg-stale:not(.hidden) { text-decoration: line-through; color: var(--muted); border-style: dashed; opacity: .6; }
+
+/* fibonacci call-tree node */
+.xg-fn {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 8px;
+  font: 700 14px/1 var(--mono); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+}
+.xg-big { display: block; font: 700 24px/1.2 var(--mono); color: var(--c, var(--amber)); margin: 2px 0; }
+
+/* memo row */
+.xg-mrow { display: flex; gap: 6px; }
+.xg-mc {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0; border-radius: 8px;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+  transition: background-color var(--t), border-color var(--t);
+}
+.xg-mc small { font: 500 12px/1 var(--mono); color: var(--muted); }
+.xg-mc b { font: 700 17px/1 var(--mono); color: var(--text); }

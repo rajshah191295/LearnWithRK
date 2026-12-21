@@ -1,0 +1,64 @@
+/* Data Structures track — stage visuals (uses the shared theme tokens only) */
+
+/* array */
+.ds-slot {
+  width: 72px; height: 72px; border-radius: 10px; display: grid; place-items: center;
+  border: 2px dashed var(--line-strong); background: color-mix(in srgb, var(--surface-2) 70%, transparent);
+  font: 600 18px var(--mono); color: color-mix(in srgb, var(--muted) 55%, transparent);
+}
+.ds-val {
+  width: 72px; height: 72px; padding: 0; border-radius: 10px; display: grid; place-items: center;
+  font: 700 24px var(--mono); color: var(--c); z-index: 3;
+}
+.ds-idx { width: 72px; text-align: center; font: 600 13px var(--mono); color: var(--muted); }
+.ds-addr { width: 72px; text-align: center; font: 11px var(--mono); color: var(--muted); }
+.ds-ptr { font: 700 14px var(--mono); color: var(--c); text-align: center; white-space: nowrap; }
+
+/* stack / queue */
+.ds-tube {
+  border: 3px solid var(--line-strong); border-top: 0; border-radius: 0 0 18px 18px;
+  background: color-mix(in srgb, var(--surface-2) 60%, transparent);
+}
+.ds-plate {
+  height: 50px; padding: 0; border-radius: 10px; display: grid; place-items: center;
+  font: 700 22px var(--mono); color: var(--c); z-index: 3;
+}
+.ds-lane {
+  border: 3px solid var(--line-strong); border-left-style: dashed; border-right-style: dashed; border-radius: 14px;
+  background: color-mix(in srgb, var(--surface-2) 60%, transparent);
+}
+
+/* linked list */
+.ds-node { display: flex; height: 50px; padding: 0; overflow: hidden; z-index: 3; }
+.ds-node .nv { width: 60px; display: grid; place-items: center; font: 700 20px var(--mono); color: var(--c); }
+.ds-node .nx {
+  flex: 1; display: grid; place-items: center;
+  border-left: 2px solid color-mix(in srgb, var(--c) 55%, transparent);
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+}
+.ds-node .nx::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.ds-null { font: 600 15px var(--mono); color: var(--muted); }
+
+/* tree */
+.ds-tn {
+  width: 50px; height: 50px; padding: 0; border-radius: 50%; display: grid; place-items: center;
+  font: 700 17px var(--mono); color: var(--c); z-index: 3;
+}
+.ds-tn.ds-off { --c: var(--line-strong); color: var(--muted); border-style: dashed; }
+.ds-probe { justify-content: center; z-index: 6; }
+.wire.edge { stroke-width: 2.6; }
+.wire.edge.hot { stroke: var(--green); stroke-width: 4.5; }
+.wire.hot-link { stroke: var(--green); }
+
+/* hash map */
+.ds-bucket {
+  width: 56px; height: 36px; border-radius: 8px; display: grid; place-items: center;
+  border: 2px solid color-mix(in srgb, var(--c) 55%, transparent); background: color-mix(in srgb, var(--c) 8%, var(--card));
+  font: 600 13px var(--mono); color: var(--c);
+}
+.ds-entry {
+  height: 30px; padding: 0 8px; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  font: 600 13px var(--mono); z-index: 3;
+}
+.ds-hash .field b { min-width: 54px; text-align: right; }
+.wire.edge.dim { opacity: .3; }

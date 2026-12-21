@@ -1,0 +1,144 @@
+/* Anomaly Detection track — stage visuals. Every class is prefixed `an-`.
+ * Colours are read as var(--c, fallback) so the shared tone classes keep working;
+ * nothing here declares --c. Transitions are scaled by --spd via var(--t). */
+
+/* hide/show for SVG shapes (the shared .hidden also scales, which misplaces SVG) */
+.an-off { opacity: 0 !important; }
+
+/* axes, ticks, labels */
+.an-axis { fill: none; stroke: var(--line-strong); stroke-width: 2; stroke-linecap: round; }
+.an-grid { fill: none; stroke: var(--line); stroke-width: 1.2; stroke-dasharray: 4 5; }
+.an-frame { fill: none; stroke: var(--line-strong); stroke-width: 1.6; }
+.an-tick { text-align: center; font: 500 12px/1 var(--mono); color: var(--muted); }
+.an-tick.an-right { text-align: right; }
+.an-lab { text-align: center; font: 600 12px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.an-lab.an-left { text-align: left; }
+.an-note { font: 13px/1.35 var(--mono); color: var(--muted); }
+.an-note b { color: var(--text); }
+.an-zchip {
+  text-align: center; font: 600 12px/1 var(--mono); padding: 5px 0; border-radius: 999px; white-space: nowrap; z-index: 5;
+  color: var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 13%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+}
+
+/* dots (positioned by LL.item; the tone class picks the colour) */
+.an-dot {
+  box-sizing: border-box; border-radius: 50%; z-index: 2;
+  background: color-mix(in srgb, var(--c, var(--gray)) 78%, var(--card));
+  border: 2px solid var(--c, var(--gray));
+}
+.an-dot.an-hollow { background: var(--stage); }
+.an-dot.glow { z-index: 3; }
+.an-new {
+  display: flex; align-items: center; justify-content: center; z-index: 4;
+  font: 700 11px/1 var(--mono); color: var(--card);
+}
+
+/* z-score & IQR */
+.an-band {
+  fill: color-mix(in srgb, var(--green) 11%, transparent); stroke: color-mix(in srgb, var(--green) 55%, transparent);
+  stroke-width: 1.4; stroke-dasharray: 5 4;
+  transition: d var(--t) cubic-bezier(.2, .8, .2, 1), opacity var(--t);
+}
+.an-mu {
+  fill: none; stroke: var(--purple); stroke-width: 2.6; stroke-linecap: round;
+  transition: d var(--t) cubic-bezier(.2, .8, .2, 1), opacity var(--t);
+}
+.an-box {
+  fill: color-mix(in srgb, var(--blue) 16%, transparent); stroke: var(--blue); stroke-width: 2.2; stroke-linejoin: round;
+  transition: d var(--t) cubic-bezier(.2, .8, .2, 1), opacity var(--t);
+}
+.an-med { fill: none; stroke: var(--blue); stroke-width: 3; transition: d var(--t) cubic-bezier(.2, .8, .2, 1), opacity var(--t); }
+.an-whisk {
+  fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round;
+  transition: d var(--t) cubic-bezier(.2, .8, .2, 1), opacity var(--t);
+}
+
+/* isolation forest */
+.an-cell {
+  fill: color-mix(in srgb, var(--amber) 14%, transparent); stroke: none;
+  transition: d calc(.45s / var(--spd)) cubic-bezier(.2, .8, .2, 1), opacity var(--t);
+}
+.wire.an-cut { stroke: var(--amber); stroke-width: 2.2; transition: stroke-dashoffset calc(.5s / var(--spd)) ease, opacity var(--t); }
+.an-trow {
+  display: grid; grid-template-columns: 1fr 62px 62px; align-items: center;
+  font: 13px/1 var(--mono); padding: 6px 8px; margin-top: 4px; border-radius: 7px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, transparent);
+  transition: opacity var(--t), transform var(--t);
+}
+.an-trow i { font-style: normal; color: var(--muted); }
+.an-trow b { text-align: right; font-weight: 600; }
+.an-trow.an-thead { background: transparent; font-weight: 600; margin-top: 0; }
+.an-trow.an-thead i { color: var(--c, var(--gray)); }
+.an-trow.an-tsum { background: color-mix(in srgb, var(--c, var(--gray)) 18%, transparent); }
+.an-trow.hidden { transform: none; }
+
+/* LOF / DBSCAN */
+.an-ring {
+  fill: color-mix(in srgb, var(--amber) 7%, transparent); stroke: var(--amber);
+  stroke-width: 2; stroke-dasharray: 7 5; transition: opacity var(--t);
+}
+.an-cover {
+  fill: color-mix(in srgb, var(--accent) 6%, transparent); stroke: color-mix(in srgb, var(--accent) 30%, transparent);
+  stroke-width: 1; transition: opacity calc(.9s / var(--spd));
+}
+.wire.an-nb { stroke: var(--green); stroke-width: 2.2; transition: stroke-dashoffset calc(.5s / var(--spd)) ease, opacity var(--t); }
+.wire.an-nb.an-faint { opacity: .22; }
+.an-key { display: inline-flex; align-items: center; gap: 6px; margin-right: 14px; font: 12px/1 var(--mono); color: var(--muted); }
+.an-key .an-dot { position: static; width: 12px; height: 12px; display: inline-block; }
+.an-c0, .an-c1, .an-cn { font-weight: 700; }
+.an-c0 { color: var(--blue); } .an-c1 { color: var(--green); } .an-cn { color: var(--red); }
+
+/* one-class SVM */
+.an-bound {
+  fill: color-mix(in srgb, var(--green) 9%, transparent); stroke: var(--green); stroke-width: 2.6; stroke-linejoin: round;
+  transition: d calc(.9s / var(--spd)) cubic-bezier(.3, .7, .3, 1), opacity var(--t);
+}
+.an-svring {
+  box-sizing: border-box; border-radius: 50%; z-index: 3;
+  border: 2.5px solid var(--amber); box-shadow: 0 0 0 3px color-mix(in srgb, var(--amber) 22%, transparent);
+}
+
+/* autoencoder */
+.an-trap {
+  fill: color-mix(in srgb, var(--purple) 12%, transparent); stroke: color-mix(in srgb, var(--purple) 60%, transparent);
+  stroke-width: 2; stroke-linejoin: round; transition: opacity var(--t);
+}
+.an-bar { box-sizing: border-box; }
+.an-bar .an-fill, .an-bar .an-ghost {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 0; border-radius: 4px 4px 0 0;
+  transition: height calc(.7s / var(--spd)) cubic-bezier(.2, .8, .2, 1), background-color var(--t);
+}
+.an-bar .an-fill { background: color-mix(in srgb, var(--c, var(--blue)) 80%, var(--card)); }
+.an-bar .an-ghost {
+  z-index: 2; left: -3px; right: -3px; background: transparent;
+  border: 1.6px dashed var(--text); border-bottom: 0; opacity: .55;
+}
+.an-bval { text-align: center; font: 500 12px/1 var(--mono); letter-spacing: -.03em; color: var(--muted); }
+.an-node {
+  box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 999px;
+  font: 600 12px/1 var(--mono); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--purple)) 16%, var(--card));
+  border: 2px solid color-mix(in srgb, var(--c, var(--purple)) 65%, transparent);
+}
+.an-verd {
+  text-align: center; font: 700 15px/1 var(--mono); padding: 10px 0; border-radius: 12px; letter-spacing: .02em;
+  color: var(--badge-ink); background: var(--c, var(--gray));
+}
+
+/* time series */
+.an-clip { transition: width calc(.35s / var(--spd)) linear; }
+.an-tcpu { fill: none; stroke: var(--blue); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.an-tmean {
+  fill: none; stroke: var(--purple); stroke-width: 2; stroke-dasharray: 6 4; transition: opacity var(--t);
+}
+.an-tband {
+  fill: color-mix(in srgb, var(--green) 13%, transparent); stroke: color-mix(in srgb, var(--green) 55%, transparent);
+  stroke-width: 1.2; transition: opacity var(--t);
+}
+.an-tlast { fill: none; stroke: var(--gray); stroke-width: 2; stroke-dasharray: 3 4; opacity: .9; transition: opacity var(--t); }
+.an-head { z-index: 4; box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--blue)) 25%, transparent); }
+.an-alert { background: transparent; border-width: 2.5px; z-index: 3; }
+.an-lab.an-rt { text-align: right; }
+.an-lab.an-tag { background: var(--stage); border-radius: 5px; z-index: 4; }
+.an-note .an-c0 { color: var(--blue); } .an-note .an-c1 { color: var(--green); } .an-note .an-cn { color: var(--red); }

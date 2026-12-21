@@ -1,0 +1,134 @@
+/* Managing People track — stage visuals for advanced.js. Every class is prefixed xpp-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* people: head + shoulders tinted by the tone */
+.xpp-fig { text-align: center; z-index: 2; }
+.xpp-fig svg { display: block; margin: 0 auto; }
+.xpp-fig .xpp-head { fill: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); transition: fill var(--t); }
+.xpp-fig .xpp-body { fill: color-mix(in srgb, var(--c, var(--gray)) 45%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 1.5; transition: fill var(--t), stroke var(--t); }
+.xpp-fig span { display: block; margin-top: 4px; font: 600 12.5px/1.2 var(--sans); color: var(--text); white-space: nowrap; }
+.xpp-fig.glow { box-shadow: none !important; }
+.xpp-fig.glow svg { filter: drop-shadow(0 0 7px color-mix(in srgb, var(--c, var(--blue)) 70%, transparent)); }
+
+/* speech bubbles with a small tail */
+.xpp-bub {
+  box-sizing: border-box; padding: 7px 11px 9px; border-radius: 14px; z-index: 3;
+  font: 13.5px/1.35 var(--sans); color: var(--text); white-space: normal;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .45);
+}
+.xpp-bub::after {
+  content: ''; position: absolute; width: 12px; height: 12px; background: inherit; border: inherit;
+  border-top: 0; border-left: 0; transform: rotate(45deg);
+}
+.xpp-bub.xpp-tl::after { left: 64px; bottom: -8px; }
+.xpp-bub.xpp-tr::after { right: 60px; bottom: -8px; }
+.xpp-bub.xpp-tL::after { left: -8px; top: 22px; transform: rotate(135deg); }
+.xpp-bub.xpp-tR::after { right: -8px; top: 22px; transform: rotate(-45deg); }
+.xpp-who { display: block; font: 600 12px/1.2 var(--sans); font-style: normal; color: var(--c, var(--muted)); margin-bottom: 2px; }
+
+/* text helpers */
+.xpp-big { font: 600 15px/1.35 var(--sans); color: var(--text); }
+.xpp-big b { color: var(--c, var(--text)); }
+.xpp-mid { font: 600 13.5px/1.3 var(--sans); color: var(--text); white-space: nowrap; }
+.xpp-q {
+  display: inline-block; margin-left: 6px; width: 20px; height: 20px; border-radius: 50%; text-align: center;
+  font: 700 13px/20px var(--sans); color: var(--badge-ink); background: var(--red); vertical-align: 1px;
+}
+.xpp-strike { text-decoration: line-through; text-decoration-thickness: 2px; }
+.xpp-strike .xpp-q { display: none; }
+.card.xpp-tight { padding: 6px 12px; }
+.card.xpp-tight .hd { margin-bottom: 2px; }
+.xpp-hint { font: 500 12.5px/1.5 var(--sans); color: var(--muted); text-align: center; }
+.xpp-line {
+  display: flex; gap: 8px; align-items: baseline; font: 12.5px/1.3 var(--sans); color: var(--text);
+  padding: 4px 7px; margin-top: 4px; border-radius: 6px; white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent);
+}
+.xpp-line i { font-style: normal; font-weight: 600; color: var(--muted); min-width: 14px; }
+.xpp-line.red { color: var(--red); }
+.xpp-line.green { color: var(--green); font-weight: 600; }
+
+/* SMART tiles */
+.xpp-tiles { display: flex; gap: 6px; }
+.xpp-tile {
+  flex: 1; height: 42px; display: flex; align-items: center; justify-content: center; border-radius: 10px;
+  font: 800 22px/1 var(--sans); color: var(--muted);
+  background: var(--surface-2); border: 2px dashed var(--line-strong);
+  transition: background-color var(--t), color var(--t), border-color var(--t), transform var(--t);
+}
+.xpp-tile.xpp-on { color: var(--badge-ink); background: var(--green); border: 2px solid var(--green); transform: translateY(-2px); }
+
+/* key results */
+.card.xpp-kr { padding: 7px 12px 8px; }
+.xpp-krh { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font: 13px/1.3 var(--sans); white-space: nowrap; }
+.xpp-krh b { color: var(--c, var(--text)); margin-right: 3px; }
+.xpp-krh small { font: 500 12px/1.2 var(--mono); color: var(--muted); }
+.xpp-krb { display: grid; grid-template-columns: 1fr 40px; gap: 8px; align-items: center; margin-top: 6px; }
+.xpp-krb > b { font: 700 14px/1 var(--mono); text-align: right; color: var(--c, var(--text)); border-radius: 4px; }
+.xpp-track { position: relative; display: block; height: 12px; border-radius: 6px; background: color-mix(in srgb, var(--line-strong) 35%, transparent); }
+.xpp-track i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 6px; background: var(--c, var(--gray)); transition: width var(--t), background-color var(--t); }
+.xpp-track em { position: absolute; left: 70%; top: -3px; bottom: -3px; width: 0; border-left: 2px dashed var(--text); opacity: .55; }
+.xpp-score {
+  font: 600 13px/1 var(--mono); text-align: center; padding: 7px 0; border-radius: 999px; white-space: nowrap;
+  color: var(--c, var(--green)); border: 1.5px solid var(--c, var(--green));
+  background: color-mix(in srgb, var(--c, var(--green)) 12%, var(--card));
+}
+.xpp-score b { font-size: 15px; }
+.xpp-tag { font: 600 12px/1 var(--mono); text-align: center; color: var(--muted); white-space: nowrap; }
+
+/* weekly check-in */
+.xpp-weeks { display: flex; gap: 6px; margin: 2px 0 4px; }
+.xpp-weeks i {
+  width: 15px; height: 15px; border-radius: 50%; background: var(--surface-2); border: 1.5px solid var(--line-strong);
+  transition: background-color var(--t), border-color var(--t);
+}
+.xpp-weeks i.xpp-on { background: var(--c, var(--blue)); border-color: var(--c, var(--blue)); }
+.chip.xpp-chip { font-size: 12px; padding: 5px 8px; }
+
+/* conversation layers (stacked, getting deeper) */
+.xpp-layer {
+  box-sizing: border-box; padding: 6px 10px; border-radius: 10px; text-align: center; height: 46px;
+  display: flex; flex-direction: column; justify-content: center; gap: 2px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+}
+.xpp-layer b { font: 700 13.5px/1.1 var(--sans); color: var(--text); white-space: nowrap; }
+.xpp-layer small { font: 500 12px/1.1 var(--sans); color: var(--c, var(--muted)); white-space: nowrap; }
+.xpp-bad {
+  font: 600 13px/1 var(--sans); text-align: center; padding: 7px 0; border-radius: 8px; white-space: nowrap;
+  color: var(--c, var(--red)); text-decoration: line-through; border: 1.5px dashed var(--c, var(--red));
+  background: color-mix(in srgb, var(--c, var(--red)) 9%, var(--card));
+}
+.xpp-table { border-radius: 6px; background: color-mix(in srgb, var(--line-strong) 60%, var(--card)); }
+
+/* stress gauge */
+.xpp-arc { fill: none; stroke-width: 12; stroke-linecap: butt; }
+.xpp-arc.green { stroke: var(--green); }
+.xpp-arc.amber { stroke: var(--amber); }
+.xpp-arc.red { stroke: var(--red); }
+.xpp-needle { transform-origin: 74px 74px; transform: rotate(var(--a, -90deg)); transition: transform var(--t); }
+.xpp-needle line { stroke: var(--text); stroke-width: 3.5; stroke-linecap: round; }
+.xpp-needle circle { fill: var(--text); }
+.xpp-glabel { font: 600 13px/1 var(--sans); text-align: center; color: var(--muted); }
+.xpp-glabel b { font: 700 16px/1 var(--mono); color: var(--c, var(--text)); margin-left: 4px; }
+
+/* GROW path */
+.xpp-road { fill: none; stroke: var(--line-strong); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 2 12; }
+.wire.xpp-prog { stroke: var(--green); stroke-width: 6; stroke-linecap: round; }
+.xpp-mile {
+  box-sizing: border-box; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 2;
+  font: 800 22px/1 var(--sans); color: var(--muted); background: var(--card); border: 3px solid var(--line-strong);
+}
+.xpp-mile.xpp-on { color: var(--badge-ink); background: var(--c, var(--green)); border-color: var(--c, var(--green)); }
+.xpp-mlabel { font: 600 13px/1.2 var(--sans); text-align: center; color: var(--text); white-space: nowrap; }
+.chip.xpp-opt { justify-content: center; font: 600 12.5px/1 var(--sans); }
+
+/* tell <-> ask spectrum */
+.xpp-spec { border-radius: 6px; background: linear-gradient(90deg, var(--amber), color-mix(in srgb, var(--amber) 40%, var(--green)), var(--green)); opacity: .85; }
+.xpp-knob { box-sizing: border-box; border-radius: 50%; background: var(--card); border: 4px solid var(--c, var(--accent)); z-index: 3; }
+
+.xpp-end { font: 700 14px/20px var(--sans); text-align: center; color: var(--c, var(--text)); }
+.xpp-note { font: 500 12px/1.2 var(--sans); color: var(--c, var(--muted)); white-space: nowrap; }
+.xpp-right { text-align: right; }

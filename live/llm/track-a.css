@@ -1,0 +1,144 @@
+/* Transformers & LLMs track, part A — stage visuals for scenes-a.js. Every class is prefixed lla-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+.lla-off { opacity: 0 !important; }
+.lla-mono { font: 600 13px/1.6 var(--mono); color: var(--text); white-space: nowrap; }
+.lla-mono b { color: var(--c, var(--accent)); }
+.lla-note { font: 11.5px/1.3 var(--sans); color: var(--muted); margin-top: 6px; }
+.lla-muted { color: var(--muted); }
+.lla-tick { text-align: center; font: 500 11.5px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.lla-tick.lla-left { text-align: left; }
+.lla-tick.lla-right { text-align: right; }
+.lla-monol { font-family: var(--mono); font-size: 12px; }
+
+/* a word / small token chip */
+.lla-wd {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 8px;
+  font: 600 12.5px/1 var(--mono); color: var(--text); white-space: nowrap; z-index: 2;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 13%, var(--card));
+}
+
+.packet.lla-pk { font-size: 11px; padding: 4px 7px; }
+.packet.lla-dot { padding: 0; width: 12px; height: 12px; background: var(--c, var(--accent)); }
+
+/* ---------- tokenization ---------- */
+.lla-wbox {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 8px;
+  font: 600 16px/1 var(--mono); color: var(--text); white-space: pre;
+  border: 1.5px dashed var(--line-strong); background: var(--surface-2);
+}
+.stage .item.lla-tok {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 8px;
+  font: 600 16px/1 var(--mono); color: var(--text); white-space: nowrap; z-index: 2;
+  border: 1.5px solid transparent; background: transparent;
+  transition: left var(--t) cubic-bezier(.2, .8, .2, 1), top var(--t), width var(--t) cubic-bezier(.2, .8, .2, 1),
+    opacity var(--t), transform var(--t), background-color var(--t), border-color var(--t), box-shadow var(--t);
+}
+.lla-tok i {
+  font-style: normal; display: inline-block; flex: none; width: 13px; margin: 0 1px; text-align: center;
+  padding: 8px 0; border-radius: 4px; box-sizing: border-box;
+  border: 1px solid var(--line-strong); background: var(--card);
+  transition: width var(--t), margin var(--t), border-color var(--t), background-color var(--t);
+}
+.stage .item.lla-tok.lla-merged {
+  border-color: color-mix(in srgb, var(--c, var(--blue)) 70%, transparent);
+  background: color-mix(in srgb, var(--c, var(--blue)) 15%, var(--card));
+}
+.lla-tok.lla-merged i { width: 9.6px; margin: 0; border-color: transparent; background: transparent; }
+.lla-brk { box-sizing: border-box; border: 2px solid var(--c, var(--gray)); border-top: 0; border-radius: 0 0 5px 5px; }
+.lla-blab { text-align: center; font: 700 12px/1.2 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; }
+.lla-id {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 6px;
+  font: 700 12px/1 var(--mono); color: var(--text); z-index: 3;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--purple)) 70%, transparent);
+  background: color-mix(in srgb, var(--c, var(--purple)) 16%, var(--card));
+}
+.lla-mline {
+  font: 13px/1.55 var(--mono); color: var(--muted); white-space: pre; padding: 0 6px; border-radius: 5px;
+  transition: opacity var(--t), background-color var(--t);
+}
+.lla-mline b { color: var(--c, var(--blue)); }
+.lla-mline.lla-on { background: color-mix(in srgb, var(--c, var(--blue)) 15%, transparent); color: var(--text); }
+.lla-vocab { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; grid-auto-flow: column; grid-template-rows: repeat(4, auto); }
+.lla-vocab div {
+  display: flex; justify-content: space-between; font: 13px/1 var(--mono); padding: 5px 8px; border-radius: 6px;
+  color: var(--muted); background: var(--surface-2); transition: background-color var(--t), color var(--t);
+}
+.lla-vocab div b { color: var(--text); }
+.lla-vocab div.lla-hit { color: var(--text); background: color-mix(in srgb, var(--c, var(--purple)) 20%, var(--card)); }
+
+/* ---------- positional encoding ---------- */
+.lla-axis { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+.lla-guide { fill: none; stroke: var(--line-strong); stroke-width: 1.2; stroke-dasharray: 3 4; transition: opacity var(--t); }
+.wire.lla-wave { stroke: var(--c, var(--blue)); stroke-width: 2.6; stroke-linejoin: round; }
+.wire.lla-wave.dashed { stroke-dasharray: .012 .01; }
+.lla-pt {
+  box-sizing: border-box; border-radius: 50%; z-index: 3;
+  background: var(--c, var(--blue)); border: 2px solid var(--card);
+}
+.lla-col { display: flex; flex-direction: column; gap: 2px; border-radius: 6px; padding: 0; }
+.lla-col i { display: block; height: 14px; border-radius: 3px; }
+.lla-col.glow { border-radius: 4px; }
+.lla-dl { line-height: 14px; text-align: right; }
+.lla-legend { font: 12px/1 var(--mono); color: var(--text); }
+.lla-legend div { display: flex; align-items: center; gap: 8px; height: 20px; }
+.lla-sw { display: inline-block; width: 26px; border-top: 3px solid var(--c, var(--blue)); }
+.lla-sw.lla-dash { border-top-style: dashed; }
+.lla-sum {
+  display: grid; grid-template-columns: 30px 1fr 1fr 1fr; gap: 1px 6px;
+  font: 12px/1 var(--mono); color: var(--text); text-align: right;
+}
+.lla-sum span { padding: 2px 5px; border-radius: 4px; transition: opacity var(--t); }
+.lla-sum .lla-sh { font-weight: 700; color: var(--muted); padding-bottom: 4px; }
+.lla-sum .lla-sd { color: var(--muted); text-align: left; }
+.lla-sum b { color: var(--c, var(--purple)); }
+.lla-pecard .lla-c1, .lla-pecard .lla-c2 { opacity: 0; }
+.lla-pecard.lla-s1 .lla-c1, .lla-pecard.lla-s2 .lla-c2 { opacity: 1; }
+
+/* ---------- multi-head attention ---------- */
+.wire.lla-arc { stroke: var(--c, var(--accent)); stroke-width: 2.4; transition: stroke-dashoffset calc(.8s / var(--spd)) ease, opacity var(--t); }
+.wire.lla-arc.drawn.lla-faint { opacity: .15; }
+.lla-lane { font: 13px/1.2 var(--mono); color: var(--text); }
+.lla-lane b { display: block; color: var(--c, var(--text)); font-size: 14px; }
+.lla-lane small { display: block; font-size: 11px; color: var(--muted); white-space: nowrap; margin-top: 2px; }
+.lla-vec { display: flex; gap: 2px; box-sizing: border-box; padding: 2px; border-radius: 5px; background: var(--surface-2); }
+.lla-vec i { flex: 1; border-radius: 3px; }
+.lla-vcol { display: flex; flex-direction: column; gap: 1px; box-sizing: border-box; padding: 2px; border-radius: 5px; background: var(--surface-2); }
+.lla-vcol i { display: block; height: 14px; border-radius: 3px; transition: opacity var(--t); }
+.lla-vcol.lla-empty i { opacity: 0; }
+
+/* ---------- transformer block ---------- */
+.lla-box {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; box-sizing: border-box;
+  border-radius: 10px; z-index: 2; color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.lla-box b { font: 600 13px/1.2 var(--sans); }
+.lla-box small { font: 11px/1.3 var(--mono); color: var(--muted); }
+.wire.lla-res { stroke: var(--green); stroke-dasharray: 1; }
+.lla-poly {
+  fill: color-mix(in srgb, var(--amber) 10%, transparent); stroke: color-mix(in srgb, var(--amber) 45%, transparent);
+  stroke-width: 1.2; transition: opacity var(--t);
+}
+.lla-mask { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; box-sizing: border-box; }
+.lla-mask i {
+  display: flex; align-items: center; justify-content: center; border-radius: 4px; font: 600 11px/1 var(--mono); font-style: normal;
+}
+.lla-mask .lla-ok { background: color-mix(in srgb, var(--c, var(--blue)) 35%, var(--card)); }
+.lla-mask .lla-x { color: var(--muted); background: repeating-linear-gradient(45deg, var(--surface-2) 0 4px, var(--card) 4px 7px); border: 1px solid var(--line); }
+.lla-bar {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 7px;
+  font: 700 12.5px/1 var(--mono); color: var(--text); z-index: 2;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+}
+.lla-layer {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 6px;
+  font: 600 11px/1 var(--mono); color: var(--muted);
+  border: 1.5px solid var(--line-strong); background: var(--surface-2);
+}
+.lla-layer.lla-lit { color: var(--text); border-color: color-mix(in srgb, var(--purple) 60%, transparent); background: color-mix(in srgb, var(--purple) 14%, var(--card)); }
+.stage .item.lla-rise { z-index: 3; transition: left calc(.22s / var(--spd)) ease, top calc(.22s / var(--spd)) ease, opacity var(--t), transform var(--t); }
+.lla-rise i { transition: background-color calc(.22s / var(--spd)); }

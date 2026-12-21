@@ -1,0 +1,6 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+# Never publish source books or audio
+book-source/
+*.mp3

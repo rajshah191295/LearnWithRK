@@ -1,0 +1,122 @@
+/* AI track (part A) — stage visuals for gradient descent, regression, k-NN, k-means, decision tree.
+ * Every class is prefixed `aia-`. Colours are read as var(--c, fallback) so the shared
+ * tone classes (blue/green/...) keep working; nothing here declares --c. */
+
+/* hide/show for SVG shapes (the shared .hidden also scales, which misplaces SVG) */
+.aia-off { opacity: 0 !important; }
+
+/* plot axes, ticks, curves */
+.aia-axis { fill: none; stroke: var(--line-strong); stroke-width: 2; stroke-linecap: round; }
+.aia-tick { text-align: center; font: 500 11px/1 var(--mono); color: var(--muted); }
+.aia-curve {
+  fill: none; stroke: var(--c, var(--blue)); stroke-width: 3; stroke-linejoin: round;
+  transition: opacity var(--t);
+}
+
+/* gradient descent */
+.aia-tan {
+  fill: none; stroke: var(--amber); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 7 5;
+  transition: d var(--t) cubic-bezier(.2, .8, .2, 1), opacity var(--t);
+}
+.aia-stepbar {
+  fill: none; stroke: var(--c, var(--amber)); stroke-width: 3; stroke-linecap: round;
+  transition: d var(--t) cubic-bezier(.2, .8, .2, 1), opacity var(--t);
+}
+.aia-arc { stroke: var(--c, var(--red)); stroke-dasharray: 1; }
+.wire.aia-arc.drawn { stroke-dashoffset: 0; }
+
+/* dots / points (positioned by LL.item; tone class picks the colour) */
+.aia-dot {
+  box-sizing: border-box; border-radius: 50%;
+  background: color-mix(in srgb, var(--c, var(--gray)) 78%, var(--card));
+  border: 2px solid var(--c, var(--gray));
+}
+.aia-ball {
+  background: var(--c, var(--blue));
+  border: 2px solid color-mix(in srgb, var(--c, var(--blue)) 55%, var(--card));
+  box-shadow: 0 6px 14px -6px color-mix(in srgb, var(--c, var(--blue)) 80%, transparent);
+}
+#ghostA.aia-ball, #ghostB.aia-ball { background: transparent; border: 2.5px dashed var(--c, var(--red)); box-shadow: none; }
+.aia-trail { background: var(--card); border: 2px solid var(--c, var(--amber)); }
+.aia-q-pt {
+  display: flex; align-items: center; justify-content: center;
+  font: 700 14px/1 var(--mono); color: var(--card); z-index: 3;
+}
+
+/* linear regression */
+.aia-rline {
+  fill: none; stroke: var(--c, var(--purple)); stroke-width: 3.2; stroke-linecap: round;
+  transition: d calc(.9s / var(--spd)) cubic-bezier(.3, .7, .3, 1), opacity var(--t);
+}
+.aia-res {
+  fill: none; stroke: var(--red); stroke-width: 2; stroke-dasharray: 4 3;
+  transition: d calc(.9s / var(--spd)) cubic-bezier(.3, .7, .3, 1), opacity var(--t);
+}
+.aia-meter { height: 10px; margin-top: 9px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.aia-meter i { display: block; height: 100%; width: 100%; border-radius: 99px; background: var(--c, var(--red)); transition: width calc(.9s / var(--spd)) ease; }
+
+/* k-NN */
+.wire.aia-dl { stroke: var(--line-strong); stroke-width: 1.4; transition: stroke-dashoffset calc(.5s / var(--spd)) ease, opacity var(--t), stroke var(--t); }
+.wire.aia-dl.aia-near { stroke: var(--green); stroke-width: 2.6; }
+.wire.aia-dl.aia-faint { opacity: .14; }
+.aia-ring {
+  fill: color-mix(in srgb, var(--green) 7%, transparent); stroke: var(--green);
+  stroke-width: 2; stroke-dasharray: 8 6; transition: opacity var(--t);
+}
+.aia-lrow {
+  display: flex; align-items: center; gap: 10px; font: 13px/1 var(--mono);
+  padding: 6px 8px; margin-top: 4px; border-radius: 7px; border: 1.5px solid transparent;
+  transition: opacity var(--t), background-color var(--t), border-color var(--t);
+}
+.aia-lrow b { font-weight: 600; min-width: 40px; }
+.aia-lrow i { font-style: normal; color: var(--muted); }
+.aia-lrow.aia-pick { background: color-mix(in srgb, var(--green) 12%, transparent); border-color: color-mix(in srgb, var(--green) 50%, transparent); }
+.aia-lrow.dim { opacity: .35; }
+.aia-sw { width: 12px; height: 12px; border-radius: 50%; background: var(--c, var(--gray)); flex: none; }
+.aia-more { font: 12px var(--mono); color: var(--muted); padding: 6px 8px 0; }
+.aia-votes { display: flex; gap: 10px; margin-top: 4px; }
+.aia-votes .chip { font-size: 15px; padding: 8px 12px; }
+
+/* k-means */
+.aia-cent { z-index: 4; }
+.aia-cent::before, .aia-cent::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 30px; height: 7px; border-radius: 4px;
+  background: var(--c, var(--gray)); box-shadow: 0 0 0 2px var(--stage);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.aia-cent::after { transform: translate(-50%, -50%) rotate(-45deg); }
+.wire.aia-ktrail { stroke: var(--c, var(--line-strong)); stroke-width: 2; opacity: 0; }
+.wire.aia-ktrail.drawn { opacity: .6; }
+
+/* decision tree */
+.aia-q, .aia-leaf {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+  font: 700 15px/1 var(--mono); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.aia-q { border-radius: 12px; }
+.aia-leaf { border-radius: 999px; }
+.wire.aia-edge { stroke-dashoffset: 1; transition: stroke-dashoffset calc(.8s / var(--spd)) ease, opacity var(--t), stroke var(--t), stroke-width var(--t); }
+.wire.aia-edge.drawn { stroke-dashoffset: 0; }
+.wire.aia-edge.aia-lit { stroke: var(--amber); stroke-width: 4.5; }
+.aia-elab {
+  text-align: center; font: 600 11.5px/1 var(--mono); color: var(--muted);
+  padding: 4px 0; border-radius: 6px; background: var(--stage); border: 1px solid var(--line);
+}
+.aia-elab.aia-lit { color: var(--badge-ink); background: var(--amber); border-color: var(--amber); }
+.aia-feat {
+  box-sizing: border-box; padding: 7px 8px; border-radius: 12px; z-index: 6;
+  border: 2px solid color-mix(in srgb, var(--c, var(--blue)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--blue)) 9%, var(--card));
+  box-shadow: 0 10px 22px -12px rgba(15, 20, 40, .55);
+}
+.aia-fh { font: 700 12px/1 var(--mono); color: var(--c, var(--blue)); margin-bottom: 5px; white-space: nowrap; }
+.aia-fh b { color: var(--c, var(--blue)); }
+.aia-frow {
+  display: flex; justify-content: space-between; gap: 6px; font: 11.5px/1 var(--mono);
+  padding: 3px 5px; border-radius: 5px; transition: background-color var(--t);
+}
+.aia-frow i { font-style: normal; color: var(--muted); }
+.aia-frow b { font-weight: 600; color: var(--text); }
+.aia-frow.aia-ask { background: color-mix(in srgb, var(--amber) 30%, transparent); }

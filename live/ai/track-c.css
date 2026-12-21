@@ -1,0 +1,132 @@
+/* AI track, part C — stage visuals for scenes-c.js (convolution, CNN pipeline, word embeddings).
+ * Every class is prefixed aic-. Tone classes (gray/blue/...) set --c; these rules only read it. */
+
+.aic-center { text-align: center; }
+.aic-off { opacity: 0 !important; }
+
+/* ---------- convolution ---------- */
+.aic-px {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+  font: 700 15px/1 var(--mono); padding-bottom: 10px; border: 1px solid color-mix(in srgb, var(--line-strong) 70%, transparent);
+}
+/* the "image" keeps real pixel brightness in both themes */
+.aic-px.aic-hi { background: #eef1f7; color: #1b2030; }
+.aic-px.aic-lo { background: #262c3b; color: #c9cfdd; }
+.aic-win {
+  display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); box-sizing: border-box;
+  z-index: 3; border-radius: 6px; border: 3px solid var(--amber);
+  background: color-mix(in srgb, var(--amber) 14%, transparent);
+}
+.aic-win i {
+  align-self: end; justify-self: end; margin: 0 3px 2px 0; font: 700 11px/1 var(--mono); font-style: normal;
+  color: #fff; background: var(--amber); padding: 1px 3px; border-radius: 3px;
+}
+.stage .item.aic-win.aic-fast {
+  transition: left calc(.18s / var(--spd)) ease, top calc(.18s / var(--spd)) ease, opacity var(--t), box-shadow var(--t);
+}
+.aic-edgebar { border-radius: 3px; background: var(--green); z-index: 4; box-shadow: 0 0 12px var(--green); }
+.aic-kc {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; margin: 0;
+  font: 700 16px/1 var(--mono); color: var(--c, var(--text));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+}
+.aic-pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+.aic-q {
+  display: block; text-align: center; font: 600 12.5px/1 var(--mono); padding: 7px 0; border-radius: 6px;
+  color: var(--c, var(--text));
+  background: color-mix(in srgb, var(--c, var(--gray)) 13%, transparent);
+  border: 1px solid color-mix(in srgb, var(--c, var(--gray)) 40%, transparent);
+  transition: color var(--t), background-color var(--t);
+}
+.aic-q.gray { color: var(--muted); }
+.aic-sum { margin-top: 9px; font: 600 14px/1.2 var(--mono); color: var(--muted); text-align: right; }
+.aic-sum b { display: inline-block; min-width: 34px; text-align: center; color: var(--text); font-size: 17px; padding: 2px 4px; border-radius: 5px; }
+.aic-fm {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+  font: 700 16px/1 var(--mono); color: var(--text);
+  border: 1.5px dashed var(--line-strong); background: var(--card);
+}
+.aic-fm.aic-fill {
+  border-style: solid; border-color: color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.aic-fm.aic-fill.amber, .aic-fm.aic-fill.green { background: color-mix(in srgb, var(--c) 32%, var(--card)); }
+.aic-fm.aic-fill.gray { color: var(--muted); }
+.aic-hl { box-sizing: border-box; border: 2.5px solid var(--green); border-radius: 8px; z-index: 3; pointer-events: none; }
+
+/* ---------- CNN pipeline ---------- */
+.aic-map {
+  display: grid; box-sizing: border-box; border-radius: 4px; overflow: hidden;
+  border: 1px solid var(--line-strong); background: var(--card);
+}
+.aic-g8 { grid-template-columns: repeat(8, 1fr); }
+.aic-g6 { grid-template-columns: repeat(6, 1fr); }
+.aic-g3 { grid-template-columns: repeat(3, 1fr); }
+.aic-g1 { grid-template-columns: 1fr; }
+.aic-map i { display: block; transition: background-color var(--t); }
+.aic-map i.aic-ink { background: color-mix(in srgb, var(--text) 85%, var(--card)); }
+.aic-map i.aic-pos { background: color-mix(in srgb, var(--blue) var(--a, 0%), var(--card)); }
+.aic-map i.aic-neg { background: color-mix(in srgb, var(--red) var(--a, 0%), var(--card)); }
+.aic-map.aic-relu i.aic-neg { background: var(--card); }
+.aic-vdots { text-align: center; font: 700 16px/1 var(--mono); color: var(--muted); }
+
+.aic-dense { fill: none; stroke: var(--blue); stroke-width: .8; opacity: 0; transition: opacity var(--t); }
+.aic-dense.aic-on { opacity: .28; }
+.aic-dense.aic-on.aic-faint { opacity: .1; }
+
+.aic-row {
+  display: flex; align-items: center; gap: 8px; box-sizing: border-box; padding: 0 10px; border-radius: 999px;
+  font: 600 12.5px/1 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.aic-row > b { width: 12px; text-align: center; }
+.aic-row em { width: 40px; text-align: right; font-style: normal; color: var(--muted); }
+.aic-row.green em { color: var(--green); font-weight: 700; }
+.aic-bar { flex: 1; height: 9px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.aic-bar i { display: block; height: 100%; width: 0; border-radius: 5px; background: var(--c, var(--accent)); transition: width calc(.9s / var(--spd)) ease; }
+.aic-row.gray .aic-bar i { background: var(--blue); }
+
+.aic-zh { font: 600 13px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.aic-zc {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 6px;
+  font: 700 13px/1 var(--mono); color: var(--c, var(--text));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.aic-zc.gray { color: var(--muted); }
+.aic-zwin {
+  box-sizing: border-box; border: 3px solid var(--amber); border-radius: 8px; z-index: 3; pointer-events: none;
+  background: color-mix(in srgb, var(--amber) 10%, transparent);
+}
+.aic-zarr { text-align: center; font: 700 13px/1 var(--mono); color: var(--amber); }
+
+/* ---------- word embeddings ---------- */
+.aic-axis { fill: none; stroke: var(--line-strong); stroke-width: 2; stroke-linecap: round; }
+.aic-tick { font: 500 11px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.aic-blob {
+  fill: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent);
+  stroke: color-mix(in srgb, var(--c, var(--gray)) 55%, transparent); stroke-width: 1.5; stroke-dasharray: 5 4;
+  transition: opacity var(--t);
+}
+.aic-blob.aic-faint { opacity: .45; }
+.aic-blabel { font: 700 12px/1 var(--mono); color: var(--c, var(--muted)); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+.aic-wdot {
+  border-radius: 50%; box-sizing: border-box; z-index: 2;
+  background: var(--c, var(--gray)); border: 2px solid var(--card);
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--c, var(--gray)) 70%, transparent);
+}
+.aic-wlab { font: 600 12.5px/1.2 var(--mono); color: var(--text); white-space: nowrap; z-index: 2; }
+.aic-wlab.aic-win-lab { color: var(--green); font-weight: 800; }
+.aic-vlab { color: var(--amber); font-weight: 800; }
+.aic-vring { border-radius: 50%; box-sizing: border-box; border: 2.5px dashed var(--amber); z-index: 3; }
+.aic-ray { fill: none; stroke-width: 2; stroke-linecap: round; transition: opacity var(--t); }
+.aic-ray-a { stroke: var(--green); }
+.aic-ray-b { stroke: var(--red); }
+.aic-ray-v { stroke: var(--amber); stroke-dasharray: 6 4; }
+.wire.aic-arrow { stroke: var(--amber); stroke-width: 3; }
+.aic-oflab {
+  font: 700 12px/1 var(--mono); color: var(--amber); white-space: nowrap; padding: 3px 6px; border-radius: 5px;
+  background: color-mix(in srgb, var(--amber) 14%, var(--card));
+}

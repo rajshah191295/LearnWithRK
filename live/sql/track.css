@@ -1,0 +1,54 @@
+/* Databases & SQL track — table grids and states on the stage.
+ * Geometry: title strip 28px, header row 24px, data rows 30px (border-box). */
+/* tone classes (blue, green…) set --c; gray when none is given */
+.dbt {
+  background: var(--card);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  border-radius: 10px; overflow: hidden;
+  font: 14px/1 var(--mono); color: var(--text);
+  box-shadow: 0 8px 20px -14px rgba(15, 20, 40, .45);
+}
+.dbt .tn {
+  box-sizing: border-box; height: 28px; line-height: 28px; padding: 0 10px; white-space: nowrap;
+  font-weight: 600; color: var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 13%, var(--card));
+}
+.dbt .tr {
+  box-sizing: border-box; display: flex; height: 30px; overflow: hidden;
+  border-top: 1px solid var(--line);
+  transition: background-color var(--t), opacity var(--t), transform var(--t), height var(--t), border-color var(--t);
+}
+.dbt .tr.th { height: 24px; font-size: 12px; font-weight: 600; color: var(--muted); background: color-mix(in srgb, var(--gray) 6%, var(--card)); }
+.dbt .td {
+  box-sizing: border-box; flex: none; padding: 0 9px; line-height: 29px; white-space: nowrap; overflow: hidden;
+  transition: background-color var(--t), color var(--t), opacity var(--t);
+}
+.dbt .tr.th .td { line-height: 23px; }
+
+/* row states */
+.dbt .tr.scan { background: color-mix(in srgb, var(--amber) 22%, var(--card)); }
+.dbt .tr.seen { background: color-mix(in srgb, var(--amber) 9%, var(--card)); }
+.dbt .tr.hit { background: color-mix(in srgb, var(--green) 20%, var(--card)); font-weight: 600; }
+.dbt .tr.miss { opacity: .35; }
+.dbt .tr.miss .td { text-decoration: line-through; }
+.dbt .tr.tint { background: color-mix(in srgb, var(--c, var(--gray)) 20%, var(--card)); }
+.dbt .tr.fold { height: 0; opacity: 0; border-top-width: 0; }
+
+/* cell states */
+.dbt .td.hl { background: color-mix(in srgb, var(--blue) 18%, transparent); color: var(--blue); font-weight: 600; }
+.dbt .td.null { color: var(--muted); font-style: italic; background: color-mix(in srgb, var(--gray) 12%, transparent); }
+.dbt .td.pend { background: color-mix(in srgb, var(--amber) 22%, transparent); outline: 1.5px dashed var(--amber); outline-offset: -3px; font-weight: 600; }
+.dbt .td.ok { background: color-mix(in srgb, var(--green) 20%, transparent); color: var(--green); font-weight: 600; }
+.dbt .td.bad { background: color-mix(in srgb, var(--red) 18%, transparent); color: var(--red); font-weight: 600; }
+
+/* row scanner + link lines */
+.scanner { font-size: 15px; line-height: 22px; color: var(--amber); }
+.wire.link { stroke: var(--green); stroke-width: 2.4; }
+.wire.ptr.drawn { opacity: .5; }
+.wire.hot { stroke: var(--green); stroke-width: 2.6; opacity: 1; }
+
+/* transaction box */
+.txbox {
+  border: 2px dashed color-mix(in srgb, var(--c, var(--amber)) 70%, transparent); border-radius: 16px; padding: 10px 14px;
+  background: color-mix(in srgb, var(--c, var(--amber)) 7%, transparent);
+}
+.txbox.solid { border-style: solid; }

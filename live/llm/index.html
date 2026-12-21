@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transformers &amp; LLMs · Live Learning</title>
+  <meta name="description" content="How Transformers and large language models work, as live, looping animations synced with Python code.">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="track-a.css">
+  <link rel="stylesheet" href="track-b.css">
+  <link rel="stylesheet" href="advanced.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark"></span>Live Learning</a>
+    <span class="crumbs">/ <b>Transformers &amp; LLMs</b></span>
+    <span class="grow"></span>
+    <button class="theme-btn" id="theme-btn" title="Toggle theme" aria-label="Toggle light / dark theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18V4a8 8 0 0 1 0 16z"/></svg>
+    </button>
+  </header>
+
+  <div class="track">
+    <aside class="side">
+      <div class="side-h"><b>Transformers &amp; LLMs</b><small>8 live demos · Python</small></div>
+      <nav id="scene-list" aria-label="Concepts"></nav>
+    </aside>
+
+    <main>
+      <div class="scene-head">
+        <div class="meta"><span class="pill" id="scene-pillar"></span><small id="scene-count"></small></div>
+        <h1 id="scene-title"></h1>
+        <p id="scene-tag"></p>
+      </div>
+
+      <div id="player"></div>
+
+      <p class="kbd-hint"><kbd>Space</kbd> play / pause · <kbd>←</kbd> <kbd>→</kbd> step · <kbd>R</kbd> restart · <kbd>F</kbd> fullscreen · click the dots to jump</p>
+
+      <nav class="pager">
+        <a id="prev-scene" class="none"></a>
+        <a id="next-scene" class="none"></a>
+      </nav>
+    </main>
+  </div>
+
+  <script src="../assets/js/player.js"></script>
+  <script src="scenes-a.js"></script>
+  <script src="scenes-b.js"></script>
+  <script src="advanced.js"></script>
+  <script src="deeper.js"></script>
+  <script>
+    var ORDER = ['tokenization', 'positional-encoding', 'multi-head-attention', 'transformer-block',
+      'next-token', 'sampling', 'llm-training', 'rag'];
+    var rank = function (s) { var i = ORDER.indexOf(s.id); return i < 0 ? 99 : i; };
+    var SC = (window.LLM_SCENES || []).slice().sort(function (x, y) { return rank(x) - rank(y); });
+    LL.mountTrack({ title: 'LLMs', lang: 'python', scenes: SC });
+  </script>
+</body>
+</html>

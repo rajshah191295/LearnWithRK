@@ -1,0 +1,52 @@
+/* Data Structures track — advanced lessons (heap, AVL, trie). Every class is prefixed xd-. */
+
+/* shared: tree edges */
+.wire.xd-edge { stroke-width: 2.6; }
+.wire.xd-edge.xd-hot { stroke: var(--green); stroke-width: 4.5; }
+.wire.xd-edge.dim { opacity: .3; }
+.wire.xd-edge.xd-miss { stroke: var(--red); stroke-dasharray: .08 .06; stroke-dashoffset: 0; }
+.wire.xd-edge.xd-miss:not(.drawn) { opacity: 0; }
+.xd-math .field b { min-width: 44px; text-align: right; color: var(--c, var(--purple)); }
+.xd-ptr { font: 700 14px var(--mono); color: var(--c, var(--amber)); text-align: center; white-space: nowrap; z-index: 6; }
+
+/* heap */
+.xd-hn {
+  width: 44px; height: 44px; padding: 0; border-radius: 50%; display: grid; place-items: center;
+  font: 700 16px var(--mono); color: var(--c, var(--blue)); z-index: 3;
+}
+.xd-cell {
+  width: 50px; height: 44px; padding: 0; border-radius: 9px; display: grid; place-items: center;
+  font: 700 17px var(--mono); color: var(--c, var(--blue)); z-index: 3;
+}
+.xd-slot {
+  width: 50px; height: 44px; border-radius: 9px; border: 2px dashed var(--line-strong);
+  background: color-mix(in srgb, var(--surface-2) 70%, transparent);
+}
+.xd-ix { width: 50px; text-align: center; font: 600 12px var(--mono); color: var(--muted); }
+
+/* AVL */
+.xd-tn {
+  width: 44px; height: 44px; padding: 0; border-radius: 50%; display: grid; place-items: center;
+  font: 700 16px var(--mono); color: var(--c, var(--blue)); z-index: 3;
+}
+.xd-bf {
+  position: absolute; top: -12px; right: -20px; min-width: 26px; padding: 3px 5px; border-radius: 999px;
+  font: 700 12px/1 var(--mono); text-align: center; color: var(--badge-ink);
+  background: var(--c, var(--gray)); transition: background-color var(--t);
+}
+
+/* trie */
+.xd-tr {
+  width: 40px; height: 40px; padding: 0; border-radius: 50%; display: grid; place-items: center;
+  font: 700 17px var(--mono); color: var(--c, var(--blue)); z-index: 3;
+}
+.xd-tr.xd-end {
+  outline: 3px solid color-mix(in srgb, var(--c, var(--green)) 65%, transparent); outline-offset: 3px;
+}
+.xd-tr.xd-ghost { border-style: dashed; background: transparent; box-shadow: none; }
+.xd-word { display: flex; gap: 4px; min-height: 30px; font: 700 22px/30px var(--mono); }
+.xd-word span, .xd-word b {
+  width: 26px; text-align: center; border-radius: 6px; color: var(--text);
+  transition: background-color var(--t), color var(--t);
+}
+.xd-word b.xd-on { color: var(--badge-ink); background: var(--amber); }

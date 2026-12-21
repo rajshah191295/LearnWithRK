@@ -1,0 +1,112 @@
+/* Neural Networks track — ADVANCED lessons (XOR / hidden layers, optimizers, init & norm).
+ * Every class is prefixed `xnn-`. Colours are read as var(--c, fallback) so the shared
+ * tone classes (blue/green/...) keep working; nothing here declares --c. */
+
+/* hide/show for SVG shapes (the shared .hidden also scales, which misplaces SVG) */
+.xnn-off { opacity: 0 !important; }
+.xnn-faint { opacity: .3 !important; }
+
+/* frames, axes, ticks, labels */
+.xnn-frame { fill: color-mix(in srgb, var(--surface-2) 45%, transparent); stroke: var(--line-strong); stroke-width: 1.5; }
+.xnn-grid { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.xnn-axis { fill: none; stroke: var(--line-strong); stroke-width: 2; stroke-linecap: round; }
+.xnn-axis.xnn-dash { stroke-dasharray: 6 5; stroke-width: 1.5; }
+.xnn-tick { text-align: center; font: 500 12px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.xnn-tick.xnn-r { text-align: right; }
+.xnn-axl { font: 700 13px/1 var(--mono); color: var(--muted); }
+.xnn-flab { font: 700 14px/1 var(--mono); color: var(--c, var(--text)); }
+.xnn-rule { font: 600 13px/1 var(--mono); color: var(--muted); padding: 6px 10px; border-radius: 8px; background: var(--surface-2); white-space: nowrap; }
+
+/* XOR plot: points, decision lines, shaded "predict 1" region */
+.xnn-pt {
+  box-sizing: border-box; border-radius: 50%; display: grid; place-items: center;
+  font: 700 13px/1 var(--mono); color: var(--badge-ink);
+  background: var(--c, var(--gray)); border: 2px solid var(--c, var(--gray));
+}
+.xnn-pt.xnn-miss { box-shadow: 0 0 0 4px var(--card), 0 0 0 7px var(--red); }
+.xnn-line {
+  fill: none; stroke: var(--c, var(--text)); stroke-width: 3; stroke-linecap: round;
+  transition: d calc(.8s / var(--spd)) cubic-bezier(.2, .8, .2, 1), opacity var(--t);
+}
+.xnn-shade {
+  fill: color-mix(in srgb, var(--c, var(--blue)) 16%, transparent); stroke: none;
+  transition: d calc(.8s / var(--spd)) cubic-bezier(.2, .8, .2, 1), opacity var(--t);
+}
+
+/* XOR network */
+.xnn-edge { fill: none; stroke: var(--line-strong); stroke-width: 2; transition: opacity var(--t); }
+.xnn-neu {
+  box-sizing: border-box; border-radius: 50%; display: grid; place-items: center;
+  font: 700 15px/1 var(--mono); color: var(--c, var(--text));
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+  border: 2px solid var(--c, var(--gray));
+}
+.xnn-w {
+  text-align: center; font: 700 12px/1 var(--mono); padding: 4px 0; border-radius: 6px;
+  color: var(--text); background: var(--card); border: 1.5px solid var(--line-strong);
+}
+.xnn-bias { text-align: center; font: 600 12px/1 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; }
+.xnn-tr {
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; align-items: center; text-align: center;
+  font: 13px/1 var(--mono); padding: 5px 2px; border-radius: 7px; margin-top: 3px;
+  background: color-mix(in srgb, var(--surface-2) 70%, transparent);
+}
+.xnn-tr b { font-weight: 600; padding: 2px 0; border-radius: 5px; transition: background-color var(--t), color var(--t); }
+.xnn-tr b.xnn-tg { color: var(--muted); }
+.xnn-tr b.xnn-ok { background: color-mix(in srgb, var(--green) 24%, transparent); color: var(--green); }
+.xnn-tr b.xnn-bad { background: color-mix(in srgb, var(--red) 24%, transparent); color: var(--red); }
+.xnn-tr.xnn-th { background: none; padding-top: 0; }
+.xnn-tr.xnn-th span { font: 700 12px/1 var(--mono); color: var(--c, var(--muted)); }
+.xnn-acc {
+  text-align: center; font: 600 13px/1 var(--sans); padding: 8px 0; border-radius: 9px; white-space: nowrap;
+  color: var(--c, var(--text)); border: 1.5px solid var(--c, var(--line-strong));
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+
+/* optimizers: contours, paths, balls, cards */
+.xnn-ell { fill: none; stroke: var(--purple); stroke-width: 1.3; }
+.xnn-path {
+  fill: none; stroke: var(--c, var(--blue)); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round;
+  transition: d calc(.3s / var(--spd)) linear, opacity var(--t);
+}
+.stage .xnn-ball {
+  box-sizing: border-box; border-radius: 50%;
+  background: var(--c, var(--gray)); border: 2px solid var(--card);
+  box-shadow: 0 0 0 1.5px var(--c, var(--gray)), 0 4px 10px -4px rgba(0, 0, 0, .5);
+  transition: left calc(.3s / var(--spd)) linear, top calc(.3s / var(--spd)) linear, opacity var(--t), transform var(--t);
+}
+.xnn-min {
+  box-sizing: border-box; border-radius: 50%;
+  border: 3px solid var(--c, var(--green)); background: color-mix(in srgb, var(--c, var(--green)) 25%, transparent);
+}
+.xnn-start { box-sizing: border-box; border-radius: 4px; border: 2.5px solid var(--text); background: var(--card); }
+.xnn-garr { stroke: var(--c, var(--amber)); stroke-width: 3; }
+.xnn-aim { stroke: var(--green); stroke-width: 1.8; }
+.wire.xnn-faint { opacity: .25 !important; }
+.xnn-eq {
+  font: 600 12px/1.2 var(--mono); color: var(--text); white-space: nowrap;
+  padding: 5px 8px; border-radius: 7px; background: var(--surface-2);
+}
+.card .hd small { font: 500 12px var(--mono); color: var(--muted); margin-left: 4px; }
+
+/* init & norm: log-scale bars, config rows, batch-norm number lines */
+.xnn-bar {
+  fill: color-mix(in srgb, var(--c, var(--blue)) 55%, transparent); stroke: var(--c, var(--blue)); stroke-width: 1.5;
+  transition: d calc(.55s / var(--spd)) cubic-bezier(.2, .8, .2, 1), opacity var(--t), fill var(--t), stroke var(--t);
+}
+.xnn-val { color: var(--text); font-weight: 600; }
+.xnn-cf {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  font: 12.5px/1.2 var(--mono); padding: 4px 8px; border-radius: 7px; margin-top: 3px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent);
+  border: 1.5px solid transparent;
+  transition: opacity var(--t), transform var(--t), border-color var(--t), background-color var(--t);
+}
+.xnn-cf.hidden { opacity: 0; transform: none; }
+.xnn-cf i { font-style: normal; color: var(--text); }
+.xnn-cf b { font-weight: 700; color: var(--c, var(--text)); }
+.xnn-cf.xnn-hot { border-color: var(--c, var(--accent)); background: color-mix(in srgb, var(--c, var(--gray)) 20%, transparent); }
+.xnn-bnh { font: 600 12.5px/1.2 var(--mono); color: var(--text); white-space: nowrap; }
+.xnn-band { border-radius: 7px; background: color-mix(in srgb, var(--c, var(--gray)) 18%, transparent); border: 1px dashed var(--c, var(--gray)); }
+.xnn-rule-l { background: var(--line-strong); border-radius: 1px; }
+.xnn-mu { background: var(--text); border-radius: 1px; }

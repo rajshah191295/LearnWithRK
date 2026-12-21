@@ -1,0 +1,153 @@
+/* AI track, part B — stage visuals for scenes-b.js. Every class is prefixed aib-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+.aib-center { text-align: center; }
+.aib-mono { font: 12.5px/1.55 var(--mono); color: var(--text); white-space: nowrap; }
+.aib-mono b { color: var(--c, var(--accent)); }
+.wires.aib-top { z-index: 3; }
+
+/* ---------- neurons + weighted edges ---------- */
+.aib-node {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 50%;
+  border: 2.5px solid color-mix(in srgb, var(--c, var(--gray)) 75%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+  box-sizing: border-box; color: var(--text); z-index: 2;
+}
+.aib-node small { font: 600 9.5px/1 var(--mono); color: var(--muted); }
+.aib-node b { font: 700 14px/1.15 var(--mono); }
+.aib-node.aib-off, .aib-prob.aib-off { opacity: .4; }
+
+.aib-edge {
+  fill: none; stroke: var(--line-strong); stroke-linecap: round; opacity: 0;
+  transition: opacity var(--t), stroke-width var(--t), stroke var(--t);
+}
+.aib-edge.aib-pos { stroke: var(--blue); }
+.aib-edge.aib-neg { stroke: var(--red); }
+.aib-edge.aib-on { opacity: .5; }
+.aib-edge.aib-on.aib-faint { opacity: .12; }
+.aib-edge.aib-on.aib-hot { opacity: .95; }
+.aib-edge.aib-blamed { stroke: var(--red); stroke-dasharray: 7 5; opacity: .9; }
+
+.packet.aib-dot { padding: 0; width: 11px; height: 11px; }
+.packet.aib-small { font-size: 10px; padding: 4px 7px; opacity: .85; }
+
+.aib-sw { display: inline-block; width: 22px; height: 4px; border-radius: 2px; vertical-align: middle; margin: 0 3px 0 8px; }
+.aib-sw.aib-pos { background: var(--blue); }
+.aib-sw.aib-neg { background: var(--red); }
+
+/* softmax output row */
+.aib-prob {
+  display: flex; align-items: center; gap: 8px; box-sizing: border-box; padding: 0 10px; border-radius: 999px;
+  font: 600 13px/1 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.aib-cls { width: 28px; }
+.aib-bar { flex: 1; height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.aib-bar i { display: block; height: 100%; width: 0; border-radius: 5px; background: var(--c, var(--accent)); transition: width calc(.9s / var(--spd)) ease; }
+
+/* ---------- backprop ---------- */
+.aib-wl {
+  display: flex; align-items: center; justify-content: center; gap: 5px; box-sizing: border-box; border-radius: 7px;
+  font: 600 12px/1 var(--mono); color: var(--text); z-index: 2;
+  background: var(--card); border: 1.5px solid var(--line-strong);
+}
+.aib-wl.aib-up { border-color: var(--green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 22%, transparent); }
+.aib-wl b { font-weight: 600; }
+.aib-grad { font-style: normal; color: var(--red); font-weight: 700; }
+.aib-grad.hidden { display: none; }
+.aib-blame {
+  text-align: center; font: 700 12px/1 var(--mono); padding: 4px 0; border-radius: 6px; z-index: 2;
+  background: var(--red); color: var(--badge-ink);
+}
+
+/* ---------- grids (A*, Q-learning) ---------- */
+.aib-cell {
+  position: relative; box-sizing: border-box; border-radius: 8px; color: var(--text);
+  display: flex; align-items: center; justify-content: center;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.aib-cell.amber, .aib-cell.blue, .aib-cell.green { background: color-mix(in srgb, var(--c) 22%, var(--card)); border-color: color-mix(in srgb, var(--c) 75%, transparent); }
+.aib-cell > b { font: 700 17px/1 var(--mono); }
+.aib-g, .aib-h { position: absolute; bottom: 3px; font: 600 10px/1 var(--mono); font-style: normal; color: var(--muted); }
+.aib-g { left: 5px; }
+.aib-h { right: 5px; }
+.aib-ctag { position: absolute; top: 3px; left: 5px; font: 800 11px/1 var(--mono); color: var(--c, var(--accent)); }
+.aib-wall, .aib-wallchip {
+  border-color: var(--line-strong);
+  background: repeating-linear-gradient(45deg, var(--surface-2) 0 5px, var(--line-strong) 5px 8px);
+}
+.wire.aib-path { stroke: var(--green); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: stroke-dashoffset calc(1.2s / var(--spd)) ease, opacity calc(.2s / var(--spd)); }
+.wire.aib-path.drawn { opacity: .6; }
+
+.aib-legend { display: flex; flex-wrap: wrap; gap: 8px; }
+.aib-key { display: flex; align-items: center; gap: 14px; }
+.aib-keycell { width: 54px; height: 54px; flex: none; }
+.aib-keytxt { font: 12px/1.55 var(--mono); color: var(--muted); }
+.aib-keytxt b { color: var(--text); }
+
+/* Q-learning cell: Q for each action sits at that edge */
+.aib-qcell {
+  position: relative; box-sizing: border-box; border-radius: 10px;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.aib-qcell.aib-wall { border-color: var(--line-strong); }
+.aib-qterm { display: flex; flex-direction: column; align-items: center; justify-content: center; background: color-mix(in srgb, var(--c) 20%, var(--card)); border-color: color-mix(in srgb, var(--c) 75%, transparent); }
+.aib-qterm b { font: 800 24px/1 var(--mono); color: var(--c); }
+.aib-qterm small { font: 600 11px/1.4 var(--mono); color: var(--muted); }
+.aib-qv {
+  position: absolute; font: 600 11.5px/1 var(--mono); font-style: normal; color: var(--muted); opacity: .6;
+  padding: 2px 3px; border-radius: 4px; transition: opacity var(--t), color var(--t);
+}
+.aib-qU { top: 4px; left: 50%; transform: translateX(-50%); }
+.aib-qD { bottom: 4px; left: 50%; transform: translateX(-50%); }
+.aib-qL { left: 4px; top: 50%; transform: translateY(-50%); }
+.aib-qR { right: 4px; top: 50%; transform: translateY(-50%); }
+.aib-qv.aib-qpos { color: var(--green); opacity: 1; font-weight: 700; }
+.aib-qv.aib-qneg { color: var(--red); opacity: 1; font-weight: 700; }
+.aib-qv.aib-qdim { opacity: .35; }
+.aib-qv.aib-qbest { opacity: 1; background: color-mix(in srgb, var(--green) 18%, transparent); }
+.aib-arrow {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font: 700 30px/1 var(--sans); color: var(--green);
+  transition: opacity var(--t);
+}
+.aib-arrow.hidden { transform: translate(-50%, -50%); }
+.stage .item.aib-agent {
+  display: flex; align-items: center; justify-content: center; font-size: 24px; line-height: 1; z-index: 4;
+  border-radius: 50%; background: color-mix(in srgb, var(--accent) 22%, var(--card)); border: 2px solid var(--accent);
+  transition: left calc(.32s / var(--spd)) ease-in-out, top calc(.32s / var(--spd)) ease-in-out, opacity calc(.2s / var(--spd)), transform calc(.2s / var(--spd));
+}
+
+/* ---------- attention ---------- */
+.aib-word {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 10px;
+  font: 700 16px/1 var(--mono); color: var(--text); z-index: 2;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 70%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+}
+.aib-query { flex-direction: column; gap: 3px; }
+.aib-query small { font: 600 10px/1 var(--mono); color: var(--muted); }
+.aib-kv { display: flex; justify-content: center; gap: 4px; }
+.aib-kv i {
+  font: 600 10.5px/1 var(--mono); font-style: normal; padding: 3px 5px; border-radius: 4px; color: var(--muted);
+  border: 1px solid var(--line-strong); background: var(--card);
+}
+.aib-score {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 999px; z-index: 2;
+  font: 700 13px/1 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+}
+.aib-beam {
+  fill: none; stroke: var(--accent); stroke-linecap: round; stroke-width: 1.5; opacity: 0;
+  transition: stroke-width var(--t), opacity var(--t);
+}
+.aib-beam.aib-on { opacity: .45; }
+.aib-beam.aib-beam-top { stroke: var(--purple); }
+.aib-stack { display: flex; height: 18px; border-radius: 6px; overflow: hidden; background: var(--surface-2); margin-top: 4px; }
+.aib-stack i { display: block; height: 100%; width: 0; background: var(--c, var(--gray)); transition: width calc(.9s / var(--spd)) ease; }
+.aib-stack i.gray { opacity: .55; }
+.aib-stack-l { font: 12px/1.3 var(--mono); color: var(--muted); margin-top: 7px; white-space: nowrap; }
+.aib-stack-l b { color: var(--purple); }

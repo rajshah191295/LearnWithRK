@@ -1,0 +1,91 @@
+/* NLP track — advanced lessons (advanced.js): beam search, BERT MLM, LDA. Every class is prefixed xn-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+.xn-off { opacity: 0 !important; }
+.xn-c { text-align: center; }
+.xn-r { text-align: right; }
+.label.xn-c code, .label.xn-r code { font: 600 12.5px var(--mono); color: var(--text); }
+
+/* ---------- beam search: tree nodes ---------- */
+.xn-node {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  box-sizing: border-box; border-radius: 10px; z-index: 2;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.xn-node b { font: 700 15px/1 var(--mono); color: var(--text); }
+.xn-node small { font: 500 12px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.xn-node.xn-keep {
+  border-color: var(--purple);
+  background: color-mix(in srgb, var(--purple) 12%, var(--card));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--purple) 22%, transparent);
+}
+.xn-node.xn-keep small { color: var(--purple); font-weight: 700; }
+.xn-node.xn-cut { opacity: .38; }
+.xn-node.xn-cut b { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--red); }
+.xn-node.xn-gr { outline: 2.5px dashed var(--amber); outline-offset: 3px; }
+.xn-node.glow { --c: var(--green); }
+.wire.xn-hot { stroke: var(--purple); stroke-width: 3.2; }
+.wire.dim.drawn { opacity: .25; }
+.wire.xn-gw { stroke: var(--amber); stroke-width: 10; stroke-linecap: round; }
+.wire.xn-gw.drawn { opacity: .35; }
+.card .field sup { font-size: 10px; }
+
+/* ---------- BERT: tokens, attention arcs, causal wall ---------- */
+.xn-tok {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 8px;
+  font: 600 13.5px/1 var(--mono); color: var(--text); white-space: nowrap; z-index: 2;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.xn-tok.xn-sp { border-style: dashed; color: var(--c, var(--purple)); }
+.xn-tok.red { color: var(--red); }
+.wire.xn-arc { stroke: var(--c, var(--blue)); stroke-linecap: round; }
+.wire.xn-arc.drawn { opacity: .85; }
+.wire.xn-arc.xn-faint.drawn { opacity: .14; }
+.xn-wall {
+  box-sizing: border-box; width: 0; z-index: 3;
+  border-left: 2.5px dashed var(--red);
+}
+.xn-wall span {
+  position: absolute; left: 8px; top: 0; padding: 3px 7px; border-radius: 6px; white-space: nowrap;
+  font: 700 12px/1 var(--mono); color: var(--badge-ink); background: var(--red);
+}
+.xn-box {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 10px;
+  font: 700 14px/1 var(--mono); color: var(--c, var(--text)); white-space: nowrap;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.xn-box sub { font-size: 11px; }
+.xn-sm { font: 12.5px/1.2 var(--mono); color: var(--muted); margin-top: 5px; }
+.xn-sm b { color: var(--c, var(--text)); }
+
+/* ---------- horizontal probability bars (BERT + LDA cards) ---------- */
+.xn-br { display: flex; align-items: center; gap: 8px; height: 18px; margin-top: 2px; font: 12.5px/1 var(--mono); color: var(--text); }
+.xn-bw { flex: none; text-align: right; font-weight: 600; white-space: nowrap; }
+.xn-bt { flex: none; height: 12px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.xn-bt i { display: block; height: 100%; width: 0; border-radius: 4px; background: var(--c, var(--accent)); transition: width calc(.8s / var(--spd)) ease; }
+.xn-br b { font-weight: 700; color: var(--c, var(--text)); white-space: nowrap; }
+
+/* ---------- LDA: word chips, doc labels, stacked topic-mix bars ---------- */
+.xn-wd {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 7px;
+  font: 600 12.5px/1 var(--mono); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+}
+.xn-dl { display: flex; align-items: center; font: 700 13px/1 var(--mono); color: var(--muted); }
+.xn-mix { display: flex; box-sizing: border-box; border-radius: 6px; overflow: hidden; background: var(--surface-2); }
+.xn-mix i {
+  display: flex; align-items: center; justify-content: center; flex: none; width: 0; height: 100%; overflow: hidden;
+  font: 700 12px/1 var(--mono); font-style: normal; color: var(--badge-ink); background: var(--c, var(--gray));
+  transition: width calc(.8s / var(--spd)) ease;
+}
+.xn-eq { display: flex; align-items: center; font: 700 12.5px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.xn-rule { border-top: 1.5px dashed var(--line-strong); }
+.xn-nm { font-weight: 700; opacity: 0; transition: opacity var(--t); }
+.xn-nm.xn-on { opacity: 1; }
+.card.xn-cmp .field { margin-top: 4px; padding: 5px 8px; }
+.card.xn-cmp .hd { margin-bottom: 4px; }
+.card sup { line-height: 0; }

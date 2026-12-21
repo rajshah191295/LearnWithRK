@@ -1,0 +1,175 @@
+/* Neural Networks track, part 2 (artificial networks) — stage visuals for scenes-ann.js.
+ * Every class is prefixed na-. Tone classes (gray/blue/...) set --c; these rules only read it. */
+
+.na-center { text-align: center; }
+.na-right { text-align: right; }
+.na-off { opacity: 0 !important; }
+.na-mono { font: 12.5px/1.6 var(--mono); color: var(--text); white-space: nowrap; }
+.na-mono b { color: var(--c, var(--accent)); }
+.na-mono.na-gap { margin-top: 8px; }
+.na-mono .na-g { color: var(--green); }
+.na-note { color: var(--muted); font-size: 12px; }
+.na-panel { border-radius: 10px; border: 1.5px solid var(--line); background: color-mix(in srgb, var(--surface-2) 55%, var(--stage)); }
+
+/* ---------- neurons, edges, labels ---------- */
+.na-node {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 50%;
+  border: 2.5px solid color-mix(in srgb, var(--c, var(--gray)) 75%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+  box-sizing: border-box; color: var(--text); z-index: 2;
+}
+.na-node small { font: 600 12px/1.1 var(--mono); color: var(--muted); white-space: nowrap; }
+.na-node b { font: 700 13.5px/1.2 var(--mono); }
+
+.na-edge {
+  fill: none; stroke: var(--line-strong); stroke-linecap: round; opacity: 0;
+  transition: opacity var(--t), stroke-width var(--t), stroke var(--t);
+}
+.na-edge.na-pos { stroke: var(--blue); }
+.na-edge.na-neg { stroke: var(--red); }
+.na-edge.na-on { opacity: .6; }
+.na-edge.na-faintline.na-on { opacity: .45; stroke-dasharray: 4 4; }
+.na-edge.na-grad { stroke: var(--red); stroke-dasharray: 7 5; opacity: .95; }
+
+.na-wl {
+  display: flex; align-items: center; justify-content: center; gap: 5px; box-sizing: border-box; border-radius: 7px;
+  font: 600 12px/1 var(--mono); color: var(--text); z-index: 3; white-space: nowrap;
+  background: var(--card); border: 1.5px solid var(--line-strong);
+}
+.na-wl small { font: 600 12px/1 var(--mono); color: var(--muted); }
+.na-wl b { font-weight: 700; }
+.na-wl.na-up { border-color: var(--green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 25%, transparent); }
+.na-wl.na-hit { border-color: var(--red); box-shadow: 0 0 0 3px color-mix(in srgb, var(--red) 25%, transparent); }
+
+.na-prod {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 999px;
+  font: 700 12.5px/1 var(--mono); color: var(--text); z-index: 3;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 70%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+}
+.na-dl {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 6px;
+  font: 700 12px/1 var(--mono); white-space: nowrap; z-index: 4;
+  background: var(--red); color: var(--badge-ink);
+}
+.packet.na-dotp { padding: 0; width: 11px; height: 11px; }
+
+/* activation box (artificial neuron) */
+.na-act {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; box-sizing: border-box;
+  border-radius: 12px; z-index: 2;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 70%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.na-act small { font: 600 12px/1 var(--mono); color: var(--muted); }
+.na-mini { fill: none; stroke: var(--c, var(--gray)); stroke-width: 3; stroke-linecap: round; }
+
+/* ---------- plots ---------- */
+.na-axis { fill: none; stroke: var(--line-strong); stroke-width: 2; stroke-linecap: round; }
+.na-grid { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 4; }
+.na-tick { font: 500 12px/1 var(--mono); color: var(--muted); text-align: center; white-space: nowrap; }
+.na-tick.na-right { text-align: right; }
+.wire.na-curve { stroke: var(--c, var(--accent)); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transition: stroke-dashoffset calc(1s / var(--spd)) ease, opacity var(--t); }
+.wire.na-curve.na-dash { stroke-dasharray: none; }
+.wire.na-curve.na-dash.drawn { stroke-dasharray: .012 .012; }
+.wire.na-curve.drawn.na-faint { opacity: .22; }
+.na-line { fill: none; stroke: var(--c, var(--blue)); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transition: opacity var(--t); }
+.na-line.na-faint { opacity: .25; }
+.na-dot {
+  border-radius: 50%; box-sizing: border-box; z-index: 3;
+  background: var(--c, var(--accent)); border: 2px solid var(--card);
+}
+.na-ball { box-shadow: 0 4px 12px -4px var(--c, var(--accent)); z-index: 5; }
+.na-tan { fill: none; stroke: var(--red); stroke-width: 2.4; stroke-dasharray: 6 5; transition: d var(--t), opacity var(--t); }
+.na-hop { fill: none; stroke: var(--c, var(--amber)); stroke-width: 2.2; stroke-linecap: round; transition: opacity var(--t); }
+.na-hop.na-faint { opacity: .2; }
+.na-val { font: 700 12px/1 var(--mono); color: var(--c, var(--text)); white-space: nowrap; }
+
+.na-keys { display: flex; gap: 12px; flex-wrap: wrap; }
+.na-key { display: inline-flex; align-items: center; gap: 6px; font: 600 12px/1 var(--mono); color: var(--text); transition: opacity var(--t); }
+.na-key i { display: inline-block; width: 18px; height: 4px; border-radius: 2px; background: var(--c, var(--gray)); }
+.na-key.hidden { transform: none; }
+
+/* value table (activation functions) */
+.na-table { padding: 8px 10px; }
+.na-trow {
+  display: grid; grid-template-columns: 84px repeat(4, 1fr); align-items: center; gap: 4px;
+  font: 600 13px/1 var(--mono); padding: 7px 6px; margin-top: 3px; border-radius: 6px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, transparent);
+  transition: opacity var(--t);
+}
+.na-trow span { color: var(--c, var(--muted)); }
+.na-trow b { text-align: right; color: var(--text); }
+.na-trow.na-thead { background: none; color: var(--muted); margin-top: 0; }
+.na-trow.na-thead b { color: var(--muted); }
+.na-trow.hidden { transform: none; }
+
+/* ---------- matrices (forward pass) ---------- */
+.na-mat { box-sizing: border-box; z-index: 2; }
+.na-mat::before, .na-mat::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 6px;
+  border: 2px solid var(--line-strong);
+}
+.na-mat::before { left: 0; border-right: 0; border-radius: 4px 0 0 4px; }
+.na-mat::after { right: 0; border-left: 0; border-radius: 0 4px 4px 0; }
+.na-mat i {
+  position: absolute; width: 50px; height: 26px; display: flex; align-items: center; justify-content: center;
+  font: 700 13.5px/1 var(--mono); font-style: normal; color: var(--text); border-radius: 6px;
+  transition: background-color var(--t), box-shadow var(--t);
+}
+.na-mat i.na-hot { background: color-mix(in srgb, var(--amber) 24%, transparent); box-shadow: inset 0 0 0 1.5px var(--amber); }
+.na-op { font: 700 17px/1 var(--mono); color: var(--muted); text-align: center; white-space: nowrap; }
+.na-shape { font: 600 12px/1 var(--mono); color: var(--purple); text-align: center; white-space: nowrap; }
+
+/* ---------- loss meter ---------- */
+.na-meter { position: relative; height: 12px; margin: 26px 14px 4px; border-radius: 6px; background: var(--surface-2); }
+.na-gap-bar {
+  position: absolute; top: 0; height: 100%; left: 62.3%; width: 37.7%; border-radius: 6px;
+  background: color-mix(in srgb, var(--red) 45%, transparent);
+  transition: left var(--t), width var(--t);
+}
+.na-mk { position: absolute; top: -4px; width: 4px; height: 20px; margin-left: -2px; border-radius: 2px; background: var(--c, var(--accent)); transition: left var(--t); }
+.na-mk b { position: absolute; bottom: 23px; left: 50%; transform: translateX(-50%); font: 700 12px/1 var(--mono); color: var(--c, var(--text)); white-space: nowrap; }
+.na-mk.amber b { transform: translateX(-30%); }
+.na-mk.green b { transform: translateX(-80%); }
+.na-scale { display: flex; justify-content: space-between; margin: 4px 14px 0; font: 500 12px/1 var(--mono); color: var(--muted); }
+
+/* ---------- contour map (gradient descent) ---------- */
+.na-iso { fill: none; stroke: var(--purple); stroke-width: 1.4; transition: opacity var(--t); }
+.na-garrow { fill: none; stroke: var(--red); stroke-width: 3; stroke-linecap: round; transition: opacity var(--t); }
+.na-gpath {
+  fill: none; stroke: var(--green); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset calc(1.4s / var(--spd)) ease, opacity var(--t);
+}
+.na-gpath.drawn { stroke-dashoffset: 0; }
+
+/* backprop gradient table */
+.na-gcard { padding: 8px 10px; }
+.na-grow { display: grid; grid-template-columns: 34px 1fr 1fr; gap: 4px; font: 600 12px/1.55 var(--mono); }
+.na-grow span { color: var(--muted); }
+.na-grow i { font-style: normal; color: var(--red); text-align: right; }
+.na-grow .na-new { color: var(--green); text-align: right; opacity: 0; transition: opacity var(--t); }
+.na-gcard.na-show-new .na-new { opacity: 1; }
+
+/* ---------- training loop ---------- */
+.na-reg { opacity: 0; transition: opacity calc(.9s / var(--spd)); }
+.na-reg.na-shown { opacity: 1; }
+.na-r0 { fill: var(--blue); fill-opacity: .16; }
+.na-r1 { fill: var(--amber); fill-opacity: .2; }
+.na-pt { border-width: 1.5px; }
+.na-pt.na-hollow { background: var(--card); border: 2px solid var(--c, var(--gray)); }
+.na-pt.na-pick { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--accent)) 40%, transparent); }
+.wire.na-lc { stroke: var(--c, var(--blue)); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: stroke-dashoffset calc(.9s / var(--spd)) ease, opacity var(--t); }
+.wire.na-lc.na-slow { transition: stroke-dashoffset calc(1.6s / var(--spd)) ease, opacity var(--t); }
+.na-step {
+  text-align: center; box-sizing: border-box; padding: 8px 0; border-radius: 999px;
+  font: 600 13px/1 var(--mono); color: var(--muted);
+  border: 1.5px solid var(--line-strong); background: var(--card);
+}
+.na-step.na-act-on { color: var(--badge-ink); background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent); }
+.na-batches { display: flex; align-items: center; gap: 6px; }
+.na-bl { font: 500 12.5px/1 var(--mono); color: var(--muted); margin-right: 6px; white-space: nowrap; }
+.na-batches i { display: inline-block; width: 24px; height: 18px; border-radius: 4px; border: 1.5px solid var(--line-strong); background: var(--card); transition: background-color var(--t), border-color var(--t); }
+.na-batches i.na-on { background: var(--accent); border-color: var(--accent); }
+.na-count { padding: 4px 8px 8px; }
+.na-count .field { padding: 5px 7px; font-size: 12.5px; }

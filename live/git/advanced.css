@@ -1,0 +1,53 @@
+/* Git track — advanced lessons only (cherry-pick, squash, bisect). Every class is prefixed xgit-.
+ * Colours come from shared tokens / tone classes, so light & dark themes both work. */
+
+/* small text under / beside commits */
+.stage .xgit-msg {
+  font: 600 12px/1.25 var(--mono); color: var(--muted); text-align: center; white-space: nowrap;
+}
+.stage .xgit-msg.xgit-left { text-align: left; color: var(--text); }
+.stage .xgit-note {
+  font: 600 12px/1.25 var(--mono); color: var(--muted); white-space: nowrap;
+  padding: 3px 7px; border-radius: 6px; background: color-mix(in srgb, var(--surface-2) 80%, transparent);
+}
+.stage .xgit-c { text-align: center; }
+
+/* dashed "same change" link between an original commit and its copy */
+.wire.xgit-link { stroke: var(--amber); stroke-width: 2; }
+
+/* diff lines inside the patch card */
+.xgit-diff { font: 600 13px/1.2 var(--mono); padding: 5px 8px; border-radius: 6px; margin-top: 5px; white-space: nowrap; }
+.xgit-diff.del { color: var(--red); background: color-mix(in srgb, var(--red) 12%, transparent); }
+.xgit-diff.add { color: var(--green); background: color-mix(in srgb, var(--green) 12%, transparent); }
+
+/* rebase todo editor, verb legend and message editor */
+.xgit-ed .hd { font-size: 13px; }
+.xgit-row {
+  display: flex; align-items: center; gap: 10px; margin-top: 5px;
+  font: 13px/1.2 var(--mono); padding: 4px 6px; border-radius: 7px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, transparent);
+}
+.xgit-verb {
+  flex: none; min-width: 62px; text-align: center; font: 700 12px/1 var(--mono);
+  padding: 5px 6px; border-radius: 6px; color: var(--badge-ink);
+  background: var(--c, var(--blue));
+  transition: background-color var(--t);
+}
+.xgit-h { font-weight: 700; color: var(--text); }
+.xgit-t { color: var(--muted); white-space: nowrap; }
+.xgit-body { font: 13px/1.5 var(--mono); padding: 6px 8px; border-radius: 7px; margin-top: 4px; min-height: 84px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, transparent); }
+.xgit-body b { color: var(--text); }
+.xgit-cmt { color: var(--muted); }
+
+/* bisect: small numbered commits and the shrinking search window */
+.stage .cm.xgit-sm { font-size: 12px; border-width: 2px; }
+.stage .cm.xgit-out { opacity: .42; box-shadow: none; }
+.stage .item.xgit-range {
+  border: 2px dashed color-mix(in srgb, var(--purple) 70%, transparent); border-radius: 14px;
+  background: color-mix(in srgb, var(--purple) 9%, transparent);
+  transition: left var(--t) cubic-bezier(.2, .8, .2, 1), width var(--t) cubic-bezier(.2, .8, .2, 1), opacity var(--t), transform var(--t);
+}
+.xgit-halve { align-items: center; gap: 8px; }
+.xgit-halve .chip { font-weight: 700; min-width: 34px; justify-content: center; }
+.xgit-arrow { font: 700 14px/1 var(--mono); color: var(--muted); transition: opacity var(--t); }

@@ -1,0 +1,156 @@
+/* DevOps track — stage visuals for scenes.js. Every class is prefixed dv-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* hide/show for SVG shapes (the shared .hidden also scales, which misplaces SVG) */
+.dv-off { opacity: 0 !important; }
+.dv-faded { opacity: .35; }
+
+/* generic stage box: bold title + status line (status has id <id>-s) */
+.dv-box {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  box-sizing: border-box; border-radius: 12px; padding: 4px 6px; text-align: center; z-index: 2;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .45);
+}
+.dv-box b { font: 700 13.5px/1.1 var(--sans); color: var(--text); white-space: nowrap; }
+.dv-box small { font: 600 12px/1.1 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; }
+.dv-box.gray small { color: var(--muted); }
+.dv-box.dv-skip { border-style: dashed; opacity: .55; }
+.dv-box.dv-gate { border-style: dashed; }
+
+.dv-note { font: 500 12px/1.3 var(--mono); color: var(--muted); text-align: center; white-space: nowrap; }
+.dv-ttl { font: 700 15px/1.2 var(--sans); color: var(--text); text-align: center; white-space: nowrap; }
+
+/* console-style panel (light/dark via tokens) */
+.dv-term {
+  box-sizing: border-box; padding: 9px 12px; border-radius: 12px;
+  font: 12.5px/1.45 var(--mono); color: var(--text); white-space: nowrap;
+  background: color-mix(in srgb, var(--surface-2) 75%, var(--card)); border: 1.5px solid var(--line-strong);
+  box-shadow: 0 8px 20px -16px rgba(15, 20, 40, .5);
+}
+.dv-term .hd { color: var(--muted); font-size: 12.5px; margin-bottom: 4px; }
+.dv-pr { color: var(--accent); font-weight: 700; }
+.dv-tl { white-space: nowrap; }
+.dv-bad { color: var(--red); font-weight: 700; }
+.dv-good { color: var(--green); font-weight: 700; }
+
+/* ---------- CI/CD ---------- */
+.dv-trig {
+  display: flex; flex-direction: column; justify-content: center; gap: 4px; box-sizing: border-box; padding: 0 10px; border-radius: 10px;
+  border: 2px solid var(--c, var(--blue)); background: color-mix(in srgb, var(--c, var(--blue)) 14%, var(--card));
+}
+.dv-trig b { font: 700 13px/1 var(--mono); color: var(--c, var(--blue)); white-space: nowrap; }
+.dv-trig small { font: 12px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.dv-btn {
+  margin-top: 8px; padding: 8px 0; border-radius: 8px; text-align: center; font: 700 13px/1 var(--sans);
+  color: var(--c, var(--muted)); border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+  transition: background-color var(--t), border-color var(--t), color var(--t);
+}
+.dv-btn.gray { color: var(--muted); }
+
+/* ---------- Docker ---------- */
+.dv-layer {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; box-sizing: border-box; padding: 0 12px;
+  border-radius: 8px; font: 600 12.5px/1 var(--mono); color: var(--text); white-space: nowrap;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+}
+.dv-layer.dv-mid { justify-content: center; }
+.dv-layer span { color: var(--muted); font-weight: 500; }
+.dv-layer.dv-cached { border-style: dashed; }
+.dv-layer.dv-cached span::before { content: "cached · "; color: var(--green); font-weight: 700; }
+.dv-imghd { font: 13px/1.3 var(--mono); color: var(--muted); white-space: nowrap; }
+.dv-imghd b { color: var(--text); }
+.dv-meta { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.dv-meta .chip { padding: 5px 9px; font-size: 12px; border-style: dashed; }
+.dv-meta i { font: italic 12px var(--mono); color: var(--muted); }
+.dv-brow { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 2px 0; transition: opacity var(--t); }
+.dv-brow em { font-style: normal; font-weight: 700; color: var(--c, var(--muted)); }
+.dv-tot { margin-top: 5px; padding-top: 5px; border-top: 1px dashed var(--line-strong); font-weight: 700; color: var(--c, var(--text)); }
+.dv-ord { display: flex; flex-direction: column; gap: 3px; padding: 7px 9px; margin-top: 6px; border-radius: 8px; font: 12.5px/1.25 var(--mono);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, transparent); border-left: 4px solid var(--c, var(--gray)); }
+.dv-ord b { color: var(--c, var(--text)); }
+.dv-ord span { color: var(--muted); }
+.dv-port {
+  box-sizing: border-box; padding: 7px 0; border-radius: 8px; text-align: center; font: 600 12.5px/1 var(--mono); white-space: nowrap;
+  border: 2px solid var(--c, var(--blue)); background: color-mix(in srgb, var(--c, var(--blue)) 14%, var(--card)); color: var(--text);
+}
+.dv-port b { color: var(--c, var(--blue)); }
+.dv-wl, .dv-ro, .dv-cport { font: 600 12px/1 var(--mono); padding: 7px 8px; margin-top: 5px; border-radius: 7px; white-space: nowrap; }
+.dv-wl { color: var(--amber); background: color-mix(in srgb, var(--amber) 14%, transparent); border: 1.5px dashed var(--amber); }
+.dv-ro { color: var(--muted); background: var(--surface-2); }
+.dv-cport { color: var(--green); background: color-mix(in srgb, var(--green) 12%, transparent); }
+
+/* ---------- Kubernetes ---------- */
+.dv-comp { display: flex; flex-direction: column; gap: 2px; padding: 6px 9px; margin-top: 5px; border-radius: 8px; background: var(--surface-2);
+  transition: background-color var(--t), box-shadow var(--t); }
+.dv-comp b { font: 700 13px/1.1 var(--mono); color: var(--text); }
+.dv-comp small { font: 12px/1.1 var(--mono); color: var(--muted); }
+.dv-comp.dv-act { background: color-mix(in srgb, var(--accent) 18%, var(--surface-2)); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.dv-pod {
+  display: flex; align-items: center; gap: 7px; box-sizing: border-box; padding: 0 9px; border-radius: 9px; z-index: 3;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+}
+.dv-pod b { font: 700 12.5px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.dv-pod small { white-space: nowrap; }
+.dv-pod small { margin-left: auto; font: 600 12px/1 var(--mono); color: var(--c, var(--muted)); }
+.dv-pdot { width: 9px; height: 9px; border-radius: 50%; flex: none; background: var(--c, var(--gray)); }
+.dv-nst { box-sizing: border-box; padding: 5px 0; border-radius: 999px; text-align: center; font: 700 12px/1 var(--mono);
+  color: var(--c, var(--muted)); background: color-mix(in srgb, var(--c, var(--gray)) 14%, transparent); }
+.region.dv-down { border-color: var(--red); background: color-mix(in srgb, var(--red) 8%, transparent); }
+.dv-client {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 9px;
+  font: 600 12.5px/1 var(--mono); color: var(--text); border: 1.5px solid var(--line-strong); background: var(--card);
+}
+.packet.dv-dot { padding: 0; width: 10px; height: 10px; background: var(--c, var(--accent)); }
+
+/* ---------- Infrastructure as Code ---------- */
+.dv-pl { display: grid; grid-template-columns: 16px 1fr; align-items: center; padding: 1px 0; color: var(--c, var(--text)); transition: opacity var(--t); }
+.dv-pl b { font-weight: 800; }
+.dv-psum { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line-strong); font-weight: 700; }
+.dv-cfg .field b { transition: opacity var(--t); }
+.dv-strike { text-decoration: line-through; color: var(--red); }
+.dv-srow { display: grid; grid-template-columns: 1fr 92px 74px; gap: 6px; align-items: center; font: 12px/1 var(--mono); white-space: nowrap;
+  padding: 5px 6px; margin-top: 3px; border-radius: 6px; background: color-mix(in srgb, var(--c, var(--blue)) 10%, transparent);
+  transition: opacity var(--t), background-color var(--t), box-shadow var(--t); }
+.dv-srow em { font-style: normal; font-weight: 700; color: var(--c, var(--text)); text-align: right; }
+.dv-srow.dv-warn { box-shadow: inset 0 0 0 1.5px var(--amber); }
+.dv-actor {
+  box-sizing: border-box; padding: 6px 0; border-radius: 999px; text-align: center; font: 700 12px/1 var(--mono); white-space: nowrap; z-index: 4;
+  color: var(--c, var(--amber)); border: 1.5px dashed var(--c, var(--amber)); background: color-mix(in srgb, var(--c, var(--amber)) 14%, var(--card));
+}
+
+/* ---------- Blue-green ---------- */
+.wire.dv-hot { stroke: var(--c, var(--accent)); stroke-width: 3; }
+.wire.dv-idle.drawn { stroke-dasharray: .03 .025; stroke-width: 2; opacity: .8; }
+.dv-env { box-sizing: border-box; padding: 6px 0; border-radius: 999px; text-align: center; font: 700 12px/1 var(--mono); white-space: nowrap;
+  background: var(--c, var(--gray)); color: var(--badge-ink); box-shadow: 0 6px 14px -8px var(--c, var(--gray)); }
+.region.dv-blue { border-color: color-mix(in srgb, var(--blue) 55%, transparent); background: color-mix(in srgb, var(--blue) 6%, transparent); }
+.region.dv-green { border-color: color-mix(in srgb, var(--green) 55%, transparent); background: color-mix(in srgb, var(--green) 6%, transparent); }
+
+/* ---------- Observability ---------- */
+.dv-svg { display: block; overflow: visible; }
+.dv-axis { fill: none; stroke: var(--line-strong); stroke-width: 1.6; }
+.dv-thr { fill: none; stroke: var(--red); stroke-width: 1.6; stroke-dasharray: 6 5; }
+.wire.dv-line { stroke: var(--c, var(--blue)); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; transition: stroke-dashoffset calc(1.2s / var(--spd)) ease, opacity var(--t); }
+.dv-pend { fill: color-mix(in srgb, var(--red) 14%, transparent); transition: opacity var(--t); }
+.dv-svgt { fill: var(--muted); font: 500 12px var(--mono); }
+.dv-svgt.dv-red { fill: var(--red); font-weight: 700; }
+.dv-apt { fill: var(--red); stroke: var(--card); stroke-width: 2; transition: opacity var(--t); }
+.dv-log { font: 12px/1.25 var(--mono); padding: 3px 6px; margin-top: 2px; border-radius: 5px; white-space: nowrap; transition: opacity var(--t), background-color var(--t), box-shadow var(--t); }
+.dv-log.dv-slow { color: var(--amber); font-weight: 600; }
+.dv-log.dv-err { color: var(--red); font-weight: 700; background: color-mix(in srgb, var(--red) 14%, transparent); box-shadow: inset 0 0 0 1.5px var(--red); }
+.dv-log.dv-faint { opacity: .4; }
+.dv-tr { display: grid; grid-template-columns: 132px 1fr; align-items: center; height: 20px; font: 12px/1 var(--mono); white-space: nowrap; }
+.dv-tr > span:first-child { color: var(--text); overflow: hidden; }
+.dv-trk { position: relative; height: 14px; }
+.dv-bar { position: absolute; top: 0; height: 14px; border-radius: 4px; background: var(--c, var(--purple)); opacity: .85;
+  transition: left calc(.8s / var(--spd)) ease, width calc(.8s / var(--spd)) ease, background-color var(--t); }
+.dv-dur { position: absolute; top: 1px; font: 600 12px/1 var(--mono); color: var(--c, var(--muted)); transition: left calc(.8s / var(--spd)) ease; }
+.dv-al { font: 12.5px/1.3 var(--mono); padding: 4px 8px; margin-top: 3px; border-radius: 7px; background: color-mix(in srgb, var(--c, var(--red)) 10%, transparent); white-space: nowrap; }
+.dv-al b { color: var(--c, var(--red)); }
+/* removed rows collapse so cards keep a tight height */
+.stage .dv-srow.hidden, .stage .dv-pl.hidden, .stage .dv-note.dv-collapse.hidden { display: none; }

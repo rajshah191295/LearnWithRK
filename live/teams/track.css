@@ -1,0 +1,204 @@
+/* Managing Teams track — stage visuals for scenes.js. Every class is prefixed tm-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+.stage .tm-faded { opacity: .32; }
+
+/* ---------- people ---------- */
+.tm-fig { z-index: 3; }
+.tm-fig::before, .tm-fig::after { content: ""; position: absolute; left: 50%; transition: background-color var(--t); }
+.tm-fig::before {
+  top: 0; width: 17px; height: 17px; margin-left: -8.5px; border-radius: 50%;
+  background: var(--c, var(--gray)); box-shadow: 0 0 0 2px var(--stage);
+}
+.tm-fig::after {
+  bottom: 0; width: 32px; height: 24px; margin-left: -16px; border-radius: 16px 16px 6px 6px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 72%, var(--card));
+}
+.tm-fig.tm-sm::before { width: 12px; height: 12px; margin-left: -6px; }
+.tm-fig.tm-sm::after { width: 24px; height: 17px; margin-left: -12px; border-radius: 12px 12px 5px 5px; }
+.tm-fig.glow { box-shadow: none !important; }
+.tm-fig.glow::after { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--gray)) 30%, transparent); }
+.tm-fig.glow::before { box-shadow: 0 0 0 2px var(--stage), 0 0 0 6px color-mix(in srgb, var(--c, var(--gray)) 30%, transparent); }
+.tm-hes { animation: tm-hes calc(.9s / var(--spd)) ease-in-out infinite alternate; }
+@keyframes tm-hes { from { transform: translateX(-3px); } to { transform: translateX(3px); } }
+.tm-name { font: 600 12px/1.2 var(--sans); color: var(--muted); text-align: center; white-space: nowrap; }
+
+/* bubbles: speech (tail bottom-left; .tm-r bottom-right) and thought (.tm-think) */
+.tm-bub {
+  z-index: 4; box-sizing: border-box; padding: 6px 10px; border-radius: 12px; text-align: center;
+  font: 600 12.5px/1.25 var(--sans); color: var(--text); white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+}
+.tm-bub::after {
+  content: ""; position: absolute; top: 100%; left: 14px; width: 10px; height: 10px; margin-top: -5px;
+  background: inherit; border: inherit; border-top: 0; border-left: 0; transform: rotate(45deg);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.tm-bub.tm-r::after { left: auto; right: 14px; }
+.tm-bub.tm-think { border-style: dashed; font-style: italic; }
+.tm-bub.tm-think::after { width: 8px; height: 8px; border-radius: 50%; left: -10px; top: 70%; margin: 0; border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 65%, transparent); transform: none; }
+
+/* ---------- charts ---------- */
+.tm-axis { fill: none; stroke: var(--line-strong); stroke-width: 2; stroke-linecap: round; }
+.tm-ahp { fill: var(--line-strong); }
+.tm-grid { fill: none; stroke: var(--line); stroke-width: 1.4; stroke-dasharray: 4 4; }
+.wire.tm-curve { stroke: var(--blue); stroke-width: 3.5; stroke-linecap: round; transition: stroke-dashoffset calc(1.4s / var(--spd)) ease, opacity var(--t); }
+.stage .tm-dot {
+  z-index: 5; border-radius: 50%; box-sizing: border-box; background: var(--c, var(--blue));
+  border: 3px solid var(--card); box-shadow: 0 0 0 2px var(--c, var(--blue)), 0 4px 14px -2px var(--c, var(--blue));
+  offset-rotate: 0deg;
+  transition: offset-distance calc(1.1s / var(--spd)) cubic-bezier(.45, .05, .35, 1), opacity var(--t), transform var(--t), background-color var(--t), box-shadow var(--t);
+}
+.tm-band { font: 600 12px/1.3 var(--sans); color: var(--muted); text-align: center; white-space: nowrap; padding: 1px 0; border-radius: 6px; }
+.tm-band.tm-on { color: var(--c, var(--text)); background: color-mix(in srgb, var(--c, var(--gray)) 14%, transparent); font-weight: 700; }
+.tm-mood {
+  display: flex; align-items: center; gap: 10px; box-sizing: border-box; padding: 8px 12px; border-radius: 10px;
+  font: 500 13px/1.2 var(--sans); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.tm-mood b { font: 700 13px/1 var(--mono); color: var(--c, var(--text)); }
+.tm-q {
+  font: 800 13px/18px var(--sans); text-align: center; border-radius: 50%; height: 18px;
+  color: var(--muted); background: var(--surface-2); border: 1.5px solid var(--line-strong);
+}
+.tm-zap { font: 18px/1 var(--sans); text-align: center; color: var(--red); z-index: 4; }
+.wire.tm-link { stroke: var(--c, var(--blue)); stroke-width: 3; stroke-linecap: round; transition: stroke-dashoffset calc(.8s / var(--spd)) ease, opacity var(--t), stroke var(--t), stroke-width var(--t); }
+.wire.tm-link.tm-strong { stroke-width: 5; }
+.tm-cchip {
+  z-index: 4; text-align: center; font: 700 12px/1 var(--mono); padding: 6px 0; border-radius: 999px; white-space: nowrap;
+  color: var(--c, var(--text)); background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+}
+.tm-styles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.tm-sty {
+  text-align: center; font: 600 12.5px/1 var(--sans); padding: 7px 0; border-radius: 8px;
+  color: var(--muted); background: var(--surface-2); border: 1.5px solid transparent;
+  transition: background-color var(--t), color var(--t), border-color var(--t);
+}
+.tm-sty.tm-on { color: var(--badge-ink); background: var(--purple); border-color: var(--purple); }
+.tm-lt { margin-top: 8px; font: 500 12.5px/1.2 var(--sans); color: var(--text); white-space: nowrap; }
+.packet.tm-pk { padding: 0; width: 11px; height: 11px; }
+
+/* ---------- psychological safety ---------- */
+.tm-warn {
+  z-index: 5; display: grid; place-items: center; border-radius: 50%; font: 800 13px/1 var(--sans);
+  background: var(--c, var(--red)); color: var(--badge-ink); box-shadow: 0 4px 12px -4px var(--c, var(--red));
+}
+.stage .tm-warn.tm-grow { transform: scale(1.6); box-shadow: 0 0 0 6px color-mix(in srgb, var(--red) 25%, transparent); }
+.tm-ctr { text-align: center; }
+.tm-ctr .chip { font-size: 12.5px; }
+.stage .region.tm-safe { border-color: var(--green); background: color-mix(in srgb, var(--green) 9%, transparent); }
+.region { transition: opacity var(--t), border-color var(--t), background-color var(--t); }
+.tm-sub { font: 500 12.5px/1.45 var(--sans); color: var(--muted); white-space: nowrap; }
+.tm-sub b { color: var(--text); }
+.tm-rank {
+  --c: var(--blue);
+  display: inline-block; margin: 6px 0; padding: 6px 12px; border-radius: 999px; font: 700 13.5px/1 var(--sans);
+  background: var(--blue); color: var(--badge-ink);
+}
+.tm-do { display: flex; align-items: center; gap: 9px; font: 500 12.5px/1.2 var(--sans); padding: 2px 6px; margin-top: 4px; border-radius: 7px; background: color-mix(in srgb, var(--green) 9%, transparent); white-space: nowrap; transition: opacity var(--t), transform var(--t); }
+.tm-do i { font: 700 12px/20px var(--mono); font-style: normal; width: 20px; height: 20px; text-align: center; border-radius: 50%; background: var(--green); color: var(--badge-ink); flex: none; }
+
+/* ---------- RACI ---------- */
+.tm-rrow {
+  box-sizing: border-box; display: flex; align-items: center; padding-left: 10px; border-radius: 9px;
+  font: 600 13px/1 var(--sans); color: var(--text); background: var(--surface-2); border: 1.5px solid transparent;
+}
+.tm-rrow span { width: 166px; white-space: nowrap; }
+.tm-rrow.tm-bad { background: color-mix(in srgb, var(--red) 13%, var(--card)); border-color: color-mix(in srgb, var(--red) 55%, transparent); }
+.tm-rrow.tm-good { background: color-mix(in srgb, var(--green) 11%, var(--card)); border-color: color-mix(in srgb, var(--green) 45%, transparent); }
+.tm-cell {
+  z-index: 3; display: grid; place-items: center; box-sizing: border-box; border-radius: 8px;
+  font: 800 15px/1 var(--mono); color: var(--badge-ink); background: var(--c, var(--gray));
+  box-shadow: 0 4px 10px -6px var(--c, var(--gray));
+}
+.tm-key .tm-cell, .tm-drow .tm-cell { width: 24px; height: 22px; font-size: 13px; flex: none; }
+.tm-key { display: flex; align-items: center; gap: 9px; margin-top: 6px; font: 500 12.5px/1.2 var(--sans); color: var(--muted); white-space: nowrap; }
+.tm-key b { color: var(--text); }
+.tm-chk { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; padding: 5px 8px; border-radius: 7px; background: var(--surface-2); font: 500 12.5px/1.2 var(--sans); white-space: nowrap; }
+.tm-chk b { font: 700 12.5px/1 var(--mono); color: var(--c, var(--muted)); }
+.tm-call {
+  display: flex; align-items: center; gap: 10px; box-sizing: border-box; padding: 9px 12px; border-radius: 10px;
+  font: 500 13px/1.2 var(--sans); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, var(--card));
+}
+.tm-call b { font: 700 12px/1 var(--mono); padding: 4px 8px; border-radius: 6px; background: var(--c, var(--gray)); color: var(--badge-ink); }
+
+/* ---------- communication channels ---------- */
+.tm-node {
+  z-index: 3; box-sizing: border-box; border-radius: 50%; overflow: hidden;
+  background: color-mix(in srgb, var(--c, var(--blue)) 16%, var(--card)); border: 2px solid var(--c, var(--blue));
+}
+.tm-node::before { content: ""; position: absolute; left: 50%; top: 4px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: var(--c, var(--blue)); }
+.tm-node::after { content: ""; position: absolute; left: 50%; top: 15px; width: 16px; height: 12px; margin-left: -8px; border-radius: 8px 8px 0 0; background: var(--c, var(--blue)); }
+.tm-node.tm-leadn { box-shadow: 0 0 0 4px color-mix(in srgb, var(--amber) 45%, transparent); }
+.wire.tm-chan { stroke: color-mix(in srgb, var(--c, var(--blue)) 70%, transparent); stroke-width: 2; transition: stroke-dashoffset calc(.7s / var(--spd)) ease, opacity var(--t); }
+.wire.tm-chan.tm-thin { stroke-width: 1.2; }
+.wire.tm-chan.tm-lead { stroke: var(--amber); stroke-width: 4; stroke-linecap: round; }
+.tm-doc {
+  z-index: 4; text-align: center; font: 600 12px/1 var(--mono); padding: 7px 0; border-radius: 6px; white-space: nowrap;
+  color: var(--text); background: var(--card); border: 1.5px solid var(--amber); box-shadow: 3px 3px 0 color-mix(in srgb, var(--amber) 35%, transparent);
+}
+.tm-big { display: flex; align-items: baseline; gap: 10px; font: 600 15px/1.2 var(--sans); white-space: nowrap; }
+.tm-big i { font-style: normal; color: var(--muted); }
+.tm-big b { font: 800 30px/1.1 var(--mono); color: var(--c, var(--text)); }
+.tm-big small { font-size: 13px; color: var(--muted); }
+.tm-calc { font: 500 12.5px/1.3 var(--mono); color: var(--muted); white-space: nowrap; margin-top: 2px; }
+.tm-hbar { display: grid; grid-template-columns: 74px 1fr 40px; align-items: center; gap: 8px; font: 12px/1 var(--mono); margin-top: 6px; padding: 2px 4px; border-radius: 6px; transition: opacity var(--t), transform var(--t), background-color var(--t); }
+.tm-hbar b { text-align: right; }
+.tm-hbar.tm-hot { background: color-mix(in srgb, var(--blue) 14%, transparent); font-weight: 700; }
+.tm-track { display: block; height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.tm-track i { display: block; height: 100%; border-radius: 5px; background: var(--blue); transition: width calc(.9s / var(--spd)) ease; }
+.tm-kb { font: 500 13px/1.35 var(--sans); color: var(--text); }
+.tm-fx { display: inline-block; margin: 0 6px 0 0; padding: 4px 8px; border-radius: 999px; font: 600 12px/1 var(--sans); color: var(--muted); background: var(--surface-2); white-space: nowrap; transition: background-color var(--t), color var(--t); }
+.tm-fx.tm-on { background: var(--green); color: var(--badge-ink); }
+
+/* ---------- scrum ---------- */
+.tm-pill {
+  box-sizing: border-box; display: grid; place-items: center; text-align: center; border-radius: 9px;
+  font: 600 12px/1.1 var(--sans); color: var(--muted); white-space: nowrap;
+  background: var(--surface-2); border: 1.5px solid var(--line-strong);
+}
+.tm-pill.tm-on { color: var(--badge-ink); background: var(--accent); border-color: var(--accent); box-shadow: 0 6px 16px -8px var(--accent); }
+.wire.tm-flow { stroke: var(--line-strong); stroke-width: 2; opacity: 1; stroke-dashoffset: 0; }
+.wire.tm-flow.tm-ret { stroke: var(--accent); stroke-width: 2.4; opacity: 0; stroke-dashoffset: 1; transition: stroke-dashoffset calc(1.1s / var(--spd)) ease, opacity var(--t); }
+.wire.tm-flow.tm-ret.drawn { opacity: 1; stroke-dashoffset: 0; }
+.tm-loopl { z-index: 2; text-align: center; font: 600 12px/1 var(--sans); color: var(--accent); background: var(--stage); padding: 2px 0; }
+.tm-story {
+  z-index: 3; box-sizing: border-box; display: flex; align-items: center; padding: 0 9px; border-radius: 7px;
+  font: 600 12.5px/1 var(--sans); color: var(--text); white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  border-left: 5px solid var(--c, var(--gray));
+}
+.tm-story.tm-inc { justify-content: center; font-weight: 700; color: var(--c, var(--green)); }
+.tm-goal { font: 500 12.5px/1.2 var(--sans); color: var(--text); text-align: center; padding: 6px 0; border-radius: 999px; border: 1.5px dashed var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--card)); }
+.tm-goal b { color: var(--accent); }
+.tm-role { padding: 4px 7px; margin-top: 4px; border-radius: 7px; background: var(--surface-2); transition: background-color var(--t), box-shadow var(--t); }
+.tm-role b { display: block; font: 700 12.5px/1.25 var(--sans); }
+.tm-role small { display: block; font: 500 12px/1.25 var(--sans); color: var(--muted); white-space: nowrap; }
+.tm-role.tm-on { background: color-mix(in srgb, var(--purple) 20%, var(--card)); box-shadow: inset 0 0 0 1.5px var(--purple); }
+.tm-day { display: flex; align-items: center; gap: 7px; font: 600 12px/1.2 var(--sans); white-space: nowrap; }
+.tm-spin { display: inline-block; font: 700 16px/1 var(--sans); color: var(--blue); }
+.tm-spin.tm-run { animation: ll-spin calc(1.4s / var(--spd)) linear infinite; }
+.tm-prog { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; margin-top: 8px; }
+.tm-prog i { display: block; height: 100%; width: 0; background: var(--blue); transition: width calc(.8s / var(--spd)) ease; }
+.tm-dayn { font: 500 12px/1.2 var(--mono); color: var(--muted); margin-top: 5px; }
+.tm-dayn b { color: var(--text); }
+
+/* ---------- decisions ---------- */
+.wire.tm-trade { stroke: var(--muted); stroke-width: 2; stroke-dasharray: .03 .02; stroke-dashoffset: 0; transition: opacity calc(.8s / var(--spd)); }
+.tm-pt { z-index: 3; border-radius: 50%; box-sizing: border-box; background: var(--c, var(--gray)); border: 2px solid var(--card); box-shadow: 0 0 0 1.5px var(--c, var(--gray)); }
+.tm-plab { font: 500 12.5px/1.2 var(--sans); color: var(--muted); white-space: nowrap; }
+.tm-plab.tm-rt { text-align: right; }
+.tm-plab.tm-on { color: var(--text); font-weight: 700; }
+.tm-mark {
+  z-index: 5; min-width: 22px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 10px; text-align: center;
+  font: 800 12px/20px var(--mono); color: var(--badge-ink); background: var(--c, var(--gray));
+}
+.tm-mode { font: 600 13px/1.2 var(--sans); color: var(--text); text-align: center; white-space: nowrap; }
+.tm-drow { display: grid; grid-template-columns: 24px 110px 1fr; align-items: center; gap: 8px; margin-top: 5px; padding: 3px 6px; border-radius: 7px; background: var(--surface-2); font: 500 12.5px/1.2 var(--sans); white-space: nowrap; transition: opacity var(--t), transform var(--t); }
+.tm-drow i { font-style: normal; color: var(--muted); }

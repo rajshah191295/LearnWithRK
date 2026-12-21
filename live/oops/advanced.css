@@ -1,0 +1,34 @@
+/* OOP track — styles for the advanced lessons only (all classes prefixed xo-) */
+
+/* coloured wires: stroke follows tokens so light and dark both work */
+.stage .wire.xo-wire-bad { stroke: var(--red); }
+.stage .wire.xo-thick { stroke-width: 3.4; }
+
+.stage .xo-center { justify-content: center; }
+
+/* composition: empty slot waiting for a part */
+.stage .xo-slot {
+  color: var(--muted); font-weight: 500; font-style: italic;
+  outline: 1.5px dashed var(--line-strong); outline-offset: 1px;
+}
+.stage .xo-boom { font-size: 12px; }
+
+/* generics: compile-time gate */
+.stage .xo-gate {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background-image: repeating-linear-gradient(180deg,
+    color-mix(in srgb, var(--c, var(--amber)) 7%, transparent) 0 8px, transparent 8px 16px);
+}
+.stage .xo-gate-l {
+  font: 600 12px/1.4 var(--mono); color: var(--muted); text-align: center;
+  text-transform: uppercase; letter-spacing: .08em;
+  background: var(--card); padding: 4px 6px; border-radius: 6px;
+}
+.stage .xo-t { color: var(--amber); font-weight: 700; }
+.stage .xo-targ {
+  display: inline-block; text-decoration: line-through transparent;
+  transition: opacity var(--t), color var(--t), text-decoration-color var(--t);
+}
+.stage .xo-targ.xo-erased {
+  opacity: .45; color: var(--muted); text-decoration-color: var(--red);
+}

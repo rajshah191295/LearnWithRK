@@ -1,0 +1,124 @@
+/* DevOps track — stage visuals for advanced.js. Every class is prefixed xdv-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* generic box: bold title + status line */
+.xdv-box {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  box-sizing: border-box; border-radius: 12px; padding: 4px 6px; text-align: center; z-index: 2;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .45);
+}
+.xdv-box b { font: 700 14px/1.1 var(--sans); color: var(--text); white-space: nowrap; }
+.xdv-box small { font: 600 12px/1.1 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; }
+.xdv-box.gray small { color: var(--muted); }
+
+.xdv-hs { font-size: 12px; font-weight: 500; color: var(--muted); margin-left: 6px; }
+.xdv-sub { font: 500 12px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.xdv-cap { font: 600 12px/1 var(--mono); color: var(--muted); margin: 10px 0 2px; text-transform: uppercase; letter-spacing: .06em; }
+.xdv-lbl { font: 600 12px/1.2 var(--mono); color: var(--c, var(--muted)); text-align: center; white-space: nowrap; }
+.xdv-two { white-space: normal; text-align: left; line-height: 1.3; }
+.xdv-two b { color: var(--c, var(--text)); }
+
+/* key / value rows */
+.xdv-kv {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  font: 12.5px/1.2 var(--mono); padding: 4px 7px; margin-top: 4px; border-radius: 6px; white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent);
+  transition: background-color var(--t);
+}
+.xdv-kv i { font-style: normal; color: var(--muted); }
+.xdv-kv b { font-weight: 700; color: var(--c, var(--text)); padding: 0 4px; border-radius: 4px; }
+.xdv-eq { font: 13px/1.25 var(--mono); padding: 5px 7px; margin-top: 6px; border-radius: 6px; white-space: nowrap; background: var(--surface-2); }
+.xdv-eq b { color: var(--c, var(--text)); }
+.xdv-note { font: 12.5px/1.3 var(--mono); padding: 6px 8px; margin-top: 5px; border-radius: 7px; background: var(--surface-2); white-space: nowrap; transition: opacity var(--t), box-shadow var(--t); }
+.xdv-note.xdv-hit { box-shadow: inset 0 0 0 1.5px var(--red); color: var(--red); font-weight: 700; }
+.xdv-diff { font: 12.5px/1.2 var(--mono); color: var(--muted); margin-top: 6px; white-space: nowrap; }
+
+/* status pill (sync status, verdict) */
+.xdv-st {
+  display: block; margin-top: 7px; padding: 6px 0; border-radius: 999px; text-align: center; white-space: nowrap;
+  font: 700 12.5px/1 var(--mono); color: var(--c, var(--gray));
+  border: 1.5px solid var(--c, var(--gray));
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+  transition: color var(--t), border-color var(--t), background-color var(--t);
+}
+
+/* GitOps: commits, pods, terminal */
+.xdv-cm {
+  display: grid; grid-template-columns: 40px 1fr; gap: 6px; align-items: center;
+  font: 12px/1 var(--mono); padding: 5px 6px; margin-top: 4px; border-radius: 6px; white-space: nowrap;
+  background: var(--surface-2);
+  transition: opacity var(--t), transform var(--t), box-shadow var(--t), color var(--t);
+}
+.xdv-cm i { font-style: normal; font-weight: 700; color: var(--purple); }
+.xdv-cm.xdv-new { box-shadow: inset 0 0 0 1.5px var(--purple); }
+.xdv-cm.xdv-old span { text-decoration: line-through; color: var(--muted); }
+.xdv-pods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+.xdv-pod {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 40px; border-radius: 8px;
+  border: 1.5px solid var(--c, var(--green)); background: color-mix(in srgb, var(--c, var(--green)) 14%, var(--card));
+  transition: opacity var(--t), transform var(--t), background-color var(--t), border-color var(--t);
+}
+.xdv-pod b { font: 700 12px/1 var(--sans); color: var(--text); }
+.xdv-pod small { font: 600 12px/1 var(--mono); color: var(--c, var(--green)); }
+.xdv-term {
+  display: flex; align-items: center; gap: 8px; box-sizing: border-box; padding: 9px 12px; border-radius: 10px;
+  font: 13px/1.2 var(--mono); color: var(--code-text); background: var(--code-bg); white-space: nowrap;
+  border: 2px solid transparent;
+}
+.xdv-term.xdv-hot { border-color: var(--red); }
+.xdv-prompt { color: var(--green); font-weight: 700; }
+.xdv-tag {
+  margin-left: auto; font: 700 12px/1 var(--mono); font-style: normal; padding: 4px 8px; border-radius: 6px;
+  background: var(--c, var(--red)); color: var(--badge-ink);
+}
+
+/* autoscaling: pods with CPU bars, window bar */
+.xdv-apod {
+  display: flex; flex-direction: column; justify-content: center; gap: 5px; box-sizing: border-box; padding: 6px 9px; border-radius: 10px; z-index: 3;
+  border: 2px solid color-mix(in srgb, var(--c, var(--green)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--green)) 12%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .45);
+}
+.xdv-apod b { font: 700 12.5px/1 var(--mono); color: var(--text); }
+.xdv-apod small { font: 700 12px/1 var(--mono); color: var(--c, var(--green)); }
+.xdv-apod.xdv-pending { border-style: dashed; border-color: var(--amber); background: color-mix(in srgb, var(--amber) 10%, var(--card)); }
+.xdv-track { display: block; height: 7px; border-radius: 4px; background: color-mix(in srgb, var(--line-strong) 40%, transparent); overflow: hidden; }
+.xdv-track i { display: block; height: 100%; border-radius: 4px; background: var(--c, var(--accent)); transition: width var(--t), background-color var(--t); }
+.xdv-win { display: grid; grid-template-columns: 136px 1fr 44px; gap: 8px; align-items: center; font: 12.5px/1 var(--mono); margin-top: 8px; }
+.xdv-win > i { font-style: normal; color: var(--muted); }
+.xdv-win b { text-align: right; }
+.xdv-track i.xdv-fill { width: 0; background: var(--amber); transition: width calc(2.4s / var(--spd)) linear; }
+
+/* chaos: KPI tiles, blast radius, fault, fix row */
+.xdv-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+.xdv-kpi {
+  display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; border-radius: 10px;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--green)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--green)) 10%, var(--card));
+  transition: background-color var(--t), border-color var(--t);
+}
+.xdv-kpi i { font: 600 12px/1 var(--mono); font-style: normal; color: var(--muted); }
+.xdv-kpi b { font: 800 22px/1.1 var(--mono); color: var(--c, var(--green)); }
+.xdv-kpi small { font: 12px/1 var(--mono); color: var(--muted); }
+.xdv-blast {
+  box-sizing: border-box; border-radius: 10px; z-index: 4; pointer-events: none;
+  border: 2px dashed var(--red); background: color-mix(in srgb, var(--red) 5%, transparent);
+}
+.xdv-blast.xdv-hot { background: color-mix(in srgb, var(--red) 14%, transparent); }
+.xdv-fault {
+  font: 700 13px/1 var(--mono); text-align: center; padding: 6px 0; border-radius: 999px; z-index: 5;
+  background: var(--red); color: var(--badge-ink); box-shadow: 0 8px 18px -8px var(--red);
+}
+.wire.xdv-bad { stroke: var(--red); stroke-width: 3; }
+.wire.xdv-bad.xdv-cut { stroke-dasharray: .03 .03; stroke-dashoffset: 0; opacity: .7; }
+.wire.xdv-ok { stroke: var(--green); stroke-width: 2.6; }
+.xdv-fixrow { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.xdv-fixrow .chip { font-size: 12.5px; }
+.xdv-fx { font: 700 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+
+/* packets */
+.packet.xdv-pk { background: var(--blue); color: var(--badge-ink); }
+.packet.xdv-dot { padding: 0; width: 10px; height: 10px; background: var(--gray); }
+.packet.xdv-dot.bad { background: var(--red); }

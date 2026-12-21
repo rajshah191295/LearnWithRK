@@ -1,0 +1,197 @@
+/* Human Philosophy track — stage visuals for scenes.js. Every class is prefixed ph-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* hide/show for SVG shapes (the shared .hidden also scales, which misplaces SVG) */
+.ph-off { opacity: 0 !important; }
+.ph-faded { opacity: .35; }
+.stage svg .ph-t { transition: opacity var(--t), fill var(--t), stroke var(--t), transform var(--t); }
+
+/* ---------- stick figures (SVG inside an .item so they can move) ---------- */
+.ph-fig svg { display: block; width: 100%; height: 100%; overflow: visible; transition: transform var(--t), filter var(--t); }
+.ph-fig .ph-limb { fill: none; stroke: var(--c, var(--muted)); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: opacity var(--t); }
+.ph-fig .ph-head { fill: color-mix(in srgb, var(--c, var(--muted)) 20%, var(--card)); stroke: var(--c, var(--muted)); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.ph-fig .ph-beard { fill: color-mix(in srgb, var(--c, var(--muted)) 55%, var(--card)); stroke: var(--c, var(--muted)); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.ph-fig .ph-smile, .ph-fig .ph-frown { fill: none; stroke: var(--c, var(--muted)); stroke-width: 2; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: 0; transition: opacity var(--t); }
+.ph-fig.ph-happy .ph-smile, .ph-fig.ph-sad .ph-frown { opacity: 1; }
+.ph-fig .ph-a2, .ph-fig.ph-alt .ph-a1 { opacity: 0; }
+.ph-fig.ph-alt .ph-a2 { opacity: 1; }
+.ph-fig.ph-flip svg { transform: scaleX(-1); }
+.ph-fig.ph-lit svg { filter: drop-shadow(0 0 7px color-mix(in srgb, var(--c, var(--accent)) 70%, transparent)); }
+.ph-fig.ph-walk { transition: left calc(1s / var(--spd)) ease-in-out, top calc(1s / var(--spd)) ease-in-out, opacity var(--t), transform var(--t); }
+
+/* ---------- speech bubbles & labels ---------- */
+.ph-bub {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 14px; z-index: 6;
+  font: 500 13.5px/1.32 var(--sans); color: var(--text); text-align: center;
+  background: var(--card); border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  box-shadow: 0 10px 22px -16px rgba(15, 20, 40, .55);
+}
+.ph-bub::after {
+  content: ""; position: absolute; width: 12px; height: 12px; background: var(--card);
+  bottom: -8px; left: 24px; transform: rotate(45deg);
+  border-right: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  border-bottom: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+}
+.ph-bub.ph-tr::after { left: auto; right: 24px; }
+.ph-bub.ph-tc::after { left: calc(50% - 6px); }
+.ph-bub.ph-tl::after { bottom: auto; top: calc(50% - 7px); left: -8px; border-right: 0; border-left: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent); }
+.ph-bub b { color: var(--c, var(--text)); }
+.ph-think { border-style: dashed; border-radius: 20px; }
+
+.ph-lab { font: 600 12.5px/1.25 var(--sans); color: var(--c, var(--muted)); text-align: center; white-space: nowrap; }
+.ph-lab.gray { color: var(--muted); }
+.ph-ttl { font: 700 12px/1.2 var(--mono); color: var(--c, var(--muted)); letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; }
+.ph-ttl.gray { color: var(--muted); }
+.ph-q { font: 800 26px/1 var(--sans); color: var(--c, var(--amber)); text-align: center; animation: ll-bob calc(.9s / var(--spd)) ease-in-out infinite alternate; }
+.ph-ch {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; white-space: nowrap;
+  font: 600 12.5px/1 var(--sans); padding: 6px 9px; border-radius: 999px; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card));
+}
+.ph-col { fill: color-mix(in srgb, var(--line) 70%, var(--card)); stroke: var(--line-strong); stroke-width: 1.5; }
+.ph-ground { fill: none; stroke: var(--line-strong); stroke-width: 2; stroke-linecap: round; }
+
+/* quote card */
+.ph-quote {
+  box-sizing: border-box; padding: 9px 14px; border-radius: 12px; z-index: 3;
+  border-left: 4px solid var(--c, var(--accent));
+  background: color-mix(in srgb, var(--c, var(--accent)) 9%, var(--card));
+  box-shadow: 0 8px 20px -16px rgba(15, 20, 40, .5);
+}
+.ph-quote q { display: block; quotes: "“" "”"; font: italic 600 15px/1.35 Georgia, "Times New Roman", serif; color: var(--text); }
+.ph-quote small { display: block; margin-top: 4px; font: 600 12px/1.2 var(--sans); color: var(--c, var(--muted)); }
+
+/* ---------- 1. Socratic method ---------- */
+.ph-claim { text-align: center; }
+.ph-claim small { display: block; font: 600 12px/1.2 var(--mono); color: var(--muted); }
+.ph-claim b { display: inline-block; margin-top: 5px; font: 700 15.5px/1.25 var(--sans); color: var(--text); position: relative; }
+.ph-claim b::after {
+  content: ""; position: absolute; left: -4px; right: -4px; top: 52%; height: 2.5px; border-radius: 2px;
+  background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform var(--t);
+}
+.ph-claim.ph-struck b::after { transform: scaleX(1); }
+.ph-claim .ph-st { display: block; margin-top: 6px; font: 700 12px/1 var(--mono); color: var(--c, var(--muted)); }
+.ph-meter { display: flex; align-items: center; gap: 12px; font: 600 12.5px/1 var(--sans); color: var(--muted); }
+.ph-meter > span { flex: 1; height: 12px; border-radius: 6px; background: var(--surface-2); overflow: hidden; border: 1px solid var(--line); }
+.ph-meter > span i { display: block; height: 100%; width: 0; border-radius: 6px; background: var(--c, var(--accent)); transition: width calc(.9s / var(--spd)) ease, background-color var(--t); }
+.ph-meter em { font-style: normal; font-weight: 700; color: var(--c, var(--text)); white-space: nowrap; }
+.ph-meter .ph-ml { font-weight: 600; color: var(--muted); white-space: nowrap; }
+
+/* ---------- 2. Plato's cave ---------- */
+.ph-rock { fill: color-mix(in srgb, var(--amber) 20%, var(--surface-2)); stroke: color-mix(in srgb, var(--amber) 35%, var(--line-strong)); stroke-width: 1.5; }
+.ph-hollow { fill: color-mix(in srgb, var(--stage) 80%, #000); stroke: color-mix(in srgb, var(--amber) 30%, var(--line-strong)); stroke-width: 1.5; }
+.ph-wall { fill: color-mix(in srgb, var(--amber) 38%, var(--card)); stroke: color-mix(in srgb, var(--amber) 55%, transparent); stroke-width: 1.5; transition: fill var(--t); }
+.ph-wall.ph-flick { animation: ph-flick calc(1.6s / var(--spd)) ease-in-out infinite alternate; }
+@keyframes ph-flick { 50% { opacity: .82; } }
+.ph-shadow * { fill: #0b0e15 !important; stroke: none !important; }
+.ph-shadow { opacity: .78; filter: blur(.6px); }
+.ph-obj .ph-trunk, .ph-obj .ph-leaf, .ph-obj .ph-amph, .ph-obj .ph-bird {
+  fill: color-mix(in srgb, var(--amber) 45%, var(--card)); stroke: var(--amber); stroke-width: 1.4; vector-effect: non-scaling-stroke;
+}
+.ph-real .ph-trunk { fill: color-mix(in srgb, var(--amber) 70%, #3b2410); }
+.ph-real .ph-leaf { fill: color-mix(in srgb, var(--green) 70%, var(--card)); stroke: var(--green); stroke-width: 1.4; }
+.ph-real .ph-bird { fill: var(--blue); }
+.ph-real .ph-amph { fill: color-mix(in srgb, var(--red) 55%, var(--amber)); }
+.ph-stick { stroke: var(--amber); stroke-width: 2.5; }
+.ph-parapet { fill: color-mix(in srgb, var(--amber) 30%, var(--line-strong)); stroke: var(--line-strong); stroke-width: 1.2; }
+.ph-ledge { fill: color-mix(in srgb, var(--amber) 14%, var(--surface-2)); stroke: color-mix(in srgb, var(--amber) 35%, var(--line-strong)); stroke-width: 1.2; }
+.ph-cone { fill: var(--amber); opacity: .13; }
+.ph-chain { fill: none; stroke: var(--muted); stroke-width: 3; stroke-dasharray: 5 3; stroke-linecap: round; }
+.ph-post { fill: var(--muted); }
+.ph-sun { fill: #f6c445; stroke: #e19a12; stroke-width: 2; }
+.ph-sunray { stroke: #e9a91c; stroke-width: 3; stroke-linecap: round; }
+.ph-sunwrap.ph-blaze { animation: ph-blaze calc(2s / var(--spd)) ease-in-out infinite alternate; transform-origin: 735px 82px; }
+@keyframes ph-blaze { to { transform: scale(1.1); } }
+.ph-fire svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ph-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: ph-flame calc(.7s / var(--spd)) ease-in-out infinite alternate; }
+.ph-flame.ph-in { fill: #fde68a; animation-duration: calc(.5s / var(--spd)); }
+.ph-flame.ph-out { fill: #f59e0b; }
+@keyframes ph-flame { from { transform: scaleY(.88) skewX(-3deg); } to { transform: scaleY(1.06) skewX(3deg); } }
+.ph-log { fill: #7c4a1e; }
+.ph-dazzle { fill: none; stroke: #f6c445; stroke-width: 3; opacity: 0; transition: opacity var(--t); }
+.ph-dazzle.ph-on { opacity: .75; animation: ph-ring calc(.9s / var(--spd)) ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes ph-ring { from { transform: scale(.7); opacity: .9; } to { transform: scale(1.25); opacity: 0; } }
+.ph-legend { display: flex; flex-direction: column; gap: 5px; }
+.ph-legend div { display: flex; align-items: center; gap: 8px; font: 500 12.5px/1.2 var(--sans); color: var(--text); white-space: nowrap; }
+.ph-legend b { display: inline-block; min-width: 72px; padding: 4px 8px; border-radius: 6px; font: 700 12px/1 var(--mono); text-align: center; color: var(--badge-ink); background: var(--c, var(--gray)); }
+
+/* ---------- 3. Golden mean ---------- */
+.ph-gbar { display: flex; border-radius: 8px; overflow: hidden; border: 1.5px solid var(--line-strong); }
+.ph-gbar i { display: block; height: 100%; transition: background-color var(--t), box-shadow var(--t); }
+.ph-gbar .ph-zl, .ph-gbar .ph-zr { background: color-mix(in srgb, var(--red) 22%, var(--card)); }
+.ph-gbar .ph-zm { background: color-mix(in srgb, var(--green) 30%, var(--card)); border-left: 1.5px solid var(--line-strong); border-right: 1.5px solid var(--line-strong); }
+.ph-gbar .ph-hot.ph-zl, .ph-gbar .ph-hot.ph-zr { background: color-mix(in srgb, var(--red) 60%, var(--card)); }
+.ph-gbar .ph-hot.ph-zm { background: color-mix(in srgb, var(--green) 65%, var(--card)); }
+.ph-zone { font: 700 13px/1.2 var(--sans); text-align: center; color: var(--muted); white-space: nowrap; transition: color var(--t); }
+.ph-zone.ph-hot { color: var(--c, var(--text)); }
+.ph-tag {
+  box-sizing: border-box; padding: 5px 8px; border-radius: 8px; text-align: center; white-space: nowrap;
+  font: 600 12.5px/1.2 var(--sans); color: var(--c, var(--text));
+  background: color-mix(in srgb, var(--c, var(--gray)) 13%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+}
+.stage .ph-brick {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 4px;
+  font: 600 12px/1 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--green) 24%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--green) 60%, transparent);
+}
+.ph-pot { background: color-mix(in srgb, var(--amber) 55%, var(--card)); clip-path: polygon(0 0, 100% 0, 82% 100%, 18% 100%); }
+.wire.ph-stem { stroke: var(--green); stroke-width: 4; stroke-linecap: round; transition: stroke-dashoffset calc(1.2s / var(--spd)) ease, opacity var(--t); }
+.ph-leafs { fill: color-mix(in srgb, var(--green) 55%, var(--card)); stroke: var(--green); stroke-width: 1.5; }
+.ph-petal { fill: color-mix(in srgb, var(--amber) 60%, var(--card)); stroke: var(--amber); stroke-width: 1.2; }
+.ph-core { fill: var(--amber); }
+.ph-lab2 { display: flex; flex-direction: column; gap: 3px; white-space: nowrap; }
+.ph-lab2 b { font: 800 16px/1.1 var(--sans); color: var(--c, var(--text)); }
+.ph-lab2 small { font: 500 12.5px/1.2 var(--sans); color: var(--muted); }
+
+/* ---------- 4. Trolley ---------- */
+.ph-rail { fill: none; stroke: var(--line-strong); stroke-width: 4; stroke-linejoin: round; transition: opacity var(--t), stroke var(--t); }
+.ph-ties { fill: none; stroke: color-mix(in srgb, var(--amber) 40%, var(--line)); stroke-width: 12; stroke-dasharray: 3 11; transition: opacity var(--t); }
+.ph-rail.ph-hot { stroke: var(--amber); }
+.ph-trolley svg { display: block; width: 100%; height: 100%; }
+.ph-trolley .ph-body { fill: color-mix(in srgb, var(--c, var(--amber)) 75%, var(--card)); stroke: var(--c, var(--amber)); stroke-width: 2; }
+.ph-trolley .ph-win2 { fill: var(--card); }
+.ph-trolley .ph-wheel { fill: var(--text); }
+.ph-lever svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ph-lever .ph-base { fill: var(--muted); }
+.ph-lever .ph-arm { stroke: var(--c, var(--text)); stroke-width: 4; stroke-linecap: round; transform-origin: 14px 38px; transition: transform var(--t); }
+.ph-lever .ph-knob { fill: var(--red); }
+.ph-lever.ph-pulled .ph-arm { transform: rotate(55deg); }
+.ph-bridge { fill: color-mix(in srgb, var(--gray) 35%, var(--card)); stroke: var(--line-strong); stroke-width: 1.5; }
+.ph-fld {
+  font: 500 13px/1.2 var(--sans); padding: 6px 9px; border-radius: 7px; margin-top: 5px; white-space: nowrap; color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent);
+}
+.ph-fld b { color: var(--c, var(--text)); }
+.ph-fld.ph-hard { background: transparent; border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 55%, transparent); }
+.ph-card .hd small { font: 500 12px var(--sans); color: var(--muted); margin-left: 6px; }
+
+/* ---------- 5. Stoicism ---------- */
+.ph-ring-out { fill: color-mix(in srgb, var(--gray) 10%, transparent); stroke: var(--gray); stroke-width: 2; stroke-dasharray: 7 5; }
+.ph-ring-in { fill: color-mix(in srgb, var(--green) 16%, var(--card)); stroke: var(--green); stroke-width: 2.5; }
+.ph-cloud { fill: color-mix(in srgb, var(--gray) 45%, var(--card)); stroke: var(--gray); stroke-width: 1.5; }
+.ph-drop { stroke: var(--blue); stroke-width: 2.4; stroke-linecap: round; animation: ph-rain calc(.8s / var(--spd)) linear infinite; }
+.ph-drop.ph-d2 { animation-delay: calc(-.27s / var(--spd)); }
+.ph-drop.ph-d3 { animation-delay: calc(-.53s / var(--spd)); }
+@keyframes ph-rain { from { transform: translateY(-6px); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(12px); opacity: 0; } }
+.ph-cloudi svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* ---------- 6. Existentialism ---------- */
+.ph-bp { font: 500 12.5px/1.2 var(--mono); padding: 5px 8px; margin-top: 4px; border-radius: 6px; color: var(--text); background: color-mix(in srgb, var(--c, var(--blue)) 12%, transparent); white-space: nowrap; }
+.ph-bp i { font-style: normal; color: var(--muted); }
+.ph-knife svg { display: block; width: 100%; height: 100%; }
+.ph-blade { fill: color-mix(in srgb, var(--gray) 30%, var(--card)); stroke: var(--gray); stroke-width: 2; }
+.ph-handle { fill: color-mix(in srgb, var(--amber) 60%, var(--card)); stroke: var(--amber); stroke-width: 2; }
+.ph-ripple { fill: none; stroke: var(--c, var(--purple)); stroke-width: 2; opacity: 0; transition: opacity var(--t); }
+.ph-ripple.ph-on { animation: ph-ripple calc(2.4s / var(--spd)) ease-out infinite; transform-box: fill-box; transform-origin: center; }
+.ph-ripple.ph-r2 { animation-delay: calc(-.8s / var(--spd)); }
+.ph-ripple.ph-r3 { animation-delay: calc(-1.6s / var(--spd)); }
+@keyframes ph-ripple { from { transform: scale(.35); opacity: .7; } to { transform: scale(1); opacity: 0; } }
+.ph-hill { fill: color-mix(in srgb, var(--amber) 16%, var(--surface-2)); stroke: color-mix(in srgb, var(--amber) 45%, var(--line-strong)); stroke-width: 2; transition: opacity var(--t); }
+.ph-boulder svg { display: block; width: 100%; height: 100%; transition: transform calc(1.3s / var(--spd)) cubic-bezier(.5, 0, .7, 1); }
+.ph-boulder.ph-rolled svg { transform: rotate(-600deg); }
+.ph-boulder .ph-stone { fill: color-mix(in srgb, var(--gray) 45%, var(--card)); stroke: var(--gray); stroke-width: 2.5; }
+.ph-boulder .ph-crack { fill: none; stroke: var(--gray); stroke-width: 2; stroke-linecap: round; }
+.stage .item.ph-roll { transition: left calc(1.3s / var(--spd)) cubic-bezier(.5, 0, .7, 1), top calc(1.3s / var(--spd)) cubic-bezier(.5, 0, .7, 1), opacity var(--t), transform var(--t); }
+.ph-cmt { font: 500 12px/1.3 var(--sans); color: var(--muted); }
+.ph-cmx { font: 500 13px/1.35 var(--sans); color: var(--text); margin-top: 6px; }

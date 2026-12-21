@@ -1,0 +1,37 @@
+/* Databases & SQL track — styles for the advanced lessons only (classes prefixed xs-).
+ * Colours are read from the tone classes via var(--c, fallback); --c is never declared here. */
+
+/* window functions: partition bracket + label, West-partition row tint */
+.xs-brace {
+  box-sizing: border-box;
+  border: 3px solid color-mix(in srgb, var(--c, var(--gray)) 75%, transparent); border-left: 0;
+  border-radius: 0 9px 9px 0;
+}
+.xs-plabel { font: 600 13px/1 var(--mono); color: var(--c, var(--gray)); }
+.dbt .tr.xs-tw { background: color-mix(in srgb, var(--green) 20%, var(--card)); }
+
+/* isolation levels: timeline lanes, event boxes, balance row, anomaly matrix */
+.wire.xs-lane { stroke-dasharray: .02 .015; stroke-width: 2; }
+.wire.xs-lane.drawn { opacity: .7; }
+.xs-ev {
+  box-sizing: border-box; text-align: center; padding: 5px 6px; border-radius: 9px;
+  font: 12px/1.3 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 13%, var(--card));
+  box-shadow: 0 6px 16px -12px rgba(15, 20, 40, .5);
+}
+.xs-ev b { display: block; font-weight: 600; color: var(--c, var(--text)); white-space: nowrap; }
+.xs-ev small { display: block; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.xs-val { font: 14px/1.4 var(--mono); white-space: nowrap; }
+.xs-val b {
+  display: inline-block; min-width: 38px; text-align: center; padding: 1px 6px; border-radius: 6px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 18%, transparent);
+}
+.xs-val small { font-size: 12px; color: var(--c, var(--muted)); margin-left: 4px; }
+.dbt .td.xs-yes { color: var(--red); font-weight: 600; }
+.dbt .td.xs-no { color: var(--green); }
+.dbt .tr.xs-on {
+  background: color-mix(in srgb, var(--accent) 16%, var(--card));
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.xs-wrap { white-space: normal; text-align: center; }

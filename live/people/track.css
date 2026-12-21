@@ -1,0 +1,160 @@
+/* Managing People track — stage visuals for scenes.js. Every class is prefixed pp-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+.pp-off { opacity: 0 !important; }
+
+/* ---------- people: simple SVG figure + name ---------- */
+.pp-fig { text-align: center; z-index: 3; }
+.pp-svg { display: block; width: 64px; height: 64px; overflow: visible; }
+.pp-svg .pp-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; transition: fill var(--t), stroke var(--t); }
+.pp-svg .pp-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; transition: fill var(--t), stroke var(--t); }
+.pp-svg .pp-eye { fill: var(--text); }
+.pp-svg .pp-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.pp-svg .pp-tie { fill: var(--card); stroke: var(--c, var(--gray)); stroke-width: 1.4; opacity: 0; }
+.pp-fig.pp-mgr .pp-tie { opacity: 1; }
+.pp-fig:not(.pp-hap):not(.pp-sad) .pp-mo-ok,
+.pp-fig.pp-hap .pp-mo-hap,
+.pp-fig.pp-sad .pp-mo-sad { opacity: 1; }
+.pp-fig b, .pp-fig small { display: block; width: 140px; margin-left: -38px; text-align: center; white-space: nowrap; }
+.pp-fig b { font: 700 13px/1.2 var(--sans); color: var(--text); margin-top: 3px; }
+.pp-fig small { font: 500 12px/1.2 var(--mono); color: var(--muted); }
+
+/* ---------- speech bubbles ---------- */
+.pp-bub {
+  box-sizing: border-box; padding: 7px 11px; border-radius: 12px; z-index: 4;
+  font: 500 13px/1.3 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .5);
+}
+.pp-bub::after {
+  content: ''; position: absolute; width: 11px; height: 11px; transform: rotate(45deg);
+  background: inherit; border: 0 solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+}
+.pp-bub.pp-bl::after { bottom: -7.5px; left: 24px; border-right-width: 2px; border-bottom-width: 2px; }
+.pp-bub.pp-br::after { bottom: -7.5px; right: 24px; border-right-width: 2px; border-bottom-width: 2px; }
+.pp-bub.pp-l::after { left: -7.5px; top: calc(50% - 6px); border-left-width: 2px; border-bottom-width: 2px; }
+.pp-bub.pp-r::after { right: -7.5px; top: calc(50% - 6px); border-right-width: 2px; border-top-width: 2px; }
+.pp-bub.pp-nt::after { display: none; }
+
+/* small mood / status tag */
+.pp-tag {
+  font: 700 12px/1 var(--mono); text-align: center; padding: 5px 8px; border-radius: 999px; white-space: nowrap; z-index: 4;
+  color: var(--badge-ink); background: var(--c, var(--gray)); box-shadow: 0 6px 14px -8px var(--c, var(--gray));
+}
+
+.pp-title { font: 700 12.5px/1.2 var(--mono); color: var(--c, var(--muted)); text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
+.pp-title.pp-c { text-align: center; }
+.pp-li { font: 500 12.5px/1.25 var(--sans); padding: 5px 8px; margin-top: 4px; border-radius: 7px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); white-space: nowrap; transition: opacity var(--t), background-color var(--t); }
+.pp-li.pp-done { background: color-mix(in srgb, var(--green) 18%, transparent); }
+.pp-li b { color: var(--c, var(--text)); }
+
+/* ---------- horizontal meters ---------- */
+.pp-mrow { display: grid; grid-template-columns: 96px 1fr 56px; align-items: center; gap: 8px; font: 12.5px/1 var(--mono); margin-top: 7px; }
+.pp-mrow > span:first-child { color: var(--muted); white-space: nowrap; }
+.pp-mrow > b { text-align: right; white-space: nowrap; color: var(--c, var(--text)); }
+.pp-track { display: block; height: 11px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+.pp-track i { display: block; height: 100%; width: 0; border-radius: 6px; background: var(--c, var(--accent)); transition: width calc(.9s / var(--spd)) ease, background-color var(--t); }
+
+/* ---------- vertical meter ---------- */
+.pp-vm { box-sizing: border-box; border-radius: 12px; border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent); background: var(--surface-2); overflow: hidden; }
+.pp-vm i { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: color-mix(in srgb, var(--c, var(--gray)) 75%, var(--card)); transition: height calc(.9s / var(--spd)) ease, background-color var(--t); }
+.pp-vm em { position: absolute; left: 0; right: 0; height: 0; border-top: 1.5px dashed var(--line-strong); }
+.pp-val { font: 700 13px/1.2 var(--mono); color: var(--c, var(--text)); text-align: center; white-space: nowrap; }
+
+/* ---------- situational leadership ---------- */
+.pp-quad {
+  box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 3px; padding-top: 22px;
+  border: 1.5px solid var(--line-strong); background: color-mix(in srgb, var(--c, var(--gray)) 6%, var(--card)); text-align: center;
+}
+.pp-quad b { font: 700 15px/1.2 var(--sans); color: var(--c, var(--text)); }
+.pp-quad small { font: 500 12px/1.2 var(--mono); color: var(--muted); }
+.pp-quad.pp-on { background: color-mix(in srgb, var(--c, var(--gray)) 20%, var(--card)); border-color: var(--c, var(--gray)); }
+.pp-q1 { border-radius: 14px 0 0 0; } .pp-q2 { border-radius: 0 14px 0 0; } .pp-q3 { border-radius: 0 0 0 14px; } .pp-q4 { border-radius: 0 0 14px 0; }
+.pp-axl { font: 600 12px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.pp-dev { display: flex; height: 26px; border-radius: 8px; overflow: hidden; border: 1.5px solid var(--line-strong); }
+.pp-dev span { flex: 1; display: flex; align-items: center; justify-content: center; font: 700 12px/1 var(--mono); color: var(--muted); background: var(--surface-2); transition: background-color var(--t), color var(--t); }
+.pp-dev span + span { border-left: 1.5px solid var(--line-strong); }
+.pp-dev span.pp-on { background: var(--c, var(--accent)); color: var(--badge-ink); }
+.pp-mark {
+  display: flex; align-items: center; justify-content: center; z-index: 5; box-sizing: border-box;
+  font: 700 12px/1 var(--mono); border-radius: 999px; color: var(--badge-ink); background: var(--c, var(--accent));
+  box-shadow: 0 6px 16px -6px var(--c, var(--accent));
+}
+.wire.pp-curve { stroke: var(--c, var(--accent)); stroke-width: 3; stroke-dasharray: 1; transition: stroke-dashoffset calc(1.4s / var(--spd)) ease, opacity var(--t); }
+.pp-cardline { font: 600 12.5px/1.2 var(--mono); margin-top: 8px; color: var(--c, var(--text)); white-space: nowrap; }
+
+/* ---------- SBI feedback ---------- */
+.pp-quote { font: 600 18px/1.3 var(--sans); color: var(--text); text-align: center; padding: 6px 0 4px; }
+.pp-sbi { display: grid; grid-template-columns: 30px 96px 1fr; align-items: center; gap: 8px; padding: 6px 8px; margin-top: 6px; border-radius: 9px; background: color-mix(in srgb, var(--c, var(--gray)) 9%, transparent); transition: opacity var(--t), background-color var(--t); }
+.pp-sbi > i { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; font: 800 14px/1 var(--mono); font-style: normal; color: var(--badge-ink); background: var(--c, var(--gray)); }
+.pp-sbi > span { font: 700 12.5px/1.2 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; }
+.pp-sbi > b { font: 500 14px/1.25 var(--sans); color: var(--text); white-space: nowrap; }
+.pp-sbi.pp-empty > b { color: var(--muted); }
+
+/* ---------- one-on-ones ---------- */
+.pp-cal { display: flex; gap: 6px; }
+.pp-cell { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 5px 0; border-radius: 8px; background: var(--surface-2); font: 600 12px/1 var(--mono); color: var(--muted); transition: background-color var(--t), box-shadow var(--t); }
+.pp-cell em { font-style: normal; font-size: 12px; padding: 3px 6px; border-radius: 6px; color: var(--badge-ink); background: var(--c, var(--blue)); opacity: 0; transition: opacity var(--t); }
+.pp-cell.pp-on em { opacity: 1; }
+.pp-cell.pp-now { box-shadow: inset 0 0 0 2px var(--green); }
+.pp-split { display: flex; height: 18px; border-radius: 9px; overflow: hidden; border: 1.5px solid var(--line-strong); background: var(--surface-2); }
+.pp-split i { display: block; height: 100%; background: var(--c, var(--gray)); transition: width calc(.9s / var(--spd)) ease; }
+.pp-splitl { display: flex; justify-content: space-between; font: 600 12px/1 var(--mono); margin-top: 6px; }
+
+/* ---------- delegation ---------- */
+.pp-step {
+  box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 3px; padding-top: 5px; text-align: center;
+  border-radius: 9px 9px 0 0; border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent); border-bottom: 0;
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card)); font: 600 12px/1.2 var(--sans); color: var(--text);
+}
+.pp-step i { font: 800 12px/1 var(--mono); font-style: normal; padding: 2px 7px; border-radius: 999px; color: var(--badge-ink); background: var(--c, var(--gray)); }
+.pp-step.pp-on { background: color-mix(in srgb, var(--c, var(--gray)) 28%, var(--card)); border-color: var(--c, var(--gray)); }
+.pp-tok {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; z-index: 5;
+  font: 700 12px/1 var(--mono); border-radius: 8px; color: var(--badge-ink); background: var(--c, var(--amber));
+  box-shadow: 0 6px 16px -6px var(--c, var(--amber));
+}
+.pp-dots { display: flex; gap: 6px; margin-top: 8px; align-items: center; }
+.pp-dots i { display: block; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--line-strong); background: transparent; transition: background-color var(--t), border-color var(--t); }
+.pp-dots i.pp-on { background: var(--c, var(--blue)); border-color: var(--c, var(--blue)); }
+.pp-dots i:nth-child(6) { margin-left: 8px; }
+.pp-sub { font: 500 12px/1.2 var(--mono); color: var(--muted); margin-top: 5px; white-space: nowrap; }
+
+/* ---------- Herzberg ---------- */
+.pp-hy {
+  box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 10px; border-radius: 9px;
+  font: 600 13px/1 var(--sans); color: var(--text); white-space: nowrap;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.pp-hy i { font: 800 12px/1 var(--mono); font-style: normal; color: var(--c, var(--muted)); margin-left: auto; }
+.pp-scale { position: relative; height: 16px; border-radius: 8px; margin-top: 6px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--red) 55%, var(--card)), var(--surface-2), color-mix(in srgb, var(--green) 55%, var(--card))); }
+.pp-ptr { position: absolute; top: -5px; width: 8px; height: 26px; margin-left: -4px; border-radius: 4px; background: var(--text); transition: left calc(1s / var(--spd)) ease; }
+.pp-scl { display: flex; justify-content: space-between; font: 600 12px/1 var(--mono); color: var(--muted); margin-top: 8px; }
+.pp-x { text-decoration: line-through; opacity: .55; }
+
+/* ---------- conflict ---------- */
+.pp-grid { box-sizing: border-box; border-radius: 6px; background: color-mix(in srgb, var(--surface-2) 55%, transparent); border: 1.5px dashed var(--line); }
+.pp-axis { fill: none; stroke: var(--line-strong); stroke-width: 2.4; stroke-linecap: round; }
+.pp-ax-fill { fill: var(--line-strong); }
+.pp-sty {
+  box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border-radius: 10px; text-align: center;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.pp-sty b { font: 700 13.5px/1.1 var(--sans); color: var(--text); white-space: nowrap; }
+.pp-sty small { font: 500 12px/1.1 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; }
+.pp-clash { fill: none; stroke: var(--red); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; transition: opacity var(--t); }
+.pp-prob {
+  box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px 10px; text-align: center;
+  border-radius: 12px; border: 2px dashed var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  font: 600 13px/1.3 var(--sans); color: var(--text);
+}
+.pp-prob small { font: 700 12px/1 var(--mono); color: var(--c, var(--muted)); text-transform: uppercase; letter-spacing: .05em; }
+.pp-prob.pp-solid { border-style: solid; }
+.pp-fit { display: grid; grid-template-columns: 124px 1fr; align-items: center; gap: 8px; padding: 6px 8px; margin-top: 5px; border-radius: 8px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent); font: 500 13px/1.2 var(--sans); white-space: nowrap; transition: opacity var(--t); }
+.pp-fit b { color: var(--c, var(--text)); font-weight: 700; }
+
+/* small travelling dot (a.send with cls 'pp-dot') */
+.packet.pp-dot { padding: 0; width: 12px; height: 12px; }

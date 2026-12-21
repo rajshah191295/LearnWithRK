@@ -1,0 +1,186 @@
+/* Neural Networks track, part 1 (the brain) — stage visuals for scenes-bio.js. Every class is prefixed nb-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+.nb-center { text-align: center; justify-content: center; }
+
+/* SVG pieces that fade in/out (SVG must not use .hidden: its scale transform would shift them) */
+.nb-s { transition: opacity var(--t); }
+.nb-off { opacity: 0; }
+
+/* ---------- drawn neuron ---------- */
+.nb-part { transition: filter var(--t), opacity var(--t); }
+.nb-part .nb-dm, .nb-part .nb-db, .nb-part .nb-ax {
+  fill: none; stroke: var(--c, var(--line-strong)); stroke-linecap: round; stroke-linejoin: round;
+  transition: stroke var(--t);
+}
+.nb-part .nb-dm { stroke-width: 5; }
+.nb-part .nb-db { stroke-width: 3; }
+.nb-part .nb-ax { stroke-width: 6; }
+.nb-part .nb-body, .nb-part rect {
+  fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+  stroke: var(--c, var(--line-strong)); stroke-width: 3; stroke-linejoin: round;
+  transition: fill var(--t), stroke var(--t);
+}
+.nb-part rect { fill: color-mix(in srgb, var(--c, var(--gray)) 30%, var(--card)); stroke-width: 2; }
+.nb-part .nb-nuc { fill: color-mix(in srgb, var(--c, var(--gray)) 40%, var(--card)); stroke: none; transition: fill var(--t); }
+.nb-part.nb-hot { filter: drop-shadow(0 0 7px color-mix(in srgb, var(--c, var(--accent)) 75%, transparent)); }
+.nb-part.nb-hot .nb-body { fill: color-mix(in srgb, var(--c, var(--gray)) 28%, var(--card)); }
+
+.nb-lead { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 4; transition: opacity var(--t); }
+
+/* labels */
+.nb-tag {
+  display: flex; flex-direction: column; align-items: center; gap: 3px; box-sizing: border-box;
+  padding: 6px 4px; border-radius: 10px; background: var(--card);
+  border: 1.5px solid var(--line-strong); text-align: center;
+}
+.nb-tag b { font: 700 13px/1.1 var(--sans); color: var(--text); }
+.nb-tag small { font: 600 12px/1 var(--mono); color: var(--muted); }
+.nb-mini { font: 12.5px/1.3 var(--mono); color: var(--muted); white-space: nowrap; }
+.nb-mini b { color: var(--text); }
+.nb-val { font: 700 12px/18px var(--mono); color: var(--text); text-align: center; }
+.nb-spk {
+  font: 800 13px/1 var(--mono); text-align: center; padding: 6px 0; border-radius: 8px; z-index: 3;
+  background: var(--amber); color: var(--badge-ink); letter-spacing: .04em;
+  box-shadow: 0 6px 18px -6px var(--amber);
+}
+.nb-stat {
+  font: 13px/1 var(--mono); color: var(--text); text-align: center; padding: 10px 6px; border-radius: 12px; box-sizing: border-box;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.nb-stat b { color: var(--c, var(--accent)); font-size: 15px; }
+
+.packet.nb-dot { padding: 0; width: 11px; height: 11px; }
+.packet.nb-small { font-size: 12px; padding: 4px 8px; }
+
+/* ---------- action potential chart ---------- */
+.nb-axis { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+.nb-thr { fill: none; stroke: var(--red); stroke-width: 1.5; stroke-dasharray: 6 5; opacity: .8; }
+.nb-restl { fill: none; stroke: var(--gray); stroke-width: 1.2; stroke-dasharray: 2 4; opacity: .9; }
+.nb-pkl { fill: none; stroke: var(--green); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.nb-pkl.nb-off { opacity: 0; }
+.wire.nb-trace {
+  stroke: var(--blue); stroke-width: 2; stroke-linejoin: round;
+  transition: stroke-dashoffset calc(1.4s / var(--spd)) linear, opacity calc(.2s / var(--spd));
+}
+.nb-band { fill: color-mix(in srgb, var(--blue) 7%, transparent); }
+.nb-refr { fill: color-mix(in srgb, var(--amber) 20%, transparent); }
+.nb-tick { font: 12px/1.3 var(--mono); color: var(--muted); white-space: nowrap; }
+.nb-tick.nb-tr { color: var(--red); }
+.nb-tick.nb-bl { color: var(--text); font-weight: 600; }
+.nb-inbar {
+  box-sizing: border-box; border-radius: 3px 3px 0 0;
+  background: color-mix(in srgb, var(--amber) 30%, transparent); border-top: 2px solid var(--amber);
+}
+.chip.nb-center { justify-content: center; }
+
+.nb-inset { display: block; overflow: visible; }
+.wire.nb-ins, .nb-ins {
+  fill: none; stroke: var(--c, var(--blue)); stroke-width: 2.5; stroke-linecap: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0;
+  transition: stroke-dashoffset calc(.8s / var(--spd)) ease, opacity calc(.2s / var(--spd)), stroke var(--t);
+}
+.nb-ins.drawn { stroke-dashoffset: 0; opacity: 1; }
+.nb-svt { font: 12px var(--mono); fill: var(--muted); }
+.nb-svt.nb-g { fill: var(--green); font-weight: 700; }
+.nb-svt.nb-r { fill: var(--red); font-weight: 700; }
+.nb-svt.nb-p { fill: var(--purple); font-weight: 700; }
+.nb-svt.nb-a { fill: var(--amber); font-weight: 700; }
+
+/* saltatory conduction strip */
+.nb-sax { fill: none; stroke: var(--line-strong); stroke-width: 4; stroke-linecap: round; }
+.nb-smy { fill: color-mix(in srgb, var(--gray) 26%, var(--card)); stroke: var(--line-strong); stroke-width: 1.5; }
+.nb-snode { fill: var(--card); stroke: var(--line-strong); stroke-width: 2; transition: fill var(--t), stroke var(--t); }
+.nb-snode.nb-lit { fill: var(--amber); stroke: var(--amber); }
+.stage .item.nb-jump {
+  border-radius: 50%; background: var(--amber); z-index: 3;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--amber) 30%, transparent), 0 0 18px 2px var(--amber);
+  transition: left calc(.3s / var(--spd)) ease-out, top calc(.3s / var(--spd)) ease-out, opacity var(--t), transform var(--t);
+}
+
+/* ---------- synapse ---------- */
+.nb-ves {
+  border-radius: 50%; box-sizing: border-box;
+  border: 2px solid var(--c, var(--purple));
+  background: radial-gradient(circle, color-mix(in srgb, var(--c, var(--purple)) 55%, var(--card)) 0 3px, transparent 4px) 6px 8px / 9px 9px,
+    color-mix(in srgb, var(--c, var(--purple)) 14%, var(--card));
+}
+.nb-ves.nb-fused { opacity: 0; transform: scaleX(1.5) scaleY(.4); }
+.nb-nt { border-radius: 50%; background: var(--c, var(--purple)); z-index: 3; box-shadow: 0 0 6px color-mix(in srgb, var(--c, var(--purple)) 70%, transparent); }
+.nb-rec {
+  box-sizing: border-box; border: 3px solid var(--c, var(--gray)); border-top: 0; border-radius: 0 0 9px 9px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 18%, transparent);
+}
+.nb-srow {
+  display: flex; align-items: center; gap: 8px; box-sizing: border-box; padding: 0 10px; border-radius: 10px;
+  font: 13px/1 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 40%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}
+.nb-srow.nb-pick { border-color: var(--c, var(--gray)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c, var(--gray)) 25%, transparent); }
+.nb-sid {
+  font: 800 13px/22px var(--mono); font-style: normal; width: 22px; text-align: center; border-radius: 50%;
+  background: var(--c, var(--gray)); color: var(--badge-ink);
+}
+.nb-styp { width: 30px; color: var(--muted); font-size: 12px; }
+.nb-srow .nb-bar { flex: 1; height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.nb-srow .nb-bar i { display: block; height: 100%; border-radius: 5px; background: var(--c, var(--gray)); }
+.nb-srow b { width: 40px; text-align: right; font-weight: 700; color: var(--c, var(--text)); }
+.nb-track { border-radius: 5px; background: var(--surface-2); border: 1px solid var(--line-strong); box-sizing: border-box; }
+.nb-tk { position: absolute; top: -6px; width: 2px; height: 20px; background: var(--gray); }
+.nb-tk.nb-tkr { background: var(--red); }
+.nb-mk {
+  box-sizing: border-box; z-index: 3;
+  border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 12px solid var(--accent);
+}
+
+/* ---------- Hebbian learning ---------- */
+.nb-cell {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 50%;
+  border: 2.5px solid color-mix(in srgb, var(--c, var(--gray)) 75%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+  box-sizing: border-box; color: var(--text); z-index: 2;
+}
+.nb-cell small { font: 600 12px/1 var(--mono); color: var(--muted); }
+.nb-cell b { font: 700 15px/1.1 var(--mono); }
+.nb-cell.nb-sm small { font-size: 12px; }
+.nb-cell.nb-sm b { font-size: 13px; }
+.nb-emo { font-size: 24px; line-height: 1; }
+.nb-syn {
+  fill: none; stroke: var(--line-strong); stroke-linecap: round; opacity: .75;
+  transition: stroke-width var(--t), stroke var(--t), opacity var(--t);
+}
+.nb-syn.nb-act { stroke: var(--amber); opacity: 1; }
+.nb-wl {
+  text-align: center; font: 600 12px/20px var(--mono); color: var(--text); border-radius: 7px; z-index: 2;
+  background: var(--card); border: 1.5px solid var(--line-strong);
+}
+.nb-flag {
+  text-align: center; font: 800 12px/1 var(--mono); padding: 5px 0; border-radius: 6px; z-index: 3;
+  background: var(--c, var(--gray)); color: var(--badge-ink);
+}
+.nb-trow {
+  display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 6px; align-items: center;
+  font: 13px/1 var(--mono); padding: 7px 8px; border-radius: 7px; margin-top: 4px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, transparent);
+  transition: opacity var(--t), transform var(--t);
+}
+.nb-trow.nb-th { background: none; color: var(--muted); font-size: 12px; padding: 2px 8px; }
+.nb-trow span { color: var(--muted); }
+.nb-trow b { color: var(--green); }
+.nb-trow b.nb-lo { color: var(--red); }
+
+/* ---------- brain → artificial ---------- */
+.nb-bouton { fill: var(--c, var(--gray)); stroke: var(--card); stroke-width: 2; }
+.nb-aedge { fill: none; stroke: var(--c, var(--line-strong)); stroke-linecap: round; opacity: 1; }
+.nb-aedge.nb-off { opacity: 0; }
+.wire.nb-owire { stroke: var(--green); stroke-width: 3; }
+.nb-ghost { opacity: .22; filter: grayscale(1); }
+.nb-fbox {
+  display: flex; align-items: center; justify-content: center; border-radius: 12px; box-sizing: border-box; z-index: 2;
+  border: 2.5px solid color-mix(in srgb, var(--c, var(--gray)) 75%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+}
+.nb-sig { fill: none; stroke: var(--c, var(--amber)); stroke-width: 2.5; stroke-linecap: round; }
+.nb-dl { font: 12.5px/1.55 var(--mono); color: var(--text); }

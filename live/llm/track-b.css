@@ -1,0 +1,139 @@
+/* Transformers & LLMs track, part B — stage visuals for scenes-b.js. Every class is prefixed llb-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+.llb-center { text-align: center; }
+.llb-mono { font: 12.5px/1.55 var(--mono); color: var(--text); white-space: nowrap; }
+.llb-mono b { color: var(--c, var(--accent)); }
+.llb-muted { color: var(--muted); }
+.wires.llb-top { z-index: 3; }
+.llb-off { opacity: .45; }
+
+/* ---------- tokens + KV cache ---------- */
+.llb-tok {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 9px;
+  font: 700 15px/1 var(--mono); color: var(--text); z-index: 2;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 70%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+}
+.llb-kv { display: flex; justify-content: center; gap: 4px; }
+.llb-kv i {
+  font: 700 11px/1 var(--mono); font-style: normal; padding: 4px 7px; border-radius: 5px; color: var(--c, var(--amber));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--amber)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--amber)) 12%, var(--card));
+  transition: box-shadow var(--t), background-color var(--t);
+}
+.llb-kv.llb-reuse i { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c, var(--amber)) 30%, transparent); background: color-mix(in srgb, var(--c, var(--amber)) 30%, var(--card)); }
+.llb-out { font: 700 19px/1.3 var(--mono); padding: 14px 18px; text-align: center; white-space: nowrap; }
+.llb-out small { display: block; font: 600 12px/1.4 var(--mono); color: var(--muted); margin-bottom: 4px; }
+
+/* ---------- probability rows ---------- */
+.llb-row {
+  display: flex; align-items: center; gap: 10px; box-sizing: border-box; padding: 0 12px; border-radius: 8px; z-index: 2;
+  font: 600 13px/1 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+  transition: opacity var(--t), border-color var(--t), background-color var(--t), box-shadow var(--t);
+}
+.llb-tl { width: 62px; flex: none; white-space: nowrap; }
+.llb-z { width: 64px; flex: none; color: var(--muted); font-weight: 500; white-space: nowrap; }
+.llb-z b { color: var(--text); font-weight: 600; }
+.llb-bar { flex: 1; height: 12px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+.llb-bar i { display: block; height: 100%; width: 0; border-radius: 6px; background: var(--c, var(--accent)); transition: width calc(.8s / var(--spd)) ease; }
+.llb-pv { width: 40px; flex: none; text-align: right; font-weight: 700; padding: 2px 0; border-radius: 4px; }
+
+/* settings panel / cumulative strip (sampling) */
+.llb-strip { font: 12px/1.3 var(--mono); color: var(--muted); }
+.llb-strip b { color: var(--text); }
+.llb-stack { position: relative; display: flex; height: 22px; border-radius: 6px; overflow: visible; background: var(--surface-2); margin-top: 6px; }
+.llb-stack i { display: block; height: 100%; width: 0; background: var(--c, var(--gray)); transition: width calc(.8s / var(--spd)) ease; box-shadow: inset -1.5px 0 0 var(--card); }
+.llb-stack i:first-child { border-radius: 6px 0 0 6px; }
+.llb-mark {
+  position: absolute; top: -5px; bottom: -5px; width: 0; border-left: 2px dashed var(--c, var(--red));
+  transition: left calc(.8s / var(--spd)) ease;
+}
+.llb-mark b {
+  position: absolute; top: -17px; left: 0; transform: translateX(-50%); font: 700 11px/1 var(--mono);
+  color: var(--c, var(--red)); white-space: nowrap;
+}
+
+/* ---------- training pipeline ---------- */
+.llb-stage {
+  display: flex; align-items: center; gap: 10px; box-sizing: border-box; padding: 0 12px; border-radius: 12px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card)); color: var(--text);
+}
+.llb-stage > b {
+  flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  font: 700 13px/1 var(--mono); background: var(--c, var(--gray)); color: var(--badge-ink);
+}
+.llb-stage span { font: 700 14px/1.2 var(--sans); }
+.llb-stage small { display: block; font: 500 11px/1.3 var(--mono); color: var(--muted); }
+.llb-mask {
+  display: inline-block; min-width: 44px; padding: 1px 6px; border-radius: 5px; text-align: center;
+  border: 1.5px dashed var(--c, var(--amber)); color: var(--c, var(--amber)); font-weight: 700;
+}
+.llb-chart { display: block; overflow: visible; }
+.llb-axis { stroke: var(--line-strong); stroke-width: 1.5; fill: none; }
+.llb-curve {
+  fill: none; stroke: var(--c, var(--accent)); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset calc(1.6s / var(--spd)) linear;
+}
+.llb-curve.drawn { stroke-dashoffset: 0; }
+.llb-ax-t { font: 11px var(--mono); fill: var(--muted); }
+.llb-prog { height: 12px; border-radius: 6px; background: var(--surface-2); overflow: hidden; margin-top: 4px; }
+.llb-prog i { display: block; height: 100%; width: 0; background: var(--c, var(--accent)); transition: width calc(1.6s / var(--spd)) linear; }
+.llb-qa { font: 13px/1.45 var(--sans); color: var(--text); }
+.llb-qa.llb-big { font-size: 15px; }
+.llb-qa p { margin: 0 0 6px; }
+.llb-qa p:last-child { margin: 0; }
+.llb-qa i {
+  display: inline-block; font: 700 10.5px/1 var(--mono); font-style: normal; padding: 3px 6px; margin-right: 6px;
+  border-radius: 4px; background: var(--surface-2); color: var(--muted); vertical-align: 1px;
+}
+.llb-qa .llb-answ { background: color-mix(in srgb, var(--c, var(--green)) 14%, transparent); border-radius: 6px; padding: 4px 6px; }
+.llb-pick {
+  font: 700 12px/1 var(--mono); padding: 5px 9px; border-radius: 999px; white-space: nowrap;
+  background: var(--c, var(--green)); color: var(--badge-ink);
+}
+
+/* ---------- RAG ---------- */
+.llb-doc { display: flex; align-items: center; gap: 12px; }
+.llb-doc .llb-ic { font-size: 30px; line-height: 1; }
+.llb-doc b { display: block; font: 700 14px/1.3 var(--mono); }
+.llb-doc small { display: block; font: 12px/1.3 var(--mono); color: var(--muted); }
+.llb-chunk {
+  box-sizing: border-box; padding: 4px 10px 4px 34px; border-radius: 8px; position: relative; z-index: 2;
+  font: 600 12px/1.35 var(--sans); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.llb-chunk > b {
+  position: absolute; left: 7px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; border-radius: 50%;
+  display: grid; place-items: center; font: 700 11px/1 var(--mono); background: var(--c, var(--gray)); color: var(--badge-ink);
+}
+.llb-chunk small { display: block; font: 500 11px/1.3 var(--mono); color: var(--muted); }
+.llb-pt {
+  display: grid; place-items: center; border-radius: 50%; box-sizing: border-box; z-index: 4;
+  font: 700 11px/1 var(--mono); color: var(--badge-ink);
+  background: var(--c, var(--gray)); border: 2px solid var(--card);
+}
+.llb-pt.llb-q { font-size: 13px; }
+.llb-score {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 999px; z-index: 4;
+  font: 700 11px/1 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+}
+.llb-ray { fill: none; stroke: var(--c, var(--line-strong)); stroke-width: 1.5; stroke-dasharray: 4 4; opacity: 0; transition: opacity var(--t), stroke var(--t), stroke-width var(--t); }
+.llb-ray.llb-on { opacity: .55; }
+.llb-ray.llb-hot { opacity: .95; stroke-width: 2.5; stroke-dasharray: none; }
+.llb-ray.llb-qray { stroke: var(--amber); stroke-width: 2.5; stroke-dasharray: none; }
+.llb-prompt { font: 12px/1.45 var(--sans); color: var(--text); }
+.llb-prompt p { margin: 0 0 4px; }
+.llb-prompt .llb-ctx { font-weight: 600; color: var(--green); }
+.llb-prompt .llb-qq { font-weight: 600; color: var(--amber); }
+.llb-ans { font: 12.5px/1.45 var(--sans); color: var(--text); white-space: normal; }
+.llb-cite {
+  display: inline-block; font: 700 11px/1 var(--mono); padding: 2px 5px; border-radius: 4px;
+  background: color-mix(in srgb, var(--green) 20%, transparent); color: var(--green);
+}

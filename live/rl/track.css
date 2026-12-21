@@ -1,0 +1,101 @@
+/* Reinforcement Learning track — stage visuals for scenes.js. Every class is prefixed rl-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+.rl-center { text-align: center; justify-content: center; }
+.rl-mono { font: 12.5px/1.6 var(--mono); color: var(--text); white-space: nowrap; }
+.rl-mono b { color: var(--c, var(--accent)); }
+.rl-sub { font: 12px/1.4 var(--sans); color: var(--muted); margin-top: 2px; }
+.rl-small { font-size: 12px; }
+.rl-muted { color: var(--muted); }
+.rl-big { font: 700 22px/1.2 var(--mono); color: var(--c, var(--text)); }
+.rl-big small { font-size: 12px; font-weight: 600; color: var(--muted); }
+.rl-note { font: 12.5px/1.6 var(--mono); }
+.label.rl-mono b { color: var(--purple); }
+
+/* ---------- loop ---------- */
+.wire.rl-loopw { stroke: var(--c, var(--line-strong)); stroke-width: 2.5; }
+.rl-cell {
+  position: relative; box-sizing: border-box; border-radius: 10px; color: var(--text);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.rl-cell > small { position: absolute; top: 4px; left: 7px; font: 600 11px/1 var(--mono); color: var(--muted); }
+.rl-cell.green { background: color-mix(in srgb, var(--c) 18%, var(--card)); border-color: color-mix(in srgb, var(--c) 70%, transparent); }
+.rl-cell > b { font-size: 24px; line-height: 1; }
+.stage .item.rl-bot {
+  display: flex; align-items: center; justify-content: center; font-size: 22px; line-height: 1; z-index: 4;
+  border-radius: 50%; background: color-mix(in srgb, var(--accent) 22%, var(--card)); border: 2px solid var(--accent);
+  transition: left calc(.4s / var(--spd)) ease-in-out, top calc(.4s / var(--spd)) ease-in-out, opacity var(--t), transform var(--t);
+}
+.rl-rw {
+  box-sizing: border-box; border-radius: 10px; padding: 7px 4px; text-align: center; white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.rl-rw b { display: block; font: 700 14px/1.3 var(--mono); color: var(--c, var(--text)); }
+.rl-rw i { display: block; font: 600 12px/1.4 var(--mono); font-style: normal; color: var(--text); margin-top: 3px; transition: opacity var(--t), transform var(--t); }
+
+/* ---------- bandit ---------- */
+.rl-slot { text-align: center; }
+.rl-slot-ic { font-size: 40px; line-height: 1.15; }
+.rl-pp { font: 600 13px/1.3 var(--mono); color: var(--muted); }
+.rl-est { box-sizing: border-box; }
+.rl-qbar { position: relative; height: 14px; border-radius: 7px; background: var(--surface-2); border: 1px solid var(--line); margin-bottom: 5px; }
+.rl-qbar i { display: block; height: 100%; width: 0; border-radius: 7px; background: var(--accent); transition: width calc(.8s / var(--spd)) ease; }
+.rl-qbar s {
+  position: absolute; top: -4px; bottom: -4px; width: 0; margin-left: -1px; text-decoration: none;
+  border-left: 2.5px dashed var(--amber); transition: opacity var(--t);
+}
+
+/* ---------- value-iteration grid ---------- */
+.rl-wall { border-color: var(--line-strong); background: repeating-linear-gradient(45deg, var(--surface-2) 0 6px, var(--line-strong) 6px 9px); }
+.rl-term b { font: 800 26px/1 var(--mono); color: var(--c); }
+.rl-term small { position: static; font: 600 12px/1.5 var(--mono); color: var(--muted); }
+.rl-term { background: color-mix(in srgb, var(--c) 20%, var(--card)); border-color: color-mix(in srgb, var(--c) 75%, transparent); }
+.rl-vcell .rl-tag { position: absolute; top: 5px; left: 7px; font: 600 11px/1 var(--mono); color: var(--muted); }
+.rl-v { font: 700 19px/1.2 var(--mono); color: var(--muted); padding: 1px 5px; border-radius: 5px; transition: font-size var(--t), color var(--t); }
+.rl-vpos .rl-v { color: var(--green); }
+.rl-vneg .rl-v { color: var(--red); }
+.rl-vpos { background: color-mix(in srgb, var(--green) 10%, var(--card)); }
+.rl-vcell .rl-arr { display: block; font: 700 0px/1 var(--sans); color: var(--green); opacity: 0; transition: font-size var(--t), opacity var(--t); }
+.rl-vcell.rl-pol .rl-arr { font-size: 32px; opacity: 1; }
+.rl-vcell.rl-pol .rl-v { font-size: 13px; }
+
+/* ---------- networks (DQN, PG, AC) ---------- */
+.rl-edge { fill: none; stroke: var(--line-strong); stroke-width: 1.5; opacity: .25; transition: opacity var(--t), stroke var(--t); }
+.rl-edge.rl-on { opacity: .7; }
+.rl-edge.rl-hot { stroke: var(--amber); opacity: 1; }
+.rl-node { fill: var(--card); stroke: var(--purple); stroke-width: 2.5; transition: stroke var(--t), fill var(--t); }
+.rl-node.rl-synced { stroke: var(--amber); fill: color-mix(in srgb, var(--amber) 30%, var(--card)); }
+.rl-in {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; box-sizing: border-box; padding: 0 9px;
+  border-radius: 8px; font: 600 12.5px/1 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, var(--card));
+}
+.rl-in b { color: var(--c, var(--text)); }
+.rl-in.rl-qout { justify-content: space-between; }
+.rl-in.rl-hi { border-color: var(--amber); background: color-mix(in srgb, var(--amber) 20%, var(--card)); }
+.rl-in.rl-off { opacity: .4; }
+.rl-trow {
+  font: 12.5px/1 var(--mono); color: var(--text); white-space: nowrap; padding: 3px 6px; margin-top: 2px; border-radius: 6px;
+  transition: opacity var(--t), background-color var(--t), transform var(--t);
+}
+.rl-trow i { font-style: normal; color: var(--muted); display: inline-block; min-width: 26px; }
+.rl-trow.rl-new { background: color-mix(in srgb, var(--green) 22%, transparent); }
+.rl-trow.rl-pick { background: color-mix(in srgb, var(--amber) 18%, transparent); }
+.rl-trow.rl-focus { background: color-mix(in srgb, var(--amber) 38%, transparent); font-weight: 700; }
+.rl-trow.rl-dimrow { opacity: .35; }
+.rl-trow.rl-hrow i { min-width: 92px; }
+.rl-g { float: right; font-weight: 700; color: var(--purple); }
+
+/* probability bars */
+.rl-prow { display: flex; align-items: center; gap: 8px; margin-top: 7px; font: 600 13px/1 var(--mono); padding: 3px 5px; border-radius: 7px; transition: background-color var(--t); }
+.rl-prow.rl-hi { background: color-mix(in srgb, var(--amber) 22%, transparent); }
+.rl-an { width: 18px; text-align: center; font-size: 16px; color: var(--c, var(--text)); }
+.rl-bar { flex: 1; height: 12px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+.rl-bar i { display: block; height: 100%; width: 0; border-radius: 6px; background: var(--c, var(--accent)); transition: width calc(.9s / var(--spd)) ease; }
+.rl-prow > b { width: 36px; text-align: right; }
+.rl-vrow { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+.rl-vrow .rl-big { width: 64px; }

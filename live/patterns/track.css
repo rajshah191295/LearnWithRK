@@ -1,0 +1,77 @@
+/* Design Patterns track — scene-specific stage visuals (uses the shared theme tokens). */
+.sub { font: 12px/1.3 var(--mono); color: var(--muted); }
+
+/* factory: products */
+.prod { text-align: center; padding: 8px 10px; }
+.prod svg { display: block; margin: 0 auto; }
+.prod .pn { font: 600 13px var(--mono); color: var(--c); margin-top: 4px; }
+
+/* observer: subscriber list */
+.subs-l { font: 600 11px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-top: 10px; }
+.subs { min-height: 42px; padding: 5px; margin-top: 4px; border: 1.5px dashed var(--line-strong); border-radius: 10px; }
+.subs .chip { font-size: 16px; padding: 5px 9px; }
+
+/* strategy: slot, cartridges, map */
+.socket {
+  display: flex; align-items: center; justify-content: center;
+  border: 2px dashed var(--line-strong); border-radius: 12px;
+  font: 12px var(--mono); color: var(--muted);
+  background: color-mix(in srgb, var(--surface-2) 60%, transparent);
+}
+.stage .item.cart {
+  display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0; z-index: 3;
+  font: 600 14px var(--mono); color: var(--c);
+  transition: left calc(.8s / var(--spd)) cubic-bezier(.3, .7, .3, 1), top calc(.8s / var(--spd)) cubic-bezier(.3, .7, .3, 1),
+    opacity var(--t), transform var(--t), box-shadow var(--t);
+}
+.cart .ic { font-size: 22px; line-height: 1; }
+.map { padding: 0; overflow: hidden; }
+.map svg { display: block; }
+.street { fill: none; stroke: color-mix(in srgb, var(--line-strong) 45%, transparent); stroke-width: 9; stroke-linecap: round; }
+.park { fill: color-mix(in srgb, var(--green) 16%, transparent); }
+.park-t { font: 600 10px var(--mono); fill: var(--green); letter-spacing: .06em; }
+.route {
+  fill: none; stroke: var(--c); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  transition: stroke-dashoffset calc(1.1s / var(--spd)) ease, opacity var(--t);
+}
+.route.drawn { stroke-dashoffset: 0; }
+.route.old { opacity: .2; }
+.pin { fill: var(--text); stroke: var(--card); stroke-width: 3; }
+.pin-t { font: 600 11px var(--mono); fill: var(--muted); }
+
+/* decorator: nested rings */
+.ring {
+  border-radius: 50%; display: flex; flex-direction: column; align-items: center; padding-top: 9px;
+  border: 3px solid color-mix(in srgb, var(--c) 70%, transparent);
+  background: color-mix(in srgb, var(--c) 10%, var(--card));
+  box-shadow: 0 10px 26px -16px rgba(15, 20, 40, .5);
+}
+.ring-l { font: 600 13px var(--mono); color: var(--c); white-space: nowrap; }
+.ring-l i { font-style: normal; font-weight: 500; color: var(--muted); }
+.ring.core { justify-content: center; padding: 0 0 18px; text-align: center; }
+.ring.core .ic { font-size: 26px; line-height: 1.1; }
+.vtag {
+  text-align: center; font: 700 12px/1 var(--mono); padding: 5px 0; border-radius: 999px;
+  background: var(--c); color: var(--badge-ink); z-index: 3;
+}
+.field.tot { font-weight: 700; }
+
+/* adapter: plugs, port, battery */
+.stage .item.plug {
+  display: flex; align-items: center; z-index: 4;
+  transition: width calc(.7s / var(--spd)) cubic-bezier(.3, .7, .3, 1), opacity var(--t), transform var(--t);
+}
+.plug .cable { flex: 1; height: 5px; border-radius: 3px; background: var(--c); }
+.plug svg { flex: none; display: block; }
+.hd-shape { fill: color-mix(in srgb, var(--c) 30%, var(--card)); stroke: var(--c); stroke-width: 2; }
+.hd-pin { fill: var(--c); }
+.port svg { display: block; }
+.port-shape { fill: var(--stage); stroke: var(--c); stroke-width: 2.4; }
+.ad-io { display: flex; justify-content: space-between; font: 11px var(--mono); color: var(--muted); margin-top: 14px; }
+.batt { height: 14px; margin-top: 8px; border-radius: 4px; border: 1.5px solid var(--line-strong); overflow: hidden; }
+.batt i {
+  display: block; height: 100%; width: 14%; background: var(--red);
+  transition: width calc(1.4s / var(--spd)) ease, background-color var(--t);
+}
+.batt i.full { width: 100%; background: var(--green); }

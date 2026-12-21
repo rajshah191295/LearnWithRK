@@ -1,0 +1,81 @@
+/* Anomaly Detection — advanced lessons (Mahalanobis, CUSUM, STL). Every class is prefixed `xan-`.
+ * Colours are read as var(--c, fallback); nothing here declares --c. */
+
+/* SVG show/hide (the shared .hidden also scales, which misplaces SVG) */
+.xan-off { opacity: 0 !important; }
+.xan-fade { transition: opacity calc(.8s / var(--spd)); }
+
+/* axes and labels */
+.xan-axis { fill: none; stroke: var(--line-strong); stroke-width: 2; stroke-linecap: round; }
+.xan-grid { fill: none; stroke: var(--line); stroke-width: 1.2; stroke-dasharray: 4 5; }
+.xan-tick { text-align: center; font: 500 12px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.xan-tick.xan-right, .xan-lab.xan-rt { text-align: right; }
+.xan-tick.xan-left, .xan-lab.xan-left { text-align: left; }
+.xan-lab { text-align: center; font: 600 12px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.xan-lab.xan-redt { color: var(--red); }
+.xan-lab.xan-amb { color: var(--amber); }
+.xan-lab.xan-pill { background: var(--stage); border-radius: 6px; padding: 2px 0; z-index: 4; }
+.xan-note { margin-top: 7px; font: 12px/1.2 var(--mono); color: var(--muted); text-align: center; }
+.xan-chip {
+  text-align: center; font: 600 12px/1 var(--mono); padding: 5px 0; border-radius: 999px; white-space: nowrap; z-index: 5;
+  color: var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 13%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+}
+
+/* dots */
+.xan-dot {
+  box-sizing: border-box; border-radius: 50%; z-index: 3;
+  background: color-mix(in srgb, var(--c, var(--gray)) 78%, var(--card));
+  border: 2px solid var(--c, var(--gray));
+}
+.xan-dot.xan-ring { background: transparent; border-width: 2.5px; z-index: 4; }
+
+/* small table rows inside a card */
+.xan-trow {
+  display: grid; grid-template-columns: 1fr 78px 78px; align-items: center;
+  font: 13px/1 var(--mono); padding: 6px 8px; margin-top: 5px; border-radius: 7px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent);
+  transition: opacity var(--t);
+}
+.xan-trow i { font-style: normal; color: var(--muted); }
+.xan-trow b { text-align: right; font-weight: 600; }
+.xan-trow.xan-thead { background: transparent; margin-top: 0; }
+.xan-trow.xan-thead b { color: var(--c, var(--gray)); }
+.xan-trow.hidden { transform: none; }
+
+/* Mahalanobis */
+.xan-pt { fill: color-mix(in srgb, var(--blue) 55%, transparent); stroke: var(--blue); stroke-width: 1; }
+.xan-ell {
+  fill: color-mix(in srgb, var(--purple) 6%, transparent); fill-opacity: 0;
+  stroke: var(--purple); stroke-width: 1.8; stroke-dasharray: 1; stroke-dashoffset: 1;
+  transition: stroke-dashoffset calc(.9s / var(--spd)) ease, fill-opacity var(--t);
+}
+.xan-ell.drawn { stroke-dashoffset: 0; fill-opacity: 1; }
+.xan-thr { fill: none; stroke: var(--red); stroke-width: 2.4; stroke-dasharray: 8 6; transition: opacity var(--t); }
+.xan-circ { fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-dasharray: 3 4; transition: opacity var(--t); }
+.wire.xan-ray { stroke: var(--muted); stroke-width: 1.6; }
+
+/* CUSUM */
+.xan-clip { transition: width calc(.3s / var(--spd)) linear; }
+.xan-series { fill: none; stroke: var(--c, var(--blue)); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.xan-mu0 { fill: none; stroke: var(--line-strong); stroke-width: 1.6; stroke-dasharray: 6 4; }
+.xan-lim { fill: none; stroke: var(--red); stroke-width: 2; stroke-dasharray: 7 5; transition: opacity var(--t); }
+.xan-true { fill: none; stroke: var(--amber); stroke-width: 2.4; stroke-dasharray: 2 5; stroke-linecap: round; transition: opacity var(--t); }
+.xan-vline { fill: none; stroke: var(--amber); stroke-width: 1.6; stroke-dasharray: 3 5; transition: opacity var(--t); }
+.xan-sbar { box-sizing: border-box; z-index: 2; }
+.xan-sbar .xan-fill {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 0; border-radius: 4px 4px 0 0;
+  background: color-mix(in srgb, var(--c, var(--purple)) 72%, var(--card));
+  border: 1.5px solid var(--c, var(--purple)); border-bottom: 0; box-sizing: border-box;
+  transition: height calc(.4s / var(--spd)) cubic-bezier(.2, .8, .2, 1);
+}
+.xan-sbar.glow { box-shadow: none !important; }
+.xan-sbar.glow .xan-fill { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--red)) 28%, transparent); }
+
+/* STL */
+.xan-morph { transition: d calc(1s / var(--spd)) cubic-bezier(.3, .7, .3, 1), opacity var(--t); }
+.xan-band {
+  fill: color-mix(in srgb, var(--green) 12%, transparent); stroke: color-mix(in srgb, var(--green) 55%, transparent);
+  stroke-width: 1.2; stroke-dasharray: 5 4; transition: opacity var(--t);
+}
+.xan-zero { fill: none; stroke: var(--line-strong); stroke-width: 1.2; transition: opacity var(--t); }

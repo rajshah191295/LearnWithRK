@@ -1,0 +1,108 @@
+/* Data Science track — ADVANCED lessons (hyperparameter tuning, imbalanced data, SHAP).
+ * Every class is prefixed `xds-`. Colours are read as var(--c, fallback) so the shared tone
+ * classes keep working; nothing here declares --c. `--k` (heatmap intensity) is set inline. */
+
+.xds-svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.xds-svg .xds-off, .xds-off { opacity: 0 !important; }
+.xds-hide { opacity: 0; }
+.xds-axis { fill: none; stroke: var(--line-strong); stroke-width: 2; stroke-linecap: round; }
+.xds-tick { text-align: center; font: 500 12px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.xds-axl { font: 600 12px/1 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; }
+.xds-ttl { text-align: center; font: 700 14px/1 var(--mono); color: var(--text); white-space: nowrap; }
+
+/* ---------- hyperparameter heatmaps ---------- */
+.xds-map.dim { opacity: .35; }
+.xds-cell {
+  box-sizing: border-box; border: 1px solid var(--line);
+  background: var(--surface-2);
+  transition: background-color var(--t), opacity var(--t);
+}
+.xds-cell.on { background: color-mix(in srgb, var(--green) var(--k, 20%), var(--card)); border-color: color-mix(in srgb, var(--green) 70%, transparent); }
+.xds-ghost .xds-cell:not(.on) { background: color-mix(in srgb, var(--green) var(--k, 20%), var(--card)); opacity: .6; }
+.xds-lat { transition: opacity var(--t); }
+.xds-lat path { stroke: var(--amber); stroke-width: 1.4; stroke-dasharray: 4 4; fill: none; }
+.xds-pt {
+  width: 12px; height: 12px; box-sizing: border-box; border-radius: 50%;
+  background: var(--text); border: 2px solid var(--card); box-shadow: 0 0 0 1px var(--text);
+}
+.xds-ring { width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 3px solid var(--amber); }
+.xds-peak { width: 30px; height: 30px; box-sizing: border-box; border-radius: 50%; border: 2px dashed var(--red); }
+.xds-res {
+  text-align: center; font: 500 13px/1 var(--mono); padding: 7px 0; border-radius: 999px;
+  background: color-mix(in srgb, var(--amber) 14%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--amber) 60%, transparent);
+  white-space: nowrap;
+}
+
+/* ---------- imbalanced data ---------- */
+.xds-plot {
+  box-sizing: border-box; border-radius: 12px; border: 1.5px solid var(--line);
+  background: var(--card);
+}
+.xds-dot {
+  box-sizing: border-box; border-radius: 50%;
+  background: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card));
+  border: 1.5px solid var(--c, var(--gray));
+}
+.xds-dot.red { z-index: 2; }
+.xds-dot.xds-syn { background: var(--card); border: 2px solid var(--red); z-index: 1; }
+#s0.xds-syn { width: 14px !important; height: 14px !important; margin: -2px 0 0 -2px; border-width: 3px; border-color: var(--amber); z-index: 3; }
+.xds-dot.xds-big { transform: scale(1.9); }
+.xds-dot.xds-gone, .xds-dot.xds-fade { opacity: .12; }
+.xds-dot.xds-fade { opacity: .25; }
+.xds-dot.xds-miss { box-shadow: 0 0 0 3px color-mix(in srgb, var(--red) 35%, transparent); opacity: .55; }
+.xds-dot.xds-src, .xds-dot.xds-src2 { transform: scale(1.5); box-shadow: 0 0 0 3px color-mix(in srgb, var(--amber) 55%, transparent); }
+.xds-rg {
+  fill: color-mix(in srgb, var(--red) 9%, transparent); stroke: var(--red); stroke-width: 1.8; stroke-dasharray: 6 4;
+  transition: rx var(--t), ry var(--t), opacity var(--t);
+}
+.xds-rg.xds-wide { rx: 128px; ry: 96px; }
+.xds-nn { stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 3 3; fill: none; transition: opacity var(--t); }
+.xds-nn.xds-pick { stroke: var(--amber); stroke-width: 2.6; stroke-dasharray: none; }
+.xds-nn.xds-thin:not(.xds-pick) { opacity: .35; }
+.xds-lam {
+  font: 700 12px/1 var(--mono); color: var(--amber); white-space: nowrap; padding: 3px 6px; border-radius: 6px;
+  background: color-mix(in srgb, var(--card) 85%, transparent);
+}
+.xds-key { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--c, var(--gray)); margin: 0 5px 0 0; vertical-align: 0; }
+.xds-key.red { margin-left: 4px; }
+.xds-tq { min-height: 70px; }
+.xds-bad { color: var(--red); }
+.xds-te.glow { --c: var(--green); }
+.xds-cmp {
+  display: grid; grid-template-columns: 1fr 64px 64px; gap: 4px 6px; align-items: center;
+  font: 13px/1 var(--mono); margin-top: 4px;
+}
+.xds-cmp i { font-style: normal; color: var(--muted); padding: 5px 0; }
+.xds-cmp b { text-align: center; padding: 5px 0; border-radius: 6px; font-weight: 600; }
+.xds-cmp .xds-n { color: var(--muted); background: color-mix(in srgb, var(--gray) 12%, transparent); }
+.xds-cmp .xds-s { color: var(--green); background: color-mix(in srgb, var(--green) 14%, transparent); }
+.xds-area { fill: color-mix(in srgb, var(--green) 16%, transparent); stroke: none; }
+.xds-curve { fill: none; stroke: var(--green); stroke-width: 2.6; stroke-linejoin: round; }
+.xds-base { fill: none; stroke: var(--amber); stroke-width: 2; stroke-dasharray: 6 4; }
+.xds-thr { fill: var(--card); stroke: var(--text); stroke-width: 2.4; }
+.xds-big-l { font: 600 15px/1 var(--mono); color: var(--c, var(--text)); white-space: nowrap; }
+
+/* ---------- SHAP ---------- */
+.xds-vl { fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-dasharray: 5 4; transition: opacity var(--t); }
+.xds-vl.xds-fx { stroke: var(--purple); stroke-width: 2.2; }
+.xds-cn { fill: none; stroke: var(--line-strong); stroke-width: 1.4; stroke-dasharray: 3 3; transition: opacity var(--t); }
+.xds-fxl { font: 700 13px/1 var(--mono); color: var(--purple); white-space: nowrap; }
+.xds-rl { text-align: right; font: 500 13px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.xds-wv { font: 700 13px/1 var(--mono); color: var(--c, var(--text)); white-space: nowrap; }
+.xds-wb {
+  box-sizing: border-box; border-radius: 5px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 62%, var(--card));
+  border: 2px solid var(--c, var(--gray));
+  transform: scaleX(0); transition: transform calc(.6s / var(--spd)) cubic-bezier(.3, .7, .3, 1);
+}
+.xds-wb.xds-up { transform-origin: 0 50%; }
+.xds-wb.xds-dn { transform-origin: 100% 50%; }
+.xds-wb.on, .xds-gb.on { transform: scaleX(1); }
+.xds-gb {
+  box-sizing: border-box; border-radius: 5px; transform-origin: 0 50%; transform: scaleX(0);
+  background: color-mix(in srgb, var(--purple) 55%, var(--card)); border: 2px solid var(--purple);
+  transition: transform calc(.8s / var(--spd)) cubic-bezier(.3, .7, .3, 1);
+}
+.xds-r { color: var(--red); }
+.xds-b { color: var(--blue); }
+.xds-note { font: 12px/1.35 var(--sans); color: var(--muted); margin-top: 8px; white-space: normal; }

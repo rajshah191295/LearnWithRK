@@ -1,0 +1,155 @@
+/* Statistics track — stage visuals. Every class is prefixed `st-`. Colours are read as
+ * var(--c, fallback) so the shared tone classes (blue/green/...) keep working; nothing here
+ * declares --c. Transitions are timed with var(--t) / calc(Xs / var(--spd)). */
+
+/* hide/show for SVG shapes (the shared .hidden also scales, which misplaces SVG) */
+.st-off { opacity: 0 !important; }
+
+/* axes, ticks, labels */
+.st-axis { fill: none; stroke: var(--line-strong); stroke-width: 2; stroke-linecap: round; transition: opacity var(--t); }
+.st-axis.thin { stroke-width: 1.5; }
+.st-tickm { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+.st-tick { text-align: center; font: 500 11px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.st-var { font: italic 600 15px/1 var(--mono); color: var(--muted); }
+.st-pill {
+  text-align: center; white-space: nowrap; font: 600 12px/1 var(--mono); color: var(--c, var(--gray));
+  padding: 4px 8px; border-radius: 999px; z-index: 3;
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--stage));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+}
+.st-pill b { color: inherit; }
+.st-pct { text-align: center; font: 700 16px/1 var(--mono); color: var(--c, var(--amber)); }
+.st-ptitle { text-align: center; font: 600 12px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+
+/* dots / curves / bars */
+.st-dot {
+  box-sizing: border-box; border-radius: 50%; z-index: 2;
+  background: color-mix(in srgb, var(--c, var(--gray)) 78%, var(--card));
+  border: 2px solid var(--c, var(--gray));
+}
+.st-curve {
+  fill: none; stroke: var(--c, var(--blue)); stroke-width: 3; stroke-linejoin: round;
+  transition: opacity var(--t), stroke var(--t);
+}
+.st-curve.st-ghost { stroke-dasharray: 6 5; opacity: .55; stroke-width: 2; }
+.st-bar {
+  fill: color-mix(in srgb, var(--c, var(--gray)) 38%, transparent);
+  stroke: var(--c, var(--gray)); stroke-width: 1.2;
+  transition: d calc(.8s / var(--spd)) cubic-bezier(.3, .7, .3, 1), fill var(--t), stroke var(--t), opacity var(--t);
+}
+.st-bar.st-faint { opacity: .55; }
+.st-bar.st-gone { opacity: .1; }
+.st-shade { stroke: none; fill: var(--c, var(--blue)); transition: opacity var(--t); }
+.st-shade.s1 { fill-opacity: .4; }
+.st-shade.s2 { fill-opacity: .28; }
+.st-shade.s3 { fill-opacity: .2; }
+.st-vline {
+  fill: none; stroke: var(--c, var(--blue)); stroke-width: 2.5; stroke-dasharray: 6 4; stroke-linecap: round;
+  transition: d calc(.9s / var(--spd)) cubic-bezier(.3, .7, .3, 1), opacity var(--t);
+}
+.st-vline.st-dash { stroke-dasharray: 3 4; opacity: .8; }
+.st-arrow { fill: none; stroke: var(--c, var(--blue)); stroke-width: 2.2; transition: opacity var(--t); }
+.st-crit { fill: none; stroke: var(--c, var(--amber)); stroke-width: 2; stroke-dasharray: 2 4; stroke-linecap: round; transition: opacity var(--t); }
+.st-mean { fill: none; stroke: var(--c, var(--gray)); stroke-width: 3.5; stroke-linecap: round; transition: opacity var(--t); }
+
+/* descriptive stats */
+.st-chip {
+  box-sizing: border-box; text-align: center; font: 600 14px/1 var(--mono); padding: 7px 0; border-radius: 8px;
+  color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+}
+.st-chip.st-hl {
+  color: var(--badge-ink); background: var(--green); border-color: var(--green);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 25%, transparent);
+}
+.st-fulc { fill: var(--c, var(--blue)); transition: d calc(.9s / var(--spd)) cubic-bezier(.3, .7, .3, 1), opacity var(--t); }
+.st-dev {
+  fill: none; stroke: var(--c, var(--red)); stroke-width: 9; stroke-opacity: .45;
+  transition: d calc(.7s / var(--spd)) ease, opacity var(--t);
+}
+.st-dl { font: 500 12px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+
+/* distributions: 68/95/99.7 brackets and skew inset */
+.st-brk {
+  box-sizing: border-box; height: 8px; text-align: center;
+  border: 2px solid var(--blue); border-top: none;
+}
+.st-brk span {
+  position: relative; top: 1px; display: inline-block; padding: 0 6px;
+  font: 600 11px/1 var(--mono); color: var(--blue); background: var(--stage);
+}
+.st-mini { display: block; margin: 2px 0 2px; }
+.st-mcurve { fill: color-mix(in srgb, var(--amber) 28%, transparent); stroke: var(--amber); stroke-width: 2; }
+.st-mline { fill: none; stroke: var(--c, var(--blue)); stroke-width: 2.5; }
+.st-key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; background: var(--c, var(--gray)); vertical-align: -1px; }
+
+/* central limit theorem */
+.st-pop { display: flex; gap: 6px; justify-content: center; align-items: flex-end; height: 54px; margin: 2px 0 0; }
+.st-pop i {
+  display: flex; flex-direction: column; align-items: center; gap: 3px; width: 22px;
+  font: 600 11px/1 var(--mono); font-style: normal; color: var(--muted);
+}
+.st-pop s { display: block; width: 22px; height: 34px; border-radius: 3px; background: color-mix(in srgb, var(--gray) 45%, transparent); border: 1.5px solid var(--gray); }
+.st-dice { display: flex; gap: 10px; justify-content: center; margin: 4px 0 2px; }
+.st-dice b {
+  display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px;
+  font: 700 16px/1 var(--mono); color: var(--text); background: var(--card);
+  border: 2px solid color-mix(in srgb, var(--blue) 60%, transparent);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--blue) 35%, transparent);
+}
+.st-calc b span { color: var(--blue); font-weight: 700; }
+.st-blk {
+  box-sizing: border-box; border-radius: 3px; z-index: 2;
+  background: color-mix(in srgb, var(--blue) 55%, var(--card)); border: 1.5px solid var(--blue);
+}
+
+/* bayes: 1000-person grid, positives tray, tree */
+.st-grid { opacity: 0; transition: opacity var(--t); }
+.st-grid.st-in { opacity: 1; }
+.st-grid circle {
+  fill: var(--gray); fill-opacity: .5; stroke: var(--text); stroke-width: 0;
+  transition: fill var(--t), fill-opacity var(--t), stroke-width var(--t), opacity var(--t);
+}
+.st-grid.st-split .sp, .st-grid.st-split .sn { fill: var(--red); fill-opacity: 1; }
+.st-grid.st-ts .sp, .st-grid.st-th .hp { stroke-width: 1.6; fill-opacity: 1; }
+.st-grid.st-th .hp { fill: var(--gray); }
+.st-grid.st-count .sn, .st-grid.st-count .hn { opacity: .14; }
+.st-tray { transition: opacity var(--t); }
+.st-tray rect { fill: var(--gray); stroke: var(--text); stroke-width: 1.2; }
+.st-tray rect.sp { fill: var(--red); }
+.label b.st-red { color: var(--red); }
+.st-legend { display: flex; gap: 14px; font: 500 12px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.st-lg { display: inline-flex; align-items: center; gap: 6px; }
+.st-sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--c, var(--gray)); }
+.st-sw.st-ring { background: var(--gray); border: 2px solid var(--text); box-sizing: border-box; }
+.st-node {
+  box-sizing: border-box; display: flex; align-items: center; justify-content: center; white-space: nowrap;
+  font: 600 13px/1 var(--mono); color: var(--text); border-radius: 9px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 13%, var(--card));
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+}
+.wire.st-edge { stroke-width: 2; }
+.st-elab { text-align: center; font: 600 11px/1 var(--mono); color: var(--muted); }
+
+/* hypothesis testing */
+.st-note {
+  box-sizing: border-box; padding: 9px 12px; border-radius: 12px; font: 12px/1.5 var(--mono); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--red)) 9%, var(--card));
+  border: 2px dashed color-mix(in srgb, var(--c, var(--red)) 60%, transparent);
+}
+.st-note b { color: var(--c, var(--red)); }
+.field b.st-ok { color: var(--badge-ink); background: var(--green); }
+
+/* correlation */
+.st-cnode {
+  box-sizing: border-box; display: flex; align-items: center; justify-content: center;
+  font: 700 14px/1 var(--mono); color: var(--text); border-radius: 12px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+}
+.wire.st-cause { stroke: var(--c, var(--amber)); stroke-width: 3; transition: stroke-dashoffset calc(.8s / var(--spd)) ease, opacity var(--t); }
+.wire.st-cause.st-q { stroke-dasharray: .1 .07; stroke-dashoffset: 0; }
+.wire.st-cause.st-q.dim { opacity: .3; }
+.st-qmark { text-align: center; font: 800 20px/1 var(--mono); color: var(--red); }
+.st-cross { text-align: center; font: 800 26px/1 var(--sans); color: var(--red); }

@@ -2,84 +2,81 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Learn with RK · Free study sites</title>
-  <meta name="description" content="Free study sites by RK: animated programming and AI lessons, AWS AI Business Strategist exam prep, and JLPT N1–N5 Japanese.">
-  <script>
-    (function () {
-      try {
-        var t = localStorage.getItem('lwrk-theme');
-        if (t) document.documentElement.setAttribute('data-theme', t);
-      } catch (e) {}
-    })();
-  </script>
-  <link rel="stylesheet" href="hub.css">
+  <!--rk:head--><script src="assets/js/rk.js" data-root="" data-course="site" data-ja="assets/js/site.ja.js"></script><!--/rk:head-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="6f37dfef8c">RK Innovation · Learn With RK</title>
+  <meta data-i18n-a="content:240d80190f" name="description" content="Free courses from RK Innovation: animated programming and AI lessons, AWS AI Business Strategist exam prep, and JLPT N5–N1 Japanese.">
+  <link rel="stylesheet" href="assets/css/hub.css">
+<!--rk:css--><link rel="stylesheet" href="assets/css/rk.css"><!--/rk:css-->
 </head>
 <body>
-  <header class="top">
-    <a class="brand" href="./"><span class="mark">RK</span>Learn with RK</a>
-    <button class="theme" id="theme" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">◐</button>
-  </header>
-
-  <main>
-    <section class="hero">
-      <h1>Learn by doing, for free.</h1>
-      <p>Three study sites in one place. Pick a course to start. Your progress is saved in this browser.</p>
+  <!--rk:header--><header class="rk-bar" id="rk-bar">
+  <a class="rk-brand" href="index.html"><span class="rk-logo" aria-hidden="true">RK</span><span class="rk-titles"><b>RK Innovation</b><small>Learn With RK</small></span></a>
+  <nav class="rk-nav" id="rk-nav" aria-label="Courses">
+    <a href="index.html" data-rk="home" data-sec="home">Home</a>
+    <a href="courses/live-learning/index.html" data-rk="live" data-sec="live-learning">Live Learning</a>
+    <a href="courses/aws-ai-strategist/index.html" data-rk="aws" data-sec="aws-ai-strategist">AWS AI Strategist</a>
+    <a href="courses/japanese-jlpt/index.html" data-rk="jlpt" data-sec="japanese-jlpt">Japanese JLPT</a>
+  </nav>
+  <div class="rk-tools">
+    <label class="rk-lang"><span class="rk-sr" data-rk="language">Language</span>
+      <select id="rk-lang" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option></select>
+    </label>
+    <button class="rk-btn" id="rk-theme" type="button" aria-label="Light or dark theme" title="Light or dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18V4a8 8 0 0 1 0 16z"/></svg></button>
+    <button class="rk-btn rk-menu" id="rk-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="rk-nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button>
+  </div>
+</header><!--/rk:header-->
+<main class="hub">
+    <section class="hub-hero">
+      <p data-i18n="1cf546c80f" class="hub-kicker">RK Innovation</p>
+      <h1 data-i18n="e813840eab">Learn With RK</h1>
+      <p data-i18n="8daa437232" class="hub-lead">Free courses you can study at your own pace, on a laptop or a phone. Pick a course to start. Your progress is saved in this browser.</p>
     </section>
 
-    <section class="courses">
-      <a class="course c-live" href="live/">
-        <div class="badge">Programming · AI · Cloud</div>
-        <h2>Live Learning</h2>
-        <p>Watch each concept run as a looping animation, synced line by line with real code. You can pause, step through and change the speed.</p>
-        <ul class="facts">
-          <li><b>24</b> tracks</li>
-          <li><b>237</b> live lessons</li>
-          <li><b>7</b> code languages</li>
+    <section data-i18n-a="aria-label:a16536d78d" class="hub-courses" aria-label="Courses">
+      <a class="hub-card c-live" href="courses/live-learning/index.html">
+        <span data-i18n="9fe939cd3b" class="hub-badge">Programming · AI · Cloud</span>
+        <h2 data-i18n="1a1bddbe0f">Live Learning</h2>
+        <p data-i18n="54813721d4">Watch each concept run as a looping animation, synced line by line with real code. Pause, step through and change the speed.</p>
+        <ul class="hub-facts">
+          <li data-i18n="2255983fc0"><b>24</b> tracks</li>
+          <li data-i18n="bdeb15e915"><b>237</b> live lessons</li>
+          <li data-i18n="37cef465b9"><b>7</b> code languages</li>
         </ul>
-        <p class="topics">OOP · Data structures · Algorithms · SQL · Git · Neural networks · LLMs · Computer vision · NLP · MLOps · Cloud · DevOps · Security</p>
-        <span class="go">Start watching →</span>
+        <p data-i18n="328ea18c04" class="hub-topics">OOP · Data structures · Algorithms · SQL · Git · Neural networks · LLMs · Computer vision · NLP · MLOps · Cloud · DevOps · Security</p>
+        <span data-i18n="1ea42f9efa" class="hub-go">Start watching →</span>
       </a>
 
-      <a class="course c-aib" href="aws-aib/">
-        <div class="badge">AWS certification</div>
-        <h2>AI Business Strategist (AIB-C01)</h2>
-        <p>Exam prep mapped to the official exam guide: lessons for every skill, domain quizzes, timed practice exams, flashcards and a reference sheet.</p>
-        <ul class="facts">
-          <li><b>58</b> lessons</li>
-          <li><b>160</b> quiz questions</li>
-          <li><b>5</b> full practice exams</li>
+      <a class="hub-card c-aws" href="courses/aws-ai-strategist/index.html">
+        <span data-i18n="5dd01461d1" class="hub-badge">AWS certification</span>
+        <h2 data-i18n="7912739ab3">AWS AI Business Strategist (AIB-C01)</h2>
+        <p data-i18n="b84c6d9f81">Exam prep mapped to the official exam guide: a lesson for every skill, domain quizzes, timed practice exams, flashcards and a reference sheet.</p>
+        <ul class="hub-facts">
+          <li data-i18n="c57307126d"><b>58</b> lessons</li>
+          <li data-i18n="a50adb2b6c"><b>160</b> quiz questions</li>
+          <li data-i18n="a7d1493f5c"><b>5</b> full practice exams</li>
         </ul>
-        <p class="topics">Roadmap · Weak-skill tracking · Export and import progress</p>
-        <span class="go">Start studying →</span>
+        <p data-i18n="a43b6be35f" class="hub-topics">Study roadmap · Weak-skill tracking · Export and import progress</p>
+        <span data-i18n="c7328b040d" class="hub-go">Start studying →</span>
       </a>
 
-      <a class="course c-jp" href="japanese/">
-        <div class="badge">Japanese · JLPT</div>
-        <h2>Learn Japanese with Raj</h2>
-        <p>JLPT study pages for N5 to N1: vocabulary, kanji, grammar, reading and listening, explained in English, Hindi and Gujarati, with romaji under each line.</p>
-        <ul class="facts">
-          <li><b>5</b> levels</li>
-          <li><b>3,600+</b> study pages</li>
-          <li><b>3</b> explanation languages</li>
+      <a class="hub-card c-jlpt" href="courses/japanese-jlpt/index.html">
+        <span data-i18n="c5d5bb1438" class="hub-badge">Japanese · JLPT</span>
+        <h2 data-i18n="e8aa5a576f">Japanese JLPT N5–N1</h2>
+        <p data-i18n="b390196b81">Study pages for every JLPT level: vocabulary, kanji, grammar, reading and listening, explained in English, Hindi and Gujarati, with romaji under each line.</p>
+        <ul class="hub-facts">
+          <li data-i18n="225e5d06f6"><b>5</b> levels</li>
+          <li data-i18n="d5aeefbbfe"><b>3,600+</b> study pages</li>
+          <li data-i18n="e85ca9f0d3"><b>3</b> explanation languages</li>
         </ul>
-        <p class="topics">Day-by-day courses · Flashcards · Practice quiz · Mock tests</p>
-        <span class="go">Start learning →</span>
+        <p data-i18n="7ef77a492a" class="hub-topics">Day-by-day courses · Flashcards · Practice quiz · Mock tests</p>
+        <span data-i18n="95d27bd427" class="hub-go">Start learning →</span>
       </a>
     </section>
   </main>
-
-  <footer>Learn with RK · Free to use · Hosted on GitHub Pages</footer>
-
-  <script>
-    document.getElementById('theme').addEventListener('click', function () {
-      var root = document.documentElement;
-      var cur = root.getAttribute('data-theme') ||
-        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      var next = cur === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('lwrk-theme', next); } catch (e) {}
-    });
-  </script>
+<!--rk:footer--><footer class="rk-foot">
+  <span><b>RK Innovation</b> · Learn With RK</span>
+  <span data-rk="free">Free to use · Progress stays in your browser</span>
+</footer><!--/rk:footer-->
 </body>
 </html>

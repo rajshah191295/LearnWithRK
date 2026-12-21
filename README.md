@@ -1,61 +1,60 @@
-# Learn with RK
+# RK Innovation · Learn With RK
 
-One free study website that brings together three learning sites:
+Free study website with three courses, one shared look, and English / 日本語 switching.
+Live at https://rajshah191295.github.io/LearnWithRK/
 
-| Folder | Site | What it is |
-|---|---|---|
-| `live/` | Live Learning | 24 tracks of animated lessons synced with real code (programming, AI, cloud, DevOps, security) |
-| `aws-aib/` | AI Business Strategist Prep | AWS AIB-C01 exam prep: lessons, quizzes, 5 practice exams, flashcards |
-| `japanese/` | Learn Japanese with Raj | JLPT N5–N1 study pages in English, Hindi and Gujarati |
+## Folders
 
-`index.html` at the root is the home page that links to all three. The site is plain HTML, CSS and JavaScript: no build step, no server.
+```
+index.html, 404.html          home page and "page not found"
+assets/
+  css/rk.css                  shared theme (colours, fonts, light/dark) and the RK header/footer
+  css/hub.css                 home page layout
+  js/rk.js                    language, theme, header menu, loads Japanese copies of scripts
+  js/site.ja.js               Japanese text for the home page (generated)
+courses/
+  live-learning/              animated lessons (24 tracks)
+  aws-ai-strategist/          AWS AIB-C01 exam prep
+  japanese-jlpt/              JLPT N5–N1 study pages (not translated: only the header switches)
+scripts/
+  sync.py                     copy the three source folders in again, then build
+  build.py                    add the shared header/footer/theme and the Japanese layer to every page
+  i18n-strings.mjs            finds text in JavaScript files and writes their .ja.js copies
+  i18n-check.mjs              checks translated text keeps the same HTML, code and spacing
+  i18n/*.ja.json              translation dictionaries: { "English": "日本語" }
+```
 
-## Publish on GitHub Pages (free)
+## Language
 
-1. Create a new **public** repository on GitHub, for example `LearnWithRK`. Do not add a README.
-2. In this folder, run:
-   ```bash
-   git init
-   git add .
-   git commit -m "Learn with RK site"
-   git branch -M main
-   git remote add origin https://github.com/<your-user>/LearnWithRK.git
-   git push -u origin main
-   ```
-3. On GitHub, open the repository, then **Settings → Pages**.
-4. Under **Build and deployment**, set **Source** to *Deploy from a branch*, **Branch** to `main` and the folder to `/ (root)`, then click **Save**.
-5. After a minute or two, the site is live at `https://<your-user>.github.io/LearnWithRK/`.
+The dropdown on the right of the header switches between English and 日本語. The choice is saved in the
+visitor's browser and used on every page; a first visit shows English. A link can force a language with
+`?lang=ja` or `?lang=en`.
 
-GitHub Pages is free for public repositories on a free account.
+Live Learning and AWS AI Strategist are fully translated. Their Japanese comes from the dictionaries in
+`scripts/i18n/`: `build.py` tags each block of page text and writes a Japanese copy (`*.ja.js`) of each script.
+A string with no Japanese yet shows in English.
 
-## Run it locally
+## Updating content
+
+Edit the source folders, then refresh and rebuild:
+
+```bash
+cd scripts && npm install && cd ..      # first time only (installs the JavaScript parser)
+python scripts/sync.py                   # copy sources in again + build
+python scripts/build.py --extract        # list new English text in scripts/i18n/*.ja.json (value null)
+```
+
+Translate the new `null` entries in `scripts/i18n/*.ja.json` (or `"="` to keep English), run
+`python scripts/build.py`, then commit and push. GitHub Pages republishes in a minute or two.
+
+Sources: `C:\RajLocalWork\Live Learning`, `C:\RajLocalWork\AIB`, `C:\RajLocalWork\Learn JP\LearnJapaneseWithRaj`.
+`sync.py` never copies the JLPT `book-source/` (scanned books and audio), `tools/`, or PDF/MP3 files from it,
+and removes the JLPT sign-in page.
+
+## Run locally
 
 ```bash
 python -m http.server 8000
 ```
 
-Then open http://localhost:8000/.
-
-## Updating content
-
-The three sites were copied from their working folders:
-
-- `live/` ← `C:\RajLocalWork\Live Learning`
-- `aws-aib/` ← `C:\RajLocalWork\AIB`
-- `japanese/` ← `C:\RajLocalWork\Learn JP\LearnJapaneseWithRaj` (without `book-source/` and `tools/`)
-
-After you change a source site, refresh all three folders, then commit and push:
-
-```bash
-python sync.py
-git add -A
-git commit -m "Update content"
-git push
-```
-
-`sync.py` clears each folder, copies the source again and re-adds the "All courses" link. For the Japanese site, it never copies `book-source/` (the scanned books and audio, which must not be published), `tools/`, or any PDF, MP3 or wheel file.
-
-## Notes
-
-- Each site saves progress in the visitor's browser (`localStorage`). Nothing is sent to a server.
-- The Japanese site keeps its simple sign-in page. It only deters casual visitors and is not real security.
+Open http://localhost:8000/.

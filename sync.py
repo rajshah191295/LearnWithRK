@@ -11,6 +11,7 @@ Each folder is cleared and copied fresh, then the "All courses" link back to
 the hub is added to each site's home page again.
 """
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -45,9 +46,13 @@ def copy_list(src_root, files, dst_root):
 
 def reset(folder):
     path = os.path.join(HERE, folder)
-    if os.path.isdir(path):
-        shutil.rmtree(path)
-    os.makedirs(path)
+    os.makedirs(path, exist_ok=True)
+    # Empty the folder but keep it, so an open Explorer window or terminal does not block us.
+    for entry in os.scandir(path):
+        if entry.is_dir(follow_symlinks=False):
+            shutil.rmtree(entry.path)
+        else:
+            os.remove(entry.path)
     return path
 
 
@@ -61,6 +66,57 @@ def patch(path, old, new):
         return
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(text.replace(old, new))
+
+
+AUTH_TAG = re.compile(r'[ \t]*<script src="[./]*assets/js/auth\.js"></script>[ \t]*\r?\n?')
+LOGOUT_BLOCK = re.compile(
+    r'\n[ \t]*if \(CURRENT_SCRIPT_SRC\) \{\n[ \t]*const logoutBtn.*?controls\.appendChild\(logoutBtn\);\n[ \t]*\}\n',
+    re.S)
+LOGIN_REDIRECT = """<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Learn Japanese with Raj</title>
+  <meta http-equiv="refresh" content="0; url=index.html">
+</head>
+<body><p><a href="index.html">Go to Learn Japanese with Raj</a></p></body>
+</html>
+"""
+
+
+def remove_jp_login(jp):
+    """The hub publishes the Japanese site open to everyone: drop its sign-in gate."""
+    pages = 0
+    for dirpath, _, files in os.walk(jp):
+        for name in files:
+            if not name.endswith(".html"):
+                continue
+            path = os.path.join(dirpath, name)
+            with open(path, encoding="utf-8") as f:
+                text = f.read()
+            new = AUTH_TAG.sub("", text)
+            if new != text:
+                pages += 1
+                with open(path, "w", encoding="utf-8", newline="") as f:
+                    f.write(new)
+
+    main_js = os.path.join(jp, "assets", "js", "main.js")
+    with open(main_js, encoding="utf-8") as f:
+        text = f.read()
+    new, n = LOGOUT_BLOCK.subn("\n", text)
+    if n != 1:
+        print("  ! could not remove the Log out button from main.js: its code changed; remove it by hand")
+    with open(main_js, "w", encoding="utf-8", newline="") as f:
+        f.write(new)
+
+    for rel in ("assets/js/auth.js", "assets/js/login.js", "assets/css/login.css"):
+        path = os.path.join(jp, rel)
+        if os.path.exists(path):
+            os.remove(path)
+    # Old bookmarks of the sign-in page go to the home page instead.
+    with open(os.path.join(jp, "login.html"), "w", encoding="utf-8", newline="") as f:
+        f.write(LOGIN_REDIRECT)
+    print(f"  removed the sign-in gate from {pages} Japanese pages")
 
 
 def main():
@@ -90,6 +146,8 @@ def main():
     patch(os.path.join(dst, "index.html"),
           '<a href="about.html">About</a>\n      </nav>',
           '<a href="about.html">About</a>\n        <a href="../">All courses</a>\n      </nav>')
+
+    remove_jp_login(dst)
 
     for folder in ("live", "aws-aib", "japanese"):
         count = sum(len(fs) for _, _, fs in os.walk(os.path.join(HERE, folder)))

@@ -55,21 +55,6 @@ document.addEventListener("DOMContentLoaded", () => {
     themeBtn.className = "theme-toggle";
     controls.appendChild(themeBtn);
 
-    if (CURRENT_SCRIPT_SRC) {
-      const logoutBtn = document.createElement("button");
-      logoutBtn.type = "button";
-      logoutBtn.className = "logout-btn";
-      logoutBtn.textContent = "Log out";
-      logoutBtn.addEventListener("click", () => {
-        try {
-          localStorage.removeItem("ljwr-auth");
-        } catch (e) {
-          /* ignore (private browsing, storage disabled, etc.) */
-        }
-        location.href = new URL("../../login.html", CURRENT_SCRIPT_SRC).href;
-      });
-      controls.appendChild(logoutBtn);
-    }
 
     if (navToggleBtn) controls.appendChild(navToggleBtn);
 

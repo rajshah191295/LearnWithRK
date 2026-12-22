@@ -1,0 +1,120 @@
+/* Decision Making track — Foundations stage visuals (core.js). Every class/id is prefixed dm1-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* ---------- people: simple SVG figure + name ---------- */
+.dm1-fig { text-align: center; z-index: 3; }
+.dm1-svg { display: block; width: 64px; height: 64px; overflow: visible; }
+.dm1-svg .dm1-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; transition: fill var(--t), stroke var(--t); }
+.dm1-svg .dm1-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; transition: fill var(--t), stroke var(--t); }
+.dm1-svg .dm1-eye { fill: var(--text); }
+.dm1-svg .dm1-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.dm1-svg .dm1-tie { fill: var(--card); stroke: var(--c, var(--gray)); stroke-width: 1.4; opacity: 0; }
+.dm1-fig.dm1-mgr .dm1-tie { opacity: 1; }
+.dm1-fig:not(.dm1-hap):not(.dm1-sad) .dm1-mo-ok,
+.dm1-fig.dm1-hap .dm1-mo-hap,
+.dm1-fig.dm1-sad .dm1-mo-sad { opacity: 1; }
+.dm1-fig b, .dm1-fig small { display: block; width: 140px; margin-left: -38px; text-align: center; white-space: nowrap; }
+.dm1-fig b { font: 700 13px/1.2 var(--sans); color: var(--text); margin-top: 3px; }
+.dm1-fig small { font: 500 12px/1.2 var(--mono); color: var(--muted); }
+.dm1-fig.glow { border-radius: 12px; }
+
+/* ---------- speech + thought bubbles ---------- */
+.dm1-bub {
+  box-sizing: border-box; padding: 7px 11px; border-radius: 12px; z-index: 4;
+  font: 500 13px/1.35 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .5);
+}
+.dm1-bub::after {
+  content: ''; position: absolute; width: 11px; height: 11px; transform: rotate(45deg);
+  background: inherit; border: 0 solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+}
+.dm1-bub.dm1-bl::after { bottom: -7.5px; left: 24px; border-right-width: 2px; border-bottom-width: 2px; }
+.dm1-bub.dm1-br::after { bottom: -7.5px; right: 24px; border-right-width: 2px; border-bottom-width: 2px; }
+.dm1-bub.dm1-th { border-style: dashed; border-radius: 22px; padding: 8px 14px; }
+.dm1-bub.dm1-th::after { display: none; }
+.dm1-btag { display: block; font: 700 11.5px/1.2 var(--mono); font-style: normal; color: var(--c, var(--muted)); margin-bottom: 2px; letter-spacing: .02em; }
+.dm1-dot { box-sizing: border-box; border-radius: 50%; border: 2px dashed color-mix(in srgb, var(--c, var(--gray)) 65%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card)); }
+
+/* small status tag */
+.dm1-tag {
+  font: 700 12px/1 var(--mono); text-align: center; padding: 5px 9px; border-radius: 999px; white-space: nowrap; z-index: 4;
+  color: var(--badge-ink); background: var(--c, var(--gray)); box-shadow: 0 6px 14px -8px var(--c, var(--gray));
+}
+.dm1-note { font: 500 12px/1.3 var(--mono); color: var(--muted); margin-top: 6px; white-space: nowrap; }
+.dm1-note b { color: var(--c, var(--text)); }
+
+/* ---------- 1. System 1 / System 2 boxes ---------- */
+.dm1-sys b { display: block; font: 700 15px/1.2 var(--sans); color: var(--c, var(--text)); }
+.dm1-sys small { display: block; font: 500 12px/1.3 var(--mono); color: var(--muted); margin-top: 2px; }
+.dm1-sys span { display: block; font: 500 13px/1.45 var(--sans); color: var(--text); margin-top: 4px; }
+.dm1-sys i { display: block; font: 500 12px/1.3 var(--mono); font-style: normal; color: var(--muted); margin-top: 6px; }
+
+/* horizontal bars: label | track | value */
+.dm1-bar { display: grid; grid-template-columns: 168px 1fr 62px; align-items: center; gap: 8px; margin-top: 7px; white-space: nowrap; transition: opacity var(--t); }
+.dm1-bar span { font: 500 12.5px/1.2 var(--sans); color: var(--text); overflow: hidden; text-overflow: ellipsis; }
+.dm1-bt { position: relative; height: 16px; border-radius: 8px; background: var(--surface-2); overflow: hidden; }
+.dm1-bf { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 8px; background: var(--c, var(--gray)); transition: width calc(.9s / var(--spd)) ease; }
+.dm1-bar b { font: 700 13px/1 var(--mono); color: var(--c, var(--text)); text-align: right; }
+
+/* evidence tiles (confirmation bias) */
+.dm1-ev {
+  box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; padding: 6px 9px; border-radius: 10px; z-index: 2;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, var(--card));
+}
+.dm1-ev i { font: 700 11px/1.2 var(--mono); font-style: normal; color: var(--c, var(--muted)); text-transform: uppercase; letter-spacing: .05em; }
+.dm1-ev span { font: 600 13px/1.25 var(--sans); color: var(--text); }
+.dm1-ev.dm1-face { border-style: dashed; }
+.dm1-ev.dm1-face:not(.hidden) { opacity: .55; }
+.dm1-ev.dm1-face span { color: var(--muted); font-weight: 500; }
+
+/* tracker rows (right card) */
+.dm1-tr { padding: 6px 8px; margin-top: 6px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent); transition: opacity var(--t), box-shadow var(--t); }
+.dm1-tr b { display: block; font: 700 13.5px/1.2 var(--sans); color: var(--c, var(--text)); }
+.dm1-tr small { display: block; font: 500 12px/1.3 var(--mono); color: var(--muted); margin-top: 2px; white-space: nowrap; }
+.dm1-tr em { display: block; font: 600 12.5px/1.3 var(--sans); font-style: normal; color: var(--text); margin-top: 3px; white-space: nowrap; transition: opacity var(--t); }
+.dm1-tr em.dm1-off { opacity: 0; }
+.dm1-tr.dm1-on { box-shadow: inset 0 0 0 2px var(--c, var(--gray)); }
+.dm1-tr.dm1-wait { opacity: .3; }
+
+/* checklist lines */
+.dm1-ck { display: flex; align-items: center; gap: 8px; padding: 6px 8px; margin-top: 6px; border-radius: 8px; white-space: nowrap;
+  font: 500 13.5px/1.25 var(--sans); color: var(--text); background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent); transition: opacity var(--t); }
+.dm1-ck i { flex: none; display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%;
+  font: 800 11.5px/1 var(--mono); font-style: normal; color: var(--badge-ink); background: var(--c, var(--gray)); }
+
+/* ---------- 2. first principles ---------- */
+.dm1-step { box-sizing: border-box; text-align: center; padding: 8px 6px; border-radius: 10px; z-index: 2;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 11%, var(--card)); }
+.dm1-step b { display: block; font: 700 13.5px/1.2 var(--sans); color: var(--c, var(--text)); }
+.dm1-step small { display: block; font: 500 11.5px/1.3 var(--mono); color: var(--muted); margin-top: 3px; }
+.dm1-sub { font: 700 11px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-top: 8px; white-space: nowrap; }
+.dm1-ws { display: flex; align-items: center; gap: 7px; padding: 4px 7px; margin-top: 4px; border-radius: 7px; white-space: nowrap;
+  font: 500 12.5px/1.25 var(--sans); color: var(--text); background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent); transition: opacity var(--t), background-color var(--t); }
+.dm1-ws i { flex: none; width: 16px; text-align: center; font: 800 12px/1 var(--mono); font-style: normal; color: var(--c, var(--muted)); }
+.dm1-ws.dm1-x span { text-decoration: line-through; color: var(--muted); }
+
+/* vertical bar chart (desk use) */
+.dm1-vc { position: relative; height: 84px; margin: 8px 4px 0 34px; border-bottom: 2px solid var(--line-strong); }
+.dm1-vb { position: absolute; bottom: 0; width: 46px; height: 0; border-radius: 6px 6px 0 0; background: color-mix(in srgb, var(--c, var(--blue)) 75%, var(--card)); transition: height calc(.9s / var(--spd)) ease, background-color var(--t); }
+.dm1-vb b { position: absolute; left: 0; right: 0; top: -17px; text-align: center; font: 700 12px/1 var(--mono); color: var(--text); }
+.dm1-vb.dm1-pk { background: var(--c, var(--amber)); }
+.dm1-vl { position: absolute; left: -34px; right: 0; height: 0; border-top: 2px dashed var(--red); transition: opacity var(--t); }
+.dm1-vl span { position: absolute; right: 0; top: -16px; font: 700 11.5px/1 var(--mono); color: var(--red); }
+.dm1-vx { position: relative; height: 14px; margin: 4px 4px 0 34px; }
+.dm1-vx i { position: absolute; top: 0; width: 46px; text-align: center; font: 600 11.5px/1 var(--mono); font-style: normal; color: var(--muted); }
+.dm1-vy { position: absolute; left: -34px; font: 600 11px/1 var(--mono); color: var(--muted); }
+
+/* ---------- 3. checking arguments ---------- */
+.dm1-fd { padding: 5px 8px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent); transition: background-color var(--t), box-shadow var(--t); }
+.dm1-fd small { display: block; font: 700 11px/1.2 var(--mono); color: var(--c, var(--muted)); text-transform: uppercase; letter-spacing: .05em; }
+.dm1-fd span { display: block; font: 500 13px/1.3 var(--sans); color: var(--text); white-space: nowrap; margin-top: 2px; }
+.dm1-fl { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 8px; margin-top: 4px; border-radius: 7px; white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--red)) 12%, transparent); transition: opacity var(--t); }
+.dm1-fl b { font: 700 12.5px/1.2 var(--sans); color: var(--c, var(--red)); }
+.dm1-fl small { font: 500 11.5px/1.2 var(--mono); color: var(--muted); }
+.dm1-stamp { font: 800 13px/1 var(--mono); padding: 6px 10px; border-radius: 6px; white-space: nowrap; z-index: 5; transform: rotate(-4deg);
+  color: var(--c, var(--red)); border: 2.5px solid var(--c, var(--red)); background: color-mix(in srgb, var(--c, var(--red)) 10%, var(--card)); letter-spacing: .03em; }
+.stage .item.dm1-stamp.hidden { transform: rotate(-4deg) scale(1.4); }

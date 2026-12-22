@@ -1,0 +1,134 @@
+/* Negotiation track — Intermediate stage visuals (intermediate.js). Every class is prefixed ng2-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* ---------- people: simple SVG figure + name ---------- */
+.ng2-fig { text-align: center; z-index: 3; }
+.ng2-svg { display: block; width: 64px; height: 64px; overflow: visible; }
+.ng2-svg .ng2-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; transition: fill var(--t), stroke var(--t); }
+.ng2-svg .ng2-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.ng2-svg .ng2-eye { fill: var(--text); }
+.ng2-svg .ng2-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.ng2-svg .ng2-tie { fill: var(--card); stroke: var(--c, var(--gray)); stroke-width: 1.4; opacity: 0; }
+.ng2-fig.ng2-mgr .ng2-tie { opacity: 1; }
+.ng2-fig:not(.ng2-hap):not(.ng2-sad) .ng2-mo-ok,
+.ng2-fig.ng2-hap .ng2-mo-hap,
+.ng2-fig.ng2-sad .ng2-mo-sad { opacity: 1; }
+.ng2-fig b, .ng2-fig small { display: block; width: 140px; margin-left: -38px; text-align: center; white-space: nowrap; }
+.ng2-fig b { font: 700 13px/1.2 var(--sans); color: var(--text); margin-top: 3px; }
+.ng2-fig small { font: 500 12px/1.2 var(--mono); color: var(--muted); }
+
+/* ---------- speech + thought bubbles (anchored by bottom edge) ---------- */
+.ng2-bub {
+  box-sizing: border-box; padding: 7px 11px; border-radius: 12px; z-index: 4;
+  font: 500 13px/1.35 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .5);
+}
+.ng2-bub::after {
+  content: ''; position: absolute; width: 11px; height: 11px; transform: rotate(45deg); bottom: -7.5px;
+  background: inherit; border: 0 solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  border-right-width: 2px; border-bottom-width: 2px;
+}
+.ng2-bub.ng2-bl::after { left: 40px; }
+.ng2-bub.ng2-br::after { right: 40px; }
+.ng2-bub small { font: 500 12px/1.3 var(--mono); color: var(--muted); }
+.ng2-bub.ng2-th { border-style: dashed; border-radius: 22px; }
+.ng2-bub.ng2-th::after { border-style: dashed; border-radius: 50%; transform: none; width: 9px; height: 9px; border-width: 2px; bottom: -14px; }
+.ng2-btag { display: block; font: 700 11.5px/1.2 var(--mono); font-style: normal; color: var(--c, var(--muted)); margin-bottom: 2px; }
+
+/* ---------- small card rows ---------- */
+.ng2-kv { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 5px 8px; margin-top: 5px; border-radius: 8px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent); white-space: nowrap; transition: background-color var(--t); }
+.ng2-kv i { font: 500 12.5px/1.2 var(--sans); font-style: normal; color: var(--muted); }
+.ng2-kv b { font: 700 13px/1.2 var(--mono); color: var(--text); }
+.ng2-rule { display: flex; align-items: center; gap: 8px; padding: 4px 8px; margin-top: 4px; border-radius: 8px; white-space: nowrap;
+  font: 500 13px/1.25 var(--sans); color: var(--muted); background: color-mix(in srgb, var(--c, var(--gray)) 8%, transparent);
+  transition: background-color var(--t), color var(--t), box-shadow var(--t); }
+.ng2-rule i { flex: none; display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%;
+  font: 800 11.5px/1 var(--mono); font-style: normal; color: var(--badge-ink); background: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); }
+.ng2-rule.ng2-on { color: var(--text); font-weight: 600; background: color-mix(in srgb, var(--c, var(--gray)) 20%, var(--card)); box-shadow: inset 0 0 0 1.5px var(--c, var(--gray)); }
+.ng2-rule.ng2-on i { background: var(--c, var(--gray)); }
+.ng2-calc { font: 500 13px/1.4 var(--mono); color: var(--text); white-space: nowrap; }
+.ng2-calc + .ng2-calc { margin-top: 4px; }
+.ng2-calc b { color: var(--c, var(--text)); font-weight: 700; }
+
+/* ---------- anchoring: price line, pins, bands ---------- */
+.ng2-line { border-radius: 3px; background: var(--line-strong); }
+.ng2-tick { font: 600 11.5px/1 var(--mono); color: var(--muted); text-align: center; white-space: nowrap; }
+.ng2-tick.ng2-amb { color: var(--amber); }
+.ng2-band { box-sizing: border-box; border-radius: 6px; z-index: 0;
+  background: color-mix(in srgb, var(--c, var(--green)) 26%, transparent); border: 1.5px solid color-mix(in srgb, var(--c, var(--green)) 60%, transparent); }
+.ng2-band span { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center;
+  font: 800 11px/1 var(--mono); letter-spacing: .08em; color: var(--c, var(--green)); }
+.ng2-pin { box-sizing: border-box; z-index: 2; text-align: center; padding: 4px 4px; border-radius: 8px; white-space: nowrap;
+  border: 2px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card)); }
+.ng2-pin b { display: block; font: 700 13px/1.15 var(--mono); color: var(--text); }
+.ng2-pin small { display: block; font: 500 11px/1.15 var(--sans); color: var(--muted); }
+.ng2-pin::after { content: ''; position: absolute; left: 50%; width: 2px; margin-left: -1px; height: var(--s, 20px); background: var(--c, var(--gray)); }
+.ng2-pin.ng2-up::after { top: 100%; }
+.ng2-pin.ng2-dn::after { bottom: 100%; }
+.ng2-pin.ng2-off::after { display: none; }
+.ng2-pin.ng2-ghost { border-style: dashed; }
+.ng2-pin.ng2-ghost::after { background: repeating-linear-gradient(var(--c, var(--gray)) 0 4px, transparent 4px 7px); }
+.ng2-pin.ng2-deal { background: var(--c, var(--green)); }
+.ng2-pin.ng2-deal b, .ng2-pin.ng2-deal small { color: var(--badge-ink); }
+.ng2-gap { box-sizing: border-box; height: 22px; border: 2px solid var(--amber); border-top: 0; border-radius: 0 0 8px 8px; text-align: center; }
+.ng2-gap span { position: relative; top: 26px; font: 600 12px/1 var(--mono); color: var(--amber); white-space: nowrap; }
+.ng2-opt { display: grid; grid-template-columns: 82px 1fr 26px; align-items: center; gap: 6px; padding: 5px 8px; margin-top: 6px; border-radius: 8px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, transparent); white-space: nowrap; transition: background-color var(--t); }
+.ng2-opt b { font: 700 13px/1.2 var(--sans); color: var(--c, var(--text)); }
+.ng2-opt span { font: 700 13px/1.2 var(--mono); color: var(--text); }
+.ng2-opt i { font: 800 14px/1 var(--sans); font-style: normal; text-align: center; color: var(--c, var(--muted)); }
+.ng2-optn { font: 500 12px/1.2 var(--sans); color: var(--muted); padding: 2px 8px 0; white-space: nowrap; }
+
+/* ---------- concessions: bar charts ---------- */
+.ng2-chart { display: flex; align-items: baseline; justify-content: center; gap: 8px; white-space: nowrap; }
+.ng2-chart b { font: 700 14px/1.2 var(--sans); color: var(--c, var(--text)); }
+.ng2-chart small { font: 500 12px/1.2 var(--mono); color: var(--muted); }
+.ng2-axis { background: var(--line-strong); border-radius: 1px; }
+.ng2-bar { box-sizing: border-box; border-radius: 6px 6px 0 0; transform-origin: bottom;
+  background: color-mix(in srgb, var(--c, var(--gray)) 55%, var(--card)); border: 2px solid var(--c, var(--gray)); border-bottom: 0; }
+.ng2-bar span { position: absolute; left: -10px; right: -10px; top: -19px; text-align: center; font: 700 12.5px/1 var(--mono); color: var(--text); }
+
+/* ---------- creating value: issue board, points ---------- */
+.ng2-iss { box-sizing: border-box; display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 8px; border-radius: 10px;
+  border: 1.5px solid var(--line); background: var(--card); white-space: nowrap; }
+.ng2-iss > b { width: 74px; font: 700 13px/1 var(--sans); color: var(--text); }
+.ng2-ch { box-sizing: border-box; width: 56px; text-align: center; padding: 5px 0; border-radius: 999px; font: 600 12.5px/1 var(--mono); color: var(--muted);
+  border: 1.5px solid var(--line); transition: background-color var(--t), color var(--t), border-color var(--t); }
+.ng2-ch.ng2-sel { color: var(--badge-ink); background: var(--accent); border-color: var(--accent); }
+.ng2-star { font: 700 11.5px/1 var(--mono); font-style: normal; padding: 4px 7px; border-radius: 999px; color: var(--badge-ink); background: var(--c, var(--gray)); }
+.stage .ng2-star.hidden { transform: none; }
+.ng2-pts { margin-left: auto; display: flex; gap: 4px; font-style: normal; }
+.ng2-pts span, .ng2-ptsh span { width: 42px; text-align: center; font: 700 12.5px/1 var(--mono); }
+.ng2-ptsh { display: flex; gap: 4px; justify-content: flex-end; }
+.ng2-ptsh span { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+.ng2-py { color: var(--blue); }
+.ng2-pl { color: var(--purple); }
+.ng2-pts span { padding: 4px 0; border-radius: 6px; }
+.ng2-pts .ng2-py { background: color-mix(in srgb, var(--blue) 14%, transparent); }
+.ng2-pts .ng2-pl { background: color-mix(in srgb, var(--purple) 14%, transparent); }
+.ng2-sbar { display: grid; grid-template-columns: 38px 1fr 30px; align-items: center; gap: 6px; margin-top: 6px; }
+.ng2-sbar b { font: 700 12.5px/1 var(--mono); color: var(--c, var(--text)); }
+.ng2-sbar span { position: relative; height: 16px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.ng2-sbar span i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 5px; background: var(--c, var(--gray)); transition: width var(--t) ease; }
+.ng2-sbar em { font: 700 13px/1 var(--mono); font-style: normal; text-align: right; color: var(--text); }
+.ng2-cmp { display: grid; grid-template-columns: 1fr 44px 44px 48px; align-items: center; gap: 4px; padding: 4px 8px; margin-top: 4px; border-radius: 7px;
+  background: color-mix(in srgb, var(--c, transparent) 12%, transparent); white-space: nowrap; }
+.ng2-cmp span { font: 500 12.5px/1.2 var(--sans); color: var(--text); }
+.ng2-cmp b { font: 700 11px/1 var(--mono); color: var(--muted); text-align: center; text-transform: uppercase; }
+.ng2-cmp em { font: 700 13px/1 var(--mono); font-style: normal; color: var(--text); text-align: center; }
+.ng2-cmp + .ng2-calc { margin-top: 8px; text-align: center; }
+.ng2-pk { display: flex; align-items: center; gap: 8px; padding: 5px 8px; margin-top: 5px; border-radius: 8px; white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); transition: background-color var(--t), box-shadow var(--t); }
+.ng2-pk b { flex: none; display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px;
+  font: 800 12px/1 var(--mono); color: var(--badge-ink); background: var(--c, var(--gray)); }
+.ng2-pk span { font: 500 12.5px/1 var(--mono); color: var(--text); }
+.ng2-pk.ng2-on { background: color-mix(in srgb, var(--c, var(--gray)) 22%, var(--card)); box-shadow: inset 0 0 0 2px var(--c, var(--gray)); }
+.ng2-cells { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.ng2-cell { padding: 5px 4px; border-radius: 8px; text-align: center; white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, transparent); transition: background-color var(--t); }
+.ng2-cell i { display: block; font: 500 11px/1.2 var(--sans); font-style: normal; color: var(--muted); }
+.ng2-cell b { display: block; font: 700 12.5px/1.3 var(--mono); color: var(--text); }
+.ng2-cell.ng2-hot, .ng2-cell#ng2-cn-now { box-shadow: inset 0 0 0 1.5px var(--c, var(--gray)); }

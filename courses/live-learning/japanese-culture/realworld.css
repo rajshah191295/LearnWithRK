@@ -1,0 +1,189 @@
+/* Japanese Culture track — Real world lessons (realworld.js). Every class and id is prefixed jc4-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* ---------- people: simple SVG figure + name ---------- */
+.jc4-fig { text-align: center; z-index: 3; }
+.jc4-svg { display: block; width: 64px; height: 64px; overflow: visible; transform-origin: 50% 100%; transition: transform calc(.5s / var(--spd)) ease; }
+.jc4-fig.jc4-bow .jc4-svg { transform: rotate(-14deg) translateY(2px); }
+.jc4-fig.jc4-bow.purple .jc4-svg { transform: rotate(14deg) translateY(2px); }
+.jc4-svg .jc4-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.jc4-svg .jc4-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.jc4-svg .jc4-eye { fill: var(--text); }
+.jc4-svg .jc4-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.jc4-svg .jc4-tie { fill: var(--card); stroke: var(--c, var(--gray)); stroke-width: 1.4; opacity: 0; }
+.jc4-fig.jc4-mgr .jc4-tie { opacity: 1; }
+.jc4-fig:not(.jc4-hap):not(.jc4-sad) .jc4-mo-ok,
+.jc4-fig.jc4-hap .jc4-mo-hap,
+.jc4-fig.jc4-sad .jc4-mo-sad { opacity: 1; }
+.jc4-fig b, .jc4-fig small { display: block; width: 170px; margin-left: -53px; text-align: center; white-space: nowrap; }
+.jc4-fig b { font: 700 13px/1.2 var(--sans); color: var(--text); margin-top: 3px; }
+.jc4-fig small { font: 500 12px/1.2 var(--mono); color: var(--muted); }
+
+/* ---------- speech bubbles ---------- */
+.jc4-bub {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 12px; z-index: 4;
+  font: 500 14px/1.35 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .5);
+}
+.jc4-bub small { display: block; font: 500 12px/1.3 var(--sans); color: var(--muted); margin-top: 3px; }
+.jc4-bub::after {
+  content: ''; position: absolute; width: 11px; height: 11px; transform: rotate(45deg);
+  background: inherit; border: 0 solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+}
+.jc4-bub.jc4-bl::after { bottom: -7.5px; left: 24px; border-right-width: 2px; border-bottom-width: 2px; }
+.jc4-bub.jc4-br::after { bottom: -7.5px; right: 24px; border-right-width: 2px; border-bottom-width: 2px; }
+
+/* ---------- a key phrase: Japanese · romaji · English ---------- */
+.jc4-jp { font: 700 16px/1.35 var(--sans); color: var(--text); }
+.jc4-ro { font: 500 12.5px/1.3 var(--mono); color: var(--c, var(--accent)); margin-left: 8px; }
+.jc4-en { display: block; font: 500 12.5px/1.3 var(--sans); color: var(--muted); margin-top: 2px; }
+.jc4-bub .jc4-jp { font-size: 15px; }
+.jc4-bub .jc4-ro { display: block; margin: 2px 0 0; }
+.jc4-strip {
+  box-sizing: border-box; text-align: center; padding: 9px 14px; border-radius: 12px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--purple)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--purple)) 9%, var(--card));
+}
+.jc4-strip .jc4-jp { font-size: 19px; }
+.jc4-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.jc4-row .chip b { font-weight: 700; color: var(--c, var(--text)); }
+
+.jc4-tag {
+  box-sizing: border-box; text-align: center; font: 600 12.5px/1.25 var(--mono); padding: 6px 10px; border-radius: 999px; z-index: 4;
+  color: var(--text); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card));
+}
+.jc4-li { font: 500 13px/1.35 var(--sans); padding: 6px 9px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); }
+.jc4-li b { color: var(--c, var(--text)); }
+.jc4-li .jc4-jp { font-size: 14px; }
+.jc4-li .jc4-en { font-size: 12px; }
+.jc4-li.jc4-no { background: color-mix(in srgb, var(--red) 13%, transparent); }
+.jc4-li.jc4-yes { background: color-mix(in srgb, var(--green) 20%, transparent); font-weight: 600; }
+.jc4-p { font: 500 13.5px/1.45 var(--sans); color: var(--text); white-space: normal; }
+.jc4-side .hd, .jc4-mail .hd { white-space: nowrap; }
+
+/* ---------- 1. meishi ---------- */
+.jc4-meishi {
+  box-sizing: border-box; padding: 7px 10px; border-radius: 6px; z-index: 5;
+  background: var(--card); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 70%, transparent);
+  box-shadow: 0 8px 18px -10px rgba(15, 20, 40, .55);
+  display: flex; flex-direction: column; justify-content: center; gap: 2px;
+}
+.jc4-meishi::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; border-radius: 6px 0 0 6px; background: var(--c, var(--gray)); }
+.jc4-meishi small { font: 600 11.5px/1.1 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; }
+.jc4-meishi b { font: 700 14px/1.15 var(--sans); color: var(--text); white-space: nowrap; }
+.jc4-meishi em { font: 500 11.5px/1.1 var(--sans); font-style: normal; color: var(--muted); white-space: nowrap; }
+.jc4-hand {
+  position: absolute; bottom: -7px; width: 18px; height: 16px; border-radius: 9px 9px 7px 7px;
+  background: color-mix(in srgb, var(--amber) 35%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--amber) 70%, var(--text));
+  opacity: 0; transition: opacity var(--t);
+}
+.jc4-hl { left: -6px; } .jc4-hr { right: -6px; }
+.jc4-meishi.jc4-held .jc4-hand { opacity: 1; }
+
+/* room (seen from above) */
+.jc4-table {
+  box-sizing: border-box; border-radius: 12px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px;
+  background: color-mix(in srgb, var(--amber) 12%, var(--card)); border: 2px solid color-mix(in srgb, var(--amber) 50%, transparent);
+  font: 600 11px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .08em;
+}
+.jc4-seat {
+  box-sizing: border-box; border-radius: 50%; display: grid; place-items: center;
+  border: 2px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 18%, var(--card));
+}
+.jc4-seat b { font: 800 16px/1 var(--mono); color: var(--c, var(--text)); }
+.jc4-seat small { position: absolute; top: 49px; left: 50%; transform: translateX(-50%); font: 500 11.5px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.jc4-door {
+  box-sizing: border-box; height: 20px; text-align: center; font: 700 11px/16px var(--mono); color: var(--muted);
+  background: var(--stage); border: 2px dashed var(--line-strong); border-radius: 4px; text-transform: uppercase;
+}
+.jc4-lab { font: 600 12.5px/1 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; }
+.jc4-case { box-sizing: border-box; border-radius: 6px; background: color-mix(in srgb, var(--text) 55%, var(--card)); }
+.jc4-mini {
+  box-sizing: border-box; display: grid; place-items: center; border-radius: 4px; z-index: 5;
+  font: 700 12px/1 var(--sans); color: var(--text); background: var(--card);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 70%, transparent);
+}
+
+/* ---------- 2. ho-ren-so & nemawashi ---------- */
+.jc4-tile {
+  box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center;
+  border-radius: 12px; border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}
+.jc4-tile b { font: 800 22px/1.1 var(--sans); color: var(--c, var(--text)); }
+.jc4-tile span { font: 600 12.5px/1.2 var(--mono); color: var(--text); }
+.jc4-tile small { font: 500 11.5px/1.2 var(--sans); color: var(--muted); }
+.jc4-tile.jc4-on { background: color-mix(in srgb, var(--c, var(--gray)) 22%, var(--card)); border-color: var(--c, var(--gray)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--gray)) 25%, transparent); }
+.jc4-tl { display: grid; grid-template-columns: 150px repeat(5, 1fr) 84px; align-items: start; gap: 6px; margin-top: 12px; }
+.jc4-tln { font: 600 12.5px/1.25 var(--mono); color: var(--muted); padding-top: 3px; }
+.jc4-tlc { font: 700 12.5px/1.2 var(--mono); color: var(--text); text-align: right; padding-top: 3px; white-space: nowrap; }
+.jc4-wk { display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; }
+.jc4-wk i { display: block; width: 18px; height: 18px; border-radius: 50%; background: var(--c, var(--gray)); }
+.jc4-wk.gray i { background: transparent; border: 2px dashed var(--line-strong); box-sizing: border-box; }
+.jc4-wk em { font: 600 11px/1 var(--mono); font-style: normal; color: var(--muted); }
+.jc4-wk small { font: 600 11.5px/1.2 var(--sans); color: var(--c, var(--muted)); }
+.jc4-wk.gray small { color: var(--muted); }
+.jc4-doc {
+  box-sizing: border-box; padding: 14px 16px; border-radius: 6px;
+  background: var(--card); border: 1.5px solid var(--line-strong); box-shadow: 0 12px 26px -16px rgba(15, 20, 40, .55);
+}
+.jc4-doch { text-align: center; padding-bottom: 8px; border-bottom: 1.5px solid var(--line); }
+.jc4-doch .jc4-jp { font-size: 20px; }
+.jc4-docl { font: 500 13px/1.4 var(--sans); color: var(--text); margin: 10px 0 12px; }
+.jc4-stamps { display: flex; gap: 8px; }
+.jc4-stamp {
+  flex: 1; position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; height: 108px; padding-top: 6px; box-sizing: border-box;
+  border: 1.5px solid var(--line-strong); border-radius: 4px;
+}
+.jc4-stamp b { font: 700 14px/1 var(--sans); color: var(--text); }
+.jc4-stamp small { font: 500 11px/1.1 var(--mono); color: var(--muted); white-space: nowrap; }
+.jc4-stamp i {
+  position: absolute; left: 50%; top: 52px; width: 42px; height: 42px; margin-left: -21px; border-radius: 50%; box-sizing: border-box;
+  display: grid; place-items: center; font: 700 18px/1 var(--sans); font-style: normal;
+  color: var(--red); border: 2.5px solid var(--red); opacity: 0; transform: scale(1.6) rotate(-12deg);
+  transition: opacity calc(.3s / var(--spd)), transform calc(.3s / var(--spd));
+}
+.jc4-stamp.jc4-on i { opacity: .9; transform: scale(1) rotate(-12deg); }
+
+/* ---------- 3. email ---------- */
+.jc4-mail {
+  box-sizing: border-box; padding: 10px 12px; border-radius: 10px;
+  background: var(--card); border: 1.5px solid var(--line-strong); box-shadow: 0 12px 26px -16px rgba(15, 20, 40, .55);
+}
+.jc4-mailh { display: flex; flex-direction: column; gap: 2px; font: 500 12px/1.3 var(--mono); color: var(--muted); padding-bottom: 6px; border-bottom: 1.5px solid var(--line); }
+.jc4-mrow { padding: 4px 8px; margin-top: 4px; border-radius: 7px; border-left: 3px solid transparent; transition: opacity var(--t), background-color var(--t), border-color var(--t); }
+.jc4-mj { display: block; font: 600 13.5px/1.35 var(--sans); color: var(--text); }
+.jc4-me { display: block; font: 500 11.5px/1.3 var(--sans); color: var(--muted); }
+.jc4-mrow.jc4-off { opacity: .2; }
+.jc4-mrow.jc4-on { background: color-mix(in srgb, var(--purple) 14%, transparent); border-left-color: var(--purple); }
+
+/* ---------- 4. working with a Japanese team ---------- */
+.jc4-sit {
+  box-sizing: border-box; padding: 9px 14px; border-radius: 10px; font: 500 14px/1.3 var(--sans); color: var(--text);
+  background: var(--surface-2); border: 1.5px solid var(--line);
+}
+.jc4-sit b { color: var(--accent); }
+.jc4-cap { font: 600 11.5px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
+.jc4-bar { display: grid; grid-template-columns: 170px 1fr 46px; align-items: center; gap: 8px; margin-top: 6px; }
+.jc4-bn { font: 600 12px/1.2 var(--mono); color: var(--text); white-space: nowrap; }
+.jc4-bs { display: flex; }
+.jc4-bs i {
+  display: block; height: 22px; box-sizing: border-box; font: 600 11px/22px var(--mono); font-style: normal; text-align: center; overflow: hidden;
+  color: var(--text); background: color-mix(in srgb, var(--c, var(--gray)) 35%, var(--card)); border-right: 2px solid var(--card);
+}
+.jc4-bs i:first-child { border-radius: 6px 0 0 6px; }
+.jc4-bs i:last-child { border-radius: 0 6px 6px 0; }
+.jc4-bar > b { font: 700 12.5px/1 var(--mono); color: var(--text); text-align: right; }
+.jc4-tally { display: flex; gap: 6px; }
+.jc4-tally span {
+  flex: 1; text-align: center; padding: 7px 0; border-radius: 999px; font: 600 12px/1 var(--mono);
+  color: var(--muted); border: 1.5px solid var(--line); background: var(--card); transition: background-color var(--t), color var(--t), border-color var(--t);
+}
+.jc4-tally span.jc4-on { color: var(--text); border-color: color-mix(in srgb, var(--green) 60%, transparent); background: color-mix(in srgb, var(--green) 16%, var(--card)); }
+.jc4-tally span.jc4-now { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.jc4-tips { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+.jc4-tips .jc4-li { font-size: 14px; padding: 9px 10px; }
+.jc4-lab.jc4-c { text-align: center; }

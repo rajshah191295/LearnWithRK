@@ -1,0 +1,101 @@
+/* Emotional AI track — advanced lessons (advanced.js). Every class is prefixed em3-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+.em3-center { text-align: center; }
+.em3-note {
+  box-sizing: border-box; padding: 6px 12px; border-radius: 8px;
+  font: 500 12.5px/1.4 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}
+.em3-note b { color: var(--c, var(--text)); }
+.em3-txt { font: 500 12.5px/1.4 var(--sans); color: var(--text); white-space: normal; }
+.em3-txt b { color: var(--c, var(--text)); }
+.em3-eq { font: 500 12px/1.5 var(--mono); color: var(--muted); white-space: nowrap; margin-top: 4px; }
+
+/* ---------- mood tracking: chart ---------- */
+.wire.em3-axis { stroke: var(--line-strong); stroke-width: 1.4; }
+.wire.em3-grid { stroke: var(--line); stroke-width: 1; }
+.wire.em3-raw { stroke: var(--gray); stroke-width: 1.6; }
+.wire.em3-ma { stroke: var(--purple); stroke-width: 2.2; }
+.wire.em3-ema { stroke: var(--blue); stroke-width: 3.4; stroke-linecap: round; }
+.wire.em3-thr { stroke: var(--red); stroke-width: 1.8; }
+.em3-dot {
+  box-sizing: border-box; border-radius: 50%; background: var(--c, var(--gray));
+  box-shadow: 0 0 0 2.5px var(--stage);
+}
+.em3-edot { box-sizing: border-box; border-radius: 50%; background: var(--card); border: 2.5px solid var(--c, var(--blue)); }
+.em3-ax { font: 600 11px/1 var(--mono); color: var(--muted); text-align: right; white-space: nowrap; }
+.em3-xl { font: 600 11px/1 var(--mono); color: var(--muted); text-align: center; }
+.em3-zone {
+  box-sizing: border-box; border-radius: 10px; pointer-events: none;
+  border: 2px dashed color-mix(in srgb, var(--c, var(--red)) 70%, transparent);
+  background: color-mix(in srgb, var(--c, var(--red)) 9%, transparent);
+}
+.em3-zl {
+  position: absolute; left: 50%; top: -11px; transform: translateX(-50%); padding: 2px 8px; border-radius: 999px;
+  font: 700 11px/1.1 var(--mono); white-space: nowrap; color: var(--badge-ink); background: var(--c, var(--red));
+}
+.em3-legend { display: flex; gap: 8px; align-items: center; }
+.em3-legend .chip { font-size: 12px; padding: 5px 9px; }
+.em3-sw { display: inline-block; width: 16px; height: 4px; border-radius: 2px; background: var(--c, var(--gray)); }
+.em3-sw.em3-dash { background: repeating-linear-gradient(90deg, var(--c) 0 4px, transparent 4px 7px); }
+.em3-quote { font: 500 13.5px/1.35 var(--sans); color: var(--text); white-space: normal; margin: 2px 0 4px; }
+.em3-reply {
+  margin-top: 8px; padding: 6px 10px; border-radius: 10px 10px 10px 2px;
+  font: 500 12.5px/1.35 var(--sans); color: var(--text); white-space: normal;
+  background: color-mix(in srgb, var(--green) 12%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--green) 55%, transparent);
+}
+
+/* ---------- bias: bar rows ---------- */
+.em3-prow {
+  display: flex; align-items: center; gap: 10px; box-sizing: border-box; padding: 0 10px; border-radius: 8px;
+  font: 600 12.5px/1 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.em3-bl { flex: none; width: 128px; white-space: nowrap; }
+.em3-bl small { font-weight: 500; color: var(--muted); }
+.em3-bar { flex: 1; height: 11px; border-radius: 6px; background: var(--surface-2); overflow: hidden; display: flex; }
+.em3-bar i {
+  display: block; height: 100%; width: 0; border-radius: 6px; background: var(--c, var(--accent));
+  transition: width calc(.8s / var(--spd)) ease;
+}
+.em3-bv { flex: none; min-width: 50px; text-align: right; white-space: nowrap; padding: 2px 3px; border-radius: 4px; }
+.em3-minis { display: flex; gap: 14px; margin-top: 4px; }
+.em3-mini { flex: 1; display: flex; align-items: center; gap: 6px; font: 600 12px/1 var(--mono); color: var(--text); }
+.em3-mini > span:first-child { flex: none; width: 10px; }
+.em3-mini .em3-bar { height: 9px; }
+.em3-mini .em3-bv { min-width: 30px; }
+
+/* ---------- measuring: annotation table ---------- */
+.em3-th { display: flex; align-items: center; gap: 6px; font: 700 11px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.em3-trow {
+  display: flex; align-items: center; gap: 6px; box-sizing: border-box; padding: 0 0 0 8px; border-radius: 7px;
+  border: 1.5px solid transparent; background: color-mix(in srgb, var(--surface-2) 70%, transparent);
+}
+.em3-trow.em3-amb { border-color: color-mix(in srgb, var(--amber) 70%, transparent); background: color-mix(in srgb, var(--amber) 8%, var(--card)); }
+.em3-c0 { flex: none; width: 44px; white-space: nowrap; font: 600 12px/1 var(--mono); color: var(--muted); }
+.em3-c1 { flex: none; width: 30px; text-align: center; }
+.em3-c2 { flex: none; width: 42px; text-align: center; font: 700 14px/1 var(--mono); }
+.em3-c3 { flex: none; width: 166px; }
+.em3-c4 { flex: none; width: 46px; text-align: right; font: 700 12px/1 var(--mono); color: var(--muted); }
+.em3-lb {
+  display: inline-grid; place-items: center; width: 26px; height: 20px; box-sizing: border-box; border-radius: 6px;
+  font: 700 12px/1 var(--mono); color: var(--c, var(--gray));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+}
+.em3-ok { color: var(--green); }
+.em3-no { color: var(--red); }
+.em3-soft { display: flex; height: 18px; border-radius: 5px; overflow: hidden; background: var(--surface-2); }
+.em3-soft i {
+  display: grid; place-items: center; overflow: hidden; width: 0; height: 100%; font: 700 10.5px/1 var(--mono); font-style: normal;
+  white-space: nowrap; color: var(--text); background: color-mix(in srgb, var(--c) 32%, var(--card));
+  transition: width calc(.8s / var(--spd)) ease;
+}
+.em3-soft i + i { box-shadow: inset 1.5px 0 0 var(--card); }
+.em3-key { display: flex; align-items: center; gap: 8px; font: 500 12px/1 var(--sans); color: var(--muted); white-space: nowrap; }
+.em3-key .em3-lb { margin-right: 2px; }
+.em3-hi { outline: 2.5px solid var(--c, var(--amber)); outline-offset: 1px; border-radius: 7px; }

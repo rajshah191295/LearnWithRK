@@ -1,0 +1,116 @@
+/* AI Coding Assistants track — intermediate lessons (intermediate.js). Every class and id is prefixed ca2-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+.ca2-center { text-align: center; }
+.ca2-tiny { font: 700 11px/1.2 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; }
+.ca2-tiny.ca2-center { text-align: center; }
+
+/* generic node */
+.ca2-box {
+  display: grid; place-items: center; box-sizing: border-box; padding: 0 6px; border-radius: 9px; text-align: center;
+  font: 600 13px/1.2 var(--sans); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.ca2-box small { display: block; margin-top: 2px; font: 500 11px/1.2 var(--mono); color: var(--muted); }
+
+.ca2-cnt { text-align: center; font: 500 12.5px/1.3 var(--sans); color: var(--muted); white-space: nowrap; }
+.ca2-cnt b { color: var(--c, var(--text)); font-family: var(--mono); }
+
+.ca2-note {
+  box-sizing: border-box; padding: 7px 12px; border-radius: 8px;
+  font: 500 12.5px/1.4 var(--sans); color: var(--text);
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.ca2-note b { color: var(--c, var(--text)); }
+.ca2-note code { font: 600 12px/1 var(--mono); color: var(--text); }
+
+.wire.ca2-w { stroke: var(--c, var(--line-strong)); }
+
+/* rows inside cards (files, tests, rules, checks) */
+.ca2-r {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; padding: 3px 8px; border-radius: 6px;
+  font: 500 12px/1.3 var(--mono); color: var(--text); white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 13%, transparent);
+}
+.ca2-r > span { overflow: hidden; text-overflow: ellipsis; }
+.ca2-r > b { flex: none; color: var(--c, var(--muted)); font-weight: 700; }
+.ca2-r > small { flex: none; font: 500 10.5px/1 var(--sans); color: var(--muted); }
+.ca2-r.ca2-in { margin-left: 16px; }
+.ca2-txt { font: 500 12.5px/1.45 var(--sans); color: var(--text); white-space: normal; }
+
+/* a tiny diff */
+.ca2-dl { font: 500 12.5px/1.55 var(--mono); color: var(--text); white-space: pre; padding: 0 6px; border-radius: 4px; }
+.ca2-dl.ca2-add { background: color-mix(in srgb, var(--green) 16%, transparent); }
+.ca2-dl.ca2-add::before { content: '+ '; color: var(--green); font-weight: 700; }
+.ca2-dl.ca2-ctx::before { content: '  '; }
+.ca2-dl b { color: var(--amber); }
+
+/* bars */
+.ca2-bar { flex: none; height: 10px; border-radius: 6px; background: var(--surface-2); overflow: hidden; display: flex; }
+.ca2-bar i {
+  display: block; height: 100%; width: 0; border-radius: 6px; background: var(--c, var(--accent));
+  transition: width calc(.8s / var(--spd)) ease;
+}
+.ca2-prow {
+  display: flex; align-items: center; gap: 8px; box-sizing: border-box; padding: 0 10px; border-radius: 8px;
+  font: 600 12px/1 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}
+.ca2-prow .ca2-bar { flex: 1; }
+.ca2-bl { flex: none; color: var(--muted); }
+.ca2-bv { flex: none; min-width: 44px; text-align: right; white-space: nowrap; }
+
+/* step rows (refactoring) */
+.ca2-row {
+  display: flex; align-items: center; gap: 8px; box-sizing: border-box; padding: 0 10px; border-radius: 9px;
+  color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.ca2-sn { flex: none; width: 18px; font: 700 12px/1 var(--mono); color: var(--c, var(--gray)); }
+.ca2-dt { flex: 1; min-width: 0; font: 500 13px/1.2 var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ca2-row .ca2-bar { width: 100px; }
+.ca2-sc { flex: none; width: 48px; text-align: right; font: 600 12px/1 var(--mono); color: var(--muted); }
+.ca2-sg { flex: none; width: 34px; text-align: right; font: 700 12.5px/1 var(--mono); color: var(--c, var(--text)); }
+.ca2-mk { flex: none; width: 16px; text-align: center; font: 700 15px/1 var(--sans); color: var(--c, var(--gray)); }
+
+/* golden cases (refactoring) */
+.ca2-gr { display: flex; gap: 8px; }
+.ca2-gc {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 4px; border-radius: 8px;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  transition: background-color var(--t), border-color var(--t);
+}
+.ca2-gc small { font: 500 10.5px/1 var(--sans); color: var(--muted); white-space: nowrap; }
+.ca2-gc b { font: 700 14px/1 var(--mono); color: var(--text); }
+.ca2-gc i { font: 700 11px/1 var(--mono); font-style: normal; color: var(--c, var(--muted)); min-height: 11px; white-space: nowrap; }
+
+/* context window bar (project instructions) */
+.ca2-cbar {
+  display: flex; box-sizing: border-box; overflow: hidden; border-radius: 8px;
+  border: 1.5px solid var(--line-strong); background: var(--surface-2);
+}
+.ca2-seg {
+  flex: none; height: 100%; width: 0; box-sizing: border-box; overflow: hidden;
+  display: grid; place-items: center; font: 600 11px/1 var(--mono); color: var(--text); white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 30%, var(--card));
+  border-right: 1px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  transition: width calc(.8s / var(--spd)) ease, background-color var(--t);
+}
+.ca2-seg.ca2-zero { border-right: 0; }
+
+/* commits (debugging) */
+.ca2-cm {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; border-radius: 8px;
+  font: 700 13px/1 var(--mono); color: var(--c, var(--gray));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.ca2-cm small { font: 600 10.5px/1 var(--sans); color: var(--text); white-space: nowrap; }
+
+/* rows that appear one by one inside a card take no space while hidden */
+.stage .ca2-r.hidden { display: none; }

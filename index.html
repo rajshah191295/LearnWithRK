@@ -10,13 +10,14 @@
 <!--rk:css--><link rel="stylesheet" href="assets/css/rk.css"><!--/rk:css-->
 </head>
 <body>
-  <!--rk:header--><header class="rk-bar" id="rk-bar">
+<!--rk:header--><header class="rk-bar" id="rk-bar">
   <a class="rk-brand" href="index.html"><span class="rk-logo" aria-hidden="true">RK</span><span class="rk-titles"><b>RK Innovation</b><small>Learn With RK</small></span></a>
   <nav class="rk-nav" id="rk-nav" aria-label="Courses">
     <a href="index.html" data-rk="home" data-sec="home">Home</a>
     <a href="courses/live-learning/index.html" data-rk="live" data-sec="live-learning">Live Learning</a>
     <a href="courses/aws-ai-strategist/index.html" data-rk="aws" data-sec="aws-ai-strategist">AWS AI Strategist</a>
     <a href="courses/japanese-jlpt/index.html" data-rk="jlpt" data-sec="japanese-jlpt">Japanese JLPT</a>
+    <a href="about.html" data-rk="about" data-sec="about">About</a>
   </nav>
   <div class="rk-tools">
     <label class="rk-lang"><span class="rk-sr" data-rk="language">Language</span>
@@ -28,15 +29,34 @@
 </header><!--/rk:header-->
 <main class="hub">
     <section class="hub-hero">
-      <p data-i18n="1cf546c80f" class="hub-kicker">RK Innovation</p>
-      <h1 data-i18n="e813840eab">Learn With RK</h1>
-      <p data-i18n="8daa437232" class="hub-lead">Free courses you can study at your own pace, on a laptop or a phone. Pick a course to start. Your progress is saved in this browser.</p>
+      <div class="hub-hero-text">
+        <p data-i18n="1cf546c80f" class="rk-kicker">RK Innovation</p>
+        <h1 data-i18n="e813840eab" class="hub-title">Learn With RK</h1>
+        <p data-i18n="5ad29ca562" class="hub-lead">Free lessons in programming and AI, AWS AI exam prep and Japanese from N5 to N1, in English and 日本語, on any screen.</p>
+        <div data-i18n="73a0a5ba00" class="hub-cta">
+          <a class="rk-btn-p" href="courses/live-learning/index.html">Start learning</a>
+          <a class="rk-btn-g" href="#courses">Browse courses</a>
+        </div>
+      </div>
+      <div data-i18n-a="aria-label:25f89be9cc" class="hub-stats" aria-label="Site at a glance">
+        <div data-i18n="43c03dcea7" class="rk-card hub-stat"><b>3</b><span>Courses</span></div>
+        <div data-i18n="11b6cda187" class="rk-card hub-stat"><b>3,900+</b><span>Lessons and study pages</span></div>
+        <div data-i18n="7e088749a0" class="rk-card hub-stat"><b>2</b><span>Site languages</span></div>
+        <div data-i18n="ba534c936d" class="rk-card hub-stat"><b>¥0</b><span>Always free</span></div>
+      </div>
     </section>
 
+    <section class="hub-continue" id="hub-continue" hidden>
+      <div class="hub-sec-title"><h2 data-i18n="fe2d8685df" id="hub-continue-h">Continue where you left off</h2></div>
+      <div class="hub-recent" id="hub-recent"></div>
+    </section>
+
+    <div class="hub-sec-title" id="courses"><h2 data-i18n="a16536d78d">Courses</h2><span data-i18n="b0832980a6">Each course has its own colour</span></div>
     <section data-i18n-a="aria-label:a16536d78d" class="hub-courses" aria-label="Courses">
-      <a class="hub-card c-live" href="courses/live-learning/index.html">
+      <a class="rk-card hub-card c-live" href="courses/live-learning/index.html">
+        <span class="hub-ic" aria-hidden="true">▶</span>
         <span data-i18n="9fe939cd3b" class="hub-badge">Programming · AI · Cloud</span>
-        <h2 data-i18n="1a1bddbe0f">Live Learning</h2>
+        <h3 data-i18n="1a1bddbe0f">Live Learning</h3>
         <p data-i18n="54813721d4">Watch each concept run as a looping animation, synced line by line with real code. Pause, step through and change the speed.</p>
         <ul class="hub-facts">
           <li data-i18n="2255983fc0"><b>24</b> tracks</li>
@@ -47,9 +67,10 @@
         <span data-i18n="1ea42f9efa" class="hub-go">Start watching →</span>
       </a>
 
-      <a class="hub-card c-aws" href="courses/aws-ai-strategist/index.html">
+      <a class="rk-card hub-card c-aws" href="courses/aws-ai-strategist/index.html">
+        <span class="hub-ic" aria-hidden="true">☁</span>
         <span data-i18n="5dd01461d1" class="hub-badge">AWS certification</span>
-        <h2 data-i18n="7912739ab3">AWS AI Business Strategist (AIB-C01)</h2>
+        <h3 data-i18n="7912739ab3">AWS AI Business Strategist (AIB-C01)</h3>
         <p data-i18n="b84c6d9f81">Exam prep mapped to the official exam guide: a lesson for every skill, domain quizzes, timed practice exams, flashcards and a reference sheet.</p>
         <ul class="hub-facts">
           <li data-i18n="c57307126d"><b>58</b> lessons</li>
@@ -60,9 +81,10 @@
         <span data-i18n="c7328b040d" class="hub-go">Start studying →</span>
       </a>
 
-      <a class="hub-card c-jlpt" href="courses/japanese-jlpt/index.html">
+      <a class="rk-card hub-card c-jlpt" href="courses/japanese-jlpt/index.html">
+        <span class="hub-ic hub-ic-jp" aria-hidden="true">あ</span>
         <span data-i18n="c5d5bb1438" class="hub-badge">Japanese · JLPT</span>
-        <h2 data-i18n="e8aa5a576f">Japanese JLPT N5–N1</h2>
+        <h3 data-i18n="e8aa5a576f">Japanese JLPT N5–N1</h3>
         <p data-i18n="b390196b81">Study pages for every JLPT level: vocabulary, kanji, grammar, reading and listening, explained in English, Hindi and Gujarati, with romaji under each line.</p>
         <ul class="hub-facts">
           <li data-i18n="225e5d06f6"><b>5</b> levels</li>
@@ -73,9 +95,53 @@
         <span data-i18n="95d27bd427" class="hub-go">Start learning →</span>
       </a>
     </section>
+
+    <section class="rk-card hub-about">
+      <span data-i18n="eeb4050514" class="hub-avatar" aria-hidden="true">RK</span>
+      <div class="hub-about-text">
+        <p data-i18n="a6ffb4339b" class="hub-about-name"><b>Raj Shah</b> · <span>Business &amp; Technology Transformation Leader</span></p>
+        <p data-i18n="b75521e935">I built Learn With RK to share what I learn, free and in English and 日本語, so anyone can grow with me.</p>
+      </div>
+      <a data-i18n="4fbac3534f" class="rk-btn-g" href="about.html">About RK →</a>
+    </section>
   </main>
+
+  <!--rk:tr--><script>RK.tr()</script><!--/rk:tr-->
+<script>
+    /* "Continue where you left off": the last page of each course (saved by rk.js) and the last
+       Live Learning lesson (saved by its player). Shown only when there is something to continue. */
+    (function () {
+      var ja = window.RK && RK.lang === 'ja';
+      var get = function (k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+      var last = get('rk-last') || {}, ll = get('ll-last');
+      var NAMES = {
+        'live-learning': ja ? 'ライブラーニング' : 'Live Learning',
+        'aws-ai-strategist': ja ? 'AWS AI ストラテジスト' : 'AWS AI Strategist',
+        'japanese-jlpt': ja ? '日本語 JLPT' : 'Japanese JLPT'
+      };
+      var CLS = { 'live-learning': 'c-live', 'aws-ai-strategist': 'c-aws', 'japanese-jlpt': 'c-jlpt' };
+      var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+      var items = [];
+      Object.keys(NAMES).forEach(function (c) {
+        var it = last[c];
+        if (!it || !it.path) return;
+        var title = (it.title || '').split(' · ')[0], sub = NAMES[c];
+        if (c === 'live-learning' && ll && ll.title && it.path.indexOf(ll.t + '/') !== -1) {
+          title = ll.title;
+          sub = (ll.track || NAMES[c]) + ' · ' + (ja ? 'レッスン ' + ll.n + ' / ' + ll.of : 'Lesson ' + ll.n + ' / ' + ll.of);
+        }
+        items.push({ at: it.at || 0, html: '<a class="rk-card hub-rc ' + CLS[c] + '" href="' + esc(it.path) + '"><span class="hub-dot"></span>' +
+          '<span><b>' + esc(title) + '</b><small>' + esc(sub) + '</small></span><span class="hub-rc-go">→</span></a>' });
+      });
+      if (!items.length) return;
+      items.sort(function (a, b) { return b.at - a.at; });
+      document.getElementById('hub-recent').innerHTML = items.map(function (x) { return x.html; }).join('');
+      if (ja) document.getElementById('hub-continue-h').textContent = '前回の続きから';
+      document.getElementById('hub-continue').hidden = false;
+    })();
+  </script>
 <!--rk:footer--><footer class="rk-foot">
-  <span><b>RK Innovation</b> · Learn With RK</span>
+  <span>© 2026 <b>RK Innovation</b> · Learn With RK · <a href="about.html" data-rk="foot-about">About RK</a></span>
   <span data-rk="free">Free to use · Progress stays in your browser</span>
 </footer><!--/rk:footer-->
 </body>

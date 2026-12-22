@@ -1,0 +1,140 @@
+/* Cross-Cultural Collaboration track — Advanced lessons (advanced.js). Every class and id is prefixed cc3-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* ---------- people: simple SVG figure + name ---------- */
+.cc3-fig { text-align: center; z-index: 3; }
+.cc3-svg { display: block; width: 64px; height: 64px; overflow: visible; }
+.cc3-svg .cc3-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.cc3-svg .cc3-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.cc3-svg .cc3-eye { fill: var(--text); }
+.cc3-svg .cc3-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.cc3-svg .cc3-tie { fill: var(--card); stroke: var(--c, var(--gray)); stroke-width: 1.4; opacity: 0; }
+.cc3-fig.cc3-mgr .cc3-tie { opacity: 1; }
+.cc3-fig:not(.cc3-hap):not(.cc3-sad) .cc3-mo-ok,
+.cc3-fig.cc3-hap .cc3-mo-hap,
+.cc3-fig.cc3-sad .cc3-mo-sad { opacity: 1; }
+.cc3-fig b, .cc3-fig small { display: block; width: 170px; margin-left: -53px; text-align: center; white-space: nowrap; }
+.cc3-fig b { font: 700 13px/1.2 var(--sans); color: var(--text); margin-top: 3px; }
+.cc3-fig small { font: 500 12px/1.2 var(--mono); color: var(--muted); }
+
+/* ---------- bubbles, strips, tags, list rows ---------- */
+.cc3-bub {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 12px; z-index: 4;
+  font: 500 14px/1.35 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .5);
+}
+.cc3-bub::after {
+  content: ''; position: absolute; width: 11px; height: 11px; transform: rotate(45deg);
+  background: inherit; border: 0 solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+}
+.cc3-bub.cc3-bl::after { bottom: -7.5px; left: 24px; border-right-width: 2px; border-bottom-width: 2px; }
+.cc3-bub.cc3-br::after { bottom: -7.5px; right: 24px; border-right-width: 2px; border-bottom-width: 2px; }
+.cc3-strip {
+  box-sizing: border-box; text-align: center; padding: 9px 14px; border-radius: 12px;
+  font: 600 16px/1.3 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--purple)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--purple)) 9%, var(--card));
+}
+.cc3-strip b { color: var(--c, var(--accent)); }
+.cc3-tag {
+  box-sizing: border-box; text-align: center; font: 600 12.5px/1.25 var(--mono); padding: 6px 10px; border-radius: 999px; z-index: 4;
+  color: var(--text); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card));
+}
+.cc3-li { font: 500 13.5px/1.35 var(--sans); color: var(--text); padding: 6px 9px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); }
+.cc3-li b { color: var(--c, var(--text)); margin-right: 4px; }
+.cc3-li.cc3-no { background: color-mix(in srgb, var(--red) 13%, transparent); }
+.cc3-li.cc3-no b { color: var(--red); }
+.cc3-li.cc3-yes { background: color-mix(in srgb, var(--green) 18%, transparent); }
+.cc3-li.cc3-yes b { color: var(--green); }
+.cc3-p { font: 500 13.5px/1.45 var(--sans); color: var(--text); white-space: normal; }
+.cc3-p b { color: var(--c, var(--text)); }
+.cc3-muted { color: var(--muted); font-size: 12.5px; margin-top: 8px; }
+.cc3-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.cc3-row .chip b { font-weight: 700; color: var(--c, var(--text)); }
+.cc3-plain .cc3-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.cc3-tile {
+  box-sizing: border-box; min-height: 150px; padding: 18px 14px; border-radius: 14px; text-align: center;
+  display: flex; flex-direction: column; justify-content: center; gap: 8px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.cc3-tile b { font: 800 18px/1.2 var(--sans); color: var(--c, var(--text)); }
+.cc3-tile span { font: 500 13.5px/1.4 var(--sans); color: var(--text); }
+.card .field b { white-space: normal; text-align: right; }
+
+/* ---------- 1. time zones ---------- */
+.cc3-clock {
+  box-sizing: border-box; text-align: center; padding: 8px 10px; border-radius: 12px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.cc3-clock b { display: block; font: 800 26px/1.1 var(--mono); color: var(--text); }
+.cc3-clock small { display: block; font: 600 12px/1.2 var(--mono); color: var(--c, var(--muted)); margin-top: 3px; }
+.cc3-axis { pointer-events: none; }
+.cc3-axl { position: absolute; font: 600 11.5px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.cc3-tick { position: absolute; width: 0; border-left: 1px dashed var(--line); }
+.cc3-rowl { font: 700 13.5px/1.2 var(--sans); color: var(--text); white-space: nowrap; }
+.cc3-rowl small { font: 500 12px/1 var(--mono); color: var(--muted); }
+.cc3-bar {
+  box-sizing: border-box; border-radius: 8px; display: grid; place-items: center; z-index: 2;
+  font: 600 11.5px/1 var(--mono); color: var(--text); white-space: nowrap; overflow: hidden;
+  background: color-mix(in srgb, var(--c, var(--gray)) 30%, var(--card)); border: 1.5px solid var(--c, var(--gray));
+}
+.cc3-band {
+  box-sizing: border-box; border-radius: 8px; z-index: 3; pointer-events: none;
+  border: 2.5px solid var(--green); background: color-mix(in srgb, var(--green) 22%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 18%, transparent);
+}
+.cc3-tbl { display: grid; grid-template-columns: 60px 70px repeat(3, 1fr); gap: 4px; margin-top: 4px; }
+.cc3-th { font: 600 11.5px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; padding: 6px 4px; }
+.cc3-td { font: 600 13px/1 var(--mono); color: var(--text); padding: 8px 6px; border-radius: 6px; background: color-mix(in srgb, var(--gray) 8%, transparent); }
+.cc3-td.cc3-in { background: color-mix(in srgb, var(--green) 14%, transparent); }
+.cc3-td.cc3-out { background: color-mix(in srgb, var(--red) 18%, transparent); color: var(--red); }
+.cc3-td.cc3-sum { background: transparent; color: var(--muted); font-size: 12px; }
+.cc3-td.cc3-span2 { grid-column: span 2; }
+.cc3-td.cc3-sum b { color: var(--text); font-size: 14px; }
+
+/* ---------- 2. shared second language ---------- */
+.cc3-msg { font: 500 15px/1.5 var(--sans); color: var(--text); white-space: normal; }
+.cc3-msgc { transition: opacity var(--t); }
+.cc3-msgc.cc3-dim:not(.hidden) { opacity: .45; }
+.cc3-idiom { border-radius: 4px; padding: 0 2px; transition: background-color var(--t), color var(--t); }
+.cc3-mark .cc3-idiom { background: color-mix(in srgb, var(--red) 20%, transparent); color: var(--red); font-weight: 700; text-decoration: underline wavy color-mix(in srgb, var(--red) 70%, transparent); }
+.cc3-swap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 10px; }
+.cc3-swap span { font: 500 13.5px/1.3 var(--sans); color: var(--text); padding: 7px 9px; border-radius: 8px; background: color-mix(in srgb, var(--green) 10%, transparent); }
+.cc3-swap s { color: var(--red); }
+.cc3-swap b { color: var(--green); }
+.cc3-dt { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.cc3-big { min-width: 130px; font: 800 20px/1.1 var(--mono); color: var(--text); }
+.cc3-tk { display: grid; grid-template-columns: 60px 1fr; align-items: center; gap: 8px; margin-top: 10px; }
+.cc3-tkn { font: 600 12px/1 var(--mono); color: var(--muted); text-transform: uppercase; }
+.cc3-tks { display: flex; }
+.cc3-tks i {
+  display: block; height: 30px; box-sizing: border-box; font: 600 11.5px/30px var(--mono); font-style: normal; text-align: center;
+  white-space: nowrap; overflow: hidden; color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 32%, var(--card)); border-right: 2px solid var(--card);
+}
+.cc3-tks i:first-child { border-radius: 6px 0 0 6px; }
+.cc3-tks i:last-child { border-radius: 0 6px 6px 0; }
+
+/* ---------- 3. conflict ---------- */
+.cc3-scale { box-sizing: border-box; border-radius: 999px; background: linear-gradient(90deg, color-mix(in srgb, var(--red) 55%, var(--card)), color-mix(in srgb, var(--blue) 45%, var(--card))); }
+.cc3-end { position: absolute; width: 260px; font: 600 12.5px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.cc3-end.cc3-r { text-align: right; }
+.cc3-dot { text-align: center; z-index: 3; }
+.cc3-dot i {
+  display: block; width: 22px; height: 22px; margin: 0 auto; border-radius: 50%; box-sizing: border-box;
+  background: var(--c, var(--gray)); border: 3px solid var(--card); box-shadow: 0 0 0 1.5px var(--c, var(--gray));
+  transition: transform var(--t), box-shadow var(--t);
+}
+.cc3-dot b { display: block; width: 90px; margin-left: -28px; margin-top: 6px; font: 700 12.5px/1 var(--sans); color: var(--text); white-space: nowrap; }
+.cc3-dot.cc3-on i { transform: scale(1.3); box-shadow: 0 0 0 5px color-mix(in srgb, var(--c, var(--gray)) 30%, transparent); }
+.cc3-rp { display: grid; grid-template-columns: 40px 340px 1fr; align-items: center; gap: 8px; margin-top: 7px; }
+.cc3-rpd { font: 700 12.5px/1 var(--mono); color: var(--muted); }
+.cc3-rpb { display: flex; align-items: center; gap: 6px; }
+.cc3-rpb i { display: block; height: 18px; border-radius: 4px; background: color-mix(in srgb, var(--amber) 55%, var(--card)); }
+.cc3-rpb b { font: 700 12.5px/1 var(--mono); color: var(--text); }
+.cc3-rps { font: 500 12px/1.3 var(--sans); color: var(--muted); font-style: italic; }

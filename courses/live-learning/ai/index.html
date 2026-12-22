@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="track-c.css">
   <link rel="stylesheet" href="track-d.css">
   <link rel="stylesheet" href="advanced.css">
-<!--rk:css--><link rel="stylesheet" href="../../../assets/css/rk.css"><!--/rk:css-->
+<!--rk:css--><link rel="stylesheet" href="../../../assets/css/rk.css"><link rel="stylesheet" href="../../../assets/css/courses/live-learning.css"><!--/rk:css-->
 </head>
 <body>
   <!--rk:header--><header class="rk-bar" id="rk-bar">
@@ -26,6 +26,7 @@
     <a href="../../../courses/live-learning/index.html" data-rk="live" data-sec="live-learning">Live Learning</a>
     <a href="../../../courses/aws-ai-strategist/index.html" data-rk="aws" data-sec="aws-ai-strategist">AWS AI Strategist</a>
     <a href="../../../courses/japanese-jlpt/index.html" data-rk="jlpt" data-sec="japanese-jlpt">Japanese JLPT</a>
+    <a href="../../../about.html" data-rk="about" data-sec="about">About</a>
   </nav>
   <div class="rk-tools">
     <label class="rk-lang"><span class="rk-sr" data-rk="language">Language</span>
@@ -36,8 +37,6 @@
   </div>
 </header><!--/rk:header-->
 <header class="topbar">
-    <a data-i18n="5a22153f1c" class="brand" href="../index.html"><span class="brand-mark"></span>Live Learning</a>
-    <span data-i18n="ea4c358f56" class="crumbs">/ <b>AI &amp; Machine Learning</b></span>
     <span class="grow"></span>
     <button data-i18n-a="title:9b0eaf14d3,aria-label:83a32c7613" class="theme-btn" id="theme-btn" title="Toggle theme" aria-label="Toggle light / dark theme">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18V4a8 8 0 0 1 0 16z"/></svg>
@@ -52,6 +51,7 @@
 
     <main>
       <div class="scene-head">
+        <div data-i18n="9f5467b90c" class="ll-kicker"><a class="brand" href="../index.html"><span class="brand-mark"></span>Live Learning</a> <span class="crumbs">/ <b>AI &amp; Machine Learning</b></span></div>
         <div class="meta"><span class="pill" id="scene-pillar"></span><small id="scene-count"></small></div>
         <h1 id="scene-title"></h1>
         <p id="scene-tag"></p>
@@ -86,7 +86,7 @@
     LL.mountTrack({ title: 'AI', lang: 'python', scenes: AI });
   </script>
 <!--rk:footer--><footer class="rk-foot">
-  <span><b>RK Innovation</b> · Learn With RK</span>
+  <span>© 2026 <b>RK Innovation</b> · Learn With RK · <a href="../../../about.html" data-rk="foot-about">About RK</a></span>
   <span data-rk="free">Free to use · Progress stays in your browser</span>
 </footer><!--/rk:footer-->
 </body>

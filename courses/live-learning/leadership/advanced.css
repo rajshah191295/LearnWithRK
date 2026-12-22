@@ -1,0 +1,169 @@
+/* Leadership & Strategy track — Advanced lessons (advanced.js). Every class and id is prefixed ld3-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* ---------- people: simple SVG figure + name ---------- */
+.ld3-fig { text-align: center; z-index: 3; }
+.ld3-svg { display: block; width: 44px; height: 44px; overflow: visible; }
+.ld3-svg .ld3-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.ld3-svg .ld3-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.ld3-svg .ld3-eye { fill: var(--text); }
+.ld3-svg .ld3-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.ld3-svg .ld3-tie { fill: var(--card); stroke: var(--c, var(--gray)); stroke-width: 1.4; opacity: 0; }
+.ld3-fig.ld3-mgr .ld3-tie { opacity: 1; }
+.ld3-fig:not(.ld3-hap):not(.ld3-sad) .ld3-mo-ok,
+.ld3-fig.ld3-hap .ld3-mo-hap,
+.ld3-fig.ld3-sad .ld3-mo-sad { opacity: 1; }
+.ld3-fig b, .ld3-fig small { display: block; width: 150px; margin-left: -53px; text-align: center; white-space: nowrap; }
+.ld3-fig b { font: 700 13px/1.2 var(--sans); color: var(--text); margin-top: 2px; }
+.ld3-fig small { font: 500 11.5px/1.2 var(--mono); color: var(--muted); }
+.ld3-fig.ld3-hubf .ld3-svg { border-radius: 50%; box-shadow: 0 0 0 5px color-mix(in srgb, var(--purple) 35%, transparent); background: color-mix(in srgb, var(--purple) 12%, transparent); }
+
+/* ---------- shared bits ---------- */
+.ld3-strip {
+  box-sizing: border-box; padding: 8px 14px; border-radius: 10px; font: 500 14px/1.3 var(--sans); color: var(--text);
+  background: var(--surface-2); border: 1.5px solid var(--line);
+}
+.ld3-strip b { color: var(--accent); }
+.ld3-tag {
+  box-sizing: border-box; text-align: center; font: 600 12.5px/1.25 var(--mono); padding: 6px 10px; border-radius: 999px; z-index: 4;
+  color: var(--text); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card));
+}
+.ld3-tag b { color: var(--c, var(--text)); }
+.ld3-tag.ld3-wrap { border-radius: 10px; font-size: 11.5px; }
+.ld3-side .hd { white-space: nowrap; }
+.ld3-li { font: 500 13px/1.35 var(--sans); color: var(--text); padding: 6px 9px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); }
+.ld3-li b { color: var(--c, var(--text)); }
+.ld3-li.ld3-x { background: color-mix(in srgb, var(--red) 13%, transparent); }
+.ld3-li.ld3-ok { background: color-mix(in srgb, var(--green) 16%, transparent); }
+.ld3-li.ld3-q { background: color-mix(in srgb, var(--c) 14%, transparent); border-left: 3px solid var(--c); }
+.ld3-p { font: 500 14px/1.4 var(--sans); color: var(--text); }
+.ld3-quote { font: 600 15px/1.4 var(--sans); color: var(--text); padding: 8px 12px; margin: 2px 0 4px; border-left: 4px solid var(--c, var(--accent)); background: color-mix(in srgb, var(--c, var(--accent)) 9%, transparent); border-radius: 0 8px 8px 0; }
+
+.ld3-bub {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 12px; z-index: 5;
+  font: 500 13.5px/1.35 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .5);
+}
+.ld3-bub b { color: var(--c, var(--text)); }
+.ld3-bub::after {
+  content: ''; position: absolute; width: 11px; height: 11px; transform: rotate(45deg);
+  background: inherit; border: 0 solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+}
+.ld3-bub.ld3-up::after { top: -7.5px; right: 22px; border-left-width: 2px; border-top-width: 2px; }
+.ld3-bub.ld3-left::after { left: -7.5px; top: 16px; border-left-width: 2px; border-bottom-width: 2px; }
+
+/* ---------- 1. leading change ---------- */
+.ld3-stair {
+  box-sizing: border-box; display: flex; align-items: center; gap: 9px; padding: 0 10px; border-radius: 8px;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 4%, var(--card));
+  opacity: .6; transition: opacity var(--t), background-color var(--t), box-shadow var(--t);
+}
+.stage .ld3-stair.hidden { opacity: 0; }
+.ld3-stair b {
+  display: grid; place-items: center; width: 22px; height: 22px; flex: none; border-radius: 50%;
+  font: 700 12px/1 var(--mono); color: var(--c, var(--text)); border: 1.5px solid var(--c, var(--gray));
+}
+.ld3-stair span { font: 600 13px/1.1 var(--sans); color: var(--text); white-space: nowrap; }
+.ld3-stair.ld3-done { opacity: 1; border-style: solid; background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); }
+.ld3-stair.ld3-done b { background: var(--c, var(--gray)); color: var(--badge-ink); }
+.ld3-stair.ld3-now { opacity: 1; border-style: solid; border-color: var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 24%, var(--card));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--gray)) 25%, transparent); }
+.ld3-leg { display: flex; flex-direction: column; gap: 3px; font: 600 11.5px/1.2 var(--mono); }
+.ld3-leg span { color: var(--c); }
+.ld3-team { display: grid; grid-template-columns: repeat(10, 1fr); row-gap: 8px; justify-items: center; }
+.ld3-mini { display: block; width: 24px; height: 29px; }
+.ld3-mini svg { display: block; width: 24px; height: 29px; fill: color-mix(in srgb, var(--gray) 35%, var(--card)); stroke: var(--line-strong); stroke-width: 1.2; transition: fill var(--t), stroke var(--t); }
+.ld3-mini.ld3-on svg { fill: color-mix(in srgb, var(--green) 70%, var(--card)); stroke: var(--green); }
+.ld3-mini.ld3-core svg { fill: color-mix(in srgb, var(--purple) 70%, var(--card)); stroke: var(--purple); }
+.ld3-mini.ld3-doubt svg { fill: color-mix(in srgb, var(--amber) 70%, var(--card)); stroke: var(--amber); }
+.ld3-bars { display: grid; grid-template-columns: 50px 190px auto; align-items: center; gap: 6px 8px; margin: 2px 0 4px; }
+.ld3-bars span { font: 600 12px/1 var(--mono); color: var(--muted); }
+.ld3-bars i { display: block; height: 16px; border-radius: 5px; background: color-mix(in srgb, var(--c) 60%, var(--card)); }
+.ld3-bars b { font: 700 12.5px/1 var(--mono); color: var(--text); }
+
+/* ---------- 2. strategy ---------- */
+.ld3-cas {
+  box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 12px; border-radius: 10px;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 30%, transparent);
+  background: var(--card); opacity: .55; transition: opacity var(--t), background-color var(--t), box-shadow var(--t);
+}
+.stage .ld3-cas.hidden { opacity: 0; }
+.ld3-cas > b {
+  display: grid; place-items: center; width: 26px; height: 26px; flex: none; border-radius: 50%;
+  font: 700 13px/1 var(--mono); color: var(--c); border: 1.5px solid var(--c);
+}
+.ld3-cas span { font: 700 14px/1.15 var(--sans); color: var(--text); }
+.ld3-cas small { display: block; font: 500 11.5px/1.2 var(--mono); color: var(--muted); margin-top: 2px; }
+.ld3-cas.ld3-done { opacity: 1; background: color-mix(in srgb, var(--c) 9%, var(--card)); }
+.ld3-cas.ld3-done > b { background: var(--c); color: var(--badge-ink); }
+.ld3-cas.ld3-now { opacity: 1; border-color: var(--c); background: color-mix(in srgb, var(--c) 20%, var(--card)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 25%, transparent); }
+.ld3-big {
+  box-sizing: border-box; padding: 16px 18px; border-radius: 14px; text-align: center;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.ld3-big small { display: block; font: 600 12px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; }
+.ld3-big b { font: 800 24px/1.2 var(--sans); color: var(--text); }
+.ld3-seg {
+  box-sizing: border-box; padding: 10px 11px; border-radius: 12px; display: flex; flex-direction: column; gap: 6px;
+  border: 1.5px solid var(--line-strong); background: var(--card); transition: opacity var(--t), background-color var(--t), border-color var(--t);
+}
+.ld3-seg > b { font: 700 14px/1.15 var(--sans); color: var(--text); white-space: nowrap; }
+.ld3-seg small { font: 500 11.5px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.ld3-seg em { font-style: normal; font-weight: 700; color: var(--text); }
+.ld3-sbar { display: block; height: 9px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.ld3-sbar i { display: block; height: 100%; border-radius: 5px; background: var(--accent); }
+.ld3-stamp {
+  position: absolute; right: 8px; bottom: 7px; font: 700 11px/1 var(--mono); padding: 4px 7px; border-radius: 5px;
+  color: var(--badge-ink); background: var(--green); opacity: 0; transition: opacity var(--t);
+}
+.ld3-stamp.ld3-nost { background: transparent; color: var(--muted); border: 1.5px solid var(--line-strong); }
+.ld3-seg.ld3-pick { border-color: var(--green); background: color-mix(in srgb, var(--green) 12%, var(--card)); }
+.ld3-seg.ld3-pick .ld3-stamp:not(.ld3-nost) { opacity: 1; }
+.ld3-seg.ld3-pick .ld3-sbar i { background: var(--green); }
+.ld3-seg.ld3-no { border-style: dashed; }
+.ld3-seg.ld3-no:not(.hidden) { opacity: .5; }
+.ld3-seg.ld3-no .ld3-nost { opacity: 1; }
+.ld3-map {
+  box-sizing: border-box; border-radius: 12px; border: 1.5px solid var(--line-strong);
+  background: color-mix(in srgb, var(--surface-2) 45%, transparent);
+}
+.ld3-ax { position: absolute; font: 600 11.5px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.ld3-axx { right: 2px; top: calc(100% + 6px); }
+.ld3-axy { left: 2px; bottom: calc(100% + 6px); }
+.ld3-gap {
+  position: absolute; left: 8px; top: 8px; width: calc(50% - 12px); height: calc(50% - 12px); border-radius: 10px;
+  border: 2px dashed color-mix(in srgb, var(--green) 60%, transparent); background: color-mix(in srgb, var(--green) 8%, transparent);
+}
+.ld3-dot {
+  box-sizing: border-box; text-align: center; font: 600 12.5px/1 var(--mono); padding: 6px 8px; border-radius: 999px; z-index: 3;
+  color: var(--text); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 70%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+}
+.ld3-dot.ld3-us { font-weight: 800; border-width: 2px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 25%, transparent); }
+
+/* ---------- 3. influence & politics ---------- */
+.wire.ld3-fw { stroke: var(--line-strong); stroke-width: 2; }
+.wire.ld3-iw { stroke: var(--purple); stroke-width: 2.2; stroke-dasharray: .03 .02; stroke-dashoffset: 0; transition: opacity calc(.6s / var(--spd)); }
+.ld3-num {
+  box-sizing: border-box; display: grid; place-items: center; border-radius: 50%; z-index: 5;
+  font: 800 13px/1 var(--mono); color: var(--badge-ink); background: var(--accent);
+  box-shadow: 0 4px 10px -4px var(--accent);
+}
+.ld3-pw { display: grid; grid-template-columns: 100px 1fr 26px; align-items: center; gap: 10px; margin-top: 6px; }
+.ld3-pw span { font: 600 12.5px/1 var(--mono); color: var(--text); }
+.ld3-pw > i { display: block; height: 13px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+.ld3-pw > i > i { display: block; height: 100%; border-radius: 6px; background: var(--c); }
+.ld3-pw b { font: 700 13px/1 var(--mono); color: var(--text); text-align: right; }
+.ld3-pwsum { display: flex; gap: 10px; justify-content: flex-end; margin-top: 8px; }
+.ld3-pwsum span { font: 600 12.5px/1 var(--mono); padding: 5px 10px; border-radius: 999px; color: var(--text); background: color-mix(in srgb, var(--c) 16%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c) 60%, transparent); }
+.ld3-pwsum b { color: var(--c); }
+.ld3-qv { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1.5px dashed var(--line-strong); }
+.ld3-qh { position: absolute; left: 0; right: 0; height: 0; border-top: 1.5px dashed var(--line-strong); }
+.ld3-ql { position: absolute; font: 600 11px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.ld3-sd { display: flex; align-items: center; gap: 5px; z-index: 4; }
+.ld3-sd i { display: block; width: 16px; height: 16px; flex: none; border-radius: 50%; box-sizing: border-box; background: var(--c, var(--gray)); border: 2px solid var(--card); box-shadow: 0 0 0 1.5px var(--c, var(--gray)); }
+.ld3-sd span { font: 700 12.5px/1 var(--sans); color: var(--text); white-space: nowrap; }

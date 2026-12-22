@@ -1,45 +1,116 @@
-/* RK Innovation · Learn With RK — one theme and shell for every page.
- * Loaded last in <head>, so it overrides each course's own colours, fonts and widths.
- * Course colour variables are mapped to the RK tokens with :root:root:root, which beats
- * the courses' own :root[data-theme="dark"] rules. */
+/* RK Innovation · Learn With RK — shared shell and themes for every page.
+ *
+ * Loaded last in <head> (before the course's own file in assets/css/courses/), so it overrides
+ * each course's colours, fonts and widths.
+ *
+ * Every course has its own theme, the title bar and layout stay the same:
+ *   site (Home, About)  Sage Ivory      live-learning  Neon Rose
+ *   aws-ai-strategist   Cerulean Blue   japanese-jlpt  Washi & Shu (朱)
+ * Each theme sets the --rk-* tokens for light and dark. Course variables are mapped to the
+ * tokens with :root:root:root, which beats the courses' own :root[data-theme="dark"] rules. */
 
 :root {
   --rk-font: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN",
     "Yu Gothic UI", Meiryo, "Noto Sans JP", Roboto, "Helvetica Neue", Arial, sans-serif;
   --rk-mono: "Cascadia Code", "JetBrains Mono", Consolas, ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --rk-mincho: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", Georgia, serif;
+  --rk-head: var(--rk-font);
+  --rk-head-w: 800;
+  --rk-radius: 12px;
+  --rk-bar-h: 64px;
+  --rk-pad: clamp(16px, 2.6vw, 44px);
+  --rk-c-live: #e11d74;
+  --rk-c-aws: #007ba7;
+  --rk-c-jlpt: #c0392b;
+}
 
-  --rk-bg: #f5f6fa;
-  --rk-surface: #ffffff;
-  --rk-surface-2: #eef0f6;
-  --rk-text: #151926;
-  --rk-muted: #5d6477;
-  --rk-line: #e2e5ee;
-  --rk-line-strong: #b9bfcf;
-  --rk-accent: #4f46e5;
-  --rk-accent-soft: #ecebff;
-  --rk-on-accent: #ffffff;
-  --rk-shadow: 0 1px 2px rgba(21, 25, 38, .05), 0 6px 20px rgba(21, 25, 38, .06);
-
-  --rk-bar-h: 60px;
-  --rk-pad: clamp(14px, 2.4vw, 40px);
+/* ================= themes: light ================= */
+/* Home / About · Sage Ivory */
+:root {
+  --rk-bg: #fbf8f0; --rk-surface: #fffdf7; --rk-surface-2: #ebeadb;
+  --rk-text: #2b3127; --rk-muted: #6a6f60; --rk-line: #e7e3d3; --rk-line-strong: #cfcab4;
+  --rk-accent: #6f8f62; --rk-accent-strong: #56744b; --rk-accent-soft: #e8eedf; --rk-on-accent: #ffffff;
+  --rk-ok: #56744b;
+  --rk-bar: #fbf8f0; --rk-bar-text: #2b3127; --rk-bar-on: var(--rk-accent-strong); --rk-bar-line: var(--rk-line);
+  --rk-logo-bg: var(--rk-accent); --rk-logo-ink: #ffffff;
+  --rk-shadow: 0 1px 3px rgba(60, 60, 30, .06), 0 8px 24px rgba(60, 60, 30, .05);
+  --rk-glow: none;
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --rk-bg: #0b0e15; --rk-surface: #131824; --rk-surface-2: #1a2030; --rk-text: #e7eaf2; --rk-muted: #9aa3b8;
-    --rk-line: #232a39; --rk-line-strong: #46506a; --rk-accent: #8b84ff; --rk-accent-soft: #211f45;
-    --rk-on-accent: #0b0e15; --rk-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .3);
-    color-scheme: dark;
-  }
+/* Live Learning · Neon Rose */
+:root[data-rk-course="live-learning"] {
+  --rk-bg: #fff7fa; --rk-surface: #ffffff; --rk-surface-2: #fbe3ec;
+  --rk-text: #2a0f1c; --rk-muted: #76586a; --rk-line: #f4dbe5; --rk-line-strong: #e5b3c7;
+  --rk-accent: #e11d74; --rk-accent-strong: #c0135f; --rk-accent-soft: #ffe1ee; --rk-on-accent: #ffffff;
+  --rk-ok: #15803d;
+  --rk-bar: #ffffff; --rk-bar-text: #2a0f1c; --rk-bar-on: var(--rk-accent-strong); --rk-bar-line: var(--rk-line);
+  --rk-logo-bg: var(--rk-accent); --rk-logo-ink: #ffffff;
+  --rk-shadow: 0 2px 12px rgba(225, 29, 116, .08);
 }
-:root[data-theme="dark"] {
-  --rk-bg: #0b0e15; --rk-surface: #131824; --rk-surface-2: #1a2030; --rk-text: #e7eaf2; --rk-muted: #9aa3b8;
-  --rk-line: #232a39; --rk-line-strong: #46506a; --rk-accent: #8b84ff; --rk-accent-soft: #211f45;
-  --rk-on-accent: #0b0e15; --rk-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .3);
-  color-scheme: dark;
+/* AWS AI Strategist · Cerulean Blue */
+:root[data-rk-course="aws-ai-strategist"] {
+  --rk-bg: #f2f8fb; --rk-surface: #ffffff; --rk-surface-2: #dcedf4;
+  --rk-text: #0c2430; --rk-muted: #4f6875; --rk-line: #d5e6ee; --rk-line-strong: #a9c8d6;
+  --rk-accent: #007ba7; --rk-accent-strong: #006a91; --rk-accent-soft: #dbf0f8; --rk-on-accent: #ffffff;
+  --rk-ok: #13795b;
+  --rk-bar: #007ba7; --rk-bar-text: #ffffff; --rk-bar-on: #ffffff; --rk-bar-line: #006a91;
+  --rk-logo-bg: #ffffff; --rk-logo-ink: #007ba7;
+  --rk-shadow: 0 2px 10px rgba(0, 90, 125, .08);
+}
+/* Japanese JLPT · Washi & Shu */
+:root[data-rk-course="japanese-jlpt"] {
+  --rk-head: var(--rk-mincho); --rk-head-w: 600; --rk-radius: 8px;
+  --rk-bg: #f7f4ee; --rk-surface: #fffdf9; --rk-surface-2: #ece6da;
+  --rk-text: #1c1c1c; --rk-muted: #66615a; --rk-line: #e3dccf; --rk-line-strong: #c9bfae;
+  --rk-accent: #c0392b; --rk-accent-strong: #b03224; --rk-accent-soft: #f8e4df; --rk-on-accent: #ffffff;
+  --rk-ok: #3d6b45;
+  --rk-bar: #f7f4ee; --rk-bar-text: #1c1c1c; --rk-bar-on: var(--rk-accent-strong); --rk-bar-line: var(--rk-line);
+  --rk-logo-bg: var(--rk-accent); --rk-logo-ink: #ffffff;
+  --rk-shadow: none;
 }
 
-/* ---- every course's base colours and fonts follow the RK tokens ---- */
+/* ================= themes: dark ================= */
+/* The dark values apply when the visitor picks dark, or the device prefers dark and no choice was made. */
+:root[data-theme="dark"] {
+  --rk-bg: #151713; --rk-surface: #1c1f19; --rk-surface-2: #2a2e25;
+  --rk-text: #eeeadd; --rk-muted: #a9ab9b; --rk-line: #2b2f26; --rk-line-strong: #454a3d;
+  --rk-accent: #a8c09a; --rk-accent-strong: #bfd3b3; --rk-accent-soft: #2c3627; --rk-on-accent: #151713;
+  --rk-ok: #bfd3b3;
+  --rk-bar: #151713; --rk-bar-text: #eeeadd; --rk-bar-on: var(--rk-accent-strong); --rk-bar-line: var(--rk-line);
+  --rk-logo-bg: var(--rk-accent); --rk-logo-ink: #151713;
+  --rk-shadow: none;
+  color-scheme: dark;
+}
+:root[data-theme="dark"][data-rk-course="live-learning"] {
+  --rk-bg: #0d0610; --rk-surface: #180b1c; --rk-surface-2: #2a1230;
+  --rk-text: #fbe9f2; --rk-muted: #b994ab; --rk-line: #2c1430; --rk-line-strong: #4a2350;
+  --rk-accent: #ff2e88; --rk-accent-strong: #ff5ca3; --rk-accent-soft: #3d0f2a; --rk-on-accent: #0d0610;
+  --rk-ok: #5eead4;
+  --rk-bar: #120814; --rk-bar-text: #fbe9f2; --rk-bar-on: var(--rk-accent-strong); --rk-bar-line: var(--rk-line);
+  --rk-logo-bg: var(--rk-accent); --rk-logo-ink: #0d0610;
+  --rk-shadow: 0 0 0 1px rgba(255, 46, 136, .12);
+  --rk-glow: 0 0 14px rgba(255, 46, 136, .55);
+}
+:root[data-theme="dark"][data-rk-course="aws-ai-strategist"] {
+  --rk-bg: #06141b; --rk-surface: #0b2230; --rk-surface-2: #123344;
+  --rk-text: #e3f1f7; --rk-muted: #8fb0bf; --rk-line: #16384a; --rk-line-strong: #245269;
+  --rk-accent: #2aa9d6; --rk-accent-strong: #5cc4e8; --rk-accent-soft: #0f3a4d; --rk-on-accent: #06141b;
+  --rk-ok: #4fd1a5;
+  --rk-bar: #081c26; --rk-bar-text: #e3f1f7; --rk-bar-on: var(--rk-accent-strong); --rk-bar-line: var(--rk-line);
+  --rk-logo-bg: var(--rk-accent); --rk-logo-ink: #06141b;
+}
+:root[data-theme="dark"][data-rk-course="japanese-jlpt"] {
+  --rk-bg: #141414; --rk-surface: #1c1c1c; --rk-surface-2: #2a2826;
+  --rk-text: #ece8e1; --rk-muted: #a29c92; --rk-line: #2c2a27; --rk-line-strong: #45423d;
+  --rk-accent: #e5533f; --rk-accent-strong: #f07a68; --rk-accent-soft: #3a1f1a; --rk-on-accent: #141414;
+  --rk-ok: #8fbf94;
+  --rk-bar: #141414; --rk-bar-text: #ece8e1; --rk-bar-on: var(--rk-accent-strong); --rk-bar-line: var(--rk-line);
+  --rk-logo-bg: var(--rk-accent); --rk-logo-ink: #141414;
+}
+/* rk.js sets data-theme="dark" when the device prefers dark and the visitor made no choice
+   (see applyTheme), so the dark rules above are the only ones needed. */
+
+/* ================= course variables follow the tokens ================= */
 :root:root:root {
   /* shared names */
   --bg: var(--rk-bg);
@@ -67,120 +138,108 @@
   --border: var(--rk-line);
   --border-strong: var(--rk-line-strong);
   --font-sans: var(--rk-font);
-  --font-display: var(--rk-font);
+  --font-display: var(--rk-head);
   --maxw: none;
 }
-/* JLPT pages keep their level accent; only the home page uses the RK accent. */
-[data-rk-course="japanese-jlpt"]:root:root:root { --accent: var(--n1, var(--rk-accent)); --accent-soft: var(--n1-soft, var(--rk-accent-soft)); }
 
 html { background: var(--rk-bg); }
-body { font-family: var(--rk-font); }
+body { font-family: var(--rk-font); background: var(--rk-bg); color: var(--rk-text); }
 :lang(ja) body { line-height: 1.75; }
+::selection { background: color-mix(in srgb, var(--rk-accent) 28%, transparent); }
 
 /* The courses' own theme buttons are replaced by the RK one. */
 #theme-btn, .theme-toggle, #theme { display: none !important; }
 
-/* ---- full screen width ---- */
-[data-rk-course="live-learning"] .home-main,
-[data-rk-course="live-learning"] .site-foot { max-width: none; padding-left: var(--rk-pad); padding-right: var(--rk-pad); }
-[data-rk-course="live-learning"] .track { max-width: none; padding-left: var(--rk-pad); padding-right: var(--rk-pad); }
-[data-rk-course="live-learning"] .hero { max-width: 1100px; }
-[data-rk-course="aws-ai-strategist"] .wrap,
-[data-rk-course="aws-ai-strategist"] .wrap.wide { max-width: none; }
-[data-rk-course="aws-ai-strategist"] .content { max-width: 110ch; }
-[data-rk-course="aws-ai-strategist"] .main { padding-left: var(--rk-pad); padding-right: var(--rk-pad); }
-/* The AWS app fills the screen under the RK bar. */
-[data-rk-course="aws-ai-strategist"] .app { min-height: calc(100vh - var(--rk-bar-h)); align-content: start; }
-@media (min-width: 901px) { [data-rk-course="aws-ai-strategist"] .app { align-content: stretch; } }
-[data-rk-course="aws-ai-strategist"] .rail { top: 0; }
-[data-rk-course="japanese-jlpt"] .container { padding-left: var(--rk-pad); padding-right: var(--rk-pad); }
-
-/* ---- one title bar: the courses' own title bars become plain section menus ---- */
-/* Live Learning: its top bar only repeated "Live Learning / track" (the RK menu and the sidebar show that). */
-[data-rk-course="live-learning"] .topbar { display: none; }
-/* JLPT: drop the logo/title, keep the level links as a slim tab row (scrolls sideways on phones). */
-[data-rk-course="japanese-jlpt"]:root:root:root { --header-h: 46px; }
-[data-rk-course="japanese-jlpt"] .site-header { background: var(--rk-surface-2); backdrop-filter: none; -webkit-backdrop-filter: none; }
-[data-rk-course="japanese-jlpt"] .site-header .brand,
-[data-rk-course="japanese-jlpt"] .site-header .nav-toggle { display: none !important; }
-[data-rk-course="japanese-jlpt"] .site-header > .container { justify-content: flex-start; gap: 0; }
-[data-rk-course="japanese-jlpt"] .site-header .header-controls { margin-left: 0; flex: 1; min-width: 0; }
-[data-rk-course="japanese-jlpt"] .site-header .nav-links {
-  display: flex; position: static; flex-direction: row; align-items: center; gap: 2px;
-  margin: 0; padding: 0; background: none; border: 0; box-shadow: none;
-  overflow-x: auto; scrollbar-width: none; max-width: 100%;
-}
-[data-rk-course="japanese-jlpt"] .site-header .nav-links::-webkit-scrollbar { display: none; }
-[data-rk-course="japanese-jlpt"] .site-header .nav-links a { padding: 6px 11px; font-size: 0.88rem; }
-
-/* ---- RK bar ---- */
+/* ================= title bar (one, shared) ================= */
 .rk-bar {
-  position: relative; z-index: 1000;
-  display: flex; align-items: center; gap: 18px;
-  min-height: var(--rk-bar-h); padding: 8px var(--rk-pad);
-  background: var(--rk-surface); color: var(--rk-text);
-  border-bottom: 1px solid var(--rk-line);
+  position: sticky; top: 0; z-index: 1000;
+  display: flex; align-items: center; gap: 20px;
+  min-height: var(--rk-bar-h); padding: 0 var(--rk-pad);
+  background: var(--rk-bar); color: var(--rk-bar-text);
+  border-bottom: 1px solid var(--rk-bar-line);
   font: 15px/1.3 var(--rk-font);
 }
 .rk-bar a { color: inherit; text-decoration: none; }
 .rk-brand { display: flex; align-items: center; gap: 11px; flex-shrink: 0; }
 .rk-logo {
   display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px;
-  background: linear-gradient(135deg, var(--rk-accent), #06b6d4); color: #fff;
-  font-weight: 800; font-size: 14px; letter-spacing: .04em;
+  background: var(--rk-logo-bg); color: var(--rk-logo-ink); box-shadow: var(--rk-glow);
+  font-weight: 800; font-size: 14px; letter-spacing: .02em;
 }
 .rk-titles { display: flex; flex-direction: column; line-height: 1.15; }
-.rk-titles b { font-size: 17px; font-weight: 800; letter-spacing: -.01em; }
-.rk-titles small { font-size: 12.5px; color: var(--rk-muted); font-weight: 600; }
-.rk-nav { display: flex; align-items: center; gap: 4px; margin-left: 12px; flex: 1; min-width: 0; }
+.rk-titles b { font-size: 16px; font-weight: 800; letter-spacing: -.01em; }
+.rk-titles small { font-size: 12px; opacity: .75; font-weight: 500; }
+.rk-nav { display: flex; align-items: stretch; gap: 2px; margin-left: 12px; flex: 1; min-width: 0; align-self: stretch; }
 .rk-nav a {
-  padding: 8px 12px; border-radius: 9px; font-weight: 600; font-size: 14.5px; color: var(--rk-muted);
-  white-space: nowrap;
+  display: flex; align-items: center; padding: 0 12px;
+  font-weight: 500; font-size: 14px; opacity: .82; white-space: nowrap;
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
 }
-.rk-nav a:hover { background: var(--rk-surface-2); color: var(--rk-text); }
-.rk-nav a[aria-current="page"] { background: var(--rk-accent-soft); color: var(--rk-accent); }
+.rk-nav a:hover { opacity: 1; }
+.rk-nav a[aria-current="page"] { opacity: 1; font-weight: 700; color: var(--rk-bar-on); border-bottom-color: var(--rk-bar-on); }
 .rk-tools { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .rk-lang select {
   appearance: none; -webkit-appearance: none;
-  height: 38px; padding: 0 32px 0 12px; border-radius: 10px;
-  border: 1px solid var(--rk-line); background: var(--rk-surface) no-repeat right 10px center / 12px
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23889' stroke-width='1.6'/%3E%3C/svg%3E");
-  color: var(--rk-text); font: 600 14px var(--rk-font); cursor: pointer;
+  height: 36px; padding: 0 30px 0 11px; border-radius: 9px;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  background: transparent no-repeat right 10px center / 11px
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23889' stroke-width='1.8'/%3E%3C/svg%3E");
+  color: inherit; font: 500 13.5px var(--rk-font); cursor: pointer;
 }
+.rk-lang select option { color: #111; background: #fff; }
 .rk-btn {
-  display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px;
-  border: 1px solid var(--rk-line); background: var(--rk-surface); color: var(--rk-text); cursor: pointer; padding: 0;
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9px;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent); background: transparent; color: inherit; cursor: pointer; padding: 0;
 }
 .rk-btn svg { width: 18px; height: 18px; fill: currentColor; }
-.rk-btn:hover, .rk-lang select:hover { border-color: var(--rk-line-strong); }
-.rk-bar :focus-visible { outline: 2px solid var(--rk-accent); outline-offset: 2px; }
+.rk-btn:hover, .rk-lang select:hover { border-color: currentColor; }
+.rk-bar :focus-visible { outline: 2px solid var(--rk-bar-on); outline-offset: 2px; }
 .rk-menu { display: none; }
 .rk-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* ---- RK footer ---- */
+/* ================= footer ================= */
 .rk-foot {
   display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: space-between; align-items: center;
   padding: 18px var(--rk-pad); border-top: 1px solid var(--rk-line);
-  background: var(--rk-surface); color: var(--rk-muted); font: 13.5px/1.5 var(--rk-font);
+  background: var(--rk-bg); color: var(--rk-muted); font: 13px/1.5 var(--rk-font);
 }
 .rk-foot b { color: var(--rk-text); }
+.rk-foot a { color: inherit; }
+.rk-foot a:hover { color: var(--rk-accent-strong); }
 
-/* ---- tablets and phones ---- */
-@media (max-width: 980px) {
+/* ================= shared building blocks (Home, About and course pages may use them) ================= */
+.rk-kicker { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--rk-accent-strong); margin: 0; }
+.rk-h1 { font-family: var(--rk-head); font-weight: var(--rk-head-w); font-size: clamp(30px, 4vw, 46px); line-height: 1.15; margin: 6px 0 8px; letter-spacing: -.01em; }
+.rk-lead { color: var(--rk-muted); font-size: 17px; margin: 0; max-width: 70ch; }
+.rk-card { background: var(--rk-surface); border: 1px solid var(--rk-line); border-radius: var(--rk-radius); box-shadow: var(--rk-shadow); }
+.rk-btn-p, .rk-btn-g {
+  display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; padding: 10px 18px;
+  font: 600 14px var(--rk-font); cursor: pointer; text-decoration: none; border: 1px solid transparent;
+}
+.rk-btn-p { background: var(--rk-accent); color: var(--rk-on-accent); box-shadow: var(--rk-glow); }
+.rk-btn-p:hover { background: var(--rk-accent-strong); }
+.rk-btn-g { background: transparent; color: var(--rk-accent-strong); border-color: var(--rk-line-strong); }
+.rk-btn-g:hover { border-color: var(--rk-accent); }
+.rk-tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 99px; background: var(--rk-accent-soft); color: var(--rk-accent-strong); }
+
+/* ================= tablets and phones ================= */
+@media (max-width: 1020px) {
   .rk-menu { display: grid; }
   .rk-nav {
     display: none; position: absolute; left: 0; right: 0; top: 100%;
-    flex-direction: column; align-items: stretch; gap: 2px; margin: 0; padding: 8px var(--rk-pad) 14px;
-    background: var(--rk-surface); border-bottom: 1px solid var(--rk-line); box-shadow: var(--rk-shadow);
+    flex-direction: column; align-items: stretch; gap: 0; margin: 0; padding: 6px var(--rk-pad) 12px;
+    background: var(--rk-bar); border-bottom: 1px solid var(--rk-bar-line); box-shadow: 0 12px 24px rgba(0, 0, 0, .12);
   }
   .rk-bar.rk-open .rk-nav { display: flex; }
-  .rk-nav a { padding: 12px; font-size: 16px; }
+  .rk-nav a { padding: 13px 4px; font-size: 16px; border-bottom: 0; margin: 0; border-left: 3px solid transparent; padding-left: 12px; }
+  .rk-nav a[aria-current="page"] { border-left-color: var(--rk-bar-on); }
 }
-@media (max-width: 520px) {
+@media (max-width: 560px) {
+  :root { --rk-bar-h: 58px; }
   .rk-bar { gap: 10px; }
+  .rk-titles small { display: none; }
   .rk-titles b { font-size: 15px; }
-  .rk-titles small { font-size: 11.5px; }
   .rk-logo { width: 34px; height: 34px; font-size: 13px; }
-  .rk-lang select { padding: 0 26px 0 9px; background-position: right 8px center; }
+  .rk-lang select { padding: 0 24px 0 8px; background-position: right 7px center; }
 }
 @media print { .rk-bar, .rk-foot { display: none; } }

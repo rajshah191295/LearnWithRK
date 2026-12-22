@@ -1,0 +1,147 @@
+/* Physical AI track — advanced lessons (advanced.js). Every class and id is prefixed ph3-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+.ph3-sub { font: 600 11.5px/1.3 var(--mono); color: var(--muted); margin-bottom: 6px; white-space: nowrap; }
+.ph3-small { font-size: 12px; }
+.ph3-note {
+  box-sizing: border-box; padding: 7px 12px; border-radius: 8px;
+  font: 500 12.5px/1.4 var(--sans); color: var(--text);
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}
+.ph3-note div + div { margin-top: 4px; }
+.ph3-note b { color: var(--c, var(--text)); }
+.ph3-line { font: 500 13px/1.5 var(--sans); color: var(--text); }
+.ph3-line b { color: var(--c, var(--text)); }
+.ph3-eq { font: 500 13px/1.6 var(--mono); color: var(--text); white-space: nowrap; }
+.ph3-eq b { color: var(--c, var(--accent)); }
+
+/* ---------- sensor fusion ---------- */
+.wire.ph3-axis { stroke: var(--line-strong); stroke-width: 1.5; }
+.ph3-lane-l { font: 700 12.5px/22px var(--mono); color: var(--c, var(--text)); text-align: right; }
+.ph3-track { background: var(--line); border-radius: 2px; }
+.ph3-band {
+  box-sizing: border-box; border-radius: 8px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 75%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 24%, transparent);
+}
+.ph3-band::after {
+  content: ''; position: absolute; left: 50%; top: -5px; bottom: -5px; width: 3px; margin-left: -1.5px;
+  border-radius: 2px; background: var(--c, var(--gray));
+}
+.stage .ph3-band {
+  transition: left var(--t) cubic-bezier(.2, .8, .2, 1), top var(--t) cubic-bezier(.2, .8, .2, 1),
+    width var(--t) cubic-bezier(.2, .8, .2, 1), opacity var(--t), transform var(--t);
+}
+.ph3-val { font: 700 12.5px/20px var(--mono); color: var(--c, var(--text)); white-space: nowrap; }
+.ph3-tick { font: 600 11.5px/1 var(--mono); color: var(--muted); text-align: center; }
+.ph3-gv { float: right; color: var(--text); font-weight: 700; }
+.ph3-meter { height: 14px; border-radius: 7px; background: var(--surface-2); overflow: hidden; }
+.ph3-meter i {
+  display: block; height: 100%; width: 0; border-radius: 7px; background: var(--c, var(--amber));
+  transition: width calc(.8s / var(--spd)) ease;
+}
+.ph3-scale { display: flex; justify-content: space-between; margin-top: 5px; font: 500 11.5px/1 var(--mono); color: var(--muted); }
+.ph3-hist { display: flex; justify-content: space-between; gap: 8px; }
+.ph3-hcol { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; transition: opacity var(--t); }
+.ph3-hcol b { font: 700 11.5px/1 var(--mono); color: var(--c, var(--text)); }
+.ph3-hcol small { font: 600 11px/1 var(--mono); color: var(--muted); }
+.ph3-hbar { width: 30px; height: 34px; display: flex; align-items: flex-end; border-radius: 5px 5px 0 0; background: var(--surface-2); }
+.ph3-hbar i { display: block; width: 100%; border-radius: 5px 5px 0 0; background: var(--c, var(--gray)); }
+.stage .ph3-hcol.hidden { transform: none; }
+
+/* ---------- robot learning ---------- */
+.wire.ph3-path { stroke: var(--c, var(--gray)); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.wire.ph3-path.ph3-thick { stroke-width: 3.5; }
+.wire.ph3-path.ph3-dash.drawn { stroke-dasharray: .03 .02; }
+.wire.ph3-arrow { stroke: var(--c, var(--amber)); stroke-width: 2; }
+.wire.drawn.ph3-faded { opacity: .3; }
+.ph3-shelf {
+  box-sizing: border-box; border-radius: 4px; text-align: center;
+  font: 600 10.5px/16px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+  background: repeating-linear-gradient(90deg, var(--surface-2) 0 26px, color-mix(in srgb, var(--line-strong) 45%, var(--surface-2)) 26px 28px);
+  border: 1px solid var(--line-strong);
+}
+.ph3-charger {
+  box-sizing: border-box; border-radius: 6px;
+  border: 2px solid var(--c, var(--green));
+  background: repeating-linear-gradient(0deg, color-mix(in srgb, var(--c, var(--green)) 30%, var(--card)) 0 6px, var(--card) 6px 10px);
+}
+.ph3-robot {
+  box-sizing: border-box; border-radius: 50%; z-index: 3;
+  background: var(--c, var(--blue)); border: 3px solid var(--card);
+  box-shadow: 0 0 0 2px var(--c, var(--blue)), 0 4px 10px -4px rgba(0, 0, 0, .5);
+}
+.ph3-robot::after {
+  content: ''; position: absolute; right: -1px; top: 50%; width: 7px; height: 4px; margin-top: -2px;
+  border-radius: 2px; background: var(--card);
+}
+.ph3-boom {
+  display: grid; place-items: center; border-radius: 50%;
+  font: 800 14px/1 var(--sans); color: var(--badge-ink); background: var(--c, var(--red));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--red)) 30%, transparent); z-index: 4;
+}
+.ph3-fix { border-radius: 50%; background: var(--c, var(--amber)); box-shadow: 0 0 0 3px var(--card); z-index: 2; }
+.ph3-cell {
+  display: grid; place-items: center; box-sizing: border-box; border-radius: 7px;
+  font: 700 12px/1 var(--mono); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.ph3-rch { position: relative; height: 170px; display: flex; gap: 6px; }
+.ph3-zero { position: absolute; left: 0; right: 0; height: 1.5px; background: var(--line-strong); }
+.ph3-rcol { position: relative; flex: 1; height: 100%; transition: opacity var(--t); }
+.stage .ph3-rcol.hidden { transform: none; }
+.ph3-rcol i { position: absolute; left: 5px; right: 5px; border-radius: 4px; background: var(--c, var(--gray)); }
+.ph3-rcol b { position: absolute; left: 0; right: 0; text-align: center; font: 700 11.5px/1 var(--mono); color: var(--c, var(--text)); }
+.ph3-rcol small { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font: 600 11px/1 var(--mono); color: var(--muted); }
+
+/* ---------- VLA models ---------- */
+.wire.ph3-flow { stroke: var(--purple); stroke-width: 2; }
+.ph3-obj {
+  box-sizing: border-box; border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--c) 55%, var(--card)) 0 38%, var(--c) 40% 100%);
+  border: 2px solid color-mix(in srgb, var(--c) 70%, var(--text));
+  z-index: 2;
+}
+.ph3-obj.ph3-apple { border-radius: 50% 50% 46% 46%; background: var(--c); }
+.ph3-obj.ph3-apple::before {
+  content: ''; position: absolute; left: 50%; top: -6px; width: 3px; height: 7px; margin-left: -1px;
+  border-radius: 2px; background: var(--amber);
+}
+.ph3-obj.ph3-in { transform: scale(.8); }
+.ph3-bin {
+  box-sizing: border-box; border-radius: 6px; display: grid; place-items: end center; padding-bottom: 3px;
+  font: 600 11px/1 var(--mono); color: var(--muted);
+  border: 2.5px solid var(--line-strong);
+  background: repeating-linear-gradient(45deg, var(--surface-2) 0 5px, color-mix(in srgb, var(--line-strong) 30%, var(--surface-2)) 5px 7px);
+}
+.ph3-grip {
+  box-sizing: border-box; border-radius: 50%; z-index: 5;
+  border: 3px dashed var(--c, var(--purple));
+  background: color-mix(in srgb, var(--c, var(--purple)) 10%, transparent);
+}
+.ph3-grip::before, .ph3-grip::after { content: ''; position: absolute; background: var(--c, var(--purple)); }
+.ph3-grip::before { left: 50%; top: -8px; bottom: -8px; width: 2px; margin-left: -1px; }
+.ph3-grip::after { top: 50%; left: -8px; right: -8px; height: 2px; margin-top: -1px; }
+.ph3-grip.ph3-closed { border-style: solid; border-width: 4px; background: color-mix(in srgb, var(--c, var(--purple)) 25%, transparent); }
+.ph3-mrow {
+  font: 500 11.5px/1.25 var(--mono); color: var(--text); padding: 5px 7px; margin-top: 5px; border-radius: 6px;
+  background: color-mix(in srgb, var(--c, var(--purple)) 11%, transparent); white-space: nowrap;
+}
+.ph3-mrow small { display: block; font-size: 10.5px; color: var(--muted); }
+.ph3-mrow.ph3-out { font-weight: 700; color: var(--c, var(--purple)); }
+.ph3-trow { display: flex; align-items: center; gap: 4px; margin-top: 3px; transition: opacity var(--t); }
+.stage .ph3-trow.hidden { transform: none; }
+.ph3-trow b { flex: none; width: 24px; font: 700 11.5px/1 var(--mono); color: var(--c, var(--text)); }
+.ph3-trow span {
+  flex: 1; text-align: center; font: 600 11.5px/18px var(--mono); color: var(--text); border-radius: 4px;
+  background: color-mix(in srgb, var(--c, var(--blue)) 12%, transparent);
+}
+.ph3-trow.ph3-th span { background: none; color: var(--muted); font-weight: 600; }
+.ph3-trow.ph3-cur span { background: color-mix(in srgb, var(--amber) 30%, transparent); }
+.ph3-trow.ph3-cur b { color: var(--amber); }
+.field.ph3-bad { background: color-mix(in srgb, var(--red) 12%, transparent); }
+.field.ph3-bad b { color: var(--red); }
+.field.ph3-ok { background: color-mix(in srgb, var(--green) 12%, transparent); }
+.field.ph3-ok b { color: var(--green); }

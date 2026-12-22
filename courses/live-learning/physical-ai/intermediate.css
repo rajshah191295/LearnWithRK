@@ -1,0 +1,177 @@
+/* Physical AI track — intermediate lessons (intermediate.js). Every class and id is prefixed ph2-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+.ph2-right { text-align: right; }
+.ph2-center { text-align: center; }
+.ph2-note {
+  box-sizing: border-box; padding: 7px 12px; border-radius: 8px;
+  font: 500 12.5px/1.4 var(--sans); color: var(--text);
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}
+.ph2-note b { color: var(--c, var(--text)); }
+
+/* shared lines drawn in the stage svg */
+.wire.ph2-ln { stroke: var(--c, var(--accent)); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.wire.ph2-ln.ph2-thin { stroke-width: 2; }
+.wire.ph2-ln.drawn.dim { opacity: .3; }
+.wire.ph2-ln.ph2-bad { stroke: var(--red); opacity: .75; }
+.wire.ph2-axis { stroke: var(--line-strong); stroke-width: 1.5; }
+
+/* ---------- path planning: occupancy grid ---------- */
+.ph2-grid {
+  display: grid; grid-template-columns: repeat(18, 22px); grid-auto-rows: 22px;
+  border-radius: 6px; overflow: hidden; outline: 1.5px solid var(--line-strong);
+}
+.ph2-c {
+  display: block; box-sizing: border-box; position: relative;
+  background: var(--card); border: .5px solid var(--line);
+  transition: background-color var(--t);
+}
+.ph2-c.ph2-occ { background: color-mix(in srgb, var(--gray) 78%, var(--card)); border-color: color-mix(in srgb, var(--gray) 78%, var(--card)); }
+.ph2-c.ph2-inf {
+  background: repeating-linear-gradient(45deg,
+    color-mix(in srgb, var(--amber) 38%, var(--card)) 0 3px,
+    color-mix(in srgb, var(--amber) 12%, var(--card)) 3px 6px);
+}
+.ph2-c.ph2-exp { background: color-mix(in srgb, var(--blue) 26%, var(--card)); }
+.ph2-c.ph2-pth { background: color-mix(in srgb, var(--green) 42%, var(--card)); }
+.ph2-c.ph2-cart { background: var(--red); border-color: var(--red); }
+.ph2-c.ph2-cart::after {
+  content: "✕"; position: absolute; inset: 0; display: grid; place-items: center;
+  font: 700 13px/1 var(--sans); color: var(--badge-ink);
+}
+.ph2-goal {
+  display: grid; place-items: center; box-sizing: border-box; border-radius: 50%;
+  font: 700 12px/1 var(--mono); color: var(--badge-ink); background: var(--c, var(--green));
+  box-shadow: 0 0 0 3px var(--card);
+}
+.ph2-bot {
+  box-sizing: border-box; border-radius: 50%;
+  border: 2.5px solid var(--c, var(--blue));
+  background: color-mix(in srgb, var(--c, var(--blue)) 26%, transparent);
+  box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .5);
+}
+.ph2-bdir {
+  position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px;
+  border-radius: 50%; background: var(--c, var(--blue));
+}
+.ph2-ghost {
+  box-sizing: border-box; border-radius: 50%;
+  border: 2.5px dashed var(--c, var(--red));
+  background: color-mix(in srgb, var(--c, var(--red)) 14%, transparent);
+}
+
+/* ---------- PID: chart + drone ---------- */
+.wire.ph2-target { stroke: var(--green); stroke-width: 1.6; opacity: 0; }
+.wire.ph2-target.drawn { opacity: .9; }
+.wire.ph2-curve { stroke-width: 2.6; }
+.ph2-tick { font: 600 11.5px/16px var(--mono); color: var(--muted); white-space: nowrap; }
+.ph2-tl { font: 700 11.5px/1 var(--mono); color: var(--green); white-space: nowrap; }
+.ph2-lg { justify-content: center; font-size: 12px; padding: 5px 6px; box-sizing: border-box; }
+.ph2-gnd { border-radius: 2px; background: var(--line-strong); }
+.ph2-drone svg { display: block; overflow: visible; }
+.ph2-rot { fill: var(--c, var(--gray)); }
+.ph2-arm { fill: var(--muted); }
+.ph2-body { fill: var(--c, var(--gray)); }
+.ph2-rope { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+.ph2-box { fill: color-mix(in srgb, var(--amber) 55%, var(--card)); stroke: var(--amber); stroke-width: 1.5; }
+.ph2-tr {
+  display: grid; grid-template-columns: 66px 1fr 1fr 1fr; align-items: center; gap: 4px;
+  margin-top: 5px; padding: 6px 7px; border-radius: 7px;
+  font: 500 12px/1.2 var(--mono); color: var(--text); white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, transparent);
+}
+.ph2-tr span:not(:first-child) { text-align: right; }
+.ph2-tr b { color: var(--c, var(--text)); }
+.ph2-tr.ph2-th { background: none; color: var(--muted); font-size: 11px; padding-top: 0; padding-bottom: 0; }
+.ph2-tn { margin-top: 8px; font: 500 11px/1.3 var(--sans); color: var(--muted); }
+
+/* ---------- sim-to-real: world settings ---------- */
+.ph2-pr { display: flex; align-items: center; gap: 10px; margin-top: 9px; }
+.ph2-pn { flex: none; width: 96px; font: 600 12.5px/1 var(--sans); color: var(--text); white-space: nowrap; }
+.ph2-trk { flex: 1; position: relative; height: 18px; margin-right: 8px; }
+.ph2-trk::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 4px; border-radius: 2px; background: var(--line-strong);
+}
+.ph2-band {
+  position: absolute; top: 2px; height: 14px; box-sizing: border-box; border-radius: 7px;
+  border: 1.5px solid var(--green); background: color-mix(in srgb, var(--green) 26%, transparent);
+  opacity: 0; transition: opacity var(--t);
+}
+.ph2-band.ph2-on { opacity: 1; }
+.ph2-sd, .ph2-rm, .ph2-xs { position: absolute; display: block; box-sizing: border-box; }
+.ph2-sd {
+  top: 2px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%;
+  background: var(--blue); border: 2px solid var(--card); z-index: 2;
+}
+.ph2-rm {
+  top: 3px; width: 12px; height: 12px; margin-left: -6px; transform: rotate(45deg); border-radius: 2px;
+  background: var(--amber); border: 1.5px solid var(--card); z-index: 3;
+  opacity: 0; transition: opacity var(--t), box-shadow var(--t);
+}
+.ph2-rm.ph2-on { opacity: 1; }
+.ph2-rm.ph2-in { box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 55%, transparent); }
+.ph2-xs {
+  top: 0; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%;
+  border: 2.5px solid var(--green); background: transparent; z-index: 4;
+  opacity: 0; transition: left calc(.5s / var(--spd)) ease, opacity var(--t);
+}
+.ph2-xs.ph2-on { opacity: 1; }
+.ph2-pv { margin: 3px 0 0 106px; font: 500 11.5px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.ph2-pv b { color: var(--blue); font-weight: 700; }
+.ph2-pv b.ph2-rv { color: var(--amber); }
+.ph2-pv b.ph2-gv { color: var(--green); }
+.ph2-leg { display: flex; gap: 16px; margin-top: 12px; font: 500 11.5px/1 var(--sans); color: var(--muted); }
+.ph2-leg span { display: inline-flex; align-items: center; gap: 6px; }
+.ph2-leg .ph2-sd, .ph2-leg .ph2-rm, .ph2-leg .ph2-band { position: static; margin: 0; opacity: 1; }
+.ph2-leg .ph2-band { display: inline-block; width: 26px; height: 10px; }
+
+/* ---------- sim-to-real: success bars ---------- */
+.ph2-chart { display: flex; justify-content: space-around; gap: 12px; margin-top: 4px; }
+.ph2-grp { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.ph2-gb { display: flex; gap: 14px; align-items: flex-end; height: 160px; }
+.ph2-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%; }
+.ph2-col b { min-height: 14px; font: 700 12px/1 var(--mono); color: var(--c, var(--text)); white-space: nowrap; }
+.ph2-col small { font: 600 11.5px/1 var(--mono); color: var(--muted); }
+.ph2-cbar { width: 48px; height: 118px; display: flex; align-items: flex-end; border-radius: 6px 6px 0 0; background: var(--surface-2); }
+.ph2-cbar i {
+  display: block; width: 100%; height: 0; border-radius: 6px 6px 0 0; background: var(--c, var(--blue));
+  transition: height calc(.8s / var(--spd)) ease;
+}
+.ph2-gl { font: 600 12px/1 var(--sans); color: var(--text); white-space: nowrap; }
+.ph2-gap {
+  font: 700 11.5px/1 var(--mono); padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+  color: var(--c); background: color-mix(in srgb, var(--c) 14%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--c) 55%, transparent);
+  transition: opacity var(--t);
+}
+
+/* ---------- sim-to-real: bottom strips ---------- */
+.ph2-srow { display: flex; align-items: center; gap: 10px; font: 600 12.5px/1 var(--mono); color: var(--text); }
+.ph2-srow + .ph2-srow { margin-top: 8px; }
+.ph2-sl { flex: none; width: 190px; white-space: nowrap; }
+.ph2-sb { flex: 1; height: 11px; border-radius: 6px; background: var(--surface-2); overflow: hidden; display: flex; }
+.ph2-sb i { display: block; height: 100%; min-width: 4px; border-radius: 6px; background: var(--c, var(--accent)); }
+.ph2-srow > b { flex: none; width: 86px; text-align: right; white-space: nowrap; }
+.ph2-fl { font: 600 12px/1.2 var(--sans); color: var(--muted); margin-bottom: 7px; }
+.ph2-stack { display: flex; height: 30px; border-radius: 7px; overflow: hidden; }
+.ph2-stack i {
+  display: flex; align-items: center; gap: 5px; box-sizing: border-box; padding: 0 8px; font-style: normal;
+  font: 500 12px/1 var(--sans); color: var(--text); white-space: nowrap; overflow: hidden;
+  background: color-mix(in srgb, var(--c) 22%, var(--card));
+  border-left: 3px solid var(--c);
+}
+.ph2-stack i b { font: 700 13px/1 var(--mono); color: var(--c); }
+.ph2-ept { font: 500 12.5px/1.3 var(--mono); color: var(--text); white-space: nowrap; }
+.ph2-ept b { color: var(--green); }
+.ph2-steps { display: flex; gap: 10px; }
+.ph2-steps span {
+  flex: 1; display: inline-flex; align-items: center; gap: 7px; box-sizing: border-box; padding: 6px 8px; border-radius: 8px;
+  font: 500 12px/1.15 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--purple) 10%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--purple) 45%, transparent);
+}
+.ph2-steps span b {
+  flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+  font: 700 11.5px/1 var(--mono); color: var(--badge-ink); background: var(--purple);
+}

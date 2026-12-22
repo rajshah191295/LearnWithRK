@@ -1,0 +1,76 @@
+/* Transformers & LLMs track — advanced lessons B (advanced-b.js): RLHF & DPO, Quantization, Speculative Decoding.
+ * Every class is prefixed ab-. Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+/* ---------- answer / message strips (RLHF) ---------- */
+.ab-ans {
+  display: flex; align-items: center; gap: 10px; box-sizing: border-box; padding: 0 12px; border-radius: 10px;
+  color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  border-left: 5px solid var(--c, var(--gray));
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.ab-ans > b { flex: none; width: 82px; font: 700 12px/1.2 var(--mono); color: var(--c, var(--gray)); white-space: nowrap; }
+.ab-ans > span { font: 500 13.5px/1.3 var(--sans); }
+
+/* ---------- pipeline stages / model boxes ---------- */
+.ab-stg {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  box-sizing: border-box; border-radius: 10px; text-align: center; color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.ab-stg > b { font: 700 13px/1.1 var(--mono); color: var(--c, var(--gray)); white-space: nowrap; }
+.ab-stg > small { font: 500 11.5px/1.1 var(--sans); color: var(--muted); white-space: nowrap; }
+.ab-stg.ab-skip { opacity: .35; }
+.ab-stg.ab-skip > b { text-decoration: line-through; }
+
+/* ---------- DPO table ---------- */
+.ab-dr {
+  display: grid; grid-template-columns: 40px 66px 74px 1fr 40px; gap: 6px; align-items: center;
+  font: 500 12.5px/1 var(--mono); color: var(--text); padding: 6px 8px; border-radius: 7px; margin-top: 4px;
+  background: color-mix(in srgb, var(--c, var(--purple)) 9%, transparent);
+  transition: opacity var(--t), transform var(--t);
+}
+.ab-dr > b { font-weight: 600; text-align: right; }
+.ab-dr.ab-dh { font: 600 11px/1 var(--mono); color: var(--muted); background: none; padding-top: 2px; padding-bottom: 2px; }
+.ab-dr.ab-dh > span:nth-child(2), .ab-dr.ab-dh > span:nth-child(3), .ab-dr.ab-dh > span:nth-child(5) { text-align: right; }
+.ab-gn { color: var(--green); }
+.ab-rd { color: var(--red); }
+.ab-mb { display: flex; align-items: center; gap: 6px; }
+.ab-mb > b { flex: none; width: 34px; text-align: right; font-weight: 600; }
+.ab-note { font: 500 11px/1.3 var(--mono); color: var(--muted); margin-top: 8px; white-space: nowrap; }
+
+/* ---------- bars ---------- */
+.ab-bar { flex: 1; display: block; height: 11px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+.ab-bar i { display: block; height: 100%; width: 0; min-width: 3px; border-radius: 6px; background: var(--c, var(--accent)); transition: width calc(.8s / var(--spd)) ease; }
+.ab-mrow {
+  display: flex; align-items: center; gap: 10px; font: 600 12.5px/1 var(--mono); color: var(--text);
+  padding: 7px 8px; border-radius: 7px; margin-top: 5px;
+  background: color-mix(in srgb, var(--c, var(--blue)) 10%, transparent);
+  transition: opacity var(--t), transform var(--t), box-shadow var(--t);
+}
+.ab-mrow > span:first-child { flex: none; width: 116px; white-space: nowrap; }
+.ab-mrow > b { flex: none; min-width: 52px; text-align: right; white-space: nowrap; }
+.ab-mrow.ab-hi { box-shadow: 0 0 0 2px var(--c, var(--blue)); }
+
+/* ---------- quantization cells ---------- */
+.ab-rl {
+  display: flex; align-items: center; box-sizing: border-box; padding-left: 4px;
+  font: 700 12.5px/1.1 var(--mono); color: var(--c, var(--muted)); white-space: nowrap;
+}
+.ab-cell {
+  display: grid; place-items: center; box-sizing: border-box; border-radius: 8px;
+  font: 600 13px/1 var(--mono); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, var(--card));
+}
+
+/* ---------- tokens (speculative decoding) ---------- */
+.ab-tok {
+  display: grid; place-items: center; box-sizing: border-box; border-radius: 8px;
+  font: 600 12.5px/1 var(--mono); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.ab-tok.ab-empty { border-style: dashed; background: transparent; }
+.ab-ct .field { font-size: 12.5px; }

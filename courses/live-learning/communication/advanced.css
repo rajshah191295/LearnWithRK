@@ -1,0 +1,130 @@
+/* Communication & Influence track — Advanced lessons (advanced.js). Every class and id is prefixed cm3-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* ---------- people: simple SVG figure + name ---------- */
+.cm3-fig { text-align: center; z-index: 3; }
+.cm3-svg { display: block; width: 64px; height: 64px; overflow: visible; }
+.cm3-svg .cm3-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.cm3-svg .cm3-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.cm3-svg .cm3-eye { fill: var(--text); }
+.cm3-svg .cm3-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.cm3-fig:not(.cm3-hap):not(.cm3-sad) .cm3-mo-ok,
+.cm3-fig.cm3-hap .cm3-mo-hap,
+.cm3-fig.cm3-sad .cm3-mo-sad { opacity: 1; }
+.cm3-fig b, .cm3-fig small { display: block; width: 170px; margin-left: -53px; text-align: center; white-space: nowrap; }
+.cm3-fig b { font: 700 13px/1.2 var(--sans); color: var(--text); margin-top: 3px; }
+.cm3-fig small { font: 500 12px/1.2 var(--mono); color: var(--muted); }
+
+/* ---------- speech + thought bubbles ---------- */
+.cm3-bub {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 12px; z-index: 4;
+  font: 500 14px/1.38 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .5);
+  transition: background-color var(--t), border-color var(--t);
+}
+.cm3-bub small { display: block; font: 600 11.5px/1.3 var(--mono); color: var(--c, var(--muted)); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 3px; }
+.cm3-bub b { color: var(--c, var(--text)); }
+.cm3-bub.cm3-bl::after, .cm3-bub.cm3-br::after {
+  content: ''; position: absolute; width: 11px; height: 11px; transform: rotate(45deg); bottom: -7.5px;
+  background: inherit; border: 0 solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  border-right-width: 2px; border-bottom-width: 2px;
+}
+.cm3-bub.cm3-bl::after { left: 24px; }
+.cm3-bub.cm3-br::after { right: 24px; }
+.cm3-bub.cm3-think { border-style: dashed; border-radius: 18px; font-style: italic; }
+.cm3-bub.cm3-think small { font-style: normal; }
+
+.cm3-tag {
+  box-sizing: border-box; text-align: center; font: 600 12.5px/1.25 var(--mono); padding: 6px 10px; border-radius: 999px; z-index: 4;
+  color: var(--text); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card));
+}
+.cm3-li { font: 500 13px/1.35 var(--sans); padding: 6px 9px; margin-top: 5px; border-radius: 8px; color: var(--text); background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); }
+.cm3-li b { color: var(--c, var(--text)); }
+.cm3-li em { font-style: normal; color: var(--muted); }
+.cm3-li.cm3-no { background: color-mix(in srgb, var(--red) 13%, transparent); }
+.cm3-li.cm3-yes { background: color-mix(in srgb, var(--green) 20%, transparent); font-weight: 600; }
+.cm3-p { font: 500 13px/1.45 var(--sans); color: var(--text); }
+
+/* situation strip + step flow at the top */
+.cm3-sit {
+  box-sizing: border-box; padding: 9px 14px; border-radius: 10px; font: 500 13.5px/1.6 var(--sans); color: var(--text); white-space: nowrap;
+  background: var(--surface-2); border: 1.5px solid var(--line);
+}
+.cm3-sit > b { color: var(--accent); }
+.cm3-sit .chip { padding: 3px 8px; font-size: 12px; }
+.cm3-tot { font: 700 13px/1 var(--mono); color: var(--text); }
+.cm3-flow { display: flex; align-items: center; gap: 6px; }
+.cm3-flow > i { font-style: normal; color: var(--muted); font: 600 14px/1 var(--mono); }
+.cm3-flow span {
+  flex: 1 1 auto; text-align: center; padding: 8px 10px; border-radius: 999px; font: 600 12.5px/1 var(--mono); white-space: nowrap;
+  color: var(--muted); border: 1.5px solid var(--line); background: var(--card);
+  transition: background-color var(--t), color var(--t), border-color var(--t), box-shadow var(--t);
+}
+.cm3-flow span b { color: inherit; margin-right: 2px; }
+.cm3-flow span.cm3-done { color: var(--text); border-color: color-mix(in srgb, var(--green) 60%, transparent); background: color-mix(in srgb, var(--green) 16%, var(--card)); }
+.cm3-flow span.cm3-on { color: var(--text); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--card)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.cm3-flow .cm3-back { font-size: 18px; color: var(--accent); }
+
+/* ---------- 1. difficult conversations: the iceberg of three conversations ---------- */
+.cm3-ice { box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; }
+.cm3-icecap { font: 600 11px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; text-align: center; }
+.cm3-water {
+  position: relative; height: 18px; border-top: 2px dashed color-mix(in srgb, var(--blue) 65%, transparent);
+  margin: 6px -14px 0; text-align: center;
+}
+.cm3-water span { position: relative; top: 2px; font: 600 11px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.cm3-layer {
+  box-sizing: border-box; padding: 10px 10px; border-radius: 12px; text-align: center;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  transition: opacity var(--t), box-shadow var(--t), background-color var(--t);
+}
+.cm3-layer.cm3-under { background: color-mix(in srgb, var(--c, var(--gray)) 10%, color-mix(in srgb, var(--blue) 8%, var(--card))); }
+.cm3-layer b { display: block; font: 700 14.5px/1.2 var(--sans); color: var(--c, var(--text)); }
+.cm3-layer small { display: block; font: 500 12px/1.3 var(--sans); color: var(--muted); margin-top: 2px; }
+.cm3-layer.cm3-on { border-color: var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 24%, var(--card)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--gray)) 25%, transparent); }
+.cm3-layer.cm3-dim { opacity: .38; }
+
+/* ---------- 2. influence: stakeholder map ---------- */
+.cm3-axis { fill: none; stroke: var(--muted); stroke-width: 2; }
+.cm3-mid { fill: none; stroke: var(--line-strong); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.wire.cm3-wire { stroke: var(--green); stroke-width: 2.6; }
+.cm3-map { z-index: 0; }
+.cm3-ax { position: absolute; font: 600 11.5px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.cm3-axy { left: 48px; top: 30px; }
+.cm3-axx { right: 14px; bottom: 22px; }
+.cm3-qlab { font: 600 12px/1 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; opacity: .9; }
+.cm3-dot {
+  box-sizing: border-box; border-radius: 50%; display: grid; place-items: center; z-index: 3;
+  border: 2px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 22%, var(--card));
+  transition: background-color var(--t), border-color var(--t), box-shadow var(--t);
+}
+.cm3-dot b { font: 800 14px/1 var(--mono); color: var(--c, var(--text)); }
+.cm3-dot small {
+  position: absolute; top: 31px; left: 50%; transform: translateX(-50%); white-space: nowrap;
+  font: 600 11.5px/1 var(--mono); color: var(--text); padding: 2px 5px; border-radius: 5px; background: color-mix(in srgb, var(--card) 85%, transparent);
+}
+.cm3-dot.cm3-sponsor { box-shadow: 0 0 0 4px color-mix(in srgb, var(--amber) 55%, transparent); }
+.cm3-dot.cm3-sponsor::after { content: '★'; position: absolute; top: -13px; right: -10px; font: 700 14px/1 var(--sans); color: var(--amber); }
+.cm3-tbl { display: grid; grid-template-columns: 1fr 70px 60px; gap: 4px 8px; font: 500 13px/1.3 var(--mono); color: var(--text); }
+.cm3-tbl i { font-style: normal; color: var(--muted); font-size: 11.5px; text-align: right; }
+.cm3-tbl b { text-align: right; font-weight: 700; }
+.cm3-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+.cm3-chips .chip { padding: 5px 9px; font-size: 12px; }
+.cm3-cur { font: 600 11px/1 var(--mono); font-style: normal; padding: 2px 6px; border-radius: 999px; margin-right: 3px; color: var(--text); background: color-mix(in srgb, var(--amber) 22%, var(--card)); }
+.cm3-count { margin-top: 8px; font: 500 13px/1 var(--mono); color: var(--muted); text-align: right; }
+.cm3-count b { font-size: 16px; color: var(--green); }
+.cm3-q-purple { color: var(--purple) !important; } .cm3-q-blue { color: var(--blue) !important; }
+.cm3-q-green { color: var(--green) !important; } .cm3-q-gray { color: var(--muted) !important; }
+
+/* ---------- 3. handling objections ---------- */
+.cm3-sub { font: 600 11px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 9px 0 2px; }
+.cm3-sub:first-of-type { margin-top: 2px; }
+.cm3-diff { background: color-mix(in srgb, var(--amber) 18%, transparent) !important; }
+.cm3-diff b { color: var(--text); }
+.cm3-q { font: 600 13.5px/1.4 var(--sans); color: var(--text); font-style: italic; padding: 8px 10px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 12%, transparent); margin-bottom: 8px; }
+.cm3-axg { transition: opacity var(--t); }
+.stage .cm3-axg.hidden { opacity: 0; transform: none; }

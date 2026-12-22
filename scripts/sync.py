@@ -1,7 +1,10 @@
 """Copy the three source sites into courses/ again, then rebuild the site.
 
-    python scripts/sync.py            copy all three sources, then run build.py
+    python scripts/sync.py            copy AWS + JLPT sources, then run build.py
+                                      (Live Learning is now edited here, in LearnWithRK, and is
+                                       only copied from its old folder with --only live-learning)
     python scripts/sync.py --no-build copy only
+    python scripts/sync.py --only japanese-jlpt   copy one course (any of the three names)
 
 - courses/live-learning/      <- C:\\RajLocalWork\\Live Learning   (whole folder)
 - courses/aws-ai-strategist/  <- C:\\RajLocalWork\\AIB             (git-tracked files)
@@ -124,14 +127,7 @@ def jp_remove_login(jp):
     print(f"  removed the sign-in gate from {pages} JLPT pages")
 
 
-def main():
-    dst = reset("live-learning")
-    shutil.copytree(SRC_LIVE, dst, dirs_exist_ok=True)
-
-    dst = reset("aws-ai-strategist")
-    copy_list(SRC_AIB, [f for f in git_files(SRC_AIB) if f not in (".nojekyll", "README.md")], dst)
-    aib_split_app(dst)
-
+def sync_jp():
     dst = reset("japanese-jlpt")
     files = [f for f in git_files(SRC_JP, include_untracked=True)
              if not f.startswith(JP_SKIP_PREFIXES)
@@ -140,7 +136,27 @@ def main():
     copy_list(SRC_JP, files, dst)
     jp_remove_login(dst)
 
-    for name in ("live-learning", "aws-ai-strategist", "japanese-jlpt"):
+
+def main():
+    names = ("live-learning", "aws-ai-strategist", "japanese-jlpt")
+    only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None
+    if only and only not in names:
+        sys.exit(f"--only must be one of: {', '.join(names)}")
+    wanted = (only,) if only else ("aws-ai-strategist", "japanese-jlpt")
+
+    if "live-learning" in wanted:
+        dst = reset("live-learning")
+        shutil.copytree(SRC_LIVE, dst, dirs_exist_ok=True)
+
+    if "aws-ai-strategist" in wanted:
+        dst = reset("aws-ai-strategist")
+        copy_list(SRC_AIB, [f for f in git_files(SRC_AIB) if f not in (".nojekyll", "README.md")], dst)
+        aib_split_app(dst)
+
+    if "japanese-jlpt" in wanted:
+        sync_jp()
+
+    for name in wanted:
         count = sum(len(fs) for _, _, fs in os.walk(os.path.join(COURSES, name)))
         print(f"  {name:18} {count} files")
 

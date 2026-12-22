@@ -26,16 +26,20 @@
   if (cfg.course) root.setAttribute('data-rk-course', cfg.course);
 
   var theme = get(THEME_KEY);
+  var darkMQ = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+  // With no saved choice the page follows the device (light / dark); a choice is saved and wins.
   function applyTheme(t) {
-    if (t === 'dark' || t === 'light') root.setAttribute('data-theme', t);
-    else root.removeAttribute('data-theme');
-    SITE_THEME_KEYS.forEach(function (k) { set(k, t === 'dark' || t === 'light' ? t : null); });
+    var chosen = t === 'dark' || t === 'light';
+    root.setAttribute('data-theme', chosen ? t : (darkMQ && darkMQ.matches ? 'dark' : 'light'));
+    SITE_THEME_KEYS.forEach(function (k) { set(k, chosen ? t : null); });
   }
   applyTheme(theme);
+  if (darkMQ && darkMQ.addEventListener) darkMQ.addEventListener('change', function () { if (!get(THEME_KEY)) applyTheme(null); });
 
   var SHELL = {
     ja: {
-      home: 'ホーム', live: 'ライブラーニング', aws: 'AWS AI ストラテジスト', jlpt: '日本語 JLPT',
+      home: 'ホーム', live: 'ライブラーニング', aws: 'AWS AI ストラテジスト', jlpt: '日本語 JLPT', about: 'RKについて',
+      sub: 'RKと学ぶ', 'foot-about': 'RKについて',
       language: '言語', free: '無料で利用できます · 学習の進捗はお使いのブラウザに保存されます',
       'aria-theme': 'ライト / ダーク表示の切り替え', 'aria-menu': 'メニュー', 'aria-courses': 'コース'
     }
@@ -76,9 +80,7 @@
     },
     setLang: function (l) { set(LANG_KEY, l === 'ja' ? 'ja' : null); location.reload(); },
     toggleTheme: function () {
-      var cur = root.getAttribute('data-theme') ||
-        (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      theme = cur === 'dark' ? 'light' : 'dark';
+      theme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       set(THEME_KEY, theme);
       applyTheme(theme);
     }
@@ -97,7 +99,7 @@
       var w = words[tx[i].getAttribute('data-rk')];
       if (w) tx[i].textContent = w;
     }
-    var course = cfg.course === 'site' ? 'home' : cfg.course;
+    var course = cfg.course === 'site' ? (cfg.page === 'about' ? 'about' : 'home') : cfg.course;
     var links = bar.querySelectorAll('.rk-nav a');
     for (var k = 0; k < links.length; k++) {
       if (links[k].getAttribute('data-sec') === course) links[k].setAttribute('aria-current', 'page');
@@ -123,5 +125,19 @@
     }
   }
 
+  /* Remember the last page visited in each course (for "Continue where you left off" on Home). */
+  function remember() {
+    if (!cfg.course || cfg.course === 'site') return;
+    try {
+      var base = new URL(cfg.root || './', location.href).href;
+      var here = location.href.split('?')[0];
+      if (here.indexOf(base) !== 0) return;
+      var all = JSON.parse(get('rk-last') || '{}');
+      all[cfg.course] = { path: here.slice(base.length), title: document.title, at: Date.now() };
+      set('rk-last', JSON.stringify(all));
+    } catch (e) { /* ignore */ }
+  }
   document.addEventListener('DOMContentLoaded', RK.tr);
+  window.addEventListener('load', remember);
+  window.addEventListener('hashchange', function () { setTimeout(remember, 0); });
 })();

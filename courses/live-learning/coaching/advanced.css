@@ -1,0 +1,161 @@
+/* Coaching & Mentoring track — Advanced lessons (advanced.js). Every class and id is prefixed co3-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* ---------- people ---------- */
+.co3-fig { text-align: center; z-index: 3; }
+.co3-svg { display: block; width: 64px; height: 64px; overflow: visible; }
+.co3-svg .co3-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.co3-svg .co3-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.co3-svg .co3-eye { fill: var(--text); }
+.co3-svg .co3-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.co3-svg .co3-tie { fill: var(--card); stroke: var(--c, var(--gray)); stroke-width: 1.4; opacity: 0; }
+.co3-fig.co3-mgr .co3-tie { opacity: 1; }
+.co3-fig:not(.co3-hap):not(.co3-sad) .co3-mo-ok,
+.co3-fig.co3-hap .co3-mo-hap,
+.co3-fig.co3-sad .co3-mo-sad { opacity: 1; }
+.co3-fig b, .co3-fig small { display: block; width: 170px; margin-left: -53px; text-align: center; white-space: nowrap; }
+.co3-fig b { font: 700 13px/1.2 var(--sans); color: var(--text); margin-top: 3px; }
+.co3-fig small { font: 500 12px/1.2 var(--mono); color: var(--muted); }
+
+/* ---------- speech bubble: item is anchored at its bottom edge, the inner box grows upwards ---------- */
+.co3-bub { z-index: 4; }
+.co3-bi {
+  position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: 8px 12px; border-radius: 12px;
+  font: 500 14px/1.35 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .5);
+}
+.co3-bi i { color: var(--muted); }
+.co3-bi::after {
+  content: ''; position: absolute; width: 11px; height: 11px; transform: rotate(45deg);
+  bottom: -7.5px; left: var(--tl, 24px); background: inherit;
+  border: 0 solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent); border-right-width: 2px; border-bottom-width: 2px;
+}
+
+/* ---------- shared ---------- */
+.co3-strip {
+  box-sizing: border-box; text-align: center; padding: 10px 14px; border-radius: 12px;
+  font: 700 16px/1.3 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--purple)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--purple)) 10%, var(--card));
+}
+.co3-side .hd { white-space: nowrap; }
+.co3-li { font: 500 13px/1.35 var(--sans); padding: 6px 9px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); }
+.co3-li b { color: var(--c, var(--text)); }
+.co3-li.co3-no { background: color-mix(in srgb, var(--red) 13%, transparent); }
+.co3-li.co3-yes { background: color-mix(in srgb, var(--green) 18%, transparent); font-weight: 600; }
+.co3-p { font: 500 12.5px/1.4 var(--sans); color: var(--muted); margin-top: 8px; white-space: normal; }
+.co3-cap { font: 600 11.5px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; }
+.co3-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.co3-row .chip b { font-weight: 700; color: var(--c, var(--text)); }
+.co3-num { float: right; font: 700 13px/1.35 var(--mono); color: var(--text); }
+
+/* two columns (two sides / two meetings) */
+.co3-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.co3-two > div {
+  display: flex; flex-direction: column; gap: 5px; padding: 8px 9px; border-radius: 10px;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.co3-two b { font: 700 13px/1.2 var(--sans); color: var(--c, var(--text)); }
+.co3-two span { font: 500 12.5px/1.3 var(--sans); color: var(--text); }
+
+/* ---------- 1. readiness ruler ---------- */
+.co3-ruler { display: grid; grid-template-columns: repeat(11, 1fr); gap: 3px; margin-top: 6px; }
+.co3-ruler i {
+  font: 700 12.5px/24px var(--mono); font-style: normal; text-align: center; border-radius: 6px; color: var(--muted);
+  border: 1.5px solid var(--line); background: var(--card);
+}
+.co3-ruler i.co3-on { color: var(--text); border-color: var(--blue); background: color-mix(in srgb, var(--blue) 30%, var(--card)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 25%, transparent); }
+.co3-ruler i.co3-ghost { border-style: dashed; border-color: var(--amber); color: var(--text); }
+.co3-ruler i.co3-next { border-style: dashed; border-color: var(--green); color: var(--text); }
+.co3-rl { display: flex; justify-content: space-between; font: 500 11px/1 var(--mono); color: var(--muted); margin: 5px 0 4px; }
+
+/* ---------- 2. mentoring programme ---------- */
+.co3-mx { display: grid; grid-template-columns: 140px repeat(3, 1fr); gap: 6px; }
+.co3-mh, .co3-mr { display: flex; flex-direction: column; justify-content: center; gap: 2px; }
+.co3-mh { text-align: center; padding-bottom: 2px; }
+.co3-mh b, .co3-mr b { font: 700 13.5px/1.2 var(--sans); color: var(--text); }
+.co3-mh small, .co3-mr small { font: 500 11px/1.2 var(--mono); color: var(--muted); }
+.co3-mh b { color: var(--blue); }
+.co3-mr b { color: var(--amber); }
+.co3-cell {
+  position: relative; height: 54px; display: grid; place-items: center; border-radius: 10px;
+  font: 800 22px/1 var(--mono); color: var(--text);
+  border: 2px solid var(--line); background: var(--card);
+  transition: opacity var(--t), background-color var(--t), border-color var(--t), box-shadow var(--t);
+}
+.co3-cell.co3-dim { opacity: .35; }
+.co3-cell.co3-pick { border-color: var(--green); background: color-mix(in srgb, var(--green) 22%, var(--card)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 25%, transparent); }
+.co3-cell.co3-blk { opacity: 1; border-color: var(--red); background: color-mix(in srgb, var(--red) 14%, var(--card)); box-shadow: none; color: var(--muted); }
+.co3-cell.co3-blk::after { content: '✗ same line'; position: absolute; bottom: 3px; font: 700 10px/1 var(--mono); color: var(--red); }
+.co3-tot {
+  box-sizing: border-box; text-align: center; padding: 8px 12px; border-radius: 999px;
+  font: 600 14px/1 var(--mono); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+}
+.co3-tot b { font-size: 18px; margin-left: 6px; }
+.co3-docx {
+  box-sizing: border-box; padding: 14px 16px; border-radius: 6px;
+  background: var(--card); border: 1.5px solid var(--line-strong); box-shadow: 0 12px 26px -16px rgba(15, 20, 40, .55);
+}
+.co3-doch { font: 700 15px/1.3 var(--sans); color: var(--text); text-align: center; padding-bottom: 8px; margin-bottom: 4px; border-bottom: 1.5px solid var(--line); }
+.co3-docx .co3-li { font-size: 13.5px; padding: 8px 10px; }
+.co3-tl { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 18px; }
+.co3-tl::before { content: ''; position: absolute; left: 6%; right: 6%; top: 10px; height: 3px; border-radius: 2px; background: var(--line-strong); }
+.co3-tlm { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.co3-tlm i { display: block; width: 22px; height: 22px; border-radius: 50%; background: var(--c, var(--gray)); border: 3px solid var(--card); box-sizing: border-box; }
+.co3-tlm b { font: 700 12.5px/1 var(--mono); color: var(--text); }
+.co3-tlm small { font: 500 11px/1.25 var(--sans); color: var(--muted); }
+.co3-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.co3-stats > div {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 8px; border-radius: 12px; text-align: center;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.co3-stats b { font: 800 28px/1 var(--mono); color: var(--c, var(--text)); }
+.co3-stats span { font: 500 12.5px/1.25 var(--sans); color: var(--text); }
+
+/* ---------- 3. career conversations ---------- */
+.co3-venn { position: relative; width: 300px; height: 202px; margin: 0 auto; }
+.co3-venn svg { display: block; width: 300px; height: 200px; }
+.co3-vc { fill: color-mix(in srgb, var(--c, var(--gray)) 18%, transparent); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.co3-vl { position: absolute; font: 600 11.5px/1 var(--mono); color: var(--muted); }
+.co3-vs {
+  position: absolute; left: 50%; top: 90px; transform: translate(-50%, -50%); white-space: nowrap;
+  font: 700 12px/1 var(--sans); color: var(--text); padding: 4px 8px; border-radius: 999px;
+  background: var(--card); border: 1.5px solid var(--accent);
+}
+.co3-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.co3-opt {
+  position: relative; display: flex; flex-direction: column; gap: 3px; padding: 10px; border-radius: 10px; opacity: .55;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 6%, var(--card));
+}
+.co3-opt.co3-on { opacity: 1; border-style: solid; border-width: 2px; background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); }
+.co3-opt b { font: 700 14px/1.1 var(--sans); color: var(--c, var(--text)); }
+.co3-opt span { font: 500 12px/1.25 var(--sans); color: var(--text); }
+.co3-opt em { position: absolute; top: 8px; right: 8px; font: 700 10.5px/1 var(--mono); font-style: normal; color: var(--text); padding: 3px 6px; border-radius: 999px; background: color-mix(in srgb, var(--c, var(--gray)) 30%, var(--card)); }
+.co3-gap { display: grid; grid-template-columns: 1fr 104px 26px; align-items: center; gap: 8px; padding: 6px 8px; margin-top: 4px; border-radius: 8px; }
+.co3-gap.co3-on { background: color-mix(in srgb, var(--blue) 12%, transparent); }
+.co3-gap span { font: 500 12.5px/1.25 var(--sans); color: var(--text); }
+.co3-gap > b { font: 700 13px/1 var(--mono); color: var(--text); text-align: right; }
+.co3-gb { display: flex; gap: 3px; }
+.co3-gb i, .co3-key i { display: inline-block; width: 18px; height: 14px; border-radius: 3px; border: 1.5px solid var(--line); box-sizing: border-box; }
+.co3-gb i.co3-now, .co3-key i.co3-now { background: var(--blue); border-color: var(--blue); }
+.co3-gb i.co3-tgt, .co3-key i.co3-tgt { border: 1.5px dashed var(--blue); background: color-mix(in srgb, var(--blue) 15%, transparent); }
+.co3-key { font: 500 11px/1 var(--mono); color: var(--muted); margin-top: 8px; display: flex; align-items: center; gap: 5px; }
+.co3-key i { width: 14px; height: 11px; margin-left: 6px; }
+.co3-mix { display: flex; height: 26px; border-radius: 7px; overflow: hidden; margin: 4px 0 8px; }
+.co3-mix i { display: block; font: 700 12px/26px var(--mono); font-style: normal; text-align: center; color: var(--text); background: color-mix(in srgb, var(--c, var(--gray)) 40%, var(--card)); border-right: 2px solid var(--card); box-sizing: border-box; }
+.co3-act { display: flex; align-items: center; gap: 8px; font: 500 12.5px/1.3 var(--sans); color: var(--text); padding: 5px 8px; margin-top: 4px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 9%, transparent); }
+.co3-act i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--c, var(--gray)); }
+.co3-act small { margin-left: auto; font: 600 11px/1 var(--mono); color: var(--muted); }
+.co3-qs { display: flex; gap: 6px; }
+.co3-qs span {
+  flex: 1; text-align: center; padding: 9px 0; border-radius: 999px; font: 600 12px/1 var(--mono);
+  color: var(--text); border: 1.5px solid var(--line); background: var(--card);
+}
+.co3-qs span.co3-on { border-color: var(--purple); background: color-mix(in srgb, var(--purple) 18%, var(--card)); }

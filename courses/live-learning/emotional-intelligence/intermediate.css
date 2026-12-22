@@ -1,0 +1,96 @@
+/* Emotional Intelligence track — Intermediate stage visuals (intermediate.js). Every class is prefixed eq2-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* ---------- people: simple SVG figure + name ---------- */
+.eq2-fig { text-align: center; z-index: 3; }
+.eq2-svg { display: block; width: 64px; height: 64px; overflow: visible; }
+.eq2-svg .eq2-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.eq2-svg .eq2-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.eq2-svg .eq2-eye { fill: var(--text); }
+.eq2-svg .eq2-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.eq2-fig:not(.eq2-hap):not(.eq2-sad) .eq2-mo-ok,
+.eq2-fig.eq2-hap .eq2-mo-hap,
+.eq2-fig.eq2-sad .eq2-mo-sad { opacity: 1; }
+.eq2-fig b, .eq2-fig small { display: block; width: 140px; margin-left: -38px; text-align: center; white-space: nowrap; }
+.eq2-fig b { font: 700 13px/1.2 var(--sans); color: var(--text); margin-top: 3px; }
+.eq2-fig small { font: 500 12px/1.2 var(--mono); color: var(--muted); }
+.eq2-phone { font-size: 20px; line-height: 1; z-index: 4; }
+
+/* ---------- speech + thought bubbles ---------- */
+.eq2-bub {
+  box-sizing: border-box; padding: 7px 11px; border-radius: 12px; z-index: 4;
+  font: 500 13.5px/1.35 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .5);
+}
+.eq2-bub::after {
+  content: ''; position: absolute; width: 11px; height: 11px; transform: rotate(45deg);
+  background: inherit; border: 0 solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+}
+.eq2-bub.eq2-bl::after { bottom: -7.5px; left: 24px; border-right-width: 2px; border-bottom-width: 2px; }
+.eq2-bub.eq2-br::after { bottom: -7.5px; right: 24px; border-right-width: 2px; border-bottom-width: 2px; }
+.eq2-bub.eq2-th { border-style: dashed; border-radius: 22px; padding: 9px 14px; }
+.eq2-bub.eq2-th::after { display: none; }
+.eq2-btag { display: block; font: 700 11.5px/1.2 var(--mono); font-style: normal; color: var(--c, var(--muted)); margin-bottom: 3px; letter-spacing: .02em; }
+
+/* small status tag */
+.eq2-tag {
+  box-sizing: border-box; font: 700 12px/1 var(--mono); text-align: center; padding: 5px 9px; border-radius: 999px; white-space: nowrap; z-index: 4;
+  color: var(--badge-ink); background: var(--c, var(--gray)); box-shadow: 0 6px 14px -8px var(--c, var(--gray));
+  transition: left var(--t) ease, top var(--t) ease, opacity var(--t), transform var(--t);
+}
+
+/* ---------- card rows ---------- */
+.eq2-row {
+  display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 8px; padding: 6px 9px; margin-top: 5px; border-radius: 8px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent); white-space: nowrap;
+  transition: background-color var(--t), box-shadow var(--t), opacity var(--t), transform var(--t);
+}
+.eq2-row b { font: 700 12.5px/1.2 var(--mono); color: var(--c, var(--text)); }
+.eq2-row span { font: 500 13px/1.25 var(--sans); color: var(--text); overflow: hidden; text-overflow: ellipsis; }
+.eq2-row.eq2-col { display: block; white-space: normal; }
+.eq2-row.eq2-col b, .eq2-row.eq2-col span { display: block; }
+.eq2-row.eq2-col span { margin-top: 2px; color: var(--muted); }
+.eq2-row.eq2-on { background: color-mix(in srgb, var(--c, var(--gray)) 26%, var(--card)); box-shadow: inset 0 0 0 2px var(--c, var(--gray)); }
+.eq2-say {
+  display: flex; align-items: center; gap: 8px; padding: 6px 9px; margin-top: 5px; border-radius: 8px; white-space: nowrap;
+  font: 500 13px/1.2 var(--sans); color: var(--text); background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  transition: opacity var(--t), transform var(--t);
+}
+.eq2-say i { flex: none; display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%;
+  font: 800 12px/1 var(--mono); font-style: normal; color: var(--badge-ink); background: var(--c, var(--gray)); }
+.eq2-note { font: 500 12px/1.3 var(--sans); color: var(--muted); margin-top: 8px; }
+
+/* ---------- bars (energy, rapport, demands) ---------- */
+.eq2-bar { position: relative; height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.eq2-bar.big { height: 16px; border-radius: 8px; margin-top: 4px; }
+.eq2-bar span { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: inherit; background: var(--c, var(--accent)); transition: width calc(.9s / var(--spd)) ease, background-color var(--t); }
+.eq2-bar.red { --c: var(--red); }
+.eq2-bar.green { --c: var(--green); }
+.eq2-en { box-sizing: border-box; padding: 7px 10px; border-radius: 10px; border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card)); transition: opacity var(--t), transform var(--t), border-color var(--t); }
+.eq2-enl { display: flex; justify-content: space-between; gap: 8px; font: 600 12px/1 var(--mono); color: var(--muted); margin-bottom: 6px; white-space: nowrap; }
+.eq2-enl b { color: var(--c, var(--text)); }
+.eq2-scl { display: flex; justify-content: space-between; align-items: center; font: 600 12.5px/1 var(--mono); color: var(--muted); margin-top: 9px; white-space: nowrap; }
+.eq2-scl b { color: var(--c, var(--text)); }
+.eq2-last { margin-top: 9px; padding: 6px 9px; border-radius: 8px; font: 500 13px/1.2 var(--sans); color: var(--text); white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, transparent); }
+.eq2-last b { font-family: var(--mono); color: var(--c, var(--text)); margin-left: 4px; }
+.eq2-dr { display: grid; grid-template-columns: 78px 1fr 46px; align-items: center; gap: 8px; margin-top: 7px; font: 600 12.5px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.eq2-dr b { color: var(--text); text-align: right; }
+
+/* ---------- stress curve ---------- */
+.wire.eq2-axis { stroke: var(--line-strong); stroke-width: 2; }
+.wire.eq2-curve { stroke: var(--accent); stroke-width: 3.5; }
+.eq2-axl { font: 600 12px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.eq2-zl { font: 700 12px/1 var(--mono); color: var(--c, var(--muted)); text-align: center; white-space: nowrap; }
+.stage .item.eq2-dot {
+  box-sizing: border-box; border-radius: 50%; z-index: 5; background: var(--c, var(--gray)); border: 3px solid var(--card);
+  box-shadow: 0 0 0 2px var(--c, var(--gray)), 0 6px 14px -6px var(--c, var(--gray));
+  transition: left calc(1s / var(--spd)) ease, top calc(1s / var(--spd)) ease, background-color var(--t), opacity var(--t), transform var(--t);
+}
+.eq2-row.eq2-wide { grid-template-columns: 104px 1fr; }
+.eq2-row.eq2-narrow { grid-template-columns: 50px 1fr; }
+.eq2-row.eq2-mid { grid-template-columns: 62px 1fr; }

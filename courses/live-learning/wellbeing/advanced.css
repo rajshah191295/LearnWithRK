@@ -1,0 +1,172 @@
+/* Mindfulness & Wellbeing track — Advanced lessons (advanced.js). Every class and id is prefixed wb3-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* ---------- people ---------- */
+.wb3-fig { text-align: center; z-index: 3; }
+.wb3-svg { display: block; width: 64px; height: 64px; overflow: visible; }
+.wb3-svg .wb3-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.wb3-svg .wb3-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.wb3-svg .wb3-eye { fill: var(--text); }
+.wb3-svg .wb3-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.wb3-fig:not(.wb3-hap):not(.wb3-sad) .wb3-mo-ok,
+.wb3-fig.wb3-hap .wb3-mo-hap,
+.wb3-fig.wb3-sad .wb3-mo-sad { opacity: 1; }
+.wb3-fig b, .wb3-fig small { display: block; width: 150px; margin-left: -43px; text-align: center; white-space: nowrap; }
+.wb3-fig b { font: 700 13px/1.2 var(--sans); color: var(--text); margin-top: 3px; }
+.wb3-fig small { font: 500 12px/1.2 var(--mono); color: var(--muted); }
+
+/* ---------- speech bubble (tail down toward the person) ---------- */
+.wb3-bub {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 12px; z-index: 4;
+  font: 500 14px/1.35 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .5);
+}
+.wb3-bub b { color: var(--c, var(--text)); }
+.wb3-bub::after {
+  content: ''; position: absolute; bottom: -7.5px; left: 80px; width: 11px; height: 11px; transform: rotate(45deg);
+  background: inherit; border: 0 solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  border-right-width: 2px; border-bottom-width: 2px;
+}
+
+/* ---------- header strip ---------- */
+.wb3-strip {
+  box-sizing: border-box; padding: 8px 14px; border-radius: 12px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+  border: 2px solid color-mix(in srgb, var(--c, var(--accent)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--accent)) 9%, var(--card));
+}
+.wb3-strip b { font: 700 17px/1.25 var(--sans); color: var(--text); }
+.wb3-strip span { font: 500 12.5px/1.25 var(--mono); color: var(--c, var(--muted)); }
+
+/* ---------- shared pieces ---------- */
+.wb3-li { font: 500 13.5px/1.35 var(--sans); color: var(--text); padding: 6px 10px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); }
+.wb3-li b { color: var(--c, var(--text)); }
+.wb3-li.wb3-mut { color: var(--muted); background: transparent; padding-top: 3px; padding-bottom: 3px; }
+.wb3-li.wb3-warn { background: color-mix(in srgb, var(--purple) 18%, transparent); box-shadow: inset 3px 0 0 var(--purple); }
+.wb3-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 6px; }
+.wb3-note { margin-top: 7px; font: 500 12px/1.3 var(--sans); color: var(--muted); }
+.wb3-note b { color: var(--text); }
+.wb3-fld {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  font: 13px/1.25 var(--sans); padding: 7px 10px; border-radius: 8px; margin-top: 5px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent);
+}
+.wb3-fld i { font-style: normal; color: var(--muted); font-family: var(--mono); font-size: 12.5px; white-space: nowrap; }
+.wb3-fld b { font-weight: 600; color: var(--text); text-align: right; }
+.wb3-fld.wb3-hi { background: color-mix(in srgb, var(--red) 16%, transparent); }
+.wb3-fld.wb3-hi b { color: var(--red); }
+.wb3-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.wb3-three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.wb3-four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.wb3-six { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.wb3-col {
+  padding: 9px 11px; border-radius: 10px; border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.wb3-col > b { display: block; font: 700 14.5px/1.25 var(--sans); color: var(--c, var(--text)); margin-bottom: 3px; }
+.wb3-col small { display: block; font: 500 13px/1.35 var(--sans); color: var(--text); margin-top: 3px; }
+.wb3-tile {
+  box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center;
+  padding: 9px 8px; min-height: 66px; border-radius: 11px; border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 40%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}
+.wb3-tile b { font: 800 14.5px/1.15 var(--sans); color: var(--c, var(--text)); }
+.wb3-tile small { font: 500 12.5px/1.25 var(--sans); color: var(--text); }
+.wb3-tile.wb3-on { background: color-mix(in srgb, var(--c, var(--gray)) 20%, var(--card)); border-color: var(--c, var(--gray)); }
+.wb3-say {
+  box-sizing: border-box; padding: 6px 12px; margin-top: 6px; border-radius: 10px;
+  font: 500 14px/1.35 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.wb3-say > b { color: var(--c, var(--text)); font-weight: 800; margin-right: 4px; }
+.wb3-say small { display: block; margin-top: 2px; font: 500 12px/1.3 var(--mono); color: var(--muted); }
+.wb3-tot { margin-top: 7px; text-align: right; font: 600 12.5px/1 var(--mono); color: var(--muted); }
+.wb3-tot b { color: var(--text); font-size: 14px; }
+
+/* ---------- column chart (energy by week) ---------- */
+.wb3-cols-ch { display: flex; align-items: flex-end; gap: 10px; height: 96px; margin: 4px 4px 20px; border-bottom: 1.5px solid var(--line-strong); }
+.wb3-cc { position: relative; flex: 1; height: 100%; }
+.wb3-cc i {
+  position: absolute; left: 0; right: 0; bottom: 0; border-radius: 6px 6px 0 0;
+  background: color-mix(in srgb, var(--c, var(--gray)) 65%, var(--card)); border: 1.5px solid var(--c, var(--gray)); border-bottom: 0;
+}
+.wb3-cc i b { position: absolute; top: 4px; left: 0; right: 0; text-align: center; font: 700 12px/1 var(--mono); color: var(--text); }
+.wb3-cc em { position: absolute; bottom: -17px; left: 0; right: 0; text-align: center; font: 600 11.5px/1 var(--mono); font-style: normal; color: var(--muted); }
+.stage .wb3-cc.hidden { transform: scaleY(.2); transform-origin: bottom; }
+
+/* ---------- horizontal bars (screen time, burnout check-in) ---------- */
+.wb3-hb {
+  display: grid; grid-template-columns: 112px 1fr 58px 160px; gap: 10px; align-items: center; padding: 5px 8px; margin-top: 5px; border-radius: 8px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, transparent); transition: background-color var(--t);
+}
+.wb3-hb > span:first-child { font: 600 13px/1.2 var(--sans); color: var(--text); white-space: nowrap; }
+.wb3-hb b { font: 700 12.5px/1 var(--mono); color: var(--c, var(--text)); text-align: right; white-space: nowrap; }
+.wb3-hb em { font: 500 12px/1.2 var(--mono); font-style: normal; color: var(--muted); white-space: nowrap; }
+.wb3-hb.gray em { opacity: 0; }
+.wb3-trk { position: relative; height: 12px; border-radius: 6px; background: color-mix(in srgb, var(--line-strong) 40%, transparent); overflow: hidden; }
+.wb3-trk i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: var(--c, var(--gray)); transition: width calc(1s / var(--spd)) ease, background-color var(--t); }
+
+/* ---------- control circles / flows ---------- */
+.wb3-flow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 12px; margin-top: 8px; border-radius: 10px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); }
+.wb3-flow span { font: 600 14px/1 var(--sans); color: var(--text); padding: 7px 11px; border-radius: 999px; border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent); background: var(--card); }
+.wb3-flow span:last-child { color: var(--c, var(--text)); border-color: var(--c, var(--gray)); }
+.wb3-flow i { font-style: normal; font: 700 15px/1 var(--mono); color: var(--c, var(--muted)); }
+
+/* ---------- phone ---------- */
+.wb3-phone {
+  box-sizing: border-box; border-radius: 10px; border: 3px solid var(--text); background: var(--card); z-index: 3;
+}
+.wb3-scr { position: absolute; left: 4px; right: 4px; top: 6px; bottom: 10px; border-radius: 4px; background: color-mix(in srgb, var(--c, var(--gray)) 18%, var(--card)); transition: background-color var(--t); }
+.wb3-pb {
+  position: absolute; top: -12px; right: -16px; min-width: 22px; padding: 4px 6px; border-radius: 999px; text-align: center;
+  font: 700 12px/1 var(--mono); color: var(--badge-ink); background: var(--c, var(--gray)); box-shadow: 0 0 0 3px var(--stage, var(--card));
+  transition: background-color var(--t);
+}
+
+/* ---------- focus block ---------- */
+.wb3-blk { position: relative; height: 22px; margin: 4px 2px 10px; border-radius: 6px; background: color-mix(in srgb, var(--green) 35%, var(--card)); overflow: hidden; }
+.wb3-blk i { position: absolute; top: 0; bottom: 0; width: 3.3%; margin-left: -1.65%; background: color-mix(in srgb, var(--red) 70%, var(--card)); }
+
+/* ---------- notifications ---------- */
+.wb3-nt {
+  display: grid; grid-template-columns: 1fr 90px 120px; gap: 10px; align-items: center; padding: 5px 10px; margin-top: 5px; border-radius: 8px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent);
+}
+.wb3-nt span { font: 600 13px/1.2 var(--sans); color: var(--text); }
+.wb3-nt b { font: 700 13px/1 var(--mono); color: var(--text); text-align: right; }
+.wb3-nt em { font: 600 12px/1 var(--mono); font-style: normal; color: var(--c, var(--muted)); }
+
+/* ---------- evening timeline ---------- */
+.wb3-eve { display: grid; grid-template-columns: 1fr 1fr 1.4fr 1fr; gap: 6px; margin: 4px 0 4px; }
+.wb3-eve span {
+  text-align: center; padding: 8px 4px; border-radius: 8px; font: 700 13px/1.2 var(--mono); color: var(--text);
+  border-top: 4px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.wb3-eve small { display: block; margin-top: 3px; font: 500 12px/1.2 var(--sans); color: var(--muted); }
+
+/* ---------- status ---------- */
+.wb3-status { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; border: 1.5px solid var(--line-strong); background: var(--card); }
+.wb3-status i { width: 12px; height: 12px; border-radius: 50%; background: var(--amber); flex: none; }
+.wb3-status b { font: 700 14px/1.2 var(--sans); color: var(--text); }
+.wb3-status span { font: 500 12.5px/1.2 var(--mono); color: var(--muted); }
+
+/* ---------- burnout checklist ---------- */
+.wb3-chk { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 10px; }
+.wb3-ck { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 8px; font: 500 13px/1.2 var(--sans); color: var(--muted); background: color-mix(in srgb, var(--gray) 8%, transparent); transition: background-color var(--t), color var(--t); }
+.wb3-ck i { flex: none; width: 16px; height: 16px; border-radius: 4px; border: 2px solid var(--line-strong); position: relative; transition: background-color var(--t), border-color var(--t); }
+.wb3-ck.wb3-on { color: var(--text); background: color-mix(in srgb, var(--amber) 16%, transparent); }
+.wb3-ck.wb3-on i { background: var(--amber); border-color: var(--amber); }
+.wb3-ck.wb3-on i::after { content: '✓'; position: absolute; inset: 0; display: grid; place-items: center; font: 800 11px/1 var(--sans); color: var(--badge-ink); }
+
+/* ---------- help ladder ---------- */
+.wb3-rung {
+  display: grid; grid-template-columns: 22px 150px 1fr; gap: 10px; align-items: center; padding: 5px 9px; margin-top: 4px; border-radius: 8px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); transition: opacity var(--t), background-color var(--t), box-shadow var(--t);
+}
+.wb3-rung em { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font: 800 11.5px/1 var(--mono); font-style: normal; color: var(--badge-ink); background: var(--c, var(--gray)); }
+.wb3-rung b { font: 700 13.5px/1.2 var(--sans); color: var(--c, var(--text)); white-space: nowrap; }
+.wb3-rung span { font: 500 13px/1.2 var(--sans); color: var(--text); white-space: nowrap; }
+.wb3-rung.wb3-on { background: color-mix(in srgb, var(--c, var(--gray)) 24%, var(--card)); box-shadow: inset 0 0 0 2px var(--c, var(--gray)); }
+.stage .wb3-rung.hidden { transform: none; }

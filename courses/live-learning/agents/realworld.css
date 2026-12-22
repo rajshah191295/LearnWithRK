@@ -1,0 +1,178 @@
+/* AI Agents track — real-world lessons (realworld.js). Every class and id is prefixed ag4-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+.ag4-note {
+  box-sizing: border-box; padding: 7px 12px; border-radius: 8px;
+  font: 500 12.5px/1.4 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}
+.ag4-note b { color: var(--c, var(--text)); }
+.ag4-small { font: 500 11.5px/1.5 var(--mono); color: var(--muted); white-space: nowrap; }
+.ag4-key { display: inline-flex; align-items: center; gap: 5px; margin-right: 14px; font: 500 12px/1 var(--sans); color: var(--muted); }
+.ag4-key i { width: 12px; height: 12px; border-radius: 3px; background: var(--c, var(--gray)); }
+
+/* tool-name chips and chains */
+.ag4-chain { flex: 1; min-width: 0; display: flex; align-items: center; gap: 4px; overflow: hidden; }
+.ag4-tl {
+  flex: none; font: 600 11.5px/1 var(--mono); font-style: normal; padding: 4px 7px; border-radius: 6px; white-space: nowrap;
+  color: var(--text); border: 1px solid color-mix(in srgb, var(--blue) 50%, transparent);
+  background: color-mix(in srgb, var(--blue) 12%, var(--card));
+}
+.ag4-ar { flex: none; color: var(--muted); font: 600 12px/1 var(--mono); }
+
+/* ---------- agent-evals: task rows ---------- */
+.ag4-row {
+  display: flex; align-items: center; gap: 12px; box-sizing: border-box; padding: 0 10px; border-radius: 9px; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 6%, var(--card));
+}
+.ag4-row.ag4-head { border: 0; background: transparent; font: 600 11px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.ag4-goal { flex: none; width: 150px; font: 600 13px/1.2 var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ag4-head .ag4-goal, .ag4-head .ag4-chain { font: inherit; white-space: nowrap; }
+.ag4-cells { flex: none; width: 128px; display: flex; gap: 4px; white-space: nowrap; }
+.ag4-head .ag4-cells { justify-content: center; }
+.ag4-cell {
+  width: 40px; height: 28px; box-sizing: border-box; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center; gap: 2px;
+  font: 700 14px/1 var(--mono); color: var(--c, var(--muted));
+  border: 1.5px dashed var(--line-strong);
+  transition: background-color var(--t), border-color var(--t), box-shadow var(--t);
+}
+.ag4-cell small { font: 600 10px/1 var(--mono); color: var(--muted); align-self: flex-end; margin-bottom: 5px; }
+.ag4-cell.ag4-on {
+  border-style: solid; border-color: color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card));
+}
+.ag4-cell.ag4-hot { box-shadow: 0 0 0 3px color-mix(in srgb, var(--amber) 55%, transparent); }
+
+/* trajectory card */
+.ag4-tj { margin-top: 8px; padding: 7px 8px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--amber)) 9%, transparent); }
+.ag4-tjh { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; font: 500 12px/1.2 var(--sans); color: var(--text); white-space: nowrap; }
+.ag4-tj .ag4-chain { flex-wrap: wrap; overflow: visible; }
+.ag4-warn { font: 700 11.5px/1.2 var(--mono); color: var(--amber); }
+.card .field.ag4-bad { background: color-mix(in srgb, var(--red) 16%, transparent); }
+.card .field.ag4-bad b { color: var(--red); }
+.card .field i { font-family: var(--sans); }
+
+/* scorecard */
+.ag4-sc { display: grid; grid-template-columns: 112px 1fr 1fr; gap: 7px 10px; align-items: center; font: 500 12.5px/1.2 var(--mono); }
+.ag4-sc > i { font: 500 12.5px/1.2 var(--sans); font-style: normal; color: var(--muted); white-space: nowrap; }
+.ag4-sc > em { font: 700 11px/1 var(--mono); font-style: normal; color: var(--muted); text-transform: uppercase; text-align: center; }
+.ag4-mv { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.ag4-mb { flex: 1; height: 8px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.ag4-mb i { display: block; height: 100%; width: 0; border-radius: 5px; background: var(--c, var(--blue)); transition: width calc(.8s / var(--spd)) ease; }
+.ag4-mv b { flex: none; min-width: 40px; text-align: right; padding: 1px 3px; border-radius: 4px; color: var(--text); }
+
+/* ---------- agent-safety ---------- */
+.ag4-tool {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; box-sizing: border-box; padding: 0 8px 0 10px;
+  border-radius: 8px; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  border-left: 5px solid var(--c, var(--gray));
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}
+.ag4-tn { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ag4-tn b { font: 700 12.5px/1.1 var(--mono); }
+.ag4-tn small { font: 500 11px/1.1 var(--sans); color: var(--muted); white-space: nowrap; }
+.ag4-bd {
+  flex: none; font: 700 10.5px/1 var(--mono); padding: 4px 7px; border-radius: 999px; white-space: nowrap;
+  color: var(--c, var(--muted)); background: color-mix(in srgb, var(--c, var(--gray)) 16%, transparent);
+}
+.stage .ag4-tool.ag4-off:not(.hidden) { opacity: .55; border-style: dashed; }
+.ag4-tool.ag4-off .ag4-tn b { text-decoration: line-through; }
+.ag4-st { font: 500 12.5px/1.3 var(--mono); color: var(--text); padding: 2px 4px; border-radius: 5px; }
+.ag4-inj {
+  margin-top: 7px; padding: 6px 8px; border-radius: 7px; font: 500 12px/1.35 var(--sans); color: var(--text);
+  border: 1.5px dashed var(--line-strong); background: color-mix(in srgb, var(--surface-2) 60%, transparent);
+  transition: border-color var(--t), background-color var(--t), box-shadow var(--t);
+}
+.ag4-inj i { font: 600 11.5px/1 var(--mono); font-style: normal; color: var(--muted); }
+.ag4-inj.ag4-hot {
+  border-color: var(--red); background: color-mix(in srgb, var(--red) 12%, var(--card));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--red) 22%, transparent);
+}
+.ag4-log {
+  display: flex; flex-direction: column; justify-content: center; gap: 4px; box-sizing: border-box; padding: 0 10px;
+  border-radius: 8px; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  border-left: 5px solid var(--c, var(--gray));
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.ag4-log code { font: 600 12px/1.1 var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ag4-log span { font: 600 11.5px/1.1 var(--sans); color: var(--c, var(--muted)); white-space: nowrap; padding: 1px 2px; border-radius: 4px; }
+.ag4-btns { display: flex; gap: 8px; margin-top: 8px; }
+.ag4-btn {
+  font: 600 12px/1 var(--sans); padding: 6px 12px; border-radius: 7px; color: var(--muted);
+  border: 1.5px solid var(--line-strong); background: var(--card);
+  transition: background-color var(--t), color var(--t), border-color var(--t);
+}
+.ag4-btn.ag4-yes.ag4-hot { background: var(--green); border-color: var(--green); color: var(--badge-ink); }
+
+/* ---------- agent-cost ---------- */
+.ag4-trow, .ag4-prow {
+  display: flex; align-items: center; gap: 10px; box-sizing: border-box; padding: 0 8px; border-radius: 7px;
+  font: 600 12px/1 var(--mono); color: var(--text);
+}
+.ag4-trow { background: color-mix(in srgb, var(--surface-2) 45%, transparent); }
+.ag4-prow {
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.ag4-bl { flex: none; min-width: 60px; white-space: nowrap; }
+.ag4-prow .ag4-bl { min-width: 170px; }
+.ag4-trk { flex: 1; height: 14px; display: flex; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.ag4-sg { display: block; height: 100%; width: 0; background: var(--c, var(--blue)); transition: width calc(.8s / var(--spd)) ease, background-color var(--t); }
+.ag4-sg + .ag4-sg { box-shadow: inset 2px 0 0 var(--card); }
+.ag4-bar { flex: 1; height: 11px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+.ag4-bar i { display: block; height: 100%; width: 0; border-radius: 6px; background: var(--c, var(--blue)); transition: width calc(.8s / var(--spd)) ease; }
+.ag4-bv { flex: none; min-width: 56px; text-align: right; white-space: nowrap; padding: 2px 3px; border-radius: 4px; }
+.ag4-prow .ag4-bv { min-width: 170px; }
+.ag4-gs {
+  box-sizing: border-box; border-radius: 5px; display: grid; place-items: center; overflow: hidden;
+  font: 700 11px/1 var(--mono); color: var(--badge-ink); background: var(--c, var(--purple)); white-space: nowrap;
+}
+
+/* ---------- production-agent ---------- */
+.wire.ag4-wire { stroke: var(--line-strong); }
+.wire.ag4-wamber { stroke: var(--amber); }
+.ag4-box {
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; box-sizing: border-box;
+  padding: 0 8px; border-radius: 10px; color: var(--text); text-align: center;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.ag4-box b { font: 700 13px/1.1 var(--sans); color: var(--c, var(--text)); white-space: nowrap; }
+.ag4-box small { font: 500 11px/1.15 var(--mono); color: var(--muted); white-space: nowrap; padding: 1px 3px; border-radius: 4px; }
+.ag4-msg {
+  display: flex; align-items: center; box-sizing: border-box; padding: 0 12px; border-radius: 9px;
+  font: 500 12.5px/1.35 var(--sans); font-style: italic; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--blue)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--blue)) 7%, var(--card));
+}
+.ag4-msg span { padding: 1px 3px; border-radius: 4px; }
+.ag4-span { display: flex; align-items: center; gap: 8px; font: 600 11.5px/1 var(--mono); color: var(--text); }
+.ag4-sn { flex: none; width: 74px; white-space: nowrap; }
+.ag4-strk { flex: 1; position: relative; height: 12px; border-radius: 3px; background: var(--surface-2); }
+.ag4-strk i { position: absolute; top: 0; left: 0; height: 100%; width: 0; border-radius: 3px; background: var(--c, var(--blue)); transition: width calc(.6s / var(--spd)) ease; }
+.ag4-sv { flex: none; width: 118px; text-align: right; font-weight: 500; color: var(--muted); white-space: nowrap; }
+.ag4-tile {
+  display: flex; flex-direction: column; justify-content: center; gap: 5px; box-sizing: border-box; padding: 0 10px; border-radius: 9px;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.ag4-tile small { font: 500 11px/1 var(--sans); color: var(--muted); white-space: nowrap; }
+.ag4-tile b { font: 700 17px/1 var(--mono); color: var(--c, var(--text)); white-space: nowrap; }
+.ag4-strip { display: flex; gap: 2px; }
+.ag4-sq {
+  width: 12px; height: 12px; border-radius: 3px; background: var(--surface-2);
+  transition: background-color var(--t);
+}
+.ag4-sq.green, .ag4-sq.amber, .ag4-sq.red { background: var(--c); }
+.ag4-alert {
+  box-sizing: border-box; padding: 6px 10px; border-radius: 8px; white-space: nowrap;
+  font: 700 12px/1.2 var(--mono); color: var(--c, var(--red));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--red)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--red)) 12%, var(--card));
+}
+.ag4-tight .field { padding: 3px 8px; margin-top: 3px; }

@@ -1,0 +1,130 @@
+/* Emotional AI track — Foundations lessons (core.js). Every class is prefixed em1-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+.em1-r { text-align: right; }
+.em1-note {
+  box-sizing: border-box; padding: 7px 12px; border-radius: 8px;
+  font: 500 12.5px/1.4 var(--sans); color: var(--text);
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--amber)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--amber)) 7%, var(--card));
+}
+.em1-note b { color: var(--text); }
+.em1-kv {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+  font: 12.5px/1.3 var(--mono); padding: 4px 7px; border-radius: 6px; margin-top: 4px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent);
+}
+.em1-kv i { font-style: normal; color: var(--muted); white-space: nowrap; }
+.em1-kv b { font-weight: 600; color: var(--text); text-align: right; }
+.em1-mtl { display: flex; justify-content: space-between; font: 500 11px/1 var(--mono); color: var(--muted); margin-top: 5px; }
+.em1-mz { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: var(--line-strong); }
+
+/* ---------- affective computing: plane ---------- */
+.em1-plane { box-sizing: border-box; }
+.wire.em1-ax { stroke: var(--line-strong); stroke-width: 1.6; }
+.wire.em1-link { stroke: var(--red); stroke-width: 2; stroke-dasharray: .08 .05; }
+.wire.em1-link.drawn { stroke-dashoffset: 0; }
+.em1-axl { font: 600 11px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.em1-quad { font: 600 11.5px/1.2 var(--sans); color: var(--c, var(--muted)); white-space: nowrap; opacity: .9; }
+.stage .em1-quad.hidden { opacity: 0; }
+.em1-cat { box-sizing: border-box; justify-content: center; padding: 0 6px; font-size: 12.5px; z-index: 3; }
+.em1-pt {
+  display: grid; place-items: center; box-sizing: border-box; border-radius: 50%; z-index: 4;
+  font: 700 12px/1 var(--mono); color: var(--badge-ink); background: var(--c, var(--blue));
+  box-shadow: 0 0 0 3px var(--card);
+}
+.em1-pt.em1-ring {
+  background: color-mix(in srgb, var(--c, var(--purple)) 18%, var(--card)); color: var(--c, var(--purple));
+  border: 2px dashed var(--c, var(--purple));
+}
+.em1-row {
+  display: flex; flex-direction: column; justify-content: center; gap: 4px; box-sizing: border-box; padding: 0 10px;
+  border-radius: 9px; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.em1-rt, .em1-rs { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.em1-ix { flex: none; width: 16px; font: 700 12px/1 var(--mono); color: var(--c, var(--gray)); }
+.em1-txt { flex: 1; min-width: 0; font: 500 13px/1.2 var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.em1-rs code { flex: 1; padding-left: 24px; font: 500 11.5px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.em1-rc { flex: none; font: 700 12px/1 var(--mono); color: var(--c, var(--text)); white-space: nowrap; padding: 2px 3px; border-radius: 4px; }
+.em1-rc i { font-style: normal; font-weight: 500; color: var(--muted); }
+
+/* ---------- text: tokens, lexicon, meter, bars ---------- */
+.em1-tok {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; box-sizing: border-box;
+  border-radius: 9px; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.em1-tw { font: 600 14px/1 var(--mono); white-space: nowrap; }
+.em1-ts {
+  font: 700 12px/1 var(--mono); padding: 3px 7px; border-radius: 999px;
+  color: var(--c, var(--text)); background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+}
+.em1-tok.em1-nob .em1-ts { visibility: hidden; }
+.em1-lx { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.em1-lxw {
+  display: flex; justify-content: space-between; align-items: center; padding: 4px 7px; border-radius: 6px;
+  font: 12px/1.1 var(--mono); color: var(--text);
+  border: 1.5px solid transparent;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent);
+}
+.em1-lxw i { font-style: normal; }
+.em1-lxw b { color: var(--c, var(--text)); }
+.em1-lxw.em1-hit { border-color: var(--c, var(--accent)); background: color-mix(in srgb, var(--c, var(--gray)) 24%, transparent); }
+.em1-eq { font: 500 14px/1.5 var(--mono); color: var(--text); white-space: nowrap; margin-bottom: 10px; }
+.em1-eq b { color: var(--c, var(--accent)); }
+.em1-mt, .em1-am { position: relative; height: 10px; margin: 8px 6px 0; border-radius: 6px; background: var(--surface-2); }
+.em1-mk {
+  position: absolute; top: 50%; left: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%;
+  background: var(--c, var(--gray)); box-shadow: 0 0 0 3px var(--card);
+  transition: left calc(.8s / var(--spd)) ease, background-color var(--t);
+}
+.em1-br { display: flex; align-items: center; gap: 10px; height: 26px; padding: 0 6px; border-radius: 6px; }
+.em1-br.em1-top { background: color-mix(in srgb, var(--c, var(--purple)) 14%, transparent); }
+.em1-bl { flex: none; width: 70px; font: 500 12.5px/1 var(--mono); color: var(--text); }
+.em1-bt { flex: 1; height: 11px; border-radius: 6px; background: var(--surface-2); overflow: hidden; display: flex; }
+.em1-bt i {
+  display: block; height: 100%; width: 0; border-radius: 6px; background: var(--c, var(--purple));
+  transition: width calc(.8s / var(--spd)) ease;
+}
+.em1-bv { flex: none; width: 40px; text-align: right; font: 700 12.5px/1 var(--mono); color: var(--text); padding: 2px 3px; border-radius: 4px; }
+.em1-top .em1-bl, .em1-top .em1-bv { font-weight: 700; color: var(--c, var(--purple)); }
+
+/* ---------- voice: tracks, frames, cells, features ---------- */
+.em1-vreg { box-sizing: border-box; }
+.wire.em1-wave { stroke: var(--c, var(--blue)); stroke-width: 1.4; }
+.em1-rl { font: 600 11px/1 var(--mono); color: var(--muted); text-align: right; line-height: 22px; }
+.em1-fr {
+  box-sizing: border-box; border-left: 1px dashed var(--line-strong); border-right: 1px dashed var(--line-strong);
+  background: transparent; transition: background-color var(--t), opacity var(--t), transform var(--t);
+}
+.stage .em1-fr:not(.hidden) { opacity: 1; }
+.em1-fr.em1-pause { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--gray) 22%, transparent) 0 4px, transparent 4px 9px); }
+.em1-ec {
+  display: flex; align-items: flex-end; box-sizing: border-box; border-radius: 4px; overflow: hidden;
+  background: var(--surface-2);
+}
+.em1-ec i { display: block; width: 100%; background: var(--c, var(--blue)); border-radius: 3px 3px 0 0; }
+.em1-pc {
+  display: grid; place-items: center; box-sizing: border-box; border-radius: 5px;
+  font: 600 11px/1 var(--mono); color: var(--c, var(--text)); letter-spacing: -.02em;
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.em1-fth, .em1-ftr { display: grid; grid-template-columns: 1fr 58px 58px; gap: 4px; align-items: center; }
+.em1-fth { font: 700 12px/1 var(--mono); margin-bottom: 2px; }
+.em1-fth b { text-align: right; color: var(--c); }
+.em1-ftr { font: 12px/1.2 var(--mono); padding: 4px 6px; margin-top: 3px; border-radius: 6px; background: color-mix(in srgb, var(--c, var(--amber)) 10%, transparent); }
+.em1-ftr i { font-style: normal; color: var(--muted); white-space: nowrap; }
+.em1-ftr b { text-align: right; font-weight: 600; color: var(--text); white-space: nowrap; padding: 1px 2px; border-radius: 4px; }
+.em1-am { margin-top: 14px; }
+.em1-amk {
+  position: absolute; top: 50%; left: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%;
+  display: grid; place-items: center; font: 700 11px/1 var(--mono); color: var(--badge-ink);
+  background: var(--c, var(--gray)); box-shadow: 0 0 0 3px var(--card);
+  transition: left calc(.8s / var(--spd)) ease;
+}
+.em1-guess { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.em1-ql { font: 600 13px/1.2 var(--sans); color: var(--text); margin-right: 4px; }
+.em1-qc { font-size: 12px; padding: 5px 9px; }

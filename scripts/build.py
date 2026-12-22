@@ -222,6 +222,7 @@ def header(p):
     <a href="{p}courses/live-learning/index.html" data-rk="live" data-sec="live-learning">Live Learning</a>
     <a href="{p}courses/aws-ai-strategist/index.html" data-rk="aws" data-sec="aws-ai-strategist">AWS AI Strategist</a>
     <a href="{p}courses/japanese-jlpt/index.html" data-rk="jlpt" data-sec="japanese-jlpt">Japanese JLPT</a>
+    <a href="{p}about.html" data-rk="about" data-sec="about">About</a>
   </nav>
   <div class="rk-tools">
     <label class="rk-lang"><span class="rk-sr" data-rk="language">Language</span>
@@ -236,7 +237,7 @@ def header(p):
 
 def footer(p):
     return f"""<!--rk:footer--><footer class="rk-foot">
-  <span><b>RK Innovation</b> · Learn With RK</span>
+  <span>© 2026 <b>RK Innovation</b> · Learn With RK · <a href="{p}about.html" data-rk="foot-about">About RK</a></span>
   <span data-rk="free">Free to use · Progress stays in your browser</span>
 </footer><!--/rk:footer-->
 """
@@ -245,9 +246,13 @@ def footer(p):
 def inject(src, p, course, ja_dict):
     src = SHELL_RE.sub("", src)
     ja_attr = f' data-ja="{ja_dict}"' if ja_dict else ""
-    head = (f'<!--rk:head--><script src="{p}assets/js/rk.js" data-root="{p}" data-course="{course}"{ja_attr}>'
+    page_attr = ' data-page="about"' if course == "site" and re.search(r'<body[^>]*data-page="about"', src) else ""
+    head = (f'<!--rk:head--><script src="{p}assets/js/rk.js" data-root="{p}" data-course="{course}"{ja_attr}{page_attr}>'
             f'</script><!--/rk:head-->\n')
-    css = f'<!--rk:css--><link rel="stylesheet" href="{p}assets/css/rk.css"><!--/rk:css-->\n'
+    css = f'<!--rk:css--><link rel="stylesheet" href="{p}assets/css/rk.css">'
+    if course != "site":
+        css += f'<link rel="stylesheet" href="{p}assets/css/courses/{course}.css">'
+    css += '<!--/rk:css-->\n'
     m = (re.search(r"<!--rk:anchor-->\s*", src) or re.search(r"<meta\s+charset=[^>]*>\s*", src, re.I)
          or re.search(r"<head[^>]*>\s*", src, re.I))
     src = src[:m.end()] + head + src[m.end():]

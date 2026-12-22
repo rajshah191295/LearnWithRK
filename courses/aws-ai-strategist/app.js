@@ -223,7 +223,7 @@ function buildQuiz(kind){
   return {quizId:d.id,title:"Domain "+d.number+" quiz",questions:shuffle(d.quiz||[])};
 }
 V.quizRun=(kind)=>{
-  if(!Q||Q.quizId!==kind||Q.finished){Q=buildQuiz(kind);if(!Q)return `<div class="empty">Quiz not found.</div>`;Q.i=0;Q.answers={};Q.revealed={};Q.sel=[];Q.finished=false;}
+  if(!Q||Q.quizId!==kind){Q=buildQuiz(kind);if(!Q)return `<div class="empty">Quiz not found.</div>`;Q.i=0;Q.answers={};Q.revealed={};Q.sel=[];Q.finished=false;}
   if(!Q.questions.length) return `<div class="empty">No questions available yet.</div>`;
   if(Q.i>=Q.questions.length){return quizSummary();}
   const q=Q.questions[Q.i];const rev=Q.revealed[Q.i];const isMulti=q.type==="multi";const ans=q.answer||[];const sel=Q.sel;

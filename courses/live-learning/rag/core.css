@@ -1,0 +1,160 @@
+/* RAG & Knowledge Systems track — Foundations (core.js). Every class is prefixed rg1-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+.rg1-right { text-align: right; }
+.rg1-note {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 8px;
+  font: 500 13px/1.4 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.rg1-note b { color: var(--text); }
+.rg1-ct { font: 500 13px/1.45 var(--sans); color: var(--text); white-space: normal; }
+.rg1-ct b { color: var(--c, var(--text)); }
+.rg1-src { margin-top: 6px; font: 600 12px/1.2 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; }
+
+/* ---------- nodes ---------- */
+.rg1-node {
+  display: flex; flex-direction: column; justify-content: center; gap: 5px; box-sizing: border-box; padding: 0 12px;
+  border-radius: 14px; color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  box-shadow: 0 8px 20px -14px rgba(15, 20, 40, .45);
+}
+.rg1-nt { display: flex; align-items: center; gap: 7px; font: 700 14px/1.1 var(--sans); white-space: nowrap; }
+.rg1-ic { flex: none; font-size: 15px; line-height: 1; }
+.rg1-nv { font: 500 11.5px/1.2 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- document / chunk rows ---------- */
+.rg1-doc {
+  display: flex; align-items: center; gap: 10px; box-sizing: border-box; padding: 0 10px; border-radius: 10px; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+  transition: opacity var(--t), border-color var(--t), background-color var(--t), box-shadow var(--t);
+}
+.rg1-tagn {
+  flex: none; min-width: 44px; box-sizing: border-box; text-align: center; white-space: nowrap;
+  font: 700 11px/1 var(--mono); padding: 4px 6px; border-radius: 6px;
+  background: var(--c, var(--gray)); color: var(--badge-ink);
+}
+.rg1-dt { flex: 1; min-width: 0; font: 500 13px/1.3 var(--sans); white-space: normal; }
+.rg1-ctx { flex: 1; min-width: 0; font: 500 13px/1.25 var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rg1-sc {
+  flex: none; min-width: 30px; box-sizing: border-box; text-align: center;
+  font: 700 14px/1 var(--mono); padding: 5px 6px; border-radius: 7px; color: var(--text);
+  background: var(--surface-2); border: 1.5px solid var(--line-strong);
+}
+
+/* prompt card */
+.rg1-pr { font: 500 12px/1.4 var(--sans); color: var(--text); white-space: normal; }
+.rg1-pr i { display: block; font: 600 11px/1.6 var(--mono); font-style: normal; color: var(--muted); margin-top: 3px; }
+.rg1-pc {
+  margin: 3px 0; padding: 4px 6px; border-radius: 6px;
+  background: color-mix(in srgb, var(--green) 12%, transparent); border-left: 3px solid var(--green);
+}
+
+/* ---------- chunking ---------- */
+.rg1-words { display: flex; flex-wrap: wrap; gap: 6px 4px; }
+.rg1-w {
+  position: relative; display: inline-block; padding: 3px 6px; border-radius: 5px;
+  font: 500 15px/1.25 var(--sans); color: var(--text); white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 40%, transparent);
+  transition: background-color var(--t), border-color var(--t);
+}
+.rg1-w.rg1-ov { border: 2px dashed var(--amber); }
+.rg1-w.rg1-end { margin-right: 12px; }
+.rg1-w.rg1-end::after {
+  content: ""; position: absolute; right: -10px; top: -5px; bottom: -5px; width: 3px; border-radius: 2px; background: var(--line-strong);
+}
+.rg1-w.rg1-bad::after { background: var(--red); }
+.rg1-w.rg1-good::after { background: var(--green); }
+.rg1-cmp {
+  margin-top: 6px; padding: 6px 8px; border-radius: 8px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent);
+  border-left: 3px solid var(--c, var(--gray));
+}
+.rg1-cmp b { display: block; font: 700 12px/1.3 var(--mono); color: var(--text); white-space: nowrap; }
+.rg1-cmp span { display: block; font: 500 11.5px/1.35 var(--sans); color: var(--text); }
+
+/* ---------- embeddings ---------- */
+.rg1-legend { display: flex; justify-content: flex-end; gap: 12px; font: 600 12px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.rg1-lgi { display: inline-flex; align-items: center; gap: 5px; }
+.rg1-lgi i { display: block; width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
+.rg1-erow {
+  display: flex; align-items: center; gap: 10px; box-sizing: border-box; padding: 0 10px; border-radius: 10px; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+  transition: border-color var(--t), background-color var(--t), box-shadow var(--t);
+}
+.rg1-el { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.rg1-er1 { display: flex; align-items: center; gap: 8px; }
+.rg1-er1 .rg1-tagn { min-width: 30px; }
+.rg1-et { flex: 1; min-width: 0; font: 500 13px/1.2 var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rg1-er2 { display: flex; align-items: center; gap: 8px; padding-left: 38px; transition: opacity var(--t); }
+.rg1-novec .rg1-er2 { opacity: 0; }
+.rg1-er2 code, .rg1-qrow code { font: 500 12px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.rg1-vb {
+  display: inline-flex; align-items: flex-end; gap: 2px; height: 18px; width: 34px; padding: 0 2px;
+  border-bottom: 1.5px solid var(--line-strong);
+}
+.rg1-vb i { display: block; flex: 1; background: var(--c); border-radius: 2px 2px 0 0; transition: height calc(.5s / var(--spd)); }
+.rg1-vb.rg1-vbig { height: 34px; width: 62px; gap: 4px; }
+.rg1-es { flex: none; width: 128px; display: flex; align-items: center; gap: 8px; }
+.rg1-bar { position: relative; flex: 1; height: 10px; border-radius: 6px; background: var(--surface-2); }
+.rg1-bar i {
+  display: block; height: 100%; width: 0; border-radius: 6px; background: var(--c, var(--accent));
+  transition: width calc(.6s / var(--spd)) ease;
+}
+.rg1-erow.gray .rg1-bar i { background: var(--accent); }
+.rg1-bar em { display: none; position: absolute; left: 50%; top: -6px; bottom: -6px; border-left: 2px dashed var(--red); }
+.rg1-th .rg1-bar em { display: block; }
+.rg1-es b { flex: none; min-width: 34px; text-align: right; font: 700 13px/1 var(--mono); color: var(--text); }
+.rg1-qrow { display: flex; align-items: center; gap: 10px; }
+
+/* ---------- vector index ---------- */
+.wire.rg1-ln { stroke: var(--accent); stroke-width: 1.3; }
+.wire.rg1-ln.drawn { opacity: .55; }
+.wire.rg1-halo { stroke: var(--c, var(--line-strong)); stroke-width: 1.6; fill: color-mix(in srgb, var(--c, var(--gray)) 7%, transparent); }
+.wire.rg1-halo.drawn { stroke-dasharray: .02 .014; }
+.wire.rg1-halo.rg1-faint { opacity: .25; }
+.rg1-pt {
+  display: grid; place-items: center; box-sizing: border-box; border-radius: 50%;
+  background: color-mix(in srgb, var(--c, var(--gray)) 75%, var(--card));
+  border: 2px solid var(--card);
+  box-shadow: 0 2px 6px -2px rgba(0, 0, 0, .4);
+  transition: opacity var(--t), background-color var(--t), box-shadow var(--t);
+}
+.rg1-pt b { font: 700 11px/1 var(--mono); color: var(--badge-ink); }
+.rg1-pt.rg1-top { box-shadow: 0 0 0 3px var(--card), 0 0 0 6px var(--green); }
+.rg1-pt.rg1-miss { box-shadow: 0 0 0 3px var(--card), 0 0 0 6px var(--red); }
+.rg1-pt.rg1-faint { opacity: .25; }
+.rg1-cen {
+  display: grid; place-items: center; box-sizing: border-box; border-radius: 6px;
+  font: 800 13px/1 var(--mono); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 18%, var(--card));
+  border: 2px dashed var(--c, var(--gray));
+}
+.rg1-q {
+  display: grid; place-items: center; box-sizing: border-box; border-radius: 50%;
+  font: 800 14px/1 var(--mono); background: var(--c, var(--amber)); color: var(--badge-ink);
+  border: 2.5px solid var(--card); box-shadow: 0 0 0 2px var(--c, var(--amber));
+}
+.rg1-tip {
+  font: 700 11px/1 var(--mono); padding: 4px 7px; border-radius: 6px; white-space: nowrap;
+  background: var(--c, var(--red)); color: var(--badge-ink);
+}
+.rg1-big { display: flex; align-items: baseline; gap: 10px; }
+.rg1-big b { font: 800 30px/1 var(--mono); color: var(--c, var(--text)); }
+.rg1-big span { font: 500 13px/1 var(--sans); color: var(--muted); }
+.rg1-tr {
+  display: grid; grid-template-columns: 1fr 52px 92px; align-items: center; gap: 6px;
+  margin-top: 5px; padding: 7px 8px; border-radius: 8px;
+  font: 600 12.5px/1.1 var(--mono); color: var(--text); white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent);
+  transition: opacity var(--t);
+}
+.rg1-tr b { text-align: right; color: var(--c, var(--text)); }
+.rg1-tr.rg1-thd { background: none; padding-top: 2px; padding-bottom: 2px; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.rg1-tr.rg1-thd b { color: var(--muted); }
+.rg1-tr.rg1-off { opacity: 0; }

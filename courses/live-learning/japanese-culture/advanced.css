@@ -1,0 +1,210 @@
+/* Japanese Culture track — stage visuals for advanced.js. Every class is prefixed jc3-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* region label + "active" region tint */
+.jc3-rl { position: absolute; top: 8px; left: 12px; font: 700 12px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .07em; white-space: nowrap; }
+.jc3-reg { transition: border-color var(--t), background-color var(--t); }
+.jc3-reg.jc3-on { border-color: color-mix(in srgb, var(--c, var(--accent)) 70%, transparent); background: color-mix(in srgb, var(--c, var(--accent)) 7%, transparent); }
+.jc3-reg.jc3-on .jc3-rl { color: var(--c, var(--accent)); }
+
+/* generic box: bold title + small line */
+.jc3-box {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  box-sizing: border-box; border-radius: 12px; padding: 4px 6px; text-align: center; z-index: 2;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .45);
+}
+.jc3-box b { font: 700 14px/1.1 var(--sans); color: var(--text); white-space: nowrap; }
+.jc3-box small { font: 600 12px/1.1 var(--sans); color: var(--c, var(--muted)); white-space: nowrap; }
+.jc3-box.gray small { color: var(--muted); }
+.jc3-cap { font: 500 12.5px/1.25 var(--sans); color: var(--muted); text-align: center; white-space: nowrap; }
+.jc3-cap b { color: var(--text); }
+.jc3-goldt b { color: var(--amber); }
+.jc3-pill {
+  box-sizing: border-box; text-align: center; padding: 6px 10px; border-radius: 999px; white-space: nowrap; z-index: 3;
+  font: 500 12.5px/1.2 var(--sans); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+}
+.jc3-pill b { color: var(--c, var(--text)); }
+.jc3-pill.gray b { color: var(--text); }
+.jc3-act {
+  box-sizing: border-box; text-align: center; padding: 6px 0; border-radius: 999px; white-space: nowrap;
+  font: 600 12.5px/1 var(--sans); color: var(--c, var(--text));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 13%, var(--card));
+}
+.jc3-li {
+  display: flex; align-items: center; gap: 6px; margin-bottom: 4px; white-space: nowrap;
+  font: 500 12px/1.2 var(--sans); color: var(--text); transition: opacity var(--t), transform var(--t);
+}
+.jc3-li i {
+  font: 700 10.5px/1 var(--mono); font-style: normal; width: 16px; height: 16px; flex: none; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center; background: var(--blue); color: var(--badge-ink);
+}
+.jc3-li.jc3-ry { font-size: 13px; margin-bottom: 8px; padding: 5px 8px; border-radius: 8px; background: color-mix(in srgb, var(--green) 10%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--green) 40%, transparent); }
+.jc3-li.jc3-ry i { background: var(--green); }
+
+/* --- shared drawing palette (schematic, theme-aware) --- */
+.jc3-draw svg { display: block; overflow: visible; }
+.jc3-ver { fill: color-mix(in srgb, var(--red) 85%, var(--amber)); }
+.jc3-ink { fill: var(--text); }
+.jc3-ink-s { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
+.jc3-stone { fill: color-mix(in srgb, var(--gray) 35%, var(--card)); stroke: var(--gray); stroke-width: 1.5; }
+.jc3-water { fill: none; stroke: var(--blue); stroke-width: 4; stroke-linecap: round; }
+.jc3-ladle { fill: color-mix(in srgb, var(--amber) 30%, var(--card)); stroke: var(--text); stroke-width: 1.5; opacity: .9; }
+.jc3-drop { fill: var(--blue); opacity: 0; }
+.jc3-pour .jc3-drop { animation: jc3-drip calc(1.1s / var(--spd)) ease-in infinite; }
+.jc3-pour .jc3-d2 { animation-delay: calc(.55s / var(--spd)); }
+@keyframes jc3-drip { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(18px); } }
+.jc3-roof { fill: color-mix(in srgb, var(--text) 70%, var(--card)); }
+.jc3-hall { fill: color-mix(in srgb, var(--amber) 14%, var(--card)); stroke: var(--line-strong); stroke-width: 1.5; }
+.jc3-metal { fill: color-mix(in srgb, var(--gray) 55%, var(--card)); stroke: var(--text); stroke-width: 1.5; }
+.jc3-smoke { fill: none; stroke: var(--muted); stroke-width: 2.4; stroke-linecap: round; opacity: .7; stroke-dasharray: 6 8; }
+.jc3-burn .jc3-smoke { animation: jc3-rise calc(1.6s / var(--spd)) linear infinite; }
+@keyframes jc3-rise { to { stroke-dashoffset: 28; } }
+.jc3-pouch { fill: color-mix(in srgb, var(--purple) 45%, var(--card)); stroke: var(--purple); stroke-width: 1.5; }
+.jc3-cord { fill: none; stroke: var(--amber); stroke-width: 2; stroke-linecap: round; }
+.jc3-paper { fill: var(--card); stroke: var(--text); stroke-width: 1.4; }
+.jc3-obj { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+.jc3-obj svg { display: block; height: 44px; width: auto; margin-bottom: 2px; }
+.jc3-obj b { font: 700 13px/1.1 var(--sans); color: var(--text); white-space: nowrap; }
+.jc3-obj small { font: 500 12px/1.1 var(--sans); color: var(--muted); white-space: nowrap; }
+
+/* --- aesthetics --- */
+.jc3-clay { fill: color-mix(in srgb, var(--amber) 32%, var(--card)); stroke: color-mix(in srgb, var(--amber) 60%, var(--text)); stroke-width: 1.5; }
+.jc3-glaze { fill: color-mix(in srgb, var(--blue) 30%, var(--card)); opacity: .85; transition: fill var(--t); }
+.jc3-bowl.jc3-aged .jc3-glaze { fill: color-mix(in srgb, var(--gray) 45%, var(--card)); }
+.jc3-moss { fill: var(--green); opacity: 0; transition: opacity var(--t); }
+.jc3-bowl.jc3-aged .jc3-moss { opacity: .8; }
+.jc3-crk { fill: none; stroke: var(--text); stroke-width: 2.2; stroke-linejoin: round; opacity: 0; transition: opacity var(--t); }
+.jc3-bowl.jc3-cracked .jc3-crk { opacity: 1; }
+.jc3-gld {
+  fill: none; stroke: var(--amber); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0;
+  transition: stroke-dashoffset calc(1.2s / var(--spd)) ease, opacity calc(.3s / var(--spd));
+}
+.jc3-bowl.jc3-mended .jc3-gld { stroke-dashoffset: 0; opacity: 1; }
+.jc3-stone-i { box-sizing: border-box; border-radius: 40% 55% 45% 50%; background: color-mix(in srgb, var(--gray) 40%, var(--card)); border: 2px solid var(--gray); }
+.jc3-kanji { font: 700 34px/1 var(--sans); color: var(--blue); text-align: center; }
+.jc3-speech { display: flex; gap: 4px; align-items: stretch; }
+.jc3-word, .jc3-pause { font: 600 12.5px/1 var(--sans); padding: 8px 0; border-radius: 8px; text-align: center; white-space: nowrap; }
+.jc3-word { flex: 1; color: var(--text); background: color-mix(in srgb, var(--gray) 16%, var(--card)); border: 1.5px solid var(--line-strong); }
+.jc3-pause { flex: 1; color: var(--muted); border: 1.5px dashed var(--line-strong); transition: color var(--t), border-color var(--t); }
+.jc3-speech.jc3-on .jc3-pause { color: var(--blue); border-color: var(--blue); }
+.jc3-twig { fill: none; stroke: color-mix(in srgb, var(--amber) 45%, var(--text)); stroke-width: 3; stroke-linecap: round; }
+.jc3-bloom { fill: color-mix(in srgb, var(--red) 25%, var(--card)); stroke: color-mix(in srgb, var(--red) 55%, transparent); stroke-width: 1.2; }
+.jc3-bc { fill: var(--red); }
+.jc3-petal { box-sizing: border-box; border-radius: 60% 0 60% 0; background: color-mix(in srgb, var(--red) 40%, var(--card)); border: 1px solid color-mix(in srgb, var(--red) 60%, transparent); }
+.jc3-petal.jc3-fall { animation: jc3-fall calc(3.2s / var(--spd)) ease-in infinite; }
+.jc3-pd1.jc3-fall { animation-delay: calc(.6s / var(--spd)); }
+.jc3-pd2.jc3-fall { animation-delay: calc(1.3s / var(--spd)); }
+.jc3-pd3.jc3-fall { animation-delay: calc(1.9s / var(--spd)); }
+.jc3-pd4.jc3-fall { animation-delay: calc(2.5s / var(--spd)); }
+@keyframes jc3-fall {
+  0% { transform: translate(-18px, -110px) rotate(0deg); opacity: 0; }
+  15% { opacity: 1; }
+  60% { transform: translate(8px, -40px) rotate(160deg); }
+  100% { transform: translate(0, 0) rotate(300deg); opacity: 1; }
+}
+.jc3-where {
+  box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 14px; border-radius: 16px;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.jc3-where svg { display: block; flex: none; }
+.jc3-where div { display: flex; flex-direction: column; gap: 5px; }
+.jc3-where b { font: 700 13.5px/1.15 var(--sans); color: var(--text); white-space: nowrap; }
+.jc3-where small { font: 500 12px/1.25 var(--sans); color: var(--muted); }
+.jc3-where i { font: 600 12px/1.1 var(--sans); font-style: normal; color: var(--c, var(--muted)); white-space: nowrap; }
+.jc3-gravel { fill: color-mix(in srgb, var(--gray) 14%, var(--card)); stroke: var(--line-strong); stroke-width: 1.2; }
+.jc3-rake { fill: none; stroke: var(--line-strong); stroke-width: 1.4; }
+.jc3-rock { fill: color-mix(in srgb, var(--gray) 55%, var(--card)); stroke: var(--text); stroke-width: 1.2; }
+.jc3-wall { fill: color-mix(in srgb, var(--amber) 8%, var(--card)); stroke: var(--line-strong); stroke-width: 1.2; }
+.jc3-alcove { fill: color-mix(in srgb, var(--gray) 14%, var(--card)); stroke: var(--line-strong); stroke-width: 1.2; }
+.jc3-scroll { fill: var(--card); stroke: var(--text); stroke-width: 1.2; }
+.jc3-tatami { fill: color-mix(in srgb, var(--green) 18%, var(--card)); stroke: color-mix(in srgb, var(--green) 50%, var(--text)); stroke-width: 1.2; }
+.jc3-wood { fill: color-mix(in srgb, var(--amber) 22%, var(--card)); stroke: color-mix(in srgb, var(--amber) 55%, var(--text)); stroke-width: 1.2; }
+.jc3-shoji { fill: var(--card); stroke: var(--text); stroke-width: 1.4; opacity: .9; }
+
+/* --- omotenashi --- */
+.jc3-path { fill: none; stroke: var(--line-strong); stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.jc3-path.drawn { opacity: 1; }
+.jc3-st { opacity: .55; }
+.jc3-st.jc3-on { opacity: 1; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--amber) 70%, transparent)); }
+.jc3-stl { font: 600 12px/1 var(--mono); color: var(--muted); text-align: center; text-transform: uppercase; letter-spacing: .06em; }
+.jc3-noren { fill: color-mix(in srgb, var(--blue) 45%, var(--card)); stroke: var(--blue); stroke-width: 1.2; }
+.jc3-towel { fill: var(--card); stroke: var(--blue); stroke-width: 1.5; }
+.jc3-tray { fill: color-mix(in srgb, var(--gray) 35%, var(--card)); stroke: var(--text); stroke-width: 1.4; }
+.jc3-coin { fill: color-mix(in srgb, var(--amber) 55%, var(--card)); stroke: var(--amber); stroke-width: 1.2; }
+.jc3-guest {
+  box-sizing: border-box; border-radius: 50%; z-index: 3;
+  background: var(--c, var(--accent)); border: 3px solid var(--card); box-shadow: 0 0 0 2px var(--c, var(--accent));
+}
+.jc3-bub {
+  box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; align-items: center; text-align: center;
+  padding: 8px 8px; border-radius: 12px; z-index: 4;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.jc3-bub::after {
+  content: ''; position: absolute; bottom: -7.5px; left: calc(50% - 6px); width: 12px; height: 12px; transform: rotate(45deg);
+  background: inherit; border: solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent); border-width: 0 2px 2px 0;
+}
+.jc3-bub b { font: 700 13.5px/1.15 var(--sans); color: var(--text); white-space: nowrap; }
+.jc3-bub small { font: 500 12px/1.2 var(--sans); color: var(--muted); white-space: nowrap; }
+.jc3-rcpt {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 6px; font: 500 12.5px/1 var(--mono); color: var(--text);
+  background: var(--card); border: 1.5px solid var(--line-strong);
+}
+.jc3-rcpt p { display: flex; justify-content: space-between; margin: 0 0 6px; white-space: nowrap; }
+.jc3-rcpt p:last-child { margin-bottom: 0; }
+.jc3-rcpt span { color: var(--muted); }
+.jc3-rcpt .jc3-tot { border-top: 1.5px dashed var(--line-strong); padding-top: 6px; font-weight: 700; }
+.jc3-rcpt .jc3-tot span { color: var(--text); }
+.jc3-rcpt .jc3-tip b { color: var(--green); }
+.jc3-rcpt .jc3-tip.hidden { opacity: 0; }
+.jc3-nocoin {
+  box-sizing: border-box; position: relative; display: flex; align-items: center; justify-content: center; border-radius: 50%;
+  background: color-mix(in srgb, var(--amber) 25%, var(--card)); border: 2.5px solid var(--amber);
+}
+.jc3-nocoin b { font: 800 26px/1 var(--sans); color: var(--amber); }
+.jc3-nocoin i {
+  position: absolute; right: -6px; top: -6px; width: 22px; height: 22px; border-radius: 6px; font: 800 14px/22px var(--sans); font-style: normal;
+  text-align: center; color: var(--badge-ink); background: var(--red);
+}
+
+/* --- monozukuri & kaizen --- */
+.jc3-bench {
+  box-sizing: border-box; border-radius: 10px; transition: background-color var(--t), border-color var(--t);
+  background: color-mix(in srgb, var(--amber) 10%, var(--card)); border: 2px solid color-mix(in srgb, var(--amber) 45%, transparent);
+}
+.jc3-bench.jc3-clean { background: color-mix(in srgb, var(--green) 9%, var(--card)); border-color: color-mix(in srgb, var(--green) 55%, transparent); }
+.jc3-slot { box-sizing: border-box; border-radius: 6px; border: 1.5px dashed var(--line-strong); }
+.jc3-tool {
+  box-sizing: border-box; text-align: center; font: 600 11.5px/1 var(--sans); padding: 6px 0; border-radius: 6px; white-space: nowrap; color: var(--text); z-index: 2;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+}
+.jc3-note {
+  box-sizing: border-box; display: flex; flex-direction: column; gap: 3px; padding: 6px 8px; border-radius: 8px; z-index: 2;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.jc3-note b { font: 700 12px/1.1 var(--mono); color: var(--c, var(--muted)); text-transform: uppercase; white-space: nowrap; }
+.jc3-note.gray b { color: var(--muted); }
+.jc3-note small { font: 500 12px/1.2 var(--sans); color: var(--text); white-space: nowrap; }
+.wire.jc3-slope { stroke: var(--text); stroke-width: 3; opacity: .7; }
+.wire.jc3-slope.drawn { opacity: .7; }
+.jc3-axis { fill: none; stroke: var(--line-strong); stroke-width: 2; }
+.jc3-wheel svg { display: block; overflow: visible; transform: rotate(var(--jc3-rot, 0deg)); transition: transform calc(1s / var(--spd)) ease-in-out; }
+.jc3-q { fill: color-mix(in srgb, var(--blue) 12%, var(--card)); stroke: var(--line-strong); stroke-width: 1; transition: fill var(--t); }
+.jc3-q.jc3-lit { fill: color-mix(in srgb, var(--blue) 55%, var(--card)); }
+.jc3-rim { fill: none; stroke: var(--blue); stroke-width: 2.5; }
+.jc3-wheel text { font: 700 12px var(--mono); fill: var(--text); text-anchor: middle; dominant-baseline: middle; }
+.jc3-wedge svg { display: block; transform: rotate(var(--jc3-deg, 0deg)); transform-origin: 50% 100%; }
+.jc3-wedge path { fill: var(--amber); stroke: var(--text); stroke-width: 1; }
+.jc3-bar { box-sizing: border-box; border-radius: 5px 5px 0 0; background: color-mix(in srgb, var(--c, var(--gray)) 55%, var(--card)); border: 1.5px solid var(--c, var(--gray)); }
+.jc3-bv { font: 700 12px/1 var(--mono); color: var(--text); text-align: center; white-space: nowrap; }
+.jc3-bl { font: 600 11.5px/1 var(--mono); color: var(--muted); text-align: center; white-space: nowrap; }

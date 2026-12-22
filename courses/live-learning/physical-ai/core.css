@@ -1,0 +1,128 @@
+/* Physical AI track — Foundations lessons (core.js). Every class and id is prefixed ph1-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+.ph1-center { text-align: center; justify-content: center; }
+
+/* ---------- sense–think–act: loop boxes ---------- */
+.ph1-box {
+  display: flex; flex-direction: column; justify-content: center; gap: 6px; box-sizing: border-box; padding: 0 12px;
+  border-radius: 12px; color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.ph1-bh { font: 700 11.5px/1 var(--mono); color: var(--c, var(--text)); text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
+.ph1-bv { font: 500 12.5px/1.1 var(--mono); color: var(--text); white-space: nowrap; }
+.ph1-bv b { color: var(--c, var(--text)); }
+.wire.ph1-flow { stroke: var(--line-strong); stroke-width: 2; }
+
+/* ---------- sense–think–act: corridor ---------- */
+.stage .item.ph1-bot {
+  border-radius: 8px; box-sizing: border-box;
+  border: 2px solid var(--c, var(--blue));
+  background: color-mix(in srgb, var(--c, var(--blue)) 30%, var(--card));
+  transition: left calc(var(--d, .6s) / var(--spd)) linear, top var(--t), opacity var(--t), transform var(--t),
+    background-color var(--t), border-color var(--t), box-shadow var(--t);
+}
+.ph1-wh { position: absolute; left: 7px; top: -6px; width: 14px; height: 5px; border-radius: 2px; background: var(--text); opacity: .75; }
+.ph1-wh2 { top: auto; bottom: -6px; }
+.ph1-eye {
+  position: absolute; right: -6px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%;
+  background: var(--amber); box-shadow: 0 0 0 2px var(--card);
+}
+.ph1-wall {
+  box-sizing: border-box; border-radius: 3px; border: 1.5px solid var(--line-strong);
+  background: repeating-linear-gradient(45deg, var(--line-strong) 0 3px, transparent 3px 7px);
+}
+.ph1-stop { border-left: 2px dashed var(--amber); }
+.stage .item.ph1-ray {
+  border-top: 2px dashed color-mix(in srgb, var(--red) 75%, transparent);
+  transition: left calc(var(--d, .6s) / var(--spd)) linear, width calc(var(--d, .6s) / var(--spd)) linear, opacity var(--t), transform var(--t);
+}
+.ph1-dot { border-radius: 50%; background: var(--c, var(--blue)); }
+
+/* ---------- perception: sensor cards ---------- */
+.ph1-cap { font: 500 11.5px/1.2 var(--sans); color: var(--muted); margin-top: 6px; white-space: nowrap; }
+.ph1-cap b { color: var(--text); }
+.ph1-cam {
+  position: relative; height: 46px; border-radius: 7px; overflow: hidden;
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--blue) 22%, var(--card)) 0 58%,
+    color-mix(in srgb, var(--amber) 22%, var(--card)) 58% 100%);
+  border: 1px solid var(--line);
+}
+.ph1-cam::before {   /* far corner of the room */
+  content: ''; position: absolute; left: 58%; top: 0; bottom: 42%; width: 0; border-left: 1.5px solid color-mix(in srgb, var(--text) 25%, transparent);
+}
+.ph1-cam-b {
+  position: absolute; top: 8px; height: 32px; border-radius: 9px / 5px; box-sizing: border-box;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--red) 60%, var(--card)), var(--red) 45%, color-mix(in srgb, var(--red) 70%, #000));
+  border: 1.5px solid color-mix(in srgb, var(--red) 80%, #000);
+}
+.ph1-bars { display: flex; align-items: flex-end; height: 44px; gap: 0; padding: 0 1px; border-bottom: 1px solid var(--line-strong); }
+.ph1-bars i { flex: none; width: 3px; background: color-mix(in srgb, var(--c, var(--blue)) 70%, var(--card)); transition: background-color var(--t); }
+.ph1-bars i.ph1-hit { background: var(--red); }
+.ph1-dep { display: flex; height: 44px; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); }
+.ph1-dep i { flex: 1; }
+
+/* ---------- perception: top view ---------- */
+.ph1-room { fill: none; stroke: var(--line-strong); stroke-width: 1.5; stroke-dasharray: 5 4; opacity: 0; transition: opacity var(--t); }
+.ph1-obj { fill: color-mix(in srgb, var(--red) 25%, transparent); stroke: var(--red); stroke-width: 1.5; opacity: 0; transition: opacity var(--t); }
+.ph1-room.ph1-on { opacity: .8; }
+.ph1-obj.ph1-on { opacity: .7; }
+.wire.ph1-beam { stroke: color-mix(in srgb, var(--blue) 45%, transparent); stroke-width: 1; }
+.ph1-pt { fill: var(--c, var(--blue)); opacity: 0; transition: opacity calc(.3s / var(--spd)), fill var(--t); }
+.ph1-pt.ph1-on { opacity: 1; }
+.wire.ph1-jump { stroke: var(--red); stroke-width: 3; }
+.wire.ph1-near { stroke: var(--red); stroke-width: 2.4; }
+.ph1-lidar {
+  border-radius: 50%; box-sizing: border-box; border: 2.5px solid var(--c, var(--blue));
+  background: color-mix(in srgb, var(--c, var(--blue)) 25%, var(--card));
+}
+.ph1-spin { position: absolute; left: 50%; top: 50%; width: 11px; height: 3px; margin-top: -1.5px; border-radius: 2px; background: var(--c, var(--blue)); transform-origin: 0 50%; }
+.ph1-spinning .ph1-spin { animation: ll-spin calc(.9s / var(--spd)) linear infinite; }
+.ph1-ring { border-radius: 50%; box-sizing: border-box; border: 2.5px dashed var(--c, var(--red)); background: color-mix(in srgb, var(--c, var(--red)) 8%, transparent); }
+
+/* ---------- SLAM: occupancy grid ---------- */
+.ph1-cell {
+  fill: color-mix(in srgb, var(--gray) 22%, var(--card)); stroke: var(--line); stroke-width: 1;
+  opacity: 0; transition: fill calc(.35s / var(--spd)), opacity var(--t);
+}
+.ph1-cell.ph1-on { opacity: 1; }
+.ph1-cell.ph1-free { fill: var(--card); }
+.ph1-cell.ph1-occ { fill: color-mix(in srgb, var(--text) 72%, var(--card)); }
+.wire.ph1-sbeam { stroke: var(--red); stroke-width: 1.8; }
+.wire.ph1-opath { stroke: var(--amber); stroke-width: 2.4; }
+.wire.ph1-cpath { stroke: var(--green); stroke-width: 2.6; }
+.wire.ph1-tpath.drawn { stroke: var(--text); stroke-width: 1.6; stroke-dasharray: .012 .01; opacity: .7; }
+.wire.ph1-see.drawn { stroke: var(--amber); stroke-width: 2; stroke-dasharray: .05 .035; }
+.wire.ph1-link { stroke: var(--purple); stroke-width: 2.4; }
+.stage .wire.dim { opacity: .3; }
+.ph1-pd { border-radius: 50%; background: var(--c, var(--amber)); box-shadow: 0 0 0 1.5px var(--card); }
+.stage .item.ph1-rb {
+  border-radius: 50%; box-sizing: border-box; border: 2.5px solid var(--c, var(--blue));
+  background: color-mix(in srgb, var(--c, var(--blue)) 35%, var(--card)); z-index: 3;
+  transition: left calc(.28s / var(--spd)) linear, top calc(.28s / var(--spd)) linear, opacity var(--t), transform var(--t);
+}
+.ph1-rb i {
+  position: absolute; left: 50%; top: 50%; width: 13px; height: 3px; margin-top: -1.5px; border-radius: 2px;
+  background: var(--c, var(--blue)); transform-origin: 0 50%; transition: transform calc(.28s / var(--spd)) linear;
+}
+.ph1-rb i::after {
+  content: ''; position: absolute; right: -4px; top: -3.5px; border: 5px solid transparent; border-left: 6px solid var(--c, var(--blue)); border-right: 0;
+}
+.ph1-lm {
+  display: grid; place-items: center; box-sizing: border-box; border-radius: 6px; z-index: 2;
+  font: 800 12.5px/1 var(--mono); color: var(--badge-ink); background: var(--c, var(--purple));
+  box-shadow: 0 0 0 2px var(--card);
+}
+.ph1-lm.ph1-ghost { color: var(--c, var(--amber)); background: var(--card); border: 2px dashed var(--c, var(--amber)); box-shadow: none; }
+.ph1-legend { display: flex; gap: 14px; font: 500 11.5px/18px var(--sans); color: var(--muted); white-space: nowrap; }
+.ph1-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.ph1-sw {
+  display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--gray) 22%, var(--card));
+}
+.ph1-sw.ph1-free { background: var(--card); border-color: var(--line-strong); }
+.ph1-sw.ph1-occ { background: color-mix(in srgb, var(--text) 72%, var(--card)); }
+.ph1-sw.ph1-swo { height: 3px; border: 0; background: var(--amber); }
+.ph1-sw.ph1-swc { height: 3px; border: 0; background: var(--green); }

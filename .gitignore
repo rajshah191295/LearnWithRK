@@ -4,3 +4,4 @@ Thumbs.db
 # Never publish source books or audio
 book-source/
 *.mp3
+__pycache__/

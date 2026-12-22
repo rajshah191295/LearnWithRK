@@ -1,0 +1,101 @@
+/* Transformers & LLMs track — real-world lessons A (realworld.js). Every class is prefixed rw-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+/* ---------- eval table (llm-eval) ---------- */
+.rw-erow {
+  display: flex; align-items: center; gap: 8px; box-sizing: border-box; padding: 0 10px; border-radius: 8px;
+  font: 500 12.5px/1.2 var(--sans); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  border-left: 5px solid var(--c, var(--gray));
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.rw-erow.rw-head {
+  border: 0; background: transparent; padding-left: 15px;
+  font: 600 11px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em;
+}
+.rw-erow.rw-head .rw-id, .rw-erow.rw-head .rw-kind { color: var(--muted); }
+.rw-id { flex: none; width: 62px; font: 700 12px/1 var(--mono); color: var(--c, var(--text)); }
+.rw-q { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.rw-kind { flex: none; width: 70px; font: 500 11.5px/1 var(--mono); font-style: normal; color: var(--muted); }
+.rw-cell {
+  flex: none; width: 52px; box-sizing: border-box; text-align: center; padding: 4px 0; border-radius: 5px;
+  font: 700 12px/1 var(--mono); color: var(--c, var(--muted));
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, transparent);
+}
+.rw-head .rw-cell { background: transparent; font-weight: 600; }
+
+/* pass-rate bars */
+.rw-prow {
+  display: flex; align-items: center; gap: 10px; box-sizing: border-box; padding: 0 10px; border-radius: 8px;
+  font: 600 12.5px/1 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.rw-bl { width: 84px; flex: none; white-space: nowrap; }
+.rw-bar { flex: 1; height: 11px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+.rw-bar i { display: block; height: 100%; width: 0; border-radius: 6px; background: var(--c, var(--blue)); transition: width calc(.8s / var(--spd)) ease; }
+.rw-bv { flex: none; min-width: 84px; text-align: right; white-space: nowrap; padding: 2px 3px; border-radius: 4px; }
+
+/* run card / rubric / gate */
+.rw-run .field b { font-size: 12px; white-space: nowrap; max-width: 215px; overflow: hidden; text-overflow: ellipsis; }
+.rw-run .field b.green, .rw-run .field b.red { color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
+.rw-rl { margin: 4px 0 0; font: 12.5px/1.35 var(--sans); color: var(--text); }
+.rw-rl b { display: inline-block; width: 22px; font: 700 12.5px/1 var(--mono); color: var(--c, var(--amber)); }
+.rw-rl.rw-pass { margin-top: 8px; font: 600 12.5px/1.3 var(--mono); color: var(--c, var(--amber)); }
+.rw-verdict {
+  margin-top: 8px; padding: 7px 10px; border-radius: 8px; text-align: center;
+  font: 700 13px/1.2 var(--mono); color: var(--badge-ink); background: var(--c, var(--red));
+}
+
+/* ---------- guardrails pipeline ---------- */
+.rw-stg {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  box-sizing: border-box; padding: 0 6px; border-radius: 10px; text-align: center; color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.rw-stg b { font: 700 13.5px/1 var(--mono); color: var(--c, var(--text)); white-space: nowrap; }
+.rw-stg small { font: 600 11.5px/1.2 var(--mono); color: var(--muted); white-space: nowrap; padding: 2px 4px; border-radius: 4px; }
+.rw-req { box-sizing: border-box; }
+.rw-req b { font-weight: 700; padding: 1px 4px; border-radius: 4px; }
+
+/* retrieved document */
+.rw-doc .hd { margin-bottom: 4px; }
+.rw-ln {
+  position: relative; margin: 5px 0 0; padding: 5px 8px; border-radius: 6px;
+  font: 12.5px/1.35 var(--sans); color: var(--text);
+  border-left: 3px solid var(--c, var(--line));
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, transparent);
+  transition: background-color var(--t), border-color var(--t), color var(--t);
+}
+.rw-ln.rw-cut { text-decoration: line-through; color: var(--muted); }
+.rw-note {
+  display: block; margin-top: 3px; text-decoration: none; font: 700 11px/1.2 var(--mono); color: var(--c, var(--muted));
+  transition: opacity var(--t);
+}
+.rw-ln.rw-cut .rw-note { text-decoration: none; display: block; }
+.rw-tag { position: absolute; top: 12px; right: 12px; font: 600 11.5px/1 var(--mono); color: var(--c, var(--purple)); transition: opacity var(--t); }
+
+/* tool allow-list */
+.rw-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 2px; }
+.rw-tl {
+  font: 600 12px/1 var(--mono); font-style: normal; padding: 5px 9px; border-radius: 999px; color: var(--c, var(--gray));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+  transition: opacity var(--t), transform var(--t);
+}
+.rw-tl.rw-no { text-decoration: line-through; }
+.rw-tl.green::before { content: "✓ "; }
+.rw-tl.rw-no::before { content: "✗ "; }
+.card .field b.green, .card .field b.red { color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
+
+/* output filter */
+.rw-kv {
+  display: flex; gap: 10px; align-items: baseline; margin-top: 5px; padding: 6px 8px; border-radius: 7px;
+  font: 12.5px/1.4 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--amber)) 10%, transparent);
+}
+.rw-kv i { flex: none; width: 66px; font: 600 12px/1.4 var(--mono); font-style: normal; color: var(--muted); }
+.rw-kv span { flex: 1; padding: 0 3px; border-radius: 4px; }
+.rw-pii { background: color-mix(in srgb, var(--red) 22%, transparent); color: var(--text); padding: 0 2px; border-radius: 3px; }
+.rw-red { background: color-mix(in srgb, var(--green) 20%, transparent); color: var(--text); font: 700 12px/1 var(--mono); padding: 1px 3px; border-radius: 3px; }

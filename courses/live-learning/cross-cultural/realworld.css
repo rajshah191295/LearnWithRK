@@ -1,0 +1,171 @@
+/* Cross-Cultural Collaboration track — Real world lessons (realworld.js). Every class and id is prefixed cc4-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* ---------- people: simple SVG figure + name ---------- */
+.cc4-fig { text-align: center; z-index: 3; }
+.cc4-svg { display: block; width: 64px; height: 64px; overflow: visible; }
+.cc4-svg .cc4-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.cc4-svg .cc4-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.cc4-svg .cc4-eye { fill: var(--text); }
+.cc4-svg .cc4-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.cc4-svg .cc4-tie { fill: var(--card); stroke: var(--c, var(--gray)); stroke-width: 1.4; opacity: 0; }
+.cc4-fig.cc4-mgr .cc4-tie { opacity: 1; }
+.cc4-fig:not(.cc4-hap):not(.cc4-sad) .cc4-mo-ok,
+.cc4-fig.cc4-hap .cc4-mo-hap,
+.cc4-fig.cc4-sad .cc4-mo-sad { opacity: 1; }
+.cc4-fig > b, .cc4-fig > small { display: block; width: 150px; margin-left: -43px; text-align: center; white-space: nowrap; }
+.cc4-fig > b { font: 700 13px/1.2 var(--sans); color: var(--text); margin-top: 3px; }
+.cc4-fig > small { font: 500 11.5px/1.2 var(--mono); color: var(--muted); }
+.cc4-fig.cc4-glow .cc4-svg { filter: drop-shadow(0 0 7px color-mix(in srgb, var(--c, var(--accent)) 80%, transparent)); }
+.cc4-fig.cc4-glow > b { color: var(--c, var(--accent)); }
+
+/* ---------- speech bubbles (tail left / right) ---------- */
+.cc4-bub {
+  box-sizing: border-box; padding: 9px 13px; border-radius: 12px; z-index: 4;
+  font: 500 14.5px/1.35 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .5);
+}
+.cc4-bub b { color: var(--c, var(--text)); }
+.cc4-bub small { display: block; font: 500 12px/1.3 var(--sans); color: var(--muted); margin-top: 4px; }
+.cc4-bub::after {
+  content: ''; position: absolute; top: 20px; width: 11px; height: 11px; transform: rotate(45deg);
+  background: inherit; border: 0 solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+}
+.cc4-bub.cc4-tl::after { left: -7.5px; border-left-width: 2px; border-bottom-width: 2px; }
+.cc4-bub.cc4-tr::after { right: -7.5px; border-right-width: 2px; border-top-width: 2px; }
+
+/* ---------- shared bits ---------- */
+.cc4-card, .cc4-side { box-sizing: border-box; }
+.cc4-card .hd, .cc4-side .hd { white-space: normal; }
+.cc4-li { font: 500 13px/1.35 var(--sans); color: var(--text); padding: 6px 9px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); }
+.cc4-li b { color: var(--c, var(--text)); }
+.cc4-li.cc4-no { background: color-mix(in srgb, var(--red) 13%, transparent); }
+.cc4-li.cc4-yes { background: color-mix(in srgb, var(--green) 18%, transparent); font-weight: 600; }
+.cc4-reg { transition: border-color var(--t), box-shadow var(--t), opacity var(--t), transform var(--t); }
+.cc4-reg .region-l { color: var(--c, var(--muted)); letter-spacing: .04em; }
+.cc4-reg.cc4-hot { border-style: solid; border-color: var(--c, var(--accent)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--accent)) 18%, transparent); }
+.field b.cc4-amb { color: var(--text); background: color-mix(in srgb, var(--amber) 28%, transparent); }
+.field b.cc4-red { color: var(--text); background: color-mix(in srgb, var(--red) 30%, transparent); }
+.cc4-card .field b, .cc4-side .field b { font-size: 12.5px; text-align: right; }
+
+/* ---------- 1. Japan–India: hours ---------- */
+.cc4-hrow { display: grid; grid-template-columns: 74px 1fr; align-items: center; gap: 8px; margin-top: 8px; }
+.cc4-hl { font: 700 13px/1.15 var(--sans); color: var(--text); }
+.cc4-hl small { display: block; font: 500 10.5px/1.2 var(--mono); color: var(--muted); }
+.cc4-htr { position: relative; height: 26px; border-radius: 6px; background: color-mix(in srgb, var(--line) 60%, transparent); }
+.cc4-htr i {
+  position: absolute; top: 0; bottom: 0; border-radius: 6px; font: 600 11.5px/26px var(--mono); font-style: normal; text-align: center;
+  color: var(--text); background: color-mix(in srgb, var(--c, var(--gray)) 40%, var(--card)); border: 1.5px solid var(--c, var(--gray)); box-sizing: border-box; white-space: nowrap;
+}
+.cc4-htr.cc4-ax { height: 14px; background: none; }
+.cc4-htr.cc4-ax em { position: absolute; top: 0; transform: translateX(-50%); font: 600 11px/1 var(--mono); font-style: normal; color: var(--muted); }
+
+/* reporting timeline */
+.cc4-tln { font: 600 12.5px/1.25 var(--mono); color: var(--muted); margin-top: 10px; }
+.cc4-tln b { color: var(--text); }
+.cc4-days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 5px; }
+.cc4-wk { display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; }
+.cc4-wk i { display: block; width: 18px; height: 18px; border-radius: 50%; background: var(--c, var(--gray)); }
+.cc4-wk.gray i { background: transparent; border: 2px dashed var(--line-strong); box-sizing: border-box; }
+.cc4-wk em { font: 600 11px/1 var(--mono); font-style: normal; color: var(--muted); }
+.cc4-wk small { font: 600 11.5px/1.2 var(--sans); color: var(--text); }
+.cc4-wk.gray small { color: var(--muted); }
+
+/* definition of done checklist */
+.cc4-chk { display: flex; align-items: center; gap: 8px; }
+.cc4-chk i {
+  flex: none; width: 16px; height: 16px; border-radius: 4px; box-sizing: border-box;
+  border: 2px solid var(--line-strong); display: grid; place-items: center; font: 700 11px/1 var(--sans); font-style: normal;
+  transition: background-color var(--t), border-color var(--t);
+}
+.cc4-chk.cc4-ok i { background: var(--green); border-color: var(--green); }
+.cc4-chk.cc4-ok i::after { content: '✓'; color: var(--badge-ink); }
+
+/* Q&A sheet */
+.cc4-qa { display: grid; grid-template-columns: 42px 1fr 40px 112px; gap: 4px 8px; align-items: start; font: 500 12.5px/1.3 var(--sans); }
+.cc4-qa > span { font: 600 11px/1.2 var(--mono); color: var(--muted); text-transform: uppercase; }
+.cc4-qa > b { font: 700 12.5px/1.3 var(--mono); color: var(--c, var(--purple)); padding-top: 5px; }
+.cc4-qa > em { font-style: normal; color: var(--text); padding-top: 5px; }
+.cc4-qa > em.green, .cc4-qa > em.amber { padding: 4px 7px; border-radius: 7px; background: color-mix(in srgb, var(--c) 16%, transparent); }
+.cc4-qa > em small { display: block; font: 600 11px/1.2 var(--mono); color: var(--c, var(--muted)); }
+.cc4-qa > span:not(:nth-child(-n+4)) { font: 500 12px/1.3 var(--mono); color: var(--muted); text-transform: none; padding-top: 5px; }
+
+/* ---------- 2. leading a multicultural team: the team map ---------- */
+.cc4-chart { box-sizing: border-box; }
+.cc4-sc { padding: 3px 8px 4px; margin-top: 2px; border-radius: 9px; transition: background-color var(--t); }
+.cc4-sc.cc4-on { background: color-mix(in srgb, var(--accent) 13%, transparent); }
+.cc4-scn { display: flex; align-items: baseline; gap: 8px; }
+.cc4-scn b { font: 700 13px/1.2 var(--sans); color: var(--text); }
+.cc4-scn span { font: 500 11.5px/1.2 var(--mono); color: var(--muted); flex: 1; }
+.cc4-scn em { font: 700 11.5px/1 var(--mono); font-style: normal; color: var(--muted); opacity: 0; transition: opacity var(--t); }
+.cc4-sct { position: relative; height: 22px; margin: 3px 12px 0 10px; }
+.cc4-sct::before { content: ''; position: absolute; left: 0; right: 0; top: 10px; height: 2px; background: var(--line-strong); border-radius: 2px; }
+.cc4-spr {
+  position: absolute; top: 4px; height: 14px; border-radius: 7px; opacity: 0;
+  background: color-mix(in srgb, var(--amber) 28%, transparent); border: 1.5px solid color-mix(in srgb, var(--amber) 70%, transparent);
+  margin-left: -9px; padding-right: 18px; transition: opacity var(--t);
+}
+.cc4-dot {
+  position: absolute; top: 2px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; box-sizing: border-box;
+  display: grid; place-items: center; font: 700 10.5px/1 var(--mono); color: var(--badge-ink);
+  background: var(--c, var(--gray)); border: 1.5px solid var(--card); opacity: 0; transform: scale(.4);
+  transition: opacity var(--t), transform var(--t);
+}
+.cc4-chart.cc4-st1 .cc4-dot, .cc4-chart.cc4-st2 .cc4-dot { opacity: 1; transform: none; }
+.cc4-chart.cc4-st2 .cc4-spr, .cc4-chart.cc4-st2 .cc4-scn em { opacity: 1; }
+.cc4-sc.cc4-big .cc4-spr { background: color-mix(in srgb, var(--red) 26%, transparent); border-color: color-mix(in srgb, var(--red) 75%, transparent); }
+.cc4-sc.cc4-big .cc4-scn em { color: var(--red); }
+
+/* speaking-time bars */
+.cc4-tk, .cc4-hc { display: grid; grid-template-columns: 58px 1fr 1fr; gap: 5px 8px; align-items: center; }
+.cc4-hc { grid-template-columns: 96px 1fr 1fr; }
+.cc4-tk > small, .cc4-hc > small { font: 600 11px/1 var(--mono); color: var(--muted); text-transform: uppercase; }
+.cc4-tk > b, .cc4-hc > b { font: 600 12.5px/1.2 var(--sans); color: var(--text); }
+.cc4-tkb, .cc4-hcb { display: flex; align-items: center; gap: 5px; }
+.cc4-tkb i, .cc4-hcb i { display: block; height: 13px; border-radius: 4px; background: var(--c, var(--gray)); }
+.cc4-tkb i.gray, .cc4-hcb i.gray { background: color-mix(in srgb, var(--gray) 55%, var(--card)); }
+.cc4-tkb em, .cc4-hcb em { font: 700 11.5px/1 var(--mono); font-style: normal; color: var(--text); }
+
+/* ---------- 3. the playbook document ---------- */
+.cc4-doc {
+  box-sizing: border-box; padding: 12px 14px; border-radius: 10px;
+  background: var(--card); border: 1.5px solid var(--line-strong); box-shadow: 0 12px 26px -16px rgba(15, 20, 40, .55);
+}
+.cc4-doch { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-bottom: 8px; border-bottom: 1.5px solid var(--line); }
+.cc4-doch b { font: 700 15px/1.2 var(--sans); color: var(--text); }
+.cc4-doch span { font: 600 11.5px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.cc4-pbg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+.cc4-sec {
+  box-sizing: border-box; min-height: 64px; padding: 6px 9px; border-radius: 8px;
+  border: 1.5px solid var(--line); border-left: 4px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 5%, var(--card));
+  transition: opacity var(--t), background-color var(--t), border-color var(--t), box-shadow var(--t);
+}
+.cc4-sec b { display: flex; align-items: center; gap: 6px; font: 700 13px/1.2 var(--sans); color: var(--text); }
+.cc4-sec b i {
+  flex: none; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center;
+  font: 700 11px/1 var(--mono); font-style: normal; color: var(--accent-ink); background: var(--accent);
+}
+.cc4-sec span { display: block; margin-top: 3px; font: 500 11.5px/1.3 var(--sans); color: var(--muted); }
+.cc4-sec.cc4-off { opacity: .28; border-left-color: var(--line-strong); }
+.cc4-sec.cc4-off span { visibility: hidden; }
+.cc4-sec.cc4-cur { background: color-mix(in srgb, var(--accent) 16%, var(--card)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent); }
+.cc4-sec.cc4-cur span, .cc4-sec.cc4-use span { color: var(--text); }
+.cc4-sec.cc4-use { border-left-color: var(--blue); background: color-mix(in srgb, var(--blue) 15%, var(--card)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 28%, transparent); }
+.cc4-sec.cc4-use b i { background: var(--blue); color: var(--badge-ink); }
+
+.cc4-lad { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+.cc4-lad span {
+  font: 600 12px/1.2 var(--mono); padding: 6px 9px; border-radius: 7px; color: var(--text);
+  background: color-mix(in srgb, var(--c) 16%, transparent); border-left: 3px solid var(--c);
+}
+.cc4-lad span:nth-child(2) { margin-left: 16px; }
+.cc4-lad span:nth-child(3) { margin-left: 32px; }
+.cc4-scn2 { display: grid; grid-template-columns: 66px 1fr; gap: 6px; padding: 6px 0; border-top: 1px dashed var(--line); }
+.cc4-scn2:first-of-type { border-top: 0; }
+.cc4-scn2 > b { font: 700 12px/1.3 var(--mono); color: var(--c, var(--text)); }
+.cc4-scn2 > span { font: 500 12.5px/1.35 var(--sans); color: var(--text); }
+.cc4-scn2 em { font: 700 11px/1 var(--mono); font-style: normal; color: var(--blue); white-space: nowrap; }
+.cc4-li .cc4-rt { display: block; margin-top: 2px; font: 700 12px/1.2 var(--mono); color: var(--c, var(--accent)); }

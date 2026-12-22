@@ -1,0 +1,97 @@
+/* Transformers & LLMs track — real-world lessons B (realworld-b.js): cost & latency, RAG system design.
+ * Every class is prefixed rb-. Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+/* ---------- compact cards ---------- */
+.rb-cmp .hd { font-size: 13px; margin-bottom: 4px; }
+.rb-cmp .field { font-size: 12px; padding: 4px 8px; margin-top: 4px; white-space: nowrap; }
+.rb-note { font: 500 11px/1.35 var(--sans); color: var(--muted); margin-top: 6px; white-space: normal; }
+
+/* ---------- cost & latency: token bar, price table ---------- */
+.rb-tbar { display: flex; gap: 2px; height: 14px; margin: 2px 0 6px; border-radius: 6px; overflow: hidden; }
+.rb-seg { display: block; height: 100%; background: var(--c, var(--gray)); transition: background var(--t); }
+.rb-seg.rb-cached {
+  background: repeating-linear-gradient(45deg, var(--c, var(--purple)) 0 5px, color-mix(in srgb, var(--c, var(--purple)) 35%, var(--card)) 5px 10px);
+}
+.rb-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; background: var(--c, var(--gray)); vertical-align: 0; }
+.rb-pt {
+  display: grid; grid-template-columns: 52px 1fr 1fr 1fr; gap: 3px; margin-top: 2px;
+  font: 500 12px/1 var(--mono); color: var(--text); text-align: right;
+}
+.rb-pt > * { padding: 6px 6px; border-radius: 5px; background: color-mix(in srgb, var(--c, var(--amber)) 9%, transparent); }
+.rb-pt > i { font-style: normal; color: var(--muted); font-size: 11px; }
+.rb-pt > b { text-align: left; font-weight: 700; }
+.rb-pt > span:first-child { background: none; }
+
+/* ---------- cost & latency: timeline ---------- */
+.rb-track {
+  display: flex; box-sizing: border-box; border-radius: 6px; overflow: hidden;
+  background: var(--surface-2); border: 1px solid var(--line);
+}
+.rb-track i { display: block; height: 100%; width: 0; transition: width calc(.8s / var(--spd)) ease; }
+.rb-tf { background: var(--amber); }
+.rb-tg { background: var(--blue); }
+.rb-tg.rb-stream {
+  background: repeating-linear-gradient(90deg, var(--green) 0 6px, color-mix(in srgb, var(--green) 45%, var(--card)) 6px 9px);
+}
+.rb-tlv { font: 500 12.5px/1.3 var(--mono); color: var(--muted); white-space: nowrap; }
+.rb-tlv b { color: var(--text); }
+
+/* ---------- cost & latency: lever table ---------- */
+.rb-row {
+  display: grid; grid-template-columns: 172px 84px 72px 1fr; align-items: center; gap: 8px;
+  box-sizing: border-box; padding: 0 10px; border-radius: 7px;
+  font: 500 12px/1 var(--mono); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  border-left: 5px solid var(--c, var(--gray));
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.rb-row > b { font-weight: 700; text-align: right; padding: 2px 4px; border-radius: 4px; overflow: hidden; text-overflow: ellipsis; }
+.rb-row.rb-h { border: none; background: none; font: 600 11px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.rb-row.rb-h > span:not(:first-child) { text-align: right; }
+
+/* ---------- RAG: pipeline boxes ---------- */
+.rb-box {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  box-sizing: border-box; border-radius: 10px; text-align: center; color: var(--text); z-index: 2;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, var(--card));
+}
+.rb-box > b { font: 700 13px/1 var(--mono); color: var(--c, var(--text)); }
+.rb-box small { font: 500 11px/1.1 var(--mono); color: var(--muted); white-space: nowrap; }
+
+/* ---------- RAG: candidate list ---------- */
+.rb-ch { display: grid; grid-template-columns: 1fr 44px 52px; gap: 8px; padding: 0 10px 0 8px; font: 600 11px/1 var(--mono); color: var(--muted); }
+.rb-ch i { font-style: normal; text-align: right; }
+.rb-cand {
+  display: grid; grid-template-columns: 26px 1fr 44px 52px; align-items: center; gap: 8px; z-index: 3;
+  box-sizing: border-box; padding: 0 10px 0 6px; border-radius: 6px;
+  font: 500 12px/1 var(--mono); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.rb-n { font-weight: 700; color: var(--c, var(--muted)); }
+.rb-ct { overflow: hidden; text-overflow: ellipsis; font-family: var(--sans); }
+.rb-ct small { font: 500 11px/1 var(--mono); color: var(--muted); }
+.rb-cand > i { font-style: normal; text-align: right; color: var(--muted); }
+.rb-rr { text-align: right; font-weight: 700; padding: 2px 4px; border-radius: 4px; }
+
+/* ---------- RAG: prompt, answer, eval ---------- */
+.rb-src {
+  margin: 3px 0 0; padding: 2px 6px; border-radius: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font: 500 11px/1.4 var(--mono); color: var(--text); background: color-mix(in srgb, var(--green) 12%, transparent);
+}
+.rb-src small { color: var(--muted); font-size: 10.5px; }
+.rb-src.rb-sys { background: color-mix(in srgb, var(--gray) 12%, transparent); color: var(--muted); }
+.rb-src.rb-q { background: color-mix(in srgb, var(--amber) 14%, transparent); }
+.rb-ans { margin: 2px 0 6px; font: 500 14px/1.45 var(--sans); color: var(--text); }
+.rb-ans b { color: var(--c, var(--green)); font-family: var(--mono); }
+.rb-cite { margin: 0; font: 500 11.5px/1.3 var(--mono); color: var(--muted); }
+.rb-chip { justify-content: center; box-sizing: border-box; }
+.rb-hrow {
+  display: grid; grid-template-columns: 104px 1fr 92px; align-items: center; gap: 8px; margin-top: 6px;
+  font: 500 11.5px/1 var(--mono); color: var(--text); white-space: nowrap;
+}
+.rb-hrow > b { text-align: right; color: var(--c, var(--text)); }
+.rb-hbar { height: 11px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+.rb-hbar i { display: block; height: 100%; width: 0; border-radius: 6px; background: var(--c, var(--accent)); transition: width calc(.8s / var(--spd)) ease; }
+.wire.rb-fb { stroke: var(--amber); }

@@ -1,0 +1,143 @@
+/* Learning How to Learn track — Intermediate stage visuals (intermediate.js). Every class is prefixed ll22-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* ---------- people: simple SVG figure + name ---------- */
+.ll22-fig { text-align: center; z-index: 3; }
+.ll22-svg { display: block; width: 64px; height: 64px; overflow: visible; }
+.ll22-svg .ll22-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.ll22-svg .ll22-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.ll22-svg .ll22-eye { fill: var(--text); }
+.ll22-svg .ll22-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.ll22-fig:not(.ll22-hap):not(.ll22-sad) .ll22-mo-ok,
+.ll22-fig.ll22-hap .ll22-mo-hap,
+.ll22-fig.ll22-sad .ll22-mo-sad { opacity: 1; }
+.ll22-fig b, .ll22-fig small { display: block; width: 140px; margin-left: -38px; text-align: center; white-space: nowrap; }
+.ll22-fig b { font: 700 13px/1.2 var(--sans); color: var(--text); margin-top: 3px; }
+.ll22-fig small { font: 500 12px/1.2 var(--mono); color: var(--muted); }
+
+/* ---------- speech bubbles ---------- */
+.ll22-bub {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 12px; z-index: 4;
+  font: 500 13.5px/1.35 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .5);
+}
+.ll22-bub::after {
+  content: ''; position: absolute; width: 11px; height: 11px; transform: rotate(45deg);
+  background: inherit; border: 0 solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+}
+.ll22-bub.ll22-bl::after { bottom: -7.5px; left: 24px; border-right-width: 2px; border-bottom-width: 2px; }
+.ll22-bub.ll22-lf::after { left: -7.5px; top: 12px; border-left-width: 2px; border-bottom-width: 2px; }
+
+/* small status tag */
+.ll22-tag {
+  font: 700 12px/1 var(--mono); text-align: center; padding: 5px 9px; border-radius: 999px; white-space: nowrap; z-index: 4;
+  color: var(--badge-ink); background: var(--c, var(--gray)); box-shadow: 0 6px 14px -8px var(--c, var(--gray));
+}
+
+/* row labels and legend */
+.ll22-rowl { white-space: nowrap; }
+.ll22-rowl b { font: 700 14px/1.2 var(--sans); color: var(--text); margin-right: 8px; }
+.ll22-rowl small { font: 500 12px/1.2 var(--mono); color: var(--muted); }
+.ll22-leg .chip { font-size: 12px; padding: 5px 9px; }
+.ll22-leg .chip b { color: var(--c); }
+
+/* ---------- tiles (problems / letters) ---------- */
+.ll22-tile {
+  box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 8px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+}
+.ll22-tile b { font: 700 16px/1 var(--mono); color: var(--text); }
+.stage .item.ll22-drop { opacity: .35; transform: translateY(14px) rotate(8deg); }
+
+/* ---------- bars in cards ---------- */
+.ll22-sub { font: 700 11.5px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 10px 0 2px; }
+.ll22-brow { display: grid; grid-template-columns: 74px 1fr 38px; align-items: center; gap: 8px; margin-top: 6px; white-space: nowrap; }
+#ll22-ch-chess .ll22-brow { grid-template-columns: 132px 1fr 26px; }
+.ll22-brow i { font: 500 12.5px/1.2 var(--mono); font-style: normal; color: var(--text); }
+.ll22-brow b { font: 700 13px/1 var(--mono); color: var(--text); text-align: right; }
+.ll22-track { display: block; height: 14px; border-radius: 7px; background: var(--surface-2, color-mix(in srgb, var(--text) 8%, transparent)); overflow: hidden; }
+.ll22-fill { display: block; width: 0; height: 100%; border-radius: 7px; background: var(--c, var(--gray)); transition: width calc(.9s / var(--spd)) ease; }
+
+/* flow rows: label + text */
+.ll22-flow { display: flex; align-items: center; gap: 8px; padding: 7px 9px; margin-top: 6px; border-radius: 8px; white-space: nowrap;
+  font: 500 13px/1.2 var(--sans); color: var(--text); background: color-mix(in srgb, var(--c, var(--gray)) 13%, transparent); }
+.ll22-flow i { flex: none; width: 58px; font: 700 12px/1 var(--mono); font-style: normal; color: var(--c, var(--muted)); }
+.ll22-flow > b { color: var(--muted); }
+.ll22-flow .ll22-neg, .ll22-flow .ll22-pos { margin-left: auto; font: 700 13px/1 var(--mono); }
+.ll22-neg { color: var(--red); }
+.ll22-pos { color: var(--green); }
+.ll22-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* ---------- deliberate practice ---------- */
+.ll22-cell {
+  box-sizing: border-box; border-radius: 6px; text-align: center;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--line-strong)) 70%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 18%, var(--card));
+}
+.ll22-cell small { display: block; font: 500 10px/1 var(--mono); color: var(--muted); margin-top: 4px; }
+.ll22-cell b { display: block; font: 700 14px/1 var(--mono); color: var(--text); margin-top: 6px; }
+.ll22-bracket { box-sizing: border-box; border-radius: 9px; border: 2.5px dashed var(--c, var(--red)); z-index: 2; }
+.stage .item.ll22-col {
+  box-sizing: border-box; border-radius: 6px 6px 2px 2px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 55%, var(--card)); border: 2px solid var(--c, var(--gray));
+  transition: top var(--t) ease, height var(--t) ease, opacity var(--t), background-color var(--t), border-color var(--t);
+}
+.ll22-col b { position: absolute; left: 0; right: 0; top: -19px; text-align: center; font: 700 13px/1 var(--mono); color: var(--text); }
+.ll22-coll { text-align: center; font: 500 11.5px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.ll22-rule { display: flex; align-items: center; gap: 9px; padding: 5px 8px; margin-top: 5px; border-radius: 8px;
+  font: 500 13.5px/1.2 var(--sans); color: var(--text); white-space: nowrap; transition: opacity var(--t), background-color var(--t), box-shadow var(--t);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, transparent); }
+.ll22-rule i { flex: none; display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%;
+  font: 800 11.5px/1 var(--mono); font-style: normal; color: var(--badge-ink); background: var(--c, var(--gray)); }
+.ll22-rule.ll22-on { background: color-mix(in srgb, var(--c, var(--gray)) 24%, var(--card)); box-shadow: inset 0 0 0 2px var(--c, var(--gray)); }
+.ll22-xrow {
+  box-sizing: border-box; padding: 7px 10px; margin-top: 6px; border-radius: 9px; white-space: nowrap;
+  font: 600 13px/1.2 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 11%, var(--card));
+}
+.ll22-zones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.ll22-zones > div { padding: 7px 6px; border-radius: 8px; text-align: center; background: color-mix(in srgb, var(--c) 12%, transparent);
+  border: 2px solid transparent; }
+.ll22-zones > div.ll22-on { border-color: var(--c); background: color-mix(in srgb, var(--c) 24%, var(--card)); }
+.ll22-zones b { display: block; font: 700 12.5px/1.2 var(--mono); color: var(--c); }
+.ll22-zones span { display: block; font: 500 11.5px/1.3 var(--sans); color: var(--text); margin-top: 4px; }
+.ll22-big { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.ll22-big span { font: 800 34px/1 var(--mono); }
+.ll22-big > b { font: 700 22px/1 var(--mono); color: var(--muted); }
+.ll22-big small { flex-basis: 100%; font: 500 12.5px/1.2 var(--mono); color: var(--muted); }
+
+/* ---------- chunking ---------- */
+.ll22-jp { font-family: var(--sans), 'Hiragino Sans', 'Yu Gothic UI', 'Meiryo', sans-serif; font-style: normal; }
+.ll22-slot {
+  box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 12px; white-space: nowrap;
+  font: 700 20px/1 var(--mono), 'Hiragino Sans', 'Yu Gothic UI', 'Meiryo', sans-serif; color: var(--text);
+  border: 2px dashed color-mix(in srgb, var(--c, var(--line-strong)) 80%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.ll22-slot { flex-direction: column; gap: 4px; }
+.ll22-slot small { font: 500 11.5px/1 var(--mono); color: var(--muted); }
+.ll22-slot.blue, .ll22-slot.green, .ll22-slot.purple { border-style: solid; }
+.ll22-bigk { display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+.ll22-bigk b { font-size: 54px; line-height: 1; font-weight: 600; color: var(--text); }
+.ll22-bigk span { font: 600 14px/1.2 var(--mono); color: var(--purple); }
+.ll22-kan { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 8px 9px; margin-top: 7px; border-radius: 9px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent); }
+.ll22-kan b { font-size: 28px; line-height: 1; font-weight: 600; color: var(--text); }
+.ll22-kan i { font-size: 22px; line-height: 1; color: var(--c, var(--text)); }
+.ll22-kan > span { font: 600 15px/1 var(--mono); color: var(--muted); }
+.ll22-kan small { flex-basis: 100%; font: 500 12px/1.2 var(--mono); color: var(--muted); }
+.ll22-root { margin: 4px auto 0; width: 92px; text-align: center; padding: 6px; border-radius: 10px;
+  border: 2px solid var(--c); background: color-mix(in srgb, var(--c) 16%, var(--card)); }
+.ll22-root b, .ll22-kids b, .ll22-guess > b { display: block; font-size: 26px; line-height: 1.1; font-weight: 600; color: var(--text); }
+.ll22-root small, .ll22-kids small { font: 500 11.5px/1.2 var(--mono); color: var(--muted); }
+.ll22-kids { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; padding-top: 10px; position: relative;
+  border-top: 2px solid color-mix(in srgb, var(--c) 55%, transparent); }
+.ll22-kids::before { content: ''; position: absolute; left: 50%; top: -16px; height: 14px; border-left: 2px solid color-mix(in srgb, var(--c) 55%, transparent); }
+.ll22-kids > div { text-align: center; padding: 6px 4px; border-radius: 9px; background: color-mix(in srgb, var(--c) 10%, transparent); }
+.ll22-guess { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 7px 10px; border-radius: 10px;
+  border: 2px dashed var(--green); background: color-mix(in srgb, var(--green) 10%, var(--card)); transition: opacity var(--t), transform var(--t); }
+.ll22-guess span { font: 500 13px/1.3 var(--sans); color: var(--text); }
+.ll22-guess span b { color: var(--green); }

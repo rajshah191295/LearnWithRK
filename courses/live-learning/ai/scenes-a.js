@@ -441,9 +441,10 @@
     return wire('te-' + id, seg(s[0], s[1] + 23, d[0], d[1] - dTop), { cls: 'aia-edge', marker: 'none' });
   };
   var tlab = function (id, txt, x, y, w) { return I('tl-' + id, x - w / 2, y - 10, txt, { w: w, cls: 'aia-elab' }); };
+  var FROW = ['out', 'hum', 'wnd'];      /* row ids by position, so they survive translation */
   var feat = function (id, name, rows) {
-    return '<div class="aia-fh" id="' + id + '-h">' + name + '</div>' + rows.map(function (r) {
-      return '<div class="aia-frow" id="' + id + '-' + r[0] + '"><i>' + r[0] + '</i><b>' + r[1] + '</b></div>';
+    return '<div class="aia-fh" id="' + id + '-h">' + name + '</div>' + rows.map(function (r, i) {
+      return '<div class="aia-frow" id="' + id + '-' + FROW[i] + '"><i>' + r[0] + '</i><b>' + r[1] + '</b></div>';
     }).join('');
   };
   var CW = 116, CH = 84;
@@ -453,7 +454,7 @@
     a.move(id, x, c[1] - CH / 2);
   };
   var tAsk = function (a, card, row, node) {
-    a.rm('fa-Outlook fa-Humidity fa-Wind fb-Outlook fb-Humidity fb-Wind', 'aia-ask');
+    a.rm('fa-out fa-hum fa-wnd fb-out fb-hum fb-wnd', 'aia-ask');
     a.add(card + '-' + row, 'aia-ask');
     a.rm('t-out t-hum t-wnd', 'glow'); tone(a, 't-out t-hum t-wnd', 'blue');
     tone(a, 't-' + node, 'amber'); a.add('t-' + node, 'glow');
@@ -504,13 +505,13 @@
         a.spawn('fa', 't-out');
       }, wait: 2200 },
       { line: [9, 10, 11, 12], say: '<b>Outlook?</b> A says Sunny — follow the Sunny branch.', run: function (a) {
-        tAsk(a, 'fa', 'Outlook', 'out');
+        tAsk(a, 'fa', 'out', 'out');
         a.later(600, function () { a.add('te-sun', 'aia-lit'); a.add('tl-sun', 'aia-lit'); });
-        a.later(1100, function () { cardAt(a, 'fa', 'hum', -1, 65); tAsk(a, 'fa', 'Humidity', 'hum'); });
+        a.later(1100, function () { cardAt(a, 'fa', 'hum', -1, 65); tAsk(a, 'fa', 'hum', 'hum'); });
       }, wait: 2600 },
       { line: [10, 11, 12], say: '<b>Humidity?</b> A says High — follow the High branch.', run: function (a) {
         a.add('te-hi tl-hi', 'aia-lit');
-        a.later(600, function () { cardAt(a, 'fa', 'hHi', -1, 40); a.rm('fa-Humidity', 'aia-ask'); a.rm('t-hum', 'glow'); tone(a, 't-hum', 'blue'); });
+        a.later(600, function () { cardAt(a, 'fa', 'hHi', -1, 40); a.rm('fa-hum', 'aia-ask'); a.rm('t-hum', 'glow'); tone(a, 't-hum', 'blue'); });
       }, wait: 2300 },
       { line: [13, 17], say: 'A leaf is reached: <code>predict</code> returns <b>No</b> — no tennis today.', run: function (a) {
         a.add('t-hHi', 'glow'); tone(a, 'fa', 'red'); a.set('fa-h', 'A → <b>No</b>');
@@ -519,14 +520,14 @@
         a.add('fa', 'dim'); a.rm('t-hHi', 'glow');
         a.rm('te-sun te-hi tl-sun tl-hi', 'aia-lit');
         a.spawn('fb', 't-out');
-        tAsk(a, 'fb', 'Outlook', 'out');
+        tAsk(a, 'fb', 'out', 'out');
         a.later(700, function () { a.add('te-rain tl-rain', 'aia-lit'); });
-        a.later(1200, function () { cardAt(a, 'fb', 'wnd', 1, 65); tAsk(a, 'fb', 'Wind', 'wnd'); });
+        a.later(1200, function () { cardAt(a, 'fb', 'wnd', 1, 65); tAsk(a, 'fb', 'wnd', 'wnd'); });
       }, wait: 2800 },
       { line: [10, 11, 12, 13], say: '<b>Wind?</b> Weak → leaf <b>Yes</b>. Humidity was never even asked on this path.', run: function (a) {
         a.add('te-wk tl-wk', 'aia-lit');
         a.later(600, function () {
-          cardAt(a, 'fb', 'wWk', 1, 40); a.rm('fb-Wind', 'aia-ask'); a.rm('t-wnd', 'glow'); tone(a, 't-wnd', 'blue');
+          cardAt(a, 'fb', 'wWk', 1, 40); a.rm('fb-wnd', 'aia-ask'); a.rm('t-wnd', 'glow'); tone(a, 't-wnd', 'blue');
           a.add('t-wWk', 'glow'); tone(a, 'fb', 'green'); a.set('fb-h', 'B → <b>Yes</b>');
         });
       }, wait: 2800 },

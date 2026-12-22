@@ -1,0 +1,155 @@
+/* Negotiation track — Foundations lessons (core.js). Every class and id is prefixed ng1-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* ---------- people: simple SVG figure + name ---------- */
+.ng1-fig { text-align: center; z-index: 3; }
+.ng1-svg { display: block; width: 64px; height: 64px; overflow: visible; }
+.ng1-svg .ng1-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.ng1-svg .ng1-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.ng1-svg .ng1-eye { fill: var(--text); }
+.ng1-svg .ng1-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.ng1-fig:not(.ng1-hap):not(.ng1-sad) .ng1-mo-ok,
+.ng1-fig.ng1-hap .ng1-mo-hap,
+.ng1-fig.ng1-sad .ng1-mo-sad { opacity: 1; }
+.ng1-fig b, .ng1-fig small { display: block; width: 180px; margin-left: -58px; text-align: center; white-space: nowrap; }
+.ng1-fig b { font: 700 13px/1.2 var(--sans); color: var(--text); margin-top: 3px; }
+.ng1-fig small { font: 500 11.5px/1.2 var(--mono); color: var(--muted); }
+
+/* ---------- shared bits ---------- */
+.ng1-strip {
+  box-sizing: border-box; text-align: center; padding: 9px 14px; border-radius: 12px;
+  font: 600 14px/1.3 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--purple)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--purple)) 9%, var(--card));
+}
+.ng1-strip b { color: var(--c, var(--accent)); }
+.ng1-li { font: 500 12.5px/1.35 var(--sans); color: var(--text); padding: 4px 9px; margin-top: 4px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); }
+.ng1-li b { color: var(--text); font-weight: 700; }
+.ng1-li.ng1-yes { background: color-mix(in srgb, var(--green) 20%, transparent); font-weight: 600; }
+.ng1-li.ng1-no { background: color-mix(in srgb, var(--red) 13%, transparent); }
+.ng1-li.ng1-key { background: color-mix(in srgb, var(--amber) 18%, transparent); font-weight: 600; }
+.ng1-p { font: 500 13px/1.45 var(--sans); color: var(--text); white-space: normal; }
+.ng1-tag {
+  box-sizing: border-box; text-align: center; font: 600 12.5px/1.25 var(--mono); padding: 6px 10px; border-radius: 999px; z-index: 4;
+  color: var(--text); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card));
+}
+.ng1-lab { text-align: center; font: 600 11.5px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+
+/* ---------- number line, markers, ZOPA band ---------- */
+.ng1-axis { height: 2px; background: var(--line-strong); }
+.ng1-axis i { position: absolute; top: -4px; width: 2px; height: 10px; margin-left: -1px; background: var(--line-strong); }
+.ng1-axis i b { position: absolute; top: 13px; left: 50%; transform: translateX(-50%); font: 500 11px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.stage .ng1-mk { box-sizing: border-box; z-index: 4; transition: left var(--t) cubic-bezier(.2, .8, .2, 1), top var(--t), height var(--t), opacity var(--t), transform var(--t); }
+.ng1-mk > span {
+  display: block; width: max-content; margin: 0 auto; padding: 4px 7px; border-radius: 6px; white-space: nowrap;
+  font: 600 11.5px/1 var(--mono); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 70%, transparent);
+}
+.ng1-mk::after { content: ''; position: absolute; left: 50%; top: 21px; bottom: 0; margin-left: -1px; border-left: 2px solid var(--c, var(--gray)); }
+.ng1-mk.ng1-dash > span { border-style: dashed; }
+.ng1-mk.ng1-dash::after { border-left-style: dashed; }
+.stage .ng1-band {
+  box-sizing: border-box; display: grid; place-items: center; border-radius: 6px; z-index: 2;
+  background: color-mix(in srgb, var(--c, var(--amber)) 22%, transparent);
+  border: 2px solid color-mix(in srgb, var(--c, var(--amber)) 65%, transparent);
+  transition: left var(--t) cubic-bezier(.2, .8, .2, 1), width var(--t) cubic-bezier(.2, .8, .2, 1), opacity var(--t), transform var(--t), background-color var(--t), border-color var(--t);
+}
+.ng1-band span { font: 700 12.5px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.ng1-pin {
+  box-sizing: border-box; text-align: center; padding: 5px 8px; border-radius: 999px; z-index: 4;
+  font: 700 12.5px/1 var(--mono); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--purple)) 18%, var(--card)); border: 2px solid var(--c, var(--purple));
+}
+.ng1-pin::before { content: ''; position: absolute; left: 50%; top: -30px; height: 28px; margin-left: -1.5px; border-left: 3px solid var(--c, var(--purple)); }
+.ng1-sur {
+  box-sizing: border-box; text-align: center; padding: 4px 0 0; font: 700 12px/1.2 var(--mono); color: var(--text); white-space: nowrap;
+  border: 2px solid var(--c, var(--gray)); border-bottom: 0; border-radius: 6px 6px 0 0; height: 24px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, transparent);
+}
+
+/* ---------- 2. iceberg: positions vs interests ---------- */
+.ng1-icebox { z-index: 0; pointer-events: none; }
+.ng1-ice { display: block; width: 800px; height: 450px; }
+.ng1-ice .ng1-sea { fill: color-mix(in srgb, var(--blue) 12%, var(--stage)); }
+.ng1-ice .ng1-wl { stroke: color-mix(in srgb, var(--blue) 60%, transparent); stroke-width: 2; stroke-dasharray: 8 6; fill: none; }
+.ng1-ice .ng1-tip { fill: color-mix(in srgb, var(--blue) 5%, var(--card)); stroke: var(--line-strong); stroke-width: 2; }
+.ng1-ice .ng1-mass { fill: color-mix(in srgb, var(--blue) 5%, var(--card)); stroke: color-mix(in srgb, var(--blue) 35%, var(--line-strong)); stroke-width: 2; }
+.ng1-pos {
+  box-sizing: border-box; text-align: center; padding: 10px 12px; border-radius: 12px; z-index: 3;
+  font: 600 14px/1.3 var(--sans); color: var(--text);
+  border: 2px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .5);
+}
+.ng1-pos b { color: var(--c, var(--text)); }
+.ng1-int {
+  box-sizing: border-box; display: flex; align-items: center; gap: 7px; padding: 4px 9px; border-radius: 9px; z-index: 3;
+  font: 500 12.5px/1.25 var(--sans); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.ng1-int.gray { justify-content: center; font: 700 15px/1 var(--mono); color: var(--muted); border-style: dashed; }
+.ng1-int em {
+  flex: none; font: 600 10.5px/1 var(--mono); font-style: normal; text-transform: uppercase; letter-spacing: .04em;
+  padding: 4px 6px; border-radius: 5px; color: var(--c, var(--muted)); background: color-mix(in srgb, var(--c, var(--gray)) 16%, transparent);
+}
+.ng1-int.ng1-hot { border-color: var(--c, var(--gray)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c, var(--gray)) 25%, transparent); }
+.wire.ng1-match { stroke: var(--green); stroke-width: 3; }
+.ng1-quote {
+  box-sizing: border-box; padding: 8px 14px; border-radius: 12px; z-index: 4; text-align: center;
+  font: 500 13.5px/1.35 var(--sans); color: var(--text);
+  background: var(--card); border: 1.5px solid var(--line-strong); box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .5);
+}
+.ng1-quote b { color: var(--blue); }
+
+/* options table */
+.ng1-tr { display: grid; grid-template-columns: 1fr 96px 96px 58px; align-items: center; gap: 8px; padding: 7px 8px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--gray) 8%, transparent); }
+.ng1-tr > span:first-child { font: 500 13px/1.3 var(--sans); color: var(--text); }
+.ng1-tr > b { font: 700 13px/1 var(--mono); color: var(--text); text-align: right; white-space: nowrap; }
+.ng1-tr.ng1-th { background: none; padding-top: 0; padding-bottom: 0; }
+.ng1-tr.ng1-th span { font: 600 11px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.ng1-tr.ng1-th span:last-child { text-align: right; }
+.ng1-g { display: flex; gap: 4px; justify-content: center; }
+.ng1-th .ng1-g { display: block; text-align: center; }
+.ng1-g i {
+  width: 26px; height: 24px; border-radius: 6px; display: grid; place-items: center; font: 700 13px/1 var(--mono); font-style: normal;
+  color: var(--muted); border: 1.5px dashed var(--line-strong);
+}
+.ng1-g i.ng1-ok { color: var(--text); border: 1.5px solid var(--green); background: color-mix(in srgb, var(--green) 22%, transparent); }
+.ng1-g i.ng1-x { color: var(--text); border: 1.5px solid color-mix(in srgb, var(--red) 70%, transparent); background: color-mix(in srgb, var(--red) 12%, transparent); }
+.ng1-tr.ng1-best { background: color-mix(in srgb, var(--green) 16%, transparent); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--green) 60%, transparent); }
+.ng1-leg { margin-top: 8px; font: 500 11.5px/1.3 var(--mono); color: var(--muted); text-align: center; white-space: nowrap; }
+
+/* ---------- 3. preparation ---------- */
+.ng1-list .hd { white-space: nowrap; }
+.ng1-ck {
+  display: flex; align-items: center; gap: 9px; padding: 6px 8px; margin-top: 5px; border-radius: 8px;
+  font: 600 13px/1.2 var(--sans); color: var(--muted); border: 1.5px solid transparent; transition: background-color var(--t), color var(--t);
+}
+.ng1-ck i {
+  flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 700 12px/1 var(--mono); font-style: normal;
+  border: 1.5px dashed var(--line-strong); color: var(--muted);
+}
+.ng1-ck.ng1-now { color: var(--text); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.ng1-ck.ng1-now i { border: 1.5px solid var(--accent); color: var(--accent); }
+.ng1-ck.ng1-done { color: var(--text); }
+.ng1-ck.ng1-done i { border: 0; background: var(--green); color: var(--badge-ink); }
+.ng1-cnt { margin-top: 9px; text-align: center; font: 700 12.5px/1 var(--mono); color: var(--text); }
+.ng1-sum { display: flex; gap: 10px; align-items: center; justify-content: space-between; font: 500 13px/1.3 var(--sans); color: var(--text); }
+.ng1-sum b { font-family: var(--mono); }
+.ng1-sum span:last-child { padding: 4px 10px; border-radius: 8px; background: color-mix(in srgb, var(--red) 16%, transparent); font-weight: 600; }
+.ng1-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
+.ng1-key2 { display: flex; align-items: center; gap: 6px; font: 500 11.5px/1 var(--mono); color: var(--muted); margin-bottom: 4px; }
+.ng1-key2 i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--c); margin-left: 6px; }
+.ng1-bar { display: grid; grid-template-columns: 118px 1fr 44px; align-items: center; gap: 8px; margin-top: 6px; }
+.ng1-bar > span:first-child { font: 600 12.5px/1.2 var(--sans); color: var(--text); white-space: nowrap; }
+.ng1-bb { display: flex; flex-direction: column; gap: 2px; }
+.ng1-bb i { display: block; height: 12px; border-radius: 3px; background: color-mix(in srgb, var(--c) 70%, var(--card)); position: relative; min-width: 2px; }
+.ng1-bb i b { position: absolute; left: 100%; top: -1px; margin-left: 5px; font: 600 10.5px/14px var(--mono); color: var(--muted); }
+.ng1-bar em {
+  font: 700 11px/1 var(--mono); font-style: normal; text-transform: uppercase; text-align: center; padding: 4px 0; border-radius: 999px;
+  color: var(--text); border: 1.5px solid var(--c); background: color-mix(in srgb, var(--c) 18%, var(--card));
+}
+.ng1-mk.ng1-r > span { margin: 0 75px 0 auto; transform: translateX(10px); }
+.ng1-mk.ng1-l > span { margin: 0 auto 0 75px; transform: translateX(-10px); }

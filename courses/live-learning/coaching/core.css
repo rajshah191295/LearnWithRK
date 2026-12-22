@@ -1,0 +1,140 @@
+/* Coaching & Mentoring track — Foundations stage visuals (core.js). Every class and id is prefixed co1-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+.co1-off { display: none !important; }
+
+/* ---------- people: simple SVG figure + name ---------- */
+.co1-fig { text-align: center; z-index: 3; transition: opacity var(--t); }
+.co1-fig.co1-dim { opacity: .35; }
+.co1-svg { display: block; width: 64px; height: 64px; overflow: visible; }
+.co1-svg .co1-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.co1-svg .co1-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.co1-svg .co1-eye { fill: var(--text); }
+.co1-svg .co1-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.co1-svg .co1-tie { fill: var(--card); stroke: var(--c, var(--gray)); stroke-width: 1.4; opacity: 0; }
+.co1-fig.co1-mgr .co1-tie { opacity: 1; }
+.co1-fig:not(.co1-hap):not(.co1-sad) .co1-mo-ok,
+.co1-fig.co1-hap .co1-mo-hap,
+.co1-fig.co1-sad .co1-mo-sad { opacity: 1; }
+.co1-fig b, .co1-fig small { display: block; width: 140px; margin-left: -38px; text-align: center; white-space: nowrap; }
+.co1-fig b { font: 700 13px/1.2 var(--sans); color: var(--text); margin-top: 3px; }
+.co1-fig small { font: 500 12px/1.2 var(--mono); color: var(--muted); }
+
+/* ---------- speech bubbles ---------- */
+.co1-bub {
+  box-sizing: border-box; padding: 7px 11px; border-radius: 12px; z-index: 4;
+  font: 500 13.5px/1.35 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .5);
+}
+.co1-bub::after {
+  content: ''; position: absolute; width: 11px; height: 11px; transform: rotate(45deg);
+  background: inherit; border: 0 solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+}
+.co1-bub.co1-bl::after { bottom: -7.5px; left: 24px; border-right-width: 2px; border-bottom-width: 2px; }
+.co1-bub.co1-br::after { bottom: -7.5px; right: 24px; border-right-width: 2px; border-bottom-width: 2px; }
+
+.co1-p { font: 500 14px/1.4 var(--sans); color: var(--text); }
+.co1-li { font: 500 13px/1.35 var(--sans); color: var(--text); padding: 6px 9px; margin-top: 6px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); }
+.co1-li b { color: var(--accent); }
+.co1-chips { display: flex; gap: 6px; margin-top: 9px; flex-wrap: wrap; }
+.co1-chips .chip { font-size: 12px; padding: 5px 9px; }
+
+/* ---------- 1. three hats ---------- */
+.co1-trow { display: grid; grid-template-columns: 108px 1fr; align-items: center; gap: 8px; margin-top: 7px; padding: 2px 4px; border-radius: 8px; transition: box-shadow var(--t); }
+.co1-trow span { font: 600 12px/1.2 var(--mono); color: var(--text); white-space: nowrap; }
+.co1-trow.co1-hi { box-shadow: 0 0 0 2px var(--green); background: color-mix(in srgb, var(--green) 10%, transparent); }
+.co1-stack { display: flex; height: 22px; border-radius: 6px; overflow: hidden; }
+.co1-stack i { display: flex; align-items: center; justify-content: center; font: 700 11.5px/1 var(--mono); font-style: normal; color: var(--badge-ink); background: var(--c); }
+.co1-key { float: right; display: inline-flex; align-items: center; gap: 6px; margin-top: 2px; font: 500 11.5px/1 var(--mono); color: var(--muted); }
+.co1-key i { width: 11px; height: 11px; border-radius: 3px; background: var(--c); }
+.co1-grid { display: grid; grid-template-columns: 128px 1fr 1fr 1fr; gap: 5px; align-items: center; }
+.co1-grid > b { text-align: center; font: 700 13px/1 var(--mono); color: var(--c); padding: 6px 0; border-radius: 7px; background: color-mix(in srgb, var(--c) 14%, transparent); }
+.co1-grid > em { font: 600 11.5px/1.2 var(--mono); font-style: normal; color: var(--muted); }
+.co1-grid > span { font: 500 12.5px/1.25 var(--sans); color: var(--text); text-align: center; padding: 5px 3px; border-radius: 6px; background: var(--surface-2); }
+.co1-grid > span:first-child { background: transparent; }
+.co1-grid > span.co1-y { font-weight: 700; background: color-mix(in srgb, var(--green) 18%, var(--card)); }
+.co1-spec { position: relative; padding: 4px 6px 0; }
+.co1-sbar { position: absolute; left: 6px; right: 6px; top: 46px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--amber), var(--purple), var(--green)); }
+.co1-ticks { position: relative; display: flex; justify-content: space-between; }
+.co1-tick { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.co1-who { height: 30px; display: flex; gap: 3px; align-items: flex-end; }
+.co1-who b { font: 700 12px/1 var(--sans); padding: 5px 8px; border-radius: 999px; color: var(--badge-ink); background: var(--c); white-space: nowrap; }
+.co1-tick > i { width: 16px; height: 16px; border-radius: 50%; background: var(--card); border: 3px solid var(--line-strong); box-sizing: border-box; z-index: 1; }
+.co1-tick span { font: 600 12px/1 var(--mono); color: var(--text); }
+.co1-ends { display: flex; justify-content: space-between; margin-top: 12px; font: 500 11.5px/1 var(--mono); color: var(--muted); }
+.co1-srow { display: grid; grid-template-columns: 1fr 86px; gap: 8px; align-items: center; margin-top: 7px; padding: 6px 9px; border-radius: 8px; background: var(--surface-2); }
+.co1-srow span { font: 500 13px/1.3 var(--sans); color: var(--text); }
+.co1-srow .chip { justify-content: center; font-weight: 700; }
+
+/* ---------- 2. GROW ---------- */
+.co1-tile {
+  box-sizing: border-box; display: grid; grid-template-columns: 40px 1fr; grid-template-rows: auto auto; align-items: center; column-gap: 8px; padding: 8px 10px;
+  border-radius: 12px; border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+  transition: opacity var(--t), background-color var(--t), box-shadow var(--t), border-color var(--t);
+}
+.co1-tile b { grid-row: 1 / 3; font: 800 30px/1 var(--sans); color: var(--c, var(--text)); text-align: center; }
+.co1-tile span { font: 700 14px/1.1 var(--sans); color: var(--text); }
+.co1-tile small { font: 500 11px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.co1-tile.co1-on { background: color-mix(in srgb, var(--c, var(--gray)) 20%, var(--card)); border-color: var(--c, var(--gray)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--gray)) 22%, transparent); }
+.co1-tile.co1-dim { opacity: .4; }
+.wire.co1-arc { stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: 1; }
+.co1-pan .hd { white-space: nowrap; }
+.co1-goalbox { font: 600 14px/1.45 var(--sans); color: var(--text); padding: 9px 11px; border-radius: 9px; border-left: 4px solid var(--blue); background: color-mix(in srgb, var(--blue) 12%, transparent); }
+.co1-scale { display: grid; grid-template-columns: repeat(11, 1fr); gap: 4px; margin-top: 4px; }
+.co1-scale i {
+  display: grid; place-items: center; height: 30px; border-radius: 6px; font: 700 12.5px/1 var(--mono); font-style: normal;
+  color: var(--muted); background: var(--surface-2); border: 1.5px solid var(--line);
+}
+.co1-scale i.co1-gap { background: color-mix(in srgb, var(--purple) 16%, var(--card)); color: var(--text); }
+.co1-scale i.co1-now { background: var(--amber); color: var(--badge-ink); border-color: var(--amber); }
+.co1-scale i.co1-goal { background: var(--blue); color: var(--badge-ink); border-color: var(--blue); }
+.co1-legend { display: flex; gap: 14px; align-items: center; margin-top: 8px; font: 500 12px/1 var(--mono); color: var(--muted); }
+.co1-legend span { display: flex; align-items: center; gap: 5px; }
+.co1-legend i { width: 11px; height: 11px; border-radius: 3px; background: var(--c); }
+.co1-legend b { color: var(--text); }
+.co1-orow { display: grid; grid-template-columns: 1fr 118px 22px; align-items: center; gap: 8px; margin-top: 6px; padding: 6px 8px; border-radius: 8px; background: var(--surface-2); transition: opacity var(--t); }
+.co1-orow span { font: 500 12.5px/1.25 var(--sans); color: var(--text); }
+.co1-orow > b { font: 700 13px/1 var(--mono); color: var(--text); text-align: right; }
+.co1-dots { display: flex; gap: 3px; }
+.co1-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+.co1-dots i.on { background: var(--purple); }
+.co1-orow.co1-pick { background: color-mix(in srgb, var(--green) 18%, var(--card)); box-shadow: inset 0 0 0 2px var(--green); }
+.co1-orow.co1-pick span { font-weight: 700; }
+.co1-orow.co1-dimr { opacity: .45; }
+.co1-plan { display: grid; grid-template-columns: 70px 1fr; gap: 6px 8px; align-items: center; }
+.co1-plan em { font: 600 11.5px/1 var(--mono); font-style: normal; color: var(--green); text-transform: uppercase; }
+.co1-plan span { font: 500 13px/1.3 var(--sans); color: var(--text); padding: 6px 9px; border-radius: 7px; background: var(--surface-2); }
+.co1-meter { display: flex; gap: 4px; margin-top: 4px; }
+.co1-meter i { position: relative; flex: 1; height: 24px; border-radius: 5px; background: var(--surface-2); border: 1.5px solid var(--line); }
+.co1-meter i.on { background: var(--green); border-color: var(--green); }
+.co1-meter i.co1-bar7::after { content: ''; position: absolute; right: -4.5px; top: -6px; bottom: -6px; width: 3px; border-radius: 2px; background: var(--text); }
+
+/* ---------- 3. powerful questions ---------- */
+.co1-qtype { margin-bottom: 8px; }
+.co1-qa { display: grid; grid-template-columns: 1fr 30px 1fr; align-items: center; gap: 8px; }
+.co1-qa > i { font-style: normal; font: 700 20px/1 var(--sans); color: var(--accent); text-align: center; }
+.co1-weak, .co1-strong { padding: 8px 11px; border-radius: 9px; font: 600 14.5px/1.3 var(--sans); color: var(--text); }
+.co1-weak { background: color-mix(in srgb, var(--red) 10%, transparent); border: 1.5px dashed color-mix(in srgb, var(--red) 55%, transparent); }
+.co1-weak s { text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+.co1-weak small { display: block; margin-top: 3px; font: 500 12.5px/1.3 var(--mono); color: var(--muted); }
+.co1-strong { background: color-mix(in srgb, var(--green) 16%, var(--card)); border: 2px solid var(--green); font-size: 15.5px; }
+.co1-brow { display: grid; grid-template-columns: 116px 1fr 28px; align-items: center; gap: 8px; margin-top: 8px; }
+.co1-brow span { font: 500 12px/1.2 var(--mono); color: var(--text); white-space: nowrap; }
+.co1-brow b { font: 700 13px/1 var(--mono); color: var(--text); text-align: right; }
+.co1-track { height: 16px; border-radius: 8px; background: var(--surface-2); overflow: hidden; }
+.co1-track i { display: block; height: 100%; border-radius: 8px; background: var(--c); transition: width calc(.8s / var(--spd)) ease; }
+.co1-digrow { display: flex; align-items: center; gap: 10px; justify-content: center; }
+.co1-digrow > i { font-style: normal; font: 700 18px/1 var(--sans); color: var(--purple); }
+.co1-layer { font: 500 13.5px/1.3 var(--sans); color: var(--text); padding: 8px 11px; border-radius: 9px; background: var(--surface-2); white-space: nowrap; }
+.co1-layer.co1-real { background: color-mix(in srgb, var(--amber) 20%, var(--card)); box-shadow: inset 0 0 0 2px var(--amber); }
+.co1-ask { font: 700 14px/1.2 var(--sans); color: var(--text); padding: 8px 12px; border-radius: 999px; border: 2px solid var(--green); background: color-mix(in srgb, var(--green) 14%, var(--card)); white-space: nowrap; }
+.co1-waitb { text-align: center; }
+.co1-pause { display: inline-flex; gap: 8px; }
+.co1-pause i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font: 700 13px/1 var(--mono); font-style: normal;
+  color: var(--text); background: var(--card); border: 2px dashed var(--line-strong); }
+.co1-waitb small { display: block; margin-top: 6px; font: 600 12px/1 var(--mono); color: var(--muted); }
+.co1-kit { display: flex; flex-wrap: wrap; gap: 8px; }
+.co1-kit .chip { font: 600 13.5px/1 var(--sans); padding: 8px 12px; }

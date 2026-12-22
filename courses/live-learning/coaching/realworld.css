@@ -1,0 +1,151 @@
+/* Coaching & Mentoring track — Real world lessons (realworld.js). Every class and id is prefixed co4-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* ---------- people: simple SVG figure + name ---------- */
+.co4-fig { text-align: center; z-index: 3; }
+.co4-svg { display: block; width: 64px; height: 64px; overflow: visible; }
+.co4-svg .co4-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; transition: fill var(--t), stroke var(--t); }
+.co4-svg .co4-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; transition: fill var(--t), stroke var(--t); }
+.co4-svg .co4-eye { fill: var(--text); }
+.co4-svg .co4-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.co4-fig:not(.co4-hap):not(.co4-sad) .co4-mo-ok,
+.co4-fig.co4-hap .co4-mo-hap,
+.co4-fig.co4-sad .co4-mo-sad { opacity: 1; }
+.co4-fig b, .co4-fig small { display: block; width: 150px; margin-left: -43px; text-align: center; white-space: nowrap; }
+.co4-fig b { font: 700 13px/1.2 var(--sans); color: var(--text); margin-top: 3px; }
+.co4-fig small { font: 500 12px/1.2 var(--mono); color: var(--c, var(--muted)); }
+
+/* ---------- speech bubbles ---------- */
+.co4-bub {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 12px; z-index: 4;
+  font: 500 14px/1.35 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .5);
+}
+.co4-bub small { display: block; font: 600 11.5px/1.3 var(--mono); color: var(--c, var(--muted)); margin-bottom: 2px; }
+.co4-bub::after {
+  content: ''; position: absolute; width: 11px; height: 11px; transform: rotate(45deg);
+  background: inherit; border: 0 solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+}
+.co4-bub.co4-bl::after { bottom: -7.5px; left: 30px; border-right-width: 2px; border-bottom-width: 2px; }
+.co4-bub.co4-br::after { bottom: -7.5px; right: 30px; border-right-width: 2px; border-bottom-width: 2px; }
+
+/* ---------- shared bits ---------- */
+.co4-tag {
+  box-sizing: border-box; text-align: center; font: 600 12.5px/1.3 var(--mono); padding: 6px 10px; border-radius: 999px; z-index: 4;
+  color: var(--text); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card));
+}
+.co4-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.co4-big { font: 600 17px/1.35 var(--sans); color: var(--text); }
+.co4-big b { color: var(--c, var(--accent)); }
+.co4-li { font: 500 13px/1.35 var(--sans); color: var(--text); padding: 6px 9px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent); white-space: normal; }
+.co4-li b { color: var(--c, var(--text)); }
+.co4-li small { color: var(--muted); font-size: 11.5px; }
+.co4-li.co4-yes { background: color-mix(in srgb, var(--green) 18%, transparent); }
+.co4-li.co4-no { background: color-mix(in srgb, var(--red) 14%, transparent); }
+.co4-li.co4-mut { color: var(--muted); background: transparent; padding-left: 2px; }
+.co4-li.co4-cur { box-shadow: inset 3px 0 0 var(--amber); background: color-mix(in srgb, var(--amber) 16%, transparent); }
+.co4-li .co4-r { float: right; font: 700 13px/1.35 var(--mono); }
+.co4-hd2 { margin-top: 10px; }
+.co4-side .hd { white-space: normal; }
+
+/* ---------- 1. a coaching session ---------- */
+.co4-tl { display: flex; gap: 4px; }
+.co4-ph {
+  flex-basis: 0; min-width: 78px; box-sizing: border-box; padding: 5px 6px; border-radius: 8px; text-align: center;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 40%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 6%, var(--card));
+  transition: background-color var(--t), border-color var(--t), box-shadow var(--t), opacity var(--t);
+}
+.co4-ph b { display: block; font: 700 12px/1.2 var(--sans); color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.co4-ph small { display: block; font: 500 11px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.co4-ph.co4-done { opacity: .55; }
+.co4-ph.co4-done b::before { content: '✓ '; color: var(--green); }
+.co4-ph.co4-now { background: color-mix(in srgb, var(--c, var(--gray)) 24%, var(--card)); border-color: var(--c, var(--gray)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c, var(--gray)) 25%, transparent); }
+.co4-scale { display: flex; gap: 5px; margin-top: 4px; }
+.co4-scale span {
+  flex: 1; text-align: center; padding: 8px 0; border-radius: 7px; font: 700 14px/1 var(--mono); color: var(--muted);
+  border: 1.5px solid var(--line); background: var(--card); transition: background-color var(--t), color var(--t), border-color var(--t);
+}
+.co4-scale span.co4-on { color: var(--text); border-color: color-mix(in srgb, var(--purple) 60%, transparent); background: color-mix(in srgb, var(--purple) 24%, var(--card)); }
+.co4-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.co4-grid .field { margin-top: 0; }
+.co4-opt {
+  display: grid; grid-template-columns: 22px 1fr; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px;
+  font: 500 13.5px/1.25 var(--sans); color: var(--text); background: color-mix(in srgb, var(--amber) 10%, transparent);
+}
+.co4-opt i { font: 700 12px/22px var(--mono); font-style: normal; text-align: center; border-radius: 50%; background: color-mix(in srgb, var(--amber) 30%, var(--card)); }
+.co4-opt em { display: block; margin-top: 2px; font: 500 11.5px/1.2 var(--mono); font-style: normal; color: var(--muted); }
+.co4-opt.co4-idea { border: 1.5px dashed color-mix(in srgb, var(--purple) 60%, transparent); background: color-mix(in srgb, var(--purple) 8%, transparent); }
+.co4-opt.co4-gone { display: none; }
+.co4-talk { text-align: center; }
+.co4-tkc { font: 500 13px/1.3 var(--mono); color: var(--muted); margin-bottom: 6px; }
+.co4-tkc b { color: var(--text); }
+.co4-tbar { position: relative; height: 16px; border-radius: 999px; background: color-mix(in srgb, var(--blue) 30%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--blue) 55%, transparent); }
+.co4-tbar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px 0 0 999px; background: var(--purple); transition: width var(--t); }
+.co4-tbar em { position: absolute; top: 19px; transform: translateX(-50%); font: 600 11px/1 var(--mono); font-style: normal; color: var(--muted); white-space: nowrap; }
+.co4-tbar em::before { content: ''; position: absolute; left: 50%; top: -22px; height: 19px; border-left: 2px dashed var(--text); opacity: .6; }
+
+/* ---------- 2. peer coaching circle ---------- */
+.co4-table {
+  box-sizing: border-box; border-radius: 44px; padding: 12px 20px; display: flex; flex-direction: column; justify-content: center; text-align: center;
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card)); border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  box-shadow: 0 10px 24px -16px rgba(15, 20, 40, .55);
+}
+.co4-table small { font: 600 12px/1.2 var(--mono); color: var(--c, var(--muted)); margin-bottom: 4px; }
+.co4-table span { font: 500 13.5px/1.4 var(--sans); color: var(--text); }
+.co4-table em { color: var(--muted); }
+.co4-table s { color: var(--red); }
+.co4-rr {
+  display: grid; grid-template-columns: 20px 1fr auto; gap: 8px; align-items: center; padding: 6px 8px; margin-top: 5px; border-radius: 8px;
+  font: 500 13px/1.2 var(--sans); color: var(--text); background: color-mix(in srgb, var(--gray) 8%, transparent);
+}
+.co4-rr i { font: 700 11.5px/20px var(--mono); font-style: normal; text-align: center; border-radius: 50%; background: var(--surface-2); }
+.co4-rr b { font: 600 12px/1 var(--mono); color: var(--muted); }
+.co4-rr.co4-done { opacity: .55; }
+.co4-rr.co4-now { background: color-mix(in srgb, var(--amber) 20%, transparent); box-shadow: inset 3px 0 0 var(--amber); }
+.co4-rr.co4-now b { color: var(--text); }
+.co4-rt { margin-top: 9px; font: 600 12.5px/1 var(--mono); color: var(--text); text-align: right; }
+
+/* ---------- 3. measuring growth ---------- */
+.co4-tabs { display: flex; gap: 6px; }
+.co4-tabs span {
+  flex: 1; text-align: center; padding: 8px 0; border-radius: 999px; font: 600 13px/1 var(--mono); color: var(--muted);
+  border: 1.5px solid var(--line); background: var(--card); transition: background-color var(--t), color var(--t), border-color var(--t);
+}
+.co4-tabs span.co4-on { color: var(--text); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--card)); }
+.co4-ax span { position: absolute; top: 0; width: 22px; text-align: center; font: 600 11.5px/20px var(--mono); color: var(--muted); }
+.co4-row {
+  box-sizing: border-box; border-radius: 10px; padding: 10px 12px; border: 1.5px solid var(--line);
+  background: color-mix(in srgb, var(--surface-2) 45%, transparent);
+}
+.co4-row b { display: block; font: 700 14.5px/1.2 var(--sans); color: var(--text); }
+.co4-row small { display: block; font: 500 12px/1.3 var(--mono); color: var(--muted); margin-top: 4px; }
+.co4-row.co4-hot { border-color: var(--amber); background: color-mix(in srgb, var(--amber) 12%, transparent); }
+.co4-track { position: absolute; top: 31px; height: 2px; background: var(--line-strong); }
+.co4-dot {
+  box-sizing: border-box; border-radius: 50%; display: grid; place-items: center; z-index: 3;
+  font: 800 11px/1 var(--mono); color: var(--badge-ink); background: var(--c, var(--gray));
+  box-shadow: 0 4px 10px -4px color-mix(in srgb, var(--c, var(--gray)) 80%, transparent);
+}
+.co4-dot.co4-ghost { background: transparent; border: 2px dashed var(--muted); box-shadow: none; z-index: 2; }
+.co4-tb { width: 100%; border-collapse: collapse; font: 500 12.5px/1.2 var(--mono); color: var(--text); }
+.co4-tb th { font-weight: 600; color: var(--muted); padding: 3px 2px; text-align: center; }
+.co4-tb td { padding: 4px 2px; text-align: center; border-top: 1px solid var(--line); }
+.co4-tb td:first-child, .co4-tb th:first-child { text-align: left; }
+.co4-tb .co4-avg td { font-weight: 700; color: var(--green); border-top: 1.5px solid var(--line-strong); }
+.co4-tb .co4-up { font-weight: 700; color: var(--green); }
+.co4-habit { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.co4-habit span {
+  display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 6px;
+  border: 1.5px dashed var(--line-strong); color: var(--muted);
+}
+.co4-habit span.co4-on { border-style: solid; border-color: color-mix(in srgb, var(--green) 60%, transparent); background: color-mix(in srgb, var(--green) 16%, var(--card)); color: var(--text); }
+.co4-habit b { font: 700 13px/1.1 var(--sans); }
+.co4-habit small { font: 500 10.5px/1.1 var(--mono); }
+.co4-lad { display: grid; grid-template-columns: 20px 1fr; column-gap: 8px; padding: 5px 8px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--green) 9%, transparent); }
+.co4-lad i { grid-row: span 2; align-self: center; font: 700 12px/20px var(--mono); font-style: normal; text-align: center; border-radius: 50%; background: color-mix(in srgb, var(--green) 30%, var(--card)); color: var(--text); }
+.co4-lad b { font: 700 13px/1.2 var(--sans); color: var(--text); }
+.co4-lad span { font: 500 11.5px/1.25 var(--sans); color: var(--muted); }

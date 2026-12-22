@@ -1,0 +1,152 @@
+/* AI Coding Assistants track — Foundations (core.js). Every class is prefixed ca1-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+.ca1-center { text-align: center; }
+.ca1-mono { font-family: var(--mono); }
+.ca1-off { display: none !important; }
+.ca1-note {
+  box-sizing: border-box; padding: 7px 12px; border-radius: 8px;
+  font: 500 13px/1.35 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.ca1-note b { color: var(--text); }
+.ca1-ct { font: 500 12.5px/1.4 var(--sans); color: var(--text); white-space: normal; }
+.ca1-ct.ca1-mono { font: 500 12px/1.45 var(--mono); }
+.ca1-ct b { color: var(--c, var(--text)); }
+.ca1-big { font: 700 17px/1.3 var(--mono); color: var(--c, var(--text)); white-space: nowrap; }
+
+/* ---------- node ---------- */
+.ca1-node {
+  display: flex; flex-direction: column; justify-content: center; gap: 5px; box-sizing: border-box; padding: 0 12px;
+  border-radius: 14px; color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  box-shadow: 0 8px 20px -14px rgba(15, 20, 40, .45);
+}
+.ca1-nt { display: flex; align-items: center; gap: 7px; font: 700 14px/1.1 var(--sans); white-space: nowrap; }
+.ca1-ic { flex: none; font-size: 15px; line-height: 1; }
+.ca1-nv { font: 600 12.5px/1.2 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- context window lesson ---------- */
+.ca1-file, .ca1-entry {
+  display: flex; align-items: center; gap: 8px; box-sizing: border-box; padding: 0 10px; border-radius: 9px; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+  transition: left var(--t), top var(--t), opacity var(--t), transform var(--t), border-color var(--t), background-color var(--t);
+}
+.ca1-fn { flex: 1; min-width: 0; font: 500 12.5px/1.2 var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ca1-file b, .ca1-entry b { flex: none; font: 700 12px/1 var(--mono); color: var(--c, var(--muted)); }
+.ca1-file.gray b { color: var(--muted); }
+.ca1-entry { padding: 0 8px; border-radius: 7px; }
+.ca1-entry .ca1-fn { font-size: 12px; }
+.ca1-rej { border-style: dashed; }
+.ca1-rej .ca1-fn { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--red) 70%, transparent); }
+.ca1-tank { box-sizing: border-box; border-radius: 8px; border: 2px solid var(--line-strong); background: var(--surface-2); }
+.ca1-seg {
+  box-sizing: border-box; border-radius: 3px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card));
+  border-bottom: 1px solid var(--card);
+}
+.ca1-seg.ca1-over {
+  border: 2px dashed var(--red);
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--red) 22%, transparent) 0 6px, transparent 6px 12px);
+}
+.ca1-used { font-family: var(--mono); font-size: 13px; }
+.ca1-used b { font-size: 15px; color: var(--accent); }
+.ca1-tl {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 5px; padding: 5px 8px; border-radius: 7px;
+  font: 500 12px/1.2 var(--mono); color: var(--text); white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent);
+  border-left: 3px solid var(--c, var(--gray));
+}
+.ca1-tl span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ca1-tl b { flex: none; color: var(--c, var(--text)); font-weight: 700; }
+
+/* ---------- check rows (shared) ---------- */
+.ca1-ck {
+  display: flex; align-items: center; gap: 8px; margin-top: 6px; padding: 6px 8px; border-radius: 8px;
+  font: 500 12.5px/1.25 var(--sans); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent);
+  transition: border-color var(--t), background-color var(--t), box-shadow var(--t);
+}
+.ca1-ck .ca1-mono { font-size: 12.5px; }
+.ca1-ck.ca1-act { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
+.ca1-cm {
+  flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+  font: 700 12px/1 var(--mono); background: var(--c, var(--gray)); color: var(--badge-ink);
+}
+
+/* ---------- prompting lesson ---------- */
+.ca1-sec { margin-top: 5px; padding: 4px 8px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--green)) 9%, transparent); }
+.ca1-sec > i {
+  display: block; font: 700 10.5px/1.2 var(--mono); font-style: normal; color: var(--c, var(--green));
+  text-transform: uppercase; letter-spacing: .07em; margin-bottom: 3px;
+}
+.ca1-sec > div { font: 500 12.5px/1.4 var(--sans); color: var(--text); }
+.ca1-sec .ca1-ex { font: 500 12px/1.5 var(--mono); white-space: pre; }
+.ca1-code {
+  font: 500 12px/1.55 var(--mono); color: var(--text); white-space: pre;
+  padding: 6px 9px; border-radius: 8px; background: var(--surface-2); overflow: hidden;
+}
+#ca1-pr-cd { font-size: 11.5px; }
+.ca1-tr {
+  display: flex; align-items: center; gap: 9px; margin-top: 4px; padding: 3px 8px; border-radius: 8px; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, transparent);
+  transition: border-color var(--t), background-color var(--t);
+}
+.ca1-tb { flex: 1; min-width: 0; }
+.ca1-ti { display: flex; align-items: center; gap: 6px; font: 500 12px/1.35 var(--mono); white-space: nowrap; }
+.ca1-in { min-width: 0; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: pre; color: var(--muted); }
+.ca1-ar { flex: none; color: var(--muted); }
+.ca1-w { flex: none; color: var(--text); font-weight: 600; }
+.ca1-tg { font: 500 12px/1.35 var(--mono); color: var(--muted); white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+.ca1-tg span { color: var(--c, var(--text)); font-weight: 700; }
+.ca1-tr.gray .ca1-tg span { color: var(--muted); }
+
+/* ---------- verify lesson ---------- */
+.ca1-api { padding: 0 2px; border-radius: 4px; transition: background-color var(--t); }
+.ca1-api.ca1-hot { color: var(--c); background: color-mix(in srgb, var(--c) 18%, transparent); font-weight: 700; }
+.ca1-api.ca1-hot.red { text-decoration: underline wavy var(--red); }
+.ca1-add { background: color-mix(in srgb, var(--green) 26%, transparent); border-left: 3px solid var(--green); margin-left: -9px; padding-left: 6px; }
+.ca1-row {
+  display: grid; grid-template-columns: 20px 1fr 62px 62px; align-items: center; gap: 8px; margin-top: 5px; padding: 5px 8px;
+  border-radius: 8px; font: 500 12.5px/1.2 var(--mono); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, transparent);
+}
+.ca1-row > span:last-child { font-weight: 700; color: var(--c, var(--text)); }
+.ca1-row.gray > span:last-child { color: var(--muted); }
+.ca1-row.ca1-rh {
+  margin-top: 0; padding-top: 0; padding-bottom: 0; border-color: transparent; background: none;
+  font: 600 10.5px/1.2 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em;
+}
+.ca1-row.ca1-rh > span:last-child { color: var(--muted); font-weight: 600; }
+
+/* ---------- tests-first lesson ---------- */
+.ca1-hdr { display: flex; justify-content: space-between; align-items: center; }
+.ca1-lock { font: 700 12px/1 var(--mono); color: var(--amber); }
+.ca1-op { padding: 0 3px; border-radius: 4px; color: var(--c, var(--text)); background: color-mix(in srgb, var(--c, var(--gray)) 18%, transparent); }
+.ca1-cheat { color: var(--red); }
+.ca1-ck s { color: var(--muted); }
+.ca1-loop { display: flex; align-items: center; gap: 6px; font: 600 12px/1 var(--mono); }
+.ca1-loop span {
+  padding: 7px 10px; border-radius: 999px; white-space: nowrap; color: var(--muted);
+  border: 1.5px solid var(--line-strong); background: var(--card);
+  transition: background-color var(--t), color var(--t), border-color var(--t);
+}
+.ca1-loop span.ca1-on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.ca1-loop i { font-style: normal; color: var(--muted); }
+
+/* guess strip (prompting lesson) */
+.ca1-gl { font: 600 11px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 7px; }
+.ca1-gq { display: flex; gap: 8px; }
+.ca1-q {
+  flex: 1; display: flex; align-items: center; gap: 6px; box-sizing: border-box; padding: 5px 7px; border-radius: 8px;
+  font: 600 12px/1.1 var(--sans); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, var(--card));
+  transition: border-color var(--t), background-color var(--t);
+}

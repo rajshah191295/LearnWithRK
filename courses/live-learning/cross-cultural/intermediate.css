@@ -1,0 +1,132 @@
+/* Cross-Cultural Collaboration track — Intermediate stage visuals (intermediate.js). Every class is prefixed cc2-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* ---------- people: simple SVG figure + name ---------- */
+.cc2-fig { text-align: center; z-index: 3; transition: opacity var(--t), left var(--t), top var(--t); }
+.cc2-fig.cc2-away { opacity: .3; }
+.cc2-svg { display: block; width: 64px; height: 64px; overflow: visible; }
+.cc2-svg .cc2-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.cc2-svg .cc2-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.cc2-svg .cc2-eye { fill: var(--text); }
+.cc2-svg .cc2-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.cc2-svg .cc2-tie { fill: var(--card); stroke: var(--c, var(--gray)); stroke-width: 1.4; opacity: 0; }
+.cc2-fig.cc2-mgr .cc2-tie { opacity: 1; }
+.cc2-fig:not(.cc2-hap):not(.cc2-sad) .cc2-mo-ok,
+.cc2-fig.cc2-hap .cc2-mo-hap,
+.cc2-fig.cc2-sad .cc2-mo-sad { opacity: 1; }
+.cc2-fig b, .cc2-fig small { display: block; width: 140px; margin-left: -38px; text-align: center; white-space: nowrap; }
+.cc2-fig b { font: 700 13px/1.2 var(--sans); color: var(--text); margin-top: 3px; }
+.cc2-fig small { font: 500 12px/1.2 var(--mono); color: var(--muted); }
+.cc2-fig.glow { border-radius: 12px; }
+
+/* ---------- speech + thought bubbles ---------- */
+.cc2-bub {
+  box-sizing: border-box; padding: 7px 11px; border-radius: 12px; z-index: 4;
+  font: 500 13px/1.35 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .5);
+}
+.cc2-bub::after {
+  content: ''; position: absolute; width: 11px; height: 11px; transform: rotate(45deg);
+  background: inherit; border: 0 solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+}
+.cc2-bub.cc2-bl::after { bottom: -7.5px; left: 24px; border-right-width: 2px; border-bottom-width: 2px; }
+.cc2-bub.cc2-br::after { bottom: -7.5px; right: 24px; border-right-width: 2px; border-bottom-width: 2px; }
+.cc2-bub.cc2-th { border-style: dashed; border-radius: 20px; padding: 8px 13px; font-style: italic; }
+.cc2-bub.cc2-th::after { display: none; }
+
+/* small status tag (pill) */
+.cc2-tag {
+  display: inline-block; font: 700 12px/1 var(--mono); text-align: center; padding: 6px 10px; border-radius: 999px; white-space: nowrap; z-index: 4;
+  color: var(--badge-ink); background: var(--c, var(--gray)); box-shadow: 0 6px 14px -8px var(--c, var(--gray));
+}
+.cc2-evt { text-align: center; z-index: 4; }
+
+/* ---------- culture scale with pins (trust) ---------- */
+.cc2-pins { position: relative; height: 24px; }
+.cc2-pin {
+  position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap;
+  font: 700 12px/1 var(--mono); padding: 5px 9px; border-radius: 999px; color: var(--badge-ink); background: var(--c, var(--gray));
+}
+.cc2-pin::after { content: ''; position: absolute; left: 50%; bottom: -5px; margin-left: -4px; border: 4px solid transparent; border-top-color: var(--c, var(--gray)); border-bottom: 0; }
+.cc2-track { height: 10px; border-radius: 5px; margin-top: 6px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--blue) 45%, var(--card)), var(--surface-2), color-mix(in srgb, var(--purple) 45%, var(--card))); }
+.cc2-scl { display: flex; justify-content: space-between; font: 600 12px/1 var(--mono); color: var(--muted); margin-top: 6px; }
+
+/* ---------- trust meters + log ---------- */
+.cc2-mtr { margin-top: 8px; }
+.cc2-ml { display: flex; align-items: baseline; gap: 8px; }
+.cc2-ml b { font: 700 13px/1.2 var(--mono); color: var(--c, var(--text)); }
+.cc2-ml span { font: 500 12px/1.2 var(--sans); color: var(--muted); flex: 1; }
+.cc2-ml i { font: 800 15px/1.2 var(--mono); font-style: normal; color: var(--text); }
+.cc2-bar { height: 12px; border-radius: 6px; margin-top: 4px; background: var(--surface-2); overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); }
+.cc2-bar span { display: block; height: 100%; border-radius: 6px; background: var(--c, var(--gray)); transition: width calc(.9s / var(--spd)) ease; }
+.cc2-sub { font: 700 11.5px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-top: 12px; }
+.cc2-log { display: flex; align-items: center; gap: 7px; padding: 4px 7px; margin-top: 4px; border-radius: 7px; white-space: nowrap;
+  font: 500 12.5px/1.2 var(--sans); color: var(--text); background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent); }
+.cc2-log i { flex: none; min-width: 28px; text-align: center; font: 800 11.5px/1 var(--mono); font-style: normal; padding: 3px 4px; border-radius: 999px;
+  color: var(--badge-ink); background: var(--c, var(--gray)); }
+.cc2-log b { font: 700 11.5px/1 var(--mono); color: var(--c, var(--muted)); }
+
+/* ---------- decision styles ---------- */
+.wire.cc2-nw { stroke: var(--green); stroke-width: 2.5; }
+.cc2-doc {
+  box-sizing: border-box; padding: 6px 8px; border-radius: 6px; z-index: 5; text-align: center;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent); background: var(--card);
+  box-shadow: 0 8px 16px -10px rgba(15, 20, 40, .55);
+  transition: left calc(.45s / var(--spd)) ease, top calc(.45s / var(--spd)) ease, opacity var(--t);
+}
+.cc2-doc b { display: block; font: 700 12px/1.2 var(--sans); color: var(--c, var(--text)); }
+.cc2-doc span { display: block; font: 500 11px/1.2 var(--sans); color: var(--muted); margin-top: 2px; }
+.cc2-stamps { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 5px; }
+.cc2-stamps i { width: 13px; height: 13px; border-radius: 50%; border: 1.5px dashed var(--red); }
+.cc2-stamps i.cc2-on { border-style: solid; background: var(--red); }
+.cc2-stamps em { font: 700 11px/1 var(--mono); font-style: normal; white-space: nowrap; color: var(--text); margin-left: 3px; }
+
+/* timeline / gantt rows */
+.cc2-row { display: grid; grid-template-columns: 70px 1fr; align-items: center; gap: 8px; margin-top: 10px; }
+.cc2-row > b { font: 700 12px/1.2 var(--mono); color: var(--c, var(--text)); }
+.cc2-lane { position: relative; display: flex; height: 26px; border-radius: 6px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
+.cc2-seg { box-sizing: border-box; display: flex; align-items: center; justify-content: center; height: 100%; overflow: hidden; white-space: nowrap;
+  font: 700 11.5px/1 var(--mono); color: var(--badge-ink); transition: opacity var(--t); }
+.cc2-seg.cc2-dec { background: var(--amber); border-radius: 6px 0 0 6px; }
+.cc2-seg.cc2-act { background: var(--green); border-radius: 0 6px 6px 0; }
+#cc2-ds-t1 { justify-content: flex-end; padding-right: 8px; }
+.cc2-seg.hidden { opacity: 0; }
+.cc2-rev { position: absolute; top: 4px; margin-left: -9px; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font: 800 12px/1 var(--sans); font-style: normal; color: var(--badge-ink); background: var(--purple); box-shadow: 0 0 0 2px var(--card); }
+.cc2-axis { display: flex; justify-content: space-between; margin: 6px 0 0 78px; font: 500 11.5px/1 var(--mono); color: var(--muted); }
+.cc2-note { margin-top: 10px; padding: 6px 8px; border-radius: 7px; font: 500 12.5px/1.3 var(--sans); color: var(--text); background: var(--surface-2); }
+
+/* checklist rows */
+.cc2-ck { display: flex; align-items: center; gap: 8px; padding: 4px 8px; margin-top: 4px; border-radius: 8px; white-space: nowrap;
+  font: 500 13px/1.2 var(--sans); color: var(--text); background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent); }
+.cc2-ck i { flex: none; display: flex; align-items: center; justify-content: center; width: 19px; height: 19px; border-radius: 50%;
+  font: 800 11px/1 var(--sans); font-style: normal; color: var(--badge-ink); background: var(--c, var(--gray)); }
+
+/* ---------- time styles ---------- */
+.cc2-lane .cc2-blk { position: absolute; top: 0; box-sizing: border-box; height: 100%; display: flex; align-items: center; justify-content: center;
+  overflow: hidden; white-space: nowrap; border-radius: 5px; border: 1.5px solid var(--card);
+  font: 700 11px/1 var(--mono); color: var(--badge-ink); background: var(--c, var(--gray)); transition: opacity var(--t); }
+.cc2-lane .cc2-blk.hidden { opacity: 0; }
+.cc2-clock { display: flex; align-items: center; justify-content: center; gap: 9px; padding: 8px 12px; border-radius: 10px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card)); }
+.cc2-clock b { font: 800 20px/1 var(--mono); color: var(--text); }
+.cc2-clk { position: relative; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--c, var(--text)); }
+.cc2-clk::before, .cc2-clk::after { content: ''; position: absolute; left: 50%; bottom: 50%; width: 2px; margin-left: -1px; background: var(--c, var(--text)); transform-origin: bottom center; }
+.cc2-clk::before { height: 7px; }
+.cc2-clk::after { height: 5px; transform: rotate(-60deg); }
+.cc2-ag { display: grid; grid-template-columns: 20px 1fr auto; align-items: center; gap: 8px; padding: 5px 8px; margin-top: 4px; border-radius: 7px; white-space: nowrap;
+  font: 500 13px/1.2 var(--sans); color: var(--text); background: color-mix(in srgb, var(--c, var(--gray)) 9%, transparent);
+  transition: background-color var(--t), box-shadow var(--t); }
+.cc2-ag i { display: flex; align-items: center; justify-content: center; width: 19px; height: 19px; border-radius: 50%;
+  font: 800 11px/1 var(--mono); font-style: normal; color: var(--badge-ink); background: var(--c, var(--gray)); }
+.cc2-ag b { font: 600 12px/1 var(--mono); color: var(--muted); }
+.cc2-ag.cc2-on { background: color-mix(in srgb, var(--c, var(--gray)) 26%, var(--card)); box-shadow: inset 0 0 0 2px var(--c, var(--gray)); }
+.cc2-ag.cc2-tot { background: none; border-top: 1px dashed var(--line); border-radius: 0; margin-top: 6px; }
+.cc2-ag.cc2-tot i { background: none; }
+.cc2-ag.cc2-tot b { color: var(--text); }
+
+/* stacked chips (trust tips) */
+.cc2-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }

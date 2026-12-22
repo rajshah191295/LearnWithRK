@@ -1,0 +1,109 @@
+/* Applied AI track — real-world lessons (realworld.js). Every class is prefixed ap4-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+.ap4-right { text-align: right; }
+.ap4-cc { justify-content: center; box-sizing: border-box; }
+.ap4-note {
+  box-sizing: border-box; padding: 7px 12px; border-radius: 9px;
+  font: 500 12.5px/1.4 var(--sans); color: var(--text);
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}
+.ap4-note b { color: var(--c, var(--text)); }
+.ap4-eq { font: 500 12.5px/1.5 var(--mono); color: var(--muted); white-space: nowrap; }
+.ap4-p { margin: 6px 2px 0; font: 500 12px/1.35 var(--sans); color: var(--muted); white-space: normal; }
+
+/* shared bar */
+.ap4-bar { flex: 1; min-width: 40px; height: 10px; border-radius: 6px; background: var(--surface-2); overflow: hidden; display: flex; }
+.ap4-bar i {
+  display: block; height: 100%; width: 0; border-radius: 6px; background: var(--c, var(--accent));
+  transition: width calc(.8s / var(--spd)) ease;
+}
+.field .ap4-bar { margin: 0 4px; }
+
+/* labelled bar row */
+.ap4-prow {
+  display: flex; align-items: center; gap: 10px; box-sizing: border-box; padding: 0 10px; border-radius: 8px;
+  font: 600 12.5px/1 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.ap4-bl { flex: none; white-space: nowrap; min-width: 150px; }
+.ap4-bv { flex: none; white-space: nowrap; text-align: right; min-width: 44px; color: var(--c, var(--text)); }
+
+/* ---------- A/B test ---------- */
+.ap4-two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.ap4-two > div + div { border-left: 1.5px dashed var(--line-strong); padding-left: 18px; }
+
+/* ---------- build vs buy ---------- */
+.ap4-th, .ap4-tr {
+  display: grid; align-items: center; box-sizing: border-box; padding: 0 10px; column-gap: 6px;
+  font: 500 12.5px/1 var(--mono); color: var(--text); white-space: nowrap;
+}
+.ap4-th { font: 600 11px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; border-bottom: 1.5px solid var(--line-strong); }
+.ap4-tr {
+  border-radius: 7px;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}
+.ap4-tn { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; }
+.ap4-tn i, .ap4-lg i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--c, var(--gray)); }
+.ap4-tag {
+  display: inline-block; padding: 3px 8px; border-radius: 999px; font: 600 11.5px/1 var(--mono);
+  color: var(--c, var(--text)); background: color-mix(in srgb, var(--c, var(--gray)) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+}
+.ap4-lg { display: flex; align-items: center; gap: 5px; font: 600 11.5px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.ap4-ax { font: 600 11px/14px var(--mono); color: var(--muted); white-space: nowrap; text-align: right; }
+.ap4-axc { text-align: center; }
+.wire.ap4-axis { stroke: var(--line-strong); stroke-width: 1.5; }
+.wire.ap4-zero { stroke-dasharray: .012 .01; stroke-dashoffset: 0; }
+.wire.ap4-ln { stroke: var(--c, var(--accent)); stroke-width: 3; stroke-linejoin: round; }
+.ap4-dot { box-sizing: border-box; border-radius: 50%; background: var(--c, var(--accent)); box-shadow: 0 0 0 3px var(--card); }
+.ap4-dl {
+  text-align: center; font: 700 11px/1 var(--mono); color: var(--badge-ink);
+  background: var(--c, var(--accent)); border-radius: 999px; padding: 3px 0;
+}
+
+/* ---------- case study ---------- */
+.ap4-phase {
+  display: grid; place-items: center; box-sizing: border-box; border-radius: 999px;
+  font: 700 13px/1 var(--mono); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.ap4-node {
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; box-sizing: border-box;
+  padding: 0 8px; border-radius: 10px; text-align: center;
+  font: 600 12.5px/1.1 var(--mono); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, var(--card));
+}
+.ap4-node b { color: var(--c, var(--text)); }
+.ap4-node small { font: 500 11px/1.15 var(--sans); color: var(--muted); }
+.wire.ap4-fb { stroke: var(--purple); stroke-dasharray: .03 .02; }
+.ap4-fb.drawn { stroke-dashoffset: 0; }
+.ap4-col {
+  display: flex; align-items: flex-end; box-sizing: border-box; border-bottom: 1.5px solid var(--line-strong);
+}
+.ap4-col i {
+  display: block; width: 100%; height: 0; border-radius: 6px 6px 0 0; background: var(--c, var(--blue));
+  transition: height calc(.8s / var(--spd)) ease, background-color var(--t);
+}
+.ap4-thr { border-top: 2px dashed var(--red); }
+.ap4-thr span {
+  position: absolute; right: 0; top: -19px; font: 700 11px/1 var(--mono); color: var(--red);
+  background: var(--card); padding: 2px 5px; border-radius: 4px;
+}
+.ap4-tile {
+  display: flex; flex-direction: column; justify-content: center; gap: 3px; box-sizing: border-box; padding: 0 14px;
+  border-radius: 10px; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.ap4-kl { font: 600 11px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.ap4-kv { font: 700 20px/1.1 var(--mono); color: var(--c, var(--text)); }
+.ap4-tile small { font: 500 11.5px/1.2 var(--sans); color: var(--muted); }
+.ap4-big { font: 800 28px/1.2 var(--mono); color: var(--c, var(--green)); margin-top: 4px; }
+.ap4-big small { font: 600 13px/1 var(--mono); color: var(--muted); }
+.ap4-ul { margin: 0; padding: 0 0 0 18px; columns: 2; column-gap: 28px; font: 500 13px/1.6 var(--sans); color: var(--text); }

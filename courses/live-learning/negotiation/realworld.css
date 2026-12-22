@@ -1,0 +1,125 @@
+/* Negotiation track — Real world lessons (realworld.js). Every class and id is prefixed ng4-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* ---------- people: simple SVG figure + name ---------- */
+.ng4-fig { text-align: center; z-index: 3; }
+.ng4-svg { display: block; width: 64px; height: 64px; overflow: visible; }
+.ng4-svg .ng4-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.ng4-svg .ng4-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.ng4-svg .ng4-eye { fill: var(--text); }
+.ng4-svg .ng4-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.ng4-fig:not(.ng4-hap):not(.ng4-sad) .ng4-mo-ok,
+.ng4-fig.ng4-hap .ng4-mo-hap,
+.ng4-fig.ng4-sad .ng4-mo-sad { opacity: 1; }
+.ng4-fig b, .ng4-fig small { display: block; width: 150px; margin-left: -43px; text-align: center; white-space: nowrap; }
+.ng4-fig b { font: 700 13px/1.2 var(--sans); color: var(--text); margin-top: 3px; }
+.ng4-fig small { font: 500 11.5px/1.2 var(--mono); color: var(--muted); }
+
+/* ---------- speech bubbles (tail points at the speaker) ---------- */
+.ng4-bub {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 12px; z-index: 4;
+  font: 500 14px/1.35 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .5);
+}
+.ng4-bub i { color: var(--muted); }
+.ng4-bub::after {
+  content: ''; position: absolute; top: 20px; width: 11px; height: 11px; transform: rotate(45deg);
+  background: inherit; border: 0 solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+}
+.ng4-bub.ng4-l::after { left: -7.5px; border-left-width: 2px; border-bottom-width: 2px; }
+.ng4-bub.ng4-r::after { right: -7.5px; border-top-width: 2px; border-right-width: 2px; }
+
+/* ---------- shared bits ---------- */
+.ng4-li { font: 500 13px/1.35 var(--sans); color: var(--text); padding: 5px 9px; margin-top: 4px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); }
+.ng4-li b { color: var(--text); }
+.ng4-li i { color: var(--muted); }
+.ng4-li.ng4-yes { background: color-mix(in srgb, var(--green) 18%, transparent); font-weight: 600; }
+.ng4-mut { font-size: 12px; color: var(--muted); margin-left: 4px; }
+.ng4-num { float: right; font: 700 13px/1.35 var(--mono); color: var(--text); }
+.ng4-p { font: 500 13.5px/1.45 var(--sans); color: var(--text); margin: 8px 2px 2px; }
+.ng4-cap { font: 600 11.5px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin: 4px 0 2px; }
+.ng4-note { font: 500 12px/1.3 var(--mono); color: var(--muted); margin-top: 7px; }
+.ng4-tag {
+  box-sizing: border-box; text-align: center; font: 600 12.5px/1.25 var(--mono); padding: 6px 10px; border-radius: 999px; z-index: 4;
+  color: var(--text); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card));
+}
+.ng4-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+
+/* horizontal bars: label · track · value */
+.ng4-bar { display: grid; grid-template-columns: 170px 1fr 70px; align-items: center; gap: 8px; margin-top: 6px; transition: opacity var(--t); }
+.ng4-bn { font: 600 12px/1.2 var(--mono); color: var(--text); white-space: nowrap; }
+.ng4-bt { display: block; height: 20px; border-radius: 6px; background: color-mix(in srgb, var(--line) 45%, transparent); }
+.ng4-bt i { display: block; height: 20px; width: 0; border-radius: 6px; background: color-mix(in srgb, var(--c, var(--gray)) 60%, var(--card)); transition: width calc(.8s / var(--spd)) ease; }
+.ng4-bar > b { font: 700 13px/1 var(--mono); color: var(--text); text-align: right; }
+.ng4-bar.ng4-off { opacity: .25; }
+
+/* key · value rows */
+.ng4-kv { display: grid; grid-template-columns: 130px 1fr auto; gap: 10px; align-items: center; padding: 5px 9px; margin-top: 4px; border-radius: 8px;
+  font: 500 13px/1.3 var(--sans); background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); transition: opacity var(--t), background-color var(--t); }
+.ng4-kv > span { font: 600 12px/1.3 var(--mono); color: var(--muted); }
+.ng4-kv > b { font-weight: 600; color: var(--text); }
+.ng4-kv > em { font: 700 13px/1 var(--mono); font-style: normal; color: var(--c, var(--text)); }
+.ng4-kv.ng4-off { opacity: 0; }
+
+/* ---------- 1. salary: range bar ---------- */
+.ng4-scale { box-sizing: border-box; border-radius: 6px; background: linear-gradient(90deg, color-mix(in srgb, var(--red) 30%, var(--card)), color-mix(in srgb, var(--amber) 30%, var(--card)) 45%, color-mix(in srgb, var(--green) 35%, var(--card))); border: 1.5px solid var(--line-strong); }
+.ng4-end { position: absolute; top: 14px; font: 600 11px/1 var(--mono); color: var(--muted); }
+.ng4-e0 { left: 0; } .ng4-e1 { right: 0; }
+.ng4-zopa { box-sizing: border-box; border-radius: 6px; z-index: 2; display: grid; place-items: center;
+  border: 2px solid var(--green); background: color-mix(in srgb, var(--green) 30%, transparent); }
+.ng4-zopa span { font: 800 11px/1 var(--mono); color: var(--text); letter-spacing: .06em; }
+.ng4-mk { text-align: center; z-index: 3; }
+.ng4-mk small { display: block; font: 600 11px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.ng4-mk b { display: block; font: 700 13px/1.2 var(--mono); color: var(--c, var(--text)); }
+.ng4-mk::after { content: ''; position: absolute; left: 50%; width: 2px; margin-left: -1px; height: 14px; background: var(--c, var(--gray)); }
+.ng4-mk.ng4-up::after { top: 30px; }
+.ng4-mk.ng4-dn::after { top: -14px; }
+
+/* package tiles */
+.ng4-tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.ng4-tile { box-sizing: border-box; padding: 8px 6px; border-radius: 10px; text-align: center;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card)); }
+.ng4-tile small { display: block; font: 600 11px/1.2 var(--mono); color: var(--muted); }
+.ng4-tile b { display: block; font: 800 16px/1.3 var(--sans); color: var(--c, var(--text)); margin: 3px 0 2px; white-space: nowrap; }
+.ng4-tile em { display: block; font: 500 11.5px/1.2 var(--sans); font-style: normal; color: var(--muted); }
+
+/* email */
+.ng4-mail { box-sizing: border-box; padding: 10px 14px; border-radius: 10px; background: var(--card); border: 1.5px solid var(--line-strong); box-shadow: 0 12px 26px -16px rgba(15, 20, 40, .55); --c: var(--blue); }
+.ng4-mailh { display: flex; flex-direction: column; gap: 2px; font: 500 12px/1.35 var(--mono); color: var(--muted); padding-bottom: 6px; border-bottom: 1.5px solid var(--line); }
+
+/* ---------- 2. vendor ---------- */
+.ng4-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ng4-lev { padding: 8px 10px; border-radius: 10px; border: 1.5px solid color-mix(in srgb, var(--amber) 50%, transparent); background: color-mix(in srgb, var(--amber) 10%, var(--card)); }
+.ng4-lev b { display: block; font: 700 14px/1.2 var(--sans); color: var(--text); }
+.ng4-lev small { display: block; font: 500 12px/1.3 var(--mono); color: var(--muted); margin-top: 2px; }
+.ng4-trade { display: grid; grid-template-columns: 1fr 26px 1fr; align-items: center; gap: 6px; margin-top: 6px; transition: opacity var(--t); }
+.ng4-trade.ng4-off { opacity: .15; }
+.ng4-trade > i { font: 700 18px/1 var(--sans); font-style: normal; color: var(--muted); text-align: center; }
+.ng4-give, .ng4-get { padding: 6px 10px; border-radius: 8px; font: 500 12.5px/1.3 var(--sans); color: var(--text); }
+.ng4-give { background: color-mix(in srgb, var(--amber) 16%, transparent); border: 1.5px solid color-mix(in srgb, var(--amber) 45%, transparent); }
+.ng4-get { background: color-mix(in srgb, var(--green) 16%, transparent); border: 1.5px solid color-mix(in srgb, var(--green) 45%, transparent); }
+
+/* ---------- 3. closing: the agreement ---------- */
+.ng4-doc { box-sizing: border-box; padding: 10px 14px; border-radius: 6px; background: var(--card); border: 1.5px solid var(--line-strong); box-shadow: 0 12px 26px -16px rgba(15, 20, 40, .55); }
+.ng4-doch { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 6px; border-bottom: 1.5px solid var(--line); }
+.ng4-doch b { font: 700 15px/1.2 var(--sans); color: var(--text); }
+.ng4-doch span { font: 600 11.5px/1 var(--mono); color: var(--muted); }
+.ng4-checked .ng4-doch span { color: var(--green); }
+.ng4-dr { display: grid; grid-template-columns: 112px 1fr 18px; gap: 8px; align-items: center; padding: 4px 6px; border-bottom: 1px dashed var(--line); font: 500 12.5px/1.3 var(--sans); }
+.ng4-dr > span { font: 600 11.5px/1.3 var(--mono); color: var(--muted); }
+.ng4-dr > b { font-weight: 500; color: var(--text); }
+.ng4-dr > em { font: 700 13px/1 var(--mono); font-style: normal; color: var(--green); opacity: 0; transition: opacity var(--t); }
+.ng4-checked .ng4-dr > em { opacity: 1; }
+.ng4-vague { text-decoration: none; padding: 1px 6px; border-radius: 5px; background: color-mix(in srgb, var(--amber) 22%, transparent); }
+.ng4-prec { display: none; }
+.ng4-fixed .ng4-vague { text-decoration: line-through; color: var(--muted); background: none; padding: 0; margin-right: 6px; font-size: 11.5px; }
+.ng4-fixed .ng4-prec { display: inline; padding: 1px 6px; border-radius: 5px; background: color-mix(in srgb, var(--green) 18%, transparent); }
+.ng4-checked .ng4-vague { display: none; }
+.ng4-checked .ng4-prec { background: none; padding: 0; }
+.ng4-sigs { display: flex; justify-content: space-around; margin-top: 10px; opacity: 0; transition: opacity var(--t); }
+.ng4-checked .ng4-sigs { opacity: 1; }
+.ng4-sigs span { display: flex; flex-direction: column; align-items: center; width: 180px; font: 500 11px/1.3 var(--mono); color: var(--muted); }
+.ng4-sigs i { width: 100%; text-align: center; font: italic 600 17px/1.2 Georgia, serif; color: var(--blue); border-bottom: 1.5px solid var(--line-strong); margin-bottom: 2px; }

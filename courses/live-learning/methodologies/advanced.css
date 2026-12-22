@@ -1,0 +1,162 @@
+/* Software Development Methodologies — Advanced lessons (advanced.js). Every class and id is prefixed sm3-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* ---------- shared bits ---------- */
+.sm3-strip {
+  box-sizing: border-box; text-align: center; padding: 8px 14px; border-radius: 12px;
+  font: 700 16px/1.3 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--purple)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--purple)) 9%, var(--card));
+}
+.sm3-strip small { display: block; font: 500 12.5px/1.3 var(--sans); color: var(--muted); margin-top: 2px; }
+.sm3-tag { white-space: nowrap;
+  box-sizing: border-box; text-align: center; font: 600 12.5px/1.25 var(--mono); padding: 6px 10px; border-radius: 999px; z-index: 4;
+  color: var(--text); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card));
+}
+.sm3-lab { font: 600 12.5px/1.2 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; }
+.sm3-lab.sm3-c { text-align: center; }
+.sm3-li { font: 500 13px/1.35 var(--sans); padding: 6px 9px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); }
+.sm3-li b { color: var(--text); }
+.sm3-li.sm3-no { background: color-mix(in srgb, var(--red) 13%, transparent); }
+.sm3-li.sm3-yes { background: color-mix(in srgb, var(--green) 18%, transparent); }
+.sm3-cols { display: flex; gap: 8px; }
+.sm3-cols > .sm3-li { flex: 1; margin-top: 0; }
+.sm3-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.sm3-row .chip b { color: var(--c, var(--text)); font-weight: 700; }
+
+/* ---------- 1. Lean: waste tiles ---------- */
+.sm3-tile {
+  box-sizing: border-box; padding: 8px 10px; border-radius: 12px; background: var(--card);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 30%, transparent);
+}
+.sm3-tile > * { opacity: .42; transition: opacity var(--t); }
+.sm3-tile b { display: block; font: 700 14px/1.25 var(--sans); color: var(--text); }
+.sm3-tile b i { font-style: normal; color: var(--c, var(--accent)); margin-right: 5px; font-family: var(--mono); }
+.sm3-tile small { display: block; font: 500 11.5px/1.3 var(--mono); color: var(--muted); margin-top: 4px; }
+.sm3-tile.sm3-on { border-color: color-mix(in srgb, var(--c, var(--gray)) 75%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card)); box-shadow: 0 10px 22px -14px color-mix(in srgb, var(--c, var(--gray)) 80%, transparent); }
+.sm3-tile.sm3-on > * { opacity: 1; }
+
+/* value-stream map */
+.sm3-box {
+  box-sizing: border-box; padding: 8px 6px; border-radius: 10px; text-align: center;
+  background: color-mix(in srgb, var(--c, var(--blue)) 10%, var(--card));
+  border: 2px solid color-mix(in srgb, var(--c, var(--blue)) 60%, transparent);
+  display: flex; flex-direction: column; justify-content: center;
+}
+.sm3-box b { font: 700 14px/1.2 var(--sans); color: var(--text); }
+.sm3-box small { font: 500 11.5px/1.25 var(--mono); color: var(--muted); margin-top: 3px; }
+.sm3-tri { text-align: center; }
+.sm3-tri svg { display: block; width: 56px; height: 48px; }
+.sm3-tri polygon { fill: color-mix(in srgb, var(--c, var(--gray)) 18%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; stroke-linejoin: round; transition: fill var(--t), stroke var(--t); }
+.sm3-tri text { font: 700 13px var(--mono); fill: var(--c, var(--gray)); text-anchor: middle; }
+.wire.sm3-lad { stroke: var(--c, var(--accent)); stroke-width: 2.5; }
+.sm3-bar { display: flex; height: 18px; border-radius: 6px; overflow: hidden; margin: 6px 0 4px; border: 1px solid var(--line); }
+.sm3-bar i { display: block; height: 100%; transition: width var(--t); }
+.sm3-bar i.sm3-bw { background: color-mix(in srgb, var(--green) 70%, var(--card)); }
+.sm3-bar i.sm3-bq { background: color-mix(in srgb, var(--gray) 35%, var(--card)); }
+.sm3-tot .hd b { color: var(--text); }
+
+/* ---------- 2. Scaling: teams, board, strings ---------- */
+.sm3-team {
+  box-sizing: border-box; padding: 8px 10px; border-radius: 12px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+}
+.sm3-team b { display: block; font: 700 14px/1.2 var(--sans); color: var(--text); white-space: nowrap; }
+.sm3-team small { display: block; font: 500 11.5px/1.3 var(--mono); color: var(--muted); white-space: nowrap; }
+.sm3-ppl { display: flex; gap: 4px; margin-top: 5px; }
+.sm3-ppl i { width: 11px; height: 11px; border-radius: 50%; background: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); }
+.sm3-team .sm3-row { justify-content: flex-start; gap: 5px; margin-top: 6px; }
+.sm3-team .chip { font-size: 12px; padding: 4px 8px; }
+.wire.sm3-str { stroke: color-mix(in srgb, var(--purple) 75%, var(--text)); stroke-width: 2.4; }
+.wire.sm3-bad { stroke: var(--red); stroke-width: 3.2; }
+.wire.sm3-path { stroke: color-mix(in srgb, var(--gray) 80%, var(--text)); stroke-width: 1.8; }
+.sm3-fc {
+  box-sizing: border-box; padding: 4px 6px; border-radius: 7px; text-align: center; z-index: 3;
+  font: 600 12.5px/1.2 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--amber)) 16%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--amber)) 70%, transparent);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 14px -10px rgba(15, 20, 40, .6);
+}
+.sm3-fc.sm3-warn { border-color: var(--red); box-shadow: 0 0 0 3px color-mix(in srgb, var(--red) 30%, transparent); }
+.sm3-rl { box-sizing: border-box; display: flex; align-items: center; padding: 0 10px; border-radius: 8px; font: 700 13px/1.2 var(--sans); color: var(--text);
+  border-left: 5px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); }
+
+/* ---------- 3. Hybrid: Gantt rows, gates, quadrant ---------- */
+.sm3-gb {
+  box-sizing: border-box; border-radius: 8px; text-align: center; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  font: 700 13px/1.15 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 18%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+}
+.sm3-gb small { font: 500 11px/1.2 var(--mono); color: var(--muted); margin-top: 2px; white-space: nowrap; }
+.sm3-gb.sm3-sp { border-radius: 14px; }
+.sm3-gb.sm3-sp small { color: var(--c, var(--muted)); font-weight: 700; }
+.sm3-rlab { font: 700 13px/1.2 var(--sans); color: var(--text); text-align: right; }
+.sm3-rlab small { display: block; font: 500 11px/1.2 var(--mono); color: var(--muted); margin-top: 2px; }
+.sm3-tick { font: 500 11.5px/1 var(--mono); color: var(--muted); text-align: center; }
+.sm3-gate { text-align: center; font: 700 11.5px/1 var(--mono); color: var(--text); }
+.sm3-gate i { display: block; width: 16px; height: 16px; margin: 0 auto 3px; transform: rotate(45deg);
+  background: color-mix(in srgb, var(--c, var(--purple)) 45%, var(--card)); border: 2px solid var(--c, var(--purple)); }
+.sm3-quad { box-sizing: border-box; border: 1.5px solid var(--line-strong); border-radius: 12px; background: color-mix(in srgb, var(--surface-2) 50%, transparent); overflow: hidden; }
+.sm3-quad::before, .sm3-quad::after { content: ''; position: absolute; background: var(--line-strong); }
+.sm3-quad::before { left: 50%; top: 0; bottom: 0; width: 1px; }
+.sm3-quad::after { top: 50%; left: 0; right: 0; height: 1px; }
+.sm3-ql { position: absolute; font: 600 11.5px/1.25 var(--mono); color: var(--c, var(--muted)); width: 150px; }
+.sm3-dot {
+  box-sizing: border-box; width: 30px; height: 30px; border-radius: 50%; z-index: 3;
+  display: flex; align-items: center; justify-content: center; font: 700 14px/1 var(--mono); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 30%, var(--card)); border: 2px solid var(--c, var(--gray));
+}
+.sm3-ax { font: 600 12px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.sm3-li .sm3-n { display: inline-flex; width: 20px; height: 20px; border-radius: 50%; align-items: center; justify-content: center; margin-right: 6px;
+  font: 700 12px/1 var(--mono); background: color-mix(in srgb, var(--c, var(--gray)) 30%, var(--card)); border: 1.5px solid var(--c, var(--gray)); }
+
+/* ---------- 4. DevOps: people, wall, pipeline, batches, four keys ---------- */
+.sm3-fig { text-align: center; z-index: 3; }
+.sm3-svg { display: block; width: 58px; height: 58px; overflow: visible; }
+.sm3-svg .sm3-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.sm3-svg .sm3-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.sm3-svg .sm3-eye { fill: var(--text); }
+.sm3-svg .sm3-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.sm3-fig:not(.sm3-hap) .sm3-mo-ok, .sm3-fig.sm3-hap .sm3-mo-hap { opacity: 1; }
+.sm3-fig b { display: block; width: 120px; margin-left: -31px; font: 700 12.5px/1.2 var(--sans); color: var(--text); margin-top: 3px; white-space: nowrap; }
+.sm3-bub {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 12px; z-index: 4;
+  font: 500 13.5px/1.35 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.sm3-wall {
+  box-sizing: border-box; border-radius: 6px; display: flex; align-items: center; justify-content: center;
+  background: repeating-linear-gradient(0deg, color-mix(in srgb, var(--red) 25%, var(--card)) 0 18px, color-mix(in srgb, var(--red) 55%, var(--card)) 18px 20px);
+  border: 2px solid color-mix(in srgb, var(--red) 65%, transparent);
+}
+.sm3-wall span { writing-mode: vertical-rl; font: 700 12px/1 var(--mono); color: var(--text); letter-spacing: .05em; }
+.sm3-st {
+  box-sizing: border-box; padding: 8px 6px; border-radius: 12px; text-align: center;
+  display: flex; flex-direction: column; justify-content: center;
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+}
+.sm3-st b { font: 700 14px/1.2 var(--sans); color: var(--text); }
+.sm3-st small { font: 500 11.5px/1.25 var(--mono); color: var(--muted); margin-top: 3px; }
+.sm3-st.sm3-fail { animation: none; box-shadow: 0 0 0 4px color-mix(in srgb, var(--red) 30%, transparent); }
+.sm3-blks { display: flex; gap: 2px; flex-wrap: nowrap; margin: 6px 0 2px; }
+.sm3-blks i { display: block; height: 24px; border-radius: 4px; font: 700 11.5px/24px var(--mono); font-style: normal; text-align: center; color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 30%, var(--card)); border: 1.5px solid var(--c, var(--gray)); box-sizing: border-box; }
+.sm3-key {
+  box-sizing: border-box; padding: 10px 12px; border-radius: 14px; text-align: center;
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+}
+.sm3-key em { display: inline-block; font: 600 11px/1 var(--mono); font-style: normal; color: var(--c, var(--muted)); text-transform: uppercase; letter-spacing: .06em; }
+.sm3-key small { display: block; font: 600 13px/1.25 var(--sans); color: var(--text); margin-top: 6px; min-height: 33px; }
+.sm3-key b { display: block; font: 800 21px/1.2 var(--sans); margin-top: 6px; color: var(--red); transition: color var(--t); }
+.sm3-key b.sm3-good { color: var(--green); }
+.sm3-key span { display: block; font: 500 11.5px/1.3 var(--mono); color: var(--muted); margin-top: 3px; }
+.sm3-calms .chip { gap: 0; }
+.sm3-vax { position: absolute; left: 6px; top: 50%; writing-mode: vertical-rl; transform: translateY(-50%) rotate(180deg); }

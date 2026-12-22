@@ -1,0 +1,115 @@
+/* Communication & Influence track — Foundations stage visuals (core.js). Every class is prefixed cm1-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+.cm1-off { display: none !important; }
+
+/* ---------- people: simple SVG figure + name ---------- */
+.cm1-fig { text-align: center; z-index: 3; }
+.cm1-svg { display: block; width: 64px; height: 64px; overflow: visible; }
+.cm1-svg .cm1-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; transition: fill var(--t), stroke var(--t); }
+.cm1-svg .cm1-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; transition: fill var(--t), stroke var(--t); }
+.cm1-svg .cm1-eye { fill: var(--text); }
+.cm1-svg .cm1-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.cm1-svg .cm1-tie { fill: var(--card); stroke: var(--c, var(--gray)); stroke-width: 1.4; opacity: 0; }
+.cm1-fig.cm1-mgr .cm1-tie { opacity: 1; }
+.cm1-fig:not(.cm1-hap):not(.cm1-sad) .cm1-mo-ok,
+.cm1-fig.cm1-hap .cm1-mo-hap,
+.cm1-fig.cm1-sad .cm1-mo-sad { opacity: 1; }
+.cm1-fig b, .cm1-fig small { display: block; width: 140px; margin-left: -38px; text-align: center; white-space: nowrap; }
+.cm1-fig b { font: 700 13px/1.2 var(--sans); color: var(--text); margin-top: 3px; }
+.cm1-fig small { font: 500 12px/1.2 var(--mono); color: var(--muted); }
+.cm1-fig.glow { border-radius: 12px; }
+
+/* ---------- speech + thought bubbles ---------- */
+.cm1-bub {
+  box-sizing: border-box; padding: 7px 11px; border-radius: 12px; z-index: 4;
+  font: 500 13px/1.35 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .5);
+}
+.cm1-bub::after {
+  content: ''; position: absolute; width: 11px; height: 11px; transform: rotate(45deg);
+  background: inherit; border: 0 solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+}
+.cm1-bub.cm1-bl::after { bottom: -7.5px; left: 24px; border-right-width: 2px; border-bottom-width: 2px; }
+.cm1-bub.cm1-br::after { bottom: -7.5px; right: 24px; border-right-width: 2px; border-bottom-width: 2px; }
+.cm1-bub.cm1-th { border-style: dashed; border-radius: 22px; padding: 9px 14px; font-style: italic; }
+.cm1-bub.cm1-th::after { display: none; }
+
+/* small status tag */
+.cm1-tag {
+  font: 700 12px/1 var(--mono); text-align: center; padding: 5px 9px; border-radius: 999px; white-space: nowrap; z-index: 4;
+  color: var(--badge-ink); background: var(--c, var(--gray)); box-shadow: 0 6px 14px -8px var(--c, var(--gray));
+}
+
+/* ---------- clear message ---------- */
+.cm1-msg .hd { overflow: hidden; text-overflow: ellipsis; }
+.cm1-ln {
+  padding: 6px 9px; margin-top: 5px; border-radius: 8px; font: 500 13.5px/1.3 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, transparent); transition: opacity var(--t), background-color var(--t);
+}
+.cm1-ln.cm1-key { font-weight: 700; }
+.cm1-msg.green .cm1-ln.cm1-key { background: color-mix(in srgb, var(--green) 24%, var(--card)); box-shadow: inset 3px 0 0 var(--green); }
+.cm1-ln.cm1-det { font: 500 12px/1.3 var(--mono); color: var(--muted); background: transparent; border: 1.5px dashed var(--line-strong); }
+.cm1-ln.cm1-read { background: color-mix(in srgb, var(--blue) 14%, transparent); }
+.cm1-ln.cm1-miss { opacity: .45; text-decoration: line-through; text-decoration-color: var(--red); }
+.cm1-brow { display: grid; grid-template-columns: 118px 1fr 34px; align-items: center; gap: 8px; margin-top: 9px; }
+.cm1-brow span { white-space: nowrap; font: 500 11.5px/1.2 var(--mono); color: var(--text); }
+.cm1-brow b { font: 700 13px/1 var(--mono); color: var(--text); text-align: right; }
+.cm1-track { position: relative; height: 14px; border-radius: 7px; background: var(--surface-2); }
+.cm1-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 7px; background: var(--c, var(--gray)); transition: width calc(1s / var(--spd)) ease; }
+.cm1-limit { position: absolute; top: -5px; bottom: -5px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--text); }
+.cm1-cap { font: 500 11.5px/1.3 var(--mono); color: var(--muted); margin-top: 9px; }
+.cm1-ptop, .cm1-prow span {
+  box-sizing: border-box; text-align: center; border-radius: 8px; font: 600 13px/1.2 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--purple)) 60%, transparent); background: color-mix(in srgb, var(--c, var(--purple)) 13%, var(--card));
+}
+.cm1-ptop { width: 150px; margin: 2px auto 0; padding: 7px 6px; font-weight: 700; }
+.cm1-plink { display: block; width: 266px; height: 26px; overflow: visible; }
+.cm1-plink path { fill: none; stroke: color-mix(in srgb, var(--c, var(--purple)) 60%, transparent); stroke-width: 2; }
+.cm1-prow { display: flex; justify-content: space-between; gap: 6px; }
+.cm1-prow span { flex: 1; padding: 7px 4px; white-space: nowrap; }
+
+/* ---------- active listening ---------- */
+.cm1-mv { display: flex; align-items: center; gap: 8px; padding: 6px 9px; margin-top: 6px; border-radius: 8px; white-space: nowrap;
+  font: 500 13px/1.2 var(--sans); color: var(--text); background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent);
+  transition: background-color var(--t), box-shadow var(--t); }
+.cm1-mv i { flex: none; display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%;
+  font: 800 11.5px/1 var(--mono); font-style: normal; color: var(--badge-ink); background: var(--c, var(--gray)); }
+.cm1-mv b { font: 700 13.5px/1.2 var(--sans); }
+.cm1-mv span { color: var(--muted); font-size: 12.5px; }
+.cm1-mv.cm1-on { background: color-mix(in srgb, var(--c, var(--gray)) 26%, var(--card)); box-shadow: inset 0 0 0 2px var(--c, var(--gray)); }
+.cm1-key2 { display: flex; align-items: center; gap: 6px; font: 500 12px/1 var(--mono); color: var(--muted); }
+.cm1-key2 i { width: 11px; height: 11px; border-radius: 3px; background: var(--c); margin-left: 6px; }
+.cm1-srow { display: grid; grid-template-columns: 76px 1fr; align-items: center; gap: 8px; margin-top: 9px; }
+.cm1-srow span { font: 500 12px/1.2 var(--mono); color: var(--text); }
+.cm1-stack { display: flex; height: 22px; border-radius: 6px; overflow: hidden; }
+.cm1-stack i { display: flex; align-items: center; justify-content: center; font: 700 11.5px/1 var(--mono); font-style: normal; color: var(--badge-ink); background: var(--c); }
+
+/* ---------- storytelling ---------- */
+.wire.cm1-arc { stroke: var(--accent); stroke-width: 3.5; stroke-linecap: round; }
+.cm1-ul { margin: 0; padding-left: 18px; font: 500 13.5px/1.6 var(--sans); color: var(--text); }
+.cm1-al {
+  font: 600 12.5px/1 var(--mono); padding: 5px 10px; border-radius: 999px; white-space: nowrap; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c) 60%, transparent); background: color-mix(in srgb, var(--c) 14%, var(--card));
+}
+.cm1-al b { display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; margin-right: 4px; border-radius: 50%;
+  font: 800 11px/1 var(--mono); color: var(--badge-ink); background: var(--c); }
+.cm1-al.glow { border-radius: 999px; }
+.cm1-scr { display: flex; gap: 9px; align-items: flex-start; padding: 7px 9px; margin-top: 6px; border-radius: 8px;
+  font: 500 13px/1.35 var(--sans); color: var(--text); background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent); }
+.cm1-scr > i { flex: none; display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%;
+  font: 800 12px/1 var(--mono); font-style: normal; color: var(--badge-ink); background: var(--c, var(--gray)); }
+.cm1-scr small { display: block; font: 600 11px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--c, var(--muted)); margin-bottom: 2px; }
+.cm1-scr em { display: block; margin-top: 4px; font-style: italic; color: var(--text); padding-left: 7px; border-left: 3px solid var(--c, var(--gray)); }
+.cm1-ask { margin-top: 8px; padding: 7px 9px; border-radius: 8px; font: 700 13px/1.3 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--purple) 60%, transparent); background: color-mix(in srgb, var(--purple) 13%, var(--card)); }
+.cm1-xrow {
+  box-sizing: border-box; padding: 6px 10px; margin-bottom: 6px; border-radius: 9px; white-space: nowrap;
+  font: 600 13px/1.2 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 11%, var(--card));
+}
+
+.cm1-chips { display: flex; flex-wrap: nowrap; gap: 6px; }
+.cm1-chips .chip { font-size: 12px; padding: 6px 9px; }

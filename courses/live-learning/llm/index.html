@@ -14,7 +14,12 @@
   <link rel="stylesheet" href="track-a.css">
   <link rel="stylesheet" href="track-b.css">
   <link rel="stylesheet" href="advanced.css">
-<!--rk:css--><link rel="stylesheet" href="../../../assets/css/rk.css"><!--/rk:css-->
+  <link rel="stylesheet" href="intermediate-a.css">
+  <link rel="stylesheet" href="intermediate-b.css">
+  <link rel="stylesheet" href="advanced-b.css">
+  <link rel="stylesheet" href="realworld.css">
+  <link rel="stylesheet" href="realworld-b.css">
+<!--rk:css--><link rel="stylesheet" href="../../../assets/css/rk.css"><link rel="stylesheet" href="../../../assets/css/courses/live-learning.css"><!--/rk:css-->
 </head>
 <body>
   <!--rk:header--><header class="rk-bar" id="rk-bar">
@@ -24,6 +29,7 @@
     <a href="../../../courses/live-learning/index.html" data-rk="live" data-sec="live-learning">Live Learning</a>
     <a href="../../../courses/aws-ai-strategist/index.html" data-rk="aws" data-sec="aws-ai-strategist">AWS AI Strategist</a>
     <a href="../../../courses/japanese-jlpt/index.html" data-rk="jlpt" data-sec="japanese-jlpt">Japanese JLPT</a>
+    <a href="../../../about.html" data-rk="about" data-sec="about">About</a>
   </nav>
   <div class="rk-tools">
     <label class="rk-lang"><span class="rk-sr" data-rk="language">Language</span>
@@ -34,8 +40,6 @@
   </div>
 </header><!--/rk:header-->
 <header class="topbar">
-    <a data-i18n="5a22153f1c" class="brand" href="../index.html"><span class="brand-mark"></span>Live Learning</a>
-    <span data-i18n="2ad0a4ec30" class="crumbs">/ <b>Transformers &amp; LLMs</b></span>
     <span class="grow"></span>
     <button data-i18n-a="title:9b0eaf14d3,aria-label:83a32c7613" class="theme-btn" id="theme-btn" title="Toggle theme" aria-label="Toggle light / dark theme">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18V4a8 8 0 0 1 0 16z"/></svg>
@@ -50,6 +54,7 @@
 
     <main>
       <div class="scene-head">
+        <div data-i18n="62d171d0a9" class="ll-kicker"><a class="brand" href="../index.html"><span class="brand-mark"></span>Live Learning</a> <span class="crumbs">/ <b>Transformers &amp; LLMs</b></span></div>
         <div class="meta"><span class="pill" id="scene-pillar"></span><small id="scene-count"></small></div>
         <h1 id="scene-title"></h1>
         <p id="scene-tag"></p>
@@ -72,6 +77,13 @@
   <script>RK.load("scenes-b.js")</script>
   <script>RK.load("advanced.js")</script>
   <script>RK.load("deeper.js")</script>
+  <script>RK.load("intermediate-a.js")</script>
+  <script>RK.load("intermediate-b.js")</script>
+  <script>RK.load("advanced-b.js")</script>
+  <script>RK.load("realworld.js")</script>
+  <script>RK.load("realworld-b.js")</script>
+  <script>RK.load("practice.js")</script>
+  <script>RK.load("track.js")</script>
   <script>
     var ORDER = ['tokenization', 'positional-encoding', 'multi-head-attention', 'transformer-block',
       'next-token', 'sampling', 'llm-training', 'rag'];
@@ -80,7 +92,7 @@
     LL.mountTrack({ title: 'LLMs', lang: 'python', scenes: SC });
   </script>
 <!--rk:footer--><footer class="rk-foot">
-  <span><b>RK Innovation</b> · Learn With RK</span>
+  <span>© 2026 <b>RK Innovation</b> · Learn With RK · <a href="../../../about.html" data-rk="foot-about">About RK</a></span>
   <span data-rk="free">Free to use · Progress stays in your browser</span>
 </footer><!--/rk:footer-->
 </body>

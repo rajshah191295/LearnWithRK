@@ -1,0 +1,112 @@
+/* Mindfulness & Wellbeing track — Intermediate stage visuals (intermediate.js). Every class is prefixed wb2-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* ---------- people: simple SVG figure + name ---------- */
+.wb2-fig { text-align: center; z-index: 3; }
+.wb2-svg { display: block; width: 64px; height: 64px; overflow: visible; }
+.wb2-svg .wb2-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; transition: fill var(--t), stroke var(--t); }
+.wb2-svg .wb2-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; transition: fill var(--t), stroke var(--t); }
+.wb2-svg .wb2-eye { fill: var(--text); transition: opacity var(--t); }
+.wb2-svg .wb2-shut { fill: none; stroke: var(--text); stroke-width: 1.8; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.wb2-fig.wb2-calm .wb2-eye { opacity: 0; }
+.wb2-fig.wb2-calm .wb2-shut { opacity: 1; }
+.wb2-svg .wb2-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.wb2-fig:not(.wb2-hap):not(.wb2-sad) .wb2-mo-ok,
+.wb2-fig.wb2-hap .wb2-mo-hap,
+.wb2-fig.wb2-sad .wb2-mo-sad { opacity: 1; }
+.wb2-fig b, .wb2-fig small { display: block; width: 140px; margin-left: -38px; text-align: center; white-space: nowrap; }
+.wb2-fig b { font: 700 13px/1.2 var(--sans); color: var(--text); margin-top: 3px; }
+.wb2-fig small { font: 500 12px/1.2 var(--mono); color: var(--muted); }
+
+/* ---------- speech + thought bubbles ---------- */
+.wb2-bub {
+  box-sizing: border-box; padding: 7px 11px; border-radius: 12px; z-index: 4;
+  font: 500 13px/1.35 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .5);
+}
+.wb2-bub::after {
+  content: ''; position: absolute; width: 11px; height: 11px; transform: rotate(45deg);
+  background: inherit; border: 0 solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+}
+.wb2-bub.wb2-bl::after { bottom: -7.5px; left: 24px; border-right-width: 2px; border-bottom-width: 2px; }
+.wb2-bub.wb2-th { border-style: dashed; border-radius: 22px; padding: 9px 14px; }
+.wb2-bub.wb2-th::after { display: none; }
+.wb2-btag { display: block; font: 700 11.5px/1.2 var(--mono); font-style: normal; color: var(--c, var(--muted)); margin-bottom: 3px; }
+.wb2-dot { box-sizing: border-box; border-radius: 50%; border: 2px dashed color-mix(in srgb, var(--c, var(--gray)) 65%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card)); }
+
+/* small status tag */
+.wb2-tag {
+  font: 700 12px/1 var(--mono); text-align: center; padding: 5px 9px; border-radius: 999px; white-space: nowrap; z-index: 5;
+  color: var(--badge-ink); background: var(--c, var(--gray)); box-shadow: 0 6px 14px -8px var(--c, var(--gray));
+}
+
+/* generic list row inside a card */
+.wb2-row { display: flex; align-items: center; gap: 8px; padding: 6px 8px; margin-top: 5px; border-radius: 8px; white-space: nowrap;
+  font: 500 13px/1.2 var(--sans); color: var(--text); background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent);
+  transition: background-color var(--t), box-shadow var(--t), opacity var(--t); }
+.wb2-row i { flex: none; display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%;
+  font: 800 11.5px/1 var(--mono); font-style: normal; color: var(--badge-ink); background: var(--c, var(--gray)); }
+.wb2-row b { font-weight: 700; color: var(--c, var(--text)); }
+.wb2-row small { font: 500 12px/1 var(--mono); color: var(--muted); margin-left: auto; }
+.wb2-row.wb2-on { background: color-mix(in srgb, var(--c, var(--gray)) 26%, var(--card)); box-shadow: inset 0 0 0 2px var(--c, var(--gray)); }
+.wb2-sub { font: 700 11.5px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-top: 9px; }
+.wb2-note { font: 500 13px/1.4 var(--sans); color: var(--text); white-space: normal; }
+
+/* ---------- 1. mindfulness practice ---------- */
+.stage .item.wb2-ring {
+  box-sizing: border-box; border-radius: 50%; z-index: 1;
+  border: 2.5px solid color-mix(in srgb, var(--c, var(--blue)) 60%, transparent);
+  background: radial-gradient(circle, color-mix(in srgb, var(--c, var(--blue)) 16%, transparent), transparent 70%);
+}
+.stage .item.wb2-ring.wb2-br { animation: wb2-breathe calc(5s / var(--spd)) ease-in-out infinite; }
+.stage .item.wb2-ring.wb2-dim { opacity: .3; }
+@keyframes wb2-breathe { 0%, 100% { transform: scale(.86); } 45%, 55% { transform: scale(1.08); } }
+.wb2-timer { font: 700 15px/1 var(--mono); }
+.wb2-tl { position: relative; height: 12px; border-radius: 6px; margin: 14px 4px 6px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
+.wb2-tlf { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: color-mix(in srgb, var(--blue) 45%, var(--card)); transition: width calc(.9s / var(--spd)) ease; }
+.wb2-mk { position: absolute; top: -6px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center; font: 800 11px/1 var(--mono); color: var(--badge-ink);
+  background: var(--c, var(--gray)); border: 2px solid var(--card); transition: opacity var(--t), background-color var(--t); }
+.wb2-mk.hidden { opacity: 0; }
+.wb2-tls { display: flex; justify-content: space-between; font: 600 12px/1 var(--mono); color: var(--muted); }
+.wb2-big { font: 800 34px/1 var(--mono); color: var(--c, var(--text)); }
+.wb2-kv { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+.wb2-kv span { font: 500 13px/1.3 var(--sans); color: var(--muted); }
+
+/* ---------- 2. reframing thoughts ---------- */
+.wb2-abc { box-sizing: border-box; }
+.wb2-abc .hd { margin-bottom: 4px; }
+.wb2-abc .wb2-note { font-size: 13px; }
+.wb2-trap { text-decoration: none; }
+.wb2-meter { position: relative; height: 14px; border-radius: 7px; margin-top: 8px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+.wb2-meter i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 7px; background: var(--c, var(--gray)); transition: width calc(.9s / var(--spd)) ease, background-color var(--t); }
+.wb2-mv { display: flex; justify-content: space-between; align-items: baseline; white-space: nowrap; font: 600 12.5px/1 var(--mono); color: var(--muted); }
+.wb2-mv b { font: 800 18px/1 var(--mono); color: var(--c, var(--text)); }
+.wb2-ev { white-space: normal; line-height: 1.3; }
+
+/* ---------- 3. movement & energy ---------- */
+.wb2-bat { box-sizing: border-box; position: relative; border-radius: 10px; border: 3px solid var(--line-strong); background: var(--card); }
+.wb2-bat::before { content: ''; position: absolute; left: 50%; top: -10px; width: 22px; height: 7px; margin-left: -11px; border-radius: 3px 3px 0 0; background: var(--line-strong); }
+.wb2-batf { position: absolute; left: 4px; right: 4px; bottom: 4px; border-radius: 5px; background: var(--c, var(--gray)); transition: height calc(.9s / var(--spd)) ease, background-color var(--t); }
+.wb2-batl { text-align: center; white-space: nowrap; font: 600 12.5px/1.3 var(--mono); color: var(--muted); }
+.wb2-batl b { font: 800 16px/1 var(--mono); color: var(--c, var(--text)); }
+.wb2-day { position: relative; height: 16px; border-radius: 8px; margin: 18px 6px 6px; background: color-mix(in srgb, var(--gray) 22%, var(--card)); box-shadow: inset 0 0 0 1px var(--line); }
+.wb2-snk { position: absolute; top: -5px; width: 8px; height: 26px; margin-left: -4px; border-radius: 4px; background: var(--green); transition: opacity var(--t); }
+.wb2-snk.wb2-lunch { width: 16px; margin-left: -8px; }
+.wb2-snk.hidden { opacity: 0; }
+.wb2-hrs { position: relative; height: 14px; margin: 0 6px; font: 600 11.5px/1 var(--mono); color: var(--muted); }
+.wb2-hrs span { position: absolute; transform: translateX(-50%); }
+.wb2-chart { display: flex; align-items: flex-end; justify-content: space-between; gap: 6px; height: 108px; padding: 0 4px; border-bottom: 2px solid var(--line-strong); }
+.wb2-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+.wb2-col em { font: 700 11.5px/1 var(--mono); font-style: normal; color: var(--text); margin-bottom: 3px; transition: opacity var(--t); }
+.wb2-bar { width: 100%; border-radius: 5px 5px 0 0; background: color-mix(in srgb, var(--green) 70%, var(--card)); transition: height calc(.8s / var(--spd)) ease; }
+.wb2-days { display: flex; justify-content: space-between; gap: 6px; padding: 5px 4px 0; }
+.wb2-days span { flex: 1; text-align: center; font: 600 11.5px/1 var(--mono); color: var(--muted); }
+.wb2-str { display: flex; justify-content: space-between; gap: 6px; padding: 5px 4px 0; height: 20px; }
+.wb2-str span { flex: 1; display: flex; justify-content: center; }
+.wb2-str b { font: 800 11px/1 var(--mono); padding: 4px 6px; border-radius: 999px; color: var(--badge-ink); background: var(--purple); transition: opacity var(--t), transform var(--t); }
+.wb2-str b.hidden { opacity: 0; transform: scale(.6); }
+.wb2-tot { display: flex; justify-content: space-between; align-items: baseline; margin-top: 4px; white-space: nowrap; font: 600 12.5px/1 var(--mono); color: var(--muted); }
+.wb2-tot b { font: 800 16px/1 var(--mono); color: var(--c, var(--text)); }

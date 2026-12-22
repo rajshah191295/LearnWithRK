@@ -1,0 +1,98 @@
+/* Learning How to Learn track — Foundations stage visuals (core.js). Every class/id is prefixed ll21-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* ---------- people: simple SVG figure + name ---------- */
+.ll21-fig { text-align: center; z-index: 3; }
+.ll21-svg { display: block; width: 64px; height: 64px; overflow: visible; }
+.ll21-svg .ll21-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.ll21-svg .ll21-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.ll21-svg .ll21-eye { fill: var(--text); }
+.ll21-svg .ll21-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.ll21-fig:not(.ll21-hap):not(.ll21-sad) .ll21-mo-ok,
+.ll21-fig.ll21-hap .ll21-mo-hap,
+.ll21-fig.ll21-sad .ll21-mo-sad { opacity: 1; }
+.ll21-fig b, .ll21-fig small { display: block; width: 140px; margin-left: -38px; text-align: center; white-space: nowrap; }
+.ll21-fig b { font: 700 13px/1.2 var(--sans); color: var(--text); margin-top: 3px; }
+.ll21-fig small { font: 500 12px/1.2 var(--mono); color: var(--muted); }
+
+/* ---------- shared bits ---------- */
+.ll21-tag {
+  box-sizing: border-box; font: 700 12px/1.2 var(--mono); text-align: center; padding: 6px 10px; border-radius: 999px; white-space: nowrap; z-index: 4;
+  color: var(--badge-ink); background: var(--c, var(--gray)); box-shadow: 0 6px 14px -8px var(--c, var(--gray));
+}
+.ll21-p { font: 500 13px/1.42 var(--sans); color: var(--text); margin-top: 6px; white-space: normal; }
+.ll21-p b, .ll21-cap b { color: var(--text); }
+.ll21-cap { font: 500 12px/1.35 var(--sans); color: var(--muted); margin-top: 7px; }
+.ll21-k { color: var(--c, var(--text)) !important; }
+.ll21-li { display: flex; align-items: center; gap: 8px; padding: 5px 8px; margin-top: 5px; border-radius: 8px;
+  font: 500 13px/1.25 var(--sans); color: var(--text); background: color-mix(in srgb, var(--c, var(--gray)) 12%, transparent); }
+.ll21-li i { flex: none; display: flex; align-items: center; justify-content: center; width: 19px; height: 19px; border-radius: 50%;
+  font: 700 11px/1 var(--mono); font-style: normal; color: var(--badge-ink); background: var(--c, var(--gray)); }
+.ll21-li.glow { border-radius: 8px; }
+
+/* ---------- charts ---------- */
+.wire.ll21-axis { stroke: var(--line-strong); stroke-width: 1.8; }
+.wire.ll21-grid { stroke: var(--line); stroke-width: 1.2; }
+.wire.ll21-cv { stroke: var(--c, var(--accent)); stroke-width: 3.2; stroke-linejoin: round; stroke-linecap: round; }
+.wire.ll21-cv.dashed { stroke-dasharray: .02 .014; stroke-width: 2.6; }
+.ll21-dot { box-sizing: border-box; border-radius: 50%; background: var(--c, var(--accent)); border: 2.5px solid var(--card); z-index: 3;
+  box-shadow: 0 0 0 1.5px var(--c, var(--accent)); }
+.ll21-val { font: 700 12.5px/1 var(--mono); color: var(--c, var(--text)); z-index: 3; }
+.ll21-xl { font: 600 11.5px/1.2 var(--mono); color: var(--muted); text-align: center; white-space: nowrap; }
+.ll21-xt { font-weight: 500; font-style: italic; }
+.ll21-yl { font: 600 11.5px/1 var(--mono); color: var(--muted); text-align: right; }
+.ll21-ax { font: 700 12px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.ll21-zone { font: 700 12.5px/1.2 var(--sans); color: var(--c, var(--text)); white-space: nowrap; z-index: 4;
+  padding: 2px 6px; border-radius: 6px; background: color-mix(in srgb, var(--stage) 80%, transparent); }
+.ll21-mini { display: block; width: 250px; height: 90px; margin-top: 4px; }
+.ll21-mini .ll21-mx { fill: none; stroke: var(--line-strong); stroke-width: 1.4; }
+.ll21-mini .ll21-m0 { fill: none; stroke: var(--gray); stroke-width: 2; stroke-dasharray: 4 3; }
+.ll21-mini .ll21-m1 { fill: none; stroke: var(--green); stroke-width: 2.6; stroke-linejoin: round; }
+.ll21-mini .ll21-mr { fill: var(--green); }
+
+/* ---------- active recall ---------- */
+.ll21-cnt { float: right; font: 700 12px/1 var(--mono); font-style: normal; padding: 3px 7px; border-radius: 999px; color: var(--badge-ink); background: var(--blue); }
+.ll21-line { position: relative; height: 10px; margin: 8px 0; border-radius: 5px; background: color-mix(in srgb, var(--text) 16%, transparent); }
+.ll21-line i { position: absolute; top: -2px; height: 14px; border-radius: 4px; background: var(--amber); opacity: 0; transition: opacity var(--t); }
+.ll21-hlon .ll21-line i { opacity: .6; }
+.ll21-mt { display: flex; align-items: center; gap: 8px; margin-top: 8px; font: 600 12px/1 var(--mono); color: var(--muted); }
+.ll21-meter { flex: 1; height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.ll21-meter i { display: block; height: 100%; border-radius: 5px; background: var(--c, var(--accent)); transition: width var(--t); }
+.ll21-mt b { min-width: 34px; text-align: right; color: var(--text); }
+.ll21-bars { display: grid; grid-template-columns: repeat(3, 1fr); justify-items: center; align-items: end; height: 160px; padding: 0 4px;
+  border-bottom: 1.5px solid var(--line-strong); }
+.ll21-grp { display: flex; flex-direction: column; align-items: center; }
+.ll21-pair { display: flex; align-items: flex-end; gap: 5px; }
+.ll21-bc { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+.ll21-bc em { font: 700 12px/1 var(--mono); font-style: normal; color: var(--text); margin-bottom: 4px; }
+.ll21-bar { display: block; width: 28px; border-radius: 5px 5px 0 0; background: var(--c, var(--accent)); transition: height var(--t); }
+.ll21-glab { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; padding: 6px 4px 0; font: 600 11.5px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.ll21-leg { display: flex; gap: 14px; justify-content: center; margin-top: 10px; font: 600 12px/1 var(--mono); color: var(--muted); }
+.ll21-leg span { display: flex; align-items: center; gap: 5px; }
+.ll21-leg i { width: 11px; height: 11px; border-radius: 3px; background: var(--c); }
+.ll21-fc { box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 18px 26px; border-radius: 18px; text-align: center;
+  border: 2.5px solid var(--c, var(--accent)); background: color-mix(in srgb, var(--c, var(--accent)) 9%, var(--card));
+  box-shadow: 0 16px 30px -18px rgba(15, 20, 40, .55); }
+.ll21-fc small { display: block; font: 700 11.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--c, var(--muted)); margin-bottom: 12px; }
+.ll21-fc b { display: block; font: 700 20px/1.35 var(--sans); color: var(--text); }
+.ll21-fc .ll21-fa { display: none; }
+.ll21-fc.ll21-back { --c: var(--green); }
+.ll21-fc.ll21-back .ll21-fq { display: none; }
+.ll21-fc.ll21-back .ll21-fa { display: block; }
+.ll21-hq { margin-top: 7px; padding: 6px 9px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--blue)) 10%, transparent); }
+.ll21-hq s { display: block; font: 500 12px/1.2 var(--mono); color: var(--muted); }
+.ll21-hq b { display: block; font: 600 13px/1.3 var(--sans); color: var(--text); margin-top: 3px; }
+.ll21-hq b::before { content: '→ '; color: var(--c, var(--blue)); }
+
+/* ---------- spaced repetition ---------- */
+.ll21-rowl { font: 700 12.5px/1 var(--mono); text-align: right; color: var(--c, var(--muted)); text-transform: uppercase; letter-spacing: .05em; padding-top: 6px; }
+.ll21-gap { font: 700 11.5px/1 var(--mono); text-align: center; color: var(--amber); }
+.ll21-box { box-sizing: border-box; padding: 9px 4px; border-radius: 12px; text-align: center;
+  border: 2px dashed color-mix(in srgb, var(--c, var(--gray)) 65%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card)); }
+.ll21-box b { display: block; font: 700 13px/1.2 var(--mono); color: var(--c, var(--text)); }
+.ll21-box small { display: block; font: 500 11.5px/1.2 var(--mono); color: var(--muted); margin-top: 3px; }
+.ll21-kc { box-sizing: border-box; text-align: center; padding-top: 5px; border-radius: 9px; z-index: 3;
+  border: 2px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+  box-shadow: 0 6px 14px -9px rgba(15, 20, 40, .6); }
+.ll21-kc b { display: block; font: 700 22px/1.1 var(--sans); color: var(--text); }
+.ll21-kc small { display: block; font: 500 11px/1.2 var(--mono); color: var(--muted); margin-top: 2px; }

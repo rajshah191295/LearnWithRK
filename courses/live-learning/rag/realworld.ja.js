@@ -96,7 +96,7 @@
   };
 
   S.push({
-    level: 'pro', id: 'rag-evaluation', title: 'RAG の評価', pillar: '評価順序', file: 'rag_eval.py',
+    level: 'pro', id: 'rag-evaluation', title: 'RAG の評価', pillar: '評価', file: 'rag_eval.py',
     tag: '2 つの部分を分けて採点します。<b>検索</b>は正しいチャンクを見つけたか（recall@k、MRR）、<b>回答</b>はそのチャンクに裏付けられ、質問に沿っているか（忠実性、関連性）。',
     code: [
       'EVAL = [  # question, chunks an expert marked as the answer',

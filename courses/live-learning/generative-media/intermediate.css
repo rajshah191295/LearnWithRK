@@ -1,0 +1,22 @@
+/* Generative Media track — Intermediate, builder A (intermediate.js). Every class is prefixed gmd-a-.
+ * Shared pixel-grid / caption / meter classes live in core.css (same builder, loaded on the same page).
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+/* two-column field list inside a card */
+.gmd-a-f2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
+.field.gmd-a-hot { outline: 2px solid var(--amber); outline-offset: 1px; }
+.field.gmd-a-hot b { color: var(--amber); }
+
+/* ---------- audio ---------- */
+.gmd-a-au-row { height: 24px; margin-top: 5px; }
+.gmd-a-au-note {
+  display: grid; place-items: center; box-sizing: border-box; border-radius: 9px;
+  font: 700 15px/1 var(--mono); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--blue)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--blue)) 13%, var(--card));
+}
+.wire.gmd-a-au-wave { stroke: var(--purple); stroke-width: 1.8; transition: stroke-dashoffset calc(1.6s / var(--spd)) ease, opacity calc(.25s / var(--spd)); }
+
+/* ---------- control ---------- */
+.gmd-a-cs-k { font: 500 11.5px/1.35 var(--sans); color: var(--muted); margin-top: 5px; white-space: normal; }
+.gmd-a-cs-k b { color: var(--text); font-family: var(--mono); font-size: 11.5px; margin-right: 4px; }

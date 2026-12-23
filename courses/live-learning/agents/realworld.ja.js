@@ -109,7 +109,7 @@
   };
 
   S.push({
-    level: 'pro', id: 'agent-evals', title: 'エージェントの評価', pillar: '評価順序', file: 'agent_evals.py',
+    level: 'pro', id: 'agent-evals', title: 'エージェントの評価', pillar: '評価', file: 'agent_evals.py',
     tag: '実際のタスクでエージェントを採点します。<b>正しい結果</b>に到達したか、<b>良い経路</b>をたどったか、そしてそれが<b>毎回</b>できるかを確かめます。',
     code: [
       'TASKS = [  # goal, tools a good run uses, in order',

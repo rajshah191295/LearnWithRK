@@ -56,7 +56,7 @@ window.LL_DEEPER = {
       ['マルコフ仮定', 'バイグラムモデルは履歴全体の代わりに <code>P(w<sub>i</sub> | w<sub>i−1</sub>)</code> を使う'],
       ['推定', '最尤推定：<code>count(w1, w2) / count(w1)</code>'],
       ['加算 1 スムージング', '<code>(count + 1) / (count(w1) + V)</code>：確率が 0 になることはない'],
-      ['評価順序', 'パープレキシティ = 評価用テキストでの <code>exp(mean negative log-likelihood)</code>。低いほど良い']
+      ['評価', 'パープレキシティ = 評価用テキストでの <code>exp(mean negative log-likelihood)</code>。低いほど良い']
     ],
     pitfalls: [
       'スムージングがないと、未知の n-gram はすべて確率 0 になり、文全体があり得ないものになります。',

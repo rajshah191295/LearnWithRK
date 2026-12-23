@@ -1,0 +1,59 @@
+/* Generative Media track — real-world case lessons, builder B (realworld.js). Every class and id is prefixed gmd-b-.
+ * Shared helpers (gmd-b-note, gmd-b-bar, gmd-b-row, gmd-b-box, gmd-b-dec ...) live in advanced.css. */
+
+.gmd-b-ctr { text-align: center; }
+
+/* ---------- product images ---------- */
+.gmd-b-cand {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; box-sizing: border-box; border-radius: 8px;
+  color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.gmd-b-cand b { font: 700 13px/1 var(--mono); color: var(--c, var(--text)); }
+.gmd-b-cand small { font: 500 10.5px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.gmd-b-cand.gmd-b-x b { text-decoration: line-through; }
+.gmd-b-fig {
+  position: relative; height: 104px; border-radius: 10px; overflow: hidden;
+  background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--purple) 16%, var(--card)) 0 10px, color-mix(in srgb, var(--purple) 6%, var(--card)) 10px 20px);
+  border: 1.5px dashed color-mix(in srgb, var(--purple) 55%, transparent);
+}
+.gmd-b-scene { position: absolute; left: 10px; top: 8px; font: 600 11px/1 var(--mono); color: var(--purple); }
+.gmd-b-prod {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 130px; padding: 12px 6px; text-align: center;
+  font: 600 12px/1.3 var(--mono); color: var(--text); border-radius: 50px;
+  border: 2px solid var(--blue); background: color-mix(in srgb, var(--blue) 18%, var(--card));
+}
+
+/* ---------- review pipeline ---------- */
+.gmd-b-row.gmd-b-slim { gap: 7px; padding: 0 8px; border-radius: 7px; }
+.gmd-b-slim .gmd-b-txt { font-size: 12.5px; }
+.gmd-b-slim .gmd-b-dec { font-size: 11px; padding: 3px 7px; }
+.gmd-b-rbar { flex: none; width: 70px; height: 8px; }
+.gmd-b-rbar i { background: var(--c, var(--gray)); }
+.gmd-b-rv { flex: none; width: 32px; text-align: right; font: 600 11.5px/1 var(--mono); color: var(--muted); }
+
+/* ---------- cost table ---------- */
+.gmd-b-tab {
+  display: flex; align-items: center; gap: 12px; box-sizing: border-box; padding: 0 12px;
+  font: 500 12.5px/1.2 var(--mono); color: var(--text);
+}
+.gmd-b-th { color: var(--muted); font: 600 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+.gmd-b-tr {
+  border-radius: 10px;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.gmd-b-tab > span { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.gmd-b-c0 { width: 150px; flex: none; }
+.gmd-b-tr .gmd-b-c0 { flex-direction: column; align-items: flex-start !important; gap: 3px !important; }
+.gmd-b-c0 b { font: 700 13px/1 var(--sans); color: var(--c, var(--text)); }
+.gmd-b-c0 small { font: 500 11px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.gmd-b-c1, .gmd-b-c3, .gmd-b-c4 { width: 132px; flex: none; }
+.gmd-b-c2 { width: 70px; flex: none; }
+.gmd-b-c5 { flex: 1; }
+.gmd-b-tab b { white-space: nowrap; }
+.gmd-b-c1 b, .gmd-b-c3 b, .gmd-b-c4 b { flex: none; min-width: 40px; text-align: right; }
+.gmd-b-c4 .gmd-b-bar i { background: var(--purple); }
+.gmd-b-c1 .gmd-b-bar i { background: var(--blue); }
+.gmd-b-c3 .gmd-b-bar i { background: var(--green); }

@@ -1,0 +1,131 @@
+/* Multimodal AI track — advanced lessons (advanced.js) and shared pieces used by realworld.js.
+ * Every class and id is prefixed mma-b-. Tone classes (gray/blue/...) set --c; rules only read it. */
+
+/* ---------- shared ---------- */
+.mma-b-bar { flex: 1; position: relative; height: 10px; border-radius: 6px; background: var(--surface-2); overflow: hidden; display: flex; }
+.mma-b-bar i {
+  display: block; height: 100%; width: 0; border-radius: 6px; background: var(--c, var(--accent));
+  transition: width calc(.8s / var(--spd)) ease;
+}
+.mma-b-tk .mma-b-bar { overflow: visible; }
+.mma-b-tk .mma-b-bar::after {
+  content: ""; position: absolute; left: 50%; top: -5px; bottom: -5px; width: 2px; border-radius: 2px; background: var(--text); opacity: .7;
+}
+.mma-b-sv { flex: none; min-width: 40px; text-align: right; font: 700 12.5px/1 var(--mono); color: var(--text); padding: 2px 3px; border-radius: 4px; }
+.mma-b-eq { font: 500 12.5px/1.6 var(--mono); color: var(--text); white-space: nowrap; }
+.mma-b-eq b { color: var(--c, var(--accent)); }
+.mma-b-sm { font: 500 12.5px/1.4 var(--sans); color: var(--text); }
+.mma-b-sm b { color: var(--c, var(--text)); }
+.mma-b-big { font: 500 18px/1.4 var(--mono); color: var(--text); white-space: nowrap; }
+.mma-b-big b { color: var(--c, var(--accent)); font-size: 22px; }
+.mma-b-vrow {
+  display: flex; align-items: center; gap: 8px; box-sizing: border-box; padding: 0 10px; border-radius: 9px;
+  color: var(--text); font: 500 12px/1 var(--mono);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.mma-b-vrow code { flex: none; font: 500 11.5px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.mma-b-ix { flex: none; font: 700 12.5px/1 var(--mono); color: var(--c, var(--gray)); min-width: 20px; }
+
+/* a drawn "photo" */
+.mma-b-photo {
+  box-sizing: border-box; border-radius: 10px; overflow: hidden;
+  border: 2px solid var(--line-strong);
+  background: color-mix(in srgb, var(--amber) 10%, var(--card));
+}
+.mma-b-tbl {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 46%;
+  background: color-mix(in srgb, var(--amber) 26%, var(--card));
+  border-top: 2px solid color-mix(in srgb, var(--amber) 45%, transparent);
+}
+.mma-b-win2 {
+  position: absolute; right: 22px; top: 16px; width: 78px; height: 62px; border-radius: 4px;
+  border: 3px solid var(--line-strong);
+  background: color-mix(in srgb, var(--blue) 18%, var(--card));
+}
+.mma-b-o { box-sizing: border-box; }
+.mma-b-lap { border-radius: 8px 8px 4px 4px; background: var(--gray); padding: 8px; }
+.mma-b-lap i { display: block; height: 72%; border-radius: 4px; background: color-mix(in srgb, var(--blue) 30%, var(--card)); }
+.mma-b-mug { border-radius: 4px 4px 10px 10px; }
+.mma-b-mug i {
+  position: absolute; right: -12px; top: 10px; width: 12px; height: 18px; box-sizing: border-box;
+  border: 4px solid; border-left: 0; border-radius: 0 9px 9px 0;
+}
+.mma-b-mr { background: var(--red); }
+.mma-b-mr i { border-color: var(--red); }
+.mma-b-mb { background: var(--blue); }
+.mma-b-mb i { border-color: var(--blue); }
+.mma-b-plant i { position: absolute; display: block; border-radius: 50%; background: var(--green); }
+.mma-b-plant i:nth-child(1) { left: 4px; top: 0; width: 26px; height: 26px; }
+.mma-b-plant i:nth-child(2) { left: 20px; top: 12px; width: 26px; height: 26px; }
+.mma-b-plant i:nth-child(3) {
+  left: 10px; top: 36px; width: 28px; height: 32px; border-radius: 4px 4px 8px 8px;
+  background: color-mix(in srgb, var(--amber) 70%, var(--red));
+}
+.mma-b-plate { border-radius: 50%; background: var(--card); border: 3px solid var(--line-strong); }
+.mma-b-knife { border-radius: 4px; background: var(--gray); }
+
+/* boxes drawn on a photo */
+.mma-b-box {
+  box-sizing: border-box; border-radius: 4px; pointer-events: none;
+  border: 2px dashed var(--c, var(--gray));
+  background: color-mix(in srgb, var(--c, var(--gray)) 6%, transparent);
+}
+.mma-b-box span {
+  position: absolute; left: -2px; top: -19px; padding: 2px 6px; border-radius: 4px;
+  font: 700 11px/1.2 var(--mono); white-space: nowrap; color: var(--badge-ink); background: var(--c, var(--gray));
+}
+.mma-b-box.mma-b-win { border-style: solid; border-width: 3px; }
+.mma-b-gold span { top: auto; bottom: -19px; }
+
+/* ---------- fusion ---------- */
+.mma-b-ch { font-size: 12px; white-space: normal; line-height: 1.2; }
+.mma-b-row {
+  display: flex; align-items: center; gap: 10px; box-sizing: border-box; padding: 0 8px; border-radius: 10px; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}
+.mma-b-sw { flex: none; position: relative; width: 34px; height: 34px; border-radius: 7px; background: var(--surface-2); }
+.mma-b-sw i { position: absolute; left: 6px; right: 4px; bottom: 7px; height: 12px; border-radius: 3px 10px 4px 4px; }
+.mma-b-pr i { background: var(--red); }
+.mma-b-pb i { background: var(--blue); }
+.mma-b-cap { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.mma-b-cap small { font: 500 11.5px/1 var(--mono); color: var(--muted); }
+.mma-b-cap b { font: 600 13.5px/1.1 var(--sans); white-space: nowrap; }
+.mma-b-cell {
+  display: grid; place-items: center; box-sizing: border-box; border-radius: 8px;
+  font: 700 13px/1 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.mma-b-sum { font: 500 12.5px/1 var(--mono); color: var(--text); text-align: center; }
+.mma-b-sum b { color: var(--c); }
+.mma-b-flow { display: flex; align-items: center; gap: 6px; margin-top: 6px; font: 500 12.5px/1.2 var(--sans); color: var(--text); white-space: nowrap; }
+.mma-b-flow i { font-style: normal; padding: 3px 8px; border-radius: 999px; background: var(--surface-2); }
+.mma-b-flow b { padding: 3px 8px; border-radius: 6px; color: var(--c); border: 1.5px solid color-mix(in srgb, var(--c) 55%, transparent); }
+.mma-b-flow s { text-decoration: none; color: var(--muted); font-family: var(--mono); }
+.mma-b-flow em { font: 700 12.5px/1 var(--mono); font-style: normal; color: var(--text); padding: 3px 6px; border-radius: 5px; background: color-mix(in srgb, var(--c) 16%, var(--card)); }
+.mma-b-flow code { font: 500 12px/1 var(--mono); color: var(--text); }
+.mma-b-tt { display: flex; align-items: baseline; gap: 10px; font: 500 12.5px/1.65 var(--sans); color: var(--text); white-space: nowrap; }
+.mma-b-tt b { flex: none; width: 52px; font: 700 12.5px/1 var(--mono); color: var(--c); }
+.mma-b-tt span { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+.mma-b-tt em { flex: none; font-style: normal; color: var(--red); }
+
+/* ---------- grounding ---------- */
+.mma-b-q {
+  display: flex; align-items: center; gap: 10px; box-sizing: border-box; padding: 0 12px; border-radius: 10px;
+  border: 2px solid color-mix(in srgb, var(--c) 60%, transparent);
+  background: color-mix(in srgb, var(--c) 10%, var(--card));
+  font: 500 12px/1 var(--mono); color: var(--muted);
+}
+.mma-b-q b { font: 700 15px/1 var(--sans); color: var(--text); }
+.mma-b-q code { margin-left: auto; font: 500 11.5px/1 var(--mono); color: var(--text); white-space: nowrap; }
+
+/* ---------- hallucination ---------- */
+.mma-b-ct { font: 500 14px/1.55 var(--sans); color: var(--text); }
+.mma-b-nn { padding: 0 2px; border-radius: 4px; transition: background-color var(--t), color var(--t); }
+.mma-b-nn.mma-b-on { font-weight: 700; color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); }
+.mma-b-nn.mma-b-on.red { text-decoration: line-through; text-decoration-thickness: 2px; }
+.mma-b-nm { flex: none; width: 62px; font: 700 13px/1 var(--mono); color: var(--c, var(--text)); }
+.mma-b-vd { flex: none; width: 96px; font: 600 12px/1 var(--sans); font-style: normal; color: var(--c, var(--muted)); text-align: right; }
+.chip.mma-b-xs { font-size: 11.5px; padding: 4px 8px; }

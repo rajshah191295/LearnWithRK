@@ -470,7 +470,7 @@
   var evOut = ids(P + 'ev-o', EV_OUT.length), evRef = ids(P + 'ev-f', EV_REF.length);
 
   S.push({
-    level: 'mid', id: 'nlp-metrics', title: 'NLP の評価：F1 と BLEU', pillar: '評価順序', file: 'metrics.py',
+    level: 'mid', id: 'nlp-metrics', title: 'NLP の評価：F1 と BLEU', pillar: '評価', file: 'metrics.py',
     tag: 'タガーは<b>エンティティ単位の適合率、再現率、F1</b> で、翻訳は <b>BLEU</b>（クリップした n-gram 一致と長さペナルティ）でスコア付けします。',
     code: [
       'import math',

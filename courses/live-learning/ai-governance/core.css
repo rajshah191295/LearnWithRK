@@ -1,0 +1,125 @@
+/* AI Governance & Regulation track — Foundations stage visuals (core.js). Every class and id is prefixed agv-a-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback).
+ * The shared pieces at the top (people, side card, rows, bars, chips) are reused by intermediate.js. */
+
+.stage .agv-a-side, .stage .agv-a-side * { white-space: normal; }
+.agv-a-side .hd { white-space: nowrap; }
+.agv-a-c { text-align: center; }
+
+/* ---------- people: simple SVG figure + name ---------- */
+.agv-a-fig { text-align: center; z-index: 3; }
+.agv-a-svg { display: block; width: 64px; height: 64px; overflow: visible; }
+.agv-a-svg .agv-a-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.agv-a-svg .agv-a-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.agv-a-svg .agv-a-eye { fill: var(--text); }
+.agv-a-svg .agv-a-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; }
+.agv-a-fig b, .agv-a-fig small { display: block; width: 160px; margin-left: -48px; text-align: center; white-space: nowrap; }
+.agv-a-fig b { font: 700 13px/1.2 var(--sans); color: var(--text); margin-top: 3px; }
+.agv-a-fig small { font: 500 11.5px/1.2 var(--mono); color: var(--muted); }
+
+/* ---------- side card content ---------- */
+.agv-a-li {
+  margin-top: 5px; padding: 5px 8px; border-radius: 7px; font: 500 12.5px/1.3 var(--sans); color: var(--text);
+  background: var(--surface-2); border-left: 3px solid var(--c, var(--line-strong));
+}
+.agv-a-li b { color: var(--text); }
+.agv-a-note { font: 500 12px/1.35 var(--sans); color: var(--muted); margin-top: 8px; }
+.agv-a-kv {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 5px; padding: 4px 8px;
+  border-radius: 7px; background: var(--surface-2); font: 500 12.5px/1.25 var(--sans);
+}
+.agv-a-kv i { font-style: normal; color: var(--muted); white-space: nowrap; }
+.agv-a-kv b { color: var(--text); text-align: right; font-family: var(--mono); font-size: 12.5px; }
+.agv-a-kv.red, .agv-a-kv.green, .agv-a-kv.amber { background: color-mix(in srgb, var(--c) 15%, var(--card)); }
+.agv-a-kv.red b, .agv-a-kv.green b, .agv-a-kv.amber b { color: var(--c); font-weight: 800; }
+.agv-a-bar { display: grid; grid-template-columns: 118px 1fr 24px; align-items: center; gap: 8px; margin-top: 6px; font: 500 12px/1.2 var(--sans); color: var(--text); }
+.agv-a-bar b { font: 700 13px/1 var(--mono); text-align: right; color: var(--text); }
+.agv-a-track { display: block; height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.agv-a-track i { display: block; height: 100%; border-radius: 5px; background: var(--c, var(--blue)); }
+
+/* ---------- chips and small labels ---------- */
+.agv-a-chip {
+  box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 10px;
+  border-radius: 8px; font: 600 13px/1.2 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 13%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent); border-left: 5px solid var(--c, var(--gray));
+}
+.agv-a-chip i { font: 700 11px/1 var(--mono); font-style: normal; color: var(--c, var(--muted)); white-space: nowrap; }
+.agv-a-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.agv-a-mini {
+  box-sizing: border-box; padding: 4px 8px; border-radius: 7px; text-align: center; white-space: nowrap;
+  font: 600 12px/1.25 var(--sans); color: var(--text);
+  background: var(--card); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+}
+.agv-a-mini.agv-a-mv { z-index: 5; box-shadow: 0 8px 18px -10px var(--c); font-weight: 700; }
+.agv-a-strip {
+  box-sizing: border-box; padding: 6px 12px; border-radius: 9px; text-align: center;
+  font: 700 13px/1.2 var(--mono); color: var(--accent); background: var(--accent-soft, var(--surface-2));
+}
+
+/* ---------- numbered step rows (kits, principles) ---------- */
+.agv-a-step {
+  box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 12px; border-radius: 10px;
+  font: 600 13.5px/1.2 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+}
+.agv-a-step i {
+  flex: none; width: 24px; height: 24px; border-radius: 50%; font: 700 12px/24px var(--mono); font-style: normal; text-align: center;
+  color: var(--badge-ink); background: var(--c, var(--accent));
+}
+.agv-a-prac {
+  box-sizing: border-box; display: flex; align-items: center; padding: 0 12px; border-radius: 10px;
+  font: 500 12.5px/1.25 var(--sans); color: var(--text); background: var(--card);
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+}
+
+/* ---------- why-governance: pillars and layers ---------- */
+.agv-a-pillar, .agv-a-layer {
+  box-sizing: border-box; padding: 12px; border-radius: 12px; color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card)); border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+}
+.agv-a-pillar { display: flex; flex-direction: column; justify-content: center; text-align: center; gap: 8px; border-top-width: 8px; }
+.agv-a-pillar b, .agv-a-layer b { font: 700 15px/1.2 var(--sans); color: var(--c); }
+.agv-a-pillar small, .agv-a-layer small { font: 500 12.5px/1.35 var(--sans); color: var(--text); white-space: normal; }
+.agv-a-layer { display: flex; flex-direction: column; justify-content: center; gap: 5px; border-left-width: 8px; }
+
+/* ---------- risk-tiers: pyramid, roles ---------- */
+.agv-a-tier {
+  box-sizing: border-box; border-radius: 10px; color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card)); border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+}
+.agv-a-tierh { display: flex; align-items: baseline; gap: 8px; padding: 7px 10px 0; white-space: nowrap; }
+.agv-a-tierh b { font: 700 14px/1.2 var(--sans); color: var(--c); }
+.agv-a-tierh small { font: 500 11.5px/1.2 var(--sans); color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+.agv-a-tierh em {
+  margin-left: auto; font: 800 13px/1 var(--mono); font-style: normal; color: var(--badge-ink); background: var(--c);
+  border-radius: 9px; padding: 0 7px; line-height: 18px;
+}
+.agv-a-tierh em:empty { display: none; }
+.agv-a-roles { display: grid; grid-template-columns: 1fr 26px 1fr; gap: 10px 6px; align-items: stretch; white-space: normal; }
+.agv-a-role {
+  box-sizing: border-box; padding: 10px 12px; border-radius: 12px; display: flex; flex-direction: column; gap: 6px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card)); border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+}
+.agv-a-role b { font: 700 15px/1.2 var(--sans); color: var(--c); }
+.agv-a-role small { font: 500 12.5px/1.35 var(--sans); color: var(--text); }
+.agv-a-role span { font: 600 12px/1.35 var(--sans); color: var(--muted); }
+.agv-a-role.agv-a-wide { grid-column: 1 / -1; }
+.agv-a-arrow { align-self: center; text-align: center; font: 700 20px/1 var(--sans); color: var(--muted); }
+.agv-a-chat {
+  margin: 2px 0 4px; padding: 7px 10px; border-radius: 12px 12px 12px 3px; font: 500 12.5px/1.35 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--blue) 12%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--blue) 45%, transparent);
+}
+.agv-a-chat b { display: block; font: 700 11px/1.2 var(--mono); color: var(--blue); margin-bottom: 2px; }
+
+/* ---------- principles-practice: NIST functions ---------- */
+.agv-a-fn {
+  box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-align: center;
+  border-radius: 14px; color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card)); border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+}
+.agv-a-fn b { font: 800 14px/1.1 var(--mono); color: var(--c); letter-spacing: .03em; }
+.agv-a-fn small { font: 500 11.5px/1.2 var(--sans); color: var(--muted); white-space: nowrap; }
+#agv-a-p-gov { border-radius: 50%; }
+.agv-a-tierx { padding: 8px 10px 0; text-align: center; font: 500 12.5px/1.3 var(--sans); color: var(--text); white-space: nowrap; transition: opacity var(--t); }
+.agv-a-tier.agv-a-sorted .agv-a-tierx { opacity: 0; }

@@ -1,0 +1,99 @@
+/* Cloud Cost & FinOps — advanced lessons (advanced.js) by builder B. Every class is prefixed fno-b-.
+ * realworld.js reuses the shared helpers at the top (kv, note, tiny, bars), since both files load on the page.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+/* ---------- shared ---------- */
+.fno-b-center { text-align: center; }
+.fno-b-tiny { font: 600 11.5px/1.2 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; }
+.fno-b-kv {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  font: 12.5px/20px var(--mono); white-space: nowrap;
+}
+.fno-b-kv i { font-style: normal; color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+.fno-b-kv b { font-weight: 700; color: var(--text); padding: 0 4px; border-radius: 4px; }
+.fno-b-note {
+  box-sizing: border-box; padding: 6px 12px; border-radius: 8px;
+  font: 500 12.5px/1.4 var(--sans); color: var(--text);
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.fno-b-note b { color: var(--c, var(--text)); }
+.fno-b-eq { font: 500 12.5px/1.6 var(--mono); color: var(--text); white-space: nowrap; }
+.fno-b-eq b { color: var(--c, var(--accent)); }
+.wire.fno-b-axis { stroke: var(--line-strong); stroke-width: 1.5; }
+.wire.fno-b-pace { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: .012 .01; stroke-dashoffset: 0; }
+.wire.fno-b-line { stroke: var(--c, var(--accent)); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.wire.fno-b-dash { stroke-dasharray: .02 .014; stroke-dashoffset: 0; transition: opacity calc(.7s / var(--spd)); }
+
+/* chart bars: positioned items; the height is animated */
+.fno-b-bar {
+  box-sizing: border-box; border-radius: 3px 3px 0 0;
+  background: color-mix(in srgb, var(--c, var(--blue)) 70%, var(--card));
+  transition: left var(--t), top var(--t), height var(--t), opacity var(--t), transform var(--t), background-color var(--t) !important;
+}
+.fno-b-bar.fno-b-fut {
+  background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--c, var(--gray)) 40%, transparent) 0 3px, transparent 3px 6px);
+  border: 1.5px dashed var(--c, var(--gray)); border-bottom: 0;
+}
+
+/* forecast rows */
+.fno-b-fr {
+  display: flex; align-items: center; gap: 8px; margin-top: 5px; padding: 4px 8px; border-radius: 7px;
+  font: 12.5px/18px var(--mono); white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, transparent);
+}
+.fno-b-fr i { flex: 1; font-style: normal; color: var(--muted); }
+.fno-b-fr b { color: var(--text); }
+.fno-b-fr em { font-style: normal; font-weight: 700; color: var(--c, var(--text)); min-width: 52px; text-align: right; }
+
+/* progress row with a budget marker */
+.fno-b-prow {
+  display: flex; align-items: center; gap: 12px; box-sizing: border-box; padding: 0 12px; border-radius: 8px;
+  font: 600 12.5px/1 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}
+.fno-b-bl { flex: none; white-space: nowrap; color: var(--muted); }
+.fno-b-bv { flex: none; min-width: 64px; text-align: right; white-space: nowrap; padding: 2px 4px; border-radius: 4px; }
+.fno-b-track { position: relative; flex: 1; height: 12px; border-radius: 6px; background: var(--surface-2); }
+.fno-b-track > i { position: absolute; top: 0; height: 100%; width: 0; transition: width calc(.8s / var(--spd)) ease, left calc(.8s / var(--spd)) ease; }
+.fno-b-fs { left: 0; border-radius: 6px 0 0 6px; background: var(--blue); }
+.fno-b-ff {
+  background: repeating-linear-gradient(45deg, var(--amber) 0 4px, color-mix(in srgb, var(--amber) 35%, transparent) 4px 8px);
+  border-radius: 0 6px 6px 0;
+}
+.fno-b-mk { position: absolute; top: -5px; width: 0; height: 22px; border-left: 2.5px solid var(--red); text-decoration: none; }
+.fno-b-mk u { position: absolute; left: 5px; top: -9px; font: 700 10.5px/1 var(--mono); text-decoration: none; color: var(--red); }
+
+/* ---------- anomaly table ---------- */
+.fno-b-arow {
+  display: flex; align-items: center; gap: 6px; box-sizing: border-box; padding: 0 10px; border-radius: 9px;
+  font: 500 12.5px/1 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}
+.fno-b-arow.fno-b-head { border: 0; background: none; color: var(--muted); font-weight: 600; font-size: 11.5px; }
+.fno-b-an { flex: none; width: 84px; font-weight: 700; color: var(--c, var(--text)); }
+.fno-b-head .fno-b-an { color: var(--muted); font-weight: 600; }
+.fno-b-spark { flex: none; width: 196px; height: 30px; display: flex; align-items: flex-end; gap: 2px; }
+.fno-b-spark.fno-b-sl { height: auto; }
+.fno-b-spark i { flex: 1; border-radius: 2px 2px 0 0; background: color-mix(in srgb, var(--c, var(--blue)) 55%, transparent); }
+.fno-b-spark i.fno-b-today { background: var(--amber); }
+.fno-b-c { flex: 1; min-width: 0; text-align: right; white-space: nowrap; padding: 2px 3px; border-radius: 4px; }
+.fno-b-z { font-weight: 700; }
+.fno-b-v { flex: none; width: 96px; text-align: right; font-weight: 700; white-space: nowrap; color: var(--c, var(--text)); padding: 2px 3px; border-radius: 4px; }
+.fno-b-head .fno-b-v { color: var(--muted); font-weight: 600; }
+.fno-b-lr { display: flex; align-items: center; gap: 8px; font: 12px/24px var(--mono); white-space: nowrap; }
+.fno-b-lr i { flex: none; width: 92px; font-style: normal; color: var(--muted); }
+.fno-b-lr b { flex: none; min-width: 48px; text-align: right; color: var(--text); }
+.fno-b-lb { flex: 1; height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.fno-b-lb u { display: block; height: 100%; width: 0; background: var(--red); transition: width calc(.9s / var(--spd)) ease; }
+
+/* ---------- AI workload cost ---------- */
+.fno-b-split { display: flex; align-items: center; gap: 8px; margin-top: 5px; font: 11.5px/1 var(--mono); white-space: nowrap; }
+.fno-b-split i { flex: none; width: 46px; font-style: normal; color: var(--muted); }
+.fno-b-split span { flex: 1; display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--surface-2); }
+.fno-b-split u { display: block; height: 100%; background: var(--c); }
+.fno-b-split b { flex: none; width: 82px; text-align: right; color: var(--text); }
+.fno-b-vmark { border-left: 2px dashed var(--amber); box-sizing: border-box; }
+.fno-b-dot { box-sizing: border-box; border-radius: 50%; background: var(--c, var(--green)); box-shadow: 0 0 0 3px var(--card); }

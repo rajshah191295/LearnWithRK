@@ -8,8 +8,8 @@
  "Programming · AI · Cloud": "プログラミング · AI · クラウド",
  "Live Learning": "ライブラーニング",
  "Watch each concept run as a looping animation, synced line by line with real code. Pause, step through and change the speed.": "それぞれの概念が、実際のコードと 1 行ずつ連動するループアニメーションで動きます。一時停止、ステップ実行、速度の変更もできます。",
- "<b>42</b> tracks": "<b>42</b> トラック",
- "<b>669</b> live lessons": "<b>669</b> のライブレッスン",
+ "<b>59</b> tracks": "<b>59</b> トラック",
+ "<b>873</b> live lessons": "<b>873</b> のライブレッスン",
  "<b>7</b> code languages": "<b>7</b> つのコード言語",
  "OOP · Data structures · Algorithms · SQL · Git · Neural networks · LLMs · Computer vision · NLP · MLOps · Cloud · DevOps · Security": "オブジェクト指向 · データ構造 · アルゴリズム · SQL · Git · ニューラルネットワーク · LLM · コンピュータビジョン · NLP · MLOps · クラウド · DevOps · セキュリティ",
  "Start watching →": "視聴を始める →",
@@ -127,5 +127,8 @@
  "Guided routes such as AI engineer, Team lead or Working in Japan": "AI エンジニア、チームリーダー、日本で働くなどのおすすめルート",
  "Lessons watched, quiz scores, reviews due, export and import": "視聴したレッスン、クイズの得点、復習の期限、書き出しと読み込み",
  "Lessons added in the last 60 days": "この 60 日間に追加されたレッスン",
- "Any lesson, cheat-sheet term or course page · press <kbd>/</kbd>": "レッスン、早見表の用語、コースページを検索 · <kbd>/</kbd> キーで開く"
+ "Any lesson, cheat-sheet term or course page · press <kbd>/</kbd>": "レッスン、早見表の用語、コースページを検索 · <kbd>/</kbd> キーで開く",
+ "Tech · AI · Work skills": "技術 · AI · 仕事のスキル",
+ "Watch each idea run as a looping animation: code tracks step through real code line by line, and work-skill and language tracks through live notes. Pause, step through and change the speed.": "それぞれの考え方がループアニメーションで動きます。コードのトラックは実際のコードを 1 行ずつ、仕事のスキルと言語のトラックはライブノートに沿って進みます。一時停止、ステップ実行、速度の変更もできます。",
+ "Programming basics · AI &amp; LLMs · Data · Cloud &amp; DevOps · Security · System design · Projects &amp; products · People skills · Japanese for work": "プログラミングの基礎 · AI と LLM · データ · クラウドと DevOps · セキュリティ · システム設計 · プロジェクトとプロダクト · 対人スキル · 仕事の日本語"
 }

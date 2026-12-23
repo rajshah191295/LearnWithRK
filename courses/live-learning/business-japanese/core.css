@@ -1,0 +1,128 @@
+/* Business Japanese track — builder A shared styles + Foundations (core.js) stage visuals.
+ * Every class and id is prefixed bjp-a-. intermediate.css adds the 'mid' lesson styles.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* ---------- people: simple SVG figure + name ---------- */
+.bjp-a-fig { text-align: center; z-index: 3; }
+.bjp-a-svg { display: block; width: 64px; height: 64px; overflow: visible; transform-origin: 50% 100%; transition: transform calc(.5s / var(--spd)) ease; }
+.bjp-a-fig.bjp-a-bow .bjp-a-svg { transform: rotate(14deg) translateY(2px); }
+.bjp-a-fig.bjp-a-bow.bjp-a-fl .bjp-a-svg { transform: rotate(-14deg) translateY(2px); }
+.bjp-a-svg .bjp-a-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; transition: fill var(--t), stroke var(--t); }
+.bjp-a-svg .bjp-a-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; transition: fill var(--t), stroke var(--t); }
+.bjp-a-svg .bjp-a-eye { fill: var(--text); }
+.bjp-a-svg .bjp-a-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.bjp-a-svg .bjp-a-tie { fill: var(--card); stroke: var(--c, var(--gray)); stroke-width: 1.4; opacity: 0; }
+.bjp-a-svg .bjp-a-ph { fill: none; stroke: var(--text); stroke-width: 2; opacity: 0; transition: opacity var(--t); }
+.bjp-a-fig.bjp-a-mgr .bjp-a-tie { opacity: 1; }
+.bjp-a-fig.bjp-a-tel .bjp-a-ph { opacity: 1; }
+.bjp-a-fig:not(.bjp-a-hap):not(.bjp-a-sad) .bjp-a-mo-ok,
+.bjp-a-fig.bjp-a-hap .bjp-a-mo-hap,
+.bjp-a-fig.bjp-a-sad .bjp-a-mo-sad { opacity: 1; }
+.bjp-a-fig b, .bjp-a-fig small { display: block; width: 170px; margin-left: -53px; text-align: center; white-space: nowrap; }
+.bjp-a-fig b { font: 700 13px/1.2 var(--sans); color: var(--text); margin-top: 3px; }
+.bjp-a-fig small { font: 500 12px/1.2 var(--mono); color: var(--muted); }
+
+/* ---------- speech bubbles ---------- */
+.bjp-a-bub {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 12px; z-index: 4;
+  font: 500 14px/1.35 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .5);
+}
+.bjp-a-bub::after {
+  content: ''; position: absolute; width: 11px; height: 11px; transform: rotate(45deg);
+  background: inherit; border: 0 solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+}
+.bjp-a-bub.bjp-a-bl::after { bottom: -7.5px; left: 28px; border-right-width: 2px; border-bottom-width: 2px; }
+.bjp-a-bub.bjp-a-br::after { bottom: -7.5px; right: 28px; border-right-width: 2px; border-bottom-width: 2px; }
+.bjp-a-bub .bjp-a-jp { font-size: 15px; }
+.bjp-a-bub .bjp-a-ro { display: block; margin: 2px 0 0; }
+
+/* ---------- a key phrase: Japanese · reading · English ---------- */
+.bjp-a-jp { font: 700 16px/1.35 var(--sans); color: var(--text); }
+.bjp-a-ro { font: 500 12.5px/1.3 var(--mono); color: var(--c, var(--accent)); margin-left: 8px; }
+.bjp-a-en { display: block; font: 500 12.5px/1.3 var(--sans); color: var(--muted); margin-top: 2px; }
+.bjp-a-strip {
+  box-sizing: border-box; text-align: center; padding: 9px 14px; border-radius: 12px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--purple)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--purple)) 9%, var(--card));
+}
+.bjp-a-strip .bjp-a-jp { font-size: 19px; }
+.bjp-a-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.bjp-a-tag {
+  box-sizing: border-box; text-align: center; font: 600 12.5px/1.25 var(--mono); padding: 6px 10px; border-radius: 999px; z-index: 4;
+  color: var(--text); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card));
+}
+.bjp-a-li { font: 500 13px/1.35 var(--sans); padding: 6px 9px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); }
+.bjp-a-li .bjp-a-jp { font-size: 14px; }
+.bjp-a-li .bjp-a-en { font-size: 12px; }
+.bjp-a-li.bjp-a-no { background: color-mix(in srgb, var(--red) 13%, transparent); }
+.bjp-a-li.bjp-a-yes { background: color-mix(in srgb, var(--green) 18%, transparent); }
+.bjp-a-li.bjp-a-on { box-shadow: inset 3px 0 0 var(--c, var(--accent)); background: color-mix(in srgb, var(--c, var(--accent)) 20%, transparent); }
+
+/* ---------- 1. keigo-three ---------- */
+.bjp-a-kind { box-sizing: border-box; text-align: center; transition: opacity var(--t), box-shadow var(--t), background-color var(--t); }
+.bjp-a-kind .hd { text-align: center; font-size: 15px; }
+.bjp-a-kind .bjp-a-kd { font: 500 12.5px/1.3 var(--sans); color: var(--muted); }
+.bjp-a-kind .bjp-a-kf { font: 700 20px/1.3 var(--sans); color: var(--text); margin-top: 8px; min-height: 27px; }
+.bjp-a-kind .bjp-a-kr { font: 500 12px/1.2 var(--mono); color: var(--c, var(--muted)); min-height: 15px; }
+.bjp-a-kind.bjp-a-dim { opacity: .35; }
+.bjp-a-kind.bjp-a-on { background: color-mix(in srgb, var(--c) 18%, var(--card)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 25%, transparent); }
+.bjp-a-vt { display: grid; grid-template-columns: 150px 92px 1fr 1fr; gap: 3px 10px; align-items: center; }
+.bjp-a-vt > div { padding: 3px 8px; border-radius: 6px; }
+.bjp-a-vt .bjp-a-th { font: 700 12px/1.2 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.bjp-a-vt .bjp-a-th.purple, .bjp-a-vt .bjp-a-th.amber { color: var(--c); }
+.bjp-a-vt b { display: block; font: 700 14.5px/1.25 var(--sans); color: var(--text); }
+.bjp-a-vt small { display: block; font: 500 11.5px/1.2 var(--mono); color: var(--muted); }
+.bjp-a-vt .bjp-a-me { font: 500 12.5px/1.2 var(--sans); color: var(--muted); }
+.bjp-a-vt .purple { background: color-mix(in srgb, var(--purple) 9%, transparent); }
+.bjp-a-vt .amber { background: color-mix(in srgb, var(--amber) 11%, transparent); }
+.bjp-a-vt .purple small, .bjp-a-vt .amber small { color: var(--c); }
+.bjp-a-fx { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: nowrap; }
+.bjp-a-fx .bjp-a-pc {
+  font: 700 17px/1 var(--sans); padding: 8px 11px; border-radius: 8px; color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.bjp-a-fx .bjp-a-op { font: 700 16px/1 var(--mono); color: var(--muted); }
+.bjp-a-fx .bjp-a-res { opacity: .15; transition: opacity var(--t), transform var(--t); transform: scale(.9); }
+.bjp-a-fx.bjp-a-on .bjp-a-res { opacity: 1; transform: scale(1); }
+.bjp-a-fx .bjp-a-lb { font: 600 12px/1.2 var(--mono); color: var(--c, var(--muted)); width: 92px; flex: none; }
+.bjp-a-ex { margin: 6px 0 4px 100px; }
+.bjp-a-ex .bjp-a-jp { font-size: 15px; }
+.bjp-a-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.bjp-a-pair .bjp-a-li { margin-top: 0; }
+.bjp-a-pair .bjp-a-why { grid-column: 1 / -1; font: 500 12px/1.2 var(--mono); color: var(--muted); padding: 0 4px; }
+
+/* ---------- 2. business-intro ---------- */
+.bjp-a-chips { display: flex; gap: 6px; justify-content: center; }
+.bjp-a-chips .chip { transition: opacity var(--t), background-color var(--t), box-shadow var(--t); }
+.bjp-a-chips .chip.bjp-a-dim { opacity: .35; }
+.bjp-a-chips .chip.bjp-a-now { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 35%, transparent); background: color-mix(in srgb, var(--c) 26%, var(--card)); }
+.bjp-a-bar { display: flex; align-items: stretch; height: 28px; }
+.bjp-a-bar i {
+  display: block; box-sizing: border-box; font: 600 11.5px/24px var(--mono); font-style: normal; text-align: center; white-space: nowrap; overflow: hidden;
+  color: var(--muted); border: 1.5px dashed var(--line-strong); border-left-width: 0; background: transparent;
+  transition: background-color var(--t), color var(--t), border-color var(--t);
+}
+.bjp-a-bar i:first-child { border-left-width: 1.5px; border-radius: 7px 0 0 7px; }
+.bjp-a-bar i:last-child { border-radius: 0 7px 7px 0; }
+.bjp-a-bar i.bjp-a-on { color: var(--text); border-style: solid; border-color: var(--card); background: color-mix(in srgb, var(--c, var(--blue)) 34%, var(--card)); }
+.bjp-a-barl { font: 600 12px/1.2 var(--mono); color: var(--muted); text-align: right; white-space: nowrap; }
+.bjp-a-barl b { color: var(--text); }
+
+/* ---------- 3. phone-calls ---------- */
+.bjp-a-flow { display: flex; gap: 4px; }
+.bjp-a-flow span {
+  flex: 1; text-align: center; padding: 6px 0; border-radius: 999px; font: 600 11.5px/1 var(--mono); white-space: nowrap;
+  color: var(--muted); border: 1.5px solid var(--line); background: var(--card); transition: background-color var(--t), color var(--t), border-color var(--t), box-shadow var(--t);
+}
+.bjp-a-flow span.bjp-a-on { color: var(--text); border-color: color-mix(in srgb, var(--green) 60%, transparent); background: color-mix(in srgb, var(--green) 15%, var(--card)); }
+.bjp-a-flow span.bjp-a-now { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.bjp-a-memo .field { font-size: 12.5px; }
+.bjp-a-memo .field b { font-family: var(--sans); color: var(--text); white-space: nowrap; }
+.bjp-a-abs .bjp-a-li { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 5px 9px; margin-top: 4px; }
+.bjp-a-abs .bjp-a-li .bjp-a-jp { font-size: 13.5px; white-space: nowrap; }
+.bjp-a-abs .bjp-a-li small { font: 500 11.5px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.bjp-a-pair .bjp-a-ro { display: block; margin: 2px 0 0; }

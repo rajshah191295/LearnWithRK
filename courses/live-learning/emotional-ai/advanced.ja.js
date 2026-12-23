@@ -384,7 +384,7 @@
   };
 
   S.push({
-    level: 'adv', id: 'measuring-emotion-models', title: '感情モデルの評価', pillar: '評価順序', file: 'agreement.py',
+    level: 'adv', id: 'measuring-emotion-models', title: '感情モデルの評価', pillar: '評価', file: 'agreement.py',
     tag: '感情の判断は人によって分かれます。それを<b>一致率</b>と<b>コーエンのカッパ</b>で測り、<b>ソフトラベル</b>として残し、どのモデルもそれを超えられないと考えましょう。',
     code: [
       'from collections import Counter',

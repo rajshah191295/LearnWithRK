@@ -1,0 +1,60 @@
+/* Japanese for IT Work track — Real world lessons (realworld.js). Every class and id is prefixed jit-b-.
+ * Figures, bubbles, phrases, documents, bars, tallies and the station track are shared from advanced.css. */
+
+/* ---------- first week: setup checklist + summary ---------- */
+.jit-b-ck { display: grid; grid-template-columns: 26px 1fr; align-items: center; gap: 8px; padding: 6px 6px; margin-top: 4px; border-radius: 8px; background: color-mix(in srgb, var(--amber) 10%, transparent); }
+.jit-b-ck i { font-style: normal; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font: 800 12px/1 var(--mono); color: var(--amber); border: 2px solid var(--amber); box-sizing: border-box; }
+.jit-b-ck b { display: block; font: 700 13.5px/1.25 var(--sans); color: var(--text); }
+.jit-b-ck small { display: block; font: 500 11.5px/1.25 var(--sans); color: var(--muted); }
+.jit-b-ck.jit-b-done { background: color-mix(in srgb, var(--green) 12%, transparent); }
+.jit-b-ck.jit-b-done i { color: var(--card); background: var(--green); border-color: var(--green); }
+.jit-b-ckn, .jit-b-sum { margin-top: 10px; text-align: right; font: 700 13px/1.3 var(--mono); color: var(--text); }
+.jit-b-sum { text-align: left; font: 500 13px/1.5 var(--sans); }
+.jit-b-sum b { font-family: var(--mono); color: var(--accent); }
+.jit-b-tally span { flex-basis: 0; }
+
+/* ---------- incident: log, why-chain, report ---------- */
+.jit-b-log { display: flex; flex-direction: column; gap: 3px; margin-top: 6px; }
+.jit-b-log span { font: 500 12px/1.45 var(--mono); color: var(--text); padding: 3px 8px; border-radius: 6px; background: color-mix(in srgb, var(--red) 10%, transparent); white-space: nowrap; }
+.jit-b-log span:nth-child(4) { background: color-mix(in srgb, var(--red) 22%, transparent); font-weight: 700; }
+.jit-b-log span:last-child { background: transparent; color: var(--muted); }
+.jit-b-why { display: flex; flex-direction: column; gap: 0; }
+.jit-b-why > div {
+  position: relative; display: grid; grid-template-columns: 70px 1fr; align-items: center; gap: 10px; padding: 7px 10px; margin-top: 14px; border-radius: 10px;
+  border: 1.5px solid var(--line-strong); background: var(--card); transition: background-color var(--t), border-color var(--t);
+}
+.jit-b-why > div:first-child { margin-top: 0; border-color: color-mix(in srgb, var(--red) 55%, transparent); background: color-mix(in srgb, var(--red) 9%, var(--card)); }
+.jit-b-why > div + div::before { content: '↓'; position: absolute; top: -16px; left: 30px; font: 800 13px/1 var(--mono); color: var(--muted); }
+.jit-b-why i { font-style: normal; font: 700 11.5px/1.2 var(--mono); color: var(--muted); }
+.jit-b-why b { display: block; font: 700 13.5px/1.3 var(--sans); color: var(--text); }
+.jit-b-why small { display: block; font: 500 11.5px/1.25 var(--sans); color: var(--muted); }
+.jit-b-why > div.jit-b-hl { border-color: var(--green); background: color-mix(in srgb, var(--green) 14%, var(--card)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 20%, transparent); }
+.jit-b-why > div.jit-b-hl i { color: var(--green); }
+.jit-b-doch { text-align: center; font: 700 15px/1.35 var(--sans); color: var(--text); padding-bottom: 7px; border-bottom: 1.5px solid var(--line); }
+.jit-b-doch small { display: block; font: 500 11.5px/1.3 var(--mono); color: var(--muted); }
+.jit-b-rr { display: grid; grid-template-columns: 108px 1fr; gap: 10px; align-items: center; padding: 7px 4px; border-bottom: 1px solid var(--line); border-radius: 6px; transition: background-color var(--t); }
+.jit-b-rr:last-child { border-bottom: 0; }
+.jit-b-rr > b { font: 700 13px/1.25 var(--sans); color: var(--purple); }
+.jit-b-rr > span { font: 500 13px/1.4 var(--sans); color: var(--text); }
+.jit-b-rr > span small { display: block; font: 500 11.5px/1.25 var(--sans); color: var(--muted); }
+.jit-b-rr.jit-b-hl { background: color-mix(in srgb, var(--amber) 15%, transparent); }
+.jit-b-logdoc .jit-b-rr { grid-template-columns: 70px 1fr auto; }
+.jit-b-logdoc .jit-b-rr > b { font-family: var(--mono); }
+
+/* ---------- change request: kinds + options ---------- */
+.jit-b-kind .jit-b-env > span { transition: opacity var(--t), box-shadow var(--t), border-color var(--t); padding: 16px 10px; }
+.jit-b-kind .jit-b-env > span small { text-align: center; font-size: 12.5px; line-height: 1.35; }
+.jit-b-env > span.jit-b-dim { opacity: .4; }
+.jit-b-env > span.jit-b-pick { border-color: var(--c, var(--accent)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--accent)) 25%, transparent); }
+.jit-b-opts { display: flex; gap: 12px; }
+.jit-b-opts > span {
+  flex: 1; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 12px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+  transition: box-shadow var(--t), border-color var(--t);
+}
+.jit-b-opts > span > b { font: 800 17px/1.2 var(--sans); color: var(--c, var(--text)); }
+.jit-b-opts > span > em { font: 600 12px/1.25 var(--mono); font-style: normal; color: var(--muted); }
+.jit-b-ojp { font: 700 13.5px/1.4 var(--sans); color: var(--text); }
+.jit-b-opts > span > small { font: 600 12px/1.3 var(--mono); color: var(--text); padding-top: 6px; border-top: 1px dashed var(--line-strong); }
+.jit-b-opts > span.jit-b-pick { border-color: var(--c, var(--accent)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--accent)) 25%, transparent); }
+.jit-b-form .jit-b-rr { padding: 6px 4px; }

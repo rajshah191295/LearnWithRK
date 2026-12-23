@@ -1,0 +1,56 @@
+/* Product Management track — Real world lessons (realworld.js), builder B. Every class and id is prefixed prm-b-.
+ * Shared pieces (figures, bubbles, tags, tables, bars, charts) live in advanced.css, which the track page always loads. */
+
+/* ================= 1. launching a feature ================= */
+.prm-b-feat { box-sizing: border-box; text-align: center; }
+.prm-b-feat .prm-b-big { font-size: 24px; }
+.prm-b-roll { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+.prm-b-stage {
+  position: relative; box-sizing: border-box; text-align: center; padding: 10px 8px; border-radius: 12px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+  font: 500 12.5px/1.35 var(--sans); color: var(--text);
+}
+.prm-b-stage b { display: block; font: 800 20px/1.2 var(--sans); color: var(--c, var(--text)); }
+.prm-b-stage em { display: block; font: 600 12px/1.3 var(--mono); font-style: normal; color: var(--muted); margin-top: 4px; }
+.prm-b-stage:not(:last-child)::after { content: '→'; position: absolute; right: -22px; top: 40%; font: 700 18px/1 var(--sans); color: var(--muted); }
+.prm-b-stage.prm-b-now { border-color: var(--c, var(--accent)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--accent)) 25%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 18%, var(--card)); }
+.prm-b-stage.prm-b-done { opacity: .6; }
+.prm-b-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--c, var(--gray)); vertical-align: -1px; margin-right: 6px; }
+
+/* ================= 2. the feature-request flood ================= */
+.prm-b-req {
+  box-sizing: border-box; border-radius: 4px; z-index: 3;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 85%, var(--text));
+  background: color-mix(in srgb, var(--c, var(--gray)) 55%, var(--card));
+}
+.prm-b-req::before { content: ''; position: absolute; left: 4px; right: 8px; top: 4px; height: 2px; background: color-mix(in srgb, var(--text) 35%, transparent); border-radius: 2px; }
+.prm-b-lab { font: 600 12.5px/1.2 var(--mono); color: var(--c, var(--muted)); text-align: center; }
+.prm-b-lab b { display: block; font: 800 18px/1.1 var(--sans); color: var(--c, var(--text)); }
+.prm-b-board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.prm-b-board > div {
+  box-sizing: border-box; min-height: 210px; padding: 8px; border-radius: 12px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 6%, var(--card));
+}
+.prm-b-board .hd { color: var(--c, var(--text)); text-align: center; }
+.prm-b-board .prm-b-li { font-size: 12.5px; }
+.prm-b-mail { font: 500 13px/1.45 var(--sans); color: var(--text); }
+.prm-b-mail p { margin: 0 0 6px; }
+
+/* ================= 3. one-page strategy ================= */
+.prm-b-doc {
+  box-sizing: border-box; padding: 12px 14px; border-radius: 10px; background: var(--card);
+  border: 1.5px solid var(--line-strong); box-shadow: 0 10px 24px -16px rgba(15, 20, 40, .5);
+}
+.prm-b-doc .prm-b-dt { font: 800 15px/1.2 var(--sans); color: var(--text); padding-bottom: 6px; margin-bottom: 4px; border-bottom: 2px solid var(--accent); }
+.prm-b-sec { display: grid; grid-template-columns: 22px 1fr; gap: 6px; padding: 4px 4px; border-radius: 6px; font: 500 12.5px/1.35 var(--sans); color: var(--text); }
+.prm-b-sec > i { font: 700 12px/18px var(--mono); font-style: normal; text-align: center; border-radius: 50%; width: 18px; height: 18px; color: var(--badge-ink, #fff); background: var(--c, var(--gray)); }
+.prm-b-sec b { color: var(--c, var(--text)); }
+.prm-b-sec.prm-b-new { background: color-mix(in srgb, var(--c, var(--accent)) 14%, transparent); }
+.prm-b-sec.prm-b-todo { color: var(--muted); }
+.prm-b-sec.prm-b-todo > i { background: color-mix(in srgb, var(--gray) 45%, transparent); }
+.prm-b-vbar { display: flex; align-items: flex-end; gap: 22px; height: 160px; padding: 0 6px; margin-top: 10px; }
+.prm-b-vbar > div { flex: 1; text-align: center; font: 600 12px/1.2 var(--mono); color: var(--muted); }
+.prm-b-vbar > div i { display: block; border-radius: 6px 6px 0 0; background: color-mix(in srgb, var(--c, var(--blue)) 70%, var(--card)); margin-bottom: 4px; }
+.prm-b-vbar > div b { display: block; font: 700 13px/1.2 var(--mono); color: var(--c, var(--text)); margin-bottom: 3px; }

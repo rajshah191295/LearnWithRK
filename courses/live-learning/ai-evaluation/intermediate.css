@@ -1,0 +1,66 @@
+/* AI Evaluation & Red-Teaming track — Intermediate (intermediate.js). Every class is prefixed aev-a-.
+ * Shared helpers (.aev-a-note, .aev-a-m, .aev-a-cell, .aev-a-th, .aev-a-ri/.aev-a-rt, .aev-a-sm) live in core.css.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+.aev-a-th.aev-a-left { text-align: left; padding-left: 8px; }
+
+/* ---------- nodes ---------- */
+.aev-a-node {
+  display: flex; flex-direction: column; justify-content: center; gap: 4px; box-sizing: border-box; padding: 0 10px;
+  border-radius: 12px; color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  box-shadow: 0 8px 20px -14px rgba(15, 20, 40, .45);
+}
+.aev-a-nt { display: flex; align-items: center; gap: 6px; font: 700 13.5px/1.1 var(--sans); white-space: nowrap; }
+.aev-a-nt span { flex: none; font-size: 14px; line-height: 1; }
+.aev-a-nv { font: 600 11.5px/1.2 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wire.aev-a-wire { stroke-width: 2; }
+
+/* ---------- llm-judge ---------- */
+.aev-a-rub { font: 500 13px/1.4 var(--sans); color: var(--text); white-space: normal; }
+.aev-a-rub.aev-a-add { margin-top: 4px; font-weight: 600; color: var(--green); }
+.aev-a-rub.aev-a-add:empty { display: none; }
+.aev-a-tile {
+  display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; padding: 7px 8px; border-radius: 10px;
+  color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.aev-a-tt { display: flex; justify-content: space-between; align-items: baseline; font: 600 11.5px/1 var(--mono); color: var(--muted); }
+.aev-a-tt b { font-size: 12.5px; color: var(--text); }
+.aev-a-lenb { height: 6px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.aev-a-lenb i { display: block; height: 100%; border-radius: 4px; background: var(--muted); }
+.aev-a-tp { display: flex; gap: 4px; }
+.aev-a-tp .aev-a-m { flex: 1; font-size: 10.5px; white-space: nowrap; }
+.aev-a-probe { display: flex; align-items: center; gap: 12px; margin: 2px 0; }
+.aev-a-pa { flex: 1; min-width: 0; }
+
+/* ---------- pairwise ---------- */
+.aev-a-prow {
+  display: flex; align-items: center; gap: 6px; box-sizing: border-box; padding: 0 8px; border-radius: 7px;
+  font: 500 12.5px/1 var(--sans); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}
+.aev-a-prow .aev-a-ri { min-width: 14px; }
+.aev-a-prow.aev-a-hot { border-width: 2px; border-color: var(--c, var(--amber)); }
+.aev-a-prow.aev-a-ovr { border-style: dashed; }
+.aev-a-ans {
+  margin-top: 6px; padding: 5px 8px; border-radius: 7px; font: 500 12.5px/1.35 var(--sans); color: var(--text); white-space: normal;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); border-left: 3px solid var(--c, var(--gray));
+}
+.aev-a-ans b { font: 700 11.5px/1 var(--mono); color: var(--c, var(--text)); margin-right: 4px; }
+.aev-a-brow { display: flex; align-items: center; gap: 8px; margin-top: 8px; font: 600 11.5px/1.2 var(--mono); color: var(--text); }
+.aev-a-brow > span:first-child { flex: none; width: 150px; white-space: nowrap; }
+.aev-a-brow > b { flex: none; min-width: 36px; text-align: right; color: var(--c, var(--text)); padding: 1px 2px; border-radius: 4px; }
+.aev-a-brow.hidden { visibility: hidden; }
+.aev-a-bar { position: relative; flex: 1; height: 10px; border-radius: 6px; background: var(--surface-2); overflow: hidden; display: flex; }
+.aev-a-bar i {
+  display: block; height: 100%; width: 0; border-radius: 6px; background: var(--c, var(--accent));
+  transition: width calc(.8s / var(--spd)) ease;
+}
+.aev-a-bar em { position: absolute; left: 50%; top: 0; bottom: 0; border-left: 2px dashed var(--text); opacity: .55; }
+
+/* ---------- evals in CI ---------- */
+.aev-a-cell.aev-a-small { font-size: 11.5px; font-weight: 600; }

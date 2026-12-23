@@ -1,0 +1,100 @@
+/* AI Safety track — Intermediate stage visuals (intermediate.js). Every class and id is prefixed asf-a-.
+ * Shared pieces (cards rows, tiles, figures, bars) live in core.css, which the track page always loads.
+ * Tone classes (gray/blue/...) set --c; these rules only read it. */
+
+/* ---------- 4. guardrails: pipeline and score line ---------- */
+.asf-a-pipe {
+  box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; z-index: 2;
+  border-radius: 10px; font: 700 12.5px/1.2 var(--sans); color: var(--text); padding: 4px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, var(--card)); border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+}
+.asf-a-pipe small { display: block; font: 600 10.5px/1.2 var(--mono); color: var(--c, var(--muted)); margin-top: 2px; }
+.asf-a-axis { position: absolute; height: 2px; background: var(--line-strong); }
+.asf-a-tick { width: 40px; margin-left: -20px; text-align: center; font: 500 11px/1 var(--mono); color: var(--muted); }
+.asf-a-pt {
+  box-sizing: border-box; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; z-index: 3;
+  background: var(--card); border: 2.5px solid var(--c, var(--gray));
+}
+.asf-a-pt.asf-a-blk { background: var(--c, var(--gray)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c, var(--gray)) 25%, transparent); }
+.asf-a-row-l { font: 600 11.5px/1.2 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; }
+.asf-a-th { width: 0; z-index: 4; }
+.asf-a-th::before { content: ''; position: absolute; left: -1.5px; top: 18px; width: 3px; height: 94px; border-radius: 2px; background: var(--accent); }
+.asf-a-th span {
+  position: absolute; left: 0; top: 0; transform: translateX(-50%); white-space: nowrap; padding: 3px 7px; border-radius: 6px;
+  font: 700 11.5px/1 var(--mono); color: var(--accent-ink); background: var(--accent);
+}
+.asf-a-zone { box-sizing: border-box; border-radius: 0 8px 8px 0; background: color-mix(in srgb, var(--red) 9%, transparent); border-left: 0; z-index: 1; }
+.asf-a-legend { display: flex; gap: 12px; font: 500 11.5px/1.2 var(--sans); color: var(--muted); white-space: nowrap; }
+.asf-a-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; border: 2px solid var(--c); }
+.asf-a-legend i.f { background: var(--c); }
+.asf-a-legend .red { --c: var(--red); } .asf-a-legend .green { --c: var(--green); } .asf-a-legend .amber { --c: var(--amber); }
+.asf-a-chat { box-sizing: border-box; padding: 8px 11px; border-radius: 12px; font: 500 13px/1.4 var(--sans); color: var(--text); white-space: normal; z-index: 2; }
+.asf-a-chat.asf-a-me { background: color-mix(in srgb, var(--blue) 14%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--blue) 50%, transparent); }
+.asf-a-chat.asf-a-ai { background: var(--card); border: 1.5px solid var(--line-strong); }
+.asf-a-chat .asf-a-btn {
+  display: inline-block; margin: 6px 6px 0 0; padding: 4px 9px; border-radius: 999px; font: 600 11.5px/1.2 var(--sans);
+  color: var(--accent); border: 1.5px solid color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+/* ---------- 5. layered defences: Swiss cheese ---------- */
+.asf-a-slice {
+  box-sizing: border-box; border-radius: 12px; z-index: 2;
+  background: color-mix(in srgb, var(--amber) 30%, var(--card)); border: 2px solid color-mix(in srgb, var(--amber) 75%, var(--text));
+}
+.asf-a-slice > i {
+  position: absolute; left: 50%; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%;
+  background: var(--stage); border: 1.5px solid color-mix(in srgb, var(--amber) 70%, var(--text));
+}
+.asf-a-slice > b {
+  position: absolute; left: 50%; bottom: -36px; width: 110px; margin-left: -55px; text-align: center;
+  font: 600 11.5px/1.2 var(--sans); color: var(--text); white-space: normal;
+}
+.wire.asf-a-try { stroke: var(--blue); stroke-width: 3; }
+.wire.asf-a-thru { stroke: var(--red); stroke-width: 3; }
+.asf-a-stop {
+  box-sizing: border-box; width: 22px; height: 22px; border-radius: 50%; text-align: center; z-index: 4;
+  font: 800 13px/18px var(--sans); color: var(--badge-ink); background: var(--green); border: 2px solid var(--card);
+}
+.asf-a-stop.asf-a-bad { background: var(--red); }
+.asf-a-cols { display: flex; align-items: flex-end; gap: 8px; height: 120px; margin-top: 8px; padding-bottom: 2px; border-bottom: 1.5px solid var(--line-strong); }
+.asf-a-cols > span { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
+.asf-a-cols > span > b { display: block; width: 100%; border-radius: 5px 5px 0 0; background: color-mix(in srgb, var(--c, var(--blue)) 70%, var(--card)); transition: height calc(.8s / var(--spd)) ease; }
+.asf-a-cols > span > b.asf-a-hot { background: var(--red); }
+.asf-a-cols > span > em { font: 700 11px/1.2 var(--mono); font-style: normal; color: var(--text); margin-bottom: 3px; }
+.asf-a-xl { display: flex; gap: 8px; margin-top: 4px; }
+.asf-a-xl > span { flex: 1; text-align: center; font: 500 11px/1 var(--mono); color: var(--muted); }
+.asf-a-cyc {
+  box-sizing: border-box; width: 104px; height: 104px; border-radius: 50%; z-index: 2;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 8px;
+  background: color-mix(in srgb, var(--c, var(--blue)) 12%, var(--card)); border: 2.5px solid color-mix(in srgb, var(--c, var(--blue)) 60%, transparent);
+}
+.asf-a-cyc i { font: 700 11px/1.2 var(--mono); font-style: normal; color: var(--c); }
+.asf-a-cyc b { font: 700 14px/1.2 var(--sans); color: var(--text); }
+.asf-a-cyc small { font: 500 11px/1.25 var(--sans); color: var(--muted); margin-top: 2px; }
+
+/* ---------- 6. human oversight ---------- */
+.asf-a-pan {
+  box-sizing: border-box; border-radius: 14px; z-index: 1; padding: 10px; text-align: center; white-space: normal;
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card)); border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+}
+.asf-a-pan > b { display: block; font: 700 13.5px/1.2 var(--sans); color: var(--c, var(--text)); }
+.asf-a-pan > small { display: block; font: 500 12px/1.35 var(--sans); color: var(--muted); position: absolute; left: 10px; right: 10px; bottom: 10px; }
+.asf-a-pan.asf-a-dim:not(.hidden) { opacity: .4; }
+.asf-a-mini { position: absolute; top: 44px; width: 56px; }
+.asf-a-mini .asf-a-svg { width: 48px; height: 48px; }
+.asf-a-arrow { position: absolute; top: 60px; left: 50%; width: 30px; margin-left: -15px; text-align: center; font: 700 16px/1 var(--sans); color: var(--muted); }
+.asf-a-grid4 { display: grid; grid-template-columns: 92px 1fr 1fr; gap: 6px; font: 500 12px/1.3 var(--sans); color: var(--text); }
+.asf-a-grid4 > i { font: 600 11px/1.2 var(--mono); font-style: normal; color: var(--muted); align-self: center; }
+.asf-a-grid4 > i.asf-a-ch { text-align: center; }
+.asf-a-grid4 > span { padding: 7px 8px; border-radius: 8px; text-align: center; white-space: normal; background: color-mix(in srgb, var(--c, var(--gray)) 13%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent); }
+.asf-a-grid4 > span b { display: block; color: var(--c, var(--text)); }
+.asf-a-log { display: grid; grid-template-columns: 42px 1fr 64px; gap: 6px; margin-top: 5px; padding: 4px 6px; border-radius: 7px; background: var(--surface-2); font: 500 11.5px/1.3 var(--mono); color: var(--text); }
+.asf-a-log > i { font-style: normal; color: var(--muted); }
+.asf-a-log > em { font-style: normal; text-align: right; font-weight: 700; color: var(--c, var(--text)); }
+.asf-a-off {
+  box-sizing: border-box; width: 116px; height: 116px; border-radius: 50%; z-index: 3; text-align: center;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  font: 800 17px/1.15 var(--sans); color: #fff; background: #dc2626; border: 6px solid color-mix(in srgb, #dc2626 35%, var(--card));
+  box-shadow: 0 10px 24px -10px #dc2626;
+}
+.asf-a-off small { font: 600 11px/1.2 var(--mono); color: #fff; opacity: .9; margin-top: 3px; }

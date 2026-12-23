@@ -1,0 +1,122 @@
+/* Data Engineering track — advanced lessons (advanced.js) by builder B. Every class is prefixed den-b-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback.
+ * The shared pieces here (tables, bins, verdicts) are also used by realworld.js. */
+
+.den-b-center { text-align: center; justify-content: center; box-sizing: border-box; }
+.den-b-big { display: block; font: 700 30px/1.2 var(--mono); color: var(--c, var(--text)); }
+.den-b-sm { display: block; font: 500 11.5px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.den-b-g2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8px; }
+.den-b-g2 .field b { white-space: nowrap; }
+.den-b-code {
+  margin-top: 4px; padding: 6px 8px; border-radius: 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font: 500 12px/1.2 var(--mono); color: var(--text); background: var(--surface-2);
+}
+
+/* ---------- small tables ---------- */
+.den-b-tbl {
+  box-sizing: border-box; border-radius: 10px; overflow: hidden; background: var(--card);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  box-shadow: 0 8px 20px -14px rgba(15, 20, 40, .45);
+  font: 500 12.5px/1 var(--mono); color: var(--text);
+}
+.den-b-tn {
+  height: 26px; line-height: 26px; padding: 0 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font: 700 12.5px/26px var(--mono); color: var(--c, var(--gray));
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.den-b-tr {
+  display: flex; height: 26px; align-items: center; border-top: 1px solid var(--line);
+  transition: background-color var(--t), opacity var(--t);
+}
+.den-b-tr.den-b-th { height: 22px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+.den-b-td { flex: none; box-sizing: border-box; padding: 0 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.den-b-tr.den-b-scan { background: color-mix(in srgb, var(--amber) 22%, var(--card)); }
+.den-b-tr.den-b-ok { background: color-mix(in srgb, var(--green) 15%, var(--card)); }
+.den-b-tr.den-b-ok .den-b-td:last-child { color: var(--green); font-weight: 600; }
+.den-b-tr.den-b-bad { background: color-mix(in srgb, var(--red) 15%, var(--card)); }
+.den-b-tr.den-b-bad .den-b-td:last-child { color: var(--red); font-weight: 600; }
+.den-b-tr.den-b-warn { background: color-mix(in srgb, var(--amber) 16%, var(--card)); }
+.den-b-tr.den-b-skip { background: color-mix(in srgb, var(--gray) 14%, var(--card)); color: var(--muted); }
+.stage .den-b-tr.den-b-gone:not(.hidden) { opacity: .4; text-decoration: line-through; }
+.den-b-td.den-b-errc { color: var(--red); font-weight: 700; }
+.den-b-td.den-b-hl { color: var(--c, var(--accent)); font-weight: 700; }
+
+/* ---------- streaming: timeline, windows, events ---------- */
+.wire.den-b-axis { stroke: var(--line-strong); stroke-width: 1.6; }
+.den-b-evc {
+  box-sizing: border-box; text-align: center; padding: 5px 0; border-radius: 999px; white-space: nowrap;
+  font: 500 12px/1.2 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--blue)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--blue)) 12%, var(--card));
+}
+.den-b-evc b { color: var(--c, var(--blue)); }
+.stage .den-b-evc.den-b-used:not(.hidden) { opacity: .38; }
+.den-b-win {
+  box-sizing: border-box; border-radius: 12px;
+  border: 2px dashed color-mix(in srgb, var(--c, var(--blue)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--blue)) 6%, transparent);
+}
+.den-b-win.green { border-style: solid; }
+.den-b-wl { position: absolute; left: 9px; top: 6px; font: 600 12px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.den-b-wc {
+  position: absolute; right: 8px; top: 5px; min-width: 22px; text-align: center; padding: 3px 6px; border-radius: 7px;
+  font: 700 14px/1 var(--mono); color: var(--badge-ink); background: var(--c, var(--blue));
+}
+.den-b-dot {
+  display: grid; place-items: center; box-sizing: border-box; border-radius: 8px;
+  font: 700 12px/1 var(--mono); color: var(--badge-ink); background: var(--c, var(--blue));
+  box-shadow: 0 0 0 2px var(--card);
+}
+.den-b-tick { text-align: center; font: 500 11.5px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.den-b-wm { background: var(--purple); border-radius: 2px; z-index: 5; }
+.den-b-wml {
+  position: absolute; left: 50%; top: -19px; transform: translateX(-50%); padding: 2px 7px; border-radius: 999px;
+  font: 700 11.5px/1.2 var(--mono); white-space: nowrap; color: var(--badge-ink); background: var(--purple);
+}
+.den-b-wm.den-b-hot { box-shadow: 0 0 0 4px color-mix(in srgb, var(--purple) 30%, transparent); }
+.den-b-slide {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 6px;
+  font: 500 11.5px/1 var(--mono); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--purple)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--purple)) 13%, var(--card));
+}
+.den-b-slide b { color: var(--c, var(--purple)); margin-left: 3px; }
+.den-b-ol {
+  margin-top: 4px; padding: 4px 8px; border-radius: 7px; white-space: nowrap;
+  font: 500 12.5px/1.2 var(--mono); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--green)) 11%, transparent);
+}
+.den-b-ol b { color: var(--c, var(--green)); }
+.den-b-cmp {
+  display: grid; grid-template-columns: 130px 1fr 1.4fr 1.2fr; gap: 10px; align-items: center;
+  margin-top: 5px; padding: 5px 10px; border-radius: 8px; white-space: nowrap;
+  font: 500 13px/1.2 var(--mono); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--amber)) 11%, transparent);
+}
+.den-b-cmp span:first-child { font-weight: 700; color: var(--c, var(--amber)); }
+.den-b-cmp b { color: var(--c, var(--amber)); }
+
+/* ---------- contracts: diff lines, verdicts, bins ---------- */
+.den-b-dl {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  margin-top: 5px; padding: 6px 8px; border-radius: 7px; font: 500 12.5px/1.2 var(--mono); color: var(--text);
+  border-left: 4px solid var(--c, var(--gray));
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent);
+  transition: background-color var(--t), border-color var(--t);
+}
+.den-b-dl span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.den-b-dl b { flex: none; font: 700 11.5px/1 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; }
+.den-b-verdict {
+  margin-top: 8px; padding: 7px 10px; border-radius: 8px; text-align: center; white-space: nowrap;
+  font: 700 13px/1.2 var(--mono); color: var(--badge-ink); background: var(--c, var(--red));
+  transition: background-color var(--t);
+}
+.den-b-bin {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  box-sizing: border-box; border-radius: 12px; text-align: center; color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.den-b-bt { font: 700 13px/1 var(--mono); color: var(--c, var(--text)); white-space: nowrap; }
+.den-b-bn { font: 700 24px/1.1 var(--mono); color: var(--text); }
+.den-b-bin small { font: 500 11.5px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }

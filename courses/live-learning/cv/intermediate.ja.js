@@ -287,7 +287,7 @@
   })();
 
   S.push({
-    level: 'mid', id: 'cv-metrics', title: '検出の評価指標：適合率、再現率、mAP', pillar: '評価順序', file: 'evaluate.py',
+    level: 'mid', id: 'cv-metrics', title: '検出の評価指標：適合率、再現率、mAP', pillar: '評価', file: 'evaluate.py',
     tag: '予測ボックスを正解ボックスと対応付け、<b>正しい検出と誤検出</b>を数え、それらを 1 つのスコア <b>mAP</b> にまとめます。',
     code: [
       'import numpy as np',

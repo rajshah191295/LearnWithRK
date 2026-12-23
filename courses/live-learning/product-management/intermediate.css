@@ -1,0 +1,96 @@
+/* Product Management track — Intermediate stage visuals (intermediate.js). Every class/id is prefixed prm-a-.
+ * Shared pieces (figures, cards, kv rows, bars) live in core.css; these are the extra mid-level ones.
+ * Tone classes (gray/blue/...) set --c; rules only read var(--c, fallback). */
+
+/* ---------- 4. prioritisation: RICE rows ---------- */
+.prm-a-rrow {
+  box-sizing: border-box; display: grid; grid-template-columns: 1fr 54px 46px 46px 46px 62px; align-items: center; gap: 4px;
+  padding: 0 10px; border-radius: 9px; z-index: 2; white-space: nowrap;
+  font: 600 12.5px/1.2 var(--sans); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.prm-a-rrow > span small { display: block; font: 500 11px/1.2 var(--mono); color: var(--muted); }
+.prm-a-rrow > i { font: 600 12.5px/1 var(--mono); font-style: normal; text-align: center; color: var(--text); transition: opacity var(--t); }
+.prm-a-rrow > i.prm-a-off { opacity: 0; }
+.prm-a-rrow > b { font: 800 14px/1 var(--mono); text-align: right; color: var(--c, var(--text)); }
+.prm-a-rrow.prm-a-head { border: 0; background: none; font: 700 11px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.prm-a-rrow.prm-a-head > i, .prm-a-rrow.prm-a-head > b { font: 700 11px/1 var(--mono); color: var(--muted); }
+.prm-a-rank {
+  box-sizing: border-box; width: 26px; height: 26px; border-radius: 50%; z-index: 3; text-align: center;
+  font: 800 12px/26px var(--mono); color: var(--badge-ink); background: var(--c, var(--gray));
+}
+.prm-a-formula { font: 700 15px/1.3 var(--mono); color: var(--text); padding: 8px 10px; border-radius: 9px; text-align: center; background: var(--surface-2); white-space: nowrap; }
+.prm-a-formula b { color: var(--c, var(--accent)); }
+.prm-a-cap { display: flex; align-items: center; gap: 8px; margin-top: 6px; font: 600 12px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.prm-a-cap .prm-a-bt { flex: 1; }
+
+/* Kano chart */
+.prm-a-kano svg { display: block; width: 440px; height: 290px; overflow: visible; }
+.prm-a-kax { stroke: var(--line-strong); stroke-width: 1.6; fill: none; }
+.prm-a-kc { fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset calc(.9s / var(--spd)) ease; }
+.prm-a-kc.drawn { stroke-dashoffset: 0; }
+.prm-a-kc.prm-a-k0 { stroke: var(--red); }
+.prm-a-kc.prm-a-k1 { stroke: var(--blue); }
+.prm-a-kc.prm-a-k2 { stroke: var(--green); }
+.prm-a-kc.prm-a-k3 { stroke: var(--gray); stroke-dasharray: none; stroke-width: 3; opacity: 0; transition: opacity var(--t); }
+.prm-a-kc.prm-a-k3.drawn { opacity: 1; }
+.prm-a-ktx { font: 600 11px var(--mono); fill: var(--muted); }
+.prm-a-klab {
+  box-sizing: border-box; padding: 3px 8px; border-radius: 7px; z-index: 4; white-space: nowrap;
+  font: 700 11.5px/1.25 var(--sans); color: var(--c); background: color-mix(in srgb, var(--c) 12%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--c) 55%, transparent);
+}
+.prm-a-klab small { display: block; font: 600 11px/1.2 var(--sans); color: var(--text); }
+.prm-a-klab small:empty { display: none; }
+
+/* ---------- 5. outcome roadmaps ---------- */
+.prm-a-gq { box-sizing: border-box; text-align: center; font: 700 11.5px/1 var(--mono); color: var(--muted); padding: 5px 0; border-radius: 6px; background: var(--surface-2); }
+.prm-a-gn { font: 600 12.5px/1.2 var(--sans); color: var(--text); white-space: nowrap; }
+.prm-a-gb {
+  box-sizing: border-box; height: 24px; border-radius: 7px; z-index: 2; text-align: center; white-space: nowrap;
+  font: 700 11px/22px var(--mono); color: var(--c); background: color-mix(in srgb, var(--c) 16%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c) 60%, transparent);
+}
+.prm-a-gb.prm-a-x { text-decoration: line-through; border-style: dashed; }
+.prm-a-gb.prm-a-x:not(.hidden) { opacity: .55; }
+.prm-a-lane { box-sizing: border-box; border-radius: 14px; border: 1.5px dashed var(--line-strong); background: color-mix(in srgb, var(--surface-2) 55%, transparent); }
+.prm-a-lane > b { display: block; padding: 8px 10px 0; font: 800 14px/1.2 var(--sans); color: var(--c, var(--text)); }
+.prm-a-lane > small { display: block; padding: 0 10px; font: 500 11px/1.3 var(--mono); color: var(--muted); }
+.prm-a-conf { display: flex; gap: 3px; padding: 6px 10px 0; }
+.prm-a-conf i { flex: 1; height: 6px; border-radius: 3px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); transition: background-color var(--t); }
+.prm-a-conf.prm-a-on i.prm-a-lit { background: var(--c, var(--accent)); box-shadow: none; }
+.prm-a-tile {
+  box-sizing: border-box; padding: 7px 9px; border-radius: 10px; z-index: 3; white-space: normal;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.prm-a-tile > small { display: block; font: 700 10.5px/1.2 var(--mono); color: var(--c, var(--muted)); text-transform: uppercase; letter-spacing: .05em; }
+.prm-a-tile > b { display: block; font: 700 12.5px/1.25 var(--sans); color: var(--text); margin-top: 2px; }
+.prm-a-tile .prm-a-mini { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 5px; padding: 3px 6px; border-radius: 6px; font: 500 11.5px/1.2 var(--sans); color: var(--text); background: var(--card); transition: opacity var(--t); }
+.prm-a-tile .prm-a-mini em { font: 700 10.5px/1 var(--mono); font-style: normal; color: var(--c, var(--muted)); white-space: nowrap; }
+.prm-a-tile .prm-a-mini.prm-a-done em { color: var(--green); }
+
+/* ---------- 6. PRD document ---------- */
+.prm-a-doc { box-sizing: border-box; padding: 12px 14px; border-radius: 6px 6px 14px 6px; background: var(--card); border: 1.5px solid var(--line-strong); box-shadow: 0 10px 24px -16px rgba(15, 20, 40, .5); }
+.prm-a-doc > b { display: block; font: 800 14px/1.2 var(--sans); color: var(--text); }
+.prm-a-doc > small { display: block; font: 500 11px/1.3 var(--mono); color: var(--muted); margin: 2px 0 6px; white-space: nowrap; }
+.prm-a-sec { display: flex; align-items: center; gap: 8px; margin-top: 6px; padding: 6px 8px; border-radius: 8px; white-space: nowrap;
+  font: 600 12.5px/1.2 var(--sans); color: var(--muted); background: var(--surface-2); border: 1.5px dashed var(--line-strong);
+  transition: background-color var(--t), color var(--t), border-color var(--t), box-shadow var(--t); }
+.prm-a-sec > i { flex: none; width: 20px; height: 20px; border-radius: 50%; font: 800 11px/20px var(--mono); font-style: normal; text-align: center; color: var(--badge-ink); background: var(--line-strong); transition: background-color var(--t); }
+.prm-a-sec.prm-a-done { color: var(--text); border-style: solid; border-color: color-mix(in srgb, var(--c) 55%, transparent); background: color-mix(in srgb, var(--c) 10%, var(--card)); }
+.prm-a-sec.prm-a-done > i { background: var(--c); }
+.prm-a-sec.prm-a-cur { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 30%, transparent); }
+.prm-a-lines { margin-top: 8px; }
+.prm-a-lines i { display: block; height: 7px; margin-top: 6px; border-radius: 4px; background: var(--surface-2); }
+.prm-a-req { display: grid; grid-template-columns: 30px 1fr 62px; align-items: center; gap: 8px; margin-top: 5px; padding: 4px 8px; border-radius: 7px; background: var(--surface-2); white-space: nowrap; transition: opacity var(--t); }
+.prm-a-req > i { font: 800 11.5px/1 var(--mono); font-style: normal; color: var(--muted); }
+.prm-a-req > span { font: 500 12.5px/1.25 var(--sans); color: var(--text); overflow: hidden; text-overflow: ellipsis; }
+.prm-a-req > b { justify-self: end; }
+.prm-a-log { display: grid; grid-template-columns: 34px 1fr; gap: 8px; margin-top: 4px; font: 500 12px/1.3 var(--sans); color: var(--text); white-space: nowrap; }
+.prm-a-log > i { font: 700 11.5px/1.3 var(--mono); font-style: normal; color: var(--c, var(--muted)); }
+.prm-a-flow { display: flex; align-items: stretch; gap: 6px; margin-top: 6px; }
+.prm-a-flow > div { flex: 1; padding: 6px 6px; border-radius: 9px; text-align: center; background: color-mix(in srgb, var(--c) 12%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c) 50%, transparent); transition: opacity var(--t), box-shadow var(--t); }
+.prm-a-flow > div b { display: block; font: 800 15px/1.1 var(--mono); color: var(--c); }
+.prm-a-flow > div small { display: block; font: 500 11px/1.25 var(--sans); color: var(--muted); margin-top: 2px; }
+.prm-a-flow > span { align-self: center; font: 700 14px/1 var(--mono); color: var(--muted); }
+.prm-a-rrow.prm-a-x:not(.hidden) { opacity: .45; }

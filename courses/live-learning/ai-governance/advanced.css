@@ -1,0 +1,126 @@
+/* AI Governance track — Advanced lessons (advanced.js) + shared pieces used by realworld.js.
+ * Every class and id is prefixed agv-b-. Tone classes (gray/blue/...) set --c; rules here only read var(--c, fallback). */
+
+/* ---------- people: simple SVG figure + name ---------- */
+.agv-b-fig { text-align: center; z-index: 3; }
+.agv-b-svg { display: block; width: 64px; height: 64px; overflow: visible; }
+.agv-b-svg .agv-b-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.agv-b-svg .agv-b-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.agv-b-svg .agv-b-eye { fill: var(--text); }
+.agv-b-svg .agv-b-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.agv-b-fig:not(.agv-b-hap):not(.agv-b-sad) .agv-b-mo-ok,
+.agv-b-fig.agv-b-hap .agv-b-mo-hap,
+.agv-b-fig.agv-b-sad .agv-b-mo-sad { opacity: 1; }
+.agv-b-fig b, .agv-b-fig small { display: block; width: 180px; margin-left: -58px; text-align: center; white-space: nowrap; }
+.agv-b-fig b { font: 700 13px/1.2 var(--sans); color: var(--text); margin-top: 3px; }
+.agv-b-fig small { font: 500 12px/1.2 var(--mono); color: var(--muted); }
+
+/* ---------- speech bubble ---------- */
+.agv-b-bub {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 12px; z-index: 4;
+  font: 500 14px/1.35 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .5);
+}
+.agv-b-bub::after {
+  content: ''; position: absolute; width: 11px; height: 11px; transform: rotate(45deg); bottom: -7.5px;
+  background: inherit; border: 0 solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  border-right-width: 2px; border-bottom-width: 2px;
+}
+.agv-b-bub.agv-b-bl::after { left: 24px; }
+.agv-b-bub.agv-b-br::after { right: 24px; }
+
+/* ---------- headings, tags, list rows ---------- */
+.agv-b-strip {
+  box-sizing: border-box; text-align: center; padding: 9px 14px; border-radius: 12px;
+  font: 700 16px/1.3 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--purple)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--purple)) 9%, var(--card));
+}
+.agv-b-strip small { display: block; font: 500 12.5px/1.3 var(--sans); color: var(--muted); margin-top: 2px; }
+.agv-b-tag {
+  box-sizing: border-box; text-align: center; font: 600 12.5px/1.25 var(--mono); padding: 6px 10px; border-radius: 999px; z-index: 4;
+  color: var(--text); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card));
+}
+.agv-b-tag.agv-b-sq { border-radius: 10px; font: 500 12.5px/1.3 var(--sans); }
+.agv-b-tag.agv-b-sq b { color: var(--c, var(--text)); }
+.agv-b-li { font: 500 13px/1.35 var(--sans); color: var(--text); padding: 5px 9px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); }
+.agv-b-li b { color: var(--c, var(--text)); }
+.agv-b-li.agv-b-ok { background: color-mix(in srgb, var(--green) 16%, transparent); }
+.agv-b-li.agv-b-ok::before { content: '✓ '; color: var(--green); font-weight: 700; }
+.agv-b-li.agv-b-no { background: color-mix(in srgb, var(--red) 13%, transparent); }
+.agv-b-li.agv-b-no::before { content: '✗ '; color: var(--red); font-weight: 700; }
+.agv-b-li.agv-b-part { background: color-mix(in srgb, var(--amber) 16%, transparent); }
+.agv-b-li.agv-b-part::before { content: '◐ '; color: var(--amber); font-weight: 700; }
+.agv-b-p { font: 500 13.5px/1.45 var(--sans); color: var(--text); white-space: normal; }
+.agv-b-cap { font: 600 11.5px/1.2 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.agv-b-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.agv-b-big { font: 800 30px/1 var(--mono); color: var(--c, var(--text)); }
+.agv-b-jp { font: 700 15px/1.35 var(--sans); color: var(--text); }
+.agv-b-ro { font: 500 12px/1.3 var(--mono); color: var(--c, var(--accent)); margin-left: 6px; }
+.agv-b-note { font: 500 12px/1.35 var(--sans); color: var(--muted); margin-top: 6px; }
+.card .hd small { font: 500 11.5px/1 var(--mono); color: var(--muted); margin-left: 6px; }
+
+/* ---------- process boxes (pipelines, cycles) ---------- */
+.agv-b-box {
+  box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 3px;
+  border-radius: 12px; padding: 6px 8px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+  transition: background-color var(--t), box-shadow var(--t), border-color var(--t), opacity var(--t);
+}
+.agv-b-box b { font: 700 15px/1.15 var(--sans); color: var(--c, var(--text)); }
+.agv-b-box small { font: 500 12px/1.25 var(--sans); color: var(--muted); }
+.agv-b-box.agv-b-on { background: color-mix(in srgb, var(--c, var(--gray)) 22%, var(--card)); border-color: var(--c, var(--gray)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--gray)) 25%, transparent); }
+.agv-b-box.agv-b-dim { opacity: .4; }
+
+/* ---------- 1. Japan: soft ↔ hard spectrum ---------- */
+.agv-b-bar {
+  box-sizing: border-box; height: 14px; border-radius: 999px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--green) 55%, var(--card)), color-mix(in srgb, var(--amber) 55%, var(--card)), color-mix(in srgb, var(--red) 55%, var(--card)));
+}
+.agv-b-end { font: 600 12px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.agv-b-pin {
+  box-sizing: border-box; text-align: center; padding: 5px 6px; border-radius: 9px; z-index: 5;
+  font: 700 13px/1.15 var(--sans); color: var(--text);
+  border: 2px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+  transition: left calc(.6s / var(--spd)) ease, top calc(.6s / var(--spd)) ease, opacity var(--t);
+}
+.agv-b-pin small { display: block; font: 500 11px/1.2 var(--mono); color: var(--muted); }
+.agv-b-pin::after {
+  content: ''; position: absolute; left: 50%; bottom: -9px; margin-left: -7px;
+  border: 7px solid transparent; border-bottom: 0; border-top-color: var(--c, var(--gray));
+}
+
+/* ---------- 2. Privacy: field table ---------- */
+.agv-b-fields { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.agv-b-fld {
+  box-sizing: border-box; padding: 6px 9px; border-radius: 8px; font: 600 12.5px/1.25 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+  transition: opacity var(--t), background-color var(--t);
+}
+.agv-b-fld small { display: block; font: 500 11.5px/1.25 var(--sans); color: var(--muted); }
+.agv-b-fld.agv-b-cut { opacity: .45; text-decoration: line-through; }
+.agv-b-lock { font-size: 18px; }
+
+/* ---------- 3. AIMS: PDCA ---------- */
+.agv-b-hub {
+  box-sizing: border-box; display: grid; place-items: center; text-align: center; border-radius: 50%;
+  font: 800 15px/1.15 var(--mono); color: var(--accent); z-index: 3;
+  background: var(--card); border: 2px solid color-mix(in srgb, var(--accent) 60%, transparent);
+}
+.agv-b-hub small { display: block; font: 500 10.5px/1.2 var(--mono); color: var(--muted); }
+.agv-b-meter { height: 12px; border-radius: 999px; background: color-mix(in srgb, var(--text) 10%, transparent); overflow: hidden; margin-top: 6px; }
+.agv-b-meter i { display: block; height: 100%; border-radius: 999px; background: var(--c, var(--green)); transition: width calc(.6s / var(--spd)) ease; }
+.agv-b-kv { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font: 500 13px/1.3 var(--sans); color: var(--text); margin-top: 6px; }
+.agv-b-kv b { font: 700 14px/1 var(--mono); color: var(--c, var(--text)); }
+.agv-b-cert {
+  box-sizing: border-box; text-align: center; padding: 12px 14px; border-radius: 6px;
+  background: var(--card); border: 3px double color-mix(in srgb, var(--green) 70%, transparent);
+  box-shadow: 0 12px 26px -16px rgba(15, 20, 40, .55);
+}
+.agv-b-cert b { display: block; font: 800 16px/1.2 var(--sans); color: var(--text); }
+.agv-b-cert small { display: block; font: 500 12px/1.35 var(--sans); color: var(--muted); margin-top: 4px; }

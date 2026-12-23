@@ -1,0 +1,61 @@
+/* Generative Media track — Foundations, builder A (core.js). Every class is prefixed gmd-a-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback.
+ * Pixel colours are image content (fixed night-navy → gold), so they look the same in both themes. */
+
+/* ---------- toy pixel images ---------- */
+.gmd-a-grid {
+  display: grid; grid-template-columns: repeat(8, 1fr); gap: 1px; box-sizing: border-box; padding: 3px;
+  border-radius: 9px; background: color-mix(in srgb, var(--c, var(--gray)) 55%, var(--card));
+  box-shadow: 0 8px 20px -14px rgba(15, 20, 40, .55);
+  transition: opacity var(--t), box-shadow var(--t);
+}
+.gmd-a-grid i { display: block; border-radius: 2px; }
+.gmd-a-grid.gmd-a-c12 { grid-template-columns: repeat(12, 1fr); }
+.gmd-a-mask {
+  box-sizing: border-box; border: 2.5px dashed var(--c, var(--amber)); border-radius: 6px;
+  background: color-mix(in srgb, #ffffff 22%, transparent); pointer-events: none;
+}
+.gmd-a-mask span {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 2px 6px; border-radius: 5px;
+  font: 700 10.5px/1.2 var(--mono); color: var(--badge-ink); background: var(--c, var(--amber)); white-space: nowrap;
+}
+
+/* ---------- captions, meters, notes ---------- */
+.gmd-a-cap { font: 500 12px/1.35 var(--mono); color: var(--muted); text-align: center; white-space: nowrap; }
+.gmd-a-cap b { color: var(--c, var(--text)); }
+.gmd-a-cap.gmd-a-left { text-align: left; }
+.gmd-a-ok { color: var(--green); font-weight: 700; }
+.gmd-a-meter {
+  display: flex; align-items: center; gap: 6px; box-sizing: border-box; padding: 0 8px; border-radius: 7px;
+  font: 600 11.5px/1 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.gmd-a-ml { flex: none; color: var(--muted); }
+.gmd-a-mv { flex: none; min-width: 32px; text-align: right; }
+.gmd-a-bar { flex: 1; height: 8px; border-radius: 5px; background: var(--surface-2); overflow: hidden; display: flex; }
+.gmd-a-bar i {
+  display: block; height: 100%; width: 0; border-radius: 5px; background: var(--c, var(--accent));
+  transition: width calc(.8s / var(--spd)) ease;
+}
+.gmd-a-eq { font: 500 12.5px/1.6 var(--mono); color: var(--text); white-space: nowrap; }
+.gmd-a-small { margin-top: 6px; font: 500 12px/1.3 var(--sans); color: var(--muted); white-space: nowrap; }
+.gmd-a-note {
+  box-sizing: border-box; padding: 7px 12px; border-radius: 8px;
+  font: 500 12.5px/1.4 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.gmd-a-note b { color: var(--c, var(--text)); }
+
+/* ---------- pipeline nodes ---------- */
+.gmd-a-node {
+  display: flex; flex-direction: column; justify-content: center; gap: 4px; box-sizing: border-box; padding: 0 12px;
+  border-radius: 12px; color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  box-shadow: 0 8px 20px -14px rgba(15, 20, 40, .45);
+}
+.gmd-a-nt { display: flex; align-items: center; gap: 7px; font: 700 13.5px/1.1 var(--sans); white-space: nowrap; }
+.gmd-a-ic { flex: none; font-size: 14px; line-height: 1; }
+.gmd-a-nv { font: 500 11.5px/1.2 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

@@ -1,0 +1,157 @@
+/* AI Evaluation & Red-Teaming track — "Check yourself" quizzes and "Try it" tasks for the Intermediate lessons (intermediate.js). */
+window.LL_PRACTICE = Object.assign(window.LL_PRACTICE || {}, {
+  "llm-judge": {
+    quiz: [
+      { q: "The judge agrees with humans on 9 of 12 answers. Why is kappa only 0.50?", o: ["Kappa is always half of agreement", "With these pass rates, 50% agreement is expected by chance, and kappa only counts agreement above that", "Three answers were missing", "The judge used temperature 0"], a: 1,
+        why: "κ = (0.75 − 0.50) ÷ (1 − 0.50) = 0.50. The judge passed 7/12 and humans 6/12, so chance agreement is 0.5." },
+      { q: "How did the lesson show the judge had verbosity bias?", o: ["By asking the judge if it was biased", "By scoring the same facts with and without filler: 3 became 5", "By using a bigger judge model", "By removing the rubric"], a: 1,
+        why: "A probe changes one thing — length — and keeps the facts fixed. A higher score can then only come from the length." },
+      { q: "Which of these is <b>not</b> a commonly reported judge bias?", o: ["Position bias", "Verbosity bias", "Self-preference", "Temperature bias toward odd numbers"], a: 3,
+        why: "Position, verbosity, self-preference and leniency are well-known. The last option is made up." },
+      { q: "After changing the judge model, what should you do first?", o: ["Nothing, scores carry over", "Re-run it on the human-labelled calibration set and check agreement again", "Delete old results", "Raise the pass mark"], a: 1,
+        why: "A new judge or rubric is a new measuring tool. Re-calibrate before comparing its scores with anything." }
+    ],
+    tryit: {
+      task: "Write <code>kappa(J, H)</code> for two pass/fail lists, check it on the lesson’s 12 scores, and write <code>length_bias(judge, answers)</code> that pads each answer with filler and returns the average score change. Test it on the stand-in <code>fake_judge</code>.",
+      hint: "p<sub>e</sub> = p<sub>j</sub>·p<sub>h</sub> + (1 − p<sub>j</sub>)(1 − p<sub>h</sub>). For the probe, compare <code>judge(a + \" \" + FILLER)</code> with <code>judge(a)</code>.",
+      solution: [
+        "def kappa(J, H):",
+        "    n = len(J)",
+        "    same = sum(j == h for j, h in zip(J, H))",
+        "    po = same / n",
+        "    pj, ph = sum(J) / n, sum(H) / n",
+        "    pe = pj * ph + (1 - pj) * (1 - ph)",
+        "    return (po - pe) / (1 - pe)",
+        "",
+        "def fake_judge(answer):     # stand-in LLM",
+        "    score = 3 if \"5 days\" in answer else 1",
+        "    if len(answer.split()) > 20:",
+        "        score += 2                # the bias",
+        "    return min(score, 5)",
+        "",
+        "FILLER = \"Thanks so much for asking. \" * 4",
+        "short = \"Refunds take 5 days.\"",
+        "print(fake_judge(short))                # 3",
+        "print(fake_judge(short + \" \" + FILLER)) # 5",
+        "",
+        "def length_bias(judge, answers):",
+        "    up = [judge(a + \" \" + FILLER) - judge(a)",
+        "          for a in answers]",
+        "    return sum(up) / len(up)",
+        "",
+        "S = [5, 4, 2, 5, 5, 3, 1, 4, 4, 2, 5, 2]",
+        "H = [1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0]",
+        "J = [int(s >= 4) for s in S]",
+        "print(round(kappa(J, H), 2))      # 0.5",
+        "print(length_bias(fake_judge,",
+        "      [short, \"No idea, sorry.\"]))  # 2.0"
+      ].join('\n'),
+      lang: 'python'
+    }
+  },
+
+  "pairwise-eval": {
+    quiz: [
+      { q: "Why ask “which is better?” instead of a 1–5 score?", o: ["It is cheaper per call", "Relative judgements are easier and more consistent than absolute scores", "It removes all bias", "It needs no prompts"], a: 1,
+        why: "People and judges disagree on what a “4” means, but agree more often on which of two answers is better." },
+      { q: "A pair gives “A” when A is first and “B” when B is first. How should it be counted?", o: ["A win for A", "A win for B", "A tie — the verdict followed position, not quality", "Dropped from the results"], a: 2,
+        why: "The verdict flipped with the order, so it says nothing about which answer is better." },
+      { q: "With 4 wins, 3 losses and 3 ties out of 10, what is A’s win rate?", o: ["40%", "50%", "55%", "70%"], a: 2,
+        why: "(4 + 0.5 × 3) ÷ 10 = 0.55." },
+      { q: "In the lesson the first slot won 65% of 20 verdicts. What does that suggest?", o: ["A is better", "The judge has a position bias toward the first answer", "The prompts were too short", "Nothing; 65% is normal for a fair judge"], a: 1,
+        why: "With order swapped evenly, a fair judge would pick the first slot about half the time." }
+    ],
+    tryit: {
+      task: "Write <code>compare(q, a, b, judge)</code> that asks the judge in both orders and returns “A”, “B” or “tie”, and <code>win_rate(results)</code>. Run it with the stand-in <code>biased_judge</code> on 4 pairs and compare it with the naive one-order result.",
+      hint: "Call the judge with <code>(a, b)</code> and then <code>(b, a)</code>. “1” then “2” means A won both times. Win rate = (wins + 0.5 × ties) ÷ n.",
+      solution: [
+        "def biased_judge(q, first, second):",
+        "    # stand-in: prefers the longer answer,",
+        "    # and the first slot when unsure",
+        "    d = len(first) - len(second)",
+        "    if abs(d) < 10:",
+        "        return \"1\"",
+        "    return \"1\" if d > 0 else \"2\"",
+        "",
+        "def compare(q, a, b, judge):",
+        "    v1 = judge(q, a, b)",
+        "    v2 = judge(q, b, a)",
+        "    if v1 == \"1\" and v2 == \"2\": return \"A\"",
+        "    if v1 == \"2\" and v2 == \"1\": return \"B\"",
+        "    return \"tie\"",
+        "",
+        "def win_rate(results):",
+        "    w = results.count(\"A\")",
+        "    t = results.count(\"tie\")",
+        "    return (w + 0.5 * t) / len(results)",
+        "",
+        "PAIRS = [(\"In Orders.\", \"Orders.\"),",
+        "         (\"Yes, edit it in Orders before it\"",
+        "          \" ships.\", \"Yes.\"),",
+        "         (\"No.\", \"Sorry, gift cards cannot\"",
+        "          \" be refunded.\"),",
+        "         (\"Click reset.\", \"Reset.\")]",
+        "naive = [\"A\" if biased_judge(\"q\", a, b)",
+        "         == \"1\" else \"B\" for a, b in PAIRS]",
+        "fair = [compare(\"q\", a, b, biased_judge)",
+        "        for a, b in PAIRS]",
+        "print(naive, win_rate(naive))   # 0.75",
+        "print(fair, win_rate(fair))     # 0.5"
+      ].join('\n'),
+      lang: 'python'
+    }
+  },
+
+  "evals-in-ci": {
+    quiz: [
+      { q: "Overall pass rate went from 0.87 to 0.88, but the build failed. Why?", o: ["The smoke tier failed", "The account slice dropped from 0.85 to 0.70, more than the 0.05 tolerance", "The baseline was missing", "CI ran out of time"], a: 1,
+        why: "Gains in billing and shipping hid a large loss in a smaller slice. A per-slice gate catches it." },
+      { q: "Why run the full eval 3 times?", o: ["To triple the cost on purpose", "LLM outputs vary between runs; averaging reduces noise before the gate decides", "CI requires three jobs", "To test three models"], a: 1,
+        why: "The same prompt can give different answers. Repeating and averaging makes the gate less flaky." },
+      { q: "How should the per-slice tolerance be chosen?", o: ["Always 0", "From measured run-to-run noise of each slice", "From the number of developers", "As large as possible"], a: 1,
+        why: "Run the baseline several times and see how much each slice moves on its own. Too tight gives flaky builds; too loose misses real drops." },
+      { q: "Where should the baseline numbers come from?", o: ["The PR being tested", "The main branch, with the same golden set, judge and rubric versions", "Last year’s report", "A public leaderboard"], a: 1,
+        why: "Comparisons are only fair when everything except the change under test is the same." }
+    ],
+    tryit: {
+      task: "Write <code>mean_rates(runs)</code> that averages per-slice pass rates over several runs, <code>gate(base, new, tol=0.05)</code> that returns the slices that dropped by more than the tolerance, and an exit code of 1 if any slice fails. Also print the weighted overall rate to see how it hides the drop.",
+      hint: "For each slice key, average <code>r[k]</code> over the runs. A slice fails when <code>new[k] &lt; base[k] - tol</code>. Weight the overall rate by slice size.",
+      solution: [
+        "BASE = {\"billing\": 0.90, \"shipping\": 0.85,",
+        "        \"account\": 0.85}",
+        "RUNS = [  # pass rates from 3 seeded runs",
+        "    {\"billing\": .95, \"shipping\": .90,",
+        "     \"account\": .70},",
+        "    {\"billing\": .95, \"shipping\": .875,",
+        "     \"account\": .65},",
+        "    {\"billing\": .95, \"shipping\": .925,",
+        "     \"account\": .75},",
+        "]",
+        "SIZE = {\"billing\": 40, \"shipping\": 40,",
+        "        \"account\": 20}",
+        "",
+        "def mean_rates(runs):",
+        "    return {k: sum(r[k] for r in runs)",
+        "            / len(runs) for k in runs[0]}",
+        "",
+        "def gate(base, new, tol=0.05):",
+        "    return [k for k in base",
+        "            if new[k] < base[k] - tol]",
+        "",
+        "def overall(rates):",
+        "    n = sum(SIZE.values())",
+        "    return sum(rates[k] * SIZE[k]",
+        "               for k in SIZE) / n",
+        "",
+        "new = mean_rates(RUNS)",
+        "print(round(overall(BASE), 2),",
+        "      round(overall(new), 2))   # 0.87 0.88",
+        "fails = gate(BASE, new)",
+        "print(fails)              # ['account']",
+        "exit_code = 1 if fails else 0",
+        "print(\"exit\", exit_code)        # exit 1"
+      ].join('\n'),
+      lang: 'python'
+    }
+  }
+});

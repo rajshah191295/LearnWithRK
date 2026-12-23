@@ -1,0 +1,120 @@
+/* Voice AI track — Foundations (core.js). Every class and id is prefixed vai-a-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+.vai-a-right { text-align: right; }
+.vai-a-off { opacity: 0; }
+.vai-a-note {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 8px;
+  font: 500 13px/1.4 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.vai-a-note b { color: var(--text); }
+.vai-a-small { margin-top: 6px; font: 500 12px/1.35 var(--sans); color: var(--muted); white-space: normal; }
+.vai-a-small b { color: var(--text); }
+.vai-a-eq { margin-top: 5px; font: 500 13px/1.4 var(--mono); color: var(--text); white-space: nowrap; }
+.vai-a-eq b { color: var(--c, var(--accent)); }
+.vai-a-kv {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  margin-top: 5px; padding: 5px 8px; border-radius: 7px;
+  font: 500 12.5px/1.2 var(--mono); color: var(--text); white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent);
+}
+.vai-a-kv span { color: var(--muted); font-family: var(--sans); }
+.vai-a-kv b { color: var(--c, var(--text)); }
+.vai-a-kv.vai-a-sum { border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent); }
+.vai-a-big { display: flex; align-items: baseline; gap: 10px; margin-top: 8px; }
+.vai-a-big b { font: 800 24px/1 var(--mono); color: var(--c, var(--text)); white-space: nowrap; }
+.vai-a-big span { font: 500 12px/1.2 var(--sans); color: var(--muted); }
+
+/* ---------- svg plots ---------- */
+.vai-a-plot { position: absolute; left: 0; top: 0; }
+.vai-a-ax { stroke: var(--line-strong); stroke-width: 1.2; }
+.vai-a-axd { stroke-dasharray: 3 4; opacity: .7; }
+.vai-a-tx { font: 600 11px var(--mono); fill: var(--muted); }
+.vai-a-tx.vai-a-purple { fill: var(--purple); }
+.vai-a-tx.vai-a-amber { fill: var(--amber); }
+.wire.vai-a-curve { stroke: var(--c, var(--blue)); stroke-width: 2.2; stroke-linejoin: round; }
+.wire.vai-a-curve.vai-a-thin { stroke-width: 1.4; }
+.wire.vai-a-curve.vai-a-dash.drawn { stroke-dasharray: .012 .01; }
+.vai-a-dots { fill: var(--c, var(--blue)); stroke: var(--card); stroke-width: 1; transition: opacity var(--t); }
+g.vai-a-off, text.vai-a-off { opacity: 0; }
+g[id^="vai-a-"], text[id^="vai-a-"] { transition: opacity var(--t); }
+
+/* ---------- sound as numbers: frames ---------- */
+.vai-a-frame {
+  box-sizing: border-box; padding-left: 6px; border-radius: 5px;
+  font: 700 10.5px/13px var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--blue)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--blue)) 16%, var(--card));
+}
+
+/* ---------- speech to text ---------- */
+.vai-a-fnum { display: flex; }
+.vai-a-fnum span {
+  flex: none; width: 38px; text-align: center; font: 600 11px/1 var(--mono); color: var(--muted);
+  border-radius: 4px; padding: 3px 0; transition: background-color var(--t), color var(--t);
+}
+.vai-a-fnum.vai-a-f2 span:nth-child(3), .vai-a-fnum.vai-a-f10 span:nth-child(11) { background: var(--purple); color: var(--badge-ink); }
+.vai-a-sym {
+  display: grid; place-items: center; box-sizing: border-box; border-radius: 8px;
+  font: 700 17px/1 var(--mono); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 13%, var(--card));
+}
+.vai-a-sym.gray { color: var(--muted); }
+.vai-a-sym.vai-a-gone { opacity: .3; text-decoration: line-through; text-decoration-thickness: 2px; }
+.vai-a-conf { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.vai-a-cbar {
+  position: relative; width: 14px; height: 40px; border-radius: 4px; background: var(--surface-2);
+  display: flex; align-items: flex-end; overflow: hidden;
+}
+.vai-a-cbar i { display: block; width: 100%; background: var(--c, var(--green)); border-radius: 4px 4px 0 0; }
+.vai-a-conf b { font: 700 10.5px/1 var(--mono); color: var(--c, var(--text)); }
+.vai-a-pgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+.vai-a-prow { display: flex; align-items: center; gap: 6px; border-radius: 6px; padding: 2px 3px; }
+.vai-a-prow code { flex: none; width: 16px; text-align: center; font: 700 13px/1 var(--mono); color: var(--text); }
+.vai-a-prow b { flex: none; width: 32px; text-align: right; font: 600 11.5px/1 var(--mono); color: var(--muted); }
+.vai-a-pbar { flex: 1; height: 9px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.vai-a-pbar i { display: block; height: 100%; width: 0; background: var(--purple); border-radius: 5px; transition: width calc(.6s / var(--spd)); }
+.vai-a-prow.vai-a-top { background: color-mix(in srgb, var(--purple) 16%, transparent); }
+.vai-a-prow.vai-a-top b { color: var(--text); }
+.vai-a-dec {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  margin-top: 4px; padding: 5px 9px; border-radius: 7px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent);
+  border-left: 3px solid var(--c, var(--gray));
+  transition: opacity var(--t);
+}
+.vai-a-dec span { font: 500 12px/1.2 var(--sans); color: var(--muted); white-space: nowrap; }
+.vai-a-dec code { font: 700 14px/1.2 var(--mono); color: var(--text); white-space: nowrap; }
+.vai-a-dec.vai-a-ghost { opacity: 0; }
+
+/* ---------- text to speech ---------- */
+.vai-a-rowl { font: 500 12.5px/1.25 var(--sans); color: var(--muted); white-space: normal; }
+.vai-a-rowl b {
+  display: inline-grid; place-items: center; width: 18px; height: 18px; margin-right: 4px; border-radius: 50%;
+  font: 700 11px/1 var(--mono); background: var(--accent); color: var(--accent-ink);
+}
+.vai-a-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.vai-a-word {
+  display: inline-block; padding: 7px 12px; border-radius: 9px;
+  font: 600 15px/1.2 var(--sans); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  transition: background-color var(--t), border-color var(--t);
+}
+.vai-a-grp {
+  display: inline-flex; align-items: center; gap: 3px; padding: 5px 7px; border-radius: 9px;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+  transition: background-color var(--t), border-color var(--t), box-shadow var(--t);
+}
+.vai-a-grp em { font: 600 11px/1 var(--sans); font-style: normal; color: var(--muted); margin-right: 4px; }
+.vai-a-grp i {
+  font: 700 12px/1 var(--mono); font-style: normal; padding: 4px 5px; border-radius: 5px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 22%, transparent); color: var(--text);
+}
+.vai-a-pbx rect { fill: color-mix(in srgb, var(--blue) 18%, var(--card)); stroke: color-mix(in srgb, var(--blue) 60%, transparent); stroke-width: 1.2; }
+.vai-a-pbx text { font: 700 10.5px var(--mono); fill: var(--text); }
+.vai-a-gap { fill: none; stroke: var(--line-strong); stroke-width: 1.2; stroke-dasharray: 3 3; }

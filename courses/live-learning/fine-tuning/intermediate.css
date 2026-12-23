@@ -1,0 +1,89 @@
+/* Fine-Tuning track — Intermediate (intermediate.js). Every class and id is prefixed ftn-a-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+.ftn-a-note2 {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 8px;
+  font: 500 13px/1.4 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.ftn-a-note2 b { color: var(--text); }
+.ftn-a-ttl { font: 600 12px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.ftn-a-ttl b { color: var(--text); }
+
+/* ---------- LoRA ---------- */
+.ftn-a-base {
+  display: flex; flex-direction: column; justify-content: center; gap: 6px; box-sizing: border-box; padding: 0 14px;
+  border-radius: 14px; color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--blue)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--blue)) 10%, var(--card));
+  box-shadow: 0 8px 20px -14px rgba(15, 20, 40, .45);
+}
+.ftn-a-base b { font: 700 15px/1.1 var(--sans); white-space: nowrap; }
+.ftn-a-base span { font: 500 12px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.ftn-a-adp {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; box-sizing: border-box; padding: 0 12px;
+  border-radius: 999px; font: 600 12.5px/1 var(--mono); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 13%, var(--card));
+}
+.ftn-a-adp small { font: 500 11.5px/1 var(--mono); color: var(--muted); }
+.wire.ftn-a-ln { stroke: var(--c, var(--line-strong)); stroke-width: 2.4; }
+.wire.ftn-a-thin { stroke: var(--line-strong); stroke-width: 1.5; }
+.ftn-a-big { font: 800 18px/1.2 var(--mono); color: var(--text); white-space: nowrap; }
+.ftn-a-sm { font: 500 11.5px/1.3 var(--mono); color: var(--muted); white-space: nowrap; }
+.ftn-a-fw { display: flex; justify-content: space-between; gap: 8px; margin-top: 5px; padding: 5px 8px; border-radius: 7px;
+  font: 500 12.5px/1.2 var(--mono); color: var(--text); white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); transition: opacity var(--t); }
+.ftn-a-fw i { font-style: normal; color: var(--muted); }
+.ftn-a-fw b { font-weight: 700; }
+.ftn-a-fw.ftn-a-off { opacity: .3; }
+.ftn-a-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.ftn-a-cell {
+  display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 7px;
+  font: 600 12.5px/1.1 var(--mono); color: var(--text); white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 40%, transparent);
+  transition: opacity var(--t), background-color var(--t), border-color var(--t);
+}
+.ftn-a-cell i { font-style: normal; color: var(--muted); font-weight: 500; }
+.ftn-a-cell.ftn-a-off { opacity: .3; }
+
+/* ---------- charts ---------- */
+.ftn-a-axl { font: 500 11px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.ftn-a-leg { display: flex; gap: 12px; font: 600 11.5px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.ftn-a-leg span { display: inline-flex; align-items: center; gap: 5px; transition: opacity var(--t); }
+.ftn-a-leg i { display: block; width: 16px; height: 0; border-top: 3px solid var(--c); }
+.ftn-a-leg i.ftn-a-dsh { border-top-style: dashed; }
+.ftn-a-leg span.ftn-a-off { opacity: 0; }
+.ftn-a-vmk {
+  box-sizing: border-box; border-left: 2px dashed var(--c, var(--gray));
+  transition: left var(--t), opacity var(--t), transform var(--t);
+}
+.ftn-a-vmk b {
+  position: absolute; top: -6px; left: 4px; font: 700 11px/1 var(--mono); padding: 3px 6px; border-radius: 5px; white-space: nowrap;
+  background: var(--c, var(--gray)); color: var(--badge-ink);
+}
+.ftn-a-pk {
+  margin-top: 6px; padding: 6px 8px; border-radius: 8px; transition: opacity var(--t);
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent);
+  border-left: 3px solid var(--c, var(--gray));
+}
+.ftn-a-pk b { display: block; font: 700 12px/1.3 var(--mono); color: var(--text); white-space: nowrap; }
+.ftn-a-pk span { display: block; font: 500 11.5px/1.35 var(--sans); color: var(--text); white-space: nowrap; }
+.ftn-a-pk.ftn-a-off { opacity: 0; }
+.ftn-a-mixbar { display: flex; height: 18px; border-radius: 6px; overflow: hidden; margin-top: 6px; }
+.ftn-a-mixbar i { display: block; height: 100%; }
+.ftn-a-mixbar i.blue { background: var(--blue); }
+.ftn-a-mixbar i.green { background: var(--green); }
+
+/* ---------- LR panels ---------- */
+.ftn-a-bars { display: flex; align-items: flex-end; gap: 4px; height: 60px; border-bottom: 1.5px solid var(--line-strong); }
+.ftn-a-bars i {
+  display: block; flex: 1; height: 0; border-radius: 3px 3px 0 0; background: var(--c, var(--accent));
+  transition: height calc(.5s / var(--spd)) ease;
+}
+.ftn-a-bars i.ftn-a-first { background: var(--line-strong); }
+.ftn-a-foot { display: flex; justify-content: space-between; margin-top: 6px; font: 600 12px/1.1 var(--mono); color: var(--text); white-space: nowrap; }
+.ftn-a-foot b { color: var(--c, var(--text)); }
+.ftn-a-ptl { font: 700 11px/1 var(--mono); padding: 3px 6px; border-radius: 5px; white-space: nowrap; background: var(--c, var(--accent)); color: var(--badge-ink); }

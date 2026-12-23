@@ -1,0 +1,57 @@
+/* System Design track — Intermediate (intermediate.js, builder A). Every class is prefixed sds-a-.
+ * Shared pieces (node, note, row, tile, kv, log) live in core.css. */
+
+/* ---------- choosing a database ---------- */
+.sds-a-wd { flex: 1; min-width: 0; font: 500 13px/1.3 var(--sans); color: var(--text); white-space: normal; }
+.wire.sds-a-dbw { stroke: var(--c, var(--line-strong)); }
+
+/* ---------- queue ---------- */
+.sds-a-cells { display: flex; gap: 3px; margin-top: 2px; }
+.sds-a-cells i {
+  display: block; flex: 1; height: 20px; border-radius: 4px;
+  border: 1.5px solid var(--line-strong); background: var(--surface-2);
+  transition: background-color var(--t), border-color var(--t);
+}
+.sds-a-cells i.sds-a-on { background: var(--c, var(--accent)); border-color: var(--c, var(--accent)); }
+.sds-a-lg { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 12px; }
+.sds-a-lg i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-left: 6px; }
+.sds-a-lg .sds-a-la { border: 1.5px solid var(--line-strong); background: var(--surface-2); }
+.sds-a-lg .sds-a-lb { background: var(--c, var(--accent)); }
+.sds-a-plot { display: flex; align-items: flex-end; height: 82px; border-bottom: 1.5px solid var(--line-strong); }
+.sds-a-col { flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 3px; height: 100%; }
+.sds-a-col i { display: block; width: 15px; border-radius: 3px 3px 0 0; transition: height calc(.6s / var(--spd)) ease; }
+.sds-a-arr { border: 1.5px solid var(--line-strong); border-bottom: 0; background: var(--surface-2); height: 0; box-sizing: border-box; }
+.sds-a-bk { background: var(--c, var(--accent)); height: 0; }
+.sds-a-axis { display: flex; font: 500 11px/1.4 var(--mono); color: var(--muted); }
+.sds-a-axis > * { flex: 1; text-align: center; }
+.sds-a-axn b { font-weight: 700; color: var(--c, var(--text)); }
+.sds-a-chain { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 2px 0 10px; }
+.sds-a-ch {
+  display: inline-block; padding: 6px 9px; border-radius: 999px; white-space: nowrap;
+  font: 600 12px/1 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+  transition: opacity var(--t), transform var(--t);
+}
+.sds-a-hd2 { margin-top: 4px; transition: opacity var(--t), transform var(--t); }
+
+/* ---------- load balancer ---------- */
+.sds-a-req {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 8px;
+  font: 600 11.5px/1 var(--mono); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+  transition: opacity var(--t), border-color var(--t), background-color var(--t);
+}
+.sds-a-req.sds-a-slow { border-width: 2.5px; border-style: double; font-weight: 800; }
+.sds-a-hrow {
+  display: flex; align-items: center; gap: 8px; margin-top: 5px; padding: 5px 8px; border-radius: 7px;
+  font: 500 12px/1.2 var(--mono); color: var(--text); white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent);
+  border-left: 3px solid var(--c, var(--gray));
+  transition: opacity var(--t), transform var(--t), background-color var(--t);
+}
+.sds-a-hrow i { font-style: normal; color: var(--muted); width: 44px; }
+.sds-a-hrow b { width: 14px; text-align: center; color: var(--c, var(--text)); }
+.sds-a-hrow span { flex: 1; color: var(--muted); }
+.sds-a-hrow em { font-style: normal; font-weight: 700; color: var(--c, var(--text)); }

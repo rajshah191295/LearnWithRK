@@ -1,0 +1,95 @@
+/* Generative Media track — advanced lessons, builder B (advanced.js). Every class and id is prefixed gmd-b-.
+ * Shared helpers here (note, bar, row, box) are also used by realworld.js; both files load on the same page.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+.gmd-b-note {
+  box-sizing: border-box; padding: 7px 12px; border-radius: 8px;
+  font: 500 12.5px/1.4 var(--sans); color: var(--text);
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}
+.gmd-b-note b { color: var(--c, var(--text)); }
+.gmd-b-small { font: 500 12px/1.45 var(--sans); color: var(--muted); margin-top: 6px; }
+.gmd-b-small b { color: var(--text); }
+.gmd-b-tiny { font: 600 11px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.gmd-b-big { font: 500 13px/1.2 var(--sans); color: var(--muted); }
+.gmd-b-big b { font: 700 17px/1 var(--mono); color: var(--text); }
+.gmd-b-box {
+  display: grid; place-items: center; box-sizing: border-box; border-radius: 9px;
+  font: 600 13px/1 var(--mono); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 13%, var(--card));
+}
+
+/* bars */
+.gmd-b-bar { flex: 1; height: 10px; border-radius: 6px; background: var(--surface-2); overflow: hidden; display: flex; }
+.gmd-b-bar i {
+  display: block; height: 100%; width: 0; border-radius: 6px; background: var(--c, var(--accent));
+  transition: width calc(.8s / var(--spd)) ease;
+}
+
+/* rows with a decision on the right */
+.gmd-b-row {
+  display: flex; align-items: center; gap: 8px; box-sizing: border-box; padding: 0 10px; border-radius: 9px; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.gmd-b-ix { flex: none; font: 700 12px/1 var(--mono); color: var(--c, var(--gray)); min-width: 24px; }
+.gmd-b-txt { flex: 1; min-width: 0; font: 500 13px/1.2 var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gmd-b-dec {
+  flex: none; font: 700 11.5px/1 var(--mono); padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+  color: var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 14%, transparent);
+}
+
+/* ---------- latent space ---------- */
+.wire.gmd-b-axis { stroke: var(--line-strong); stroke-width: 1.5; }
+.wire.gmd-b-prior { stroke: var(--green); stroke-width: 2; }
+.wire.gmd-b-lerp { stroke: var(--purple); stroke-width: 2; stroke-dasharray: .06 .04; }
+.wire.gmd-b-lerp.drawn { stroke-dashoffset: 0; }
+.gmd-b-pt {
+  box-sizing: border-box; border-radius: 50%; background: var(--c, var(--blue));
+  box-shadow: 0 0 0 2.5px var(--card);
+}
+.gmd-b-pt.gmd-b-ring { background: transparent; border: 3px solid var(--c, var(--amber)); box-shadow: none; }
+.gmd-b-blob {
+  box-sizing: border-box; border-radius: 50%;
+  border: 2px dashed var(--c, var(--amber)); background: color-mix(in srgb, var(--c, var(--amber)) 16%, transparent);
+}
+.gmd-b-thumbs { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; }
+.gmd-b-thumbs > div { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.gmd-b-thumbs small { font: 600 11px/1 var(--mono); color: var(--muted); }
+.gmd-b-thumb {
+  display: block; width: 56px; height: 52px; border-radius: 10px;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--text) 18%, transparent);
+}
+
+/* ---------- provenance ---------- */
+.gmd-b-px {
+  display: grid; place-items: center; box-sizing: border-box; border-radius: 6px;
+  font: 600 13px/1 var(--mono); color: var(--text);
+  border: 1.5px solid var(--line-strong);
+  background: color-mix(in srgb, var(--text) calc(var(--v, 40) * .45%), var(--card));
+}
+.gmd-b-px.gmd-b-painted { border-style: dashed; border-color: var(--red); color: var(--red); }
+.gmd-b-px.gmd-b-edit { outline: 3px solid var(--red); outline-offset: 2px; }
+.gmd-b-key {
+  display: grid; place-items: center; box-sizing: border-box; border-radius: 6px;
+  font: 700 18px/1 var(--mono); color: var(--c);
+  border: 1.5px solid color-mix(in srgb, var(--c) 55%, transparent);
+  background: color-mix(in srgb, var(--c) 12%, var(--card));
+}
+.stage .gmd-b-gone:not(.hidden) { opacity: .35; filter: grayscale(1); }
+.stage .gmd-b-gone .field b { text-decoration: line-through; }
+
+/* ---------- rights & consent ---------- */
+.gmd-b-rec {
+  display: flex; flex-direction: column; gap: 2px; padding: 6px 8px; margin-top: 6px; border-radius: 7px;
+  font: 500 12px/1.3 var(--sans); color: var(--muted);
+  background: color-mix(in srgb, var(--c, var(--blue)) 9%, transparent); border: 1.5px solid transparent;
+  transition: border-color var(--t), background-color var(--t);
+}
+.gmd-b-rec b { color: var(--text); font-size: 13px; }
+.gmd-b-rec.gmd-b-hot { border-color: var(--amber); background: color-mix(in srgb, var(--amber) 14%, transparent); }
+.gmd-b-lrow { display: flex; align-items: center; gap: 8px; margin-top: 7px; font: 500 12px/1.2 var(--sans); color: var(--text); }
+.gmd-b-lrow > span:first-child { flex: none; width: 104px; white-space: nowrap; }
+.gmd-b-lrow b { flex: none; width: 22px; text-align: right; font: 700 12px/1 var(--mono); }

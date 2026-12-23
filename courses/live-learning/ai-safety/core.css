@@ -1,0 +1,142 @@
+/* AI Safety track — Foundations stage visuals (core.js) and shared pieces reused by intermediate.js.
+ * Every class and id is prefixed asf-a-. Tone classes (gray/blue/...) set --c; these rules only read it. */
+
+/* ---------- shared small pieces ---------- */
+.asf-a-sub { font: 500 12.5px/1.35 var(--sans); color: var(--muted); white-space: normal; }
+.asf-a-note { font: 500 12px/1.35 var(--sans); color: var(--muted); margin-top: 8px; white-space: normal; }
+.asf-a-calc { font: 600 12.5px/1.3 var(--mono); color: var(--text); margin-top: 6px; white-space: nowrap; }
+.asf-a-calc b { color: var(--c, var(--accent)); }
+.asf-a-li {
+  margin-top: 5px; padding: 5px 9px; border-radius: 8px; font: 500 12.5px/1.35 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); white-space: normal;
+}
+.asf-a-li b { color: var(--c, var(--text)); }
+.asf-a-li.red, .asf-a-li.green, .asf-a-li.amber, .asf-a-li.blue, .asf-a-li.purple, .asf-a-li.gray { background: color-mix(in srgb, var(--c) 13%, var(--card)); }
+.asf-a-kv {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 5px; padding: 4px 8px;
+  border-radius: 7px; background: var(--surface-2); font: 500 12.5px/1.25 var(--sans);
+}
+.asf-a-kv i { font-style: normal; color: var(--muted); white-space: nowrap; }
+.asf-a-kv b { color: var(--text); text-align: right; font-weight: 600; }
+.asf-a-kv.red, .asf-a-kv.green, .asf-a-kv.amber, .asf-a-kv.blue, .asf-a-kv.purple { background: color-mix(in srgb, var(--c) 13%, var(--card)); }
+.asf-a-kv.red i, .asf-a-kv.green i, .asf-a-kv.amber i, .asf-a-kv.blue i, .asf-a-kv.purple i { color: var(--c); font-weight: 700; }
+.asf-a-big { display: flex; align-items: baseline; gap: 8px; margin-top: 4px; }
+.asf-a-big b { font: 800 28px/1.1 var(--mono); color: var(--c, var(--accent)); }
+.asf-a-big small { font: 500 12.5px/1.25 var(--sans); color: var(--muted); }
+.asf-a-quote {
+  margin-top: 6px; padding: 7px 10px; border-radius: 9px; font: 500 13px/1.4 var(--sans); color: var(--text); white-space: normal;
+  border-left: 4px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.asf-a-quote small { display: block; font: 600 11px/1.2 var(--mono); color: var(--c, var(--muted)); margin-bottom: 3px; text-transform: uppercase; letter-spacing: .05em; }
+.asf-a-track { display: block; height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.asf-a-track > b { display: block; height: 100%; border-radius: 5px; background: var(--c, var(--blue)); transition: width calc(.9s / var(--spd)) ease; }
+.asf-a-bar { display: grid; grid-template-columns: 112px 1fr 44px; align-items: center; gap: 8px; margin-top: 7px; font: 500 12.5px/1.2 var(--sans); color: var(--text); }
+.asf-a-bar > em { font: 700 12.5px/1 var(--mono); font-style: normal; text-align: right; color: var(--c, var(--text)); }
+.asf-a-bar.asf-a-wide { grid-template-columns: 168px 1fr 52px; }
+.asf-a-step { display: flex; align-items: center; gap: 8px; margin-top: 6px; font: 500 12.5px/1.3 var(--sans); color: var(--text); white-space: normal; }
+.asf-a-step > i {
+  flex: none; width: 20px; height: 20px; border-radius: 50%; font: 700 11.5px/20px var(--mono); font-style: normal; text-align: center;
+  color: var(--badge-ink); background: var(--c, var(--accent));
+}
+.asf-a-lab { font: 600 12px/1.2 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; }
+.asf-a-lab.asf-a-c { text-align: center; }
+.asf-a-tag {
+  box-sizing: border-box; text-align: center; font: 600 12.5px/1.25 var(--sans); padding: 6px 10px; border-radius: 999px; z-index: 4;
+  color: var(--text); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card)); white-space: nowrap;
+}
+.asf-a-say {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 12px; z-index: 4; white-space: normal;
+  font: 500 13.5px/1.4 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.asf-a-say small { display: block; font: 600 11px/1.2 var(--mono); color: var(--c, var(--muted)); margin-bottom: 3px; text-transform: uppercase; letter-spacing: .05em; }
+.asf-a-tbl { width: 100%; border-collapse: collapse; font: 500 12.5px/1.2 var(--sans); color: var(--text); }
+.asf-a-tbl th { font: 600 11px/1.2 var(--mono); color: var(--muted); text-align: left; padding: 2px 4px 5px; white-space: nowrap; }
+.asf-a-tbl td { padding: 6px 4px; border-top: 1px solid var(--line); }
+.asf-a-tbl td + td, .asf-a-tbl th + th { text-align: center; font-family: var(--mono); white-space: nowrap; }
+.asf-a-tbl td.asf-a-hot { font-weight: 800; color: var(--red); }
+
+/* ---------- people and the assistant: simple schematic SVG figures ---------- */
+.asf-a-fig { text-align: center; z-index: 3; }
+.asf-a-svg { display: block; width: 56px; height: 56px; margin: 0 auto; overflow: visible; }
+.asf-a-svg .asf-a-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 65%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.asf-a-svg .asf-a-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.asf-a-svg .asf-a-eye { fill: var(--text); }
+.asf-a-svg .asf-a-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; }
+.asf-a-svg .asf-a-ant { fill: none; stroke: var(--c, var(--gray)); stroke-width: 2.4; stroke-linecap: round; }
+.asf-a-svg .asf-a-led { fill: var(--c, var(--gray)); }
+.asf-a-fig b, .asf-a-fig small { display: block; width: 150px; margin-left: calc(50% - 75px); text-align: center; white-space: nowrap; }
+.asf-a-fig b { font: 700 13px/1.2 var(--sans); color: var(--text); margin-top: 3px; }
+.asf-a-fig small { font: 500 11.5px/1.2 var(--mono); color: var(--muted); }
+
+/* ---------- 1. what safety covers ---------- */
+.asf-a-venn circle { stroke-width: 2.5; }
+.asf-a-venn .asf-a-v0 { fill: color-mix(in srgb, var(--blue) 14%, transparent); stroke: var(--blue); }
+.asf-a-venn .asf-a-v1 { fill: color-mix(in srgb, var(--purple) 14%, transparent); stroke: var(--purple); }
+.asf-a-venn .asf-a-v2 { fill: color-mix(in srgb, var(--green) 16%, transparent); stroke: var(--green); }
+.asf-a-venn text { font: 700 15px var(--sans); fill: var(--text); text-anchor: middle; }
+.asf-a-venn text.asf-a-vs { font: 500 11.5px var(--sans); fill: var(--muted); }
+.asf-a-tile {
+  box-sizing: border-box; padding: 10px 12px; border-radius: 13px; z-index: 2; white-space: normal;
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card)); border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+}
+.asf-a-tile > i {
+  display: inline-block; width: 22px; height: 22px; border-radius: 50%; margin-right: 6px; vertical-align: -3px;
+  font: 700 12px/22px var(--mono); font-style: normal; text-align: center; color: var(--badge-ink); background: var(--c, var(--gray));
+}
+.asf-a-tile > b { font: 700 15px/1.2 var(--sans); color: var(--text); }
+.asf-a-tile > p { margin: 6px 0 0; font: 500 12.5px/1.35 var(--sans); color: var(--muted); }
+.asf-a-tile > small { display: block; margin-top: 6px; padding: 5px 8px; border-radius: 7px; font: 500 12px/1.35 var(--sans); color: var(--text); background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card)); }
+.asf-a-tile.asf-a-sm { padding: 7px 9px; text-align: center; }
+.asf-a-tile.asf-a-sm > b { display: block; font-size: 13px; line-height: 1.25; }
+.asf-a-tile.asf-a-sm > i { margin: 0 0 4px; }
+.asf-a-tile.asf-a-dim:not(.hidden) { opacity: .38; }
+.asf-a-stage {
+  box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; z-index: 2;
+  border-radius: 11px; background: color-mix(in srgb, var(--c, var(--blue)) 12%, var(--card)); border: 2px solid color-mix(in srgb, var(--c, var(--blue)) 60%, transparent);
+}
+.asf-a-stage i { font: 600 11px/1.2 var(--mono); font-style: normal; color: var(--c, var(--blue)); text-transform: uppercase; letter-spacing: .06em; }
+.asf-a-stage b { font: 700 14px/1.25 var(--sans); color: var(--text); white-space: nowrap; }
+.wire.asf-a-loop { stroke: var(--accent); stroke-width: 2.4; }
+.asf-a-mx { box-sizing: border-box; display: grid; grid-template-columns: repeat(5, 1fr); border: 1.5px solid var(--line-strong); border-radius: 8px; overflow: hidden; }
+.asf-a-mx span { border: 1px solid var(--line); }
+.asf-a-mx span.l { background: color-mix(in srgb, var(--green) 12%, var(--card)); }
+.asf-a-mx span.m { background: color-mix(in srgb, var(--amber) 16%, var(--card)); }
+.asf-a-mx span.h { background: color-mix(in srgb, var(--red) 16%, var(--card)); }
+.asf-a-ax { font: 600 11.5px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.asf-a-ax.asf-a-vert { transform: rotate(-90deg); transform-origin: 0 0; }
+.stage .asf-a-ax.asf-a-vert.hidden { transform: rotate(-90deg) scale(.85); }
+.asf-a-dot {
+  box-sizing: border-box; width: 28px; height: 28px; border-radius: 50%; z-index: 3; text-align: center;
+  font: 700 13px/24px var(--mono); color: var(--text); background: var(--card); border: 2.5px solid var(--c, var(--gray));
+}
+.asf-a-dot.asf-a-sev { color: var(--badge-ink); background: var(--red); border-color: var(--red); }
+.asf-a-rank { display: grid; grid-template-columns: 18px 1fr 54px; align-items: center; gap: 6px; margin-top: 5px; padding: 4px 6px; border-radius: 7px; background: var(--surface-2); font: 500 12px/1.3 var(--sans); color: var(--text); }
+.asf-a-rank > i { font: 700 12px/1 var(--mono); font-style: normal; color: var(--muted); text-align: center; }
+.asf-a-rank > em { font: 700 12.5px/1 var(--mono); font-style: normal; text-align: right; }
+.asf-a-rank.asf-a-up { background: color-mix(in srgb, var(--red) 15%, var(--card)); }
+.asf-a-rank.asf-a-up > i { color: var(--red); }
+
+/* ---------- 2. kinds of harm ---------- */
+.asf-a-ring {
+  box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-align: center; border-radius: 999px; z-index: 2;
+  font: 700 12.5px/1.2 var(--sans); color: var(--text); padding: 6px 12px; white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card)); border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+}
+.asf-a-ring.asf-a-dim:not(.hidden) { opacity: .35; }
+
+/* ---------- 3. alignment ---------- */
+.asf-a-gap {
+  box-sizing: border-box; width: 30px; height: 30px; border-radius: 50%; text-align: center; z-index: 4;
+  font: 800 14px/26px var(--mono); color: var(--badge-ink); background: var(--red); border: 2px solid var(--card);
+}
+.asf-a-ans {
+  box-sizing: border-box; padding: 8px 10px; border-radius: 10px; z-index: 2; white-space: normal;
+  font: 500 12.5px/1.35 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.asf-a-ans > small { display: block; font: 700 11px/1.2 var(--mono); color: var(--c, var(--muted)); margin-bottom: 3px; }
+.asf-a-votes { display: flex; gap: 5px; margin-top: 6px; }
+.asf-a-votes i { width: 16px; height: 16px; border-radius: 50%; background: var(--c, var(--gray)); }

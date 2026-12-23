@@ -1,0 +1,168 @@
+/* Product Management track — Foundations stage visuals (core.js), also reused by intermediate.js.
+ * Every class/id is prefixed prm-a-. Tone classes (gray/blue/...) set --c; rules only read var(--c, fallback). */
+
+.stage .prm-a-wrap { white-space: normal; }
+
+/* ---------- people: simple SVG figure + name ---------- */
+.prm-a-fig { text-align: center; z-index: 3; }
+.prm-a-svg { display: block; width: 56px; height: 56px; margin: 0 auto; overflow: visible; }
+.prm-a-svg .prm-a-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; transition: fill var(--t), stroke var(--t); }
+.prm-a-svg .prm-a-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; transition: fill var(--t), stroke var(--t); }
+.prm-a-svg .prm-a-eye { fill: var(--text); }
+.prm-a-svg .prm-a-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.prm-a-fig:not(.prm-a-hap):not(.prm-a-sad) .prm-a-mo-ok,
+.prm-a-fig.prm-a-hap .prm-a-mo-hap,
+.prm-a-fig.prm-a-sad .prm-a-mo-sad { opacity: 1; }
+.prm-a-fig b, .prm-a-fig small { display: block; width: 120px; margin-left: -30px; text-align: center; white-space: nowrap; }
+.prm-a-fig b { font: 700 13px/1.2 var(--sans); color: var(--text); margin-top: 2px; }
+.prm-a-fig small { font: 500 11.5px/1.2 var(--mono); color: var(--muted); }
+.prm-a-fig.glow { border-radius: 12px; }
+
+/* ---------- speech bubbles ---------- */
+.prm-a-bub {
+  box-sizing: border-box; padding: 7px 11px; border-radius: 12px; z-index: 4; white-space: normal;
+  font: 500 13px/1.35 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .5);
+}
+.prm-a-bub::after {
+  content: ''; position: absolute; width: 11px; height: 11px; transform: rotate(45deg); bottom: -7.5px;
+  background: inherit; border: 0 solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  border-right-width: 2px; border-bottom-width: 2px;
+}
+.prm-a-bub.prm-a-bl::after { left: 24px; }
+.prm-a-bub.prm-a-br::after { right: 24px; }
+.prm-a-bub.prm-a-bc::after { left: calc(50% - 6px); }
+.prm-a-btag { display: block; font: 700 11px/1.2 var(--mono); font-style: normal; color: var(--c, var(--muted)); margin-bottom: 2px; letter-spacing: .02em; }
+
+/* ---------- small shared pieces ---------- */
+.prm-a-tag {
+  font: 700 12px/1 var(--mono); text-align: center; padding: 5px 9px; border-radius: 999px; white-space: nowrap; z-index: 4;
+  color: var(--badge-ink); background: var(--c, var(--gray)); box-shadow: 0 6px 14px -8px var(--c, var(--gray));
+}
+.prm-a-sub { font: 500 12.5px/1.35 var(--sans); color: var(--muted); }
+.prm-a-note { font: 500 12px/1.35 var(--sans); color: var(--muted); margin-top: 7px; white-space: normal; }
+.prm-a-note b { color: var(--c, var(--text)); }
+.prm-a-calc { font: 600 12px/1.35 var(--mono); color: var(--muted); margin-top: 6px; white-space: nowrap; }
+.prm-a-calc b { color: var(--c, var(--text)); }
+.prm-a-kv {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 5px; padding: 4px 8px;
+  border-radius: 7px; background: var(--surface-2); font: 500 12.5px/1.25 var(--sans); white-space: nowrap;
+  transition: opacity var(--t), background-color var(--t), box-shadow var(--t);
+}
+.prm-a-kv i { font-style: normal; color: var(--muted); }
+.prm-a-kv b { color: var(--text); text-align: right; }
+.prm-a-kv.prm-a-on { background: color-mix(in srgb, var(--c, var(--accent)) 16%, var(--card)); box-shadow: inset 0 0 0 1.5px var(--c, var(--accent)); }
+.prm-a-kv.prm-a-on b { color: var(--c, var(--text)); }
+.prm-a-step { display: flex; align-items: center; gap: 8px; margin-top: 5px; font: 500 12.5px/1.3 var(--sans); color: var(--text); white-space: normal; transition: opacity var(--t); }
+.prm-a-step > i {
+  flex: none; width: 20px; height: 20px; border-radius: 50%; font: 700 11px/20px var(--mono); font-style: normal; text-align: center;
+  color: var(--badge-ink); background: var(--c, var(--accent));
+}
+.prm-a-quote {
+  box-sizing: border-box; padding: 6px 10px; border-radius: 9px; font: italic 500 12.5px/1.35 var(--sans); color: var(--text); white-space: normal;
+  border-left: 4px solid var(--c, var(--purple)); background: color-mix(in srgb, var(--c, var(--purple)) 9%, var(--card));
+}
+.prm-a-quote + .prm-a-quote { margin-top: 5px; }
+.prm-a-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.prm-a-chips .chip { font-size: 12px; padding: 5px 9px; }
+.prm-a-pill {
+  display: inline-block; padding: 3px 7px; border-radius: 6px; font: 700 11px/1 var(--mono); white-space: nowrap; font-style: normal;
+  color: var(--badge-ink); background: var(--c, var(--gray)); transition: background-color var(--t);
+}
+
+/* horizontal bars: label | track | value */
+.prm-a-bar { display: grid; grid-template-columns: 120px 1fr 44px; align-items: center; gap: 8px; margin-top: 6px; white-space: nowrap; transition: opacity var(--t); }
+.prm-a-bar span { font: 500 12.5px/1.2 var(--sans); color: var(--text); overflow: hidden; text-overflow: ellipsis; }
+.prm-a-bt { position: relative; height: 14px; border-radius: 7px; background: var(--surface-2); overflow: hidden; }
+.prm-a-bf { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 7px; background: var(--c, var(--gray)); transition: width calc(.9s / var(--spd)) ease; }
+.prm-a-bar b { font: 700 12.5px/1 var(--mono); color: var(--c, var(--text)); text-align: right; }
+
+/* a box on the canvas (tree nodes, sticky notes, ideas) */
+.prm-a-box {
+  box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; padding: 5px 9px; border-radius: 10px; z-index: 2; white-space: normal;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, var(--card));
+  font: 600 12.5px/1.25 var(--sans); color: var(--text);
+}
+.prm-a-box small { display: block; font: 700 10.5px/1.2 var(--mono); color: var(--c, var(--muted)); text-transform: uppercase; letter-spacing: .05em; }
+.prm-a-box.prm-a-ghost { border-style: dashed; }
+.prm-a-box.prm-a-x:not(.hidden) { opacity: .4; }
+.prm-a-box.prm-a-x span { text-decoration: line-through; }
+.prm-a-sticky {
+  box-sizing: border-box; display: flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 6px; z-index: 3; white-space: normal;
+  font: 600 12px/1.2 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent); border-left: 5px solid var(--c, var(--gray));
+}
+.wire.prm-a-ln { stroke: var(--line-strong); stroke-width: 2; }
+.wire.prm-a-ln.prm-a-hot { stroke: var(--green); stroke-width: 3; }
+
+/* ---------- 1. product role: Venn, risks, week chart ---------- */
+.prm-a-ring {
+  box-sizing: border-box; border-radius: 50%; z-index: 1;
+  border: 2.5px solid color-mix(in srgb, var(--c) 70%, transparent);
+  background: color-mix(in srgb, var(--c) 13%, transparent);
+}
+.prm-a-ring span { position: absolute; font: 700 13px/1.2 var(--sans); color: var(--c); white-space: nowrap; }
+.prm-a-ctr { font: 800 12px/1.1 var(--mono); text-align: center; padding: 6px 8px; border-radius: 999px; z-index: 4; color: var(--badge-ink); background: var(--accent); white-space: nowrap; }
+.prm-a-risk { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 8px; margin-top: 6px; padding: 5px 8px; border-radius: 8px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent); white-space: nowrap; transition: opacity var(--t), box-shadow var(--t); }
+.prm-a-risk > i { width: 22px; height: 22px; border-radius: 50%; font: 800 11.5px/22px var(--mono); font-style: normal; text-align: center; color: var(--badge-ink); background: var(--c, var(--gray)); }
+.prm-a-risk span { font: 600 12.5px/1.25 var(--sans); color: var(--text); }
+.prm-a-risk span small { display: block; font: 500 11.5px/1.25 var(--sans); color: var(--muted); }
+.prm-a-risk em { font: 600 11.5px/1 var(--mono); font-style: normal; color: var(--c, var(--muted)); }
+.prm-a-risk.prm-a-on { box-shadow: inset 0 0 0 2px var(--c, var(--gray)); }
+
+/* stacked week bar */
+.prm-a-stack { display: flex; height: 26px; border-radius: 8px; overflow: hidden; margin: 6px 0 4px; background: var(--surface-2); }
+.prm-a-stack i { display: block; height: 100%; width: 0; background: var(--c); transition: width calc(.9s / var(--spd)) ease; font: 700 11px/26px var(--mono); font-style: normal; color: var(--badge-ink); text-align: center; overflow: hidden; white-space: nowrap; }
+.prm-a-leg { display: grid; grid-template-columns: 1fr; gap: 3px 10px; margin-top: 6px; }
+.prm-a-leg span { display: flex; align-items: center; gap: 6px; font: 500 12px/1.25 var(--sans); color: var(--text); white-space: nowrap; }
+.prm-a-leg span::before { content: ''; flex: none; width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
+
+/* output vs outcome */
+.prm-a-big { display: flex; align-items: baseline; gap: 8px; }
+.prm-a-big b { font: 800 30px/1 var(--mono); color: var(--c, var(--text)); }
+.prm-a-big small { font: 500 12.5px/1.25 var(--sans); color: var(--muted); }
+.prm-a-ships { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.prm-a-ships i { width: 18px; height: 18px; border-radius: 5px; background: color-mix(in srgb, var(--blue) 65%, var(--card)); transition: opacity var(--t), transform var(--t); }
+
+/* ---------- 2. discovery: assumption map ---------- */
+.prm-a-map { position: relative; height: 150px; margin: 4px 0 0 18px; border-left: 2px solid var(--line-strong); border-bottom: 2px solid var(--line-strong); }
+.prm-a-map .prm-a-q { position: absolute; left: 50%; top: 0; width: 50%; height: 50%; background: color-mix(in srgb, var(--red) 12%, transparent); border-radius: 0 6px 0 0; transition: opacity var(--t); }
+.prm-a-map .prm-a-ql { position: absolute; right: 4px; bottom: 4px; font: 700 10.5px/1.2 var(--mono); color: var(--red); text-align: right; }
+.prm-a-ax { position: absolute; font: 600 10.5px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.prm-a-dot { position: absolute; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; text-align: center;
+  font: 800 11px/24px var(--mono); color: var(--badge-ink); background: var(--c, var(--gray)); transition: opacity var(--t), transform var(--t), box-shadow var(--t); }
+.prm-a-dot.glow { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 30%, transparent); }
+.prm-a-al { display: flex; align-items: center; gap: 7px; margin-top: 4px; font: 500 12px/1.25 var(--sans); color: var(--text); white-space: normal; }
+.prm-a-al > i { flex: none; width: 20px; height: 20px; border-radius: 50%; font: 800 10.5px/20px var(--mono); font-style: normal; text-align: center; color: var(--badge-ink); background: var(--c, var(--gray)); }
+
+/* ---------- 3. interviews: question cards, signal sorter ---------- */
+.prm-a-qc { display: flex; align-items: flex-start; gap: 8px; margin-top: 6px; padding: 6px 8px; border-radius: 8px; white-space: normal;
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent); transition: opacity var(--t), background-color var(--t); }
+.prm-a-qc > i { flex: none; font: 800 13px/1.2 var(--mono); font-style: normal; color: var(--c, var(--muted)); width: 14px; text-align: center; }
+.prm-a-qc span { font: 500 12.5px/1.3 var(--sans); color: var(--text); }
+.prm-a-qc.prm-a-x span { text-decoration: line-through; color: var(--muted); }
+.prm-a-col { box-sizing: border-box; padding: 26px 8px 8px; }
+.prm-a-tl { display: flex; height: 22px; border-radius: 6px; overflow: hidden; margin-top: 6px; }
+.prm-a-tl i { display: block; height: 100%; background: var(--c); font: 700 10.5px/22px var(--mono); font-style: normal; color: var(--badge-ink); text-align: center; overflow: hidden; white-space: nowrap; transition: box-shadow var(--t), filter var(--t); }
+.prm-a-tl i.prm-a-on { box-shadow: inset 0 0 0 2.5px var(--text); }
+.prm-a-tll { display: flex; margin-top: 3px; }
+.prm-a-tll span { font: 500 10.5px/1.2 var(--sans); color: var(--muted); text-align: center; overflow: hidden; white-space: nowrap; }
+
+/* ---------- extra pieces ---------- */
+.prm-a-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.prm-a-half { padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--c) 7%, transparent); border: 1.5px solid color-mix(in srgb, var(--c) 35%, transparent); }
+.prm-a-half .prm-a-big { margin-top: 6px; }
+.prm-a-half .prm-a-oc { margin-top: 12px; padding-top: 8px; border-top: 1.5px dashed var(--line-strong); }
+.prm-a-colh { display: block; text-align: center; font: 700 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--c); padding: 6px 0; border-radius: 7px; background: color-mix(in srgb, var(--c) 13%, transparent); }
+.prm-a-widebar .prm-a-bar { grid-template-columns: 1fr 70px 30px; }
+.prm-a-widebar .prm-a-bar span { white-space: normal; line-height: 1.2; }
+.prm-a-map { margin-top: 16px; }
+/* vertical bars (feature usage) */
+.prm-a-vb { display: flex; align-items: flex-end; gap: 5px; height: 110px; margin: 22px 0 4px; border-bottom: 2px solid var(--line-strong); }
+.prm-a-vb i { position: relative; flex: 1; border-radius: 4px 4px 0 0; background: var(--c); transition: height calc(.9s / var(--spd)) ease; }
+.prm-a-vb i b { position: absolute; left: -4px; right: -4px; top: -16px; text-align: center; font: 700 10.5px/1 var(--mono); color: var(--text); }

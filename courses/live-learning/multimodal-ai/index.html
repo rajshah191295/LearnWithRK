@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!--rk:head--><script src="../../../assets/js/rk.js" data-root="../../../" data-course="live-learning" data-ja="../../../courses/live-learning/i18n.ja.js"></script><!--/rk:head-->
+<!--rk:seo--><link rel="canonical" href="https://rajshah191295.github.io/LearnWithRK/courses/live-learning/multimodal-ai/"><link rel="alternate" hreflang="en" href="https://rajshah191295.github.io/LearnWithRK/courses/live-learning/multimodal-ai/?lang=en"><link rel="alternate" hreflang="ja" href="https://rajshah191295.github.io/LearnWithRK/courses/live-learning/multimodal-ai/?lang=ja"><link rel="alternate" hreflang="x-default" href="https://rajshah191295.github.io/LearnWithRK/courses/live-learning/multimodal-ai/"><meta property="og:type" content="website"><meta property="og:site_name" content="RK Innovation · Learn With RK"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:title" content="Multimodal AI · Live Learning"><meta property="og:description" content="How models see, read and listen at once: images and audio as tokens, image–text matching, document understanding, fusion, grounding and multimodal hallucinations."><meta property="og:url" content="https://rajshah191295.github.io/LearnWithRK/courses/live-learning/multimodal-ai/"><meta property="og:image" content="https://rajshah191295.github.io/LearnWithRK/assets/img/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="RK Innovation · Learn With RK: free animated lessons in English and Japanese."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Multimodal AI · Live Learning"><meta name="twitter:description" content="How models see, read and listen at once: images and audio as tokens, image–text matching, document understanding, fusion, grounding and multimodal hallucinations."><meta name="twitter:image" content="https://rajshah191295.github.io/LearnWithRK/assets/img/og-image.png"><!--/rk:seo-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="e9e496ce74">Multimodal AI · Live Learning</title>
+  <meta data-i18n-a="content:9e767d5057" name="description" content="How models see, read and listen at once: images and audio as tokens, image–text matching, document understanding, fusion, grounding and multimodal hallucinations.">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="core.css">
+  <link rel="stylesheet" href="intermediate.css">
+  <link rel="stylesheet" href="advanced.css">
+  <link rel="stylesheet" href="realworld.css">
+<!--rk:css--><link rel="stylesheet" href="../../../assets/css/rk.css"><link rel="stylesheet" href="../../../assets/css/courses/live-learning.css"><!--/rk:css-->
+</head>
+<body>
+  <!--rk:header--><header class="rk-bar" id="rk-bar">
+  <a class="rk-brand" href="../../../index.html"><span class="rk-logo" aria-hidden="true">RK</span><span class="rk-titles"><b>RK Innovation</b><small>Learn With RK</small></span></a>
+  <nav class="rk-nav" id="rk-nav" aria-label="Courses">
+    <a href="../../../index.html" data-rk="home" data-sec="home">Home</a>
+    <a href="../../../courses/live-learning/index.html" data-rk="live" data-sec="live-learning">Live Learning</a>
+    <a href="../../../courses/aws-ai-strategist/index.html" data-rk="aws" data-sec="aws-ai-strategist">AWS AI Strategist</a>
+    <a href="../../../courses/japanese-jlpt/index.html" data-rk="jlpt" data-sec="japanese-jlpt">Japanese JLPT</a>
+    <a href="../../../about.html" data-rk="about" data-sec="about">About</a>
+  </nav>
+  <div class="rk-tools">
+    <label class="rk-lang"><span class="rk-sr" data-rk="language">Language</span>
+      <select id="rk-lang" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option></select>
+    </label>
+    <button class="rk-btn" id="rk-theme" type="button" aria-label="Light or dark theme" title="Light or dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18V4a8 8 0 0 1 0 16z"/></svg></button>
+    <button class="rk-btn rk-menu" id="rk-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="rk-nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button>
+  </div>
+</header><!--/rk:header-->
+<header class="topbar">
+    <span class="grow"></span>
+    <button data-i18n-a="title:9b0eaf14d3,aria-label:83a32c7613" class="theme-btn" id="theme-btn" title="Toggle theme" aria-label="Toggle light / dark theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18V4a8 8 0 0 1 0 16z"/></svg>
+    </button>
+  </header>
+
+  <div class="track">
+    <aside class="side">
+      <div data-i18n="4385bd511a" class="side-h"><b>Multimodal AI</b><small>0 live demos · Python</small></div>
+      <!--hub:meta--><p data-i18n="a6d9993a56" class="side-meta"><b>Needs</b> Transformers &amp; LLMs, Computer Vision · About 2 h</p><!--/hub:meta-->
+      <nav data-i18n-a="aria-label:6f58d263f3" id="scene-list" aria-label="Concepts"></nav>
+    </aside>
+
+    <main>
+      <div class="scene-head">
+        <div data-i18n="6ffb15efe0" class="ll-kicker"><a class="brand" href="../index.html"><span class="brand-mark"></span>Live Learning</a> <span class="crumbs">/ <b>Multimodal AI</b></span></div>
+        <div class="meta"><span class="pill" id="scene-pillar"></span><small id="scene-count"></small></div>
+        <h1 id="scene-title"></h1>
+        <p id="scene-tag"></p>
+      </div>
+
+      <div id="player"></div>
+
+      <p data-i18n="d69dc108bf" class="kbd-hint"><kbd>Space</kbd> play / pause · <kbd>←</kbd> <kbd>→</kbd> step · <kbd>R</kbd> restart · <kbd>F</kbd> fullscreen · click the dots to jump</p>
+
+      <nav class="pager">
+        <a id="prev-scene" class="none"></a>
+        <a id="next-scene" class="none"></a>
+      </nav>
+    </main>
+  </div>
+
+  <!--rk:tr--><script>RK.tr()</script><!--/rk:tr-->
+<script>RK.load("../assets/js/player.js")</script>
+  <script>RK.load("core.js")</script>
+  <script>RK.load("intermediate.js")</script>
+  <script>RK.load("advanced.js")</script>
+  <script>RK.load("realworld.js")</script>
+  <script>RK.load("practice-core.js")</script>
+  <script>RK.load("practice-intermediate.js")</script>
+  <script>RK.load("practice-advanced.js")</script>
+  <script>RK.load("practice-realworld.js")</script>
+  <script>RK.load("track.js")</script>
+  <script>
+    LL.mountTrack({ title: 'Multimodal AI', lang: 'python', scenes: [] });
+  </script>
+<!--rk:footer--><footer class="rk-foot">
+  <span>© 2026 <b>RK Innovation</b> · Learn With RK · <a href="../../../about.html" data-rk="foot-about">About RK</a></span>
+  <span data-rk="free">Free to use · Progress stays in your browser</span>
+</footer><!--/rk:footer-->
+</body>
+</html>

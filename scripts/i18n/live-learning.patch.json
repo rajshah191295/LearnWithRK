@@ -1,18 +1,20 @@
 {
- "assets/js/home.js": [
-  [
-   "/(\\d+) live demos/",
-   "/(\\d+) のライブデモ/"
-  ],
-  [
-   "/\\d+ live demos/",
-   "/\\d+ のライブデモ/"
-  ]
- ],
  "sql/intermediate.js": [
   [
    "join(' and ')",
    "join(' と ')"
+  ]
+ ],
+ "data-engineering/advanced.js": [
+  [
+   "join(' and ')",
+   "join(' と ')"
+  ]
+ ],
+ "jlpt-n3/realworld.js": [
+  [
+   "join(' and ')",
+   "join('、')"
   ]
  ]
 }

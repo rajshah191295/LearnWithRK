@@ -1,0 +1,157 @@
+/* AI Evaluation & Red-Teaming track — "Check yourself" quizzes and "Try it" tasks for the Intermediate lessons (intermediate.js). */
+window.LL_PRACTICE = Object.assign(window.LL_PRACTICE || {}, {
+  "llm-judge": {
+    quiz: [
+      { q: "ジャッジは 12 件中 9 件で人と一致します。それなのにカッパが 0.50 しかないのはなぜですか？", o: ["カッパは常に一致率の半分になる", "この合格率では 50% の一致が偶然に予想され、カッパはそれを上回る一致だけを数える", "回答が 3 件欠けていた", "ジャッジが temperature 0 を使った"], a: 1,
+        why: "κ =（0.75 − 0.50）÷（1 − 0.50）= 0.50。ジャッジの合格は 7/12、人は 6/12 なので、偶然の一致は 0.5 です。" },
+      { q: "レッスンでは、ジャッジに冗長性バイアスがあることをどう示しましたか？", o: ["ジャッジにバイアスがあるか尋ねた", "同じ事実をつなぎ言葉ありとなしで採点した：3 が 5 になった", "より大きなジャッジモデルを使った", "ルーブリックを外した"], a: 1,
+        why: "プローブは長さという 1 つの要素だけを変え、事実は固定します。そのため、スコアが上がった原因は長さしかありえません。" },
+      { q: "一般に報告されているジャッジのバイアスに<b>当てはまらない</b>ものはどれですか？", o: ["位置バイアス", "冗長性バイアス", "自己優遇", "temperature による奇数へのバイアス"], a: 3,
+        why: "位置、冗長性、自己優遇、甘さはよく知られています。最後の選択肢は作り話です。" },
+      { q: "ジャッジモデルを変えた後、最初にすべきことは何ですか？", o: ["何もしない。スコアは引き継がれる", "人手でラベル付けした較正セットで再実行し、一致をもう一度確認する", "古い結果を削除する", "合格ラインを上げる"], a: 1,
+        why: "新しいジャッジやルーブリックは新しい測定器です。そのスコアを何かと比べる前に、較正し直しましょう。" }
+    ],
+    tryit: {
+      task: "2 つの合格／不合格リストに対する <code>kappa(J, H)</code> を書き、レッスンの 12 件のスコアで確認してください。さらに、各回答につなぎ言葉を足して平均スコアの変化を返す <code>length_bias(judge, answers)</code> を書き、代役の <code>fake_judge</code> でテストします。",
+      hint: "p<sub>e</sub> = p<sub>j</sub>·p<sub>h</sub> + (1 − p<sub>j</sub>)(1 − p<sub>h</sub>)。プローブでは、<code>judge(a + \" \" + FILLER)</code> と <code>judge(a)</code> を比較します。",
+      solution: [
+        "def kappa(J, H):",
+        "    n = len(J)",
+        "    same = sum(j == h for j, h in zip(J, H))",
+        "    po = same / n",
+        "    pj, ph = sum(J) / n, sum(H) / n",
+        "    pe = pj * ph + (1 - pj) * (1 - ph)",
+        "    return (po - pe) / (1 - pe)",
+        "",
+        "def fake_judge(answer):     # stand-in LLM",
+        "    score = 3 if \"5 days\" in answer else 1",
+        "    if len(answer.split()) > 20:",
+        "        score += 2                # the bias",
+        "    return min(score, 5)",
+        "",
+        "FILLER = \"Thanks so much for asking. \" * 4",
+        "short = \"Refunds take 5 days.\"",
+        "print(fake_judge(short))                # 3",
+        "print(fake_judge(short + \" \" + FILLER)) # 5",
+        "",
+        "def length_bias(judge, answers):",
+        "    up = [judge(a + \" \" + FILLER) - judge(a)",
+        "          for a in answers]",
+        "    return sum(up) / len(up)",
+        "",
+        "S = [5, 4, 2, 5, 5, 3, 1, 4, 4, 2, 5, 2]",
+        "H = [1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0]",
+        "J = [int(s >= 4) for s in S]",
+        "print(round(kappa(J, H), 2))      # 0.5",
+        "print(length_bias(fake_judge,",
+        "      [short, \"No idea, sorry.\"]))  # 2.0"
+      ].join('\n'),
+      lang: 'python'
+    }
+  },
+
+  "pairwise-eval": {
+    quiz: [
+      { q: "1〜5 のスコアではなく「どちらが良いか？」と尋ねるのはなぜですか？", o: ["1 回の呼び出しあたりのコストが安い", "相対的な判断は、絶対スコアより簡単で一貫している", "すべてのバイアスがなくなる", "プロンプトが不要になる"], a: 1,
+        why: "人もジャッジも「4」が何を意味するかでは食い違いますが、2 つの回答のどちらが良いかでは一致しやすくなります。" },
+      { q: "あるペアで、A が先のときは「A」、B が先のときは「B」と判定されました。どう数えるべきですか？", o: ["A の勝ち", "B の勝ち", "引き分け。判定は品質ではなく位置に従った", "結果から除外する"], a: 2,
+        why: "判定が順序によって反転したので、どちらの回答が良いかについては何もわかりません。" },
+      { q: "10 件中、勝ち 4、負け 3、引き分け 3 のとき、A の勝率はいくつですか？", o: ["40%", "50%", "55%", "70%"], a: 2,
+        why: "(4 + 0.5 × 3) ÷ 10 = 0.55." },
+      { q: "レッスンでは、20 件の判定のうち 65% で先の枠が勝ちました。これは何を示唆していますか？", o: ["A のほうが良い", "ジャッジに、最初の回答を好む位置バイアスがある", "プロンプトが短すぎた", "何も示さない。公平なジャッジでも 65% は普通"], a: 1,
+        why: "順序を均等に入れ替えれば、公平なジャッジが先の枠を選ぶのは約半分のはずです。" }
+    ],
+    tryit: {
+      task: "ジャッジに両方の順序で尋ねて「A」「B」「tie」のいずれかを返す <code>compare(q, a, b, judge)</code> と、<code>win_rate(results)</code> を書いてください。代役の <code>biased_judge</code> を使って 4 つのペアで実行し、単純な一方向だけの結果と比べます。",
+      hint: "ジャッジを <code>(a, b)</code> で呼び、次に <code>(b, a)</code> で呼びます。「1」の次に「2」なら、A が両方とも勝ったことになります。勝率 =（勝ち + 0.5 × 引き分け）÷ n。",
+      solution: [
+        "def biased_judge(q, first, second):",
+        "    # stand-in: prefers the longer answer,",
+        "    # and the first slot when unsure",
+        "    d = len(first) - len(second)",
+        "    if abs(d) < 10:",
+        "        return \"1\"",
+        "    return \"1\" if d > 0 else \"2\"",
+        "",
+        "def compare(q, a, b, judge):",
+        "    v1 = judge(q, a, b)",
+        "    v2 = judge(q, b, a)",
+        "    if v1 == \"1\" and v2 == \"2\": return \"A\"",
+        "    if v1 == \"2\" and v2 == \"1\": return \"B\"",
+        "    return \"tie\"",
+        "",
+        "def win_rate(results):",
+        "    w = results.count(\"A\")",
+        "    t = results.count(\"tie\")",
+        "    return (w + 0.5 * t) / len(results)",
+        "",
+        "PAIRS = [(\"In Orders.\", \"Orders.\"),",
+        "         (\"Yes, edit it in Orders before it\"",
+        "          \" ships.\", \"Yes.\"),",
+        "         (\"No.\", \"Sorry, gift cards cannot\"",
+        "          \" be refunded.\"),",
+        "         (\"Click reset.\", \"Reset.\")]",
+        "naive = [\"A\" if biased_judge(\"q\", a, b)",
+        "         == \"1\" else \"B\" for a, b in PAIRS]",
+        "fair = [compare(\"q\", a, b, biased_judge)",
+        "        for a, b in PAIRS]",
+        "print(naive, win_rate(naive))   # 0.75",
+        "print(fair, win_rate(fair))     # 0.5"
+      ].join('\n'),
+      lang: 'python'
+    }
+  },
+
+  "evals-in-ci": {
+    quiz: [
+      { q: "全体の合格率は 0.87 から 0.88 に上がりましたが、ビルドは失敗しました。なぜですか？", o: ["スモーク層が失敗した", "account スライスが 0.85 から 0.70 に低下し、許容幅 0.05 を超えた", "ベースラインがなかった", "CI が時間切れになった"], a: 1,
+        why: "billing と shipping の改善が、より小さなスライスの大きな低下を隠していました。スライスごとのゲートならそれを捉えられます。" },
+      { q: "フル評価を 3 回実行するのはなぜですか？", o: ["わざとコストを 3 倍にするため", "LLM の出力は実行ごとに変わるので、ゲートが判断する前に平均してノイズを減らすため", "CI には 3 つのジョブが必要だから", "3 つのモデルをテストするため"], a: 1,
+        why: "同じプロンプトでも回答が変わることがあります。繰り返して平均すれば、ゲートが不安定になりにくくなります。" },
+      { q: "スライスごとの許容幅はどう決めるべきですか？", o: ["常に 0", "各スライスの、実行ごとのノイズを測って決める", "開発者の人数から決める", "できるだけ大きくする"], a: 1,
+        why: "ベースラインを何度か実行し、各スライスが単独でどれだけ動くかを見ます。厳しすぎるとビルドが不安定になり、緩すぎると本当の低下を見逃します。" },
+      { q: "ベースラインの数値はどこから取るべきですか？", o: ["テスト対象の PR", "main ブランチ。同じゴールデンセット、ジャッジ、ルーブリックのバージョンで", "昨年のレポート", "公開リーダーボード"], a: 1,
+        why: "テスト対象の変更以外がすべて同じときにだけ、比較は公平になります。" }
+    ],
+    tryit: {
+      task: "スライスごとの合格率を複数回の実行で平均する <code>mean_rates(runs)</code>、許容幅を超えて下がったスライスを返す <code>gate(base, new, tol=0.05)</code>、そしていずれかのスライスが不合格なら終了コード 1 を書いてください。さらに、加重した全体の合格率を出力し、それが低下をどう隠すかを確かめます。",
+      hint: "スライスのキーごとに、実行全体で <code>r[k]</code> を平均します。<code>new[k] &lt; base[k] - tol</code> のときスライスは不合格です。全体の合格率はスライスの大きさで重み付けします。",
+      solution: [
+        "BASE = {\"billing\": 0.90, \"shipping\": 0.85,",
+        "        \"account\": 0.85}",
+        "RUNS = [  # pass rates from 3 seeded runs",
+        "    {\"billing\": .95, \"shipping\": .90,",
+        "     \"account\": .70},",
+        "    {\"billing\": .95, \"shipping\": .875,",
+        "     \"account\": .65},",
+        "    {\"billing\": .95, \"shipping\": .925,",
+        "     \"account\": .75},",
+        "]",
+        "SIZE = {\"billing\": 40, \"shipping\": 40,",
+        "        \"account\": 20}",
+        "",
+        "def mean_rates(runs):",
+        "    return {k: sum(r[k] for r in runs)",
+        "            / len(runs) for k in runs[0]}",
+        "",
+        "def gate(base, new, tol=0.05):",
+        "    return [k for k in base",
+        "            if new[k] < base[k] - tol]",
+        "",
+        "def overall(rates):",
+        "    n = sum(SIZE.values())",
+        "    return sum(rates[k] * SIZE[k]",
+        "               for k in SIZE) / n",
+        "",
+        "new = mean_rates(RUNS)",
+        "print(round(overall(BASE), 2),",
+        "      round(overall(new), 2))   # 0.87 0.88",
+        "fails = gate(BASE, new)",
+        "print(fails)              # ['account']",
+        "exit_code = 1 if fails else 0",
+        "print(\"exit\", exit_code)        # exit 1"
+      ].join('\n'),
+      lang: 'python'
+    }
+  }
+});

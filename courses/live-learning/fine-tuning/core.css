@@ -1,0 +1,110 @@
+/* Fine-Tuning track — Foundations (core.js). Every class and id is prefixed ftn-a-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+.ftn-a-note {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 8px;
+  font: 500 13px/1.4 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.ftn-a-note b { color: var(--text); }
+.ftn-a-lbl { font: 600 12px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.ftn-a-lbl b { color: var(--text); }
+.ftn-a-tagn {
+  flex: none; min-width: 26px; box-sizing: border-box; text-align: center; white-space: nowrap;
+  font: 700 11px/1 var(--mono); padding: 4px 6px; border-radius: 6px;
+  background: var(--c, var(--gray)); color: var(--badge-ink);
+}
+
+/* ---------- rows (needs, raw data) ---------- */
+.ftn-a-row {
+  display: flex; align-items: center; gap: 10px; box-sizing: border-box; padding: 0 10px; border-radius: 10px; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+  transition: opacity var(--t), border-color var(--t), background-color var(--t), box-shadow var(--t);
+}
+.ftn-a-rt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.ftn-a-rt span { font: 600 13px/1.2 var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ftn-a-rt small { font: 500 11.5px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.ftn-a-res {
+  flex: none; min-width: 76px; box-sizing: border-box; text-align: center; white-space: nowrap;
+  font: 700 12px/1 var(--mono); padding: 6px 8px; border-radius: 7px; color: var(--text);
+  background: var(--surface-2); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, var(--line-strong));
+}
+.ftn-a-row.gray .ftn-a-res { color: var(--muted); }
+
+/* ---------- decision tree ---------- */
+.ftn-a-q {
+  display: flex; flex-direction: column; justify-content: center; gap: 3px; box-sizing: border-box; padding: 0 12px;
+  border-radius: 10px; color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.ftn-a-q b { font: 700 13.5px/1.15 var(--sans); white-space: nowrap; }
+.ftn-a-q code { font: 500 11.5px/1.1 var(--mono); color: var(--muted); white-space: nowrap; }
+.ftn-a-out {
+  display: grid; place-items: center; box-sizing: border-box; border-radius: 999px;
+  font: 700 13px/1 var(--sans); white-space: nowrap; color: var(--text);
+  border: 2px solid var(--c, var(--gray));
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+}
+.ftn-a-yn { font: 700 11px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.wire.ftn-a-arr { stroke-width: 1.8; }
+
+/* ---------- cost bars ---------- */
+.ftn-a-cb { margin-top: 10px; }
+.ftn-a-cb span { display: block; font: 500 12px/1.3 var(--sans); color: var(--text); white-space: nowrap; }
+.ftn-a-cbr { display: flex; align-items: center; gap: 10px; margin-top: 5px; }
+.ftn-a-bar { position: relative; flex: 1; height: 14px; border-radius: 7px; background: var(--surface-2); }
+.ftn-a-bar i {
+  display: block; height: 100%; width: 0; border-radius: 7px; background: var(--c, var(--accent));
+  transition: width calc(.7s / var(--spd)) ease;
+}
+.ftn-a-cbr b { flex: none; min-width: 48px; text-align: right; font: 800 15px/1 var(--mono); color: var(--text); }
+
+/* ---------- training data ---------- */
+.ftn-a-drow { gap: 8px; }
+.ftn-a-tx { flex: 1; min-width: 0; font: 500 13px/1.2 var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ftn-a-lb { flex: none; font: 600 11.5px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.ftn-a-st {
+  flex: none; min-width: 64px; box-sizing: border-box; text-align: center; white-space: nowrap;
+  font: 700 11px/1 var(--mono); padding: 4px 6px; border-radius: 6px; color: var(--text);
+  background: var(--surface-2);
+}
+.ftn-a-st:empty { visibility: hidden; }
+.ftn-a-gone { opacity: .45; }
+.ftn-a-gone .ftn-a-tx { text-decoration: line-through; }
+.ftn-a-json {
+  margin: 0; font: 500 11px/1.45 var(--mono); color: var(--text); white-space: pre;
+}
+.ftn-a-json b { color: var(--c, var(--accent)); font-weight: 700; }
+
+/* ---------- SFT loop ---------- */
+.ftn-a-tok {
+  display: grid; place-items: center; box-sizing: border-box; border-radius: 9px;
+  font: 700 14px/1 var(--mono); color: var(--text); white-space: nowrap;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 13%, var(--card));
+}
+.ftn-a-mk {
+  display: grid; place-items: center; box-sizing: border-box; border-radius: 6px;
+  font: 700 12px/1 var(--mono); padding: 5px 0; color: var(--badge-ink); background: var(--c, var(--gray));
+}
+.ftn-a-col { display: flex; flex-direction: column; align-items: center; gap: 4px; transition: opacity var(--t); }
+.ftn-a-col.ftn-a-off { opacity: .35; }
+.ftn-a-vbar {
+  position: relative; width: 44px; height: 96px; border-radius: 6px 6px 0 0;
+  background: var(--surface-2); border-bottom: 2px solid var(--line-strong);
+}
+.ftn-a-vbar i {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 0; border-radius: 6px 6px 0 0;
+  background: var(--c, var(--accent)); transition: height calc(.7s / var(--spd)) ease;
+}
+.ftn-a-col b { font: 700 13px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.ftn-a-col small { font: 500 11.5px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.ftn-a-ep { display: flex; align-items: flex-end; gap: 14px; height: 62px; }
+.ftn-a-epc { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; transition: opacity var(--t); }
+.ftn-a-epc i { display: block; width: 34px; height: 0; border-radius: 4px 4px 0 0; background: var(--c, var(--accent)); transition: height calc(.6s / var(--spd)) ease; }
+.ftn-a-epc b { font: 700 12.5px/1 var(--mono); color: var(--text); }
+.ftn-a-epc small { font: 500 10.5px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.ftn-a-epc.ftn-a-off { opacity: .25; }

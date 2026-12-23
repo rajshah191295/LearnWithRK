@@ -1,0 +1,107 @@
+/* Voice AI track — real-world cases, builder B (realworld.js). Every class and id is prefixed vai-b-.
+ * Shared helpers (vai-b-hide, -note, -eq, -small, -li, -bar) live in advanced.css, which the page also loads;
+ * the few this file needs are repeated here so it stands alone. */
+
+.vai-b-hide { display: none !important; }
+.vai-b-right { text-align: right; }
+.vai-b-yes { color: var(--green) !important; }
+.vai-b-no { color: var(--red) !important; }
+.vai-b-hl { color: var(--green); }
+
+/* ---------- call centre ---------- */
+.vai-b-ir { display: flex; align-items: center; gap: 8px; height: 26px; font: 500 12.5px/1 var(--sans); color: var(--text); }
+.vai-b-ir > span:first-child { flex: none; width: 104px; white-space: nowrap; }
+.vai-b-ir > b { flex: none; width: 104px; text-align: right; font: 600 12px/1 var(--mono); white-space: nowrap; }
+.vai-b-dbar { position: relative; flex: 1; height: 12px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+.vai-b-dbar i { position: absolute; left: 0; top: 0; height: 100%; border-radius: 6px; background: color-mix(in srgb, var(--gray) 45%, transparent); }
+.vai-b-dbar i + i { width: 0; background: var(--green); transition: width calc(.8s / var(--spd)) ease; }
+.vai-b-tot { margin-top: 6px; padding: 6px 8px; border-radius: 7px; font: 500 12.5px/1.2 var(--sans); color: var(--text); background: color-mix(in srgb, var(--green) 12%, transparent); }
+.vai-b-tot b { color: var(--green); font-family: var(--mono); }
+.vai-b-flow { display: flex; align-items: center; justify-content: space-between; font: 600 12px/1 var(--mono); color: var(--muted); }
+.vai-b-flow > i { font-style: normal; }
+.vai-b-fc {
+  padding: 7px 9px; border-radius: 999px; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.vai-b-or { font: 500 11px/1 var(--sans); }
+.vai-b-digits { display: flex; align-items: center; gap: 6px; margin: 4px 0 6px; }
+.vai-b-digits span { font: 500 12px/1 var(--sans); color: var(--muted); width: 42px; }
+.vai-b-digits b {
+  display: grid; place-items: center; width: 34px; height: 34px; box-sizing: border-box; border-radius: 7px;
+  font: 700 17px/1 var(--mono); color: var(--c, var(--text));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+  transition: background-color var(--t), border-color var(--t), color var(--t);
+}
+.vai-b-eq { font: 500 12.5px/1.6 var(--mono); color: var(--text); white-space: nowrap; }
+.vai-b-eq b { color: var(--c, var(--accent)); }
+.vai-b-small { font: 500 12px/1.4 var(--sans); color: var(--muted); white-space: normal; margin-top: 4px; }
+.vai-b-small b { color: var(--text); }
+.vai-b-kv { display: flex; gap: 8px; margin-top: 4px; font: 500 12.5px/1.3 var(--sans); color: var(--text); }
+.vai-b-kv i { flex: none; width: 50px; font-style: normal; color: var(--muted); font-family: var(--mono); font-size: 11.5px; }
+.vai-b-li {
+  position: relative; padding-left: 14px; margin-top: 5px;
+  font: 500 12.5px/1.35 var(--sans); color: var(--text); white-space: normal;
+}
+.vai-b-li::before { content: ""; position: absolute; left: 2px; top: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--c, var(--accent)); }
+.vai-b-li b { color: var(--c, var(--text)); }
+.vai-b-cr { display: flex; align-items: center; gap: 10px; height: 30px; font: 500 12.5px/1 var(--sans); color: var(--text); }
+.vai-b-cr > span:first-child { flex: none; width: 170px; white-space: nowrap; }
+.vai-b-cr > b { flex: none; width: 70px; text-align: right; font: 700 13px/1 var(--mono); padding: 2px 3px; border-radius: 4px; }
+.vai-b-sbar { flex: 1; display: flex; height: 14px; border-radius: 7px; background: var(--surface-2); overflow: hidden; }
+.vai-b-sbar i { display: block; height: 100%; width: 0; background: var(--c); transition: width calc(.8s / var(--spd)) ease; }
+
+/* ---------- bilingual notes ---------- */
+.vai-b-bnh { display: flex; gap: 8px; padding: 0 10px; font: 600 10.5px/16px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.vai-b-bnh span:nth-child(1) { width: 50px; }
+.vai-b-bnh span:nth-child(2) { width: 72px; }
+.vai-b-bnh span:nth-child(3) { width: 286px; }
+.vai-b-bnr {
+  display: flex; align-items: center; gap: 8px; box-sizing: border-box; padding: 0 10px; border-radius: 8px; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 6%, var(--card));
+}
+.vai-b-who { flex: none; width: 50px; box-sizing: border-box; text-align: center; font: 700 11.5px/1 var(--mono); padding: 4px 0; border-radius: 6px; color: var(--badge-ink); background: var(--c); }
+.vai-b-lang {
+  flex: none; width: 72px; box-sizing: border-box; text-align: center; font: 700 11.5px/1 var(--mono); font-style: normal; padding: 4px 0; border-radius: 6px;
+  color: var(--c, var(--muted)); background: color-mix(in srgb, var(--c, var(--gray)) 14%, transparent);
+}
+.vai-b-o, .vai-b-t { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; font: 500 12.5px/1.2 var(--sans); white-space: nowrap; }
+.vai-b-o { flex: none; width: 286px; }
+.vai-b-t { flex: 1; color: var(--text); }
+.vai-b-o > span, .vai-b-t > span { overflow: hidden; text-overflow: ellipsis; }
+.vai-b-o small, .vai-b-t small { font: 500 10.5px/1.1 var(--sans); color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+.vai-b-act {
+  display: flex; align-items: center; gap: 8px; margin-top: 5px; padding: 5px 8px; border-radius: 7px; font: 500 12.5px/1.2 var(--sans); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, transparent);
+}
+.vai-b-act b { flex: none; width: 40px; font: 700 12px/1 var(--mono); }
+.vai-b-act span { flex: 1; }
+.vai-b-act em { flex: none; font: 700 12px/1 var(--mono); font-style: normal; color: var(--c, var(--text)); }
+
+/* ---------- measuring ---------- */
+.vai-b-w {
+  display: grid; place-items: center; box-sizing: border-box; border-radius: 7px;
+  font: 600 13px/1 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.vai-b-op { display: grid; place-items: center; font: 700 13px/1 var(--mono); color: var(--c, var(--muted)); }
+.vai-b-axl { display: flex; justify-content: space-between; font: 500 11px/1 var(--mono); color: var(--muted); border-bottom: 1px solid var(--line-strong); padding-bottom: 4px; }
+.vai-b-tgt { stroke: color-mix(in srgb, var(--red) 70%, transparent); stroke-width: 1.5; }
+.vai-b-tl2 { text-align: center; font: 600 10.5px/1 var(--mono); color: var(--red); }
+.vai-b-dot { box-sizing: border-box; border-radius: 50%; background: color-mix(in srgb, var(--c, var(--blue)) 75%, transparent); border: 1px solid var(--card); }
+.vai-b-pm { text-align: center; font: 700 11px/1 var(--mono); color: var(--c, var(--text)); white-space: nowrap; }
+.vai-b-vn { font: 700 13px/1 var(--mono); color: var(--c); }
+.vai-b-sct { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; row-gap: 5px; column-gap: 10px; align-items: center; }
+.vai-b-sct em { font: 600 10.5px/1 var(--mono); font-style: normal; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.vai-b-sct i { font: 500 12.5px/1.2 var(--sans); font-style: normal; color: var(--text); }
+.vai-b-sct b { font: 700 13px/1.2 var(--mono); padding: 2px 4px; border-radius: 4px; justify-self: start; }
+.vai-b-note {
+  box-sizing: border-box; padding: 7px 12px; border-radius: 9px;
+  font: 500 12.5px/1.4 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}

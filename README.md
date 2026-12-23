@@ -22,7 +22,7 @@ assets/
   data/lesson-dates.json      first-seen date of each lesson (generated, kept between runs)
   data/paths.json             the learning paths (edit by hand)
 courses/
-  live-learning/              animated lessons (42 tracks, 669 lessons)
+  live-learning/              animated lessons (59 tracks, 873 lessons)
   aws-ai-strategist/          AWS AIB-C01 exam prep
   japanese-jlpt/              JLPT N5–N1 study pages (not translated: only the header switches)
 scripts/

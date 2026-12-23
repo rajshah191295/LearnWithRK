@@ -1,0 +1,30 @@
+/* System Design track — real-world cases (realworld.js, builder B). Every class/id is prefixed sds-b-.
+ * Shared pieces (.sds-b-box, .sds-b-note, .sds-b-opt, .sds-b-link) live in advanced.css. */
+
+/* chat */
+.sds-b-pv { font: 600 12px/1.5 var(--mono); color: var(--text); white-space: nowrap; }
+.sds-b-pv b { color: var(--green); }
+.sds-b-pv s { color: var(--muted); }
+.sds-b-msg {
+  margin-top: 5px; padding: 5px 8px; border-radius: 7px;
+  font: 600 12.5px/1.2 var(--mono); color: var(--text); white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, transparent);
+}
+.sds-b-msg b { color: var(--c, var(--accent)); margin-right: 4px; }
+
+/* news feed */
+.sds-b-feed {
+  box-sizing: border-box; padding: 7px 10px; border-radius: 12px;
+  border: 1.5px dashed var(--line-strong);
+  background: color-mix(in srgb, var(--surface-2) 55%, var(--card));
+}
+.sds-b-fh { font: 600 12px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.sds-b-post {
+  display: flex; align-items: center; box-sizing: border-box; padding: 0 9px; border-radius: 7px;
+  font: 600 12px/1 var(--mono); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+}
+
+/* compact capacity cards */
+.sds-b-tight .field { padding: 4px 8px; margin-top: 3px; }

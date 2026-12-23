@@ -302,8 +302,31 @@ def write_sitemap(rels):
     return len(urls)
 
 
+# The JLPT course is copied in by sync.py (which replaces the folder), so its links to the
+# animated JLPT practice tracks in Live Learning are added here, at build time.
+JLPT_XLINK = {
+    "courses/japanese-jlpt/index.html": [("n3", "N3"), ("n1", "N1")],
+    "courses/japanese-jlpt/n3/index.html": [("n3", "N3")],
+    "courses/japanese-jlpt/n1/index.html": [("n1", "N1")],
+}
+
+
+def jlpt_xlink(src, rel):
+    links = JLPT_XLINK.get(rel)
+    if not links:
+        return src
+    p = "../" * (rel.count("/") - 1)
+    a = " ".join(f'<a href="{p}live-learning/jlpt-{k}/index.html">Animated practice for {lv} →</a>' for k, lv in links)
+    box = ('<!--rk:xlink--><aside class="rk-xlink"><b>Want quick practice?</b> Live Learning has short animated '
+           f'practice sets with original questions. {a}</aside><!--/rk:xlink-->\n')
+    m = re.search(r'<section class="(?:hero-home|level-hero)"[\s\S]*?</section>\s*', src)
+    return src[:m.end()] + box + src[m.end():] if m else src
+
+
 def inject(src, p, course, ja_dict, rel=""):
     src = SHELL_RE.sub("", src)
+    if course == "japanese-jlpt":
+        src = jlpt_xlink(src, rel)
     ja_attr = f' data-ja="{ja_dict}"' if ja_dict else ""
     page_attr = ' data-page="about"' if course == "site" and re.search(r'<body[^>]*data-page="about"', src) else ""
     head = (f'<!--rk:head--><script src="{p}assets/js/rk.js" data-root="{p}" data-course="{course}"{ja_attr}{page_attr}>'
@@ -362,13 +385,15 @@ def js_files(course_dir):
     return sorted(out)
 
 
-def node(*args):
-    r = subprocess.run(["node", os.path.join(SCRIPTS, "i18n-strings.mjs"), *args],
-                       capture_output=True, text=True, encoding="utf-8")
-    if r.returncode:
-        sys.exit(r.stderr)
-    if r.stdout.strip():
-        print(r.stdout.rstrip())
+def node(cmd, dict_path, *files):
+    # Windows caps a command line at ~32k characters, so pass the files in chunks.
+    for i in range(0, max(len(files), 1), 150):
+        r = subprocess.run(["node", os.path.join(SCRIPTS, "i18n-strings.mjs"), cmd, dict_path, *files[i:i + 150]],
+                           capture_output=True, text=True, encoding="utf-8")
+        if r.returncode:
+            sys.exit(r.stderr)
+        if r.stdout.strip():
+            print(r.stdout.rstrip())
 
 
 def build(extract):

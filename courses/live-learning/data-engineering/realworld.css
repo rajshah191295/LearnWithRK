@@ -1,0 +1,36 @@
+/* Data Engineering track — real-world lessons (realworld.js) by builder B. Every class is prefixed den-b-.
+ * Tables, bins and cards reuse the den-b-* rules in advanced.css; tone classes set --c. */
+
+/* backfill: one column per daily partition */
+.den-b-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 5px; box-sizing: border-box; }
+.den-b-cv { font: 700 13px/1 var(--mono); color: var(--c, var(--text)); white-space: nowrap; }
+.den-b-fill {
+  display: block; width: 64px; height: 0; border-radius: 7px 7px 0 0;
+  background: color-mix(in srgb, var(--c, var(--blue)) 75%, var(--card));
+  transition: height calc(.8s / var(--spd)) ease, background-color var(--t);
+}
+.den-b-base { background: var(--line-strong); border-radius: 2px; }
+.den-b-tick.den-b-dday { font-weight: 700; color: var(--text); font-size: 12.5px; }
+
+/* chips inside cards (backfill log, seen ids) */
+.den-b-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; min-height: 26px; }
+.den-b-lc {
+  display: inline-block; padding: 5px 9px; border-radius: 999px; white-space: nowrap;
+  font: 600 12px/1 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--green)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--green)) 14%, var(--card));
+}
+
+/* late & duplicate events: arrival chips */
+.stage .den-b-evc.den-b-dupc:not(.hidden) {
+  opacity: .55; text-decoration: line-through; color: var(--red);
+  border-color: color-mix(in srgb, var(--red) 60%, transparent); border-style: dashed;
+  background: color-mix(in srgb, var(--red) 8%, var(--card));
+}
+.stage .den-b-evc.den-b-hotc:not(.hidden) {
+  border-color: var(--amber); border-width: 2px;
+  background: color-mix(in srgb, var(--amber) 18%, var(--card));
+}
+.den-b-evc.den-b-latec b { color: var(--amber); }
+.den-b-g3 { display: grid; grid-template-columns: 1fr 1fr 1.2fr; column-gap: 8px; }
+.den-b-g3 .field b { white-space: nowrap; }

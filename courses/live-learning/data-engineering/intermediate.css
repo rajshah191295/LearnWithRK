@@ -1,0 +1,18 @@
+/* Data Engineering track — Intermediate (intermediate.js, builder A). Every class is prefixed den-a-.
+ * Shared pieces (den-a-node, den-a-row, den-a-note, den-a-kpi, den-a-ln, den-a-kv) live in core.css. */
+
+/* ---------- orchestration: run-order badges ---------- */
+.den-a-badge {
+  display: grid; place-items: center; box-sizing: border-box; border-radius: 50%; z-index: 2;
+  font: 700 12px/1 var(--mono); color: var(--badge-ink); background: var(--c, var(--purple));
+  box-shadow: 0 0 0 3px var(--card);
+}
+
+/* ---------- star schema: table cards ---------- */
+.den-a-mh { white-space: pre; color: var(--muted); font-size: 11px; border-bottom: 1px solid var(--line); margin-bottom: 2px; }
+.den-a-ln i { font-style: normal; color: var(--muted); }
+.den-a-ln b { color: var(--c, var(--text)); }
+.den-a-ln.den-a-new {
+  border-radius: 4px; color: var(--text); padding-left: 6px; margin-left: -6px;
+  background: color-mix(in srgb, var(--green) 16%, transparent); box-shadow: inset 3px 0 0 var(--green);
+}

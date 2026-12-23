@@ -7,14 +7,24 @@
   var totals = get('ll-total', {});
   var keyOf = function (a) { return (a.getAttribute('href') || '').split('/')[0]; };
 
+  /* "New" only while it is new: after data-new-until the pill becomes a plain count */
+  var today = new Date().toISOString().slice(0, 10);
+  Array.prototype.forEach.call(document.querySelectorAll('.pill[data-new-until]'), function (p) {
+    if (today <= p.getAttribute('data-new-until')) return;
+    p.className = 'pill ok';
+    var dot = p.querySelector('i');
+    if (dot) dot.parentNode.removeChild(dot);
+    p.innerHTML = p.innerHTML.replace(/^\s*(New|新着)\s*·\s*/, '');
+  });
+
   /* stats + per-card progress */
   var lessons = 0, done = 0;
   cards.forEach(function (c) {
     var key = keyOf(c);
     var pill = c.querySelector('.tc-top .pill');
-    var m = pill && pill.textContent.match(/(\d+) のライブデモ/);
-    var total = totals[key] || (m ? +m[1] : 0);
-    if (m && totals[key]) pill.innerHTML = pill.innerHTML.replace(/\d+ のライブデモ/, totals[key] + ' live demos');
+    var n = pill ? +pill.getAttribute('data-n') || 0 : 0;   /* data-n: works on the Japanese page too */
+    var total = totals[key] || n;
+    if (pill && n && totals[key] && totals[key] !== n) pill.innerHTML = pill.innerHTML.replace(String(n), String(totals[key]));
     lessons += total;
     var w = (watched[key] || []).length;
     done += w;

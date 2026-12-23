@@ -232,7 +232,7 @@
       '</span><span id="' + P('t-f' + k) + '">·</span><span id="' + P('t-c' + k) + '">·</span></div>';
   };
   S.push({
-    level: 'mid', id: 'alert-thresholds', title: 'アラートのしきい値と適合率/再現率', pillar: '評価順序', file: 'thresholds.py',
+    level: 'mid', id: 'alert-thresholds', title: 'アラートのしきい値と適合率/再現率', pillar: '評価', file: 'thresholds.py',
     tag: '検知器は<b>スコア</b>を出し、<b>しきい値</b>がそれをアラートに変えます。しきい値は、見逃すインシデントと誤報とのトレードオフを決めます。',
     code: [
       'import numpy as np',

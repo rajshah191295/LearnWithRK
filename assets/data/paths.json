@@ -9,27 +9,65 @@
    "d": "From how models learn to shipping LLM apps, RAG and agents that hold up in production.",
    "dj": "モデルが学ぶしくみから、本番で通用する LLM アプリ・RAG・エージェントの構築まで。",
    "steps": [
-    { "track": "ai", "lessons": ["gradient-descent", "linear-regression", "decision-tree", "neural-network", "backpropagation", "attention"],
-      "why": "The core ideas every model is built on: a loss, a gradient and a step downhill.",
-      "wj": "どのモデルにも共通する土台、つまり損失・勾配・坂を下る 1 歩を押さえます。" },
-    { "track": "neural", "lessons": ["artificial-neuron", "activation-functions", "forward-pass", "loss-function", "backprop-chain-rule", "training-loop"],
-      "why": "Open up a neural network and watch training happen step by step.",
-      "wj": "ニューラルネットワークの中を開き、学習が進む様子を 1 ステップずつ見ます。" },
-    { "track": "llm",
-      "why": "Tokens, attention, next-token prediction and the tricks that make LLMs fast and cheap.",
-      "wj": "トークン、アテンション、次トークン予測、そして LLM を速く安くする工夫を学びます。" },
-    { "track": "rag",
-      "why": "Ground answers in your own documents instead of the model's memory.",
-      "wj": "モデルの記憶ではなく、自分たちの文書に基づいて答えさせます。" },
-    { "track": "agents",
-      "why": "Let the model call tools and plan — then keep it safe, measured and affordable.",
-      "wj": "モデルにツールを使わせ計画させつつ、安全性・評価・コストを管理します。" },
-    { "track": "coding-ai", "lessons": ["how-coding-ai-works", "verify-ai-code", "tests-first", "coding-agent-loop", "ai-code-review", "secure-ai-code"],
-      "why": "Use AI to write code without giving up quality or security.",
-      "wj": "品質とセキュリティを落とさずに、AI を使ってコードを書きます。" },
-    { "track": "mlops",
-      "why": "Track, serve and monitor models so they keep working after launch.",
-      "wj": "リリース後も動き続けるよう、モデルを記録・提供・監視します。" }
+    {
+     "track": "ai",
+     "lessons": [
+      "gradient-descent",
+      "linear-regression",
+      "decision-tree",
+      "neural-network",
+      "backpropagation",
+      "attention"
+     ],
+     "why": "The core ideas every model is built on: a loss, a gradient and a step downhill.",
+     "wj": "どのモデルにも共通する土台、つまり損失・勾配・坂を下る 1 歩を押さえます。"
+    },
+    {
+     "track": "neural",
+     "lessons": [
+      "artificial-neuron",
+      "activation-functions",
+      "forward-pass",
+      "loss-function",
+      "backprop-chain-rule",
+      "training-loop"
+     ],
+     "why": "Open up a neural network and watch training happen step by step.",
+     "wj": "ニューラルネットワークの中を開き、学習が進む様子を 1 ステップずつ見ます。"
+    },
+    {
+     "track": "llm",
+     "why": "Tokens, attention, next-token prediction and the tricks that make LLMs fast and cheap.",
+     "wj": "トークン、アテンション、次トークン予測、そして LLM を速く安くする工夫を学びます。"
+    },
+    {
+     "track": "rag",
+     "why": "Ground answers in your own documents instead of the model's memory.",
+     "wj": "モデルの記憶ではなく、自分たちの文書に基づいて答えさせます。"
+    },
+    {
+     "track": "agents",
+     "why": "Let the model call tools and plan — then keep it safe, measured and affordable.",
+     "wj": "モデルにツールを使わせ計画させつつ、安全性・評価・コストを管理します。"
+    },
+    {
+     "track": "coding-ai",
+     "lessons": [
+      "how-coding-ai-works",
+      "verify-ai-code",
+      "tests-first",
+      "coding-agent-loop",
+      "ai-code-review",
+      "secure-ai-code"
+     ],
+     "why": "Use AI to write code without giving up quality or security.",
+     "wj": "品質とセキュリティを落とさずに、AI を使ってコードを書きます。"
+    },
+    {
+     "track": "mlops",
+     "why": "Track, serve and monitor models so they keep working after launch.",
+     "wj": "リリース後も動き続けるよう、モデルを記録・提供・監視します。"
+    }
    ]
   },
   {
@@ -40,24 +78,62 @@
    "d": "Statistics first, then the full workflow from messy data to a model you can explain.",
    "dj": "まず統計、次に散らかったデータから説明できるモデルまでの一連の流れを学びます。",
    "steps": [
-    { "track": "stats",
-      "why": "Distributions, tests and intervals: the language for saying how sure you are.",
-      "wj": "分布・検定・区間。どれだけ確かなのかを語るための言葉です。" },
-    { "track": "sql", "lessons": ["select-where", "inner-join", "left-join", "group-by", "window-functions"],
-      "why": "Most data lives in databases: get it out yourself.",
-      "wj": "データの多くはデータベースにあります。自分で取り出せるようにします。" },
-    { "track": "datasci",
-      "why": "Clean, explore, engineer features and evaluate honestly with cross-validation.",
-      "wj": "クリーニング、探索、特徴量づくり、交差検証による正直な評価を行います。" },
-    { "track": "ai", "lessons": ["linear-regression", "logistic-regression", "decision-tree", "gradient-boosting", "regularization", "ai-leakage-debug", "ai-choose-model"],
-      "why": "The models you will actually use on tables, and how to pick between them.",
-      "wj": "表データで実際に使うモデルと、その選び方です。" },
-    { "track": "anomaly",
-      "why": "Find the odd one out: fraud, faults and outliers.",
-      "wj": "不正・故障・外れ値など、「いつもと違うもの」を見つけます。" },
-    { "track": "mlops", "lessons": ["ml-lifecycle", "experiment-tracking", "drift-monitoring"],
-      "why": "Keep experiments reproducible and notice when the world changes under your model.",
-      "wj": "実験を再現可能に保ち、モデルの前提が崩れたことに気づけるようにします。" }
+    {
+     "track": "stats",
+     "why": "Distributions, tests and intervals: the language for saying how sure you are.",
+     "wj": "分布・検定・区間。どれだけ確かなのかを語るための言葉です。"
+    },
+    {
+     "track": "sql",
+     "lessons": [
+      "select-where",
+      "inner-join",
+      "left-join",
+      "group-by",
+      "window-functions"
+     ],
+     "why": "Most data lives in databases: get it out yourself.",
+     "wj": "データの多くはデータベースにあります。自分で取り出せるようにします。"
+    },
+    {
+     "track": "datasci",
+     "why": "Clean, explore, engineer features and evaluate honestly with cross-validation.",
+     "wj": "クリーニング、探索、特徴量づくり、交差検証による正直な評価を行います。"
+    },
+    {
+     "track": "ai",
+     "lessons": [
+      "linear-regression",
+      "logistic-regression",
+      "decision-tree",
+      "gradient-boosting",
+      "regularization",
+      "ai-leakage-debug",
+      "ai-choose-model"
+     ],
+     "why": "The models you will actually use on tables, and how to pick between them.",
+     "wj": "表データで実際に使うモデルと、その選び方です。"
+    },
+    {
+     "track": "anomaly",
+     "why": "Find the odd one out: fraud, faults and outliers.",
+     "wj": "不正・故障・外れ値など、「いつもと違うもの」を見つけます。"
+    },
+    {
+     "track": "mlops",
+     "lessons": [
+      "ml-lifecycle",
+      "experiment-tracking",
+      "drift-monitoring"
+     ],
+     "why": "Keep experiments reproducible and notice when the world changes under your model.",
+     "wj": "実験を再現可能に保ち、モデルの前提が崩れたことに気づけるようにします。"
+    },
+    {
+     "track": "data-engineering",
+     "why": "Build the pipelines that feed your analysis: batch and streaming loads, star schemas and data quality.",
+     "wj": "分析を支えるパイプラインを作ります。バッチとストリーミング、スタースキーマ、データ品質。"
+    }
    ]
   },
   {
@@ -68,24 +144,41 @@
    "d": "How software travels, runs, ships and stays up — safely.",
    "dj": "ソフトウェアがどう通信し、動き、リリースされ、安全に動き続けるのか。",
    "steps": [
-    { "track": "networking",
-      "why": "Every cloud problem is eventually a network problem: DNS, TCP, HTTP and routing.",
-      "wj": "クラウドの問題は最後はネットワークの問題です。DNS・TCP・HTTP・ルーティングを学びます。" },
-    { "track": "git",
-      "why": "Branches, merges and history: the base of every delivery pipeline.",
-      "wj": "ブランチ・マージ・履歴。すべてのデリバリーパイプラインの土台です。" },
-    { "track": "cloud",
-      "why": "Regions, load balancers, serverless, storage and the bill that comes with them.",
-      "wj": "リージョン、ロードバランサー、サーバーレス、ストレージ、そしてその請求書。" },
-    { "track": "devops",
-      "why": "CI/CD, containers, Kubernetes and infrastructure as code.",
-      "wj": "CI/CD、コンテナ、Kubernetes、Infrastructure as Code を学びます。" },
-    { "track": "security",
-      "why": "Encryption, identity and the common attacks you must design against.",
-      "wj": "暗号化、認証・認可、そして設計段階で防ぐべき代表的な攻撃。" },
-    { "track": "mlops", "lessons": ["model-serving", "canary-deployment", "drift-monitoring"],
-      "why": "Running ML in production is DevOps with one more moving part.",
-      "wj": "本番での ML 運用は、動く部品が 1 つ増えた DevOps です。" }
+    {
+     "track": "networking",
+     "why": "Every cloud problem is eventually a network problem: DNS, TCP, HTTP and routing.",
+     "wj": "クラウドの問題は最後はネットワークの問題です。DNS・TCP・HTTP・ルーティングを学びます。"
+    },
+    {
+     "track": "git",
+     "why": "Branches, merges and history: the base of every delivery pipeline.",
+     "wj": "ブランチ・マージ・履歴。すべてのデリバリーパイプラインの土台です。"
+    },
+    {
+     "track": "cloud",
+     "why": "Regions, load balancers, serverless, storage and the bill that comes with them.",
+     "wj": "リージョン、ロードバランサー、サーバーレス、ストレージ、そしてその請求書。"
+    },
+    {
+     "track": "devops",
+     "why": "CI/CD, containers, Kubernetes and infrastructure as code.",
+     "wj": "CI/CD、コンテナ、Kubernetes、Infrastructure as Code を学びます。"
+    },
+    {
+     "track": "security",
+     "why": "Encryption, identity and the common attacks you must design against.",
+     "wj": "暗号化、認証・認可、そして設計段階で防ぐべき代表的な攻撃。"
+    },
+    {
+     "track": "mlops",
+     "lessons": [
+      "model-serving",
+      "canary-deployment",
+      "drift-monitoring"
+     ],
+     "why": "Running ML in production is DevOps with one more moving part.",
+     "wj": "本番での ML 運用は、動く部品が 1 つ増えた DevOps です。"
+    }
    ]
   },
   {
@@ -96,27 +189,49 @@
    "d": "Solid fundamentals: data structures, algorithms, clean object design and the tools of the trade.",
    "dj": "データ構造、アルゴリズム、きれいなオブジェクト設計、そして日々の道具という確かな基礎。",
    "steps": [
-    { "track": "ds",
-      "why": "Pick the right container and most code gets simpler and faster.",
-      "wj": "適切なデータ構造を選べば、たいていのコードはシンプルで速くなります。" },
-    { "track": "algorithms",
-      "why": "Searching, sorting, graphs and the interview classics, with Big-O intuition.",
-      "wj": "探索・ソート・グラフ・面接の定番問題を、Big-O の感覚とともに。" },
-    { "track": "oops",
-      "why": "Classes, interfaces and composition: code that is easy to change.",
-      "wj": "クラス、インターフェース、コンポジション。変更しやすいコードを書くために。" },
-    { "track": "patterns",
-      "why": "Named solutions to problems you will meet again and again.",
-      "wj": "何度も出会う問題への、名前の付いた解決策です。" },
-    { "track": "sql",
-      "why": "Joins, indexes and transactions — the database is part of your code.",
-      "wj": "結合・インデックス・トランザクション。データベースもコードの一部です。" },
-    { "track": "git",
-      "why": "Work safely with others and undo mistakes with confidence.",
-      "wj": "他の人と安全に作業し、ミスも自信を持って取り消せるようにします。" },
-    { "track": "methodologies", "lessons": ["what-is-sdlc", "agile-manifesto", "scrum", "kanban", "devops-cd", "choosing-method"],
-      "why": "How teams plan and deliver the code you write.",
-      "wj": "あなたが書くコードを、チームがどう計画し届けるのか。" }
+    {
+     "track": "ds",
+     "why": "Pick the right container and most code gets simpler and faster.",
+     "wj": "適切なデータ構造を選べば、たいていのコードはシンプルで速くなります。"
+    },
+    {
+     "track": "algorithms",
+     "why": "Searching, sorting, graphs and the interview classics, with Big-O intuition.",
+     "wj": "探索・ソート・グラフ・面接の定番問題を、Big-O の感覚とともに。"
+    },
+    {
+     "track": "oops",
+     "why": "Classes, interfaces and composition: code that is easy to change.",
+     "wj": "クラス、インターフェース、コンポジション。変更しやすいコードを書くために。"
+    },
+    {
+     "track": "patterns",
+     "why": "Named solutions to problems you will meet again and again.",
+     "wj": "何度も出会う問題への、名前の付いた解決策です。"
+    },
+    {
+     "track": "sql",
+     "why": "Joins, indexes and transactions — the database is part of your code.",
+     "wj": "結合・インデックス・トランザクション。データベースもコードの一部です。"
+    },
+    {
+     "track": "git",
+     "why": "Work safely with others and undo mistakes with confidence.",
+     "wj": "他の人と安全に作業し、ミスも自信を持って取り消せるようにします。"
+    },
+    {
+     "track": "methodologies",
+     "lessons": [
+      "what-is-sdlc",
+      "agile-manifesto",
+      "scrum",
+      "kanban",
+      "devops-cd",
+      "choosing-method"
+     ],
+     "why": "How teams plan and deliver the code you write.",
+     "wj": "あなたが書くコードを、チームがどう計画し届けるのか。"
+    }
    ]
   },
   {
@@ -127,27 +242,58 @@
    "d": "From strong individual contributor to someone a team wants to follow.",
    "dj": "優れた個人の担い手から、チームがついていきたいと思うリーダーへ。",
    "steps": [
-    { "track": "communication",
-      "why": "Clear messages, real listening and persuasion are the job now.",
-      "wj": "明確な伝え方、本当の傾聴、説得。これがこれからの仕事の中心です。" },
-    { "track": "teams",
-      "why": "How teams form, why psychological safety matters and who decides what.",
-      "wj": "チームがどう形成されるか、心理的安全性がなぜ大切か、誰が何を決めるか。" },
-    { "track": "leadership",
-      "why": "Vision, OKRs, delegation and leading change.",
-      "wj": "ビジョン、OKR、権限委譲、そして変革のリード。" },
-    { "track": "coaching",
-      "why": "Grow people with questions instead of answers.",
-      "wj": "答えではなく問いで、人を育てます。" },
-    { "track": "decision-making",
-      "why": "Make good calls under uncertainty and avoid common thinking traps.",
-      "wj": "不確実な中でよい判断を下し、よくある思考の罠を避けます。" },
-    { "track": "emotional-intelligence",
-      "why": "Notice and manage emotions — yours and your team's.",
-      "wj": "自分とチームの感情に気づき、うまく扱います。" },
-    { "track": "methodologies", "lessons": ["scrum", "kanban", "stories-estimation", "hybrid", "choosing-method"],
-      "why": "Run delivery with a method that fits the work.",
-      "wj": "仕事に合った方法でデリバリーを進めます。" }
+    {
+     "track": "communication",
+     "why": "Clear messages, real listening and persuasion are the job now.",
+     "wj": "明確な伝え方、本当の傾聴、説得。これがこれからの仕事の中心です。"
+    },
+    {
+     "track": "teams",
+     "why": "How teams form, why psychological safety matters and who decides what.",
+     "wj": "チームがどう形成されるか、心理的安全性がなぜ大切か、誰が何を決めるか。"
+    },
+    {
+     "track": "people",
+     "why": "One-to-ones, feedback, hiring and growing each person on the team.",
+     "wj": "1on1、フィードバック、採用、そしてメンバー一人ひとりの成長。"
+    },
+    {
+     "track": "leadership",
+     "why": "Vision, OKRs, delegation and leading change.",
+     "wj": "ビジョン、OKR、権限委譲、そして変革のリード。"
+    },
+    {
+     "track": "coaching",
+     "why": "Grow people with questions instead of answers.",
+     "wj": "答えではなく問いで、人を育てます。"
+    },
+    {
+     "track": "decision-making",
+     "why": "Make good calls under uncertainty and avoid common thinking traps.",
+     "wj": "不確実な中でよい判断を下し、よくある思考の罠を避けます。"
+    },
+    {
+     "track": "emotional-intelligence",
+     "why": "Notice and manage emotions — yours and your team's.",
+     "wj": "自分とチームの感情に気づき、うまく扱います。"
+    },
+    {
+     "track": "methodologies",
+     "lessons": [
+      "scrum",
+      "kanban",
+      "stories-estimation",
+      "hybrid",
+      "choosing-method"
+     ],
+     "why": "Run delivery with a method that fits the work.",
+     "wj": "仕事に合った方法でデリバリーを進めます。"
+    },
+    {
+     "track": "negotiation",
+     "why": "Agree on scope, budget and deadlines without damaging the relationship.",
+     "wj": "関係を損なわずに、範囲・予算・期限について合意します。"
+    }
    ]
   },
   {
@@ -158,24 +304,326 @@
    "d": "Culture, business manners, how Japanese IT projects run — and the language itself.",
    "dj": "文化、ビジネスマナー、日本の IT プロジェクトの進め方、そして日本語そのもの。",
    "steps": [
-    { "track": "japanese-culture", "lessons": ["bowing-greetings", "uchi-soto", "honne-tatemae", "reading-the-air", "keigo-in-practice"],
-      "why": "The everyday customs and unspoken rules behind Japanese behaviour.",
-      "wj": "日本人のふるまいの背景にある、日々の習慣と暗黙のルール。" },
-    { "track": "japanese-culture", "lessons": ["meishi-meetings", "horenso-nemawashi", "email-phone", "working-with-japanese-teams"],
-      "why": "Business cards, meetings, hō-ren-sō and nemawashi in real work.",
-      "wj": "名刺、会議、報連相、根回しを実際の仕事の中で。" },
-    { "track": "cross-cultural",
-      "why": "High- and low-context styles, feedback and trust across cultures.",
-      "wj": "ハイコンテクスト／ローコンテクスト、フィードバック、信頼の築き方の文化差。" },
-    { "track": "methodologies", "lessons": ["waterfall", "v-model", "japanese-si", "contracts-agile", "waterfall-to-agile"],
-      "why": "How Japanese SI projects are contracted, documented and delivered.",
-      "wj": "日本の SI プロジェクトがどう契約され、文書化され、納品されるのか。" },
-    { "url": "courses/japanese-jlpt/n5/index.html", "t": "Japanese JLPT N5", "tj": "日本語 JLPT N5",
-      "why": "Start the language: kana, first kanji, basic grammar and vocabulary.",
-      "wj": "言葉を始めましょう。かな、最初の漢字、基本の文法と語彙。" },
-    { "url": "courses/japanese-jlpt/n4/index.html", "t": "Japanese JLPT N4", "tj": "日本語 JLPT N4",
-      "why": "Everyday conversation and reading for life and work in Japan.",
-      "wj": "日本での生活と仕事に必要な、日常会話と読解。" }
+    {
+     "track": "japanese-culture",
+     "lessons": [
+      "bowing-greetings",
+      "uchi-soto",
+      "honne-tatemae",
+      "reading-the-air",
+      "keigo-in-practice"
+     ],
+     "why": "The everyday customs and unspoken rules behind Japanese behaviour.",
+     "wj": "日本人のふるまいの背景にある、日々の習慣と暗黙のルール。"
+    },
+    {
+     "track": "japanese-culture",
+     "lessons": [
+      "meishi-meetings",
+      "horenso-nemawashi",
+      "email-phone",
+      "working-with-japanese-teams"
+     ],
+     "why": "Business cards, meetings, hō-ren-sō and nemawashi in real work.",
+     "wj": "名刺、会議、報連相、根回しを実際の仕事の中で。"
+    },
+    {
+     "track": "cross-cultural",
+     "why": "High- and low-context styles, feedback and trust across cultures.",
+     "wj": "ハイコンテクスト／ローコンテクスト、フィードバック、信頼の築き方の文化差。"
+    },
+    {
+     "track": "methodologies",
+     "lessons": [
+      "waterfall",
+      "v-model",
+      "japanese-si",
+      "contracts-agile",
+      "waterfall-to-agile"
+     ],
+     "why": "How Japanese SI projects are contracted, documented and delivered.",
+     "wj": "日本の SI プロジェクトがどう契約され、文書化され、納品されるのか。"
+    },
+    {
+     "track": "business-japanese",
+     "why": "Keigo, phone calls, business email, requests and apologies at work.",
+     "wj": "職場で使う敬語、電話、ビジネスメール、依頼とおわび。"
+    },
+    {
+     "track": "japanese-it",
+     "why": "The Japanese of IT projects: specs, status updates, reviews, bug and incident reports.",
+     "wj": "IT プロジェクトの日本語。仕様書、進捗報告、レビュー、バグ・障害報告。"
+    },
+    {
+     "url": "courses/japanese-jlpt/n5/index.html",
+     "t": "Japanese JLPT N5",
+     "tj": "日本語 JLPT N5",
+     "why": "Start the language: kana, first kanji, basic grammar and vocabulary.",
+     "wj": "言葉を始めましょう。かな、最初の漢字、基本の文法と語彙。"
+    },
+    {
+     "url": "courses/japanese-jlpt/n4/index.html",
+     "t": "Japanese JLPT N4",
+     "tj": "日本語 JLPT N4",
+     "why": "Everyday conversation and reading for life and work in Japan.",
+     "wj": "日本での生活と仕事に必要な、日常会話と読解。"
+    },
+    {
+     "track": "jlpt-n3",
+     "why": "Animated N3 practice with original questions once N4 is done.",
+     "wj": "N4 を終えたら、オリジナル問題によるアニメーション形式の N3 演習へ。"
+    },
+    {
+     "track": "jlpt-n1",
+     "why": "Later, when you aim for the top level: animated N1 practice with original questions.",
+     "wj": "最上級をめざすときに。オリジナル問題によるアニメーション形式の N1 演習。"
+    }
+   ]
+  },
+  {
+   "id": "ai-specialist",
+   "icon": "◎",
+   "t": "AI specialist: vision, voice & media",
+   "tj": "AI スペシャリスト：画像・音声・メディア",
+   "d": "Go deeper than chat: models that see, listen, speak, generate media and act in the physical world.",
+   "dj": "チャットの先へ。見る・聞く・話す・メディアを生成する・現実世界で動くモデルを学びます。",
+   "steps": [
+    {
+     "track": "neural",
+     "why": "The building blocks every specialised model shares.",
+     "wj": "あらゆる専門モデルに共通する土台です。"
+    },
+    {
+     "track": "cv",
+     "why": "How machines find, classify and segment what is in an image.",
+     "wj": "画像の中にあるものを見つけ、分類し、切り分けるしくみ。"
+    },
+    {
+     "track": "nlp",
+     "why": "Text as data: tokens, embeddings, tagging and classic language tasks.",
+     "wj": "データとしてのテキスト。トークン、埋め込み、タグ付け、古典的な言語タスク。"
+    },
+    {
+     "track": "multimodal-ai",
+     "why": "Models that read images, text and audio together — and where they go wrong.",
+     "wj": "画像・テキスト・音声をまとめて扱うモデルと、その失敗のしかた。"
+    },
+    {
+     "track": "voice-ai",
+     "why": "Speech to text, text to speech and real-time voice agents.",
+     "wj": "音声認識、音声合成、リアルタイムの音声エージェント。"
+    },
+    {
+     "track": "generative-media",
+     "why": "Diffusion, guidance, editing — plus provenance, rights and consent.",
+     "wj": "拡散モデル、ガイダンス、編集。そして来歴、権利、同意。"
+    },
+    {
+     "track": "fine-tuning",
+     "why": "When to adapt a model to your task, and how to do it cheaply with LoRA.",
+     "wj": "モデルをタスクに合わせるべきときと、LoRA で安く行う方法。"
+    },
+    {
+     "track": "rl",
+     "why": "Learning by trial and reward — the idea behind game agents and RLHF.",
+     "wj": "試行と報酬で学ぶしくみ。ゲームエージェントや RLHF の基礎です。"
+    },
+    {
+     "track": "physical-ai",
+     "why": "Robots and sensors: perception, control and safety in the real world.",
+     "wj": "ロボットとセンサー。現実世界での知覚、制御、安全。"
+    },
+    {
+     "track": "emotional-ai",
+     "why": "Reading emotion from text, voice and faces — and its limits and ethics.",
+     "wj": "テキスト・声・表情から感情を読み取る技術と、その限界と倫理。"
+    },
+    {
+     "track": "applied-ai",
+     "why": "Put it together: choose the right tool and ship a useful AI feature.",
+     "wj": "まとめとして、適切な手段を選び、役に立つ AI 機能を届けます。"
+    }
+   ]
+  },
+  {
+   "id": "ai-product-governance",
+   "icon": "◇",
+   "t": "AI product & governance",
+   "tj": "AI プロダクトとガバナンス",
+   "d": "Decide what to build with AI, prove it works, keep it safe and meet the rules — no deep coding needed.",
+   "dj": "AI で何を作るかを決め、効果を確かめ、安全に保ち、ルールを守ります。高度なコーディングは不要です。",
+   "steps": [
+    {
+     "track": "ai",
+     "lessons": [
+      "gradient-descent",
+      "linear-regression",
+      "decision-tree",
+      "neural-network"
+     ],
+     "why": "What models can and cannot do, at the level a product owner needs.",
+     "wj": "モデルにできること・できないことを、プロダクト担当者に必要なレベルで。"
+    },
+    {
+     "track": "product-management",
+     "why": "Discovery, prioritising, roadmaps, PRDs and product metrics.",
+     "wj": "ディスカバリー、優先順位づけ、ロードマップ、PRD、プロダクト指標。"
+    },
+    {
+     "track": "ai-product",
+     "why": "Is AI the right tool? Design for uncertain output, measure it, price it and launch in stages.",
+     "wj": "AI は適切な手段か。不確かな出力に合わせた設計、測定、価格設定、段階的なローンチ。"
+    },
+    {
+     "track": "ai-evaluation",
+     "why": "Golden sets, LLM judges and red-teaming: prove quality before and after launch.",
+     "wj": "ゴールデンセット、LLM ジャッジ、レッドチーミング。ローンチ前後の品質を確かめます。"
+    },
+    {
+     "track": "ai-safety",
+     "why": "Kinds of harm, guardrails, human oversight and safety cases.",
+     "wj": "害の種類、ガードレール、人による監督、セーフティケース。"
+    },
+    {
+     "track": "ai-governance",
+     "why": "Risk tiers, AI inventories, impact assessments and how regulation works.",
+     "wj": "リスク区分、AI インベントリ、影響評価、そして規制のしくみ。"
+    },
+    {
+     "track": "decision-making",
+     "why": "Weigh evidence and trade-offs when the answer is not obvious.",
+     "wj": "答えが明らかでないときに、根拠とトレードオフを比べます。"
+    }
+   ]
+  },
+  {
+   "id": "solution-architect",
+   "icon": "▣",
+   "t": "Solution architect",
+   "tj": "ソリューションアーキテクト",
+   "d": "Design systems that scale, stay secure and cost what they should — from the network up to the bill.",
+   "dj": "ネットワークから請求書まで。スケールし、安全で、適正なコストのシステムを設計します。",
+   "steps": [
+    {
+     "track": "networking",
+     "why": "How requests travel: IP, DNS, TCP, HTTP and load balancers.",
+     "wj": "リクエストの流れ。IP、DNS、TCP、HTTP、ロードバランサー。"
+    },
+    {
+     "track": "sql",
+     "why": "Model data and query it well; know what a database guarantees.",
+     "wj": "データをモデル化し、上手に問い合わせ、データベースが保証することを知ります。"
+    },
+    {
+     "track": "cloud",
+     "why": "Compute, storage, networks and identity on a public cloud.",
+     "wj": "パブリッククラウドのコンピューティング、ストレージ、ネットワーク、ID。"
+    },
+    {
+     "track": "system-design",
+     "why": "Caching, queues, sharding, consistency and classic case studies.",
+     "wj": "キャッシュ、キュー、シャーディング、一貫性、そして定番のケーススタディ。"
+    },
+    {
+     "track": "data-engineering",
+     "why": "Pipelines, file formats, streaming and change data capture.",
+     "wj": "パイプライン、ファイル形式、ストリーミング、変更データキャプチャ。"
+    },
+    {
+     "track": "security",
+     "why": "Threats, defences and secure design from the start.",
+     "wj": "脅威と防御、そして最初から安全な設計。"
+    },
+    {
+     "track": "devops",
+     "why": "CI/CD, containers, infrastructure as code and observability.",
+     "wj": "CI/CD、コンテナ、Infrastructure as Code、オブザーバビリティ。"
+    },
+    {
+     "track": "finops",
+     "why": "Read the bill, allocate it and cut waste without hurting the product.",
+     "wj": "請求書を読み、配分し、プロダクトを損なわずに無駄を減らします。"
+    }
+   ]
+  },
+  {
+   "id": "delivery-lead",
+   "icon": "▤",
+   "t": "Project & product delivery",
+   "tj": "プロジェクトとプロダクトのデリバリー",
+   "d": "Plan the work, build the right thing and keep people aligned from kickoff to launch.",
+   "dj": "キックオフからローンチまで、作業を計画し、正しいものを作り、関係者の足並みをそろえます。",
+   "steps": [
+    {
+     "track": "methodologies",
+     "why": "Waterfall, agile and the hybrids most teams really use.",
+     "wj": "ウォーターフォール、アジャイル、そして多くのチームが実際に使う混合型。"
+    },
+    {
+     "track": "project-management",
+     "why": "WBS, estimates, the critical path, risks and earned value.",
+     "wj": "WBS、見積もり、クリティカルパス、リスク、アーンドバリュー。"
+    },
+    {
+     "track": "product-management",
+     "why": "Discovery, prioritising, roadmaps and product metrics.",
+     "wj": "ディスカバリー、優先順位づけ、ロードマップ、プロダクト指標。"
+    },
+    {
+     "track": "communication",
+     "why": "Status updates, meetings and influence without authority.",
+     "wj": "進捗報告、会議、権限に頼らない影響力。"
+    },
+    {
+     "track": "negotiation",
+     "why": "Trade scope, time and budget and still keep trust.",
+     "wj": "範囲・期間・予算を交渉しつつ、信頼を保ちます。"
+    },
+    {
+     "track": "teams",
+     "why": "Help the team work well together under pressure.",
+     "wj": "プレッシャーの中でもチームがうまく協力できるようにします。"
+    }
+   ]
+  },
+  {
+   "id": "personal-growth",
+   "icon": "✦",
+   "t": "Personal effectiveness",
+   "tj": "自分を高める",
+   "d": "Learn faster, focus better, look after yourself and understand why people do what they do.",
+   "dj": "より速く学び、集中し、自分を大切にし、人がなぜそう行動するのかを理解します。",
+   "steps": [
+    {
+     "track": "learning-to-learn",
+     "why": "Memory, spaced practice and how to study anything well.",
+     "wj": "記憶、間隔をあけた練習、そして何でもうまく学ぶ方法。"
+    },
+    {
+     "track": "productivity",
+     "why": "Plan the week, protect focus time and build habits that last.",
+     "wj": "1 週間を計画し、集中する時間を守り、続く習慣を作ります。"
+    },
+    {
+     "track": "wellbeing",
+     "why": "Stress, attention and rest — small daily practices that help.",
+     "wj": "ストレス、注意、休息。毎日の小さな実践。"
+    },
+    {
+     "track": "emotional-intelligence",
+     "why": "Notice and manage emotions — yours and other people’s.",
+     "wj": "自分と他人の感情に気づき、うまく扱います。"
+    },
+    {
+     "track": "behavior",
+     "why": "The biases and habits behind everyday choices.",
+     "wj": "日々の選択の裏にあるバイアスと習慣。"
+    },
+    {
+     "track": "philosophy",
+     "why": "Big ideas about how to live, decide and treat others.",
+     "wj": "どう生き、どう決め、人とどう接するかについての大きな考え方。"
+    }
    ]
   }
  ]

@@ -1,0 +1,158 @@
+/* Japanese for IT Work track — Advanced lessons (advanced.js). Every class and id is prefixed jit-b-.
+ * The shared figure / bubble / phrase / document styles here are also used by realworld.js.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* ---------- people: simple SVG figure + name ---------- */
+.jit-b-fig { text-align: center; z-index: 3; }
+.jit-b-svg { display: block; width: 64px; height: 64px; overflow: visible; transform-origin: 50% 100%; transition: transform calc(.5s / var(--spd)) ease; }
+.jit-b-svg .jit-b-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.jit-b-svg .jit-b-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.jit-b-svg .jit-b-eye { fill: var(--text); }
+.jit-b-svg .jit-b-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.jit-b-svg .jit-b-tie { fill: var(--card); stroke: var(--c, var(--gray)); stroke-width: 1.4; opacity: 0; }
+.jit-b-fig.jit-b-mgr .jit-b-tie { opacity: 1; }
+.jit-b-fig:not(.jit-b-hap):not(.jit-b-sad) .jit-b-mo-ok,
+.jit-b-fig.jit-b-hap .jit-b-mo-hap,
+.jit-b-fig.jit-b-sad .jit-b-mo-sad { opacity: 1; }
+.jit-b-fig b, .jit-b-fig small { display: block; width: 190px; margin-left: -63px; text-align: center; white-space: nowrap; }
+.jit-b-fig b { font: 700 13px/1.2 var(--sans); color: var(--text); margin-top: 3px; }
+.jit-b-fig small { font: 500 12px/1.2 var(--mono); color: var(--muted); }
+
+/* ---------- speech bubbles ---------- */
+.jit-b-bub {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 12px; z-index: 4;
+  font: 500 14px/1.35 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .5);
+}
+.jit-b-bub::after {
+  content: ''; position: absolute; width: 11px; height: 11px; transform: rotate(45deg);
+  background: inherit; border: 0 solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+}
+.jit-b-bub.jit-b-bl::after { bottom: -7.5px; left: 60px; border-right-width: 2px; border-bottom-width: 2px; }
+.jit-b-bub.jit-b-br::after { bottom: -7.5px; right: 60px; border-right-width: 2px; border-bottom-width: 2px; }
+
+/* ---------- a phrase: Japanese · romaji · English ---------- */
+.jit-b-jp { font: 700 15px/1.4 var(--sans); color: var(--text); }
+.jit-b-ro { display: block; font: 500 12px/1.3 var(--mono); color: var(--c, var(--accent)); margin-top: 1px; }
+.jit-b-en { display: block; font: 500 12.5px/1.3 var(--sans); color: var(--muted); margin-top: 2px; }
+.jit-b-strip {
+  box-sizing: border-box; text-align: center; padding: 7px 14px; border-radius: 12px; min-height: 58px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--purple)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--purple)) 9%, var(--card));
+}
+.jit-b-strip .jit-b-jp { font-size: 17px; }
+.jit-b-tip {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 10px; text-align: center;
+  font: 500 13px/1.4 var(--sans); color: var(--text);
+  border: 1.5px dashed color-mix(in srgb, var(--amber) 70%, transparent); background: color-mix(in srgb, var(--amber) 10%, var(--card));
+}
+.jit-b-tip b { color: var(--amber); }
+.jit-b-side .hd { white-space: normal; }
+.jit-b-li { font: 500 13px/1.35 var(--sans); color: var(--text); padding: 6px 9px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); }
+.jit-b-li b { color: var(--c, var(--text)); }
+.jit-b-li .jit-b-jp { font-size: 13.5px; }
+.jit-b-li .jit-b-ro { font-size: 11.5px; }
+.jit-b-li .jit-b-en { font-size: 12px; }
+.jit-b-li.jit-b-no { background: color-mix(in srgb, var(--red) 13%, transparent); }
+.jit-b-li.jit-b-yes { background: color-mix(in srgb, var(--green) 16%, transparent); }
+.jit-b-plain { box-sizing: border-box; }
+
+/* ---------- documents (email, spec, report) ---------- */
+.jit-b-doc {
+  box-sizing: border-box; padding: 10px 14px; border-radius: 8px;
+  background: var(--card); border: 1.5px solid var(--line-strong); box-shadow: 0 12px 26px -16px rgba(15, 20, 40, .55);
+}
+.jit-b-dh { font: 600 12px/1.35 var(--mono); color: var(--muted); padding-bottom: 6px; margin-bottom: 2px; border-bottom: 1.5px solid var(--line); }
+.jit-b-dh small { font: 500 11px/1 var(--mono); }
+.jit-b-dr { padding: 4px 8px; margin-top: 3px; border-left: 3px solid color-mix(in srgb, var(--purple) 35%, transparent); border-radius: 0 6px 6px 0; transition: background-color var(--t), border-color var(--t); }
+.jit-b-dj { display: block; font: 600 13px/1.4 var(--sans); color: var(--text); }
+.jit-b-de { display: block; font: 500 11.5px/1.3 var(--sans); color: var(--muted); }
+.jit-b-dr.jit-b-hl { border-left-color: var(--amber); background: color-mix(in srgb, var(--amber) 15%, transparent); }
+.jit-b-off { display: none !important; }
+.jit-b-q { font-style: normal; font: 700 12px/1 var(--mono); color: var(--amber); padding: 1px 4px; border-radius: 6px; border: 1.5px solid color-mix(in srgb, var(--amber) 60%, transparent); }
+.jit-b-specdoc .jit-b-dr { padding-top: 7px; padding-bottom: 7px; }
+
+/* ---------- estimate: effort bars, range line, calendar ---------- */
+.jit-b-bar { display: grid; grid-template-columns: 232px 1fr; align-items: center; gap: 10px; padding: 3px 6px; margin-top: 4px; border-radius: 8px; transition: background-color var(--t); }
+.jit-b-blab { font: 700 13.5px/1.2 var(--sans); color: var(--text); white-space: nowrap; }
+.jit-b-blab small { display: block; font: 500 10.5px/1.25 var(--mono); color: var(--muted); white-space: normal; }
+.jit-b-bt { display: flex; align-items: center; gap: 8px; }
+.jit-b-bt i { display: block; height: 16px; border-radius: 5px; background: color-mix(in srgb, var(--blue) 60%, var(--card)); border: 1.5px solid var(--blue); box-sizing: border-box; }
+.jit-b-bt b { font: 700 13px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.jit-b-bar.jit-b-buf .jit-b-bt i { background: color-mix(in srgb, var(--amber) 45%, var(--card)); border-color: var(--amber); border-style: dashed; }
+.jit-b-bar.jit-b-hl { background: color-mix(in srgb, var(--amber) 14%, transparent); }
+.jit-b-bar.jit-b-tot { border-top: 1.5px solid var(--line-strong); border-radius: 0 0 8px 8px; padding-top: 8px; }
+.jit-b-bar.jit-b-tot .jit-b-bt b { font-size: 14px; color: var(--accent); }
+.jit-b-nl { position: relative; height: 96px; margin: 64px 0 0 40px; border-top: 2px solid var(--line-strong); }
+.jit-b-nl > span { position: absolute; top: 6px; transform: translateX(-50%); font: 600 11.5px/1 var(--mono); color: var(--muted); }
+.jit-b-band { position: absolute; top: -44px; height: 40px; border-radius: 8px; box-sizing: border-box; font-style: normal;
+  background: color-mix(in srgb, var(--purple) 18%, var(--card)); border: 2px dashed var(--purple); display: grid; place-items: center; }
+.jit-b-band b { font: 700 13px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.jit-b-pin { position: absolute; top: 24px; width: 0; height: 30px; border-left: 3px solid var(--green); font-style: normal; }
+.jit-b-pin b { position: absolute; top: 30px; left: -40px; width: 80px; text-align: center; font: 700 12px/1 var(--mono); color: var(--green); }
+.jit-b-nlc { font: 500 11.5px/1 var(--mono); color: var(--muted); text-align: right; margin-top: -60px; }
+.jit-b-cal { display: flex; gap: 4px; margin-top: 10px; }
+.jit-b-cal > span {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 0; border-radius: 8px;
+  border: 1.5px solid var(--line); background: var(--card);
+}
+.jit-b-cal > span:nth-child(5n) { margin-right: 10px; }
+.jit-b-cal > span:last-child { margin-right: 0; }
+.jit-b-cal em { font: 600 11px/1 var(--mono); font-style: normal; color: var(--muted); }
+.jit-b-cal b { font: 700 13.5px/1.2 var(--mono); color: var(--text); }
+.jit-b-cal small { font: 700 10.5px/1 var(--mono); color: var(--blue); min-height: 11px; }
+.jit-b-cal > span.jit-b-work { background: color-mix(in srgb, var(--blue) 14%, var(--card)); border-color: color-mix(in srgb, var(--blue) 45%, transparent); }
+.jit-b-cal > span.jit-b-start { border-color: var(--green); box-shadow: 0 0 0 2px color-mix(in srgb, var(--green) 35%, transparent); }
+.jit-b-cal > span.jit-b-end { border-color: var(--red); box-shadow: 0 0 0 2px color-mix(in srgb, var(--red) 35%, transparent); }
+.jit-b-cal > span.jit-b-start small::before { content: '着手 '; color: var(--green); }
+.jit-b-cal > span.jit-b-end small::before { content: '完了 '; color: var(--red); }
+
+/* ---------- spec questions: QA table + tally ---------- */
+.jit-b-qa { display: flex; flex-direction: column; }
+.jit-b-qh, .jit-b-qr { display: grid; grid-template-columns: 34px 70px 1.2fr 1.3fr 70px 92px; gap: 8px; align-items: center; padding: 8px 6px; }
+.jit-b-qh { font: 700 12px/1.2 var(--sans); color: var(--text); border-bottom: 2px solid var(--line-strong); }
+.jit-b-qh small { display: block; font: 500 10.5px/1.2 var(--mono); color: var(--muted); }
+.jit-b-qr { font: 500 13px/1.35 var(--sans); color: var(--text); border-bottom: 1px solid var(--line); border-radius: 6px; transition: background-color var(--t); }
+.jit-b-qr > span:first-child, .jit-b-qr > span:nth-child(2), .jit-b-qr > span:nth-child(5) { font-family: var(--mono); font-size: 12px; }
+.jit-b-qr.jit-b-hl { background: color-mix(in srgb, var(--amber) 15%, transparent); }
+.jit-b-st { font-style: normal; display: inline-block; font: 700 12px/1 var(--sans); padding: 5px 8px; border-radius: 999px; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 18%, var(--card)); }
+.jit-b-tally { display: flex; gap: 10px; }
+.jit-b-tally span {
+  flex: 1; text-align: center; padding: 8px 4px; border-radius: 12px; font: 600 13px/1.2 var(--sans); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.jit-b-tally span b { font: 800 20px/1 var(--mono); color: var(--c, var(--text)); margin-right: 4px; }
+.jit-b-tally span small { display: block; font: 500 11px/1.2 var(--mono); color: var(--muted); margin-top: 3px; }
+
+/* ---------- incidents: environments + station track ---------- */
+.jit-b-env { display: flex; align-items: center; gap: 10px; }
+.jit-b-env > span {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 14px 6px; border-radius: 12px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.jit-b-env > span b { font: 700 17px/1.2 var(--sans); color: var(--text); }
+.jit-b-env > span em { font: 500 12px/1.2 var(--mono); font-style: normal; color: var(--c, var(--muted)); }
+.jit-b-env > span small { font: 500 12px/1.2 var(--sans); color: var(--muted); }
+.jit-b-arr { font: 800 22px/1 var(--mono); color: var(--muted); }
+.jit-b-back { margin: 12px auto 0; width: 560px; text-align: center; padding: 7px 10px; border-radius: 999px; font: 600 12.5px/1.2 var(--mono); color: var(--text);
+  border: 1.5px dashed color-mix(in srgb, var(--red) 65%, transparent); background: color-mix(in srgb, var(--red) 9%, var(--card)); }
+.jit-b-track { display: flex; gap: 5px; }
+.jit-b-track > span {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 2px 6px; border-radius: 10px;
+  border: 1.5px solid var(--line); background: var(--card); text-align: center;
+  transition: background-color var(--t), border-color var(--t), box-shadow var(--t);
+}
+.jit-b-track i { display: block; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--line-strong); box-sizing: border-box; }
+.jit-b-track b { font: 700 13.5px/1.2 var(--sans); color: var(--muted); white-space: nowrap; }
+.jit-b-track em { font: 600 10.5px/1.15 var(--mono); font-style: normal; color: var(--muted); }
+.jit-b-track small { font: 700 11px/1.1 var(--mono); color: var(--muted); }
+.jit-b-track > span.jit-b-on { border-color: color-mix(in srgb, var(--green) 55%, transparent); background: color-mix(in srgb, var(--green) 12%, var(--card)); }
+.jit-b-track > span.jit-b-on i { background: var(--green); border-color: var(--green); }
+.jit-b-track > span.jit-b-on b, .jit-b-track > span.jit-b-on small { color: var(--text); }
+.jit-b-track > span.jit-b-now { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.jit-b-track > span.jit-b-now i { background: var(--accent); border-color: var(--accent); }
+.jit-b-dj small { font: 500 11px/1.2 var(--mono); color: var(--muted); margin-left: 6px; }
+.jit-b-li small { display: block; font: 500 11.5px/1.3 var(--sans); color: var(--muted); margin-top: 2px; }

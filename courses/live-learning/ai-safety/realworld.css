@@ -1,0 +1,106 @@
+/* AI Safety track — Real world cases (realworld.js), builder B. Every class and id is prefixed asf-b-.
+ * Uses the shared asf-b- helpers in advanced.css (side panels, lists, key-value rows).
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* ---------- people: simple SVG figure + name ---------- */
+.asf-b-fig { text-align: center; z-index: 3; }
+.asf-b-fsvg { display: block; width: 56px; height: 56px; margin: 0 auto; overflow: visible; }
+.asf-b-fsvg .asf-b-fbd { fill: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.asf-b-fsvg .asf-b-fhd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.asf-b-fsvg .asf-b-feye { fill: var(--text); }
+.asf-b-fsvg .asf-b-fmo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.asf-b-fig:not(.asf-b-hap) .asf-b-fmo-ok, .asf-b-fig.asf-b-hap .asf-b-fmo-hap { opacity: 1; }
+.asf-b-fig b, .asf-b-fig small { display: block; width: 90px; margin-left: -13px; text-align: center; white-space: nowrap; }
+.asf-b-fig b { font: 700 13px/1.2 var(--sans); color: var(--text); margin-top: 3px; }
+.asf-b-fig small { font: 500 11.5px/1.2 var(--mono); color: var(--muted); }
+
+/* ---------- shared bits ---------- */
+.asf-b-pill {
+  display: inline-block; font: 600 11px/1 var(--mono); padding: 4px 7px; border-radius: 999px; white-space: nowrap; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+}
+.asf-b-msg {
+  font: 500 13px/1.45 var(--sans); color: var(--text); padding: 9px 12px; border-radius: 10px; margin-top: 4px;
+  background: var(--surface-2); border-left: 4px solid var(--accent); white-space: normal;
+}
+
+/* ---------- 1. safety case tree ---------- */
+.asf-b-cl {
+  box-sizing: border-box; padding: 9px 11px; border-radius: 12px; z-index: 2;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .5);
+}
+.asf-b-cl i { font: 700 11.5px/1 var(--mono); font-style: normal; color: var(--c, var(--muted)); }
+.asf-b-cl b { display: block; font: 700 13.5px/1.3 var(--sans); color: var(--text); margin: 4px 0 5px; }
+.asf-b-clh { display: flex; justify-content: space-between; align-items: center; min-height: 18px; }
+.asf-b-cl.asf-b-top { text-align: center; }
+.asf-b-cl.asf-b-top b { font-size: 15px; }
+.asf-b-ev {
+  box-sizing: border-box; padding: 8px 10px; border-radius: 10px; z-index: 2;
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+}
+.asf-b-ev i { display: block; font: 700 11.5px/1 var(--mono); font-style: normal; color: var(--c, var(--muted)); margin-bottom: 4px; }
+.asf-b-ev span { display: block; font: 500 12px/1.35 var(--sans); color: var(--text); }
+.asf-b-det {
+  box-sizing: border-box; padding: 9px 14px; border-radius: 12px; font: 500 13.5px/1.5 var(--sans); color: var(--text);
+  background: var(--surface-2); border: 1.5px solid var(--line);
+}
+.asf-b-det .asf-b-pill { font-size: 12px; }
+.asf-b-kvi { display: inline-block; padding: 2px 8px; border-radius: 7px; background: color-mix(in srgb, var(--green) 14%, transparent); font: 600 12.5px/1.4 var(--mono); }
+.asf-b-kvi small { font-weight: 500; color: var(--muted); }
+
+/* ---------- 2. incident: timeline chips, flags, severity, code ---------- */
+.asf-b-chip {
+  box-sizing: border-box; text-align: center; padding: 7px 6px; border-radius: 12px; z-index: 2;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+}
+.asf-b-chip b { display: block; font: 700 14px/1.2 var(--mono); color: var(--c, var(--text)); }
+.asf-b-chip small { display: block; font: 500 11.5px/1.2 var(--sans); color: var(--muted); margin-top: 2px; }
+.asf-b-chip.asf-b-now { border-color: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 25%, transparent); }
+.asf-b-flag {
+  display: grid; grid-template-columns: 130px 38px 34px 1fr; align-items: center; gap: 6px;
+  padding: 7px 9px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--gray) 10%, transparent);
+}
+.asf-b-flag span { font: 600 12.5px/1 var(--mono); color: var(--text); }
+.asf-b-flag i { position: relative; display: block; width: 34px; height: 18px; border-radius: 999px; }
+.asf-b-flag i u { position: absolute; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--card); }
+.asf-b-flag i.asf-b-fon { background: var(--green); }
+.asf-b-flag i.asf-b-fon u { left: 18px; }
+.asf-b-flag i.asf-b-foff { background: var(--red); }
+.asf-b-flag i.asf-b-foff u { left: 2px; }
+.asf-b-flag b { font: 700 12px/1 var(--mono); color: var(--text); }
+.asf-b-flag small { font: 500 11.5px/1.2 var(--sans); color: var(--muted); }
+.asf-b-sev {
+  display: grid; grid-template-columns: 54px 1fr; gap: 2px 8px; padding: 7px 9px; margin-top: 5px; border-radius: 8px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, transparent);
+}
+.asf-b-sev b { grid-row: span 2; font: 800 13px/1.2 var(--mono); color: var(--c); align-self: center; }
+.asf-b-sev span { font: 500 13px/1.3 var(--sans); color: var(--text); }
+.asf-b-sev small { font: 500 11.5px/1.2 var(--mono); color: var(--muted); }
+.asf-b-code {
+  font: 500 12.5px/1.6 var(--mono); padding: 8px 10px; border-radius: 8px; margin: 2px 0 4px;
+  background: var(--surface-2); border: 1px solid var(--line); color: var(--text);
+}
+.asf-b-code s { color: var(--red); }
+.asf-b-code b { color: var(--green); }
+.asf-b-stages { display: flex; align-items: center; gap: 6px; margin: 8px 0 2px; }
+.asf-b-stages span {
+  font: 700 13px/1 var(--mono); padding: 7px 12px; border-radius: 999px; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--green) 60%, transparent); background: color-mix(in srgb, var(--green) 14%, var(--card));
+}
+.asf-b-stages i { font-style: normal; color: var(--muted); }
+
+/* ---------- 3. launch review: gate board ---------- */
+.asf-b-gate {
+  box-sizing: border-box; padding: 8px 9px; border-radius: 12px; display: flex; flex-direction: column; gap: 4px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+}
+.asf-b-gate i { font: 700 11px/1 var(--mono); font-style: normal; color: var(--c, var(--muted)); }
+.asf-b-gate b { font: 700 13px/1.2 var(--sans); color: var(--text); }
+.asf-b-gate small { flex: 1; font: 500 11.5px/1.3 var(--sans); color: var(--muted); }
+.asf-b-gate .asf-b-pill { font-size: 10.5px; padding: 3px 6px; }
+.asf-b-rule { display: flex; gap: 6px; flex-wrap: wrap; }

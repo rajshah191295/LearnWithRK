@@ -1,0 +1,114 @@
+/* AI Safety track — Advanced lessons (advanced.js), builder B. Every class and id is prefixed asf-b-.
+ * The generic helpers in the first block (side panels, lists, key-value rows, boxes, chart text) are shared
+ * with realworld.js. Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* ---------- shared: panels, lists, key-value rows, boxes ---------- */
+.asf-b-side { box-sizing: border-box; }
+.asf-b-side .hd { white-space: nowrap; }
+.asf-b-li {
+  font: 500 13px/1.35 var(--sans); color: var(--text); padding: 6px 9px; margin-top: 5px; border-radius: 8px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent);
+}
+.asf-b-li b { color: var(--text); }
+.asf-b-li.asf-b-warn { background: color-mix(in srgb, var(--amber) 17%, transparent); }
+.asf-b-li.asf-b-no { background: color-mix(in srgb, var(--red) 14%, transparent); }
+.asf-b-li.asf-b-ok { background: color-mix(in srgb, var(--green) 18%, transparent); font-weight: 600; }
+.asf-b-kv {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+  font: 500 12.5px/1.25 var(--mono); padding: 6px 9px; margin-top: 5px; border-radius: 8px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent);
+}
+.asf-b-kv span { color: var(--muted); white-space: nowrap; }
+.asf-b-kv b { color: var(--text); font-weight: 700; text-align: right; }
+.asf-b-kv.red b, .asf-b-kv.amber b, .asf-b-kv.green b, .asf-b-kv.blue b, .asf-b-kv.purple b { color: var(--c); }
+.asf-b-p { font: 500 13.5px/1.45 var(--sans); color: var(--text); white-space: normal; }
+.asf-b-box {
+  box-sizing: border-box; padding: 12px 14px; border-radius: 14px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  box-shadow: 0 8px 20px -14px rgba(15, 20, 40, .45);
+}
+.asf-b-box b { display: block; font: 700 15px/1.25 var(--sans); color: var(--c, var(--text)); }
+.asf-b-box span { display: block; font: 500 13.5px/1.45 var(--sans); color: var(--text); margin-top: 6px; }
+.asf-b-box span b { display: inline; font: inherit; font-weight: 700; color: var(--text); }
+.asf-b-note { font: 500 13px/1.3 var(--mono); color: var(--muted); }
+.asf-b-note b { color: var(--text); }
+.asf-b-c { text-align: center; }
+
+/* ---------- shared: svg charts ---------- */
+.asf-b-svg { display: block; overflow: visible; }
+.asf-b-gr { stroke: var(--line); stroke-width: 1; }
+.asf-b-axl { stroke: var(--line-strong); stroke-width: 1.5; }
+.asf-b-tx { font: 500 11.5px var(--mono); fill: var(--muted); }
+.asf-b-tx.asf-b-r { text-anchor: end; }
+.asf-b-tx.asf-b-m { text-anchor: middle; }
+.asf-b-tx.asf-b-b { font-weight: 700; fill: var(--text); }
+.asf-b-tx.asf-b-amb { fill: var(--amber); }
+.asf-b-tx.asf-b-grn { fill: var(--green); }
+.asf-b-tx.asf-b-pur { fill: var(--purple); }
+.asf-b-tx.asf-b-red { fill: var(--red); }
+.asf-b-sv { opacity: 0; transition: opacity calc(.45s / var(--spd)); }
+.asf-b-sv.asf-b-on { opacity: 1; }
+.asf-b-ln {
+  fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0;
+  transition: stroke-dashoffset calc(1s / var(--spd)) ease, opacity calc(.25s / var(--spd));
+}
+.asf-b-ln.asf-b-on { stroke-dashoffset: 0; opacity: 1; }
+.asf-b-ln.asf-b-amb { stroke: var(--amber); }
+.asf-b-ln.asf-b-grn { stroke: var(--green); }
+.asf-b-ln.asf-b-pur { stroke: var(--purple); }
+.asf-b-refl { stroke: var(--red); stroke-width: 1.5; stroke-dasharray: 3 4; }
+
+/* ---------- 1. spec gaming: sample squares ---------- */
+.asf-b-sq { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin: 4px 0 6px; }
+.asf-b-sq i {
+  font: 700 11px/20px var(--sans); font-style: normal; text-align: center; height: 20px; border-radius: 5px; color: var(--c);
+  background: color-mix(in srgb, var(--c) 20%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c) 60%, transparent);
+}
+
+/* ---------- 2. interpretability: tokens, network, output ---------- */
+.asf-b-tok {
+  --asf-b-w: 0;
+  box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; padding: 0 10px; border-radius: 9px;
+  border: 1.5px solid color-mix(in srgb, var(--red) calc(25% + var(--asf-b-w) * 50%), var(--line));
+  background: color-mix(in srgb, var(--red) calc(var(--asf-b-w) * 55%), var(--card));
+}
+.asf-b-tok b { font: 700 13px/1 var(--mono); color: var(--text); }
+.asf-b-tok small { font: 600 11.5px/1 var(--mono); color: var(--text); }
+.asf-b-edge { stroke: var(--line); stroke-width: 1; opacity: .55; }
+.asf-b-node {
+  fill: var(--card); stroke: var(--line-strong); stroke-width: 1.8;
+  transition: fill calc(.45s / var(--spd)), stroke calc(.45s / var(--spd));
+}
+.asf-b-node.asf-b-hot { fill: color-mix(in srgb, var(--amber) 70%, var(--card)); stroke: var(--amber); }
+.asf-b-cw { stroke: var(--amber); stroke-width: 4; stroke-linecap: round; }
+.asf-b-pbar { fill: color-mix(in srgb, var(--blue) 55%, var(--card)); stroke: var(--blue); stroke-width: 1.5; }
+.asf-b-pbar.asf-b-best { fill: color-mix(in srgb, var(--green) 60%, var(--card)); stroke: var(--green); }
+.asf-b-out {
+  box-sizing: border-box; text-align: center; padding: 6px 4px; border-radius: 12px;
+  border: 2px solid var(--c); background: color-mix(in srgb, var(--c) 16%, var(--card));
+}
+.asf-b-out b { display: block; font: 800 14px/1.2 var(--mono); color: var(--c); }
+.asf-b-out small { display: block; font: 500 10.5px/1.2 var(--mono); color: var(--muted); }
+
+/* ---------- 3. capability evals: bars, thresholds, suite grid ---------- */
+.asf-b-bar { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); transition: transform calc(.7s / var(--spd)) ease; stroke-width: 2; }
+.asf-b-sv.asf-b-on .asf-b-bar { transform: scaleY(1); }
+.asf-b-f-gray { fill: color-mix(in srgb, var(--gray) 45%, var(--card)); stroke: var(--gray); }
+.asf-b-f-blue { fill: color-mix(in srgb, var(--blue) 50%, var(--card)); stroke: var(--blue); }
+.asf-b-f-purple { fill: color-mix(in srgb, var(--purple) 55%, var(--card)); stroke: var(--purple); }
+.asf-b-bar.asf-b-ghost { fill: color-mix(in srgb, var(--gray) 18%, var(--card)); stroke-dasharray: 5 4; }
+.asf-b-thr { stroke-width: 2.2; stroke-dasharray: 8 5; }
+.asf-b-thr.asf-b-amb { stroke: var(--amber); }
+.asf-b-thr.asf-b-red { stroke: var(--red); }
+.asf-b-ci { stroke: var(--text); stroke-width: 2.2; stroke-linecap: round; }
+.asf-b-grid { margin: 2px 0 6px; }
+.asf-b-gr-row { display: flex; align-items: center; gap: 3px; margin-top: 4px; }
+.asf-b-gr-row span { width: 58px; flex: none; font: 600 11px/1 var(--mono); color: var(--muted); }
+.asf-b-gr-row i {
+  flex: none; width: 15px; height: 15px; border-radius: 4px;
+  border: 1.5px solid var(--line-strong); background: var(--card);
+}
+.asf-b-gr-row i.asf-b-pass { background: color-mix(in srgb, var(--purple) 60%, var(--card)); border-color: var(--purple); }
+.asf-b-gr-row i.asf-b-fail { background: color-mix(in srgb, var(--gray) 14%, var(--card)); }

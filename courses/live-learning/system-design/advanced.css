@@ -1,0 +1,120 @@
+/* System Design track — advanced lessons (advanced.js, builder B). Every class/id is prefixed sds-b-.
+ * Shared pieces (table, note, bars, boxes, option rows) are reused by realworld.js.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+.sds-b-c { text-align: center; }
+.sds-b-note {
+  box-sizing: border-box; padding: 7px 12px; border-radius: 8px;
+  font: 500 12.5px/1.4 var(--sans); color: var(--text);
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}
+.sds-b-note b { color: var(--c, var(--text)); }
+
+/* ---------- table ---------- */
+.sds-b-tbl {
+  box-sizing: border-box; padding: 8px 10px 10px; border-radius: 12px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 6%, var(--card));
+}
+.sds-b-tt { font: 600 13px/1.3 var(--mono); color: var(--c, var(--text)); margin-bottom: 6px; white-space: nowrap; }
+.sds-b-tr { display: flex; height: 26px; align-items: center; border-top: 1px solid var(--line); }
+.sds-b-tr span {
+  box-sizing: border-box; padding: 2px 4px; font: 500 12.5px/1 var(--mono); color: var(--text);
+  text-align: center; white-space: nowrap; border-radius: 5px;
+}
+.sds-b-th { border-top: 0; }
+.sds-b-th span { color: var(--muted); font-weight: 600; font-size: 11.5px; }
+.sds-b-tr span:first-child { text-align: left; }
+.sds-b-tr span.sds-b-bad { color: var(--red); background: color-mix(in srgb, var(--red) 14%, transparent); font-weight: 700; }
+.sds-b-tr span.sds-b-ok { color: var(--green); }
+.sds-b-tr span.sds-b-warn { color: var(--amber); background: color-mix(in srgb, var(--amber) 16%, transparent); font-weight: 700; }
+
+/* ---------- bars ---------- */
+.sds-b-brow {
+  display: flex; align-items: center; gap: 8px; margin-top: 6px; padding: 4px 8px; border-radius: 7px;
+  font: 600 12.5px/1.2 var(--mono); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent);
+}
+.sds-b-brow b { flex: none; min-width: 18px; color: var(--c, var(--text)); white-space: nowrap; }
+.sds-b-brow small { flex: none; color: var(--muted); font-size: 11px; white-space: nowrap; }
+.sds-b-brow em { flex: none; min-width: 44px; text-align: right; font-style: normal; white-space: nowrap; padding: 1px 3px; border-radius: 4px; }
+.sds-b-bar { flex: 1; height: 10px; border-radius: 6px; background: var(--surface-2); overflow: hidden; display: flex; }
+.sds-b-bar i {
+  display: block; height: 100%; width: 0; border-radius: 6px; background: var(--c, var(--accent));
+  transition: width calc(.8s / var(--spd)) ease;
+}
+
+/* ---------- boxes and option rows ---------- */
+.sds-b-box {
+  display: grid; place-items: center; box-sizing: border-box; border-radius: 10px; padding: 2px 6px; text-align: center;
+  font: 600 13px/1.2 var(--mono); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.sds-b-box small { display: block; font: 500 11px/1.2 var(--sans); color: var(--muted); }
+.sds-b-opt {
+  margin-top: 6px; padding: 6px 8px; border-radius: 7px;
+  font: 500 12px/1.35 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent);
+  border-left: 3px solid var(--c, var(--gray));
+}
+.sds-b-opt > b:first-child { font-family: var(--mono); color: var(--c, var(--text)); margin-right: 4px; }
+.wire.sds-b-link { stroke: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--line-strong)); }
+.wire.sds-b-link.sds-b-broken { stroke: var(--red); stroke-dasharray: .04 .03; opacity: .55; }
+
+/* ---------- hash ring ---------- */
+.wire.sds-b-ring { stroke: var(--line-strong); stroke-width: 2; }
+.wire.sds-b-arc { stroke: var(--c, var(--accent)); stroke-width: 7; stroke-linecap: round; }
+.sds-b-kd {
+  box-sizing: border-box; border-radius: 50%; background: var(--c, var(--gray));
+  box-shadow: 0 0 0 3px var(--card);
+}
+.sds-b-kl { font: 600 12px/16px var(--mono); color: var(--text); text-align: center; white-space: nowrap; }
+.sds-b-srv {
+  display: grid; place-items: center; box-sizing: border-box; border-radius: 8px;
+  font: 700 13px/1 var(--mono); color: var(--badge-ink); background: var(--c, var(--gray));
+  box-shadow: 0 0 0 3px var(--card);
+}
+.sds-b-vn { border-radius: 50%; font-size: 11px; }
+.sds-b-tick { font: 600 11px/14px var(--mono); color: var(--muted); text-align: center; }
+.sds-b-ringl { font: 500 12px/1.4 var(--sans); color: var(--muted); text-align: center; }
+.sds-b-ringl b { color: var(--text); font-size: 13px; }
+.field u { text-decoration: none; color: var(--red); font-weight: 700; }
+
+/* ---------- replicas ---------- */
+.sds-b-rep {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 12px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.sds-b-rh { font: 700 13px/1.2 var(--mono); color: var(--text); }
+.sds-b-rh small { font-weight: 500; color: var(--muted); margin-left: 4px; }
+.sds-b-rv { display: flex; align-items: baseline; gap: 10px; margin-top: 6px; }
+.sds-b-rv b { font: 700 22px/1 var(--mono); color: var(--c, var(--text)); }
+.sds-b-rv small { font: 500 12px/1 var(--sans); color: var(--muted); white-space: nowrap; }
+.sds-b-cut { height: 0; border-top: 3px dashed var(--red); }
+.sds-b-cut span {
+  position: absolute; right: 0; top: -12px; padding: 2px 8px; border-radius: 999px;
+  font: 700 11px/1.3 var(--mono); color: var(--badge-ink); background: var(--red); white-space: nowrap;
+}
+
+/* ---------- token bucket ---------- */
+.wire.sds-b-axis { stroke: var(--line-strong); stroke-width: 1.5; }
+.wire.sds-b-lvl { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: .012 .01; stroke-dashoffset: 0; }
+.wire.sds-b-tok { stroke: var(--purple); stroke-width: 2.6; stroke-linejoin: round; }
+.sds-b-ylab { font: 600 11.5px/16px var(--mono); color: var(--muted); text-align: right; }
+.sds-b-ylab.sds-b-c { text-align: center; }
+.sds-b-429 { font: 700 11px/14px var(--mono); color: var(--red); text-align: center; border-radius: 4px; }
+.sds-b-http { font: 600 12.5px/1.6 var(--mono); color: var(--text); white-space: nowrap; }
+.sds-b-http b { color: var(--red); }
+.sds-b-fw {
+  position: relative; height: 30px; margin: 20px 4px 4px; border-radius: 6px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--blue) 12%, transparent) 50%, color-mix(in srgb, var(--purple) 12%, transparent) 50%);
+}
+.sds-b-fw::after { content: ''; position: absolute; left: 50%; top: -4px; bottom: -4px; border-left: 2px dashed var(--muted); }
+.sds-b-fw i {
+  position: absolute; top: 9px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%;
+  background: var(--green); box-shadow: 0 0 0 2px var(--card);
+}
+.sds-b-fwl { position: absolute; left: 52%; top: -15px; font: 600 10.5px/1 var(--mono); color: var(--muted); }

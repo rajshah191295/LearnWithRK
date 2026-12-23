@@ -348,3 +348,18 @@ body { letter-spacing: 0; }
 .stage-wrap .live-badge span { max-width: 0; overflow: hidden; transition: max-width .15s; }
 .stage-wrap:hover .live-badge { padding: 4px 9px; gap: 6px; opacity: 1; }
 .stage-wrap:hover .live-badge span { max-width: 80px; }
+
+/* hub: "New here? Start with…" box, the Needs · time line, section notes */
+.start-here { margin: 8px 0 6px; padding: 18px 20px; border: 1px solid var(--rk-line-strong); border-radius: 16px; background: color-mix(in srgb, var(--rk-accent) 6%, transparent); }
+.start-here h3 { margin: 0 0 12px; font-family: var(--rk-head); font-size: 19px; font-weight: 800; letter-spacing: -.01em; }
+.sh-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 10px; }
+.sh-card { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--rk-line-strong); text-decoration: none; color: inherit; background: var(--rk-surface, transparent); }
+.sh-card:hover, .sh-card:focus-visible { border-color: var(--rk-accent); }
+.sh-card b { font-size: 15px; }
+.sh-card span { font-size: 13px; color: var(--rk-muted); line-height: 1.45; }
+.sh-more, .sec-note { margin: 12px 0 0; font-size: 13.5px; color: var(--rk-muted); }
+.sec-note { margin: -6px 0 14px; }
+.sh-more a, .sec-note a, .side-meta a { color: var(--rk-accent); }
+.tc-body p.tc-meta { font-size: 12.5px; margin-top: 2px; }
+.tc-meta b, .side-meta b { font-weight: 700; color: var(--rk-text, inherit); margin-right: 4px; }
+.side-meta { margin: 6px 0 0; padding: 0 2px; font-size: 12.5px; line-height: 1.45; color: var(--rk-muted); }

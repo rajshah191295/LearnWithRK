@@ -1,0 +1,90 @@
+/* Fine-Tuning track — advanced lessons (advanced.js, builder B). Every class is prefixed ftn-b-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback.
+ * The general helpers here (ftn-b-p, ftn-b-li, ftn-b-row, ftn-b-kv, ...) are also used by realworld.js. */
+
+.ftn-b-p { font: 500 12.5px/1.4 var(--sans); color: var(--text); white-space: normal; margin-top: 4px; }
+.ftn-b-p b { color: var(--c, var(--text)); }
+.ftn-b-li {
+  position: relative; padding-left: 14px; margin-top: 4px;
+  font: 500 12.5px/1.38 var(--sans); color: var(--text); white-space: normal;
+}
+.ftn-b-li::before { content: ''; position: absolute; left: 2px; top: 7px; width: 6px; height: 6px; border-radius: 50%; background: var(--c, var(--muted)); }
+.ftn-b-li b { color: var(--c, var(--text)); }
+.ftn-b-li code { font: 600 11.5px/1 var(--mono); padding: 2px 5px; border-radius: 4px; background: var(--surface-2); color: var(--text); white-space: pre; }
+.ftn-b-eq { font: 500 12.5px/1.6 var(--mono); color: var(--text); white-space: nowrap; }
+.ftn-b-eq b { color: var(--c, var(--accent)); }
+.ftn-b-good b, b.ftn-b-good { color: var(--green); }
+.ftn-b-bad b, b.ftn-b-bad { color: var(--red); }
+.card .field i { font-family: var(--sans); }
+.ftn-b-kv {
+  display: flex; justify-content: space-between; gap: 10px; padding: 3px 8px; border-radius: 6px; margin-top: 2px;
+  font: 500 12.5px/1.3 var(--mono); color: var(--text);
+}
+.ftn-b-kv i { font: 500 12.5px/1.3 var(--sans); font-style: normal; color: var(--muted); }
+.ftn-b-kv.ftn-b-tot { margin-top: 5px; border-top: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 40%, transparent); padding-top: 6px; border-radius: 0; }
+.ftn-b-kv.ftn-b-tot b, .ftn-b-kv.ftn-b-tot i { color: var(--c, var(--text)); font-weight: 700; }
+
+/* shared horizontal row (bars) */
+.ftn-b-row {
+  display: flex; align-items: center; gap: 8px; box-sizing: border-box; border-radius: 9px; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+  transition: border-color var(--t), background-color var(--t);
+}
+
+/* ---------- qlora-memory ---------- */
+.ftn-b-bl { flex: none; width: 120px; box-sizing: border-box; padding-left: 10px; font: 600 13px/1.2 var(--sans); white-space: nowrap; color: var(--c, var(--text)); }
+.ftn-b-trk { flex: none; width: 540px; height: 18px; display: flex; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.ftn-b-trk i { display: block; height: 100%; width: 0; transition: width calc(.8s / var(--spd)) ease; }
+.ftn-b-sw { background: var(--blue); }
+.ftn-b-sg { background: var(--amber); }
+.ftn-b-so { background: var(--purple); }
+.ftn-b-sd { background: var(--green); }
+.ftn-b-sx { background: color-mix(in srgb, var(--gray) 70%, var(--card)); }
+.ftn-b-trk i + i { box-shadow: inset 1px 0 0 var(--card); }
+.ftn-b-bv { flex: none; width: 70px; font: 700 12.5px/1 var(--mono); white-space: nowrap; padding: 2px 3px; border-radius: 4px; color: var(--c, var(--text)); }
+.ftn-b-key { display: inline-flex; align-items: center; gap: 5px; margin-right: 14px; font: 500 12px/1 var(--sans); color: var(--muted); white-space: nowrap; }
+.ftn-b-key i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+.ftn-b-gpu { border-left: 2px dashed var(--red); box-sizing: border-box; z-index: 3; pointer-events: none; }
+.ftn-b-gpu span {
+  position: absolute; left: -32px; top: -19px; padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+  font: 700 11px/1.2 var(--mono); color: var(--badge-ink); background: var(--red);
+}
+
+/* ---------- eval-finetune ---------- */
+.ftn-b-tb3 { display: grid; grid-template-columns: 1fr 86px 86px; gap: 4px 8px; align-items: center; }
+.ftn-b-tb3 em { font: 700 10.5px/1 var(--mono); font-style: normal; color: var(--muted); text-transform: uppercase; text-align: center; }
+.ftn-b-tb3 i { font: 500 12.5px/1.2 var(--sans); font-style: normal; color: var(--muted); white-space: nowrap; }
+.ftn-b-tb3 b {
+  font: 700 13px/1 var(--mono); text-align: center; padding: 5px 0; border-radius: 5px; color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); white-space: nowrap;
+}
+.ftn-b-tb3 b.ftn-b-gn { color: var(--green); }
+.ftn-b-tb3 b.ftn-b-good { color: var(--green); background: color-mix(in srgb, var(--green) 14%, transparent); }
+.ftn-b-tb3 b.ftn-b-bad { color: var(--red); background: color-mix(in srgb, var(--red) 12%, transparent); }
+.ftn-b-tb3 b.ftn-b-strike { color: var(--muted); text-decoration: line-through; opacity: .7; }
+.ftn-b-ring { box-shadow: 0 0 0 2.5px var(--red); }
+.ftn-b-rr { transition: background-color var(--t); }
+.ftn-b-rr span { flex: 1; text-align: right; color: var(--text); white-space: nowrap; }
+.ftn-b-rr b { min-width: 58px; text-align: right; color: var(--c, var(--text)); }
+
+/* ---------- synthetic-data ---------- */
+.ftn-b-row .ftn-b-fl { flex: none; width: 140px; padding-left: 10px; font: 600 12.5px/1.2 var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ftn-b-ftrk { flex: none; width: 180px; height: 14px; border-radius: 5px; background: var(--surface-2); overflow: hidden; display: flex; }
+.ftn-b-ftrk i { display: block; height: 100%; width: 0; border-radius: 5px; background: var(--c, var(--blue)); transition: width calc(.8s / var(--spd)) ease; }
+.ftn-b-fv { flex: none; width: 30px; text-align: right; font: 700 13px/1 var(--mono); color: var(--text); }
+.ftn-b-fd { flex: none; width: 34px; text-align: right; font: 700 12px/1 var(--mono); color: var(--red); }
+.ftn-b-cl { display: flex; align-items: center; gap: 8px; margin-top: 6px; font: 500 12.5px/1 var(--sans); color: var(--text); }
+.ftn-b-cl > span:first-child { flex: none; width: 70px; }
+.ftn-b-ctrk { position: relative; flex: none; width: 150px; height: 14px; border-radius: 4px; background: var(--surface-2); display: flex; }
+.ftn-b-ctrk i { display: block; height: 100%; width: 0; border-radius: 4px; background: var(--c, var(--blue)); transition: width calc(.8s / var(--spd)) ease, background-color var(--t); }
+.ftn-b-ctrk::after {
+  content: ''; position: absolute; left: 90px; top: -4px; bottom: -4px; border-left: 2px dashed var(--line-strong); opacity: 0;
+  transition: opacity var(--t);
+}
+.ftn-b-capon .ftn-b-ctrk::after { opacity: 1; border-left-color: var(--text); }
+.ftn-b-cl b { flex: none; width: 30px; text-align: right; font: 700 12.5px/1 var(--mono); color: var(--c, var(--text)); }
+.ftn-b-capl { margin-top: 8px; font: 500 11.5px/1.2 var(--sans); color: var(--muted); }
+.ftn-b-dots { display: grid; grid-template-columns: repeat(20, 11px); gap: 3px; margin: 4px 0 4px; }
+.ftn-b-dot { display: block; width: 11px; height: 11px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--line); box-sizing: border-box; }
+.ftn-b-dot.green, .ftn-b-dot.red { background: var(--c); border-color: transparent; }

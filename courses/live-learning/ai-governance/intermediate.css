@@ -1,0 +1,130 @@
+/* AI Governance & Regulation track — Intermediate stage visuals (intermediate.js). Every class and id is prefixed agv-a-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback).
+ * Shared pieces (side card, .agv-a-li/kv/bar/note, chips, people, chat bubble) live in core.css. */
+
+/* ---------- ai-inventory: sources, table, register, heat map ---------- */
+.agv-a-src {
+  box-sizing: border-box; display: flex; align-items: center; gap: 7px; padding: 0 9px; border-radius: 9px;
+  font: 600 12px/1.15 var(--sans); color: var(--text); white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+}
+.agv-a-src b { margin-left: auto; font: 800 13px/1 var(--mono); color: var(--c); }
+.agv-a-sd { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; background: var(--c, var(--gray)); vertical-align: middle; }
+.agv-a-sd.agv-a-off { background: transparent; box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+.agv-a-tbl { box-sizing: border-box; border-radius: 10px; border: 1.5px solid var(--line-strong); background: var(--card); overflow: hidden; }
+.agv-a-tr {
+  display: grid; grid-template-columns: 136px 92px 66px repeat(4, 24px) 58px; gap: 4px; align-items: center;
+  height: 24px; padding: 0 8px; font: 500 12px/1 var(--sans); color: var(--text); border-top: 1px solid var(--line);
+  transition: background-color var(--t);
+}
+.agv-a-tr span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.agv-a-tr b { font-weight: 600; }
+.agv-a-th { border-top: 0; background: var(--surface-2); font: 700 11px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.agv-a-tr.agv-a-hot { background: color-mix(in srgb, var(--amber) 16%, var(--card)); }
+.agv-a-col-own, .agv-a-col-q, .agv-a-col-tier { opacity: 0; transition: opacity var(--t); }
+.agv-a-col-q { text-align: center; }
+.agv-a-col-own { color: var(--muted); font-size: 11.5px; }
+.agv-a-tbl.agv-a-c-own .agv-a-col-own, .agv-a-tbl.agv-a-c-q .agv-a-col-q, .agv-a-tbl.agv-a-c-tier .agv-a-col-tier { opacity: 1; }
+.agv-a-yes { font-style: normal; font-weight: 800; color: var(--purple); }
+.agv-a-no { font-style: normal; color: var(--muted); }
+.agv-a-tg {
+  display: inline-block; padding: 2px 6px; border-radius: 5px; font: 700 11px/1.1 var(--mono); font-style: normal;
+  color: var(--badge-ink); background: var(--c, var(--gray));
+}
+.agv-a-risk {
+  box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 8px; border-radius: 9px; color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  border-left: 5px solid var(--c, var(--gray));
+}
+.agv-a-rid { flex: none; font: 800 12px/1 var(--mono); color: var(--c); }
+.agv-a-rtx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.agv-a-rtx b { font: 700 12px/1.15 var(--sans); white-space: nowrap; }
+.agv-a-rtx small { font: 500 11px/1.15 var(--sans); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.agv-a-rsc { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.agv-a-rsc small { font: 500 10.5px/1 var(--mono); color: var(--muted); }
+.agv-a-rsc b { font: 800 14px/1 var(--mono); color: var(--c); }
+.agv-a-rsc s { color: var(--muted); font-weight: 500; font-size: 11px; }
+.agv-a-hm { display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(5, 1fr); gap: 2px; }
+.agv-a-hm i { border-radius: 4px; background: color-mix(in srgb, var(--c) 22%, var(--card)); }
+.agv-a-ax { display: flex; justify-content: space-between; font: 600 11px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.agv-a-ax em { font-style: normal; }
+.agv-a-dot {
+  z-index: 4; box-sizing: border-box; border-radius: 50%; text-align: center; font: 800 9.5px/22px var(--mono);
+  color: var(--badge-ink); background: var(--c, var(--gray)); box-shadow: 0 0 0 2px var(--card), 0 4px 10px -4px rgba(0, 0, 0, .5);
+}
+
+/* ---------- impact-assessment: phases, pipeline, tags, pilot, decision ---------- */
+.agv-a-ph {
+  box-sizing: border-box; display: flex; align-items: center; gap: 5px; padding: 0 6px; border-radius: 8px;
+  font: 600 11.5px/1 var(--sans); color: var(--muted); background: var(--surface-2); border: 1.5px solid var(--line-strong); white-space: nowrap;
+}
+.agv-a-ph i { flex: none; width: 16px; height: 16px; border-radius: 50%; font: 700 10px/16px var(--mono); font-style: normal; text-align: center; color: var(--badge-ink); background: var(--muted); }
+.agv-a-ph.agv-a-done { color: var(--text); border-color: color-mix(in srgb, var(--green) 55%, transparent); }
+.agv-a-ph.agv-a-done i { background: var(--green); }
+.agv-a-ph.agv-a-on { color: var(--badge-ink); background: var(--accent); border-color: var(--accent); }
+.agv-a-ph.agv-a-on i { background: var(--badge-ink); color: var(--accent); }
+.agv-a-box {
+  box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; padding: 4px;
+  border-radius: 10px; color: var(--text); background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+}
+.agv-a-box b { font: 700 12.5px/1.1 var(--sans); }
+.agv-a-box small { font: 500 11px/1.2 var(--sans); color: var(--muted); white-space: normal; }
+.agv-a-box.green small { color: var(--text); }
+.agv-a-dc { transition: opacity var(--t), border-color var(--t), color var(--t); }
+.agv-a-dc.red { color: var(--red); }
+.agv-a-dc.agv-a-cut { text-decoration: line-through; opacity: .5; }
+.agv-a-tag {
+  box-sizing: border-box; padding: 5px 7px; border-radius: 8px; text-align: center; white-space: normal;
+  font: 600 11.5px/1.25 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 13%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+}
+.stage .agv-a-pilot, .stage .agv-a-dec { white-space: normal; }
+.agv-a-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 6px; }
+.agv-a-tiles div { padding: 8px; border-radius: 9px; text-align: center; background: var(--surface-2); }
+.agv-a-tiles div.red, .agv-a-tiles div.green { background: color-mix(in srgb, var(--c) 15%, var(--card)); }
+.agv-a-tiles b { display: block; font: 800 22px/1.1 var(--mono); color: var(--text); }
+.agv-a-tiles div.red b, .agv-a-tiles div.green b { color: var(--c); }
+.agv-a-tiles small { font: 500 11.5px/1.2 var(--sans); color: var(--muted); }
+.agv-a-pilot .agv-a-bar { grid-template-columns: 118px 1fr 50px; }
+.agv-a-stamp {
+  display: inline-block; margin: 2px 0 6px; padding: 6px 12px; border-radius: 8px; transform: rotate(-2deg);
+  font: 800 15px/1 var(--mono); letter-spacing: .04em; color: var(--green); border: 2.5px solid var(--green);
+}
+.agv-a-sign { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.agv-a-sign span { padding: 4px 8px; border-radius: 6px; font: 600 11.5px/1.2 var(--mono); color: var(--text); background: var(--surface-2); }
+
+/* ---------- transparency-docs: audience ladder, model card ---------- */
+.agv-a-lad {
+  box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 12px; border-radius: 12px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card)); border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+}
+.agv-a-aud { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.agv-a-aud b { font: 700 14px/1.15 var(--sans); color: var(--c); }
+.agv-a-aud small { font: 500 11.5px/1.2 var(--sans); color: var(--muted); }
+.agv-a-arr { font: 700 18px/1 var(--sans); color: var(--muted); }
+.agv-a-doc {
+  flex: none; width: 176px; box-sizing: border-box; padding: 8px 10px; border-radius: 8px; text-align: center;
+  font: 700 12.5px/1.2 var(--sans); color: var(--text); background: var(--card); border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 70%, transparent);
+}
+.agv-a-mc { box-sizing: border-box; padding: 10px 12px; border-radius: 12px; background: var(--card); border: 2px solid color-mix(in srgb, var(--green) 55%, transparent); white-space: normal; }
+.agv-a-mch { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.agv-a-mch b { font: 700 14px/1.2 var(--mono); color: var(--green); }
+.agv-a-mch em {
+  font: 700 11px/1 var(--mono); font-style: normal; padding: 4px 7px; border-radius: 6px; white-space: nowrap;
+  color: var(--badge-ink); background: var(--c, var(--green)); transition: background-color var(--t);
+}
+.agv-a-mcs {
+  display: grid; grid-template-columns: 104px 1fr; gap: 8px; align-items: start; margin-top: 4px; padding: 5px 7px; border-radius: 7px;
+  font: 500 12px/1.3 var(--sans); color: var(--text); background: var(--surface-2); transition: opacity var(--t), background-color var(--t), box-shadow var(--t);
+}
+.agv-a-mcs > i { font: 700 11px/1.3 var(--mono); font-style: normal; color: var(--muted); text-transform: uppercase; letter-spacing: .02em; }
+.agv-a-mcs.agv-a-hot { background: color-mix(in srgb, var(--green) 14%, var(--card)); box-shadow: inset 0 0 0 1.5px var(--green); }
+.agv-a-mcs.agv-a-hot > i { color: var(--green); }
+.agv-a-ev { display: flex; flex-direction: column; gap: 3px; }
+.agv-a-evr { display: grid; grid-template-columns: 112px 1fr 46px; gap: 6px; align-items: center; font: 500 11.5px/1.2 var(--sans); }
+.agv-a-evr b { font: 700 12px/1 var(--mono); text-align: right; }
+.agv-a-evr .agv-a-track i { background: var(--green); transition: width calc(.9s / var(--spd)) ease; }
+.agv-a-evr.agv-a-low .agv-a-track i { background: var(--amber); }
+.agv-a-evr.agv-a-low b { color: var(--amber); }
+.agv-a-evr.agv-a-ovr { border-top: 1px solid var(--line); padding-top: 3px; }

@@ -1,0 +1,126 @@
+/* Voice AI track — advanced lessons, builder B (advanced.js). Every class and id is prefixed vai-b-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+.vai-b-hide { display: none !important; }
+.vai-b-note {
+  box-sizing: border-box; padding: 7px 12px; border-radius: 9px;
+  font: 500 12.5px/1.4 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}
+.vai-b-note b { color: var(--c, var(--text)); }
+.vai-b-eq { font: 500 12.5px/1.6 var(--mono); color: var(--text); white-space: nowrap; }
+.vai-b-eq b { color: var(--c, var(--accent)); }
+.vai-b-small { font: 500 12px/1.4 var(--sans); color: var(--muted); white-space: normal; margin-top: 4px; }
+.vai-b-li {
+  position: relative; padding-left: 14px; margin-top: 5px;
+  font: 500 12.5px/1.35 var(--sans); color: var(--text); white-space: normal;
+}
+.vai-b-li::before { content: ""; position: absolute; left: 2px; top: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--c, var(--accent)); }
+.vai-b-li b { color: var(--c, var(--text)); }
+.vai-b-cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: 22px; }
+.card .field i { font-family: var(--sans); }
+
+/* bars */
+.vai-b-bar { flex: 1; height: 10px; border-radius: 6px; background: var(--surface-2); overflow: hidden; display: flex; }
+.vai-b-bar i {
+  display: block; height: 100%; width: 0; border-radius: 6px; background: var(--c, var(--accent));
+  transition: width calc(.8s / var(--spd)) ease;
+}
+
+/* waveforms */
+.vai-b-wv { display: block; overflow: visible; }
+.vai-b-wv path { fill: none; stroke: var(--c, var(--blue)); stroke-width: 1.3; stroke-linejoin: round; }
+.vai-b-wbox {
+  box-sizing: border-box; border-radius: 10px; padding: 0;
+  border: 1.5px solid var(--line); background: var(--card);
+}
+.vai-b-wbox .vai-b-wv { margin: -1px 0 0 -1.5px; }
+.vai-b-wbox .vai-b-wv path { stroke: var(--muted); }
+.vai-b-axis { stroke: var(--line-strong); stroke-width: 1.5; }
+
+/* ---------- diarization ---------- */
+.vai-b-seg {
+  display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; padding: 0 9px; border-radius: 7px;
+  font: 600 12px/1 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+}
+.vai-b-seg i { font-style: normal; font-weight: 700; color: var(--c, var(--muted)); }
+.vai-b-truth {
+  display: grid; place-items: center; box-sizing: border-box; border-radius: 5px;
+  font: 600 11px/1 var(--mono); color: var(--c, var(--muted));
+  border: 1px dashed color-mix(in srgb, var(--c, var(--gray)) 70%, transparent);
+}
+.vai-b-pt {
+  display: grid; place-items: center; box-sizing: border-box; border-radius: 50%;
+  font: 700 11.5px/1 var(--mono); color: var(--badge-ink); background: var(--c, var(--gray));
+  box-shadow: 0 0 0 3px var(--card);
+}
+.stage .vai-b-bad { outline: 2.5px solid var(--red); outline-offset: 2px; }
+.vai-b-tl { display: flex; align-items: baseline; gap: 8px; margin-top: 5px; font: 500 12.5px/1.3 var(--sans); color: var(--text); white-space: nowrap; }
+.vai-b-tl b { flex: none; font: 700 11.5px/1 var(--mono); padding: 3px 6px; border-radius: 5px; color: var(--badge-ink); background: var(--c); }
+.vai-b-tl i { flex: none; width: 66px; font: 500 11px/1 var(--mono); font-style: normal; color: var(--muted); }
+.vai-b-tl span { overflow: hidden; text-overflow: ellipsis; }
+.vai-b-tl.vai-b-bad { outline-offset: 1px; border-radius: 4px; }
+
+/* ---------- noise & accents ---------- */
+.vai-b-wrow {
+  display: flex; align-items: center; gap: 8px; box-sizing: border-box; padding: 0 10px; border-radius: 10px;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 6%, var(--card));
+}
+.vai-b-wl { flex: none; width: 56px; font: 700 12px/1 var(--mono); color: var(--c, var(--text)); }
+.vai-b-gh { display: flex; gap: 8px; font: 600 11px/22px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+.vai-b-gh span { width: 108px; text-align: center; white-space: nowrap; }
+.vai-b-gh span:first-child { width: 88px; text-align: left; }
+.vai-b-rh { display: flex; align-items: center; font: 700 12.5px/1 var(--mono); color: var(--text); }
+.vai-b-cell {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; border-radius: 8px;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+  font: 500 12px/1 var(--mono); color: var(--muted);
+}
+.vai-b-cell b { font: 700 15px/1 var(--mono); color: var(--c, var(--text)); }
+.vai-b-cell i { font-style: normal; font-size: 11px; }
+.vai-b-ovl { display: flex; align-items: center; justify-content: space-between; font: 600 13px/1 var(--mono); color: var(--c, var(--text)); }
+.vai-b-ovl b { font: 700 22px/1 var(--mono); padding: 2px 4px; border-radius: 5px; }
+.vai-b-panel { box-sizing: border-box; }
+.vai-b-sh { font: 600 11px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin: 2px 0 4px; }
+.vai-b-sh + div, .vai-b-br + .vai-b-sh { margin-top: 8px; }
+.vai-b-br { display: flex; align-items: center; gap: 8px; height: 18px; font: 500 12px/1 var(--mono); color: var(--text); }
+.vai-b-br span:first-child { flex: none; width: 68px; white-space: nowrap; }
+.vai-b-br b { flex: none; width: 46px; text-align: right; font-weight: 700; }
+.vai-b-br .vai-b-bar i { background: var(--amber); }
+
+/* ---------- voice cloning risk ---------- */
+.vai-b-req {
+  display: flex; align-items: center; gap: 9px; box-sizing: border-box; padding: 0 10px; border-radius: 8px;
+  font: 500 12.5px/1 var(--sans); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.vai-b-req > b { flex: none; font: 700 12px/1 var(--mono); color: var(--c, var(--muted)); }
+.vai-b-req span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.vai-b-req code { font: 600 12px/1 var(--mono); }
+.vai-b-req em { flex: none; font: 700 11.5px/1 var(--mono); font-style: normal; padding: 4px 7px; border-radius: 6px; color: var(--c, var(--muted)); background: color-mix(in srgb, var(--c, var(--gray)) 14%, transparent); }
+.vai-b-quote { font: italic 500 12.5px/1.4 var(--sans); color: var(--text); white-space: normal; padding: 6px 9px; border-radius: 7px; background: color-mix(in srgb, var(--c) 10%, transparent); }
+.vai-b-sig {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; padding: 3px 8px; border-radius: 6px;
+  font: 500 12px/1.3 var(--sans); color: var(--muted); border: 1px solid var(--line);
+}
+.vai-b-sig b { font: 700 12px/1 var(--mono); }
+.vai-b-sig.vai-b-on { color: var(--text); border-color: color-mix(in srgb, var(--c) 55%, transparent); background: color-mix(in srgb, var(--c) 10%, transparent); }
+.vai-b-sig.vai-b-on b { color: var(--c); }
+.vai-b-score { margin-top: 6px; font: 600 12.5px/1.3 var(--mono); color: var(--text); white-space: nowrap; }
+.vai-b-score b { color: var(--c, var(--text)); font-size: 15px; }
+.vai-b-score em { font-style: normal; color: var(--c, var(--text)); }
+.vai-b-req.green span b { color: var(--green); font-family: var(--sans); }
+.vai-b-rec {
+  display: flex; align-items: baseline; gap: 8px; margin-top: 5px; padding: 6px 8px; border-radius: 7px;
+  font: 500 12px/1.2 var(--sans); color: var(--muted); white-space: nowrap;
+  background: color-mix(in srgb, var(--c) 11%, transparent);
+}
+.vai-b-rec code { font: 700 12px/1 var(--mono); color: var(--text); }
+.vai-b-rec span { flex: 1; }
+.vai-b-rec b { font: 600 12px/1 var(--mono); color: var(--text); }

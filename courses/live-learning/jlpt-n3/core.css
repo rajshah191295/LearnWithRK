@@ -1,0 +1,164 @@
+/* JLPT N3 track — builder A shared styles + Foundations (core.js) stage visuals.
+ * Every class and id is prefixed jn3-a-. intermediate.css adds the 'mid' lesson styles.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* ---------- people: simple SVG figure + name ---------- */
+.jn3-a-fig { text-align: center; z-index: 3; }
+.jn3-a-svg { display: block; width: 64px; height: 64px; overflow: visible; transform-origin: 50% 100%; }
+.jn3-a-svg .jn3-a-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; transition: fill var(--t), stroke var(--t); }
+.jn3-a-svg .jn3-a-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; transition: fill var(--t), stroke var(--t); }
+.jn3-a-svg .jn3-a-eye { fill: var(--text); }
+.jn3-a-svg .jn3-a-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.jn3-a-svg .jn3-a-tie { fill: var(--card); stroke: var(--c, var(--gray)); stroke-width: 1.4; opacity: 0; }
+.jn3-a-fig.jn3-a-mgr .jn3-a-tie { opacity: 1; }
+.jn3-a-fig:not(.jn3-a-hap):not(.jn3-a-sad) .jn3-a-mo-ok,
+.jn3-a-fig.jn3-a-hap .jn3-a-mo-hap,
+.jn3-a-fig.jn3-a-sad .jn3-a-mo-sad { opacity: 1; }
+.jn3-a-fig b, .jn3-a-fig small { display: block; width: 170px; margin-left: -53px; text-align: center; white-space: nowrap; }
+.jn3-a-fig b { font: 700 13px/1.2 var(--sans); color: var(--text); margin-top: 3px; }
+.jn3-a-fig small { font: 500 12px/1.2 var(--mono); color: var(--muted); }
+
+/* ---------- speech bubbles ---------- */
+.jn3-a-bub {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 12px; z-index: 4;
+  font: 500 14px/1.35 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .5);
+}
+.jn3-a-bub.jn3-a-bl::after, .jn3-a-bub.jn3-a-br::after {
+  content: ''; position: absolute; width: 11px; height: 11px; transform: rotate(45deg);
+  background: inherit; border: 0 solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+}
+.jn3-a-bub.jn3-a-bl::after { bottom: -7.5px; left: 28px; border-right-width: 2px; border-bottom-width: 2px; }
+.jn3-a-bub.jn3-a-br::after { bottom: -7.5px; right: 28px; border-right-width: 2px; border-bottom-width: 2px; }
+.jn3-a-bub .jn3-a-jp { font-size: 17px; }
+
+/* ---------- Japanese · kana · romaji · English ---------- */
+.jn3-a-jp { display: block; font: 700 16px/1.35 var(--sans); color: var(--text); }
+.jn3-a-rd { display: block; margin-top: 1px; }
+.jn3-a-ka { font: 500 12.5px/1.3 var(--sans); color: var(--muted); margin-right: 8px; }
+.jn3-a-ro { font: 500 12.5px/1.3 var(--mono); color: var(--c, var(--accent)); }
+.jn3-a-en { display: block; font: 500 12.5px/1.3 var(--sans); color: var(--muted); margin-top: 2px; font-style: italic; }
+.jn3-a-strip {
+  box-sizing: border-box; text-align: center; padding: 7px 14px; border-radius: 12px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--purple)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--purple)) 9%, var(--card));
+}
+.jn3-a-strip .jn3-a-jp { font-size: 19px; }
+.jn3-a-strip .jn3-a-en { display: inline; margin-left: 8px; }
+.jn3-a-strip .jn3-a-rd { display: inline; margin-left: 6px; }
+.jn3-a-tag {
+  box-sizing: border-box; text-align: center; font: 600 12.5px/1.25 var(--mono); padding: 6px 10px; border-radius: 999px; z-index: 4;
+  color: var(--text); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card));
+}
+.jn3-a-li { font: 500 13px/1.35 var(--sans); padding: 6px 9px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); }
+.jn3-a-li .jn3-a-jp { font-size: 15px; }
+.jn3-a-li .jn3-a-en { font-size: 12px; }
+.jn3-a-li.jn3-a-no { background: color-mix(in srgb, var(--red) 13%, transparent); }
+.jn3-a-li.jn3-a-yes { background: color-mix(in srgb, var(--green) 18%, transparent); }
+.jn3-a-li.jn3-a-no .jn3-a-jp, .jn3-a-li.jn3-a-yes .jn3-a-jp { display: inline; }
+.jn3-a-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.jn3-a-pair .jn3-a-li { margin-top: 0; }
+.jn3-a-pair .jn3-a-why { grid-column: 1 / -1; font: 500 12px/1.2 var(--mono); color: var(--muted); padding: 0 4px; }
+.jn3-a-note { font: 500 12.5px/1.35 var(--sans); color: var(--muted); margin-top: 8px; }
+.jn3-a-note b { color: var(--text); }
+.jn3-a-small { font: 500 12px/1.3 var(--mono); color: var(--muted); }
+
+/* reason / result boxes and the link between them */
+.jn3-a-box { box-sizing: border-box; }
+.jn3-a-box .hd { font-size: 12px; margin-bottom: 4px; }
+.jn3-a-box .jn3-a-jp { font-size: 18px; }
+.jn3-a-conn {
+  box-sizing: border-box; text-align: center; padding: 8px 6px; border-radius: 999px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 70%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 18%, var(--card));
+  transition: background-color var(--t), border-color var(--t);
+}
+.jn3-a-conn b { display: block; font: 800 22px/1.15 var(--sans); color: var(--text); }
+.jn3-a-conn small { display: block; font: 600 12px/1.2 var(--mono); color: var(--c, var(--muted)); }
+.jn3-a-conn::before, .jn3-a-conn::after {
+  content: ''; position: absolute; top: 50%; width: 22px; height: 2px; background: var(--line-strong);
+}
+.jn3-a-conn::before { left: -26px; }
+.jn3-a-conn::after { right: -26px; }
+
+/* chips row (scale, V2s) */
+.jn3-a-scl, .jn3-a-chips { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.jn3-a-scl .chip b, .jn3-a-chips .chip b { font: 700 14px/1 var(--sans); color: var(--text); }
+.jn3-a-scl .chip, .jn3-a-chips .chip { font-size: 11.5px; transition: opacity var(--t), box-shadow var(--t), background-color var(--t); }
+.jn3-a-chips .chip small { font: 500 11px/1 var(--mono); color: var(--muted); }
+.jn3-a-scl .chip.jn3-a-dim, .jn3-a-chips .chip.jn3-a-dim { opacity: .35; }
+.jn3-a-scl .chip.jn3-a-on, .jn3-a-chips .chip.jn3-a-on { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 35%, transparent); background: color-mix(in srgb, var(--c) 26%, var(--card)); }
+
+/* grids / tables */
+.jn3-a-grid { display: grid; gap: 4px 10px; align-items: center; }
+.jn3-a-g3 { grid-template-columns: 170px 1fr 1fr; }
+.jn3-a-g3n { grid-template-columns: 120px 1fr 1.4fr; }
+.jn3-a-g4 { grid-template-columns: 200px 200px 30px 1fr; }
+.jn3-a-grid > div { padding: 4px 9px; border-radius: 7px; }
+.jn3-a-grid .jn3-a-th { font: 700 12px/1.2 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.jn3-a-grid .jn3-a-th.green, .jn3-a-grid .jn3-a-th.purple, .jn3-a-grid .jn3-a-th.blue, .jn3-a-grid .jn3-a-th.amber, .jn3-a-grid .jn3-a-th.red { color: var(--c); background: none; }
+.jn3-a-grid b { display: block; font: 700 15px/1.25 var(--sans); color: var(--text); }
+.jn3-a-grid small { display: block; font: 500 11.5px/1.25 var(--mono); color: var(--muted); }
+.jn3-a-grid .green, .jn3-a-grid .purple, .jn3-a-grid .blue, .jn3-a-grid .amber, .jn3-a-grid .red { background: color-mix(in srgb, var(--c) 11%, transparent); }
+.jn3-a-grid .green small, .jn3-a-grid .purple small, .jn3-a-grid .blue small, .jn3-a-grid .amber small { color: var(--c); }
+
+/* fill-the-gap rows */
+.jn3-a-q { margin-top: 8px; padding: 8px 10px; }
+.jn3-a-q .jn3-a-jp { font-size: 17px; }
+.jn3-a-gap {
+  display: inline-block; min-width: 72px; text-align: center; font-style: normal; margin: 0 4px; padding: 0 6px; border-radius: 6px;
+  border-bottom: 2px dashed var(--line-strong); color: var(--muted); transition: background-color var(--t), color var(--t);
+}
+.jn3-a-gap.jn3-a-on { color: var(--text); border-bottom-style: solid; border-color: var(--c); background: color-mix(in srgb, var(--c) 22%, transparent); }
+
+/* ---------- 2. change & decisions ---------- */
+.jn3-a-kind { box-sizing: border-box; min-height: 96px; }
+.jn3-a-kind .jn3-a-jp { font-size: 17px; }
+.jn3-a-kind { transition: opacity var(--t), box-shadow var(--t), background-color var(--t); }
+.jn3-a-kind.jn3-a-dim:not(.hidden) { opacity: .35; }
+.jn3-a-kind.jn3-a-on { background: color-mix(in srgb, var(--c) 16%, var(--card)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 25%, transparent); }
+.jn3-a-cal { display: grid; grid-template-columns: repeat(7, 1fr) 150px; gap: 8px; align-items: stretch; }
+.jn3-a-cal > div[id^="jn3-a-c2-d"] {
+  text-align: center; padding: 6px 0; border-radius: 9px; border: 1.5px dashed var(--line-strong);
+  transition: background-color var(--t), border-color var(--t);
+}
+.jn3-a-cal i { display: block; font: 600 12px/1.2 var(--sans); font-style: normal; color: var(--muted); }
+.jn3-a-cal b { display: block; font: 800 18px/1.2 var(--mono); color: var(--text); }
+.jn3-a-cal small { display: block; font: 700 13px/1.2 var(--mono); color: var(--green); opacity: 0; }
+.jn3-a-cal > div.jn3-a-on { border-style: solid; border-color: color-mix(in srgb, var(--amber) 70%, transparent); background: color-mix(in srgb, var(--amber) 16%, var(--card)); }
+.jn3-a-cal > div.jn3-a-on small { opacity: 1; }
+.jn3-a-tot { display: flex; align-items: center; justify-content: center; font: 600 14px/1.2 var(--mono); color: var(--muted); }
+.jn3-a-tot b { font-size: 22px; color: var(--text); margin: 0 5px; }
+.jn3-a-sign { text-align: center; padding: 4px 0; }
+.jn3-a-sign b { display: block; font: 800 30px/1.3 var(--sans); color: var(--text); letter-spacing: .08em; }
+.jn3-a-sign small { display: block; font: 500 12.5px/1.4 var(--mono); color: var(--muted); }
+
+/* ---------- 3. compound verbs ---------- */
+.jn3-a-part { box-sizing: border-box; text-align: center; }
+.jn3-a-part .hd { text-align: center; font-size: 12px; }
+.jn3-a-part .jn3-a-big { display: block; font: 800 26px/1.25 var(--sans); color: var(--text); }
+.jn3-a-part small { display: block; font: 500 12px/1.3 var(--mono); color: var(--muted); margin-top: 2px; }
+.jn3-a-part .jn3-a-jp { font-size: 22px; }
+.jn3-a-res { transition: box-shadow var(--t), background-color var(--t); }
+.jn3-a-res.jn3-a-on { box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 28%, transparent); background: color-mix(in srgb, var(--green) 16%, var(--card)); }
+.jn3-a-op { text-align: center; font: 800 26px/1 var(--mono); color: var(--muted); }
+.jn3-a-bub.jn3-a-flat { text-align: center; }
+.jn3-a-stems { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 30px; margin-top: 4px; }
+.jn3-a-stems > div { display: flex; align-items: center; gap: 14px; padding: 6px 12px; border-radius: 9px; background: color-mix(in srgb, var(--blue) 9%, transparent); }
+.jn3-a-stems span, .jn3-a-stems b { font: 700 18px/1.2 var(--sans); color: var(--text); }
+.jn3-a-stems b { color: var(--blue); }
+.jn3-a-stems small { display: block; font: 500 11.5px/1.2 var(--mono); color: var(--muted); }
+.jn3-a-stems i { font: 700 16px/1 var(--mono); font-style: normal; color: var(--muted); }
+.jn3-a-tline { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding-top: 18px; }
+.jn3-a-rail { position: absolute; left: 6%; right: 6%; top: 25px; height: 3px; border-radius: 2px; background: var(--line-strong); }
+.jn3-a-tp { position: relative; text-align: center; opacity: .3; transition: opacity var(--t); }
+.jn3-a-tp .jn3-a-dot { display: block; width: 16px; height: 16px; margin: 0 auto 8px; border-radius: 50%; background: var(--card); border: 3px solid var(--blue); }
+.jn3-a-tp.jn3-a-on { opacity: 1; }
+.jn3-a-tp.jn3-a-on .jn3-a-dot { background: var(--blue); }
+.jn3-a-tp .jn3-a-jp { font-size: 19px; }
+.jn3-a-lit { font: 500 12.5px/1.2 var(--mono); color: var(--muted); }
+.jn3-a-ar2 { font: 700 16px/1 var(--mono); color: var(--muted); text-align: center; }
+.jn3-a-grid .jn3-a-mean { font-size: 14px; }

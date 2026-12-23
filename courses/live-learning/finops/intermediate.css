@@ -1,0 +1,55 @@
+/* Cloud Cost & FinOps track — Intermediate (intermediate.js, builder A). Every class is prefixed fno-a-.
+ * Builds on the shared fno-a- pieces in core.css (rows, cells, bars, notes, legend, columns). */
+
+/* ---------- rightsizing: meters, fit, size ladder ---------- */
+.fno-a-meter { flex: none; display: flex; align-items: center; gap: 6px; box-sizing: border-box; }
+.fno-a-meter small { flex: none; width: 26px; font: 600 10.5px/1 var(--mono); color: var(--muted); }
+.fno-a-meter b { flex: none; min-width: 34px; text-align: right; font: 700 12.5px/1 var(--mono); color: var(--text); }
+.fno-a-meter .fno-a-bar { position: relative; overflow: visible; height: 10px; }
+.fno-a-meter .fno-a-bar i { background: var(--c, var(--blue)); }
+.fno-a-tgt {
+  position: absolute; left: 70%; top: -4px; bottom: -4px; width: 0; opacity: 0;
+  border-left: 2px dashed var(--red); transition: opacity var(--t);
+}
+.fno-a-showtgt .fno-a-tgt { opacity: 1; }
+.fno-a-c.fno-a-fit { font: 600 12px/1 var(--mono); color: var(--muted); }
+.fno-a-lad { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 12px; font: 500 12px/1.3 var(--mono); color: var(--text); white-space: nowrap; }
+.fno-a-lad b { color: var(--text); }
+
+/* ---------- commitments: stacked columns and the commit line ---------- */
+.fno-a-pile { width: 30px; display: flex; flex-direction: column-reverse; justify-content: flex-start; }
+.fno-a-seg {
+  display: block; width: 100%; height: 0; flex: none; background: var(--c, var(--gray));
+  transition: height calc(.7s / var(--spd)) ease;
+}
+.fno-a-seg.green { border-radius: 0 0 2px 2px; }
+.fno-a-idle, .fno-a-sw.fno-a-idle {
+  --c: var(--gray);
+  background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--gray) 55%, transparent) 0 4px, transparent 4px 8px);
+  outline: 1px dashed color-mix(in srgb, var(--gray) 70%, transparent); outline-offset: -1px;
+}
+.fno-a-cline { border-top: 2.5px dashed var(--green); z-index: 3; }
+.fno-a-clt {
+  position: absolute; right: 0; top: -22px; padding: 3px 8px; border-radius: 999px;
+  font: 700 11.5px/1.1 var(--mono); white-space: nowrap; color: var(--badge-ink); background: var(--green);
+}
+.fno-a-trow { transition: opacity var(--t), outline-color var(--t); outline: 2px solid transparent; outline-offset: -1px; }
+.fno-a-trow.fno-a-hot { outline: 2px solid var(--amber); }
+.fno-a-trow.fno-a-best { background: color-mix(in srgb, var(--green) 22%, transparent); }
+.fno-a-trow.fno-a-best b { color: var(--green); }
+
+/* ---------- storage tiers ---------- */
+.fno-a-c.fno-a-tc { font: 600 12.5px/1 var(--mono); padding: 6px 6px; border-radius: 6px; border: 1.5px solid transparent; transition: background-color var(--t), border-color var(--t); }
+.fno-a-c.fno-a-tc.fno-a-win { background: color-mix(in srgb, var(--green) 20%, transparent); border-color: var(--green); font-weight: 800; }
+.fno-a-c.fno-a-tc.fno-a-bad { background: color-mix(in srgb, var(--red) 18%, transparent); border-color: var(--red); color: var(--red); }
+.fno-a-tt {
+  display: grid; grid-template-columns: 76px 1fr 1fr 1fr 1fr; gap: 5px 8px; align-items: center;
+  font: 600 12px/1.2 var(--mono); color: var(--text); white-space: nowrap;
+}
+.fno-a-tt i { font: 600 10.5px/1.2 var(--mono); font-style: normal; color: var(--muted); }
+.fno-a-tt .fno-a-tag { justify-self: start; }
+.fno-a-trow2 { display: flex; align-items: center; gap: 8px; margin-top: 7px; font: 600 12px/1 var(--mono); }
+.fno-a-trow2 > i { flex: none; width: 66px; font-style: normal; color: var(--muted); }
+.fno-a-trow2 > b { flex: none; min-width: 58px; text-align: right; color: var(--text); padding: 2px 3px; border-radius: 4px; }
+.fno-a-rule { margin-top: 9px; font: 500 12px/1.3 var(--mono); color: var(--text); min-height: 15px; }
+.field.fno-a-trow { margin-top: 3px; padding: 3px 8px; font-size: 12px; }

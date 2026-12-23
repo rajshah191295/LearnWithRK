@@ -1,0 +1,79 @@
+/* Networking track — intermediate lessons (intermediate.js). Every class is prefixed dnw-m-.
+ * Reuses track.css stage classes (nw-box, nw-tag, nw-mode, nw-x, nw-hl, nw-pipe, nw-path).
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+.dnw-m-center { text-align: center; }
+.dnw-m-note {
+  box-sizing: border-box; padding: 7px 11px; border-radius: 9px;
+  font: 500 12.5px/1.35 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.dnw-m-note b { color: var(--c, var(--text)); }
+
+/* ---------- firewalls: rule table ---------- */
+.dnw-m-thead, .dnw-m-rule {
+  display: grid; grid-template-columns: 26px 1fr 76px; align-items: center; gap: 8px; box-sizing: border-box;
+  padding: 0 10px; white-space: nowrap;
+}
+.dnw-m-thead { font: 700 11.5px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.dnw-m-thead i { font-style: normal; text-align: center; }
+.dnw-m-thead b { text-align: center; }
+.dnw-m-rule {
+  border-radius: 8px; font: 13px/1 var(--mono); color: var(--text); z-index: 2;
+  border: 1.5px solid var(--line-strong); background: var(--card);
+}
+.dnw-m-rule i {
+  font: 800 12px/1 var(--mono); font-style: normal; text-align: center; padding: 4px 0; border-radius: 5px;
+  background: var(--surface-2); color: var(--muted);
+}
+.dnw-m-rule span { overflow: hidden; text-overflow: ellipsis; }
+.dnw-m-rule b {
+  font: 800 12px/1 var(--mono); text-align: center; padding: 5px 0; border-radius: 6px;
+  background: var(--c, var(--gray)); color: var(--badge-ink);
+}
+.dnw-m-rule.dnw-m-pol { border-style: dashed; background: var(--surface-2); }
+.dnw-m-rule.dnw-m-pol span { color: var(--muted); font-style: italic; }
+.dnw-m-rule.dnw-m-bad { border-color: var(--red); background: color-mix(in srgb, var(--red) 10%, var(--card)); }
+.stage .dnw-m-rule.dnw-m-miss:not(.hidden) { opacity: .42; }
+.dnw-m-rule.dnw-m-hit {
+  border-color: var(--c, var(--accent));
+  background: color-mix(in srgb, var(--c, var(--accent)) 16%, var(--card)); font-weight: 700;
+}
+.dnw-m-log {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  font: 12.5px/1 var(--mono); padding: 6px 8px; margin-top: 4px; border-radius: 7px; white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, transparent);
+  transition: opacity var(--t), box-shadow var(--t), background-color var(--t);
+}
+.dnw-m-log span { color: var(--text); overflow: hidden; text-overflow: ellipsis; }
+.dnw-m-log b { color: var(--c, var(--text)); font-weight: 800; }
+.dnw-m-log.hidden { display: none; }
+
+.dnw-m-stack .field { flex-direction: column; align-items: flex-start; gap: 5px; padding: 8px 10px; margin-top: 8px; }
+.dnw-m-stack .field b { white-space: nowrap; padding: 0; }
+
+/* ---------- WebSockets ---------- */
+.dnw-m-ticks { display: flex; gap: 8px; }
+.dnw-m-tick {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0; border-radius: 8px;
+  border: 1.5px dashed var(--line-strong); color: var(--text);
+  transition: opacity var(--t), background-color var(--t), border-color var(--t);
+}
+.dnw-m-tick b { font: 700 12.5px/1 var(--mono); }
+.dnw-m-tick small { font: 600 12px/1 var(--mono); color: var(--muted); }
+.dnw-m-tick.hidden { opacity: .15; }
+.dnw-m-tick.green { border-style: solid; border-color: var(--green); background: color-mix(in srgb, var(--green) 16%, transparent); }
+.dnw-m-tick.green small { color: var(--green); }
+.dnw-m-stat { font: 500 13px/1.4 var(--mono); color: var(--text); margin-top: 9px; white-space: nowrap; }
+.dnw-m-stat b { color: var(--c, var(--accent)); }
+.dnw-m-stat.hidden { visibility: hidden; }
+.dnw-m-frow { display: flex; align-items: center; gap: 5px; margin-top: 12px; font: 14px/1 var(--mono); white-space: nowrap; }
+.dnw-m-frow i { font-style: normal; width: 110px; color: var(--muted); }
+.dnw-m-frow b { margin-left: 10px; color: var(--text); }
+.dnw-m-byte {
+  display: inline-grid; place-items: center; width: 40px; height: 36px; border-radius: 6px;
+  font: 700 14px/1 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+}

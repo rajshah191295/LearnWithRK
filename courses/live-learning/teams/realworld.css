@@ -1,0 +1,180 @@
+/* Managing Teams track — Real world lessons (realworld.js). Every class is prefixed dtm-p-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback.
+ * Text may be Japanese later, so labels wrap where there is room instead of running off. */
+
+.stage .dtm-p-off { opacity: 0; }
+.stage .dtm-p-zone {
+  border-color: color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 6%, transparent);
+}
+.stage .dtm-p-zone .region-l { color: var(--c, var(--muted)); }
+
+/* ---------- shared bits ---------- */
+.dtm-p-mesh { fill: none; stroke: var(--c, var(--gray)); stroke-width: 1.6; opacity: .55; transition: opacity var(--t); }
+.dtm-p-mesh.dtm-p-link { stroke-width: 3; stroke-dasharray: 6 5; opacity: .9; }
+.dtm-p-mesh.dtm-p-off { opacity: 0; }
+.dtm-p-brow {
+  display: flex; align-items: center; gap: 8px; margin-top: 6px;
+  font: 500 12.5px/1.2 var(--sans); color: var(--text);
+}
+.dtm-p-bl { flex: none; width: 150px; }
+.dtm-p-bl:empty { display: none; }
+.dtm-p-trk { flex: 1; height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.dtm-p-trk i { display: block; height: 100%; width: 0; border-radius: 5px; background: var(--c, var(--blue)); transition: width calc(.8s / var(--spd)) ease; }
+.dtm-p-brow > b { flex: none; min-width: 34px; text-align: right; font: 700 13px/1 var(--mono); color: var(--c, var(--text)); }
+.dtm-p-verdict {
+  margin-top: 8px; padding: 6px 10px; border-radius: 8px; text-align: center;
+  font: 700 12.5px/1.25 var(--sans); color: var(--badge-ink); background: var(--c, var(--green));
+}
+.dtm-p-kv {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 5px;
+  padding: 4px 8px; border-radius: 7px; font: 12.5px/1.25 var(--sans);
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent);
+  transition: background-color var(--t);
+}
+.dtm-p-kv i { font-style: normal; color: var(--muted); }
+.dtm-p-kv b { font-weight: 700; color: var(--c, var(--text)); text-align: right; }
+.dtm-p-note { margin-top: 6px; font: 600 12.5px/1.25 var(--sans); color: var(--c, var(--text)); text-align: center; }
+.dtm-p-p { margin: 4px 0 0; font: 12.5px/1.4 var(--sans); color: var(--text); }
+
+/* ---------- merging teams ---------- */
+.dtm-p-tbl { box-sizing: border-box; }
+.dtm-p-hrow {
+  display: grid; grid-template-columns: 78px 1fr 1fr; gap: 4px 6px; align-items: center;
+  margin-top: 6px; padding: 5px 6px 5px 8px; border-radius: 8px;
+  border-left: 4px solid var(--c, var(--gray));
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, transparent);
+  transition: background-color var(--t), border-color var(--t);
+}
+.dtm-p-hrow.dtm-p-hhead {
+  margin-top: 0; padding-top: 0; padding-bottom: 0; border-left-color: transparent; background: transparent;
+  font: 600 11px/1.2 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em;
+}
+.dtm-p-hk { font: 700 12px/1.2 var(--sans); color: var(--text); }
+.dtm-p-hc {
+  padding: 3px 6px; border-radius: 6px; font: 500 11.5px/1.25 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  transition: opacity var(--t);
+}
+.dtm-p-hd {
+  grid-column: 2 / -1; padding: 3px 7px; border-radius: 6px;
+  font: 600 11.5px/1.25 var(--sans); color: var(--badge-ink); background: var(--green);
+}
+.dtm-p-rota { display: flex; gap: 6px; margin: 2px 0 4px; }
+.dtm-p-rc {
+  width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  font: 700 11.5px/1 var(--mono); color: var(--badge-ink); background: var(--c, var(--gray));
+}
+.dtm-p-chart {
+  position: relative; display: flex; justify-content: space-around; align-items: flex-end;
+  height: 86px; padding: 0 4px; border-bottom: 1.5px solid var(--line-strong); margin-bottom: 0;
+}
+.dtm-p-base {
+  position: absolute; left: 0; right: 0; height: 0; border-top: 1.5px dashed var(--muted); opacity: .7;
+}
+.dtm-p-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; width: 40px; height: 100%; }
+.dtm-p-col b { font: 700 11.5px/1 var(--mono); color: var(--c, var(--text)); margin-bottom: 2px; }
+.dtm-p-col i { display: block; width: 24px; border-radius: 4px 4px 0 0; background: var(--c, var(--gray)); }
+.dtm-p-col small { height: 16px; font: 500 10.5px/16px var(--mono); color: var(--muted); white-space: nowrap; }
+
+/* ---------- onboarding ---------- */
+.dtm-p-axis { fill: none; stroke: var(--line-strong); stroke-width: 2; stroke-linecap: round; }
+.dtm-p-gridl { fill: none; stroke: var(--line); stroke-width: 1.4; stroke-dasharray: 4 4; }
+.dtm-p-gap { fill: var(--c, var(--gray)); stroke: none; opacity: .14; transition: opacity var(--t); }
+.wire.dtm-p-curve { stroke: var(--c, var(--blue)); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; transition: stroke-dashoffset calc(1.2s / var(--spd)) ease, opacity var(--t); }
+.dtm-p-tick { font: 500 11.5px/16px var(--mono); color: var(--muted); text-align: right; white-space: nowrap; }
+.dtm-p-tick.dtm-p-c { text-align: center; }
+.dtm-p-tick.dtm-p-r { text-align: right; }
+.dtm-p-clab {
+  z-index: 3; text-align: center; padding: 4px 0; border-radius: 999px;
+  font: 700 12px/1.2 var(--sans); color: var(--c, var(--text));
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+}
+.dtm-p-goals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.dtm-p-goal {
+  padding: 6px 8px; border-radius: 8px; font: 12.5px/1.3 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--purple) 10%, transparent);
+  border-top: 3px solid var(--purple);
+}
+.dtm-p-goal b { display: block; margin-bottom: 3px; font: 700 12.5px/1.2 var(--mono); color: var(--purple); }
+.stage #dtm-p-ob-bub { white-space: normal; }
+
+/* ---------- health check ---------- */
+.dtm-p-arow {
+  display: grid; grid-template-columns: 150px 140px 1fr 58px; gap: 8px; align-items: center;
+  box-sizing: border-box; padding: 0 10px; border-radius: 8px;
+  font: 500 12.5px/1.2 var(--sans); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  border-left: 5px solid var(--c, var(--gray));
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+  transition: opacity var(--t), background-color var(--t), border-color var(--t), box-shadow var(--t);
+}
+.dtm-p-arow.dtm-p-ahead {
+  border: 0; background: transparent; padding-left: 15px;
+  font: 600 11px/1.2 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em;
+}
+.dtm-p-an { font-weight: 600; }
+.dtm-p-dots { display: flex; gap: 4px; }
+.dtm-p-vote { width: 15px; height: 15px; border-radius: 50%; background: var(--c, var(--gray)); flex: none; }
+.dtm-p-sc { display: flex; align-items: center; gap: 6px; }
+.dtm-p-sc b { width: 38px; text-align: right; font: 700 12.5px/1 var(--mono); color: var(--c, var(--text)); }
+.dtm-p-dl { text-align: right; font: 700 12px/1 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; }
+.dtm-p-quote {
+  margin-top: 6px; padding: 6px 9px; border-radius: 8px; font: italic 500 12.5px/1.3 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--red)) 9%, transparent);
+  border-left: 3px solid var(--c, var(--red));
+}
+.dtm-p-act {
+  margin-top: 6px; padding: 5px 8px; border-radius: 8px; font: 12px/1.3 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--amber)) 10%, transparent);
+}
+.dtm-p-act b { display: block; font-weight: 700; color: var(--c, var(--text)); }
+.dtm-p-act span { display: block; }
+.dtm-p-act small { display: block; font: 600 11px/1.3 var(--mono); color: var(--muted); }
+
+/* ---------- cross-functional ---------- */
+.dtm-p-legend { font: 500 11.5px/1.3 var(--sans); color: var(--muted); text-align: right; }
+.dtm-p-legend i { display: inline-block; width: 14px; height: 10px; margin: 0 2px -1px 6px; border-radius: 3px; }
+.dtm-p-lw { border: 1.5px dashed var(--muted); }
+.dtm-p-lk { background: var(--blue); }
+.dtm-p-lane {
+  display: flex; align-items: center; box-sizing: border-box; padding: 0 8px; border-radius: 7px;
+  font: 600 12px/1.15 var(--sans); color: var(--c, var(--text));
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent);
+}
+.dtm-p-seg {
+  display: grid; place-items: center; box-sizing: border-box; border-radius: 5px; overflow: hidden;
+  font: 700 11px/1 var(--mono); color: var(--badge-ink); white-space: nowrap;
+  background: var(--c, var(--gray));
+}
+.dtm-p-seg.dtm-p-wait {
+  color: var(--c, var(--muted)); border: 1.5px dashed var(--c, var(--muted));
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--c, var(--gray)) 14%, transparent) 0 4px, transparent 4px 8px);
+}
+.wire.dtm-p-bounce { stroke: var(--red); stroke-width: 2.6; }
+.dtm-p-tot {
+  text-align: right; font: 700 12.5px/1.3 var(--mono); color: var(--c, var(--text));
+}
+.dtm-p-mx {
+  display: grid; align-items: center; gap: 4px; height: 23px; margin-top: 2px; padding: 0 6px; border-radius: 6px;
+  font: 500 12px/1.15 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, transparent);
+}
+.dtm-p-mx > span { text-align: center; }
+.dtm-p-mx > b { font-weight: 700; color: var(--c, var(--text)); }
+.dtm-p-mx.dtm-p-mxh { margin-top: 0; background: transparent; font: 600 11.5px/1.1 var(--sans); color: var(--muted); }
+.dtm-p-mx.dtm-p-mxh > span:first-child { text-align: left; }
+.dtm-p-mx.dtm-p-mxs { border: 1.5px dashed var(--line-strong); background: transparent; }
+.dtm-p-mx.dtm-p-mxs > span { text-align: left; color: var(--muted); }
+.dtm-p-dot { display: inline-block; width: 13px; height: 13px; border-radius: 50%; background: var(--c, var(--gray)); vertical-align: middle; }
+.dtm-p-dot.dtm-p-new { background: transparent; border: 3px solid var(--c, var(--gray)); box-sizing: border-box; }
+.dtm-p-cnt {
+  justify-self: center; min-width: 26px; padding: 2px 0; border-radius: 6px; text-align: center;
+  font: 700 12px/1.2 var(--mono); color: var(--badge-ink) !important; background: var(--c, var(--gray));
+}
+.dtm-p-big { display: flex; align-items: center; gap: 10px; }
+.dtm-p-big b { font: 800 30px/1 var(--mono); color: var(--c, var(--text)); }
+.dtm-p-big span { font: 600 12.5px/1.3 var(--sans); color: var(--text); }
+.stage .dtm-p-hc.dim { opacity: .55; }

@@ -51,7 +51,7 @@ window.LL_DEEPER = {
   'encapsulation': {
     facts: [
       ['仕組み', 'アクセス修飾子：<code>private</code> &lt; パッケージプライベート &lt; <code>protected</code> &lt; <code>public</code>。'],
-      ['目的', '<b>不変条件</b>を守る：クラス自身のメソッドだけが状態を変更できます。'],
+      ['目標', '<b>不変条件</b>を守る：クラス自身のメソッドだけが状態を変更できます。'],
       ['利点', '呼び出し側を壊さずに内部表現を変更できます。'],
       ['関連', '情報隠蔽、イミュータビリティ（<code>final</code> フィールド、setter なし）。']
     ],

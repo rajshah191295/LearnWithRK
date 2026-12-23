@@ -1,0 +1,135 @@
+/* NLP track — intermediate lessons (intermediate.js). Every class is prefixed dnl-m-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+.dnl-m-off { opacity: 0 !important; }
+.dnl-m-k { font: 600 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); white-space: nowrap; }
+.dnl-m-eq { font: 500 12.5px/1.55 var(--mono); color: var(--text); white-space: nowrap; }
+.dnl-m-eq b { color: var(--c, var(--accent)); }
+.dnl-m-bad { color: var(--red); font-weight: 600; }
+
+/* headline word / new input */
+.dnl-m-word {
+  display: flex; align-items: center; justify-content: center; gap: 12px; box-sizing: border-box; border-radius: 10px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--accent)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--accent)) 9%, var(--card));
+}
+.dnl-m-word code { font: 700 16px/1 var(--mono); color: var(--text); white-space: nowrap; }
+
+/* ---------- subword tokenizers ---------- */
+.dnl-m-lab {
+  display: flex; flex-direction: column; justify-content: center; gap: 4px; box-sizing: border-box; padding: 0 10px;
+  border-radius: 9px; border: 1.5px solid var(--line); background: var(--card);
+}
+.dnl-m-lab b { font: 700 13.5px/1 var(--sans); color: var(--text); white-space: nowrap; }
+.dnl-m-lab small { font: 500 11px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.dnl-m-lane {
+  display: flex; align-items: center; gap: 6px; box-sizing: border-box; padding: 0 10px; border-radius: 9px;
+  border: 1.5px dashed var(--line-strong); background: color-mix(in srgb, var(--surface-2) 50%, transparent);
+  overflow: hidden;
+}
+.dnl-m-tk {
+  display: inline-flex; align-items: center; height: 28px; box-sizing: border-box; padding: 0 8px; border-radius: 7px;
+  font: 600 13.5px/1 var(--mono); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+}
+.dnl-m-lane .dnl-m-tk:only-child { font-size: 14px; }
+.dnl-m-note {
+  display: flex; align-items: center; box-sizing: border-box; padding: 0 10px; border-radius: 9px;
+  font: 600 12px/1.25 var(--sans); color: var(--c, var(--text));
+  border-left: 4px solid var(--c, var(--gray));
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.dnl-m-crow {
+  display: flex; align-items: center; gap: 10px; padding: 4px 8px; margin-top: 4px; border-radius: 7px;
+  font: 500 12.5px/1.2 var(--mono); color: var(--text);
+}
+.dnl-m-crow span { width: 150px; flex: none; white-space: nowrap; font-weight: 600; }
+.dnl-m-crow i { flex: 1; font-style: normal; color: var(--muted); white-space: nowrap; }
+.dnl-m-crow b { flex: none; color: var(--text); }
+.dnl-m-crow.dnl-m-best { background: color-mix(in srgb, var(--green) 16%, transparent); box-shadow: inset 0 0 0 1.5px var(--green); }
+.dnl-m-crow.dnl-m-best b { color: var(--green); }
+.dnl-m-vg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.dnl-m-vg div {
+  display: flex; align-items: baseline; gap: 8px; padding: 6px 10px; border-radius: 8px;
+  background: color-mix(in srgb, var(--c, var(--blue)) 10%, transparent);
+  font: 500 12.5px/1.2 var(--mono); color: var(--text); white-space: nowrap;
+}
+.dnl-m-vg small { font: 600 11px/1 var(--mono); color: var(--muted); }
+.dnl-m-vg b { margin-left: auto; color: var(--c, var(--blue)); font-size: 14px; }
+
+/* ---------- Naive Bayes ---------- */
+.dnl-m-doc {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; box-sizing: border-box; padding: 0 10px;
+  border-radius: 8px; font: 500 12.5px/1 var(--mono); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}
+.dnl-m-doc b {
+  font: 700 11px/1 var(--mono); padding: 4px 7px; border-radius: 5px;
+  background: var(--c, var(--gray)); color: var(--badge-ink);
+}
+.dnl-m-nbc { display: flex; flex-direction: column; gap: 3px; }
+.dnl-m-nbc .hd { margin-bottom: 2px; }
+.dnl-m-kv {
+  display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 3px 6px; border-radius: 6px;
+  font: 500 12px/1.2 var(--mono); color: var(--text); white-space: nowrap; transition: opacity var(--t);
+}
+.dnl-m-kv i { font-style: normal; color: var(--muted); }
+.dnl-m-kv b { font-weight: 700; }
+.dnl-m-kv.dnl-m-sum { margin-top: 2px; background: color-mix(in srgb, var(--c, var(--gray)) 14%, transparent); }
+.dnl-m-kv.dnl-m-sum b { color: var(--c, var(--text)); }
+.dnl-m-pb { display: flex; align-items: center; gap: 6px; margin-top: 4px; transition: opacity var(--t); }
+.dnl-m-pb span { flex: 1; height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.dnl-m-pb span i {
+  display: block; height: 100%; width: 0; border-radius: 5px; background: var(--c, var(--accent));
+  transition: width calc(.8s / var(--spd)) ease;
+}
+.dnl-m-pb b { font: 700 12.5px/1 var(--mono); color: var(--c, var(--text)); min-width: 34px; text-align: right; }
+
+/* ---------- Viterbi lattice ---------- */
+.dnl-m-tok {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 8px;
+  font: 600 14px/1 var(--mono); color: var(--text); white-space: nowrap;
+  border: 2px solid color-mix(in srgb, var(--c, var(--blue)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--blue)) 11%, var(--card));
+}
+.dnl-m-tok.dnl-m-sm { font-size: 13px; border-width: 1.5px; --c: var(--gray); }
+.dnl-m-tok.dnl-m-sm.green { --c: var(--green); }
+.dnl-m-tok.dnl-m-sm.red { --c: var(--red); }
+.dnl-m-tag {
+  display: flex; align-items: center; justify-content: flex-end; box-sizing: border-box; padding: 0 12px;
+  font: 700 13px/1 var(--mono); color: var(--purple); white-space: nowrap;
+}
+.dnl-m-cell {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; box-sizing: border-box;
+  border-radius: 9px; color: var(--text); z-index: 2;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.dnl-m-cell small { font: 600 11px/1 var(--mono); color: var(--muted); visibility: hidden; white-space: nowrap; }
+.dnl-m-cell.dnl-m-em small { visibility: visible; }
+.dnl-m-cell b { font: 700 16px/1 var(--mono); color: var(--c, var(--text)); }
+.dnl-m-cell.gray b { color: var(--text); }
+.dnl-m-cell.red, .dnl-m-cell.green { border-width: 2.5px; }
+.wire.dnl-m-bp { stroke: var(--line-strong); stroke-width: 1.8; }
+.wire.dnl-m-bp.dnl-m-on { stroke: var(--green); stroke-width: 3.2; }
+.wire.dnl-m-bp.drawn.dim { opacity: .22; }
+
+/* ---------- metrics ---------- */
+.dnl-m-span {
+  display: flex; align-items: center; gap: 8px; box-sizing: border-box; padding: 0 8px; border-radius: 7px;
+  font: 500 12.5px/1 var(--mono); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.dnl-m-span b {
+  flex: none; width: 42px; text-align: center; font: 700 10.5px/1 var(--mono); padding: 3px 0; border-radius: 4px;
+  background: var(--c, var(--gray)); color: var(--badge-ink);
+}
+.dnl-m-rl {
+  display: flex; align-items: center; justify-content: flex-end; padding-right: 6px; box-sizing: border-box;
+  font: 600 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); white-space: nowrap;
+}
+.dnl-m-eq.dnl-m-p { white-space: normal; font-size: 12px; line-height: 1.4; margin-top: 2px; }
+.dnl-m-nw { white-space: nowrap; }

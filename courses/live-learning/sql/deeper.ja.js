@@ -121,7 +121,7 @@ window.LL_DEEPER = {
   'transaction': {
     facts: [
       ['ACID', '<b>A</b>tomicity（原子性）、<b>C</b>onsistency（一貫性）、<b>I</b>solation（分離性）、<b>D</b>urability（永続性）'],
-      ['耐久性', '<code>COMMIT</code> 時、成功を返す前に変更が先行書き込みログ（WAL / REDO ログ）に書き込まれる'],
+      ['永続性', '<code>COMMIT</code> 時、成功を返す前に変更が先行書き込みログ（WAL / REDO ログ）に書き込まれる'],
       ['自動コミット', '<code>BEGIN</code> がなければ、多くのクライアントは各文をそれぞれ独立したトランザクションとして実行する'],
       ['セーブポイント', '<code>SAVEPOINT</code> / <code>ROLLBACK TO</code> でトランザクションの一部を取り消す']
     ],

@@ -1,0 +1,85 @@
+/* Algorithms track — Intermediate lessons (intermediate.js). Every class is prefixed dal-m-.
+ * Tone classes (gray/blue/green/...) set --c; these rules only read it, with a fallback. */
+
+.dal-m-center { text-align: center; }
+.dal-m-row { display: flex; gap: 10px; }
+.dal-m-eq { font: 500 14px/1.5 var(--mono); color: var(--text); }
+.dal-m-eq b { color: var(--c, var(--accent)); }
+
+/* two- and five-column value grids inside cards */
+.dal-m-grid5 { display: flex; justify-content: space-between; gap: 8px; font: 500 14px/1.4 var(--mono); color: var(--muted); }
+.dal-m-grid5 span { white-space: nowrap; }
+.dal-m-grid5 b { color: var(--text); margin-left: 6px; }
+.dal-m-grid2 { display: grid; gap: 4px; font: 500 14px/1.4 var(--mono); color: var(--muted); }
+.dal-m-grid2 span { display: flex; justify-content: space-between; gap: 12px; white-space: nowrap; }
+.dal-m-grid2 b { color: var(--text); }
+
+/* ---------- big-o ---------- */
+.dal-m-shape {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; box-sizing: border-box; padding: 0 10px;
+  border-radius: 10px; color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.dal-m-shape b { font: 700 15px/1 var(--mono); color: var(--c, var(--text)); white-space: nowrap; }
+.dal-m-shape small { font: 500 11px/1.1 var(--sans); white-space: nowrap; color: var(--muted); text-align: right; }
+.dal-m-num {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 9px;
+  font: 700 16px/1 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 40%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}
+.dal-m-track { box-sizing: border-box; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+.dal-m-track i {
+  display: block; height: 100%; width: 0; border-radius: 6px; background: var(--c, var(--accent));
+  transition: width calc(.8s / var(--spd)) ease;
+}
+.dal-m-bl { font: 700 13px/1 var(--mono); color: var(--text); text-align: right; white-space: nowrap; }
+
+/* ---------- dfs / topological sort ---------- */
+.wire.dal-m-edge { stroke-dashoffset: 0; opacity: 0; transition: stroke var(--t), stroke-width var(--t), opacity var(--t); }
+.wire.dal-m-edge.drawn { opacity: 1; }
+.wire.dal-m-edge.dal-m-tree { stroke: var(--blue); stroke-width: 3; }
+.wire.dal-m-edge.dal-m-cur { stroke: var(--amber); stroke-width: 4.2; }
+.wire.dal-m-edge.dal-m-skip { stroke: var(--red); stroke-width: 3.2; stroke-dasharray: .06 .04; }
+.wire.dal-m-edge.dal-m-ok { stroke: var(--green); stroke-width: 3.2; }
+.dal-m-slot {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 9px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--amber)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--amber)) 14%, var(--card));
+}
+.dal-m-slot b { font: 600 15px/1 var(--mono); color: var(--text); }
+.dal-m-fin {
+  display: flex; align-items: center; box-sizing: border-box; padding: 0 12px; border-radius: 8px;
+  font: 700 14px/1 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--green)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--green)) 12%, var(--card));
+}
+.dal-m-arr { text-align: center; font: 700 15px/24px var(--mono); color: var(--muted); }
+
+/* ---------- two pointers ---------- */
+.stage .item.range.dal-m-over {
+  border-color: color-mix(in srgb, var(--red) 70%, transparent);
+  background: color-mix(in srgb, var(--red) 8%, transparent);
+}
+.stage .item.range.dal-m-best {
+  border-color: color-mix(in srgb, var(--green) 70%, transparent);
+  background: color-mix(in srgb, var(--green) 9%, transparent);
+}
+.dal-m-lptr { color: var(--purple); }
+
+/* ---------- greedy ---------- */
+.dal-m-mt {
+  display: flex; align-items: center; gap: 6px; box-sizing: border-box; padding: 0 8px; border-radius: 6px; overflow: hidden;
+  font: 700 14px/1 var(--mono); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--blue)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--blue)) 16%, var(--card));
+}
+.dal-m-mt small { font: 600 12px/1 var(--mono); color: var(--muted); }
+.stage .dal-m-mt.dal-m-skip:not(.hidden) { opacity: .7; text-decoration: line-through; border-style: dashed; }
+.dal-m-mt.dal-m-alt { outline: 2.5px dashed var(--purple); outline-offset: 2px; }
+.dal-m-free {
+  background: repeating-linear-gradient(to bottom, var(--accent) 0 7px, transparent 7px 11px);
+  border-radius: 1px;
+}
+.dal-m-side .field i { white-space: nowrap; }

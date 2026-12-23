@@ -3,9 +3,12 @@
 <head>
   <meta charset="utf-8">
   <!--rk:head--><script src="assets/js/rk.js" data-root="" data-course="site" data-ja="assets/js/site.ja.js"></script><!--/rk:head-->
+<!--rk:seo--><link rel="canonical" href="https://rajshah191295.github.io/LearnWithRK/"><link rel="alternate" hreflang="en" href="https://rajshah191295.github.io/LearnWithRK/?lang=en"><link rel="alternate" hreflang="ja" href="https://rajshah191295.github.io/LearnWithRK/?lang=ja"><link rel="alternate" hreflang="x-default" href="https://rajshah191295.github.io/LearnWithRK/"><meta property="og:type" content="website"><meta property="og:site_name" content="RK Innovation · Learn With RK"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:title" content="RK Innovation · Learn With RK"><meta property="og:description" content="Free courses from RK Innovation: animated programming and AI lessons, AWS AI Business Strategist exam prep, and JLPT N5–N1 Japanese."><meta property="og:url" content="https://rajshah191295.github.io/LearnWithRK/"><meta property="og:image" content="https://rajshah191295.github.io/LearnWithRK/assets/img/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="RK Innovation · Learn With RK: free animated lessons in English and Japanese."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="RK Innovation · Learn With RK"><meta name="twitter:description" content="Free courses from RK Innovation: animated programming and AI lessons, AWS AI Business Strategist exam prep, and JLPT N5–N1 Japanese."><meta name="twitter:image" content="https://rajshah191295.github.io/LearnWithRK/assets/img/og-image.png"><!--/rk:seo-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="6f37dfef8c">RK Innovation · Learn With RK</title>
   <meta data-i18n-a="content:240d80190f" name="description" content="Free courses from RK Innovation: animated programming and AI lessons, AWS AI Business Strategist exam prep, and JLPT N5–N1 Japanese.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="assets/css/hub.css">
 <!--rk:css--><link rel="stylesheet" href="assets/css/rk.css"><!--/rk:css-->
 </head>
@@ -59,8 +62,8 @@
         <h3 data-i18n="1a1bddbe0f">Live Learning</h3>
         <p data-i18n="54813721d4">Watch each concept run as a looping animation, synced line by line with real code. Pause, step through and change the speed.</p>
         <ul class="hub-facts">
-          <li data-i18n="2255983fc0"><b>24</b> tracks</li>
-          <li data-i18n="bdeb15e915"><b>237</b> live lessons</li>
+          <li data-i18n="3f56aac7cb"><b>42</b> tracks</li>
+          <li data-i18n="ec504ab667"><b>669</b> live lessons</li>
           <li data-i18n="37cef465b9"><b>7</b> code languages</li>
         </ul>
         <p data-i18n="328ea18c04" class="hub-topics">OOP · Data structures · Algorithms · SQL · Git · Neural networks · LLMs · Computer vision · NLP · MLOps · Cloud · DevOps · Security</p>
@@ -96,6 +99,26 @@
       </a>
     </section>
 
+    <div class="hub-sec-title" id="tools"><h2 data-i18n="0a716a47f5">Learn your way</h2><span data-i18n="b1a3fbdae3">Find, plan and track your learning across every course</span></div>
+    <section data-i18n-a="aria-label:0a716a47f5" class="hub-tools" aria-label="Learn your way">
+      <a class="rk-card hub-tool" href="paths.html">
+        <span class="hub-tool-ic" aria-hidden="true">➜</span>
+        <div class="hub-tool-t"><h3 data-i18n="be81c1c0d0">Learning paths</h3><p data-i18n="76cef1ba6a">Guided routes such as AI engineer, Team lead or Working in Japan</p></div>
+      </a>
+      <a class="rk-card hub-tool" href="progress.html">
+        <span class="hub-tool-ic" aria-hidden="true">★</span>
+        <div class="hub-tool-t"><h3 data-i18n="13208a7640">My progress</h3><p data-i18n="71e47b0b57">Lessons watched, quiz scores, reviews due, export and import</p></div>
+      </a>
+      <a class="rk-card hub-tool" href="whats-new.html" id="hub-new">
+        <span class="hub-tool-ic" aria-hidden="true">✦</span>
+        <div class="hub-tool-t"><h3 data-i18n="4d8dc5fe41">What's new</h3><p data-i18n="ff5a10a8a2">Lessons added in the last 60 days</p></div>
+      </a>
+      <a class="rk-card hub-tool" href="search.html">
+        <span class="hub-tool-ic" aria-hidden="true">⌕</span>
+        <div class="hub-tool-t"><h3 data-i18n="bce0641417">Search</h3><p data-i18n="2be8aacc92">Any lesson, cheat-sheet term or course page · press <kbd>/</kbd></p></div>
+      </a>
+    </section>
+
     <section class="rk-card hub-about">
       <span data-i18n="eeb4050514" class="hub-avatar" aria-hidden="true">RK</span>
       <div class="hub-about-text">
@@ -107,6 +130,7 @@
   </main>
 
   <!--rk:tr--><script>RK.tr()</script><!--/rk:tr-->
+<script src="assets/js/site-pages.js"></script>
 <script>
     /* "Continue where you left off": the last page of each course (saved by rk.js) and the last
        Live Learning lesson (saved by its player). Shown only when there is something to continue. */
@@ -131,7 +155,7 @@
           sub = (ll.track || NAMES[c]) + ' · ' + (ja ? 'レッスン ' + ll.n + ' / ' + ll.of : 'Lesson ' + ll.n + ' / ' + ll.of);
         }
         items.push({ at: it.at || 0, html: '<a class="rk-card hub-rc ' + CLS[c] + '" href="' + esc(it.path) + '"><span class="hub-dot"></span>' +
-          '<span><b>' + esc(title) + '</b><small>' + esc(sub) + '</small></span><span class="hub-rc-go">→</span></a>' });
+          '<div class="hub-tool-t"><h3>' + esc(title) + '</h3><p>' + esc(sub) + '</p></div><span class="hub-rc-go">→</span></a>' });
       });
       if (!items.length) return;
       items.sort(function (a, b) { return b.at - a.at; });

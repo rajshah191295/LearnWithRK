@@ -1,0 +1,49 @@
+/* Design Patterns — intermediate lessons (builder, template-method, state, iterator). Every class is dpt-m- prefixed.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+.dpt-m-sub { font: 12px/1.35 var(--mono); color: var(--muted); }
+.dpt-m-sub b { color: var(--text); }
+.dpt-m-gap { margin-top: 8px; }
+.dpt-m-tag { font-size: 11px; padding: 3px 7px; margin-left: 6px; vertical-align: 1px; }
+.dpt-m-note {
+  box-sizing: border-box; padding: 7px 12px; border-radius: 8px;
+  font: 500 13px/1.35 var(--sans); color: var(--text);
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}
+
+/* template method: highlighted step, console output */
+.field.dpt-m-on { outline: 2.5px solid var(--amber); outline-offset: 1px; }
+.dpt-m-con {
+  margin-top: 2px; padding: 6px 8px; border-radius: 8px; min-height: 96px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--surface-2));
+}
+.dpt-m-ln { font: 500 12.5px/21px var(--mono); color: var(--text); white-space: pre; }
+
+/* state: nodes, arrows, call log */
+.dpt-m-node { text-align: center; }
+.dpt-m-node .hd { font-size: 15px; margin-bottom: 8px; }
+.wire.dpt-m-arr { stroke-width: 2.4; }
+.wire.dpt-m-hot { stroke: var(--amber); stroke-width: 4; }
+.label.dpt-m-al { font: 600 12px var(--mono); color: var(--text); }
+.dpt-m-log {
+  display: flex; flex-direction: column; justify-content: center; gap: 4px; box-sizing: border-box; padding: 0 10px;
+  border-radius: 9px; font: 12px/1.2 var(--mono); color: var(--muted); white-space: nowrap; overflow: hidden;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.dpt-m-log b { font-weight: 700; color: var(--c, var(--text)); }
+
+/* iterator: array cells, moving cursors */
+.dpt-m-cell {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box;
+  border-radius: 10px; z-index: 2;
+  border: 2px solid color-mix(in srgb, var(--c, var(--blue)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--blue)) 12%, var(--card));
+}
+.dpt-m-cell small { font: 600 11px/1 var(--mono); color: var(--muted); }
+.dpt-m-cell b { font: 700 15px/1 var(--mono); color: var(--text); }
+.stage .item.dpt-m-mv {
+  z-index: 3;
+  transition: left calc(.7s / var(--spd)) cubic-bezier(.3, .7, .3, 1), top calc(.7s / var(--spd)) cubic-bezier(.3, .7, .3, 1),
+    opacity var(--t), transform var(--t), box-shadow var(--t);
+}

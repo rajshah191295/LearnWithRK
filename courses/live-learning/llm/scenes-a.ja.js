@@ -143,7 +143,7 @@
         a.add('tk-m5', 'lla-on'); merged(a);
         TW.forEach(function (w, k) {
           range(w.b - w.a + 1).forEach(function (j) { tone(a, 'tk-t' + (w.a + j), w.t); });
-          a.show('tk-b' + k + ' tk-bl' + k);
+          if (w.a !== w.b || w.l) a.show('tk-b' + k); if (w.l) a.show('tk-bl' + k);
         });
       }, wait: 3000 },
       { line: 20, say: '各トークンを<b>語彙</b>で引いて、整数 ID を得ます。', run: function (a) {

@@ -350,7 +350,7 @@
   var TALK = { tell: [80, 20], coach: [30, 70] };
   if (TALK.tell[0] + TALK.tell[1] !== 100 || TALK.coach[0] + TALK.coach[1] !== 100 || STYLES.length !== 6) throw new Error('coaching-style: data');
   var GROW = [
-    ['G', '目的', 'どうなれば良い結果ですか？', 'blue'],
+    ['G', '目標', 'どうなれば良い結果ですか？', 'blue'],
     ['R', '現状', '今、何が起きていますか？', 'purple'],
     ['O', '選択肢', '何ができますか？ ほかには？', 'amber'],
     ['W', '進め方', '何を、いつやりますか？', 'green']

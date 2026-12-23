@@ -1,0 +1,127 @@
+/* Human Philosophy track — Intermediate stage visuals (intermediate.js). Every class is prefixed dph-m-.
+ * Figures, bubbles, quotes and meters reuse track.css (ph-*). Tone classes (gray/blue/...) set --c;
+ * these rules only read it as var(--c, fallback), so they work in light and dark themes. */
+
+/* ---------- shared: title strip, cards, paragraphs, tags ---------- */
+.dph-m-doc {
+  box-sizing: border-box; padding: 9px 14px; border-radius: 10px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.dph-m-doc b { display: block; font: 700 15px/1.25 var(--sans); color: var(--text); }
+.dph-m-doc small { display: block; font: 500 12px/1.3 var(--mono); color: var(--muted); margin-top: 2px; }
+.dph-m-card { box-sizing: border-box; }
+.dph-m-card .hd { white-space: normal; }
+.dph-m-p { margin: 0 0 6px; font: 500 13px/1.38 var(--sans); color: var(--text); }
+.dph-m-p:last-child { margin-bottom: 0; }
+.dph-m-p b { color: var(--c, var(--text)); }
+.dph-m-note { margin: 4px 0 0; font: 500 12px/1.35 var(--sans); color: var(--muted); }
+.dph-m-note b { color: var(--text); }
+.dph-m-wide { text-align: center; font-size: 13.5px; }
+.dph-m-center { text-align: center; }
+.dph-m-big { font: 700 16px/1.3 var(--sans); color: var(--text); margin: 2px 0 8px; }
+.dph-m-big i { color: var(--c, var(--accent)); }
+.dph-m-tag {
+  box-sizing: border-box; text-align: center; padding: 8px 12px; border-radius: 999px; z-index: 6;
+  font: 700 13px/1.25 var(--sans); color: var(--badge-ink); background: var(--c, var(--gray));
+  box-shadow: 0 6px 14px -8px var(--c, var(--gray));
+}
+.dph-m-verd {
+  margin-top: 6px; padding: 6px 10px; border-radius: 8px; text-align: center;
+  font: 700 13px/1.25 var(--mono); color: var(--c, var(--text));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.dph-m-res {
+  margin-top: 6px; padding: 6px 10px; border-radius: 8px;
+  font: 600 12.5px/1.3 var(--sans); color: var(--text);
+  border-left: 4px solid var(--c, var(--gray));
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, var(--card));
+}
+.dph-m-chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 2px 0 4px; }
+.dph-m-chips .chip { font-size: 12px; padding: 5px 9px; }
+.wire.dph-m-arw { stroke: var(--c, var(--line-strong)); stroke-width: 2.5; }
+.wire.dph-m-dash.drawn { stroke-dasharray: .05 .04; stroke-dashoffset: 0; opacity: .7; }
+
+/* ---------- 1. utilitarianism: option cards ---------- */
+.dph-m-oh b { display: block; font: 700 14px/1.2 var(--mono); color: var(--c, var(--text)); }
+.dph-m-oh small { display: block; font: 600 13px/1.25 var(--sans); color: var(--text); margin: 2px 0 6px; }
+.dph-m-row {
+  margin-top: 5px; padding: 5px 7px; border-radius: 7px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent);
+}
+.dph-m-row span { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; }
+.dph-m-row small { font: 500 11.5px/1.2 var(--sans); color: var(--muted); }
+.dph-m-row code { display: block; margin-top: 2px; font: 500 12px/1.3 var(--mono); color: var(--text); white-space: nowrap; }
+.dph-m-row b { font: 700 12.5px/1.2 var(--mono); color: var(--c, var(--text)); white-space: nowrap; }
+.dph-m-tot { margin-top: 8px; font: 600 13px/1.2 var(--mono); color: var(--muted); text-align: right; }
+.dph-m-tot b { font-size: 16px; color: var(--text); }
+.dph-m-bar { margin-top: 6px; height: 12px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; }
+.dph-m-bar i { display: block; height: 100%; width: 0; border-radius: 6px; background: var(--c, var(--accent)); transition: width calc(.9s / var(--spd)) ease; }
+
+/* ---------- 2. Kant: shop counter, maxim, door ---------- */
+.dph-m-ctr {
+  box-sizing: border-box; border-radius: 8px 8px 4px 4px; z-index: 4; display: flex; align-items: center; justify-content: center;
+  background: color-mix(in srgb, var(--amber) 30%, var(--card)); border: 2px solid color-mix(in srgb, var(--amber) 60%, transparent);
+}
+.dph-m-ctr span { font: 800 13px/1 var(--mono); letter-spacing: .2em; color: color-mix(in srgb, var(--amber) 70%, var(--text)); }
+.dph-m-mxt { font: 600 13.5px/1.35 var(--sans); color: var(--text); padding: 6px 8px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--purple)) 10%, transparent); }
+.dph-m-mxt b { color: var(--red); }
+.dph-m-door {
+  box-sizing: border-box; border-radius: 6px 6px 0 0;
+  background: color-mix(in srgb, var(--amber) 22%, var(--surface-2)); border: 2px solid color-mix(in srgb, var(--amber) 55%, var(--line-strong));
+}
+.dph-m-door::after { content: ""; position: absolute; right: 10px; top: 78px; width: 9px; height: 9px; border-radius: 50%; background: var(--amber); }
+
+/* ---------- 3. free will: cups, chain of causes, table, device ---------- */
+.dph-m-cup { text-align: center; }
+.dph-m-cup svg { display: block; width: 56px; height: 52px; overflow: visible; }
+.dph-m-cup small { display: block; font: 600 12px/1.2 var(--mono); color: var(--c, var(--muted)); }
+.dph-m-cupb { fill: color-mix(in srgb, var(--c, var(--gray)) 30%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.dph-m-cuph { fill: none; stroke: var(--c, var(--gray)); stroke-width: 2.5; }
+.dph-m-steam { fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; opacity: .7; }
+.dph-m-cup.glow { border-radius: 12px; }
+.dph-m-askc { text-align: center; padding: 10px 12px; border-radius: 12px; border: 2px dashed color-mix(in srgb, var(--c) 60%, transparent); background: color-mix(in srgb, var(--c) 8%, var(--card)); }
+.dph-m-askc b { color: var(--c); }
+.dph-m-tile {
+  box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6px;
+  border-radius: 8px; border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+  font: 600 12px/1.25 var(--sans); color: var(--text); transform-origin: 100% 100%;
+}
+.stage .dph-m-tile.dph-m-fall { transform: rotate(14deg); }
+.dph-m-tbl { padding: 8px 10px; }
+.dph-m-tr {
+  display: grid; grid-template-columns: 1.4fr 1fr .8fr 1.2fr; gap: 8px; align-items: center;
+  padding: 7px 10px; margin-top: 5px; border-radius: 8px; font: 500 13px/1.25 var(--sans); color: var(--text);
+  border-left: 4px solid var(--c, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 9%, transparent);
+}
+.dph-m-th { margin-top: 0; font: 600 12px/1.2 var(--mono); color: var(--muted); background: none; border-left-color: transparent; }
+.dph-m-tr b { color: var(--c, var(--text)); }
+.dph-m-yn { justify-self: start; font: 700 12px/1 var(--mono); padding: 4px 9px; border-radius: 999px; color: var(--badge-ink); background: var(--c); }
+.dph-m-dev {
+  box-sizing: border-box; padding: 10px 12px 10px 34px; border-radius: 12px;
+  border: 2px solid color-mix(in srgb, var(--c) 60%, transparent); background: color-mix(in srgb, var(--c) 9%, var(--card));
+}
+.dph-m-dev b { display: block; font: 700 13.5px/1.25 var(--sans); color: var(--text); }
+.dph-m-dev small { display: block; margin-top: 3px; font: 600 12px/1.2 var(--mono); color: var(--c); }
+.dph-m-dev i { position: absolute; left: 12px; top: 15px; width: 12px; height: 12px; border-radius: 50%; background: var(--muted); }
+.dph-m-dev.dph-m-armed i { background: var(--amber); animation: ll-blink calc(1s / var(--spd)) infinite; }
+
+/* ---------- 4. social contract: payoff matrix + Rawls chart ---------- */
+.dph-m-mx { box-sizing: border-box; }
+.dph-m-mr { display: grid; grid-template-columns: 90px 1fr 1fr; gap: 6px; margin-top: 6px; align-items: stretch; }
+.dph-m-mh { margin-top: 0; font: 600 12px/1.2 var(--mono); color: var(--amber); text-align: center; }
+.dph-m-mrl { display: flex; align-items: center; font: 600 12px/1.2 var(--mono); color: var(--blue); }
+.dph-m-mc {
+  display: flex; align-items: center; justify-content: center; gap: 14px; height: 50px; border-radius: 10px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  transition: background-color var(--t), border-color var(--t), box-shadow var(--t);
+}
+.dph-m-mc b { font: 800 19px/1 var(--mono); color: var(--c); }
+.dph-m-ch svg { display: block; overflow: visible; }
+.dph-m-axis { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+.dph-m-rb { fill: color-mix(in srgb, var(--c) 60%, var(--card)); stroke: var(--c); stroke-width: 2; }
+.dph-m-tx { font: 500 12px var(--mono); fill: var(--muted); }
+.dph-m-txb { font-weight: 700; font-size: 14px; fill: var(--text); }

@@ -1,0 +1,98 @@
+/* Algorithms track — real-world lessons (realworld.js): hash-dedupe, top-k-heap, lru-cache, trie-autocomplete.
+ * Every class and element id is prefixed dal-p-. Tone classes (gray/blue/green/...) set --c; these rules only read it. */
+
+/* small header chip with a company name */
+.dal-p-co { font: 600 12px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .07em; white-space: nowrap; }
+
+/* hash bucket column */
+.dal-p-bkt {
+  box-sizing: border-box; border-radius: 12px; text-align: center; padding-top: 6px;
+  font: 700 12px/1 var(--mono); color: var(--muted);
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 70%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, transparent);
+}
+.dal-p-bkt.gray { --c: var(--line-strong); }
+
+/* value pill inside a .field, coloured by tone */
+.dal-p-v { color: var(--text); }
+.dal-p-v.green, .dal-p-v.red, .dal-p-v.amber, .dal-p-v.blue { color: var(--c); background: color-mix(in srgb, var(--c) 15%, transparent); }
+
+/* cards whose field labels and values must stay on one line */
+.dal-p-nw .field i, .dal-p-nw .field b { white-space: nowrap; }
+
+/* status line */
+.dal-p-st { text-align: center; }
+.dal-p-st .chip { max-width: 760px; overflow: hidden; text-overflow: ellipsis; }
+
+/* compact decision rows (label · bar · value) */
+.dal-p-cmp {
+  display: flex; align-items: center; gap: 10px; box-sizing: border-box; padding: 0 10px; border-radius: 8px;
+  font: 600 12.5px/1 var(--mono); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.dal-p-cl { flex: none; width: 112px; }
+.dal-p-bar { flex: 1; height: 11px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+.dal-p-bar i { display: block; height: 100%; width: 0; border-radius: 6px; background: var(--c, var(--blue)); transition: width calc(.8s / var(--spd)) ease; }
+.dal-p-cv { flex: none; min-width: 150px; text-align: right; }
+
+/* decision card lines */
+.dal-p-dl { margin: 5px 0 0; font: 12.5px/1.4 var(--sans); color: var(--text); }
+.dal-p-dl b { font-family: var(--mono); color: var(--c, var(--accent)); }
+.dal-p-big { display: block; font: 700 22px/1.2 var(--mono); color: var(--c, var(--accent)); margin: 2px 0 4px; }
+
+/* min-heap slot (round node with an index tag) */
+.dal-p-hs {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 50%;
+  font: 700 19px/1 var(--mono); color: var(--text);
+  border: 2.5px solid color-mix(in srgb, var(--c, var(--gray)) 70%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+}
+.dal-p-hs.dal-p-empty { border-style: dashed; color: var(--muted); background: transparent; }
+.dal-p-hi { text-align: center; font: 500 11px/1 var(--mono); color: var(--muted); }
+
+/* dropped values tray */
+.dal-p-tray { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; min-height: 30px; }
+.dal-p-tray .chip { font-size: 13px; }
+
+/* LRU cache key card */
+.dal-p-kc {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box;
+  border-radius: 12px; color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .45);
+}
+.dal-p-kc b { font: 700 20px/1 var(--mono); }
+.dal-p-kc small { font: 500 11px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.dal-p-rq {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 9px;
+  font: 700 16px/1 var(--mono); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+}
+.dal-p-hm { text-align: center; font: 700 11px/1 var(--mono); color: var(--c, var(--muted)); }
+
+/* word list rows (trie lesson) */
+.dal-p-row {
+  display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; padding: 0 12px; border-radius: 8px;
+  font: 600 14px/1 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  border-left: 5px solid var(--c, var(--gray));
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.dal-p-row span { font: 500 12px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+
+/* trie node + word-end ring */
+.dal-p-tn {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 50%;
+  font: 700 16px/1 var(--mono); color: var(--text);
+  border: 2.5px solid color-mix(in srgb, var(--c, var(--gray)) 70%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+}
+.dal-p-tn.dal-p-root { font-size: 11px; color: var(--muted); }
+.dal-p-tn.dal-p-end { box-shadow: 0 0 0 3px var(--stage), 0 0 0 5.5px color-mix(in srgb, var(--green) 80%, transparent); }
+.dal-p-tn.dal-p-end.glow { box-shadow: 0 0 0 3px var(--stage), 0 0 0 5.5px color-mix(in srgb, var(--green) 80%, transparent), 0 0 0 10px color-mix(in srgb, var(--c) 28%, transparent) !important; }
+.wire.dal-p-te { stroke-dashoffset: 0; transition: stroke var(--t), stroke-width var(--t), opacity var(--t); }
+.wire.dal-p-te.dal-p-hot { stroke: var(--amber); stroke-width: 3.6; }
+.dal-p-sug { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; min-height: 30px; }

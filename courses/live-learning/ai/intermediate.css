@@ -1,0 +1,106 @@
+/* AI track — Intermediate lessons (intermediate.js). Every class and id is prefixed dai-m-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+/* hide/show for SVG shapes (the shared .hidden also scales, which misplaces SVG) */
+.dai-m-off { opacity: 0 !important; }
+.dai-m-right { text-align: right; }
+
+/* plots */
+.dai-m-axis { fill: none; stroke: var(--line-strong); stroke-width: 2; stroke-linecap: round; transition: opacity var(--t); }
+.dai-m-axis.dai-m-faint { opacity: .3; }
+.dai-m-tick { text-align: center; font: 500 11px/1 var(--mono); color: var(--muted); }
+.dai-m-curve {
+  fill: none; stroke: var(--c, var(--purple)); stroke-width: 3.2; stroke-linejoin: round; stroke-linecap: round;
+  transition: d calc(.9s / var(--spd)) cubic-bezier(.3, .7, .3, 1), opacity var(--t);
+}
+.dai-m-err {
+  fill: none; stroke: var(--red); stroke-width: 2; stroke-dasharray: 4 3;
+  transition: d calc(.9s / var(--spd)) cubic-bezier(.3, .7, .3, 1), opacity var(--t);
+}
+.dai-m-guide { fill: none; stroke: var(--line-strong); stroke-width: 1.5; stroke-dasharray: 3 5; transition: opacity var(--t); }
+.dai-m-bound { fill: none; stroke: var(--amber); stroke-width: 2.5; stroke-dasharray: 8 6; transition: opacity var(--t); }
+
+/* dots */
+.dai-m-dot {
+  box-sizing: border-box; border-radius: 50%; display: grid; place-items: center;
+  font: 700 12px/1 var(--mono); color: var(--badge-ink);
+  background: color-mix(in srgb, var(--c, var(--gray)) 78%, var(--card));
+  border: 2px solid var(--c, var(--gray));
+}
+.dai-m-dot.dai-m-wrong { box-shadow: 0 0 0 3px var(--stage, var(--card)), 0 0 0 5.5px var(--red); }
+.dai-m-dot.dai-m-sv { box-shadow: 0 0 0 3px var(--stage, var(--card)), 0 0 0 5.5px var(--c, var(--gray)); }
+.dai-m-dot.dai-m-faint { opacity: .4; }
+.dai-m-star { z-index: 3; background: var(--c, var(--purple)); box-shadow: 0 0 0 3px var(--stage, var(--card)); }
+.dai-m-tag {
+  box-sizing: border-box; text-align: center; white-space: nowrap;
+  font: 700 11.5px/1 var(--mono); padding: 4px 7px; border-radius: 6px;
+  color: var(--c, var(--muted)); background: var(--stage, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+}
+
+/* notes and equations */
+.dai-m-note {
+  box-sizing: border-box; padding: 7px 11px; border-radius: 8px;
+  font: 500 12.5px/1.4 var(--sans); color: var(--text);
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}
+.dai-m-note b { color: var(--c, var(--text)); }
+.dai-m-eq { font: 500 12.5px/1.6 var(--mono); color: var(--text); white-space: nowrap; }
+.dai-m-eq b { color: var(--c, var(--accent)); }
+.dai-m-li { font: 500 12.5px/1.5 var(--sans); color: var(--text); margin-top: 4px; }
+.dai-m-li b { display: inline-block; min-width: 64px; font: 700 12px/1 var(--mono); color: var(--c, var(--accent)); }
+
+/* bars */
+.dai-m-brow { display: flex; align-items: center; gap: 8px; margin-top: 6px; font: 12.5px/1 var(--mono); }
+.dai-m-brow > i { font-style: normal; color: var(--muted); min-width: 76px; white-space: nowrap; }
+.dai-m-brow > b { min-width: 46px; text-align: right; font-weight: 700; color: var(--text); }
+.dai-m-bar { flex: 1; height: 10px; border-radius: 6px; background: var(--surface-2); overflow: hidden; display: flex; }
+.dai-m-bar i {
+  display: block; height: 100%; width: 0; border-radius: 6px; background: var(--c, var(--accent));
+  transition: width calc(.8s / var(--spd)) ease;
+}
+
+/* naive Bayes table */
+.dai-m-nrow {
+  display: grid; grid-template-columns: 1.3fr .7fr 1.1fr .7fr 1.1fr; align-items: center; box-sizing: border-box;
+  padding: 0 10px; border-radius: 8px; font: 13px/1 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 40%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.dai-m-nrow.dai-m-nhead { border-color: transparent; background: transparent; font-weight: 600; color: var(--muted); font-size: 12px; }
+.dai-m-nw { font-weight: 700; color: var(--c, var(--text)); white-space: nowrap; }
+.dai-m-nhead .dai-m-nw { color: var(--muted); }
+.dai-m-nc { text-align: right; padding-right: 8px; }
+.dai-m-np { text-align: right; padding: 2px 4px; border-radius: 4px; color: var(--muted); white-space: nowrap; }
+.dai-m-nrow:not(.dai-m-nhead) .dai-m-np { color: var(--text); font-weight: 600; }
+.dai-m-np.dai-m-hot { background: var(--red); color: var(--badge-ink) !important; }
+
+/* SVM */
+.dai-m-band { fill: color-mix(in srgb, var(--purple) 10%, transparent); stroke: none; transition: opacity var(--t); }
+.dai-m-cand { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 7 5; transition: opacity var(--t); }
+.dai-m-cand.dim { opacity: .3; }
+.dai-m-edge { fill: none; stroke: var(--purple); stroke-width: 1.6; stroke-dasharray: 5 4; transition: opacity var(--t); }
+.dai-m-sline { fill: none; stroke: var(--purple); stroke-width: 3.2; stroke-linecap: round; transition: opacity var(--t); }
+.dai-m-hrow {
+  display: grid; grid-template-columns: 1fr 1.2fr .5fr; align-items: center; gap: 6px;
+  font: 12.5px/1 var(--mono); padding: 6px 8px; margin-top: 4px; border-radius: 7px;
+  background: color-mix(in srgb, var(--c, var(--blue)) 10%, transparent);
+}
+.dai-m-hrow i { font-style: normal; color: var(--muted); }
+.dai-m-hrow b { text-align: right; font-weight: 700; }
+.dai-m-hrow.red b { color: var(--red); }
+
+/* PCA */
+.dai-m-pline { fill: none; stroke: var(--purple); stroke-width: 2; stroke-dasharray: 2 4; stroke-linecap: round; transition: opacity var(--t); }
+.dai-m-vec { fill: none; stroke: var(--c, var(--purple)); stroke-width: 3.5; stroke-linecap: round; transition: opacity var(--t); }
+.dai-m-mat {
+  display: grid; grid-template-columns: repeat(2, 64px); gap: 4px 10px; justify-content: center; padding: 4px 14px;
+  font: 600 14px/1.5 var(--mono); color: var(--text); text-align: right;
+  border-left: 2px solid var(--line-strong); border-right: 2px solid var(--line-strong); border-radius: 4px; width: max-content; margin: 2px auto 0;
+}
+.dai-m-zs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 4px; }
+.dai-m-zs span {
+  text-align: center; font: 600 12.5px/1 var(--mono); padding: 5px 0; border-radius: 6px; color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--green)) 14%, transparent);
+}

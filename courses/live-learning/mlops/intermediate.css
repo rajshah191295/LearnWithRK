@@ -1,0 +1,101 @@
+/* MLOps track — Intermediate lessons (intermediate.js). Every class is prefixed dmo-m-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+.dmo-m-note {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 9px;
+  font: 500 12.5px/1.4 var(--sans); color: var(--text);
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.dmo-m-note b { color: var(--c, var(--text)); }
+.dmo-m-note code, .dmo-m-li code { font: 600 12px/1 var(--mono); }
+
+/* generic table rows inside cards */
+.dmo-m-r {
+  display: grid; align-items: center; gap: 6px; box-sizing: border-box;
+  font: 12px/1.15 var(--mono); color: var(--text); padding: 5px 7px; margin-top: 4px; border-radius: 7px; white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--surface-2));
+  transition: opacity var(--t), background-color var(--t), box-shadow var(--t), transform var(--t);
+}
+.dmo-m-r.hidden { display: none; }
+.dmo-m-r2 { grid-template-columns: 1fr auto; }
+.dmo-m-r3 { grid-template-columns: 1fr 52px 62px; }
+.dmo-m-rc { grid-template-columns: 1fr 150px 150px; }
+.dmo-m-rw { grid-template-columns: minmax(0, 1fr) auto; }
+.dmo-m-r > span:not(:first-child), .dmo-m-r > b { text-align: right; }
+.dmo-m-r i { font-style: normal; color: var(--muted); font-size: 11px; }
+.dmo-m-r.dmo-m-th { background: transparent; color: var(--muted); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; padding-top: 0; padding-bottom: 0; }
+.dmo-m-r.dmo-m-bad { box-shadow: inset 0 0 0 1.5px var(--red); background: color-mix(in srgb, var(--red) 14%, transparent); }
+.dmo-m-r.dmo-m-hot { box-shadow: inset 0 0 0 1.5px var(--c, var(--amber)); }
+.dmo-m-r.dmo-m-pick { box-shadow: inset 0 0 0 1.5px var(--green); background: color-mix(in srgb, var(--green) 16%, transparent); font-weight: 700; }
+.dmo-m-r.dmo-m-key { font-weight: 700; }
+.dmo-m-r.dmo-m-stale b { text-decoration: line-through; text-decoration-thickness: 2px; color: var(--red); }
+.dmo-m-hash {
+  font: 700 11.5px/1 var(--mono); padding: 2px 6px; border-radius: 5px;
+  color: var(--purple); background: color-mix(in srgb, var(--purple) 15%, transparent);
+}
+.dmo-m-sub { font: 600 10.5px/1.2 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-top: 8px; white-space: nowrap; transition: opacity var(--t); }
+.dmo-m-sub.hidden { display: none; }
+.dmo-m-tot { display: flex; justify-content: space-between; font: 12.5px/1 var(--mono); padding: 8px 7px 2px; margin-top: 6px; border-top: 1.5px solid var(--line); }
+.dmo-m-tot span { color: var(--muted); }
+.dmo-m-tot b { color: var(--c, var(--text)); }
+.dmo-m-li { font: 12px/1.45 var(--mono); color: var(--text); margin-top: 3px; white-space: normal; }
+.dmo-m-li b { color: var(--c, var(--text)); }
+.dmo-m-code { font: 600 12px/1 var(--mono); color: var(--text); padding: 6px 8px; border-radius: 6px; background: var(--surface-2); white-space: nowrap; }
+
+/* ---------- model registry ---------- */
+.dmo-m-mhead, .dmo-m-mrow { display: grid; grid-template-columns: 50px 52px 1fr 46px 70px; align-items: center; gap: 6px; box-sizing: border-box; padding: 0 10px; }
+.dmo-m-mhead { font: 700 10.5px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+.dmo-m-mrow {
+  font: 12.5px/1 var(--mono); color: var(--text); border-radius: 9px;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.dmo-m-mrow > b { color: var(--c, var(--text)); }
+.dmo-m-mrow > span:last-child { font-size: 11px; font-weight: 700; color: var(--c, var(--muted)); text-align: right; }
+.dmo-m-ver { font-weight: 800; font-size: 14px; }
+.stage .dmo-m-alias {
+  box-sizing: border-box; text-align: center; z-index: 4;
+  font: 700 11.5px/1 var(--mono); padding: 7px 0; border-radius: 999px;
+  background: var(--c, var(--green)); color: var(--badge-ink); box-shadow: 0 6px 14px -6px var(--c, var(--green));
+  transition: left calc(.9s / var(--spd)) ease, top calc(.9s / var(--spd)) ease, opacity var(--t), transform var(--t);
+}
+.dmo-m-chain { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.dmo-m-chain .chip { font-size: 12px; padding: 5px 8px; }
+.dmo-m-chain i { font-style: normal; color: var(--muted); font-weight: 700; }
+
+/* ---------- ML testing ---------- */
+.dmo-m-t {
+  display: grid; grid-template-columns: 18px 1fr auto; align-items: center; gap: 6px;
+  font: 12.5px/1 var(--mono); color: var(--text); padding: 6px 7px; margin-top: 4px; border-radius: 7px; white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--surface-2));
+  transition: background-color var(--t);
+}
+.dmo-m-t > i { font-style: normal; font-weight: 800; color: var(--c, var(--muted)); text-align: center; }
+.dmo-m-t em { font-style: normal; font-size: 10.5px; color: var(--muted); }
+.dmo-m-pair { display: flex; align-items: center; gap: 8px; font: 13px/1 var(--mono); margin-top: 6px; white-space: nowrap; }
+.dmo-m-pair i { font-style: normal; color: var(--muted); }
+.dmo-m-pair b { font-size: 15px; color: var(--text); margin-right: 10px; }
+.dmo-m-pair em { font-style: normal; font-weight: 700; color: var(--green); margin-left: auto; }
+.dmo-m-sl { display: grid; grid-template-columns: 124px 1fr 40px 54px; align-items: center; gap: 8px; font: 12px/1 var(--mono); color: var(--text); padding: 5px 6px; margin-top: 4px; border-radius: 7px; white-space: nowrap; transition: box-shadow var(--t), background-color var(--t); }
+.dmo-m-sl.dmo-m-sl2 { grid-template-columns: 76px 1fr 40px; }
+.dmo-m-sl b { text-align: right; color: var(--c, var(--text)); }
+.dmo-m-sl small { font-size: 10.5px; color: var(--muted); text-align: right; }
+.dmo-m-sl.red { background: color-mix(in srgb, var(--red) 10%, transparent); }
+.dmo-m-trk { position: relative; display: block; height: 12px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--line); }
+.dmo-m-trk i { display: block; height: 100%; width: 0; border-radius: 6px; background: var(--c, var(--blue)); transition: width calc(.9s / var(--spd)) ease, background-color var(--t); }
+.dmo-m-trk u { position: absolute; top: -4px; bottom: -4px; width: 0; border-left: 2px dashed var(--text); }
+.dmo-m-thl { font: 600 11px/1 var(--mono); color: var(--muted); margin-left: 6px; }
+.dmo-m-ci {
+  box-sizing: border-box; text-align: center; font: 700 13px/1 var(--mono); padding: 11px 0; border-radius: 10px;
+  background: var(--red); color: var(--badge-ink); box-shadow: 0 8px 18px -8px var(--red);
+}
+
+/* ---------- batch vs online ---------- */
+.dmo-m-clock {
+  box-sizing: border-box; text-align: center; font: 700 15px/1 var(--mono); padding: 8px 0; border-radius: 999px;
+  color: var(--text); background: var(--card); border: 2px solid var(--line-strong);
+}
+.dmo-m-lane { font: 700 11px/1 var(--mono); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.dmo-m-app .field b { white-space: nowrap; color: var(--c, var(--text)); }
+.dmo-m-app .field { padding: 6px 7px; }

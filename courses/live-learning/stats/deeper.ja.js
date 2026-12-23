@@ -99,7 +99,7 @@ window.LL_DEEPER = {
     facts: [
       ['p-value', '<code>P(statistic at least as extreme | H0)</code>'],
       ['α', '受け入れる第 1 種の誤りの率。データを見る前に決めておく（多くは 0.05）'],
-      ['消費電力', '<code>1 − β</code> = P(H0 を棄却 | H1 が真)。n と効果量が大きいほど大きくなる'],
+      ['検出力', '<code>1 − β</code> = P(H0 を棄却 | H1 が真)。n と効果量が大きいほど大きくなる'],
       ['2 標本 t 検定', '<code>ttest_ind</code> は既定で分散をプールする。<code>equal_var=False</code> でウェルチの検定になる'],
       ['シーン', 't = 2.65、自由度 = 14、p = 0.019 < 0.05 → H0 を棄却']
     ],

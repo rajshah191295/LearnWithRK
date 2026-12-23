@@ -7,7 +7,7 @@
     python scripts/sync.py --only japanese-jlpt   copy one course (any of the three names)
 
 - courses/live-learning/      <- C:\\RajLocalWork\\Live Learning   (whole folder)
-- courses/aws-ai-strategist/  <- C:\\RajLocalWork\\AIB             (git-tracked files)
+- courses/aws-ai-strategist/  <- C:\\RajLocalWork\\AIB             (git-tracked files; never PDF/audio)
 - courses/japanese-jlpt/      <- C:\\RajLocalWork\\Learn JP\\LearnJapaneseWithRaj
                                  (tracked + new files that .gitignore allows;
                                   never book-source/, tools/ or audio/PDF files)
@@ -150,7 +150,9 @@ def main():
 
     if "aws-ai-strategist" in wanted:
         dst = reset("aws-ai-strategist")
-        copy_list(SRC_AIB, [f for f in git_files(SRC_AIB) if f not in (".nojekyll", "README.md")], dst)
+        copy_list(SRC_AIB, [f for f in git_files(SRC_AIB)
+                            if f not in (".nojekyll", "README.md")
+                            and not f.lower().endswith(NEVER_PUBLISH_EXT)], dst)
         aib_split_app(dst)
 
     if "japanese-jlpt" in wanted:

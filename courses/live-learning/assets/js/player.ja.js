@@ -120,6 +120,102 @@
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ignore */ } }
   };
   LL.store = store;
+  /* the play button's name follows its state (kept out of calls so the i18n extractor finds it) */
+  var PLAY_LABEL = { play: '再生', pause: '一時停止' };
+  var reducedMotion = function () {
+    try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
+  };
+
+  /* ---------------- quiz scores + spaced review ----------------
+   * localStorage 'll-quiz' = { "<track>/<lessonId>": { best, total, tries, last,
+   *   wrong: [{ q: questionIndex, due: ms, s: step }] } }
+   * A missed question is due again after 1 day; each right answer in review moves it on
+   * (3 days, then 7 days, then it is dropped); a wrong review answer starts it over at 1 day.
+   * window.LL_REVIEW is also usable from other pages (e.g. the progress dashboard). */
+  var DAY = 864e5, REVIEW_DAYS = [1, 3, 7];
+  function quizEntry(all, key) {
+    var e = all[key];
+    if (!e || typeof e !== 'object') e = all[key] = { best: 0, total: 0, tries: 0, last: 0, wrong: [] };
+    if (!Array.isArray(e.wrong)) e.wrong = [];
+    return e;
+  }
+  /* review = true: a right answer always moves the question on; false (normal quiz): only when it is due */
+  function reschedule(e, q, ok, review) {
+    var now = Date.now(), w = null, k;
+    for (k = 0; k < e.wrong.length; k++) if (e.wrong[k].q === q) { w = e.wrong[k]; break; }
+    if (!ok) {
+      if (!w) { w = { q: q }; e.wrong.push(w); }
+      w.s = 0; w.due = now + REVIEW_DAYS[0] * DAY;
+      return;
+    }
+    if (!w || (!review && w.due > now)) return;
+    var s = (w.s || 0) + 1;
+    if (s >= REVIEW_DAYS.length) e.wrong.splice(k, 1);
+    else { w.s = s; w.due = now + REVIEW_DAYS[s] * DAY; }
+  }
+  var REVIEW = {
+    /* due questions, oldest first; trackOrNull limits to one track; later = true also lists ones not due yet */
+    due: function (track, later) {
+      var all = store.get('ll-quiz', {}), now = Date.now(), out = [];
+      Object.keys(all).forEach(function (key) {
+        var cut = key.indexOf('/'), t = key.slice(0, cut), id = key.slice(cut + 1), e = all[key];
+        if (cut < 1 || (track && t !== track) || !e || !Array.isArray(e.wrong)) return;
+        e.wrong.forEach(function (w) {
+          if (later || w.due <= now) out.push({ track: t, id: id, q: w.q, due: w.due, s: w.s || 0 });
+        });
+      });
+      return out.sort(function (x, y) { return x.due - y.due; });
+    },
+    /* record a review answer and reschedule the question */
+    answer: function (track, id, q, correct) {
+      var all = store.get('ll-quiz', {}), e = quizEntry(all, track + '/' + id);
+      reschedule(e, +q, !!correct, true);
+      e.last = Date.now();
+      store.set('ll-quiz', all);
+    },
+    /* link to a track's review, relative to the site root (id: only that lesson's questions) */
+    link: function (track, id) {
+      return 'courses/live-learning/' + track + '/index.html#review' + (id ? '/' + id : '');
+    },
+    /* a normal quiz answer (called by the lesson quiz) */
+    quizAnswer: function (key, q, ok) {
+      var all = store.get('ll-quiz', {}), e = quizEntry(all, key);
+      reschedule(e, q, ok, false);
+      e.last = Date.now();
+      store.set('ll-quiz', all);
+    },
+    /* a finished quiz: best score and number of tries */
+    quizDone: function (key, right, total) {
+      var all = store.get('ll-quiz', {}), e = quizEntry(all, key);
+      e.best = Math.max(e.best || 0, right);
+      e.total = total;
+      e.tries = (e.tries || 0) + 1;
+      e.last = Date.now();
+      store.set('ll-quiz', all);
+    }
+  };
+  LL.review = window.LL_REVIEW = REVIEW;
+
+  /* "Report a mistake": a prefilled GitHub issue. Kept in English on purpose (the text is for the
+     maintainer), so it lives under a `url` property, which the i18n extractor skips. */
+  var SITE = 'https://rajshah191295.github.io/LearnWithRK/';
+  var ISSUE = {
+    url: function (i) {
+      var title = 'Mistake in ' + i.track + '/' + i.id + ': ' + i.title;
+      var body = [
+        'Track: ' + i.track + ' (' + i.trackTitle + ')',
+        'Lesson: ' + i.id + ' · ' + i.title,
+        'Step: ' + i.step,
+        'Language: ' + i.lang,
+        'Page: ' + i.page,
+        '',
+        'What is wrong: ',
+        ''
+      ].join('\n');
+      return 'https://github.com/rajshah191295/LearnWithRK/issues/new?title=' + encodeURIComponent(title) +
+        '&body=' + encodeURIComponent(body);
+    }
+  };
 
   /* ---------------- per-render animation API ---------------- */
   function makeApi(p) {
@@ -221,7 +317,7 @@
       '<div class="demo">' +
         '<div class="stage-col">' +
           '<div class="stage-wrap paused"><div class="stage"></div><div class="live-badge"><i></i><span class="lb-on">再生中</span><span class="lb-off">一時停止</span></div><div class="prog"><i></i></div></div>' +
-          '<div class="caption" aria-live="polite"><span class="cap-step"></span><span class="cap-text"></span></div>' +
+          '<div class="caption" aria-live="polite" aria-atomic="true"><span class="cap-step"></span><span class="cap-text"></span></div>' +
           '<div class="controls">' +
             '<button class="cbtn" data-act="prev" title="Previous step (←)" aria-label="Previous step">' + ICON.prev + '</button>' +
             '<button class="cbtn primary" data-act="toggle" title="Play / pause (Space)" aria-label="Play or pause"></button>' +
@@ -229,7 +325,7 @@
             '<button class="cbtn" data-act="restart" title="Restart (R)" aria-label="Restart">' + ICON.restart + '</button>' +
             '<div class="dots"></div>' +
             '<div class="speed" role="group" aria-label="Speed">' +
-              '<button data-spd="0.5">0.5×</button><button data-spd="1">1×</button><button data-spd="2">2×</button>' +
+              '<button data-spd="0.5" aria-pressed="false">0.5×</button><button data-spd="1" aria-pressed="false">1×</button><button data-spd="2" aria-pressed="false">2×</button>' +
             '</div>' +
             '<button class="cbtn" data-act="fullscreen" title="Fullscreen (F)" aria-label="Fullscreen">' + ICON.fullscreen + '</button>' +
           '</div>' +
@@ -246,6 +342,7 @@
     this.stage = $('.stage');
     this.capText = $('.cap-text');
     this.capStep = $('.cap-step');
+    this.captionEl = host.querySelector('.caption');
     this.codeEl = $('.code');
     this.toggleBtn = $('[data-act="toggle"]');
     this.progEl = $('.prog i');
@@ -291,8 +388,11 @@
     this.ro.observe(this.wrap);
     this.fit();
     this.setSpeed(this.speed);
+    /* screen readers: the stage is one picture described by the current step's caption */
+    this.stage.setAttribute('role', 'img');
     this.render();
-    if (opts.autoplay !== false) this.play(); else this.updateUI();
+    /* with reduced motion the lesson waits for the play button */
+    if (opts.autoplay !== false && !reducedMotion()) this.play(); else this.updateUI();
   }
 
   Player.prototype.fit = function () {
@@ -417,7 +517,10 @@
   Player.prototype.setSpeed = function (s) {
     this.speed = s;
     this.stage.style.setProperty('--spd', s);
-    this.host.querySelectorAll('[data-spd]').forEach(function (b) { b.classList.toggle('on', +b.dataset.spd === s); });
+    this.host.querySelectorAll('[data-spd]').forEach(function (b) {
+      b.classList.toggle('on', +b.dataset.spd === s);
+      b.setAttribute('aria-pressed', +b.dataset.spd === s ? 'true' : 'false');
+    });
   };
   Player.prototype.destroy = function () {
     this.playing = false;
@@ -432,19 +535,25 @@
     var self = this, st = this.scene.steps[this.i];
     this.capText.innerHTML = st ? st.say : 'デモをご覧ください。ループ再生されます。';
     this.capStep.textContent = st ? (this.i + 1) + ' / ' + this.n : '•';
+    this.stage.setAttribute('aria-label', (this.scene.title ? this.scene.title + ' · ' : '') +
+      (st ? (this.i + 1) + ' / ' + this.n + ' · ' : '') + this.capText.textContent.replace(/\s+/g, ' ').trim());
     var lines = st && st.line !== undefined ? [].concat(st.line) : [];
     this.lineEls.forEach(function (el, k) { el.classList.toggle('on', lines.indexOf(k) !== -1); });
     if (lines.length) {
       var el = this.lineEls[lines[0]], pre = this.codeEl;
       if (el && (el.offsetTop < pre.scrollTop || el.offsetTop + el.offsetHeight > pre.scrollTop + pre.clientHeight)) {
-        pre.scrollTo({ top: Math.max(0, el.offsetTop - pre.clientHeight / 3), behavior: 'smooth' });
+        pre.scrollTo({ top: Math.max(0, el.offsetTop - pre.clientHeight / 3), behavior: reducedMotion() ? 'auto' : 'smooth' });
       }
     }
     this.dotEls.forEach(function (d, k) {
       d.classList.toggle('on', k === self.i);
       d.classList.toggle('done', k < self.i);
+      if (k === self.i) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current');
     });
     this.toggleBtn.innerHTML = this.playing ? ICON.pause : ICON.play;
+    this.toggleBtn.setAttribute('aria-label', this.playing ? PLAY_LABEL.pause : PLAY_LABEL.play);
+    /* screen readers: read each caption when stepping by hand, but stay quiet while it plays on a loop */
+    this.captionEl.setAttribute('aria-live', this.playing ? 'off' : 'polite');
     if (this.progEl) this.progEl.style.width = ((this.i + 1) / this.n * 100) + '%';
   };
 
@@ -473,6 +582,7 @@
     }
     el.innerHTML = html + '</div></details>';
     el.hidden = false;
+    a11yCards(el);
     el.querySelector('.dp').addEventListener('toggle', function (e) {
       try { localStorage.setItem('ll-deeper-open', e.target.open ? '1' : '0'); } catch (err) { /* ignore */ }
     });
@@ -498,7 +608,54 @@
    * window.LL_PRACTICE = { sceneId: {
    *   quiz:  [{ q: 'question html', o: ['option', ...], a: indexOfRightOption, why: 'explanation html' }],
    *   tryit: { task: 'html', hint: 'html', solution: 'code', lang: 'python' } } } */
-  function renderPractice(el, pr, onPass) {
+  /* quiz feedback text, kept outside the click handlers so the i18n extractor finds it */
+  var QT = {
+    ok: '<b class="pq-ok">✓ 正解です。</b> ',
+    no: '<b class="pq-no">✗ 惜しい、不正解です。</b> ',
+    score: ' 正解</b>',
+    mastered: '<span>レッスン習得 ★</span>',
+    retry: '<button type="button" class="pq-retry">もう一度挑戦</button>',
+    rvAll: 'よくできました。これらの問題は、少し間隔をあけてまた出題されます。',
+    rvSome: '間違えた問題は明日また出題されます。',
+    back: 'レッスンに戻る'
+  };
+  /* Quiz options are drawn in a fixed shuffled order (seeded by lesson id + question number, so the
+   * order is the same on every visit and in both languages). Each button keeps its original index in
+   * data-o, so scoring and the spaced-review store are unchanged. This stops the right answer
+   * sitting in the same place most of the time. */
+  function optionButtons(q, seed) {
+    var h = 2166136261, i, idx = q.o.map(function (_, k) { return k; });
+    for (i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    function rnd() {                       /* mulberry32 */
+      h = (h + 0x6D2B79F5) >>> 0;
+      var t = Math.imul(h ^ (h >>> 15), h | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+    for (i = idx.length - 1; i > 0; i--) {
+      var j = Math.floor(rnd() * (i + 1)), t = idx[i]; idx[i] = idx[j]; idx[j] = t;
+    }
+    return idx.map(function (oi) { return '<button type="button" data-o="' + oi + '">' + q.o[oi] + '</button>'; }).join('');
+  }
+  /* Screen-reader structure added after rendering (done on the DOM so the translated strings stay the same):
+     card titles become level-2 headings (the lesson title is the h1), icon glyphs are hidden, and each quiz
+     card gets a status line that reads out the feedback. */
+  function a11yCards(root) {
+    root.querySelectorAll('.pr-h > b, .dp-card > h4, .cs-card > h3, .pj-card > h3').forEach(function (h) {
+      h.setAttribute('role', 'heading');
+      h.setAttribute('aria-level', '2');
+    });
+    root.querySelectorAll('.pr-ic').forEach(function (i) { i.setAttribute('aria-hidden', 'true'); });
+    root.querySelectorAll('.pr-quiz').forEach(function (card) {
+      if (card.querySelector('.pq-live')) return;
+      var live = document.createElement('p');
+      live.className = 'll-sr pq-live';
+      live.setAttribute('role', 'status');
+      card.insertBefore(live, card.querySelector('.pq'));
+    });
+  }
+  function renderPractice(el, pr, onPass, qkey) {
+    var lid = qkey ? String(qkey).split('/').pop() : '';
     if (!pr || (!pr.quiz && !pr.tryit)) { el.hidden = true; el.innerHTML = ''; return; }
     var html = '<div class="pr-grid">';
     if (pr.quiz && pr.quiz.length) {
@@ -506,7 +663,7 @@
         pr.quiz.length + ' 問</small></div>' +
         pr.quiz.map(function (q, qi) {
           return '<div class="pq" data-q="' + qi + '"><p class="pq-q"><span>' + (qi + 1) + '.</span> ' + q.q + '</p><div class="pq-o">' +
-            q.o.map(function (o, oi) { return '<button type="button" data-o="' + oi + '">' + o + '</button>'; }).join('') +
+            optionButtons(q, lid + ':' + qi) +
             '</div><div class="pq-why" hidden></div></div>';
         }).join('') +
         '<div class="pq-score" hidden></div></div>';
@@ -522,9 +679,10 @@
     }
     el.innerHTML = html + '</div>';
     el.hidden = false;
+    a11yCards(el);
     if (!pr.quiz) return;
     var right = 0, answered = 0, n = pr.quiz.length;
-    var score = el.querySelector('.pq-score');
+    var score = el.querySelector('.pq-score'), live = el.querySelector('.pq-live');
     el.querySelectorAll('.pq').forEach(function (box) {
       var q = pr.quiz[+box.dataset.q];
       box.addEventListener('click', function (e) {
@@ -535,16 +693,20 @@
         b.classList.add(ok ? 'right' : 'wrong');
         box.querySelector('button[data-o="' + q.a + '"]').classList.add('right');
         var why = box.querySelector('.pq-why');
-        why.innerHTML = (ok ? '<b class="pq-ok">✓ Correct.</b> ' : '<b class="pq-no">✗ Not quite.</b> ') + (q.why || '');
+        why.innerHTML = (ok ? QT.ok : QT.no) + (q.why || '');
         why.hidden = false;
+        if (live) live.textContent = why.textContent;
         answered++; if (ok) right++;
+        if (qkey) REVIEW.quizAnswer(qkey, +box.dataset.q, ok);
         if (answered === n) {
+          if (qkey) REVIEW.quizDone(qkey, right, n);
           score.hidden = false;
-          score.innerHTML = '<b>' + right + ' / ' + n + ' correct</b>' +
-            (right === n ? '<span>Lesson mastered ★</span>' : '<button type="button" class="pq-retry">Try again</button>');
+          score.innerHTML = '<b>' + right + ' / ' + n + QT.score +
+            (right === n ? QT.mastered : QT.retry);
           if (right === n && onPass) onPass();
           var rb = score.querySelector('.pq-retry');
-          if (rb) rb.addEventListener('click', function () { renderPractice(el, pr, onPass); });
+          if (live) live.textContent = why.textContent + ' ' + score.textContent;
+          if (rb) rb.addEventListener('click', function () { renderPractice(el, pr, onPass, qkey); });
         }
       });
     });
@@ -576,7 +738,380 @@
         '</div>';
     }
     el.innerHTML = html;
+    a11yCards(el);
   }
+
+  /* ---------------- Live lab: a hands-on playground under the player ----------------
+   * window.LL_LABS = { sceneId: { title, goal, h, build: function (L) { ... } } }   (<track>/labs.js)
+   * build() gets a toolkit L and draws into L.stage (an SVG, viewBox 0 0 800 h, default 360).
+   * Controls go in the side panel; every control change calls the functions given to L.on().
+   *   L.svg(tag, attrs, parent?)      create an SVG element (parent defaults to L.stage); attrs.text = its text
+   *   L.slider({label,min,max,step,value,fmt})   → { value, set(v), input }
+   *   L.select({label, options:[[value,label],..], value})   → { value, set(v) }
+   *   L.check({label, value})         → { value, set(v) }   an on / off switch (alias L.toggle)
+   *   L.button(label, fn, {primary})  a button in the panel
+   *   L.out(label)                    a read-out → .set(html, tone)  tone: good|bad|warn|''
+   *   L.say(html)                     the one-line insight under the stage
+   *   L.on(fn) / L.update()           register / run the redraw functions
+   *   L.drag(el, fn(x, y, ev), {end, label, step, pos})  pointer-drag an SVG element in stage coordinates;
+   *                                   keyboard: the element is focusable and arrow keys move it by `step` (10)
+   *   L.click(fn(x, y, ev))           click / tap on empty stage space; keyboard: arrows move a crosshair, Enter clicks
+   *   L.loop(fn(dt, t))               rAF loop (dt in s); paused off-screen, stopped on destroy;
+   *                                   with prefers-reduced-motion it draws one frame and waits for play / any button
+   *   L.reduce                        true when the viewer prefers reduced motion
+   *   L.rand(seed)                    seeded random() for reproducible demos
+   *   L.color(name)                   a palette colour: red blue amber purple teal green ink muted line
+   * Return an optional cleanup function.
+   * Japanese: labs.ja.js is the translated copy (scripts/i18n-strings.mjs), so nothing is translated here.
+   * Option values (first item of each option) and anything a lab compares must stay plain ids. */
+  var LAB_COL = { red: '#D3261F', blue: '#3B7DD8', amber: '#E8962E', purple: '#9B5FC0', teal: '#0FA38F', green: '#2E9E4F' };
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  /* panel / tool text, kept in one place so the i18n extractor finds it */
+  var LT = {
+    badge: 'ライブラボ',
+    tryIt: '自分で試そう',
+    play: 'アニメーションを再生',
+    expand: '拡大',
+    close: '締め',
+    expandLabel: 'ラボを全画面に拡大',
+    closeLabel: '全画面を閉じる',
+    fit: '全体表示',
+    fitLabel: '図を画面に合わせる',
+    fullLabel: '図を実寸で表示',
+    tapGo: 'タップで拡大',
+    tapHere: 'またはここで操作',
+    kbd: 'キーボード：',
+    kbdDrag: 'Tab キーでハンドルに移動し、矢印キーで動かします（Shift で大きく動きます）。',
+    kbdClick: 'Tab キーで図に移動し、矢印キーで十字カーソルを動かして、Enter キーで点を置きます。',
+    handle: 'ハンドル',
+    arrows: '矢印キーで動かす',
+    cross: '矢印キーで十字カーソルを動かし、Enterキーで点を置きます。'
+  };
+  var labIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  function renderLab(el, lab) {
+    if (el._labStop) { el._labStop(); el._labStop = null; }
+    if (!lab || typeof lab.build !== 'function') { el.hidden = true; el.innerHTML = ''; return false; }
+    var H = lab.h || 360;
+    var title = lab.title || LT.tryIt;
+    var label = String(title).replace(/<[^>]*>/g, '').replace(/"/g, '');
+    el.hidden = false;
+    el.innerHTML = '<div class="lab"><div class="lab-head"><span class="lab-badge"><i></i>' + LT.badge + '</span>' +
+      '<div class="lab-ttl"><b>' + title + '</b>' + (lab.goal ? '<small>' + lab.goal + '</small>' : '') + '</div>' +
+      '<div class="lab-tools">' +
+        '<button type="button" class="lab-motion" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>' + LT.play + '</span></button>' +
+        '<button type="button" class="lab-zoom" hidden aria-pressed="false">1:1</button>' +
+        '<button type="button" class="lab-exp" aria-label="' + LT.expandLabel + '">' + labIcon + '<span>' + LT.expand + '</span></button>' +
+      '</div></div>' +
+      '<div class="lab-body"><div class="lab-stage"><svg viewBox="0 0 800 ' + H + '" role="img" aria-label="' + label + '"></svg>' +
+        '<div class="lab-tap"><button type="button" class="lab-tap-go">' + labIcon + LT.tapGo + '</button>' +
+        '<button type="button" class="lab-tap-here">' + LT.tapHere + '</button></div></div>' +
+      '<div class="lab-panel"></div></div><p class="lab-say" aria-live="polite"></p><p class="lab-kbd" hidden></p></div>';
+    var stage = el.querySelector('.lab-stage svg'), panel = el.querySelector('.lab-panel'), sayEl = el.querySelector('.lab-say');
+    var box = el.querySelector('.lab'), expBtn = el.querySelector('.lab-exp'), zoomBtn = el.querySelector('.lab-zoom');
+    var motionBtn = el.querySelector('.lab-motion'), tap = el.querySelector('.lab-tap'), kbdEl = el.querySelector('.lab-kbd');
+
+    /* ---- full-screen view: on phones the 800-wide drawing is small, so it fills the screen,
+       and "1:1" shows it at its real size (text >= 12 px) with panning ---- */
+    var setZoom = function (on) {
+      box.classList.toggle('lab-z1', on);
+      zoomBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      zoomBtn.textContent = on ? LT.fit : '1:1';
+      zoomBtn.setAttribute('aria-label', on ? LT.fitLabel : LT.fullLabel);
+    };
+    var setFull = function (on) {
+      box.classList.toggle('lab-full', on);
+      document.documentElement.classList.toggle('lab-lock', on);
+      expBtn.querySelector('span').textContent = on ? LT.close : LT.expand;
+      expBtn.setAttribute('aria-label', on ? LT.closeLabel : LT.expandLabel);
+      zoomBtn.hidden = !on;
+      if (on) {
+        if (tap) { tap.remove(); tap = null; }
+        /* real size by default when fitting would shrink the drawing below ~85% */
+        requestAnimationFrame(function () {
+          var w = box.querySelector('.lab-stage').clientWidth;
+          setZoom(w > 0 && w < 680);
+        });
+      } else setZoom(false);
+    };
+    expBtn.addEventListener('click', function () {
+      if (box.classList.contains('lab-full')) {
+        if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+        setFull(false); expBtn.focus(); return;
+      }
+      setFull(true);
+      if (box.requestFullscreen) {
+        box.requestFullscreen().then(function () {
+          try {
+            if (screen.orientation && screen.orientation.lock && matchMedia('(max-width: 900px)').matches) screen.orientation.lock('landscape').catch(function () {});
+          } catch (e) { /* ignore */ }
+        }).catch(function () {});
+      }
+    });
+    zoomBtn.addEventListener('click', function () { setZoom(!box.classList.contains('lab-z1')); });
+    /* phones: suggest the big view with an overlay; "use it here" dismisses it for this visit */
+    var inlineOK = false;
+    try { inlineOK = sessionStorage.getItem('ll-lab-inline') === '1'; } catch (e) { /* ignore */ }
+    if (inlineOK) { tap.remove(); tap = null; }
+    else {
+      tap.querySelector('.lab-tap-go').addEventListener('click', function () { expBtn.click(); });
+      tap.querySelector('.lab-tap-here').addEventListener('click', function () {
+        try { sessionStorage.setItem('ll-lab-inline', '1'); } catch (e) { /* ignore */ }
+        tap.remove(); tap = null;
+      });
+    }
+    var onFs = function () { if (!document.fullscreenElement && box.classList.contains('lab-full')) setFull(false); };
+    document.addEventListener('fullscreenchange', onFs);
+    var onKey = function (e) { if (e.key === 'Escape' && box.classList.contains('lab-full') && !document.fullscreenElement) { setFull(false); expBtn.focus(); } };
+    document.addEventListener('keydown', onKey);
+
+    var fns = [], raf = null, loops = [], alive = true, visible = true, last = 0, uid = 0;
+    /* reduced motion: loops draw one still frame and wait until the viewer presses play / a button */
+    var motionOK = !reducedMotion(), stillDrawn = false;
+    var startMotion = function () {
+      if (motionOK) return;
+      motionOK = true; last = 0; motionBtn.hidden = true;
+      if (!raf && loops.length) raf = requestAnimationFrame(tick);
+    };
+    motionBtn.addEventListener('click', startMotion);
+    panel.addEventListener('click', function (e) { if (e.target.closest('button')) startMotion(); });
+
+    var L = { stage: stage, h: H, w: 800, panel: panel, reduce: !motionOK };
+    L.color = function (n) {
+      if (LAB_COL[n]) return LAB_COL[n];
+      var v = { ink: '--text', muted: '--muted', line: '--line', bg: '--stage', surface: '--surface' }[n];
+      return v ? (getComputedStyle(document.documentElement).getPropertyValue(v).trim() || '#888') : n;
+    };
+    L.svg = function (tag, attrs, parent) {
+      var e = document.createElementNS(SVGNS, tag);
+      for (var k in attrs || {}) { if (k === 'text') e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); }
+      var host = parent === undefined ? stage : parent; if (host) host.appendChild(e);
+      return e;
+    };
+    L.on = function (fn) { fns.push(fn); return fn; };
+    L.update = function () { fns.forEach(function (f) { f(); }); };
+    function field(text) {
+      var w = document.createElement('label'); w.className = 'lab-f';
+      w.innerHTML = '<span class="lab-l"><span>' + text + '</span><output></output></span>';
+      panel.appendChild(w); return w;
+    }
+    L.slider = function (o) {
+      var w = field(o.label), out = w.querySelector('output'), inp = document.createElement('input');
+      inp.type = 'range'; inp.min = o.min; inp.max = o.max; inp.step = o.step || 1; inp.value = o.value;
+      inp.setAttribute('aria-label', String(o.label).replace(/<[^>]*>/g, ''));
+      w.appendChild(inp);
+      var c = { input: inp };
+      var paint = function () {
+        var txt = o.fmt ? o.fmt(+inp.value) : inp.value;
+        out.textContent = txt; inp.setAttribute('aria-valuetext', String(txt).replace(/<[^>]*>/g, ''));
+        var p = (inp.value - o.min) / (o.max - o.min) * 100; inp.style.setProperty('--p', p + '%');
+      };
+      Object.defineProperty(c, 'value', { get: function () { return +inp.value; } });
+      c.set = function (v) { inp.value = v; paint(); };
+      inp.addEventListener('input', function () { paint(); L.update(); });
+      paint(); return c;
+    };
+    L.select = function (o) {
+      var w = field(o.label), s = document.createElement('div'); s.className = 'lab-seg'; s.setAttribute('role', 'radiogroup');
+      s.setAttribute('aria-label', String(o.label).replace(/<[^>]*>/g, ''));
+      var c = { value: o.value === undefined ? o.options[0][0] : o.value };
+      s.innerHTML = o.options.map(function (op, i) { return '<button type="button" role="radio" data-i="' + i + '">' + op[1] + '</button>'; }).join('');
+      var btns = function () { return Array.prototype.slice.call(s.querySelectorAll('button')); };
+      var paint = function () {
+        var list = btns(), any = false;
+        list.forEach(function (b) { var on = String(o.options[+b.dataset.i][0]) === String(c.value); any = any || on; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
+        if (!any && list[0]) list[0].tabIndex = 0;
+      };
+      var choose = function (b) { c.value = o.options[+b.dataset.i][0]; paint(); L.update(); };
+      s.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) choose(b); });
+      /* radio group keyboard: arrows move the choice, roving tabindex */
+      s.addEventListener('keydown', function (e) {
+        var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (!d) return;
+        e.preventDefault(); e.stopPropagation();
+        var list = btns(), i = list.indexOf(document.activeElement);
+        var b = list[(i + d + list.length) % list.length];
+        choose(b); b.focus();
+      });
+      c.set = function (v) { c.value = v; paint(); };
+      w.appendChild(s); paint(); return c;
+    };
+    /* on / off switch. Labs call it as L.check: the i18n extractor skips arguments of calls named
+       `toggle` (classList.toggle), so a label passed to L.toggle would never be translated. */
+    L.check = L.toggle = function (o) {
+      var w = document.createElement('label'); w.className = 'lab-tg';
+      w.innerHTML = '<input type="checkbox"' + (o.value ? ' checked' : '') + '><i></i><span>' + o.label + '</span>';
+      panel.appendChild(w);
+      var inp = w.querySelector('input'), c = {};
+      Object.defineProperty(c, 'value', { get: function () { return inp.checked; } });
+      c.set = function (v) { inp.checked = !!v; };
+      inp.addEventListener('change', L.update); return c;
+    };
+    L.button = function (text, fn, o) {
+      var row = panel.querySelector('.lab-btns:last-child');
+      if (!row) { row = document.createElement('div'); row.className = 'lab-btns'; panel.appendChild(row); }
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'lab-btn' + (o && o.primary ? ' pri' : ''); b.innerHTML = text;
+      b.addEventListener('click', function () { fn(b); });
+      row.appendChild(b); return b;
+    };
+    L.out = function (text) {
+      var outs = panel.querySelector('.lab-outs:last-child');
+      if (!outs) { outs = document.createElement('div'); outs.className = 'lab-outs'; panel.appendChild(outs); }
+      var d = document.createElement('div'); d.className = 'lab-o'; d.innerHTML = '<small>' + text + '</small><b>–</b>';
+      outs.appendChild(d);
+      var b = d.querySelector('b');
+      return { el: d, set: function (html, tone) { b.innerHTML = html; d.className = 'lab-o' + (tone ? ' ' + tone : ''); } };
+    };
+    L.say = function (html) { html = String(html); if (sayEl.innerHTML !== html) sayEl.innerHTML = html; };
+    var toStage = function (ev) {
+      var r = stage.getBoundingClientRect();
+      return [(ev.clientX - r.left) / r.width * 800, (ev.clientY - r.top) / r.height * H];
+    };
+    L.point = toStage;
+    var clampX = function (x) { return Math.max(0, Math.min(800, x)); };
+    var clampY = function (y) { return Math.max(0, Math.min(H, y)); };
+
+    /* ---- keyboard access for the drawing ---- */
+    var kbdNotes = {};
+    var interactive = function (note) {
+      stage.setAttribute('role', 'group');
+      kbdNotes[note] = true;
+      kbdEl.hidden = false;
+      kbdEl.innerHTML = '<b>' + LT.kbd + '</b> ' + Object.keys(kbdNotes).map(function (k) {
+        return k === 'drag' ? LT.kbdDrag : LT.kbdClick;
+      }).join(' ');
+    };
+    var grabs = function () { return Array.prototype.slice.call(stage.querySelectorAll('.lab-grab')); };
+    var centre = function (node) {
+      var r = node.getBoundingClientRect();
+      return toStage({ clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 });
+    };
+    /* labs often redraw their handles on update: give focus back to the handle in the same place */
+    var refocus = function (node, idx) {
+      var again = function () {
+        if (node.isConnected && document.activeElement === node) return;
+        if (stage.contains(document.activeElement) && document.activeElement !== stage) return;
+        var g = grabs()[idx];
+        if (g) g.focus({ preventScroll: true });
+      };
+      again(); requestAnimationFrame(again);
+    };
+    /* L.drag(node, fn(x, y, ev), { end, label, step, pos }) — pos() may return the handle's [x, y] */
+    L.drag = function (node, fn, o) {
+      o = o || {};
+      node.classList.add('lab-grab');
+      interactive('drag');
+      if (!node.hasAttribute('tabindex')) node.setAttribute('tabindex', '0');
+      node.setAttribute('role', 'button');
+      node.setAttribute('aria-roledescription', 'draggable');
+      if (!node.getAttribute('aria-label')) {
+        var txt = (node.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+        node.setAttribute('aria-label', o.label || ((txt ? txt : LT.handle + ' ' + (grabs().indexOf(node) + 1)) + ': ' + LT.arrows));
+      }
+      node.addEventListener('pointerdown', function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        if (node.setPointerCapture) node.setPointerCapture(ev.pointerId);
+        node.classList.add('lab-grabbing');
+        var mv = function (e) { var p = toStage(e); node._llPos = [clampX(p[0]), clampY(p[1])]; fn(node._llPos[0], node._llPos[1], e); };
+        var up = function () {
+          node.classList.remove('lab-grabbing');
+          node.removeEventListener('pointermove', mv); node.removeEventListener('pointerup', up); node.removeEventListener('pointercancel', up);
+          if (o.end) o.end();
+        };
+        node.addEventListener('pointermove', mv); node.addEventListener('pointerup', up); node.addEventListener('pointercancel', up);
+      });
+      node.addEventListener('keydown', function (ev) {
+        var step = ev.shiftKey ? 40 : (o.step || 10), dx = 0, dy = 0;
+        if (ev.key === 'ArrowLeft') dx = -step; else if (ev.key === 'ArrowRight') dx = step;
+        else if (ev.key === 'ArrowUp') dy = -step; else if (ev.key === 'ArrowDown') dy = step;
+        else return;
+        ev.preventDefault(); ev.stopPropagation();
+        startMotion();
+        var c = (o.pos && o.pos()) || node._llPos || centre(node);
+        var idx = grabs().indexOf(node);
+        var nx = clampX(c[0] + dx), ny = clampY(c[1] + dy);
+        /* a tiny drag: grab at the current point (labs that keep a grab offset need it), move, release */
+        fn(clampX(c[0]), clampY(c[1]), ev);
+        fn(nx, ny, ev);
+        if (o.end) o.end();
+        /* remember where this handle is, also on the redrawn node */
+        var g = node.isConnected ? node : grabs()[idx];
+        if (g) g._llPos = [nx, ny];
+        refocus(node, idx);
+      });
+    };
+    /* L.click(fn(x, y, ev)) — a click / tap on empty stage space; keyboard: a focusable crosshair */
+    L.click = function (fn) {
+      stage.classList.add('lab-clickable');
+      interactive('click');
+      stage.setAttribute('tabindex', '0');
+      stage.setAttribute('aria-label', label + '. ' + LT.cross);
+      var cx = 400, cy = H / 2, ch = null;
+      var drawCh = function () {
+        if (!ch) {
+          ch = document.createElementNS(SVGNS, 'g');
+          ch.setAttribute('class', 'lab-cross'); ch.setAttribute('aria-hidden', 'true');
+          ch.innerHTML = '<circle r="13"/><path d="M-24 0h12M12 0h12M0 -24v12M0 12v12"/>';
+        }
+        if (ch.parentNode !== stage || stage.lastChild !== ch) stage.appendChild(ch);
+        ch.setAttribute('transform', 'translate(' + cx + ' ' + cy + ')');
+      };
+      stage.addEventListener('focus', drawCh);
+      stage.addEventListener('keydown', function (ev) {
+        if (ev.target !== stage) return;
+        var step = ev.shiftKey ? 40 : 10;
+        if (ev.key === 'ArrowLeft') cx -= step; else if (ev.key === 'ArrowRight') cx += step;
+        else if (ev.key === 'ArrowUp') cy -= step; else if (ev.key === 'ArrowDown') cy += step;
+        else if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); startMotion(); fn(cx, cy, ev); drawCh(); return; }
+        else return;
+        ev.preventDefault(); ev.stopPropagation();
+        cx = clampX(cx); cy = clampY(cy); drawCh();
+      });
+      /* touch fires on lift without movement (so panning the 1:1 view never adds points) */
+      var down = null;
+      stage.addEventListener('pointerdown', function (ev) {
+        if (ev.target.closest('.lab-grab')) return;
+        if (ev.pointerType === 'touch') { down = [ev.clientX, ev.clientY]; return; }
+        var p = toStage(ev); fn(p[0], p[1], ev);
+      });
+      stage.addEventListener('pointerup', function (ev) {
+        if (!down || ev.pointerType !== 'touch') return;
+        var moved = Math.abs(ev.clientX - down[0]) + Math.abs(ev.clientY - down[1]);
+        down = null;
+        if (moved < 12) { var p = toStage(ev); fn(p[0], p[1], ev); }
+      });
+      stage.addEventListener('pointercancel', function () { down = null; });
+    };
+    L.loop = function (fn) { loops.push(fn); if (!raf) { last = 0; raf = requestAnimationFrame(tick); } };
+    function tick(t) {
+      raf = null; if (!alive) return;
+      var dt = last ? Math.min(0.05, (t - last) / 1000) : 0; last = t;
+      if (!motionOK) {
+        /* one still frame, then wait for the viewer */
+        if (!stillDrawn) { stillDrawn = true; loops.forEach(function (f) { f(0, t / 1000); }); }
+        motionBtn.hidden = false;
+        return;
+      }
+      if (visible) loops.forEach(function (f) { f(dt, t / 1000); });
+      raf = requestAnimationFrame(tick);
+    }
+    L.rand = function (seed) {
+      var s = (seed || 1) >>> 0;
+      return function () { s = (s + 0x6D2B79F5) >>> 0; var x = s; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+    };
+    L.id = function (p) { return (p || 'lab') + (++uid); };
+    var io = window.IntersectionObserver ? new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) last = 0; }) : null;
+    if (io) io.observe(el);
+    var cleanup, ok = true;
+    try { cleanup = lab.build(L); L.update(); } catch (err) { if (window.console) console.error('lab', err); el.hidden = true; ok = false; }
+    el._labStop = function () {
+      alive = false; if (raf) cancelAnimationFrame(raf); if (io) io.disconnect();
+      document.removeEventListener('fullscreenchange', onFs); document.removeEventListener('keydown', onKey);
+      document.documentElement.classList.remove('lab-lock');
+      if (typeof cleanup === 'function') cleanup();
+    };
+    return ok;
+  }
+  LL.renderLab = renderLab;
 
   LL.mountTrack = function (cfg) {
     var core = cfg.scenes.map(function (s) { s.level = lvKey(s.level); return s; });
@@ -590,6 +1125,8 @@
     var deeper = window.LL_DEEPER || {};
     var practice = window.LL_PRACTICE || {};
     var track = window.LL_TRACK || null;
+    var labs = window.LL_LABS || {};
+    var hasLab = function (id) { return Object.prototype.hasOwnProperty.call(labs, id) && labs[id] && typeof labs[id].build === 'function'; };
     var list = document.getElementById('scene-list');
     var host = document.getElementById('player');
     var dp = document.createElement('section');
@@ -604,6 +1141,40 @@
     resEl.className = 'resource';
     resEl.hidden = true;
     host.parentNode.insertBefore(resEl, host);
+    /* spaced review banner (shown when questions of this track are due) */
+    var rv = document.createElement('section');
+    rv.className = 'rv-banner';
+    rv.hidden = true;
+    host.parentNode.insertBefore(rv, pr);
+    /* live lab (window.LL_LABS from <track>/labs.js): between the player and the practice cards */
+    var labEl = document.createElement('section');
+    labEl.className = 'labwrap';
+    labEl.setAttribute('aria-label', LT.badge);
+    labEl.hidden = true;
+    host.parentNode.insertBefore(labEl, pr);
+    /* "Report a mistake" link beside the lesson's meta line; its address is filled in when used */
+    var cur = { id: '', title: '' };
+    var report = document.createElement('a');
+    report.className = 'll-report';
+    report.target = '_blank';
+    report.rel = 'noopener';
+    report.href = 'https://github.com/rajshah191295/LearnWithRK/issues/new';
+    report.title = 'このレッスンとステップを記入済みの GitHub Issue を開きます';
+    report.innerHTML = '<span aria-hidden="true">⚑</span> 誤りを報告';
+    var metaRow = document.querySelector('.scene-head .meta');
+    if (metaRow) metaRow.appendChild(report);
+    else { var h1 = document.getElementById('scene-title'); if (h1) h1.parentNode.insertBefore(report, h1.nextSibling); }
+    var fillReport = function () {
+      var step = player && player.i >= 0 ? player.i + 1 : 0;
+      var here = location.protocol === 'file:' ? SITE + 'courses/live-learning/' + trackKey + '/index.html' : location.href.split('#')[0];
+      report.href = ISSUE.url({
+        track: trackKey, trackTitle: cfg.title, id: cur.id, title: cur.title,
+        step: player ? (step || '-') + ' / ' + player.n : '-',
+        lang: document.documentElement.lang || 'en',
+        page: here + '#' + cur.id + (step ? '/' + step : '')
+      });
+    };
+    ['mousedown', 'focus', 'touchstart', 'click'].forEach(function (ev) { report.addEventListener(ev, fillReport, { passive: true }); });
     var hint = document.querySelector('.kbd-hint');
     var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     var player = null, speed = 1;
@@ -658,12 +1229,95 @@
       if (s.level !== prevLv && (multi || !isCore)) head = '<div class="side-sec lv-' + s.level + '"><span>' + lvLabel(s.level) + '</span></div>';
       if (isCore && s.section && (k === 0 || scenes[k - 1].section !== s.section)) head += '<div class="side-sec sec2"><span>' + s.section + '</span></div>';
       return head + '<a href="#' + s.id + '" data-id="' + s.id + '"' + (!isCore ? ' class="adv lv-' + s.level + '"' : '') + '><span class="num">' + String(k + 1).padStart(2, '0') +
-        '</span><span class="nm"><b>' + s.title + '</b><small>' + s.pillar + '</small></span><i class="tick" aria-hidden="true"></i></a>';
+        '</span><span class="nm"><b>' + s.title + '</b><small>' + s.pillar + (hasLab(s.id) ? ' <em class="lab-tag">' + LT.badge + '</em>' : '') + '</small></span><i class="tick" aria-hidden="true"></i></a>';
     }).join('') + (track ? '<div class="side-sec lv-res"><span>トラック教材</span></div>' + RES.filter(function (r) { return track[r.id]; }).map(function (r) {
       return '<a href="#' + r.id + '" data-res="' + r.id + '" class="res"><span class="num">' + (r.id === 'cheatsheet' ? '≡' : '⚑') +
         '</span><span class="nm"><b>' + r.title + '</b><small>' + r.small + '</small></span></a>';
     }).join('') : '');
     paintProgress();
+
+    /* ---- spaced review ---- */
+    function dueHere(onlyId) {
+      return REVIEW.due(trackKey).filter(function (it) {
+        var p = practice[it.id];
+        return (!onlyId || it.id === onlyId) && p && p.quiz && p.quiz[it.q];
+      });
+    }
+    function paintReview(inReview) {
+      var n = inReview ? 0 : dueHere().length;
+      rv.hidden = !n;
+      if (!n) { rv.innerHTML = ''; return; }
+      rv.innerHTML = '<span class="rv-ic" aria-hidden="true">↻</span><span class="rv-t"><b>間隔をあけた復習</b><small>' +
+        (n === 1 ? '以前のクイズから 1 問が復習のタイミングです' : '以前のクイズから {n} 問が復習のタイミングです').replace('{n}', n) +
+        '</small></span><a class="rv-go" href="#review">復習を始める</a>';
+    }
+    function backHref() {
+      var last = store.get('ll-last', {});
+      return '#' + (last && last.t === trackKey && last.id ? last.id : scenes[0].id);
+    }
+    function showReview(onlyId) {
+      var items = dueHere(onlyId);
+      if (onlyId && !items.length) items = dueHere();
+      if (player) { speed = player.speed; player.destroy(); player = null; }
+      host.hidden = true; dp.hidden = true; pr.hidden = true; if (hint) hint.hidden = true;
+      renderLab(labEl, null);
+      document.documentElement.classList.remove('ll-cs');
+      resEl.hidden = false;
+      paintReview(true);
+      cur = { id: 'review', title: '間隔をあけた復習' };
+      document.getElementById('scene-title').textContent = '間隔をあけた復習';
+      document.getElementById('scene-tag').innerHTML = cfg.title + ' · ' + '間違えた問題は 1 日後、3 日後、7 日後に再び出題されます';
+      document.getElementById('scene-pillar').textContent = '見直し';
+      var lv = document.getElementById('scene-level'); if (lv) lv.hidden = true;
+      document.getElementById('scene-count').textContent = '';
+      document.title = '間隔をあけた復習' + ' · ' + cfg.title + ' · Live Learning';
+      list.querySelectorAll('a').forEach(function (a) { a.classList.remove('on'); });
+      pager('prev-scene', { id: backHref().slice(1), title: QT.back }, '← 前へ');
+      pager('next-scene', null, '');
+      window.scrollTo(0, 0);
+      if (!items.length) {
+        resEl.innerHTML = '<div class="pr-card rv-empty"><p>今は復習する問題はありません。クイズで間違えた問題は、1 日後にここに表示されます。</p>' +
+          '<a class="rv-go" href="' + backHref() + '">' + QT.back + '</a></div>';
+        return;
+      }
+      var byId = {};
+      scenes.forEach(function (sc) { byId[sc.id] = sc; });
+      var n = items.length, right = 0, answered = 0;
+      resEl.innerHTML = '<div class="pr-card pr-quiz rv-quiz"><div class="pr-h"><span class="pr-ic">↻</span><b>間隔をあけた復習</b><small>' +
+        n + ' 問</small></div>' +
+        items.map(function (it, k) {
+          var q = practice[it.id].quiz[it.q], sc = byId[it.id];
+          return '<div class="pq" data-k="' + k + '"><p class="rv-from"><a href="#' + it.id + '">' + (sc ? sc.title : it.id) + '</a></p>' +
+            '<p class="pq-q"><span>' + (k + 1) + '.</span> ' + q.q + '</p><div class="pq-o">' +
+            optionButtons(q, it.id + ':' + it.q) +
+            '</div><div class="pq-why" hidden></div></div>';
+        }).join('') + '<div class="pq-score" hidden></div></div>';
+      a11yCards(resEl);
+      var score = resEl.querySelector('.pq-score'), live = resEl.querySelector('.pq-live');
+      resEl.querySelectorAll('.pq').forEach(function (box) {
+        var it = items[+box.dataset.k], q = practice[it.id].quiz[it.q];
+        box.addEventListener('click', function (e) {
+          var b = e.target.closest('button[data-o]');
+          if (!b || box.classList.contains('answered')) return;
+          var ok = +b.dataset.o === q.a;
+          box.classList.add('answered', ok ? 'ok' : 'bad');
+          b.classList.add(ok ? 'right' : 'wrong');
+          box.querySelector('button[data-o="' + q.a + '"]').classList.add('right');
+          var why = box.querySelector('.pq-why');
+          why.innerHTML = (ok ? QT.ok : QT.no) + (q.why || '');
+          why.hidden = false;
+          live.textContent = why.textContent;
+          REVIEW.answer(trackKey, it.id, it.q, ok);
+          answered++; if (ok) right++;
+          if (answered === n) {
+            score.hidden = false;
+            score.innerHTML = '<b>' + right + ' / ' + n + QT.score + '<small>' + (right === n ? QT.rvAll : QT.rvSome) +
+              '</small><a class="pq-retry" href="' + backHref() + '">' + QT.back + '</a>';
+            live.textContent = why.textContent + ' ' + score.textContent;
+          }
+        });
+      });
+    }
 
     function pager(id, s, label) {
       var el = document.getElementById(id);
@@ -677,8 +1331,19 @@
       var r = RES.filter(function (x) { return x.id === id; })[0];
       if (player) { speed = player.speed; player.destroy(); player = null; }
       host.hidden = true; dp.hidden = true; pr.hidden = true; if (hint) hint.hidden = true;
+      renderLab(labEl, null);
       resEl.hidden = false;
       renderResource(resEl, id, track);
+      paintReview(false);
+      cur = { id: id, title: r.title };
+      document.documentElement.classList.toggle('ll-cs', id === 'cheatsheet');
+      if (id === 'cheatsheet') {
+        var canon = SITE + 'courses/live-learning/' + trackKey + '/index.html#cheatsheet';
+        resEl.insertAdjacentHTML('afterbegin',
+          '<div class="cs-print-h"><b>' + cfg.title + ' · ' + r.title + '</b><span>' + canon + '</span></div>' +
+          '<div class="cs-tools"><button type="button" class="cs-print"><span aria-hidden="true">⎙</span> 印刷 / PDF として保存</button></div>');
+        resEl.querySelector('.cs-print').addEventListener('click', function () { window.print(); });
+      }
       document.getElementById('scene-title').textContent = r.title;
       document.getElementById('scene-tag').innerHTML = cfg.title + ' · ' + r.small;
       document.getElementById('scene-pillar').textContent = 'トラック教材';
@@ -694,6 +1359,12 @@
     function load() {
       /* hash format: #scene-id  or  #scene-id/N  (opens paused on step N, 1-based) */
       var parts = location.hash.slice(1).split('/');
+      /* #review, #review/<lessonId> or #<lessonId>?review open the spaced review */
+      var hasReviewScene = scenes.some(function (x) { return x.id === 'review'; });
+      if (parts[0] === 'review' && !hasReviewScene) { showReview(parts[1]); return; }
+      var rq = /^(.+?)[?&]review$/.exec(location.hash.slice(1));
+      if (rq) { showReview(rq[1]); return; }
+      document.documentElement.classList.remove('ll-cs');
       if (track && track[parts[0]] && RES.some(function (r) { return r.id === parts[0]; })) { showResource(parts[0]); return; }
       host.hidden = false; resEl.hidden = true; if (hint) hint.hidden = false;
       var idx = -1, startStep = parseInt(parts[1], 10);
@@ -715,8 +1386,11 @@
       lv.textContent = s.level === 'core' ? '' : lvLabel(s.level);
       lv.className = 'pill lvl lv-' + s.level;
       lv.hidden = s.level === 'core';
-      renderPractice(pr, practice[s.id], function () { markMastered(s.id); });
+      renderPractice(pr, practice[s.id], function () { markMastered(s.id); }, trackKey + '/' + s.id);
       renderDeeper(dp, deeper[s.id]);
+      renderLab(labEl, hasLab(s.id) ? labs[s.id] : null);
+      paintReview(false);
+      cur = { id: s.id, title: s.title };
       document.getElementById('scene-count').textContent = (idx + 1) + ' / ' + scenes.length;
       document.title = s.title + ' · ' + cfg.title + ' · Live Learning';
       list.querySelectorAll('a').forEach(function (a) { a.classList.toggle('on', a.dataset.id === s.id); });
@@ -736,8 +1410,10 @@
     document.addEventListener('keydown', function (e) {
       if (!player || e.metaKey || e.ctrlKey || e.altKey) return;
       if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+      /* keys inside a lab belong to the lab's controls */
+      if (e.target.closest && e.target.closest('.labwrap')) return;
       if (e.code === 'Space') {
-        if (e.target.closest && e.target.closest('button, a')) return;
+        if (e.target.closest && e.target.closest('button, a, summary, [role="button"], [role="radio"], [role="tab"], [contenteditable]')) return;
         e.preventDefault();
         player.toggle();
       } else if (e.key === 'ArrowRight') player.next();
@@ -748,7 +1424,31 @@
     });
     load();
     if (/[?&]llcheck\b/.test(location.search)) selfCheck(scenes);
+    if (/[?&]labcheck\b/.test(location.search)) labCheck(scenes, labs);
   };
+
+  /* ?labcheck — build every live lab off-screen and report errors into <pre id="labcheck">;
+     keys of LL_LABS that match no lesson are listed as "orphan". */
+  function labCheck(scenes, labs) {
+    var out = [], box = document.createElement('section');
+    box.style.cssText = 'position:absolute;left:-9999px;top:0;width:1100px';
+    document.body.appendChild(box);
+    var ids = {};
+    scenes.forEach(function (s) { ids[s.id] = 1; });
+    Object.keys(labs).forEach(function (id) {
+      var err = '', orig = window.console && console.error;
+      if (orig) console.error = function () { err = err || Array.prototype.map.call(arguments, function (a) { return a && a.message ? a.message : String(a); }).join(' '); };
+      var ok = false;
+      try { ok = renderLab(box, labs[id]); } catch (e) { err = e.message; }
+      if (orig) console.error = orig;
+      var n = box.querySelectorAll('.lab-stage svg *').length, c = box.querySelectorAll('.lab-panel input, .lab-panel button').length;
+      renderLab(box, null);
+      out.push((!ids[id] ? 'orphan ' : ok && !err ? 'ok   ' : 'FAIL ') + id + ' svg=' + n + ' controls=' + c + (err ? '  <<' + err + '>>' : ''));
+    });
+    var pre = document.createElement('pre'); pre.id = 'labcheck';
+    pre.textContent = 'LABCHECK-BEGIN\n' + out.join('\n') + '\nLABCHECK-END';
+    document.body.appendChild(pre);
+  }
 
   /* ?llcheck — play every step of every lesson off-screen and report errors / missing ids
      into <pre id="llcheck"> (used by headless Chrome: --dump-dom). */

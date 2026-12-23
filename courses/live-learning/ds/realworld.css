@@ -1,0 +1,89 @@
+/* Data Structures track — real-world lessons (realworld.js). Every class is prefixed dds-p-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+.dds-p-math .field b { white-space: nowrap; color: var(--c, var(--purple)); }
+.dds-p-math .field b.green, .dds-p-math .field b.red { color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
+.dds-p-p { margin: 2px 0 0; font: 13px/1.45 var(--sans); color: var(--text); white-space: normal; }
+.dds-p-p code { font: 600 12px var(--mono); }
+
+/* ---------- undo / redo ---------- */
+.dds-p-tube {
+  border: 3px solid var(--line-strong); border-top: 0; border-radius: 0 0 18px 18px; box-sizing: border-box;
+  background: color-mix(in srgb, var(--surface-2) 60%, transparent);
+}
+.dds-p-tl { text-align: center; font: 600 13px var(--mono); }
+.dds-p-plate {
+  box-sizing: border-box; height: 46px; padding: 0 6px; border-radius: 10px; display: grid; place-items: center;
+  font: 700 13.5px var(--mono); color: var(--c, var(--blue)); white-space: nowrap; overflow: hidden; z-index: 3;
+}
+.dds-p-page {
+  min-height: 44px; margin: 4px 0 2px; padding: 8px 10px; border-radius: 8px;
+  font: 500 22px/28px var(--mono); color: var(--text); white-space: pre;
+  background: color-mix(in srgb, var(--surface-2) 70%, var(--card)); border: 1px solid var(--line);
+}
+.dds-p-page b { font-weight: 800; }
+.dds-p-caret {
+  display: inline-block; width: 2px; height: 24px; margin-left: 2px; vertical-align: -4px;
+  background: var(--c, var(--blue)); animation: dds-p-blink 1.1s steps(1) infinite;
+}
+@keyframes dds-p-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .dds-p-caret { animation: none; } }
+
+/* ---------- room booking ---------- */
+.dds-p-rl { font: 600 13px var(--mono); color: var(--text); text-align: right; }
+.dds-p-lane {
+  box-sizing: border-box; border-radius: 10px; border: 1.5px dashed var(--line-strong);
+  background: color-mix(in srgb, var(--surface-2) 55%, transparent);
+}
+.dds-p-hr { text-align: center; font: 600 11px var(--mono); color: var(--muted); }
+.dds-p-bar {
+  box-sizing: border-box; border-radius: 7px; display: grid; place-items: center; overflow: hidden;
+  font: 700 12.5px/1 var(--mono); color: var(--c, var(--blue)); white-space: nowrap; z-index: 3;
+  border: 2px solid var(--c, var(--blue));
+  background: color-mix(in srgb, var(--c, var(--blue)) 18%, var(--card));
+  transition: left var(--t), width var(--t), opacity var(--t), transform var(--t), border-color var(--t), background-color var(--t);
+}
+.dds-p-key { justify-content: center; z-index: 3; }
+
+/* ---------- choosing a structure ---------- */
+.dds-p-chn { font: 600 12px var(--mono); }
+.dds-p-colh { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+.dds-p-colh b { font: 700 13px/1.1 var(--mono); color: var(--text); white-space: nowrap; }
+.dds-p-colh small { font: 500 11px/1.1 var(--mono); color: var(--muted); white-space: nowrap; }
+.dds-p-rowh {
+  box-sizing: border-box; display: flex; align-items: center; padding: 0 10px; border-radius: 8px;
+  font: 600 13px/1.2 var(--sans); color: var(--text); white-space: nowrap;
+  background: color-mix(in srgb, var(--surface-2) 70%, var(--card)); border: 1px solid var(--line);
+}
+.dds-p-rowh.dds-p-worst { font-style: italic; color: var(--muted); }
+.dds-p-rowh.dds-p-write { border-style: dashed; }
+.dds-p-cell {
+  box-sizing: border-box; display: grid; place-items: center; border-radius: 8px;
+  font: 700 14px var(--mono); color: var(--c, var(--muted)); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  transition: opacity var(--t), transform var(--t), box-shadow var(--t), background-color var(--t), border-color var(--t);
+}
+
+/* ---------- memory vs speed ---------- */
+.dds-p-mname { display: flex; flex-direction: column; gap: 2px; }
+.dds-p-mname b { font: 700 14px/1.15 var(--mono); color: var(--text); white-space: nowrap; }
+.dds-p-mname small { font: 500 11.5px/1.1 var(--mono); color: var(--muted); white-space: nowrap; }
+.dds-p-mbar {
+  box-sizing: border-box; border-radius: 6px; z-index: 2;
+  background: color-mix(in srgb, var(--c, var(--blue)) 70%, var(--card));
+  border: 1.5px solid var(--c, var(--blue));
+  transition: width calc(.9s / var(--spd)) ease, opacity var(--t), box-shadow var(--t);
+}
+.stage .dds-p-mbar.hidden { transform: none; }
+.dds-p-mval {
+  box-sizing: border-box; text-align: center; padding: 3px 0; border-radius: 6px; z-index: 4;
+  font: 700 12px/1.1 var(--mono); color: var(--c, var(--text)); white-space: nowrap;
+  background: var(--card); border: 1px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+}
+.wire.dds-p-lim { stroke: var(--amber); stroke-width: 2.4; }
+.dds-p-liml { text-align: center; font: 700 12px var(--mono); color: var(--amber); }
+.dds-p-opts .field { transition: opacity var(--t), background-color var(--t), box-shadow var(--t); }
+.dds-p-opts .field.green, .dds-p-opts .field.red { background: color-mix(in srgb, var(--c) 14%, transparent); }
+.dds-p-opts .field.green b, .dds-p-opts .field.red b { color: var(--c); }
+.dds-p-chips .chip { font-size: 12px; padding: 5px 9px; }

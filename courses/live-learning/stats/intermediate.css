@@ -1,0 +1,50 @@
+/* Statistics track — INTERMEDIATE lessons (regression inference, chi-square, power, ANOVA).
+ * Every class is prefixed `dst-m-`. Shared shapes (axes, dots, curves, pills) reuse the track's
+ * `st-` classes from track.css. Colours read var(--c, fallback) so tone classes keep working. */
+
+.dst-m-off { opacity: 0 !important; }
+
+/* compact cards (many fields) */
+.dst-m-tight .field { padding: 4px 8px; margin-top: 3px; font-size: 12.5px; }
+.dst-m-sub { margin: 8px 0 0; font: 600 11px/1.2 var(--mono); color: var(--muted); }
+.dst-m-rows .field { transition: opacity var(--t), transform var(--t), box-shadow var(--t); }
+
+/* residual / within-group gaps and between-group gaps */
+.dst-m-res {
+  fill: none; stroke: var(--c, var(--red)); stroke-width: 2.5; stroke-opacity: .75; stroke-linecap: round;
+  transition: opacity var(--t);
+}
+.dst-m-gap {
+  fill: none; stroke: var(--c, var(--amber)); stroke-width: 6; stroke-opacity: .7; stroke-linecap: round;
+  transition: opacity var(--t);
+}
+
+/* chi-square contingency table */
+.dst-m-tbl { display: grid; grid-template-columns: 96px repeat(3, 1fr) 70px; gap: 4px; }
+.dst-m-th {
+  text-align: center; font: 600 12px/1 var(--mono); color: var(--muted); padding: 4px 0 6px;
+  text-transform: uppercase; letter-spacing: .04em;
+}
+.dst-m-rh {
+  display: flex; align-items: center; justify-content: flex-end; padding-right: 8px;
+  font: 600 12.5px/1.2 var(--mono); color: var(--muted); text-align: right;
+}
+.dst-m-cell {
+  box-sizing: border-box; height: 54px; border-radius: 9px; padding: 5px 8px;
+  display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; align-items: center; column-gap: 4px;
+  background: color-mix(in srgb, var(--c, var(--blue)) 10%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--blue)) 50%, transparent);
+  transition: background-color var(--t), border-color var(--t);
+}
+.dst-m-o { grid-row: 1 / 3; font: 700 19px/1 var(--mono); color: var(--text); }
+.dst-m-e { font: 500 11.5px/1.2 var(--mono); color: var(--muted); text-align: right; white-space: nowrap; transition: opacity var(--t); }
+.dst-m-x {
+  justify-self: end; font: 700 12px/1 var(--mono); padding: 2px 5px; border-radius: 5px; white-space: nowrap;
+  color: var(--c, var(--text)); background: color-mix(in srgb, var(--c, var(--gray)) 18%, transparent);
+  transition: opacity var(--t);
+}
+.dst-m-tot {
+  display: flex; align-items: center; justify-content: center; height: 54px; box-sizing: border-box; border-radius: 9px;
+  font: 700 15px/1 var(--mono); color: var(--muted);
+  border: 1.5px dashed var(--line-strong); transition: opacity var(--t);
+}

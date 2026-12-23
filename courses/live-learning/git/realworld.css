@@ -1,0 +1,89 @@
+/* Git track — real-world lessons (realworld.js). Every class is prefixed dgt-p-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback, so light & dark both work. */
+
+/* small labels on the stage */
+.stage .dgt-p-lab { font: 600 12px/1.25 var(--mono); color: var(--text); white-space: nowrap; }
+.stage .dgt-p-lab.dgt-p-red { color: var(--red); }
+.stage .dgt-p-lab.dgt-p-green { color: var(--green); }
+.stage .dgt-p-c { text-align: center; }
+.dgt-p-p { margin: 6px 0 0; font: 13px/1.4 var(--sans); color: var(--text); white-space: normal; }
+.dgt-p-code {
+  font: 600 13px/1.2 var(--mono); color: var(--text); padding: 6px 8px; border-radius: 7px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, transparent);
+}
+
+/* branch-age timeline bars (gt-branching-strategy) */
+.stage .item.dgt-p-bar {
+  box-sizing: border-box; display: flex; align-items: center; overflow: hidden; padding: 0 8px; border-radius: 7px;
+  font: 600 11.5px/1 var(--mono); color: var(--text); white-space: nowrap;
+  border: 1.5px solid var(--c, var(--gray));
+  background: color-mix(in srgb, var(--c, var(--gray)) 20%, var(--card));
+  transition: width calc(.8s / var(--spd)) ease, opacity var(--t), transform var(--t), box-shadow var(--t);
+}
+.stage .item.dgt-p-bar.dgt-p-thin { padding: 0; }
+.stage .dgt-p-cf {
+  font: 700 12px/1 var(--mono); padding: 5px 7px; border-radius: 6px; white-space: nowrap;
+  color: var(--c, var(--text)); background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+}
+
+/* scorecard rows: label + two value columns */
+.dgt-p-sr {
+  display: grid; grid-template-columns: minmax(0, 1fr) 46px 46px; align-items: center; gap: 4px;
+  font: 12.5px/1.2 var(--mono); padding: 5px 6px; border-radius: 7px; margin-top: 4px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent);
+  transition: box-shadow var(--t);
+}
+.dgt-p-sr i { font-style: normal; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dgt-p-sr b { text-align: center; font-weight: 700; padding: 2px 0; border-radius: 5px; color: var(--text); white-space: nowrap; }
+.dgt-p-sr b + b { color: var(--green); }
+.dgt-p-sr.dgt-p-srh { background: transparent; padding-top: 0; padding-bottom: 0; }
+.dgt-p-sr.dgt-p-srh b { font: 600 11px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.dgt-p-sr.glow { --c: var(--green); }
+
+/* horizontal bar rows (review hours, team-day cost) */
+.dgt-p-hb {
+  display: flex; align-items: center; gap: 8px; margin-top: 6px; padding: 5px 8px; border-radius: 7px;
+  font: 12.5px/1.2 var(--mono); background: color-mix(in srgb, var(--c, var(--gray)) 8%, transparent);
+}
+.dgt-p-hb i { flex: none; width: 118px; font-style: normal; color: var(--muted); white-space: nowrap; }
+.dgt-p-hb.dgt-p-hb2 i { width: 52px; }
+.dgt-p-track { flex: 1; height: 11px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+.dgt-p-track b { display: block; height: 100%; width: 0; border-radius: 6px; background: var(--c, var(--blue)); transition: width calc(.8s / var(--spd)) ease; }
+.dgt-p-hb em { flex: none; min-width: 48px; text-align: right; font-style: normal; font-weight: 700; color: var(--text); white-space: nowrap; }
+.dgt-p-hb.red em { color: var(--red); }
+.dgt-p-hb.glow { --c: var(--green); }
+
+/* small note under a commit (gt-pull-requests) */
+.stage .dgt-p-mini {
+  text-align: center; font: 600 11.5px/1 var(--mono); padding: 5px 0; border-radius: 999px; white-space: nowrap;
+  color: var(--text); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+
+/* terminal lines (gt-recover-lost-work) */
+.dgt-p-term .dgt-p-tl {
+  font: 12px/1.2 var(--mono); color: var(--text); white-space: nowrap; padding: 3px 6px; border-radius: 5px; margin-top: 2px;
+  transition: box-shadow var(--t);
+}
+.dgt-p-term .dgt-p-tl.amber { color: var(--c); font-weight: 700; background: color-mix(in srgb, var(--c) 10%, transparent); }
+.dgt-p-term .dgt-p-tl.glow { --c: var(--amber); background: color-mix(in srgb, var(--amber) 14%, transparent); }
+
+/* monorepo package rows and staged files (gt-hooks-monorepo) */
+.dgt-p-pk {
+  display: flex; align-items: center; gap: 8px; margin-top: 5px; padding: 6px 8px; border-radius: 7px;
+  font: 12.5px/1.2 var(--mono); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent);
+  transition: opacity var(--t), border-color var(--t), background-color var(--t);
+}
+.dgt-p-pk b { font-weight: 700; color: var(--text); }
+.dgt-p-pk small { font: 11px/1 var(--mono); color: var(--muted); }
+.dgt-p-pk span { margin-left: auto; font-weight: 700; color: var(--c, var(--muted)); }
+.dgt-p-pk.dgt-p-tot { border-style: dashed; }
+.dgt-p-pk.dim { opacity: .35; }
+.dgt-p-fl {
+  font: 12px/1.2 var(--mono); padding: 4px 8px; margin-top: 4px; border-radius: 6px; white-space: nowrap;
+  color: var(--c, var(--muted)); background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent);
+}
+.dgt-p-fl.green { font-weight: 700; }

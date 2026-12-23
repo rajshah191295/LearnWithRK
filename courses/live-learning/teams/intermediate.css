@@ -1,0 +1,142 @@
+/* Managing Teams track — Intermediate stage visuals (intermediate.js). Every class is prefixed dtm-m-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback).
+ * People, marks and bubbles reuse the track's tm-* classes from track.css. */
+
+.stage .dtm-m-wrap { white-space: normal; }
+
+/* ---------- small shared pieces ---------- */
+.dtm-m-sub { font: 500 12.5px/1.35 var(--sans); color: var(--muted); }
+.dtm-m-note { font: 500 12px/1.35 var(--sans); color: var(--muted); margin-top: 8px; }
+.dtm-m-calc { font: 500 12px/1.3 var(--mono); color: var(--muted); margin-top: 6px; white-space: nowrap; }
+.dtm-m-kv {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 5px; padding: 4px 8px;
+  border-radius: 7px; background: var(--surface-2); font: 500 12.5px/1.25 var(--sans);
+}
+.dtm-m-kv i { font-style: normal; color: var(--muted); white-space: nowrap; }
+.dtm-m-kv b { color: var(--text); text-align: right; }
+.dtm-m-kv.red, .dtm-m-kv.green { background: color-mix(in srgb, var(--c) 14%, var(--card)); }
+.dtm-m-kv.red b, .dtm-m-kv.green b { color: var(--c); font-family: var(--mono); font-size: 14px; }
+.dtm-m-step { display: flex; align-items: center; gap: 8px; margin-top: 5px; font: 500 12.5px/1.25 var(--sans); color: var(--text); }
+.dtm-m-step i {
+  flex: none; width: 20px; height: 20px; border-radius: 50%; font: 700 11.5px/20px var(--mono); font-style: normal; text-align: center;
+  color: var(--badge-ink); background: var(--c, var(--accent));
+}
+.dtm-m-quote {
+  box-sizing: border-box; padding: 7px 10px; border-radius: 9px; font: italic 500 12.5px/1.35 var(--sans); color: var(--text);
+  border-left: 4px solid var(--c, var(--purple)); background: color-mix(in srgb, var(--c, var(--purple)) 9%, var(--card));
+}
+.dtm-m-quote b { font-style: normal; color: var(--purple); margin-right: 4px; }
+.card .dtm-m-quote { margin-bottom: 4px; }
+.dtm-m-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.dtm-m-chips .chip { font-size: 12px; padding: 5px 9px; }
+.dtm-m-chips .chip.dtm-m-cur { --c: var(--accent); font-weight: 700; }
+.dtm-m-tagc {
+  display: inline-block; padding: 3px 7px; border-radius: 6px; font: 700 11.5px/1 var(--mono); white-space: nowrap;
+  color: var(--badge-ink); background: var(--c, var(--gray)); transition: background-color var(--t);
+}
+.dtm-m-track { display: block; height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.dtm-m-track i { display: block; height: 100%; border-radius: 5px; background: var(--c, var(--blue)); transition: width calc(.9s / var(--spd)) ease; }
+
+/* ---------- retro: agenda pills, sticky notes, votes ---------- */
+.dtm-m-pill {
+  box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center;
+  border-radius: 10px; color: var(--muted); background: var(--surface-2); border: 1.5px solid var(--line-strong);
+}
+.dtm-m-pill b { font: 600 12.5px/1.15 var(--sans); }
+.dtm-m-pill small { font: 500 11.5px/1 var(--mono); }
+.dtm-m-pill.tm-on { color: var(--badge-ink); background: var(--accent); border-color: var(--accent); box-shadow: 0 6px 16px -8px var(--accent); }
+.dtm-m-sticky {
+  z-index: 3; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 9px;
+  border-radius: 6px; font: 600 12.5px/1.2 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent); border-left: 5px solid var(--c, var(--gray));
+  box-shadow: 2px 3px 0 color-mix(in srgb, var(--c, var(--gray)) 18%, transparent);
+}
+.dtm-m-dot {
+  flex: none; min-width: 20px; height: 20px; padding: 0 4px; box-sizing: border-box; border-radius: 10px; text-align: center;
+  font: 800 11.5px/20px var(--mono); font-style: normal; color: var(--badge-ink); background: var(--amber);
+  transition: opacity var(--t), transform var(--t);
+}
+.dtm-m-votes { display: flex; gap: 6px; margin: 4px 0 6px; }
+.dtm-m-v {
+  width: 30px; height: 30px; border-radius: 8px; text-align: center; font: 800 14px/30px var(--mono); font-style: normal;
+  color: var(--badge-ink); background: var(--c, var(--gray));
+}
+.dtm-m-bar { display: grid; grid-template-columns: 1fr 64px 22px; align-items: center; gap: 8px; margin-top: 6px; padding: 3px 5px; border-radius: 6px; font: 500 12.5px/1.2 var(--sans); }
+.dtm-m-bar b { font: 700 13px/1 var(--mono); text-align: right; }
+.dtm-m-bar .dtm-m-track i { background: var(--amber); }
+.dtm-m-bar.dtm-m-hot { background: color-mix(in srgb, var(--amber) 16%, transparent); font-weight: 700; }
+.dtm-m-why {
+  display: flex; align-items: center; gap: 8px; margin-top: 5px; padding: 4px 6px; border-radius: 7px;
+  font: 500 12.5px/1.25 var(--sans); color: var(--text); background: var(--surface-2);
+  transition: opacity var(--t), transform var(--t);
+}
+.dtm-m-why i {
+  flex: none; width: 20px; height: 20px; border-radius: 50%; font: 700 11px/20px var(--mono); font-style: normal; text-align: center;
+  color: var(--badge-ink); background: var(--amber);
+}
+.dtm-m-why.dtm-m-root { font-weight: 700; background: color-mix(in srgb, var(--green) 15%, var(--card)); box-shadow: inset 0 0 0 1.5px var(--green); }
+.dtm-m-why.dtm-m-root i { background: var(--green); }
+.dtm-m-ft { margin-top: 8px; }
+.dtm-m-ft small { display: block; font: 500 12px/1.3 var(--sans); color: var(--muted); margin-bottom: 3px; }
+.dtm-m-ft b { display: block; font: 700 12.5px/1.2 var(--mono); color: var(--c, var(--text)); margin-top: 3px; }
+
+/* ---------- charter: answers, canvas cells, goals, scope, skills ---------- */
+.dtm-m-ans {
+  box-sizing: border-box; text-align: center; padding: 5px 4px; border-radius: 999px; font: 600 11.5px/1.2 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+}
+.dtm-m-cell {
+  box-sizing: border-box; padding: 8px 11px; border-radius: 11px; border: 1.5px dashed var(--line-strong); background: var(--surface-2);
+}
+.dtm-m-cell b { display: block; font: 700 13px/1.25 var(--sans); color: var(--muted); }
+.dtm-m-cell span { display: block; margin-top: 4px; font: 500 12.5px/1.3 var(--sans); color: var(--text); }
+.dtm-m-cell.dtm-m-filled { border-style: solid; border-color: color-mix(in srgb, var(--c) 55%, transparent); background: color-mix(in srgb, var(--c) 8%, var(--card)); }
+.dtm-m-cell.dtm-m-filled b { color: var(--c); }
+.dtm-m-goal { margin-top: 6px; padding: 5px 8px; border-radius: 7px; background: var(--surface-2); transition: opacity var(--t), transform var(--t); }
+.dtm-m-goal small { display: block; font: 500 12px/1.25 var(--sans); color: var(--muted); }
+.dtm-m-goal b { display: block; font: 700 14px/1.3 var(--mono); color: var(--green); }
+.dtm-m-lst { margin-top: 6px; padding: 6px 8px; border-radius: 8px; background: color-mix(in srgb, var(--c) 10%, transparent); transition: opacity var(--t), transform var(--t); }
+.dtm-m-lst b { display: block; font: 700 12.5px/1.3 var(--sans); color: var(--c); }
+.dtm-m-lst span { display: block; font: 500 12.5px/1.4 var(--sans); color: var(--text); }
+.dtm-m-mx { border-collapse: collapse; width: 100%; font: 500 12px/1.2 var(--sans); }
+.dtm-m-mx th { font: 600 10.5px/1.15 var(--sans); color: var(--muted); padding: 0 2px 4px; text-align: center; vertical-align: bottom; }
+.dtm-m-mx td { padding: 3px 2px; text-align: center; border-top: 1px solid var(--line); }
+.dtm-m-mx td:first-child { text-align: left; font-weight: 600; color: var(--text); }
+.dtm-m-mx .dtm-m-y { color: var(--purple); font-size: 14px; }
+.dtm-m-mx .dtm-m-n { color: var(--muted); }
+.dtm-m-mx th.dtm-m-gaph { color: var(--red); }
+.dtm-m-mx th.dtm-m-gaph ~ th { color: var(--muted); }
+.card:has(.dtm-m-gaph) .dtm-m-gapc { background: color-mix(in srgb, var(--red) 13%, transparent); }
+.dtm-m-sigs { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 2px; }
+.dtm-m-sig { padding: 4px 8px; border-radius: 999px; font: 600 12px/1 var(--sans); color: var(--badge-ink); background: var(--green); transition: opacity var(--t), transform var(--t); }
+.dtm-m-ver { display: flex; gap: 8px; margin-top: 10px; }
+.dtm-m-ver .chip { font-size: 12px; padding: 5px 9px; }
+
+/* ---------- meetings: agenda rows, savings ---------- */
+.dtm-m-ag {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 5px; padding: 4px 8px;
+  border-radius: 7px; background: var(--surface-2); font: 500 12.5px/1.25 var(--sans); color: var(--text);
+  transition: opacity var(--t), transform var(--t);
+}
+.dtm-m-ag > b { font: 600 12px/1.2 var(--mono); color: var(--muted); text-align: right; }
+.dtm-m-ag.dtm-m-agt { background: color-mix(in srgb, var(--blue) 14%, var(--card)); font-weight: 700; }
+.dtm-m-ag.dtm-m-agt > b { color: var(--blue); }
+.dtm-m-ag .dtm-m-tagc { margin-right: 6px; }
+.dtm-m-rl {
+  display: inline-block; width: 20px; height: 20px; margin-right: 7px; border-radius: 10px; text-align: center; vertical-align: middle;
+  font: 800 11.5px/20px var(--mono); color: var(--badge-ink); background: var(--purple);
+}
+.dtm-m-save { margin-top: 6px; padding: 5px 8px; border-radius: 7px; font: 700 12.5px/1.2 var(--mono); color: var(--badge-ink); background: var(--green); white-space: nowrap; }
+
+/* ---------- working agreements ---------- */
+.wire.dtm-m-arrow { stroke: var(--line-strong); stroke-width: 2; }
+.dtm-m-sticky.dtm-m-wrap { line-height: 1.2; }
+.dtm-m-pin {
+  margin-top: 5px; padding: 5px 8px 5px 22px; border-radius: 7px; position: relative;
+  font: 500 12px/1.3 var(--sans); color: var(--text); background: var(--surface-2); transition: background-color var(--t), box-shadow var(--t);
+}
+.dtm-m-pin::before { content: ""; position: absolute; left: 8px; top: 10px; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+.dtm-m-pin.dtm-m-pin-on { background: color-mix(in srgb, var(--green) 18%, var(--card)); box-shadow: inset 0 0 0 1.5px var(--green); font-weight: 700; }
+.dtm-m-tight .dtm-m-kv, .dtm-m-tight .dtm-m-ag { margin-top: 3px; padding-top: 3px; padding-bottom: 3px; }
+.dtm-m-ag > b.dtm-m-tagc { color: var(--badge-ink); font-size: 11.5px; }

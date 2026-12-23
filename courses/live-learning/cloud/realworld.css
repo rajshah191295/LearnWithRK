@@ -1,0 +1,175 @@
+/* Cloud Computing track — stage visuals for realworld.js (level 'pro'). Every class is prefixed dcl-p-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* hide/show without the shared .hidden scale (safe for SVG and inline parts) */
+.dcl-p-off { opacity: 0 !important; }
+
+/* packets */
+.packet.dcl-p-pk { background: var(--blue); color: var(--badge-ink); }
+.packet.dcl-p-dot { padding: 0; width: 10px; height: 10px; background: var(--green); }
+
+/* generic box: bold title + status line */
+.dcl-p-box {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  box-sizing: border-box; border-radius: 12px; padding: 4px 6px; text-align: center; z-index: 2;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .45);
+  transition: background-color var(--t), border-color var(--t);
+}
+.dcl-p-box b { font: 700 13.5px/1.1 var(--sans); color: var(--text); white-space: nowrap; }
+.dcl-p-box small { font: 600 12px/1.1 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; }
+.dcl-p-box.gray small { color: var(--muted); }
+
+.dcl-p-note { font: 12.5px/1.4 var(--sans); color: var(--text); padding: 6px 8px; margin-top: 7px; border-radius: 7px; background: var(--surface-2); white-space: normal; }
+.dcl-p-panel { box-sizing: border-box; border-radius: 14px; border: 1.5px dashed var(--line-strong); background: color-mix(in srgb, var(--surface-2) 55%, transparent); }
+.dcl-p-trk { display: block; height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.dcl-p-trk i { display: block; height: 100%; border-radius: 5px; background: var(--c, var(--accent)); transition: width calc(.9s / var(--spd)) ease; }
+.dcl-p-tot { font-weight: 700; }
+
+/* ---------- migration: inventory table ---------- */
+.dcl-p-row {
+  display: flex; align-items: center; gap: 8px; box-sizing: border-box; padding: 0 10px; border-radius: 8px;
+  font: 500 12.5px/1.2 var(--mono); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  border-left: 5px solid var(--c, var(--gray));
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+  transition: background-color var(--t), border-color var(--t);
+}
+.dcl-p-row.dcl-p-head {
+  border: 0; background: transparent; padding-left: 15px;
+  font: 600 11px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em;
+}
+.dcl-p-head .dcl-p-nm, .dcl-p-head .dcl-p-num { color: var(--muted); font-weight: 600; }
+.dcl-p-nm { flex: none; width: 86px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
+.dcl-p-num { flex: none; width: 44px; text-align: right; color: var(--text); }
+.dcl-p-kind { flex: 1; min-width: 0; font-style: normal; color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+.dcl-p-st, .dcl-p-wv {
+  flex: none; box-sizing: border-box; text-align: center; padding: 4px 0; border-radius: 5px;
+  font: 700 12px/1 var(--mono); color: var(--c, var(--muted));
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, transparent);
+}
+.dcl-p-st { width: 92px; }
+.dcl-p-wv { width: 52px; }
+.dcl-p-head .dcl-p-st, .dcl-p-head .dcl-p-wv { background: transparent; font-weight: 600; color: var(--muted); }
+
+.dcl-p-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.dcl-p-pill {
+  font: 600 12px/1 var(--mono); padding: 6px 9px; border-radius: 999px; white-space: nowrap; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+}
+.dcl-p-pill b { color: var(--c, var(--text)); }
+
+/* rule list */
+.dcl-p-rl {
+  display: flex; align-items: center; gap: 8px; padding: 6px 8px; margin-top: 4px; border-radius: 7px;
+  font: 12.5px/1.2 var(--sans); color: var(--muted); background: var(--surface-2); white-space: nowrap;
+  transition: background-color var(--t), color var(--t);
+}
+.dcl-p-rl b { flex: none; width: 82px; font: 700 12px/1 var(--mono); color: var(--c, var(--text)); }
+.dcl-p-rl.dcl-p-on { color: var(--text); background: color-mix(in srgb, var(--c, var(--gray)) 20%, transparent); box-shadow: inset 3px 0 0 var(--c, var(--gray)); }
+
+/* latency bars */
+.dcl-p-lat { display: grid; grid-template-columns: 104px 1fr 58px; gap: 8px; align-items: center; font: 12px/1 var(--mono); margin-top: 9px; }
+.dcl-p-lat > i { font-style: normal; color: var(--text); white-space: nowrap; }
+.dcl-p-lat b { text-align: right; color: var(--c, var(--text)); white-space: nowrap; }
+
+/* runbook rows (also used by the commit trap) */
+.dcl-p-rb {
+  display: grid; grid-template-columns: 78px 1fr auto; gap: 8px; align-items: center;
+  font: 12px/1.25 var(--mono); padding: 6px 8px; margin-top: 4px; border-radius: 6px; background: var(--surface-2);
+}
+.dcl-p-rb > i { font-style: normal; color: var(--muted); white-space: nowrap; }
+.dcl-p-rb > span { font-family: var(--sans); font-size: 12.5px; color: var(--text); }
+.dcl-p-rb > b { color: var(--c, var(--text)); white-space: nowrap; }
+.dcl-p-rb.dcl-p-tot { background: color-mix(in srgb, var(--c, var(--gray)) 16%, transparent); }
+.dcl-p-li { font: 12.5px/1.35 var(--sans); color: var(--text); padding: 5px 8px 5px 20px; margin-top: 4px; border-radius: 6px; background: var(--surface-2); position: relative; }
+.dcl-p-li::before { content: ""; position: absolute; left: 8px; top: 11px; width: 6px; height: 6px; border-radius: 50%; background: var(--c, var(--green)); }
+
+/* ---------- postmortem ---------- */
+.dcl-p-tg {
+  display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; padding: 0 12px; border-radius: 10px; z-index: 2;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+  transition: background-color var(--t), border-color var(--t);
+}
+.dcl-p-tg b { font: 700 13px/1 var(--sans); color: var(--text); }
+.dcl-p-tg small { font: 600 12px/1 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; }
+.dcl-p-big { font: 800 30px/1.15 var(--mono); color: var(--c, var(--text)); }
+.dcl-p-sm { font: 500 12px/1.2 var(--mono); color: var(--muted); }
+[id^="dcl-p-"] .field b.amber, [id^="dcl-p-"] .field b.green, [id^="dcl-p-"] .field b.red { color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); }
+
+.dcl-p-axis { fill: none; stroke: var(--line-strong); stroke-width: 2.2; transition: opacity var(--t); }
+.dcl-p-tick { font: 500 12px/1.2 var(--mono); color: var(--muted); text-align: center; white-space: nowrap; }
+.dcl-p-pt { box-sizing: border-box; border-radius: 50%; background: var(--c, var(--gray)); border: 2px solid var(--stage); z-index: 3; }
+.dcl-p-ev { font: 700 12px/1.2 var(--mono); color: var(--c, var(--text)); text-align: center; white-space: nowrap; }
+.dcl-p-band {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 6px; padding: 0 4px;
+  font: 700 12px/1 var(--mono); color: var(--text); white-space: nowrap; overflow: hidden;
+  border: 1.5px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 20%, transparent);
+}
+
+.dcl-p-gauge { height: 12px; border-radius: 6px; background: var(--surface-2); margin: 10px 0 6px; overflow: hidden; }
+.dcl-p-gauge i { display: block; height: 100%; border-radius: 6px; background: var(--c, var(--red)); transition: width calc(.9s / var(--spd)) ease; }
+.dcl-p-gl { display: flex; justify-content: space-between; font: 12px/1.2 var(--mono); color: var(--muted); }
+.dcl-p-gl b { color: var(--c, var(--text)); }
+
+.dcl-p-why { display: flex; align-items: center; gap: 8px; padding: 4px 8px; margin-top: 3px; border-radius: 7px; background: var(--surface-2); }
+.dcl-p-why b {
+  flex: none; width: 20px; height: 20px; border-radius: 50%; text-align: center;
+  font: 700 12px/20px var(--mono); color: var(--badge-ink); background: var(--c, var(--amber));
+}
+.dcl-p-why span { font: 12.5px/1.3 var(--sans); color: var(--text); }
+.dcl-p-act { display: grid; grid-template-columns: 1fr 72px 56px; gap: 8px; align-items: center; padding: 7px 8px; margin-top: 4px; border-radius: 7px; background: var(--surface-2); }
+.dcl-p-act span { font: 12.5px/1.3 var(--sans); color: var(--text); }
+.dcl-p-act i { font: 600 12px/1 var(--mono); font-style: normal; color: var(--c, var(--green)); white-space: nowrap; }
+.dcl-p-act b { font: 600 12px/1 var(--mono); color: var(--muted); text-align: right; white-space: nowrap; }
+
+/* ---------- multi-account ---------- */
+.dcl-p-tiles { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.dcl-p-tile { font: 600 12.5px/1.35 var(--sans); color: var(--text); text-align: center; padding: 9px 6px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--red)) 12%, var(--surface-2)); }
+.region.dcl-p-ou { transition: border-color var(--t), background-color var(--t); }
+.region.dcl-p-ou.dcl-p-hot { border-color: var(--green); border-style: solid; }
+.dcl-p-acc {
+  display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; padding: 0 10px; border-radius: 8px; z-index: 2;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  border-left: 5px solid var(--c, var(--gray));
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+  transition: background-color var(--t), border-color var(--t);
+}
+.dcl-p-acc b { font: 700 12.5px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.dcl-p-cost { font: 700 12px/1 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; transition: opacity var(--t); }
+.dcl-p-gr {
+  display: flex; align-items: center; gap: 8px; padding: 5px 8px; margin-top: 4px; border-radius: 6px;
+  font: 12.5px/1.2 var(--sans); color: var(--text); background: var(--surface-2); white-space: nowrap;
+}
+.dcl-p-gr b { color: var(--red); font: 700 13px/1 var(--mono); }
+.dcl-p-gr.glow { --c: var(--red); background: color-mix(in srgb, var(--red) 16%, var(--surface-2)); }
+.dcl-p-verdict {
+  margin-top: 8px; padding: 8px 10px; border-radius: 8px; text-align: center;
+  font: 700 12.5px/1.2 var(--mono); color: var(--text);
+  border: 1.5px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 18%, transparent);
+}
+.dcl-p-kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.dcl-p-kpi { padding: 6px 4px; border-radius: 7px; text-align: center; background: color-mix(in srgb, var(--c, var(--gray)) 13%, var(--surface-2)); }
+.dcl-p-kpi i { display: block; font: 12px/1.2 var(--mono); font-style: normal; color: var(--muted); white-space: nowrap; }
+.dcl-p-kpi b { display: block; font: 800 16px/1.4 var(--mono); color: var(--c, var(--text)); }
+.dcl-p-kpi.dcl-p-sum { background: color-mix(in srgb, var(--accent) 16%, var(--surface-2)); }
+.dcl-p-kpi.dcl-p-sum b { color: var(--text); }
+
+/* ---------- cost optimisation ---------- */
+.dcl-p-br { display: grid; grid-template-columns: 70px 1fr 66px; gap: 8px; align-items: center; font: 12.5px/1 var(--mono); padding: 5px 6px; margin-top: 3px; border-radius: 6px; transition: background-color var(--t), box-shadow var(--t); }
+.dcl-p-br > i { font-style: normal; color: var(--text); }
+.dcl-p-br > b { text-align: right; color: var(--text); padding: 2px 3px; border-radius: 4px; }
+.dcl-p-br .dcl-p-trk i { background: var(--c, var(--blue)); }
+.dcl-p-br.glow { --c: var(--green); background: color-mix(in srgb, var(--green) 14%, transparent); box-shadow: inset 3px 0 0 var(--green) !important; }
+.dcl-p-br.dcl-p-tot { border-top: 1.5px solid var(--line); border-radius: 0; margin-top: 6px; padding-top: 8px; }
+.dcl-p-br.dcl-p-tot > b { color: var(--accent); font-size: 13.5px; }
+
+/* resource table extras */
+.dcl-p-usd { width: 70px; }
+.dcl-p-st.dcl-p-use { width: 84px; }
+.dcl-p-row.dcl-p-total { border-left-width: 1.5px; font-weight: 700; justify-content: space-between; }
+.dcl-p-row.dcl-p-total .dcl-p-usd { width: auto; color: var(--accent); font-weight: 700; }
+.dcl-p-row.dim { opacity: .4; text-decoration: line-through; }

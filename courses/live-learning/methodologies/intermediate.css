@@ -181,3 +181,5 @@
 .sm2-k { display: block; font: 600 12px/1.6 var(--mono); color: var(--muted); }
 .sm2-k::before { content: ''; display: inline-block; width: 18px; height: 0; margin-right: 6px; vertical-align: middle; border-top: 3px solid var(--c, var(--muted)); }
 .sm2-k.sm2-kd::before { border-top-style: dashed; border-top-width: 2px; }
+/* Japanese card names are full-width: use the UI font a little smaller so they fit the 96px card */
+html:lang(ja) .sm2-kc { padding: 0 5px; font: 600 10.5px/25px var(--ui); letter-spacing: -.02em; text-overflow: ellipsis; }

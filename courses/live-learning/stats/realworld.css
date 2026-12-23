@@ -1,0 +1,63 @@
+/* Statistics track — real-world lessons (realworld.js). Every class is prefixed `dst-p-`.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback.
+ * The track's own st-* classes (track.css) are reused for axes, pills, dots, bars and notes. */
+
+/* ---------- table rows (metrics, survey segments) ---------- */
+.dst-p-row {
+  display: flex; align-items: center; gap: 6px; box-sizing: border-box; padding: 0 8px 0 10px; border-radius: 8px;
+  font: 500 12.5px/1.2 var(--mono); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  border-left: 5px solid var(--c, var(--gray));
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.dst-p-row.dst-p-head {
+  border: 0; background: transparent; padding-left: 15px;
+  font: 600 10.5px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .04em;
+}
+.dst-p-nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+.dst-p-c {
+  flex: none; width: 74px; box-sizing: border-box; text-align: center; padding: 4px 0; border-radius: 5px;
+  font: 600 12px/1 var(--mono); color: var(--c, var(--text));
+  overflow: hidden; text-overflow: ellipsis;
+}
+.dst-p-row:not(.dst-p-head) .dst-p-c { background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); }
+.dst-p-c.green, .dst-p-c.red { font-weight: 700; background: color-mix(in srgb, var(--c) 18%, transparent) !important; }
+.dst-p-head .dst-p-c { color: var(--muted); }
+
+.dst-p-verdict {
+  margin-top: 8px; padding: 7px 10px; border-radius: 8px; text-align: center;
+  font: 700 13px/1.2 var(--mono); color: var(--badge-ink); background: var(--c, var(--green));
+}
+
+/* ---------- survey: composition bars, labels, intervals ---------- */
+.dst-p-seg {
+  display: flex; box-sizing: border-box; border-radius: 7px; overflow: hidden;
+  border: 1.5px solid var(--line-strong); background: var(--card);
+}
+.dst-p-seg i {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 0;
+  font: 600 11px/1 var(--mono); font-style: normal; color: var(--text); white-space: nowrap; overflow: hidden;
+  background: color-mix(in srgb, var(--c, var(--gray)) 30%, var(--card));
+  border-right: 1.5px solid var(--stage);
+  transition: box-shadow var(--t);
+}
+.dst-p-seg i:last-child { border-right: 0; }
+.dst-p-seg i.glow { box-shadow: inset 0 0 0 3px var(--c) !important; }
+.dst-p-lbl { font: 600 12px/1.2 var(--mono); color: var(--muted); white-space: nowrap; padding-top: 7px; }
+.dst-p-iv { box-sizing: border-box; border-radius: 6px; background: color-mix(in srgb, var(--c, var(--gray)) 40%, transparent); border: 2px solid var(--c, var(--gray)); }
+
+/* ---------- misleading stats: chart title, axis warning, card table ---------- */
+.dst-p-title { font: 600 13px/1.2 var(--mono); color: var(--text); white-space: nowrap; }
+.dst-p-tka { color: var(--amber); font-weight: 700; }
+.dst-p-tb {
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 4px 6px; align-items: center;
+  margin-top: 6px; font: 12px/1.2 var(--mono); color: var(--text);
+}
+.dst-p-tb > span { text-align: center; white-space: nowrap; }
+.dst-p-tb > span:nth-child(-n+4) { font-size: 11px; color: var(--muted); }
+.dst-p-tb > b { color: var(--c); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dst-p-tb.dst-p-mix {
+  max-height: 0; opacity: 0; overflow: hidden; margin-top: 0;
+  transition: max-height var(--t), opacity var(--t), margin var(--t);
+}
+.dst-p-tb.dst-p-mix.dst-p-on { max-height: 90px; opacity: 1; margin-top: 8px; padding-top: 6px; border-top: 1px dashed var(--line-strong); }

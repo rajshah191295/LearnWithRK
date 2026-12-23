@@ -1,0 +1,46 @@
+/* Databases & SQL track — intermediate lessons (intermediate.js). Every class is prefixed dsq-m-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+/* CTE table: dashed border marks a named, temporary result */
+.dbt.dsq-m-cte { border-style: dashed; }
+
+/* small mono formula / query text inside cards */
+.dsq-m-eq { font: 500 13px/1.6 var(--mono); color: var(--text); white-space: nowrap; }
+.dsq-m-eq b { color: var(--c, var(--accent)); padding: 1px 4px; border-radius: 4px; background: color-mix(in srgb, var(--c, var(--accent)) 16%, transparent); }
+.dsq-m-q { font: 500 12.5px/1.55 var(--mono); color: var(--text); white-space: nowrap; margin-bottom: 2px; }
+
+/* note box */
+.dsq-m-note {
+  box-sizing: border-box; padding: 7px 12px; border-radius: 8px;
+  font: 500 13px/1.4 var(--sans); color: var(--text);
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}
+.dsq-m-note b { color: var(--c, var(--text)); }
+
+/* NULL test cells */
+.dbt .td.dsq-m-unk { color: var(--amber); font-weight: 600; background: color-mix(in srgb, var(--amber) 16%, transparent); }
+.dbt .td.dsq-m-true { color: var(--green); font-weight: 600; }
+.dbt .td.dsq-m-false { color: var(--muted); }
+.dbt .td.dsq-m-off { opacity: .28; text-decoration: line-through; }
+
+/* CASE ladder rungs */
+.dsq-m-rung {
+  box-sizing: border-box; display: flex; align-items: center; padding: 0 14px; border-radius: 10px;
+  font: 500 14px/1 var(--mono); color: var(--text); white-space: nowrap;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+  transition: opacity var(--t), background-color var(--t), border-color var(--t);
+}
+.dsq-m-rung b { color: var(--c, var(--text)); font-weight: 700; margin: 0 6px 0 0; }
+.dsq-m-rung b + b, .dsq-m-rung b:not(:first-child) { margin: 0 6px; }
+.dsq-m-rung.dsq-m-no:not(.hidden) { opacity: .4; text-decoration: line-through; }
+.dsq-m-rung.dsq-m-win {
+  border-color: var(--green);
+  background: color-mix(in srgb, var(--green) 18%, var(--card));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 22%, transparent);
+}
+
+/* NULL lesson: aggregate card keeps each field on one line */
+.dsq-m-st .field i, .dsq-m-st .field b { white-space: nowrap; }
+.dsq-m-st .field i { font-size: 12.5px; }

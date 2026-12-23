@@ -567,7 +567,7 @@
   });
 
   /* ======================= 5. Named Entity Recognition ======================= */
-  var ET = ['Sundar', 'Pichai', 'visited', 'Mumbai', 'in', 'May', '2024'];
+  var ET = ['Asha', 'Verma', 'visited', 'Mumbai', 'in', 'May', '2024'];
   var EG = ['B-PERSON', 'I-PERSON', 'O', 'B-GPE', 'O', 'B-DATE', 'I-DATE'];
   var ETONE = { PERSON: 'purple', GPE: 'green', DATE: 'amber' };
   var etone = function (k) { return EG[k] === 'O' ? 'gray' : ETONE[EG[k].slice(2)]; };
@@ -594,19 +594,19 @@
       'import spacy',
       'nlp = spacy.load("en_core_web_sm")',
       '',
-      'doc = nlp("Sundar Pichai visited "',
+      'doc = nlp("Asha Verma visited "',
       '          "Mumbai in May 2024")',
       '',
       'for tok in doc:                # BIO tags',
       '    print(tok.text, tok.ent_iob_,',
       '          tok.ent_type_)',
-      '# Sundar B PERSON   Pichai I PERSON',
+      '# Asha B PERSON   Verma I PERSON',
       '# visited O   Mumbai B GPE   in O',
       '# May B DATE   2024 I DATE',
       '',
       'for ent in doc.ents:',
       '    print(ent.text, ent.label_)',
-      '# Sundar Pichai PERSON',
+      '# Asha Verma PERSON',
       '# Mumbai GPE      (city / country)',
       '# May 2024 DATE'
     ].join('\n'),
@@ -630,10 +630,10 @@
       { line: [3, 4], say: 'spaCy splits the sentence into <b>7 tokens</b>.', run: function (a) {
         ET.forEach(function (_, k) { a.later(k * 100, function () { a.show('ne-t' + k); }); });
       }, wait: 2100 },
-      { line: [6, 7, 8], say: 'The model tags each token in turn: “Sundar” <b>begins</b> a PERSON.', run: function (a) {
+      { line: [6, 7, 8], say: 'The model tags each token in turn: “Asha” <b>begins</b> a PERSON.', run: function (a) {
         a.show('ne-leg ne-scan'); eTag(a, 0);
       }, wait: 2600 },
-      { line: 9, say: '“Pichai” continues the same name, so it is <b>I-PERSON</b>, not a new B.', run: function (a) {
+      { line: 9, say: '“Verma” continues the same name, so it is <b>I-PERSON</b>, not a new B.', run: function (a) {
         eTag(a, 1);
       }, wait: 2400 },
       { line: 10, say: '“visited” and “in” are <b>O</b>; “Mumbai” begins a <b>GPE</b> (city or country).', run: function (a) {

@@ -1,0 +1,83 @@
+/* Git track — Intermediate lessons (intermediate.js). Every class / id is prefixed dgt-m-.
+ * Colours come from shared tokens and the tone classes (which set --c), so light & dark both work. */
+
+/* short notes and sub-lines */
+.stage .dgt-m-note {
+  box-sizing: border-box; padding: 6px 11px; border-radius: 8px;
+  font: 500 12.5px/1.35 var(--sans); color: var(--text);
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}
+.stage .dgt-m-note b { color: var(--c, var(--text)); }
+.stage .dgt-m-note code { font: 600 12px var(--mono); }
+.stage .dgt-m-sub { font: 500 12.5px/1.2 var(--mono); color: var(--muted); margin: -2px 0 2px; }
+.stage .dgt-m-msg { font: 600 11.5px/1.2 var(--mono); color: var(--muted); text-align: center; white-space: nowrap; }
+.stage .dgt-m-gone { display: none !important; }
+
+/* stash: the empty slot on the shelf */
+.stage .dgt-m-slot {
+  box-sizing: border-box; padding: 18px 0; text-align: center; border-radius: 12px;
+  font: 600 12px/1 var(--mono); color: var(--muted); letter-spacing: .06em;
+  border: 1.5px dashed var(--line-strong);
+}
+.stage .card .row .chip { font-size: 11.5px; padding: 4px 8px; }
+
+/* merge conflicts: editor lines */
+.stage .dgt-m-ln {
+  box-sizing: border-box; font: 600 13px/1.3 var(--mono); white-space: pre; color: var(--text);
+  padding: 3px 8px; margin-top: 3px; border-radius: 6px; max-height: 30px; overflow: hidden;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent);
+  transition: max-height var(--t), opacity var(--t), padding var(--t), margin var(--t), background-color var(--t), box-shadow var(--t);
+}
+.stage .dgt-m-ln.dgt-m-mk { color: var(--red); font-weight: 700; }
+.stage .dgt-m-ln.dgt-m-hot {
+  background: color-mix(in srgb, var(--c, var(--gray)) 24%, transparent);
+  box-shadow: inset 4px 0 0 var(--c, var(--gray));
+}
+.stage .dgt-m-ln.dgt-m-x { max-height: 0; opacity: 0; padding-top: 0; padding-bottom: 0; margin-top: 0; }
+.stage .card .field b { font-family: var(--mono); }
+
+/* tags: a flag that points down at its commit */
+.stage .dgt-m-tag {
+  box-sizing: border-box; text-align: center; padding: 5px 0; border-radius: 6px; z-index: 3;
+  font: 700 12px/1 var(--mono); color: var(--text);
+  background: color-mix(in srgb, var(--amber) 22%, var(--card));
+  border: 2px solid var(--amber);
+}
+.stage .dgt-m-tag::after {
+  content: ""; position: absolute; left: 50%; top: 100%; margin-left: -6px;
+  border-style: solid; border-width: 7px 6px 0; border-color: var(--amber) transparent transparent;
+}
+/* HEAD below a commit, pointing up (detached) */
+.stage .headmk.dgt-m-up::after {
+  left: 50%; top: auto; bottom: 100%; margin: 0 0 0 -5px;
+  border-width: 0 5px 6px; border-color: transparent transparent var(--text);
+}
+
+/* semver: three numbers */
+.stage .dgt-m-sv { display: flex; gap: 8px; }
+.stage .dgt-m-d {
+  --c: var(--gray);
+  flex: 1; text-align: center; padding: 5px 0 4px; border-radius: 9px;
+  border: 1.5px solid color-mix(in srgb, var(--c) 45%, transparent);
+  background: color-mix(in srgb, var(--c) 9%, var(--card));
+  transition: background-color var(--t), border-color var(--t), box-shadow var(--t);
+}
+.stage .dgt-m-d b { display: block; font: 800 22px/1.1 var(--mono); color: var(--text); border-radius: 5px; }
+.stage .dgt-m-d small { font: 700 10px/1 var(--mono); color: var(--muted); letter-spacing: .08em; }
+.stage .dgt-m-d.dgt-m-on {
+  --c: var(--amber);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--amber) 25%, transparent);
+}
+.stage .dgt-m-why { margin-top: 7px; font: 600 12.5px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+
+/* reflog rows */
+.stage .dgt-m-rl {
+  box-sizing: border-box; padding: 5px 9px; border-radius: 8px; z-index: 2;
+  font: 12px/1.35 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.stage .dgt-m-rl b { color: var(--c, var(--text)); border-radius: 4px; }
+.stage .dgt-m-rl code { font-weight: 700; }
+.stage .dgt-m-rl small { display: block; font-size: 11.5px; color: var(--muted); white-space: nowrap; }

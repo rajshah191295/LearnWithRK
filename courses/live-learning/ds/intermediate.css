@@ -1,0 +1,47 @@
+/* Data Structures track — intermediate lessons (graphs, union-find, Bloom filter, skip list).
+ * Every class and element id is prefixed dds-m-. Tone classes (gray/blue/...) set --c; rules read it with a fallback. */
+
+/* shared */
+.wire.dds-m-edge { stroke-width: 2.6; }
+.wire.dds-m-edge.dds-m-hot { stroke: var(--green); stroke-width: 4.5; }
+.dds-m-node {
+  width: 44px; height: 44px; padding: 0; border-radius: 50%; display: grid; place-items: center; box-sizing: border-box;
+  font: 700 17px var(--mono); color: var(--c, var(--blue)); z-index: 3;
+}
+.dds-m-cell {
+  width: 32px; height: 30px; box-sizing: border-box; border-radius: 7px; display: grid; place-items: center;
+  font: 700 14px/1 var(--mono); color: var(--c, var(--gray)); z-index: 3;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.dds-m-cell.gray { color: var(--muted); }
+.dds-m-cell.dds-m-key { width: 30px; }
+.dds-m-cell.dds-m-wide { width: 50px; height: 38px; font-size: 16px; }
+.dds-m-cell.dds-m-scan { outline: 2px dashed var(--amber); outline-offset: 1px; }
+.dds-m-head { font: 700 13px/1 var(--mono); color: var(--muted); text-align: center; }
+.dds-m-head.dds-m-mid { display: grid; place-items: center; }
+.dds-m-head.dds-m-on { color: var(--amber); }
+.dds-m-ix { font: 600 12px var(--mono); color: var(--muted); text-align: center; white-space: nowrap; }
+.dds-m-ptr { font: 700 16px/1 var(--mono); color: var(--c, var(--amber)); text-align: center; z-index: 6; }
+.dds-m-eq { font: 500 13px/1.5 var(--mono); color: var(--text); white-space: nowrap; }
+.dds-m-eq b { color: var(--c, var(--accent)); }
+
+/* Bloom filter bits */
+.dds-m-bit {
+  width: 38px; height: 40px; box-sizing: border-box; border-radius: 8px; display: grid; place-items: center;
+  font: 700 17px/1 var(--mono); color: var(--c, var(--gray)); z-index: 3;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.dds-m-bit.gray { color: var(--muted); border-style: dashed; }
+.dds-m-bit.green { background: color-mix(in srgb, var(--green) 22%, var(--card)); }
+
+/* skip list */
+.dds-m-box {
+  box-sizing: border-box; border-radius: 9px; display: grid; place-items: center;
+  font: 700 16px/1 var(--mono); color: var(--c, var(--blue)); z-index: 3;
+  border: 2px solid color-mix(in srgb, var(--c, var(--blue)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--blue)) 12%, var(--card));
+}
+.dds-m-box.dds-m-small { font-size: 12px; color: var(--muted); }
+.dds-m-nil { display: grid; place-items: center; font: 700 18px/1 var(--mono); color: var(--muted); }

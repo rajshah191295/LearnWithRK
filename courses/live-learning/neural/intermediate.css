@@ -1,0 +1,111 @@
+/* Neural Networks track — intermediate lessons (intermediate.js). Every class is prefixed dnn-m-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+.dnn-m-center { text-align: center; }
+.dnn-m-right { text-align: right; }
+.dnn-m-off { opacity: 0 !important; }
+.dnn-m-mono { font: 500 12.5px/1.7 var(--mono); color: var(--text); white-space: nowrap; }
+.dnn-m-mono b { color: var(--c, var(--accent)); }
+.dnn-m-tick { font: 500 12px/1 var(--mono); color: var(--muted); text-align: center; white-space: nowrap; }
+.dnn-m-tick.dnn-m-right { text-align: right; }
+.dnn-m-val { font: 700 12px/1.2 var(--mono); color: var(--c, var(--text)); white-space: nowrap; }
+.dnn-m-rule { background: var(--line-strong); border-radius: 1px; }
+.dnn-m-vbar { background: var(--c, var(--accent)); border-radius: 2px; }
+
+/* ---------- network (dropout) ---------- */
+.dnn-m-node {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; box-sizing: border-box;
+  border-radius: 50%; color: var(--text); z-index: 2;
+  border: 2.5px solid color-mix(in srgb, var(--c, var(--gray)) 75%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+  font: 600 12px/1.1 var(--mono);
+}
+.dnn-m-node b { font: 700 13px/1.1 var(--mono); }
+.dnn-m-node small { font: 600 12px/1 var(--mono); color: var(--muted); }
+.stage .dnn-m-node.dnn-m-drop:not(.hidden) { opacity: .4; border-style: dashed; }
+.dnn-m-node.dnn-m-drop::after {
+  content: "✕"; position: absolute; inset: 0; display: grid; place-items: center;
+  font: 700 26px/1 var(--sans); color: var(--red);
+}
+.dnn-m-node.dnn-m-drop b { visibility: hidden; }
+.dnn-m-edge {
+  fill: none; stroke: var(--line-strong); stroke-width: 1.4; stroke-linecap: round; opacity: .55;
+  transition: opacity var(--t), stroke-width var(--t);
+}
+.dnn-m-edge.dnn-m-thick { stroke: var(--c, var(--line-strong)); stroke-width: 2.6; opacity: .7; }
+.dnn-m-edge.dnn-m-cut { opacity: .06; }
+.packet.dnn-m-dotp { padding: 0; width: 11px; height: 11px; }
+
+/* value table (dropout) */
+.dnn-m-tr {
+  display: grid; grid-template-columns: 26px repeat(5, 1fr); align-items: center; gap: 4px;
+  font: 600 12.5px/1 var(--mono); padding: 6px 6px; margin-top: 3px; border-radius: 6px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, transparent);
+  transition: background-color var(--t);
+}
+.dnn-m-tr span { color: var(--c, var(--muted)); }
+.dnn-m-tr b { text-align: right; color: var(--text); font-weight: 600; }
+.dnn-m-tr.dnn-m-th { background: none; margin-top: 0; padding-top: 0; }
+.dnn-m-tr.dnn-m-th span { color: var(--muted); text-align: right; }
+.dnn-m-tr.dnn-m-th span:first-child { text-align: left; }
+.dnn-m-bar { border-radius: 3px 3px 0 0; background: color-mix(in srgb, var(--c, var(--amber)) 70%, transparent); }
+
+/* ---------- plots ---------- */
+.dnn-m-axis { fill: none; stroke: var(--line-strong); stroke-width: 2; stroke-linecap: round; }
+.dnn-m-grid { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 4; transition: opacity var(--t); }
+.wire.dnn-m-curve { stroke: var(--c, var(--accent)); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; transition: stroke-dashoffset calc(1s / var(--spd)) ease, opacity var(--t); }
+.wire.dnn-m-curve.dnn-m-slow { transition: stroke-dashoffset calc(1.6s / var(--spd)) ease, opacity var(--t); }
+.wire.dnn-m-curve.drawn.dnn-m-faint { opacity: .2; }
+.dnn-m-vline { fill: none; stroke: var(--c, var(--red)); stroke-width: 2.4; stroke-linecap: round; transition: opacity var(--t); }
+.dnn-m-vline.dnn-m-dash { stroke-dasharray: 6 5; stroke-width: 2; }
+.dnn-m-dot { border-radius: 50%; box-sizing: border-box; z-index: 3; background: var(--c, var(--accent)); border: 2px solid var(--card); }
+.dnn-m-keys { display: flex; gap: 14px; }
+.dnn-m-key { display: inline-flex; align-items: center; gap: 6px; font: 600 12px/1 var(--mono); color: var(--text); }
+.dnn-m-key i { display: inline-block; width: 18px; height: 4px; border-radius: 2px; background: var(--c, var(--gray)); }
+.dnn-m-cell {
+  box-sizing: border-box; border-radius: 3px;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 70%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 45%, var(--card));
+}
+.stage .dnn-m-cell.dnn-m-skip:not(.hidden) { opacity: .35; background: transparent; border-style: dashed; }
+.field.dnn-m-hit { box-shadow: inset 0 0 0 1.5px var(--c, var(--green)); }
+
+/* ---------- embedding layer ---------- */
+.dnn-m-chip { justify-content: center; padding: 6px 4px; font-size: 12.5px; }
+.dnn-m-chip b { color: var(--c, var(--text)); }
+.dnn-m-er {
+  display: grid; grid-template-columns: 24px 44px 58px 58px 1fr; align-items: center; gap: 4px;
+  font: 600 12.5px/1 var(--mono); padding: 6px 6px; margin-top: 3px; border-radius: 6px;
+  background: color-mix(in srgb, var(--surface-2) 60%, transparent);
+  transition: background-color var(--t), box-shadow var(--t);
+}
+.dnn-m-er span { color: var(--muted); white-space: nowrap; overflow: hidden; }
+.dnn-m-er b { text-align: right; color: var(--text); font-weight: 600; white-space: nowrap; }
+.dnn-m-er .dnn-m-gr { color: var(--red); font-size: 12px; }
+.dnn-m-er.dnn-m-th { background: none; margin-top: 0; padding-top: 0; }
+.dnn-m-er.dnn-m-th span:nth-child(n+3) { text-align: right; }
+.dnn-m-er.dnn-m-pick {
+  background: color-mix(in srgb, var(--green) 16%, transparent);
+  box-shadow: inset 0 0 0 1.5px var(--green);
+}
+.dnn-m-oh { display: flex; gap: 8px; margin: 4px 0 16px; }
+.dnn-m-oh i {
+  position: relative; flex: 1; height: 34px; display: grid; place-items: center; border-radius: 6px;
+  font: 700 15px/1 var(--mono); font-style: normal; color: var(--muted);
+  border: 1.5px solid var(--line-strong); background: var(--card);
+}
+.dnn-m-oh i small { position: absolute; bottom: -15px; font: 500 11px/1 var(--mono); color: var(--muted); }
+.dnn-m-oh i.dnn-m-one { color: var(--badge-ink); background: var(--blue); border-color: var(--blue); }
+.dnn-m-circ { fill: none; stroke: var(--line-strong); stroke-width: 1.5; stroke-dasharray: 4 4; transition: opacity var(--t); }
+.dnn-m-ray {
+  fill: none; stroke: var(--c, var(--gray)); stroke-width: 2.2; stroke-linecap: round; opacity: .6;
+  transition: d calc(1.2s / var(--spd)) ease, opacity var(--t);
+}
+.dnn-m-wl {
+  box-sizing: border-box; text-align: center; padding: 3px 0; border-radius: 6px;
+  font: 700 12px/1.1 var(--mono); color: var(--c, var(--text)); white-space: nowrap;
+  background: var(--card); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+}
+.stage .dnn-m-dot.dnn-m-move, .stage .dnn-m-wl { transition-duration: calc(1.2s / var(--spd)); }
+.dnn-m-mini .field { margin-top: 0; padding: 6px 8px; gap: 6px; font-size: 12px; border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card)); }
+.dnn-m-mini .field b { color: var(--c, var(--text)); }

@@ -84,7 +84,7 @@
   /* phases: [label, minutes, tone, coach talk minutes] */
   var CS_PH = [
     ['契約', 4, 'gray', 2],
-    ['目的', 8, 'blue', 1],
+    ['目標', 8, 'blue', 1],
     ['現状', 12, 'purple', 2],
     ['選択肢', 10, 'amber', 2],
     ['意志', 8, 'green', 1],

@@ -1,0 +1,83 @@
+/* Managing People track — Intermediate stage visuals (intermediate.js). Every new class is prefixed dpp-m-.
+ * Figures, bubbles, meters and list rows reuse the track's pp-* rules (track.css).
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+.dpp-m-quote { font: 600 17px/1.3 var(--sans); color: var(--text); text-align: center; padding: 2px 0 8px; }
+.dpp-m-quote.dpp-m-ql { font-size: 14.5px; text-align: left; white-space: normal; }
+
+/* current item in a checklist */
+.pp-li.dpp-m-now { box-shadow: inset 0 0 0 2px var(--c, var(--accent)); background: color-mix(in srgb, var(--c, var(--gray)) 20%, transparent); }
+.dpp-m-band.dpp-m-now { box-shadow: inset 0 0 0 2px var(--c, var(--accent)); background: color-mix(in srgb, var(--c, var(--gray)) 24%, transparent); }
+
+/* silence counter */
+.dpp-m-sil { display: flex; gap: 6px; }
+.dpp-m-sil i {
+  flex: 1; text-align: center; font: 700 12px/1 var(--mono); font-style: normal; padding: 6px 0; border-radius: 7px;
+  color: var(--muted); background: var(--surface-2); transition: background-color var(--t), color var(--t);
+}
+.dpp-m-sil i.dpp-m-on { color: var(--badge-ink); background: var(--c, var(--purple)); }
+
+/* small tables: label + two value columns */
+.dpp-m-tb {
+  display: grid; grid-template-columns: 1fr 52px 52px; align-items: center; gap: 6px;
+  font: 500 12.5px/1.2 var(--sans); color: var(--text); padding: 5px 8px; margin-top: 4px; border-radius: 7px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, transparent); transition: opacity var(--t);
+}
+.dpp-m-tb > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dpp-m-tb > b { text-align: center; font: 700 13px/1 var(--mono); color: var(--c, var(--text)); padding: 3px 0; border-radius: 6px; transition: background-color var(--t), color var(--t); }
+.dpp-m-tb.dpp-m-th { background: none; padding-top: 0; padding-bottom: 0; }
+.dpp-m-tb.dpp-m-th > b, .dpp-m-tb.dpp-m-th > span { font: 700 12px/1.2 var(--mono); color: var(--c, var(--muted)); }
+.dpp-m-wrap .pp-li { white-space: normal; line-height: 1.3; }
+.dpp-m-tb.dpp-m-tt { border-top: 1.5px solid var(--line-strong); border-radius: 0; margin-top: 6px; padding-top: 7px; font-weight: 700; }
+.dpp-m-tb > b.dpp-m-win { background: var(--green); color: var(--badge-ink); }
+
+/* anchored scale / rating bands */
+.dpp-m-band {
+  display: grid; grid-template-columns: 62px 1fr; align-items: center; gap: 8px; padding: 5px 8px; margin-top: 5px; border-radius: 8px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); font: 500 13px/1.2 var(--sans); color: var(--text);
+  transition: background-color var(--t), box-shadow var(--t);
+}
+.dpp-m-band > i {
+  font: 700 12px/1 var(--mono); font-style: normal; text-align: center; padding: 4px 0; border-radius: 6px;
+  color: var(--badge-ink); background: var(--c, var(--gray)); white-space: nowrap;
+}
+.dpp-m-band > span { white-space: nowrap; }
+
+/* rating pill inside a .field */
+.field b.dpp-m-pill { color: var(--c, var(--text)); background: color-mix(in srgb, var(--c, var(--gray)) 16%, transparent); }
+
+/* evidence log: 12 months */
+.dpp-m-mons { display: flex; gap: 5px; }
+.dpp-m-mon {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 6px 0 7px; border-radius: 8px;
+  background: var(--surface-2); font: 600 12px/1 var(--mono); color: var(--muted);
+  transition: opacity var(--t), box-shadow var(--t);
+}
+.dpp-m-mon i { display: block; width: 16px; height: 16px; border-radius: 50%; background: var(--c, var(--gray)); transition: opacity var(--t); }
+.dpp-m-mon.dpp-m-fog { opacity: .35; }
+.dpp-m-mon.dpp-m-fog i { opacity: 0; }
+.dpp-m-mon.dpp-m-mem { box-shadow: inset 0 0 0 2px var(--red); color: var(--text); }
+
+/* wider labels for goal meters */
+.dpp-m-wide .pp-mrow { grid-template-columns: 158px 1fr 46px; }
+.dpp-m-res { margin-top: 9px; padding: 6px 10px; border-radius: 8px; text-align: center; font: 700 13.5px/1.2 var(--mono); color: var(--c, var(--text)); background: color-mix(in srgb, var(--c, var(--gray)) 12%, transparent); white-space: nowrap; }
+
+/* calibration: dots on a 1–4 scale */
+.dpp-m-calax, .dpp-m-calrow { display: grid; grid-template-columns: 96px 1fr 62px; align-items: center; gap: 10px; }
+.dpp-m-ticks { position: relative; display: block; height: 14px; margin: 0 8px; }
+.dpp-m-ticks i { position: absolute; top: 0; transform: translateX(-50%); font: 700 12px/1 var(--mono); font-style: normal; color: var(--muted); }
+.dpp-m-calrow { margin-top: 8px; font: 600 12.5px/1.2 var(--sans); color: var(--text); }
+.dpp-m-calrow > b { white-space: nowrap; font-weight: 700; }
+.dpp-m-calrow > em { font: 700 12.5px/1 var(--mono); font-style: normal; color: var(--c, var(--text)); text-align: right; white-space: nowrap; }
+.dpp-m-caltr {
+  position: relative; display: block; height: 30px; margin: 0 8px; border-radius: 6px;
+  background: linear-gradient(90deg, transparent calc(33.33% - 1px), var(--line) calc(33.33% - 1px), var(--line) 33.33%, transparent 33.33%,
+    transparent calc(66.66% - 1px), var(--line) calc(66.66% - 1px), var(--line) 66.66%, transparent 66.66%), var(--surface-2);
+}
+.dpp-m-caltr i {
+  position: absolute; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%;
+  background: var(--c, var(--purple)); border: 2px solid var(--card); transition: left calc(.9s / var(--spd)) ease;
+}
+
+/* highlight a person without a boxy shadow */
+.pp-fig.dpp-m-hl svg { filter: drop-shadow(0 0 7px color-mix(in srgb, var(--red) 75%, transparent)); }

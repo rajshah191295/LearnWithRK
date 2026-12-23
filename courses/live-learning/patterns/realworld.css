@@ -1,0 +1,108 @@
+/* Design Patterns — real-world lessons (realworld.js). Every class is prefixed dpt-p-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it, with a fallback. */
+
+/* values that change tone (green = good, red = bad, amber = fallback) */
+.dpt-p-v.green, .dpt-p-v.red, .dpt-p-v.amber, .dpt-p-v.blue, .dpt-p-v.purple, .dpt-p-v.gray {
+  color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent);
+}
+.dpt-p-mono { font-family: var(--mono); font-size: 12.5px; }
+
+/* ---------- plugin system ---------- */
+.dpt-p-ifc { border-style: dashed; }
+.dpt-p-jar { padding: 6px 12px; }
+.dpt-p-jar .hd { margin-bottom: 2px; }
+.dpt-p-keys { font: 600 12.5px/1.3 var(--mono); color: var(--text); }
+.dpt-p-who { display: block; margin-top: 2px; font: 11.5px/1.2 var(--sans); color: var(--muted); }
+.field.dpt-p-row { gap: 8px; }
+.dpt-p-row i { flex: none; width: 50px; font-weight: 600; color: var(--c, var(--text)); }
+.dpt-p-row b { flex: 1; min-width: 0; padding: 1px 0; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dpt-p-row small { flex: none; font: 11px/1 var(--mono); color: var(--muted); }
+
+/* comparison rows with a bar */
+.dpt-p-cmp {
+  display: flex; align-items: center; gap: 10px; margin-top: 6px; padding: 6px 8px; border-radius: 7px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, transparent);
+}
+.dpt-p-cmp i { flex: none; width: 104px; font: 600 12px/1.2 var(--mono); font-style: normal; color: var(--c, var(--text)); white-space: nowrap; }
+.dpt-p-bar { flex: 1; height: 10px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+.dpt-p-bar b {
+  display: block; height: 100%; width: 0; border-radius: 6px; background: var(--c, var(--accent));
+  transition: width calc(.8s / var(--spd)) ease;
+}
+.dpt-p-cmp em { flex: none; width: 196px; font: 500 12px/1.2 var(--sans); font-style: normal; color: var(--text); text-align: right; white-space: nowrap; }
+
+/* ---------- circuit breaker ---------- */
+.dpt-p-node {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  box-sizing: border-box; border-radius: 12px; text-align: center; color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.dpt-p-node b { font: 700 13px/1 var(--mono); color: var(--c, var(--text)); }
+.dpt-p-node small { font: 600 11px/1.1 var(--mono); color: var(--muted); white-space: nowrap; }
+.dpt-p-node.dim { opacity: .45; }
+.dpt-p-wl { font: 600 11px/1.2 var(--mono); color: var(--muted); text-align: center; }
+.dpt-p-wl.dpt-p-left { text-align: left; }
+.dpt-p-wl.dpt-p-right { text-align: right; }
+.dpt-p-tries { gap: 5px; }
+.dpt-p-tries .chip { font-size: 12px; padding: 5px 8px; }
+.dpt-p-tile {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  box-sizing: border-box; border-radius: 10px; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.dpt-p-tile b { font: 700 13px/1 var(--mono); color: var(--c, var(--text)); }
+.dpt-p-tile small { font: 11px/1 var(--mono); color: var(--muted); }
+.dpt-p-tile i { font: 600 12px/1.1 var(--mono); font-style: normal; color: var(--text); white-space: nowrap; }
+
+/* ---------- event bus ---------- */
+.wire.dpt-p-bad { stroke: var(--red); stroke-dasharray: .03 .02; }
+.wire.dpt-p-bad.drawn { stroke-dashoffset: 0; }
+.dpt-p-sub { font: 600 12px/1.2 var(--mono); color: var(--muted); }
+.dpt-p-hs {
+  display: inline-block; padding: 3px 7px; border-radius: 6px;
+  font: 600 12.5px/1.2 var(--mono); color: var(--c, var(--muted));
+  background: color-mix(in srgb, var(--c, var(--gray)) 13%, transparent);
+}
+.dpt-p-stack { display: flex; height: 22px; margin: 4px 0 2px; border-radius: 6px; overflow: hidden; background: var(--surface-2); }
+.dpt-p-stack i {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+  font: 700 11px/1 var(--mono); font-style: normal; color: var(--badge-ink); background: var(--c);
+  border-right: 2px solid var(--card); transition: opacity var(--t);
+}
+.dpt-p-stack i.dpt-p-off { opacity: .22; }
+
+/* ---------- when patterns hurt ---------- */
+.wire.dpt-p-read { stroke: var(--amber); stroke-dasharray: .12 .08; }
+.wire.dpt-p-read.drawn { stroke-dashoffset: 0; }
+.dpt-p-box {
+  display: flex; align-items: center; box-sizing: border-box; padding: 0 12px;
+  font: 600 13px/1 var(--mono); color: var(--c); white-space: nowrap;
+}
+.dpt-p-mrow {
+  display: flex; align-items: center; gap: 8px; margin-top: 5px; padding: 5px 8px; border-radius: 7px;
+  font: 13px/1.2 var(--mono); background: color-mix(in srgb, var(--c, var(--amber)) 9%, transparent);
+}
+.dpt-p-mrow i { flex: 1; font-style: normal; color: var(--muted); white-space: nowrap; }
+.dpt-p-mrow span {
+  flex: none; width: 76px; text-align: center; padding: 2px 0; border-radius: 5px; font-weight: 700; color: var(--text);
+}
+.dpt-p-mrow span.red, .dpt-p-mrow span.green { color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); }
+.dpt-p-mrow.dpt-p-mh { background: transparent; padding-top: 0; padding-bottom: 0; }
+.dpt-p-mrow.dpt-p-mh span { font: 600 11px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.dpt-p-tl {
+  display: flex; align-items: center; gap: 8px; margin-top: 4px; padding: 4px 8px; border-radius: 7px;
+  font: 12.5px/1.2 var(--sans); color: var(--text); background: color-mix(in srgb, var(--c, var(--purple)) 8%, transparent);
+}
+.dpt-p-tl i { flex: none; width: 26px; font: 700 12px/1 var(--mono); font-style: normal; color: var(--muted); }
+.dpt-p-tl span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dpt-p-tl b {
+  flex: none; font: 600 11px/1 var(--mono); padding: 3px 6px; border-radius: 5px; white-space: nowrap;
+  color: var(--c); background: color-mix(in srgb, var(--c) 15%, transparent);
+}
+.dpt-p-verdict {
+  margin-top: 7px; padding: 6px 10px; border-radius: 8px; text-align: center;
+  font: 700 12.5px/1.2 var(--mono); color: var(--badge-ink); background: var(--c, var(--purple));
+  transition: opacity var(--t), transform var(--t);
+}

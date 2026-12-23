@@ -1,0 +1,131 @@
+/* Managing People track — stage visuals for realworld.js. Every class and id is prefixed dpp-p-.
+ * Figures, bubbles and list rows reuse track.css (pp-*). Tone classes (gray/blue/...) set --c;
+ * these rules only read it as var(--c, fallback), so they work in light and dark themes. */
+
+/* coloured values and labels inside cards */
+.dpp-p-v { color: var(--c, var(--text)); }
+.dpp-p-lbl { display: block; font: 700 12px/1.2 var(--mono); color: var(--c, var(--muted)); text-transform: uppercase; letter-spacing: .04em; margin-top: 2px; }
+.dpp-p-strike { text-decoration: line-through; text-decoration-thickness: 2px; color: var(--red); }
+.dpp-p-who { display: block; font: 600 12px/1.2 var(--sans); font-style: normal; color: var(--c, var(--muted)); margin-bottom: 2px; }
+
+/* bar charts */
+.dpp-p-bar {
+  border-radius: 5px 5px 0 0; z-index: 2;
+  background: color-mix(in srgb, var(--c, var(--blue)) 78%, var(--card));
+  border: 1.5px solid var(--c, var(--blue)); border-bottom: 0; box-sizing: border-box;
+}
+.stage .item.dpp-p-bar.dpp-p-zero { opacity: 0; }
+.stage .item.dpp-p-bar { transition: height var(--t), top var(--t), background-color var(--t), border-color var(--t), box-shadow var(--t); }
+.dpp-p-bv { font: 700 12px/16px var(--mono); text-align: center; color: var(--c, var(--text)); white-space: nowrap; z-index: 2; }
+.dpp-p-tick { font: 600 12px/1 var(--mono); text-align: center; color: var(--muted); }
+.dpp-p-hl { border-top: 2px dashed var(--c, var(--gray)); z-index: 1; }
+.dpp-p-hll {
+  position: absolute; left: calc(100% + 6px); top: -9px; white-space: nowrap;
+  font: 700 12px/16px var(--mono); color: var(--c, var(--muted));
+}
+.dpp-p-reg {
+  box-sizing: border-box; border-radius: 10px; z-index: 0;
+  background: color-mix(in srgb, var(--c, var(--green)) 9%, transparent);
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--green)) 55%, transparent);
+}
+.dpp-p-regl { position: absolute; left: 8px; top: 4px; font: 700 12px/1.2 var(--mono); color: var(--c, var(--green)); white-space: nowrap; }
+
+/* diagnosis rows: name · hint · status */
+.dpp-p-dxr {
+  display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 6px;
+  padding: 5px 8px; margin-top: 5px; border-radius: 7px; white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent);
+  transition: background-color var(--t), opacity var(--t);
+}
+.dpp-p-dxr b { font: 700 13px/1.2 var(--sans); color: var(--text); }
+.dpp-p-dxr small { font: 500 12px/1.2 var(--sans); color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+.dpp-p-dxr em { font: 700 12px/1.2 var(--mono); font-style: normal; color: var(--c, var(--muted)); }
+.dpp-p-dxr.dpp-p-out b, .dpp-p-dxr.dpp-p-out small { text-decoration: line-through; opacity: .7; }
+.pp-li.dpp-p-fork { font-weight: 600; text-align: center; }
+
+/* status pill */
+.dpp-p-pill {
+  font: 600 13px/1 var(--mono); text-align: center; padding: 9px 0; border-radius: 999px; white-space: nowrap;
+  color: var(--c, var(--green)); border: 1.5px solid var(--c, var(--green));
+  background: color-mix(in srgb, var(--c, var(--green)) 12%, var(--card));
+}
+.dpp-p-pill b { font-size: 15px; }
+
+/* legend keys */
+.dpp-p-leg { display: flex; gap: 10px; justify-content: flex-end; }
+.dpp-p-key { display: inline-flex; align-items: center; gap: 5px; font: 600 12px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.dpp-p-key i { width: 11px; height: 11px; border-radius: 3px; background: var(--c, var(--gray)); }
+
+/* day plan rows: time · what · minutes */
+.dpp-p-tlr {
+  display: grid; grid-template-columns: 48px 1fr 58px; align-items: center; gap: 8px;
+  padding: 4px 8px; margin-top: 4px; border-radius: 7px; font: 500 12.5px/1.25 var(--sans); color: var(--text); white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, transparent);
+  border-left: 4px solid var(--c, var(--gray));
+}
+.dpp-p-tlr i { font: 700 12px/1 var(--mono); font-style: normal; color: var(--muted); }
+.dpp-p-tlr b { font: 700 12px/1 var(--mono); text-align: right; color: var(--c, var(--text)); }
+.dpp-p-tlr.glow { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 30%, transparent) !important; }
+.dpp-p-tot { margin-top: 7px; font: 500 12.5px/1.2 var(--mono); color: var(--muted); text-align: right; white-space: nowrap; }
+.dpp-p-tot b { color: var(--text); }
+.dpp-p-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.dpp-p-dots { display: flex; gap: 8px; margin: 4px 0 2px; }
+.dpp-p-dots i {
+  width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line-strong); background: transparent;
+  transition: background-color var(--t), border-color var(--t);
+}
+.dpp-p-dots i.dpp-p-on { background: var(--c, var(--green)); border-color: var(--c, var(--green)); }
+
+/* skill / will map */
+.dpp-p-quad {
+  box-sizing: border-box; display: flex; align-items: flex-end; padding: 0 0 5px 7px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--c, var(--gray)) 40%, transparent);
+}
+.dpp-p-quad span { font: 700 12px/1.2 var(--mono); color: var(--c, var(--muted)); text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+.dpp-p-axl { font: 600 12px/1.2 var(--mono); color: var(--muted); text-align: right; white-space: nowrap; }
+.dpp-p-axl.dpp-p-vert { text-align: left; white-space: normal; }
+.dpp-p-axl.dpp-p-c { text-align: center; color: var(--green); z-index: 3; }
+.dpp-p-dot {
+  box-sizing: border-box; height: 22px; display: flex; align-items: center; justify-content: center; z-index: 3;
+  font: 700 12px/1 var(--sans); white-space: nowrap; border-radius: 999px;
+  color: var(--badge-ink); background: var(--c, var(--gray));
+  box-shadow: 0 4px 10px -6px rgba(15, 20, 40, .6);
+}
+.dpp-p-ment { border-top: 2.5px dashed var(--green); z-index: 3; }
+.dpp-p-arr { position: absolute; left: -2px; top: -7.5px; width: 0; height: 0; border: 6px solid transparent; border-right: 9px solid var(--green); border-left: 0; }
+.dpp-p-phase { display: flex; gap: 6px; }
+.dpp-p-phase span {
+  flex: 1; text-align: center; padding: 9px 0; border-radius: 8px; white-space: nowrap;
+  font: 600 12px/1 var(--mono); color: var(--muted); background: var(--surface-2); border: 1.5px solid var(--line);
+  transition: background-color var(--t), color var(--t), border-color var(--t);
+}
+.dpp-p-phase span.dpp-p-on { color: var(--badge-ink); background: var(--accent); border-color: var(--accent); }
+.dpp-p-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+.pp-li.dpp-p-apr { display: grid; grid-template-columns: 92px 1fr auto; gap: 6px; align-items: center; }
+.pp-li.dpp-p-apr span { color: var(--muted); }
+.pp-li.dpp-p-apr em { font: 700 12px/1 var(--mono); font-style: normal; color: var(--c, var(--text)); }
+
+/* meter rows: label · track · value */
+.dpp-p-mr { display: grid; grid-template-columns: 56px 1fr 74px; align-items: center; gap: 8px; margin-top: 5px; font: 12.5px/1.2 var(--mono); }
+.dpp-p-mr > i { font-style: normal; color: var(--muted); white-space: nowrap; }
+.dpp-p-mr > b { text-align: right; white-space: nowrap; color: var(--c, var(--text)); }
+.dpp-p-tr { position: relative; display: block; height: 11px; border-radius: 6px; background: var(--surface-2); }
+.dpp-p-tr i { display: block; height: 100%; width: 0; border-radius: 6px; background: var(--c, var(--accent)); transition: width calc(.9s / var(--spd)) ease, background-color var(--t); }
+.dpp-p-tr em { position: absolute; top: -4px; bottom: -4px; width: 0; border-left: 2px dashed var(--text); opacity: .7; }
+.dpp-p-mr.dpp-p-totr { margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--line); }
+.dpp-p-mr.dpp-p-totr > i { color: var(--text); font-weight: 700; }
+.field.dpp-p-ldr b { color: var(--c, var(--text)); font-size: 14px; }
+
+/* option cards */
+.dpp-p-opt {
+  box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 6px 12px; border-radius: 12px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+}
+.dpp-p-opt b { font: 700 13px/1.25 var(--sans); color: var(--text); }
+.dpp-p-opt small { font: 600 12px/1.2 var(--mono); color: var(--c, var(--muted)); }
+.chip.dpp-p-int { justify-content: center; font-size: 12.5px; }
+.dpp-p-dxr.dpp-p-done { grid-template-columns: 64px 1fr; }
+.dpp-p-dxr.dpp-p-done small { display: none; }
+.dpp-p-dxr.dpp-p-done em { text-align: right; }

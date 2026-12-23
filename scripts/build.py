@@ -20,6 +20,7 @@ import os
 import re
 import subprocess
 import sys
+from html import escape as html_escape, unescape as html_unescape
 from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -27,6 +28,9 @@ SCRIPTS = os.path.join(ROOT, "scripts")
 I18N = os.path.join(SCRIPTS, "i18n")
 TRANSLATED = ("live-learning", "aws-ai-strategist")   # courses with a Japanese layer
 JS_SKIP = {"theme.js"}
+SITE_URL = "https://rajshah191295.github.io/LearnWithRK/"
+OG_IMAGE = SITE_URL + "assets/img/og-image.png"
+NO_INDEX = ("404.html", "login.html")   # never in the sitemap, never given share tags
 
 INLINE = {"a", "abbr", "b", "bdi", "bdo", "br", "cite", "code", "data", "dfn", "em", "i", "kbd",
           "mark", "q", "s", "samp", "small", "span", "strong", "sub", "sup", "time", "u", "var",
@@ -243,7 +247,62 @@ def footer(p):
 """
 
 
-def inject(src, p, course, ja_dict):
+def page_url(rel):
+    return SITE_URL + (rel[:-len("index.html")] if rel.endswith("index.html") else rel)
+
+
+def is_redirect(src):
+    return re.search(r'<meta[^>]+http-equiv=["\']refresh', src, re.I) is not None
+
+
+def esc(t):
+    return html_escape(html_unescape(re.sub(r"<[^>]+>", "", t)).strip(), quote=True)
+
+
+def seo(src, rel, course):
+    """Canonical link, English/Japanese alternates and share tags (Open Graph, Twitter) for one page."""
+    if os.path.basename(rel) in NO_INDEX or is_redirect(src):
+        return ""
+    t = re.search(r"<title[^>]*>(.*?)</title>", src, re.I | re.S)
+    d = re.search(r'<meta[^>]*name=["\']description["\'][^>]*content=["\']([^"\']*)["\']', src, re.I)
+    title = esc(t.group(1)) if t else "RK Innovation · Learn With RK"
+    desc = esc(d.group(1)) if d else ""
+    url = page_url(rel)
+    out = [f'<link rel="canonical" href="{url}">']
+    if course != "japanese-jlpt":
+        out += [f'<link rel="alternate" hreflang="en" href="{url}?lang=en">',
+                f'<link rel="alternate" hreflang="ja" href="{url}?lang=ja">',
+                f'<link rel="alternate" hreflang="x-default" href="{url}">']
+    out += ['<meta property="og:type" content="website">',
+            '<meta property="og:site_name" content="RK Innovation · Learn With RK">',
+            '<meta property="og:locale" content="en_US">']
+    if course != "japanese-jlpt":
+        out.append('<meta property="og:locale:alternate" content="ja_JP">')
+    out += [f'<meta property="og:title" content="{title}">',
+            f'<meta property="og:description" content="{desc}">' if desc else "",
+            f'<meta property="og:url" content="{url}">',
+            f'<meta property="og:image" content="{OG_IMAGE}">',
+            '<meta property="og:image:width" content="1200">',
+            '<meta property="og:image:height" content="630">',
+            '<meta property="og:image:alt" content="RK Innovation · Learn With RK: free animated lessons in English and Japanese.">',
+            '<meta name="twitter:card" content="summary_large_image">',
+            f'<meta name="twitter:title" content="{title}">',
+            f'<meta name="twitter:description" content="{desc}">' if desc else "",
+            f'<meta name="twitter:image" content="{OG_IMAGE}">']
+    return "<!--rk:seo-->" + "".join(x for x in out if x) + "<!--/rk:seo-->\n"
+
+
+def write_sitemap(rels):
+    urls = sorted({page_url(r) for r in rels})
+    body = "".join(f"  <url><loc>{html_escape(u)}</loc></url>\n" for u in urls)
+    write(os.path.join(ROOT, "sitemap.xml"),
+          '<?xml version="1.0" encoding="UTF-8"?>\n'
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "</urlset>\n")
+    write(os.path.join(ROOT, "robots.txt"), f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n")
+    return len(urls)
+
+
+def inject(src, p, course, ja_dict, rel=""):
     src = SHELL_RE.sub("", src)
     ja_attr = f' data-ja="{ja_dict}"' if ja_dict else ""
     page_attr = ' data-page="about"' if course == "site" and re.search(r'<body[^>]*data-page="about"', src) else ""
@@ -255,7 +314,7 @@ def inject(src, p, course, ja_dict):
     css += '<!--/rk:css-->\n'
     m = (re.search(r"<!--rk:anchor-->\s*", src) or re.search(r"<meta\s+charset=[^>]*>\s*", src, re.I)
          or re.search(r"<head[^>]*>\s*", src, re.I))
-    src = src[:m.end()] + head + src[m.end():]
+    src = src[:m.end()] + head + seo(src, rel, course) + src[m.end():]
     i = src.lower().rfind("</head>")
     src = src[:i] + css + src[i:]
     m = re.search(r"<body[^>]*>\s*", src, re.I)
@@ -323,6 +382,7 @@ def build(extract):
             if f.endswith(".html"):
                 pages.append(os.path.join(dp, f))
 
+    indexed = []
     sections = {name: {"dict": load_dict(name), "seen": {}} for name in ("site",) + TRANSLATED}
     js_sets = {c: js_files(os.path.join(ROOT, "courses", c)) for c in TRANSLATED}
 
@@ -356,7 +416,9 @@ def build(extract):
             ja_dict = p + (base + "i18n.ja.js" if course != "site" else "assets/js/site.ja.js")
         if course in js_sets:
             src = use_loader(src, os.path.dirname(path), set(js_sets[course]))
-        src = inject(src, p, course, ja_dict)
+        if os.path.basename(rel) not in NO_INDEX and not is_redirect(src):
+            indexed.append(rel)
+        src = inject(src, p, course, ja_dict, rel)
         write(path, src)
 
     for name, sec in sections.items():
@@ -372,7 +434,7 @@ def build(extract):
 
     for c in TRANSLATED:
         node("apply", os.path.join(I18N, f"{c}.ja.json"), *js_sets[c])
-    print(f"  {len(pages)} pages built")
+    print(f"  {len(pages)} pages built, {write_sitemap(indexed)} in sitemap.xml")
 
 
 if __name__ == "__main__":

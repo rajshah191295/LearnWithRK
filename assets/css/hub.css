@@ -47,7 +47,7 @@
 .hub-card:focus-visible { outline: 2px solid var(--c); outline-offset: 3px; }
 .hub-ic { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-size: 21px; background: var(--c-soft); color: var(--c-ink); }
 .hub-ic-jp { font-family: var(--rk-mincho); font-size: 24px; }
-.hub-badge { align-self: flex-start; font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 99px; background: var(--c-soft); color: var(--c-ink); }
+.hub-badge { align-self: flex-start; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 99px; background: var(--c-soft); color: var(--c-ink); }
 .hub-card h3 { font-size: 19px; }
 .hub-card p { margin: 0; color: var(--rk-muted); font-size: 14.5px; }
 .hub-facts { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13.5px; color: var(--rk-muted); }
@@ -100,16 +100,29 @@
 .hub-404 h1 { font-family: var(--rk-head); font-weight: var(--rk-head-w); font-size: clamp(30px, 4vw, 44px); margin: 8px 0 12px; }
 .hub-404 p { color: var(--rk-muted); font-size: 17px; }
 
+/* ---- learn your way: paths, progress, what's new, search ---- */
+.hub-tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 8px; }
+.hub-tool { display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; color: var(--rk-text); text-decoration: none; transition: transform .15s, border-color .15s; }
+.hub-tool:hover { transform: translateY(-2px); border-color: var(--rk-accent); }
+.hub-tool:focus-visible { outline: 2px solid var(--rk-accent); outline-offset: 3px; }
+.hub-tool h3 { font-size: 15.5px; font-family: var(--rk-font); font-weight: 700; }
+.hub-tool p { margin: 2px 0 0; color: var(--rk-muted); font-size: 13px; }
+.hub-tool kbd { font: 600 11px var(--rk-mono); border: 1px solid var(--rk-line-strong); border-radius: 4px; padding: 0 4px; }
+.hub-tool-ic { flex: none; width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; font-size: 19px; background: var(--rk-accent-soft); color: var(--rk-accent-strong); }
+.hub-new { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 99px; font-size: 12px; font-weight: 800; background: var(--rk-c-live); color: #fff; vertical-align: 2px; }
+.hub-new[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .hub-card, .hub-rc, .hub-tool { transition: none; } .hub-card:hover, .hub-rc:hover, .hub-tool:hover { transform: none; } }
+
 /* ---- responsive ---- */
 @media (max-width: 1100px) {
   .hub-hero { grid-template-columns: 1fr; }
-  .hub-courses, .hub-recent { grid-template-columns: 1fr 1fr; }
+  .hub-courses, .hub-recent, .hub-tools { grid-template-columns: 1fr 1fr; }
   .ab-pillars { grid-template-columns: repeat(3, 1fr); }
   .ab-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 720px) {
   .hub { padding-top: 18px; }
-  .hub-courses, .hub-recent { grid-template-columns: 1fr; }
+  .hub-courses, .hub-recent, .hub-tools { grid-template-columns: 1fr; }
   .hub-about { flex-direction: column; text-align: center; }
   .hub-about .rk-btn-g { margin: 0; }
   .hub-sec-title { flex-direction: column; gap: 2px; }

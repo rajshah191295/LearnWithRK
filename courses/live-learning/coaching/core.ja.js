@@ -238,7 +238,7 @@
     '- あなたは問い、相手が決める'
   ];
   var grAt = finder(grCode, 'grow-model');
-  var GR_T = [['G', '目的', '何を望む？', 'blue'], ['R', '現状', '今どこにいる？', 'amber'], ['O', '選択肢', '何ができる？', 'purple'], ['W', '意志', '何をする？', 'green']];
+  var GR_T = [['G', '目標', '何を望む？', 'blue'], ['R', '現状', '今どこにいる？', 'amber'], ['O', '選択肢', '何ができる？', 'purple'], ['W', '意志', '何をする？', 'green']];
   var GR_NOW = 4, GR_GOAL = 7, GR_GAP = GR_GOAL - GR_NOW;
   /* Aiko's options and how much each appeals to her (0–10) */
   var GR_OPT = [['項目ごとに時間を決めた短いアジェンダ', 8], ['同僚にタイムキーパーを頼む', 6], ['冒頭部分を友人と練習する', 7], ['ほかのリーダーの進め方を見学する', 5]];

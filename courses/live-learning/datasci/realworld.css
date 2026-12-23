@@ -1,0 +1,112 @@
+/* Data Science track — REAL-WORLD lessons (realworld.js). Every class is prefixed ddsc-p-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+.ddsc-p-svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.ddsc-p-off { opacity: 0 !important; }
+.ddsc-p-svg path, .ddsc-p-svg circle { transition: opacity var(--t); }
+.ddsc-p-axis { fill: none; stroke: var(--line-strong); stroke-width: 2; stroke-linecap: round; }
+.ddsc-p-axl { font: 600 11.5px/1 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; transition: opacity var(--t); }
+.ddsc-p-tick { text-align: center; font: 500 11.5px/1 var(--mono); color: var(--muted); white-space: nowrap; transition: opacity var(--t); }
+.ddsc-p-note { margin: 2px 0 0; font: 12.5px/1.4 var(--sans); color: var(--text); }
+.ddsc-p-bad { color: var(--red); font-weight: 700; }
+.ddsc-p-faint { opacity: .25; }
+
+/* ---------- cohort retention triangle ---------- */
+.ddsc-p-rlab { font: 600 12.5px/1 var(--mono); color: var(--text); white-space: nowrap; padding: 2px 4px; border-radius: 4px; }
+.ddsc-p-rlab.ddsc-p-on { background: color-mix(in srgb, var(--blue) 18%, transparent); color: var(--blue); }
+.ddsc-p-rlab.ddsc-p-badl { background: color-mix(in srgb, var(--red) 16%, transparent); color: var(--red); }
+.ddsc-p-cell {
+  box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 6px;
+  font: 700 12.5px/1 var(--mono); color: var(--text);
+  background: color-mix(in srgb, var(--green) var(--k, 20%), var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--green) 45%, transparent);
+}
+.ddsc-p-cell.ddsc-p-hold { opacity: 0; transform: scale(.7); }
+.ddsc-p-cell.ddsc-p-na { background: transparent; border: 1.5px dashed var(--line); }
+.ddsc-p-cell.ddsc-p-on { box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 70%, transparent); }
+.ddsc-p-cell.ddsc-p-badc { background: color-mix(in srgb, var(--red) 30%, var(--card)); border-color: var(--red); color: var(--red); }
+.ddsc-p-cell.ddsc-p-diag { box-shadow: 0 0 0 3px color-mix(in srgb, var(--amber) 85%, transparent); }
+.ddsc-p-guide {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 10px; text-align: center;
+  font: 12.5px/1.3 var(--sans); color: var(--text);
+  border: 1.5px dashed var(--line-strong); background: color-mix(in srgb, var(--surface-2) 60%, transparent);
+}
+
+/* ---------- KPI tiles, mix bars, waterfall ---------- */
+.ddsc-p-tile {
+  box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 6px;
+  padding: 0 14px; border-radius: 12px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.ddsc-p-tl { font: 600 11.5px/1 var(--mono); font-style: normal; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.ddsc-p-tv { font: 700 19px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.ddsc-p-td { font: 700 12.5px/1 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; }
+.ddsc-p-mixr { display: flex; align-items: center; gap: 8px; margin-top: 7px; }
+.ddsc-p-mixr i { flex: none; width: 50px; font: 600 11.5px/1 var(--mono); font-style: normal; color: var(--muted); white-space: nowrap; }
+.ddsc-p-mixb { flex: 1; display: flex; height: 22px; border-radius: 6px; overflow: hidden; background: var(--surface-2); }
+.ddsc-p-mixb u {
+  display: flex; align-items: center; justify-content: center; text-decoration: none; overflow: hidden;
+  font: 700 11px/1 var(--mono); color: var(--badge-ink); background: var(--c, var(--blue)); white-space: nowrap;
+  transition: width calc(.9s / var(--spd)) ease;
+}
+.ddsc-p-leg { margin-top: 8px; font: 500 11.5px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.ddsc-p-leg span { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin: 0 4px 0 6px; background: var(--c); vertical-align: -1px; }
+.ddsc-p-wrow { box-sizing: border-box; border-radius: 7px; background: color-mix(in srgb, var(--surface-2) 70%, transparent); }
+.ddsc-p-wlab { font: 600 12px/14px var(--mono); color: var(--muted); padding-left: 10px; white-space: nowrap; }
+.ddsc-p-wseg { box-sizing: border-box; border-radius: 4px; background: color-mix(in srgb, var(--c) 60%, var(--card)); border: 1.5px solid var(--c); }
+.ddsc-p-wdot { box-sizing: border-box; border-radius: 50%; background: var(--c); border: 2px solid var(--card); box-shadow: 0 0 0 1.5px var(--c); }
+.ddsc-p-wval { font: 700 12px/14px var(--mono); color: var(--c, var(--text)); white-space: nowrap; }
+.ddsc-p-conn { stroke: var(--line-strong); stroke-width: 1.5; stroke-dasharray: 3 3; fill: none; }
+
+/* ---------- data quality chart + pills ---------- */
+.ddsc-p-line { fill: none; stroke: var(--c, var(--blue)); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.ddsc-p-line.red, .ddsc-p-line.green { stroke-dasharray: 6 4; }
+.ddsc-p-pt { fill: var(--card); stroke: var(--c, var(--blue)); stroke-width: 2.4; }
+.ddsc-p-pt.red, .ddsc-p-pt.green { fill: var(--c); }
+.ddsc-p-st {
+  font: 600 12px/1 var(--sans) !important; padding: 4px 8px !important; border-radius: 999px !important; white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--amber)) 18%, var(--card)); color: var(--c, var(--amber));
+}
+
+/* ---------- presenting: the slide ---------- */
+.ddsc-p-slide {
+  box-sizing: border-box; border-radius: 10px; background: var(--card);
+  border: 1.5px solid var(--line-strong); box-shadow: 0 14px 30px -18px rgba(15, 20, 40, .55);
+}
+.ddsc-p-draft { transition: opacity var(--t), transform var(--t); }
+.ddsc-p-draft.ddsc-p-gone { opacity: 0; transform: scale(.95); }
+.ddsc-p-dt { font: 700 17px/1.2 var(--sans); color: var(--text); margin-bottom: 10px; }
+.ddsc-p-ul { margin: 0; padding-left: 18px; font: 13px/1.9 var(--mono); color: var(--muted); }
+.ddsc-p-tri { position: absolute; right: 6px; top: 46px; }
+.ddsc-p-tri p { display: flex; gap: 3px; margin: 0 0 3px; }
+.ddsc-p-tri i { width: 18px; height: 14px; border-radius: 3px; background: color-mix(in srgb, var(--green) 35%, var(--card)); }
+.ddsc-p-hl { font: 700 16px/1.35 var(--sans); color: var(--text); }
+.ddsc-p-hl b { color: var(--accent); }
+.ddsc-p-bar {
+  box-sizing: border-box; border-radius: 6px 6px 2px 2px;
+  background: color-mix(in srgb, var(--c, var(--blue)) 55%, var(--card)); border: 2px solid var(--c, var(--blue));
+  transform: scaleY(0); transform-origin: 50% 100%;
+}
+.ddsc-p-bar.on { transform: scaleY(1); }
+.ddsc-p-box {
+  box-sizing: border-box; padding: 8px 10px; border-radius: 8px; font: 12px/1.4 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--amber) 10%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--amber) 50%, transparent);
+}
+.ddsc-p-box b { display: block; font: 700 12px/1.3 var(--mono); color: var(--amber); margin-bottom: 3px; }
+.ddsc-p-ask {
+  box-sizing: border-box; padding: 10px 14px; border-radius: 8px; font: 700 14px/1.3 var(--sans);
+  background: var(--accent); color: var(--accent-ink);
+}
+.ddsc-p-app { font: 500 11.5px/1.3 var(--mono); color: var(--muted); border-top: 1px dashed var(--line); padding-top: 8px; }
+.ddsc-p-rule {
+  display: flex; align-items: center; gap: 8px; margin-top: 5px; padding: 5px 8px; border-radius: 7px;
+  font: 12.5px/1.25 var(--sans); color: var(--muted); white-space: nowrap; background: color-mix(in srgb, var(--gray) 8%, transparent);
+  transition: background-color var(--t), color var(--t);
+}
+.ddsc-p-rule b {
+  flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
+  font: 700 11px/1 var(--mono); background: var(--surface-2); color: var(--muted); transition: background-color var(--t), color var(--t);
+}
+.ddsc-p-rule.ddsc-p-on { color: var(--text); background: color-mix(in srgb, var(--green) 14%, transparent); }
+.ddsc-p-rule.ddsc-p-on b { background: var(--green); color: var(--badge-ink); }

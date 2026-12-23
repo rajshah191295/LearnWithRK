@@ -1,0 +1,142 @@
+/* Neural Networks track — real-world lessons (realworld.js). Every class is prefixed dnn-p-.
+ * Tone classes (gray/blue/green/...) set --c; these rules only read it, with a fallback. */
+
+/* ---------- shared: chart frames, ticks, labels, verdicts ---------- */
+.dnn-p-frame { fill: color-mix(in srgb, var(--surface-2) 45%, transparent); stroke: var(--line-strong); stroke-width: 1.5; }
+.dnn-p-grid { fill: none; stroke: var(--line); stroke-width: 1.2; stroke-dasharray: 4 4; }
+.dnn-p-tick { text-align: center; font: 500 12px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.dnn-p-tick.dnn-p-r { text-align: right; }
+.dnn-p-tick.dnn-p-name { font-weight: 700; color: var(--text); white-space: normal; }
+.dnn-p-flab { font: 700 13px/1 var(--mono); color: var(--c, var(--text)); white-space: nowrap; }
+.dnn-p-key { display: inline-flex; align-items: center; gap: 6px; font: 600 12px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.dnn-p-key::before { content: ""; width: 16px; height: 3px; border-radius: 2px; background: var(--c, var(--gray)); }
+.dnn-p-verdict {
+  margin: 2px 0 4px; padding: 7px 10px; border-radius: 8px; text-align: center;
+  font: 700 13.5px/1.2 var(--mono); color: var(--badge-ink); background: var(--c, var(--green));
+}
+.dnn-p-p { margin: 8px 0 0; font: 12.5px/1.4 var(--sans); color: var(--text); }
+.wire.dnn-p-curve { stroke: var(--c, var(--blue)); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.wire.dnn-p-curve.dnn-p-dash { stroke-width: 1.6; stroke-dasharray: none; }
+.wire.dnn-p-curve.dnn-p-dash.drawn { stroke-dasharray: .012 .012; }
+
+/* ---------- nn-debug-training ---------- */
+.dnn-p-tbl { padding: 8px 10px; }
+.dnn-p-tbl .hd { margin-bottom: 4px; }
+.dnn-p-tr {
+  display: grid; grid-template-columns: 1.25fr 1fr .6fr 1fr; gap: 4px; align-items: center; text-align: center;
+  font: 12.5px/1 var(--mono); height: 20px; border-radius: 5px; margin-top: 1px;
+  background: color-mix(in srgb, var(--surface-2) 60%, transparent);
+}
+.dnn-p-tr b { font-weight: 600; padding: 2px 0; border-radius: 4px; color: var(--text); transition: background-color var(--t), color var(--t); }
+.dnn-p-tr.dnn-p-th { background: none; }
+.dnn-p-tr.dnn-p-th span { font: 700 11.5px/1 var(--mono); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dnn-p-tr.dnn-p-ft { background: color-mix(in srgb, var(--amber) 9%, transparent); transition: opacity var(--t); }
+.dnn-p-tr.dnn-p-ft.hidden { transform: none; }
+.dnn-p-tr.dnn-p-ft span { font: 700 11.5px/1 var(--mono); color: var(--muted); }
+.dnn-p-tr b.dnn-p-hot { color: var(--amber); background: color-mix(in srgb, var(--amber) 18%, transparent); }
+.dnn-p-tr b.dnn-p-pc.green, .dnn-p-tr b.dnn-p-pc.red, .dnn-p-tr b.dnn-p-pc.amber {
+  color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent);
+}
+.dnn-p-chks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.dnn-p-chk {
+  display: flex; align-items: center; gap: 7px; box-sizing: border-box; padding: 6px 9px; border-radius: 8px;
+  font: 600 12px/1.15 var(--mono); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  transition: background-color var(--t), border-color var(--t);
+}
+.dnn-p-chk b {
+  flex: none; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center;
+  font: 700 11px/1 var(--mono); color: var(--badge-ink); background: var(--c, var(--gray));
+}
+.dnn-p-unit {
+  box-sizing: border-box; border-radius: 50%; display: grid; place-items: center;
+  font: 700 13px/1 var(--mono); color: var(--c, var(--text));
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+  border: 2px solid var(--c, var(--gray));
+}
+.dnn-p-unit.dnn-p-dead { border-style: dashed; color: var(--muted); opacity: .75; }
+
+/* ---------- nn-tabular-choice ---------- */
+.dnn-p-dot { box-sizing: border-box; border-radius: 50%; background: var(--c, var(--gray)); border: 1.5px solid var(--card); }
+.dnn-p-mean { border-radius: 2px; background: var(--c, var(--text)); }
+.dnn-p-band { box-sizing: border-box; border-radius: 6px; background: color-mix(in srgb, var(--c, var(--gray)) 16%, transparent); border: 1px dashed color-mix(in srgb, var(--c, var(--gray)) 70%, transparent); }
+.dnn-p-val {
+  text-align: center; font: 700 13px/1 var(--mono); padding: 4px 0; border-radius: 6px;
+  color: var(--c, var(--text)); background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+}
+.dnn-p-note {
+  display: flex; flex-direction: column; gap: 4px; box-sizing: border-box; padding: 7px 12px; border-radius: 10px;
+  font: 600 12.5px/1.2 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.dnn-p-note b { color: var(--c, var(--text)); }
+.dnn-p-cr {
+  display: grid; grid-template-columns: 1.5fr .9fr .6fr 1fr; gap: 6px; align-items: center;
+  font: 12px/1.2 var(--mono); padding: 5px 7px; border-radius: 7px; margin-top: 4px; color: var(--text);
+  border-left: 4px solid var(--c, var(--line));
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, transparent);
+  transition: opacity var(--t), box-shadow var(--t);
+}
+.dnn-p-cr b { font-weight: 700; color: var(--c, var(--text)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dnn-p-cr span { white-space: nowrap; }
+.dnn-p-cr.dnn-p-chd { border-left-color: transparent; background: none; padding-top: 0; padding-bottom: 0; }
+.dnn-p-cr.dnn-p-chd b, .dnn-p-cr.dnn-p-chd span { font: 700 11px/1 var(--mono); color: var(--muted); }
+.dnn-p-cr.hidden { transform: none; }
+
+/* ---------- nn-small-data ---------- */
+.dnn-p-tbox { overflow: hidden; border-radius: 10px; border: 1.5px solid var(--line-strong); background: var(--card); }
+.dnn-p-tile { width: 100%; height: 100%; }
+.dnn-p-tile svg { display: block; width: 100%; height: 100%; }
+.dnn-p-glaze { fill: color-mix(in srgb, var(--blue) 22%, var(--card)); stroke: color-mix(in srgb, var(--blue) 60%, transparent); stroke-width: 2; }
+.dnn-p-motif { fill: none; stroke: color-mix(in srgb, var(--purple) 70%, transparent); stroke-width: 3; }
+.dnn-p-crack { fill: none; stroke: var(--red); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.dnn-p-blk {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  box-sizing: border-box; border-radius: 9px; position: absolute;
+  border: 2px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 13%, var(--card));
+}
+.dnn-p-blk b { font: 700 12px/1 var(--mono); color: var(--c, var(--text)); white-space: nowrap; }
+.dnn-p-blk small { font: 600 11.5px/1 var(--mono); color: var(--text); }
+.dnn-p-lock { position: absolute; top: -10px; right: -8px; font-style: normal; font-size: 15px; line-height: 1; opacity: 0; transition: opacity var(--t); }
+.dnn-p-blk.dnn-p-locked .dnn-p-lock { opacity: 1; }
+.dnn-p-rr {
+  display: grid; grid-template-columns: 152px 1fr 40px; gap: 8px; align-items: center;
+  height: 30px; margin-top: 6px; padding: 0 8px; border-radius: 8px; box-sizing: border-box;
+  font: 12px/1.15 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+  transition: opacity var(--t), box-shadow var(--t);
+}
+.dnn-p-rr.hidden { transform: none; }
+.dnn-p-rr.dnn-p-win { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 28%, transparent); }
+.dnn-p-rl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dnn-p-rl b { color: var(--c, var(--text)); }
+.dnn-p-rr > b { text-align: right; font-weight: 700; color: var(--c, var(--text)); border-radius: 4px; }
+.dnn-p-rbar { position: relative; height: 10px; border-radius: 5px; background: var(--surface-2); }
+.dnn-p-rbar i { display: block; height: 100%; width: 0; border-radius: 5px; background: var(--c, var(--blue)); transition: width calc(.8s / var(--spd)) ease; }
+.dnn-p-rbar u { position: absolute; top: -4px; bottom: -4px; width: 0; border-left: 2px dashed var(--text); }
+
+/* ---------- nn-deploy-small ---------- */
+.dnn-p-budget { fill: none; stroke: var(--red); stroke-width: 2; stroke-dasharray: 6 5; }
+.dnn-p-sbar { display: grid; grid-template-columns: 136px 220px 1fr; align-items: center; font: 12px/1 var(--mono); color: var(--text); }
+.dnn-p-sbar .dnn-p-bl { white-space: nowrap; color: var(--text); font-weight: 600; }
+.dnn-p-bt { height: 16px; border-radius: 0 5px 5px 0; background: color-mix(in srgb, var(--surface-2) 80%, transparent); overflow: hidden; }
+.dnn-p-bt i { display: block; height: 100%; width: 0; background: color-mix(in srgb, var(--c, var(--blue)) 75%, transparent); transition: width calc(.8s / var(--spd)) ease; }
+.dnn-p-sbar > b { padding-left: 8px; font-weight: 700; color: var(--c, var(--text)); white-space: nowrap; }
+.dnn-p-grp { display: flex; flex-direction: column; gap: 6px; }
+.dnn-p-gh { font: 700 12px/1 var(--mono); color: var(--text); text-align: center; white-space: nowrap; }
+.dnn-p-gb { flex: 1; display: flex; justify-content: center; align-items: flex-end; gap: 8px; border-bottom: 2px solid var(--line-strong); padding-bottom: 0; }
+.dnn-p-pb { width: 30px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 3px; }
+.dnn-p-pb i { display: block; width: 100%; border-radius: 4px 4px 0 0; background: var(--c, var(--gray)); min-height: 2px; }
+.dnn-p-pb b { font: 600 10.5px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.dnn-p-lg { display: flex; justify-content: center; gap: 18px; }
+.dnn-p-lg .dnn-p-key::before { height: 10px; width: 10px; border-radius: 3px; }
+.dnn-p-qrow { display: grid; grid-template-columns: 56px repeat(6, 1fr); gap: 4px; align-items: center; margin-top: 5px; font: 12px/1 var(--mono); }
+.dnn-p-qrow i { font-style: normal; color: var(--muted); font-weight: 600; }
+.dnn-p-qrow b { text-align: center; padding: 4px 0; border-radius: 5px; font-weight: 600; color: var(--text); background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); }
+.dnn-p-cr span.green, .dnn-p-cr span.red { text-align: center; font-weight: 700; border-radius: 4px; padding: 2px 0; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
+.dnn-p-cr.dnn-p-lim { border-left-color: var(--line-strong); }
+.dnn-p-cr.dnn-p-lim span { text-align: center; font-weight: 700; color: var(--muted); }
+#dnn-p-dp-req .dnn-p-cr { grid-template-columns: 1.7fr .7fr .6fr .8fr; }

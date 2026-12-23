@@ -474,7 +474,7 @@
       }, wait: 2600 },
       { line: [13, 14], say: '各特徴量が SHAP 値を加えます：beds = 3 は <b>−6</b>（青）引き下げ、ガレージは <b>+12</b>（赤）押し上げ → 306。', run: function (a) {
         [4, 3].forEach(function (k, n) {
-          a.later(n * 700, function () { a.rm('wl' + k + ' wv' + k, 'xds-hide'); a.add('wb' + k, 'on'); a.rm('cn' + k, 'xds-off'); });
+          a.later(n * 700, function () { a.rm('wl' + k + ' wv' + k, 'xds-hide'); a.add('wb' + k, 'on'); if (k) a.rm('cn' + k, 'xds-off'); });
         });
       }, wait: 2800 },
       { line: [13, 14], say: '古い住宅（age = 45）は価格を <b>28</b> 引き下げます：累計 278。', run: function (a) {
@@ -482,7 +482,7 @@
       }, wait: 2400 },
       { line: [13, 14, 16], say: '中心部に近いこと（<b>+41</b>）と 2100 sqft（<b>+62</b>）が押し上げ、ちょうど <b>' + PRED + '</b> = f(x).', run: function (a) {
         [1, 0].forEach(function (k, n) {
-          a.later(n * 700, function () { a.rm('wl' + k + ' wv' + k, 'xds-hide'); a.add('wb' + k, 'on'); a.rm('cn' + k, 'xds-off'); });
+          a.later(n * 700, function () { a.rm('wl' + k + ' wv' + k, 'xds-hide'); a.add('wb' + k, 'on'); if (k) a.rm('cn' + k, 'xds-off'); });
         });
         a.later(1500, function () { a.rm('fl', 'xds-off'); a.rm('flt', 'xds-hide'); });
       }, wait: 3000 },

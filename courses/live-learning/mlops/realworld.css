@@ -1,0 +1,114 @@
+/* MLOps track — real-world lessons (realworld.js). Every class is prefixed dmo-p-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+/* ---------- shared ---------- */
+.dmo-p-off { opacity: 0 !important; }
+.dmo-p-tick { font: 500 11px/1.2 var(--mono); color: var(--muted); text-align: center; white-space: nowrap; }
+.dmo-p-tick.dmo-p-val { font-weight: 700; color: var(--c, var(--text)); text-align: left; }
+.dmo-p-tick.dmo-p-red { color: var(--red); font-weight: 700; text-align: right; }
+.dmo-p-note {
+  font: 600 12px/1.3 var(--mono); color: var(--c, var(--muted)); text-align: center; white-space: nowrap;
+  padding: 5px 8px; border-radius: 8px; box-sizing: border-box;
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+}
+.dmo-p-note b { color: var(--text); }
+.dmo-p-big {
+  margin: 2px 0 4px; padding: 7px 10px; border-radius: 8px; text-align: center;
+  font: 700 13.5px/1.25 var(--mono); color: var(--badge-ink); background: var(--c, var(--green));
+}
+.dmo-p-small { margin: 6px 0 0; font: 12.5px/1.35 var(--sans); color: var(--text); }
+.card .field b.dmo-p-v.green, .card .field b.dmo-p-v.red, .card .field b.dmo-p-v.amber {
+  color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent);
+}
+
+/* table rows (cost table, load test, platform candidates) */
+.dmo-p-tr {
+  display: grid; align-items: center; gap: 6px; margin-top: 4px; padding: 6px 7px; border-radius: 7px;
+  font: 12px/1.2 var(--mono); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent);
+  transition: opacity var(--t), background-color var(--t), box-shadow var(--t);
+}
+.dmo-p-tr > span:first-child { font-weight: 600; color: var(--c, var(--text)); }
+.dmo-p-tr.gray > span:first-child { color: var(--text); }
+.dmo-p-tr.dmo-p-th { background: transparent; padding-top: 0; padding-bottom: 0; font: 600 10.5px/1.2 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+.dmo-p-tr.dmo-p-th > span:first-child { color: var(--muted); }
+.dmo-p-tr > b, .dmo-p-tr > span:not(:first-child) { text-align: right; white-space: nowrap; }
+.dmo-p-tr > b { padding: 1px 3px; border-radius: 4px; }
+.dmo-p-tr .green, .dmo-p-tr .amber { color: var(--c); font-weight: 700; }
+.dmo-p-c4 { grid-template-columns: 1fr 52px 54px 56px; gap: 4px; }
+.dmo-p-c5 { grid-template-columns: 1fr 42px 46px 40px 38px; }
+.dmo-p-c7 { grid-template-columns: 1fr 44px 50px 40px 70px 34px 42px; }
+.dmo-p-tr.dmo-p-win { background: color-mix(in srgb, var(--green) 20%, transparent); box-shadow: inset 0 0 0 1.5px var(--green); font-weight: 700; }
+.dmo-p-tr.dmo-p-hot { box-shadow: inset 0 0 0 1.5px var(--amber); }
+
+/* horizontal bars */
+.dmo-p-hb { display: grid; grid-template-columns: 78px 1fr 66px; align-items: center; gap: 8px; margin-top: 7px; padding: 3px 4px; border-radius: 6px; font: 12px/1.25 var(--mono); transition: background-color var(--t), box-shadow var(--t); }
+.dmo-p-hb > i { font-style: normal; color: var(--c, var(--text)); font-weight: 600; white-space: nowrap; }
+.dmo-p-hb > b { text-align: right; white-space: nowrap; }
+.dmo-p-hb.dmo-p-wide { grid-template-columns: 172px 1fr 46px; }
+.dmo-p-hb.dmo-p-wide > i { white-space: normal; color: var(--text); font: 12px/1.25 var(--sans); }
+.dmo-p-hb.dmo-p-win { background: color-mix(in srgb, var(--green) 18%, transparent); box-shadow: inset 0 0 0 1.5px var(--green); }
+.dmo-p-trk { display: block; height: 11px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+.dmo-p-trk i { display: block; height: 100%; width: 0; border-radius: 6px; background: var(--c, var(--accent)); transition: width calc(.8s / var(--spd)) ease; }
+
+/* ---------- retrain chart ---------- */
+.dmo-p-panelr { fill: color-mix(in srgb, var(--surface-2) 45%, transparent); stroke: var(--line); stroke-width: 1.5; }
+.dmo-p-axis { fill: none; stroke: var(--line-strong); stroke-width: 2; stroke-linecap: round; }
+.dmo-p-grid { fill: none; stroke: var(--line); stroke-width: 1.2; stroke-dasharray: 4 4; }
+.dmo-p-thr { fill: none; stroke: var(--red); stroke-width: 1.8; stroke-dasharray: 6 5; transition: opacity var(--t); }
+.wire.dmo-p-ln { stroke: var(--c, var(--gray)); stroke-width: 3.2; stroke-linejoin: round; stroke-linecap: round; transition: stroke-dashoffset calc(1.2s / var(--spd)) ease, opacity var(--t); }
+.dmo-p-legend { display: flex; gap: 14px; font: 600 12px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.dmo-p-key { display: inline-flex; align-items: center; gap: 6px; transition: opacity var(--t); }
+.dmo-p-key i { display: inline-block; width: 18px; height: 4px; border-radius: 2px; background: var(--c, var(--gray)); }
+
+/* ---------- incident ---------- */
+.dmo-p-dot { box-sizing: border-box; border-radius: 50%; background: var(--c, var(--gray)); border: 2px solid var(--card); box-shadow: 0 0 0 1.5px var(--c, var(--gray)); }
+.dmo-p-ev { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+.dmo-p-ev b { font: 700 13px/1.1 var(--mono); color: var(--c, var(--text)); }
+.dmo-p-ev small { font: 600 11px/1.2 var(--mono); color: var(--muted); }
+.dmo-p-ev.red small, .dmo-p-ev.green small { color: var(--c); }
+.dmo-p-ords { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin: 4px 0 2px; }
+.dmo-p-ord {
+  display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 2px; border-radius: 8px;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+  transition: background-color var(--t), border-color var(--t);
+}
+.dmo-p-ord i { font: 600 10.5px/1 var(--mono); font-style: normal; color: var(--muted); }
+.dmo-p-ord b { font: 700 14px/1.1 var(--mono); color: var(--c, var(--text)); }
+.dmo-p-ver {
+  display: flex; align-items: center; gap: 10px; margin-top: 5px; padding: 6px 8px; border-radius: 7px;
+  font: 12.5px/1.2 var(--mono); color: var(--muted); background: var(--surface-2);
+  transition: background-color var(--t), box-shadow var(--t), color var(--t);
+}
+.dmo-p-ver b { color: var(--text); font-size: 13px; }
+.dmo-p-ver.dmo-p-live { color: var(--text); background: color-mix(in srgb, var(--green) 16%, transparent); box-shadow: inset 0 0 0 1.5px var(--green); }
+.dmo-p-ver.dmo-p-live::after { content: "prod"; margin-left: auto; font: 700 10.5px/1 var(--mono); padding: 3px 6px; border-radius: 5px; background: var(--green); color: var(--badge-ink); }
+
+/* ---------- platform ---------- */
+.dmo-p-slot {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 8px;
+  font: 600 11.5px/1 var(--mono); color: var(--muted); border: 1.5px dashed var(--line-strong);
+}
+.dmo-p-seg {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 8px; z-index: 2;
+  padding: 0 6px; text-align: center; font: 700 12.5px/1.2 var(--mono); color: var(--badge-ink); background: var(--c, var(--blue));
+}
+.dmo-p-box {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  box-sizing: border-box; border-radius: 11px; padding: 3px 5px; text-align: center; z-index: 2;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.dmo-p-box b { font: 700 13.5px/1.15 var(--sans); color: var(--text); }
+.dmo-p-box small { font: 600 11.5px/1.1 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; }
+.dmo-p-box.gray small { color: var(--muted); }
+.dmo-p-box.dmo-p-later { border-style: dashed; background: transparent; }
+.dmo-p-box.dmo-p-later:not(.hidden) { opacity: .8; }
+.dmo-p-box.dmo-p-later small { color: var(--amber); }
+.wire.dmo-p-fb { stroke: var(--green); stroke-width: 2.4; stroke-dasharray: 1; }
+.stage .dmo-p-tok {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; z-index: 5;
+  font: 700 11.5px/1 var(--mono); border-radius: 999px; color: var(--badge-ink); background: var(--accent);
+}

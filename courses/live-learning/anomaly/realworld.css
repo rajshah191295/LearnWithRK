@@ -1,0 +1,89 @@
+/* Anomaly Detection track — real-world lessons (realworld.js). Every class is prefixed dan-p-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+/* SVG show/hide (the shared .hidden also scales, which misplaces SVG) */
+.dan-p-off { opacity: 0 !important; }
+.dan-p-gone { opacity: .16 !important; }
+.stage .hidden.dan-p-gone { opacity: 0 !important; }
+
+/* axes, ticks, labels */
+.dan-p-axis { fill: none; stroke: var(--line-strong); stroke-width: 2; stroke-linecap: round; }
+.dan-p-grid { fill: none; stroke: var(--line); stroke-width: 1.2; stroke-dasharray: 4 5; transition: opacity var(--t); }
+.dan-p-lane { fill: none; stroke: var(--line); stroke-width: 1.2; }
+.dan-p-tick { text-align: center; font: 500 12px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.dan-p-tick.dan-p-rt, .dan-p-lab.dan-p-rt { text-align: right; }
+.dan-p-lab { text-align: center; font: 600 12px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.dan-p-lab.dan-p-left { text-align: left; }
+.dan-p-redt { color: var(--red); }
+.dan-p-grnt { color: var(--green); }
+.dan-p-lab.dan-p-store { color: var(--c, var(--text)); font-size: 12.5px; font-weight: 700; background: var(--stage); border-radius: 5px; padding: 1px 4px; z-index: 4; }
+.dan-p-tick.dan-p-val { font-size: 11px; font-weight: 700; color: var(--c, var(--muted)); }
+.dan-p-chip {
+  text-align: center; font: 600 12px/1 var(--mono); padding: 5px 0; border-radius: 999px; white-space: nowrap; z-index: 5;
+  color: var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 13%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+}
+
+/* lines, bands, limits */
+.dan-p-sline { fill: none; stroke: var(--c, var(--blue)); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; transition: opacity var(--t); }
+.wire.dan-p-sline, .wire.dan-p-nline { stroke: var(--c, var(--blue)); stroke-width: 2.4; stroke-linejoin: round; }
+.wire.dan-p-nline { stroke: var(--purple); }
+.dan-p-morph { transition: d calc(1s / var(--spd)) cubic-bezier(.3, .7, .3, 1), opacity var(--t); }
+.dan-p-band {
+  fill: color-mix(in srgb, var(--green) 12%, transparent); stroke: color-mix(in srgb, var(--green) 55%, transparent);
+  stroke-width: 1.2; stroke-dasharray: 5 4; transition: d calc(1s / var(--spd)) cubic-bezier(.3, .7, .3, 1), opacity var(--t);
+}
+.dan-p-lim { fill: none; stroke: var(--red); stroke-width: 2; stroke-dasharray: 7 5; transition: opacity var(--t); }
+
+/* dots and bars */
+.dan-p-dot {
+  box-sizing: border-box; border-radius: 50%; z-index: 3;
+  background: color-mix(in srgb, var(--c, var(--gray)) 78%, var(--card));
+  border: 2px solid var(--c, var(--gray));
+}
+.dan-p-dot.dan-p-ring { background: transparent; border-width: 2.5px; z-index: 4; }
+.dan-p-bar {
+  box-sizing: border-box; border-radius: 4px 4px 0 0; z-index: 2;
+  background: color-mix(in srgb, var(--c, var(--purple)) 70%, var(--card));
+  border: 1.5px solid var(--c, var(--purple)); border-bottom: 0;
+}
+.dan-p-bar b {
+  position: absolute; left: -6px; right: -6px; top: -17px; text-align: center;
+  font: 700 12px/1 var(--mono); color: var(--c, var(--text));
+}
+
+/* small table inside a card */
+.dan-p-trow {
+  display: grid; grid-template-columns: 1fr 52px 40px 58px; align-items: center;
+  font: 12.5px/1 var(--mono); padding: 6px 8px; margin-top: 5px; border-radius: 7px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent);
+}
+.dan-p-trow i { font-style: normal; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dan-p-trow b { white-space: nowrap; text-align: right; font-weight: 600; color: var(--text); padding: 1px 3px; border-radius: 4px; }
+.dan-p-trow b.red, .dan-p-trow b.green { color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
+.dan-p-trow.dan-p-thead { background: transparent; margin-top: 0; padding-top: 0; padding-bottom: 2px; }
+.dan-p-trow.dan-p-thead b { color: var(--muted); font-size: 11.5px; }
+.card [id^="dan-p-"].hidden { transform: none; }
+.dan-p-trow.dan-p-t3 { grid-template-columns: 1fr 90px 60px; }
+
+/* alert storm: swimlanes, deduped bars, dependency map */
+.dan-p-svc { text-align: right; font: 700 13px/20px var(--mono); color: var(--text); white-space: nowrap; transition: color var(--t); }
+.dan-p-gbar {
+  box-sizing: border-box; border-radius: 6px; z-index: 3;
+  background: color-mix(in srgb, var(--c, var(--amber)) 60%, var(--card));
+  border: 1.5px solid var(--c, var(--amber));
+}
+.dan-p-gbar span {
+  position: absolute; left: calc(100% + 5px); top: -2px;
+  font: 700 11px/14px var(--mono); color: var(--c, var(--amber)); white-space: nowrap;
+}
+.dan-p-node {
+  box-sizing: border-box; display: grid; place-items: center; border-radius: 8px; z-index: 2;
+  font: 700 13px/1 var(--mono); color: var(--c, var(--text));
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+}
+.dan-p-node.dan-p-alone { border-style: dashed; }
+.dan-p-top { z-index: 1; }
+.wire.dan-p-edge { stroke: var(--line-strong); stroke-width: 2; }
+.wire.dan-p-edge.dan-p-hot { stroke: var(--purple); stroke-width: 2.6; }

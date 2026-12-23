@@ -1,0 +1,75 @@
+/* Reinforcement Learning track — intermediate lessons (intermediate.js). Every class is prefixed drl-m-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+/* chips that must stay inside a fixed width */
+.chip.drl-m-fit { white-space: normal; justify-content: center; text-align: center; line-height: 1.25; font-size: 12px; border-radius: 10px; box-sizing: border-box; }
+
+/* ---------- MDP: transition table ---------- */
+.drl-m-tr {
+  display: grid; grid-template-columns: 16px 70px 1fr 44px 16px; align-items: center; gap: 5px;
+  margin-top: 5px; padding: 4px 6px; border-radius: 7px; box-sizing: border-box;
+  font: 500 12px/1.3 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 40%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+  transition: background-color var(--t), border-color var(--t), box-shadow var(--t);
+}
+.drl-m-tr > b { color: var(--c, var(--text)); font-weight: 700; }
+.drl-m-tr > i { font-style: normal; white-space: nowrap; }
+.drl-m-tr > em { font-style: normal; font-weight: 700; text-align: right; color: var(--c, var(--text)); transition: opacity var(--t), transform var(--t); }
+.drl-m-tr > u {
+  text-decoration: none; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%;
+  font: 700 11px/1 var(--mono); background: var(--c, var(--green)); color: var(--badge-ink); transition: opacity var(--t), transform var(--t);
+}
+.drl-m-tr.drl-m-hot { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c, var(--amber)) 30%, transparent); }
+
+/* ---------- MDP: sweep table ---------- */
+.drl-m-sh, .drl-m-sr { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; font: 12.5px/1 var(--mono); padding: 5px 8px; }
+.drl-m-sh { color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--line); }
+.drl-m-sr { color: var(--text); border-radius: 6px; margin-top: 3px; transition: opacity var(--t), transform var(--t), background-color var(--t); }
+.drl-m-sr b { color: var(--c, var(--blue)); }
+.drl-m-sr.drl-m-cur { background: color-mix(in srgb, var(--amber) 22%, transparent); }
+
+/* ---------- TD: grid, arrows, routes ---------- */
+.drl-m-cell em { font: 600 11px/1.25 var(--mono); font-style: normal; color: var(--c, var(--text)); }
+.drl-m-cell i { position: absolute; right: 7px; bottom: 5px; font: 700 15px/1 var(--mono); font-style: italic; color: var(--accent); }
+.wires.drl-m-over { z-index: 3; }
+.wire.drl-m-arr { stroke: var(--c, var(--line-strong)); stroke-width: 3; }
+.wire.drl-m-route { stroke: var(--c, var(--blue)); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.drl-m-qrow { display: flex; align-items: center; gap: 5px; margin-top: 8px; }
+.drl-m-qrow .chip { padding: 5px 7px; font-size: 12px; }
+.drl-m-qrow .rl-sub { margin: 0 2px 0 0; white-space: nowrap; }
+.drl-m-up { margin-top: 4px; padding-top: 4px; border-top: 1px dashed var(--line-strong); }
+
+/* ---------- exploration ---------- */
+.drl-m-plot { display: block; margin: 2px 0 4px; overflow: visible; }
+.drl-m-ax { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+.drl-m-ax.drl-m-thin { stroke-dasharray: 3 3; stroke-width: 1; }
+.drl-m-tx { font: 500 11px var(--mono); fill: var(--muted); }
+.wire.drl-m-cv { stroke: var(--c, var(--blue)); stroke-width: 2.5; }
+.drl-m-dot { fill: var(--amber); stroke: var(--card); stroke-width: 2; transition: opacity var(--t); }
+.drl-m-brow { display: grid; grid-template-columns: 16px 1fr 40px; align-items: center; gap: 8px; margin-top: 8px; font: 600 13px/1 var(--mono); color: var(--text); transition: opacity var(--t), transform var(--t); }
+.drl-m-brow > b { color: var(--c, var(--text)); }
+.drl-m-brow > em { font-style: normal; text-align: right; }
+.drl-m-rooms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0; }
+.drl-m-room {
+  height: 58px; box-sizing: border-box; border-radius: 9px; padding: 5px 4px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  font: 600 12px/1 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--green)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--green)) 8%, var(--card));
+  transition: opacity var(--t), transform var(--t), background-color var(--t), box-shadow var(--t);
+}
+.drl-m-room b { color: var(--c, var(--green)); font-size: 13px; transition: opacity var(--t), transform var(--t); }
+.drl-m-room.drl-m-pick { background: color-mix(in srgb, var(--amber) 24%, var(--card)); border-color: var(--amber); box-shadow: 0 0 0 3px color-mix(in srgb, var(--amber) 30%, transparent); }
+#drl-m-ex-ca .rl-trow b, #drl-m-ex-cb .rl-trow b { color: var(--c, var(--accent)); }
+#drl-m-ex-cb .rl-sub, #drl-m-ex-cc .rl-sub { white-space: normal; margin-top: 8px; }
+#drl-m-ex-cb .rl-trow { margin-top: 4px; }
+
+/* ---------- reward shaping ---------- */
+.drl-m-rt { display: grid; grid-template-columns: 236px 90px 156px 1fr; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 7px; font: 500 13px/1.2 var(--mono); color: var(--text); transition: opacity var(--t), transform var(--t), background-color var(--t); }
+.drl-m-rt > b { font-size: 15px; }
+.drl-m-rt > em { font-style: normal; justify-self: start; }
+.drl-m-rt.drl-m-rth { color: var(--muted); font-weight: 600; font-size: 12px; border-bottom: 1px solid var(--line); border-radius: 0; }
+.drl-m-rt.drl-m-cur { background: color-mix(in srgb, var(--amber) 16%, transparent); }
+#drl-m-rs-tb .rl-sub { margin-top: 8px; white-space: normal; }
+.rl-cell.drl-m-loop { border-color: var(--red); background: color-mix(in srgb, var(--red) 12%, var(--card)); }

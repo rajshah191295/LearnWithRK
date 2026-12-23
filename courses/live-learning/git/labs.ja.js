@@ -1,0 +1,582 @@
+/* Git track — hands-on live labs. Engine: LL.renderLab in assets/js/player.js.
+ * A small in-browser Git model (commits, parents, branches, HEAD) drives the commit-graph labs;
+ * every button runs the real operation on that model, so the graph is never a canned picture. */
+window.LL_LABS = window.LL_LABS || {};
+(function () {
+  'use strict';
+  var LABS = window.LL_LABS;
+
+  /* ---- tiny local drawing kit ---- */
+  function kit(L) {
+    var K = {};
+    K.T = function (x, y, s, o) {
+      o = o || {};
+      var st = 'font-size:' + (o.fs || 15) + 'px;' + (o.c ? 'fill:' + o.c + ';' : '') + (o.w ? 'font-weight:' + o.w + ';' : '') + (o.mono ? 'font-family:var(--mono);' : '');
+      var e = L.svg('text', { x: x, y: y, 'text-anchor': o.a || 'start', 'dominant-baseline': o.b || 'auto', style: st }, o.p || K.p);
+      e.textContent = s; return e;
+    };
+    K.R = function (x, y, w, h, o) {
+      o = o || {};
+      return L.svg('rect', { x: x, y: y, width: Math.max(0, w), height: Math.max(0, h), rx: o.rx == null ? 8 : o.rx,
+        style: 'fill:' + (o.f || 'var(--surface)') + ';stroke:' + (o.s || 'var(--line-strong)') + ';stroke-width:' + (o.sw == null ? 1.5 : o.sw) + ';' + (o.fo != null ? 'fill-opacity:' + o.fo + ';' : '') }, o.p || K.p);
+    };
+    K.Ln = function (x1, y1, x2, y2, o) {
+      o = o || {};
+      return L.svg('line', { x1: x1, y1: y1, x2: x2, y2: y2, style: 'stroke:' + (o.s || 'var(--line-strong)') + ';stroke-width:' + (o.sw || 2) + ';' + (o.d ? 'stroke-dasharray:' + o.d + ';' : '') + (o.op != null ? 'opacity:' + o.op : '') }, o.p || K.p);
+    };
+    K.C = function (cx, cy, r, o) {
+      o = o || {};
+      return L.svg('circle', { cx: cx, cy: cy, r: r, style: 'fill:' + (o.f || L.color('blue')) + ';stroke:' + (o.s || 'var(--surface)') + ';stroke-width:' + (o.sw == null ? 2 : o.sw) }, o.p || K.p);
+    };
+    K.P = function (d, o) {
+      o = o || {};
+      return L.svg('path', { d: d, style: 'fill:' + (o.f || 'none') + ';stroke:' + (o.s || L.color('blue')) + ';stroke-width:' + (o.sw || 2.5) + ';stroke-linejoin:round;' + (o.d ? 'stroke-dasharray:' + o.d + ';' : '') + (o.fo != null ? 'fill-opacity:' + o.fo : '') }, o.p || K.p);
+    };
+    K.G = function (p) { return L.svg('g', {}, p); };
+    return K;
+  }
+  var red = '#D3261F', blue = '#3B7DD8', amber = '#E8962E', purple = '#9B5FC0', teal = '#0FA38F', green = '#2E9E4F';
+  var MUTED = 'var(--muted)';
+  /* a text field in the control panel (redraws on every keystroke) */
+  function textIn(L, label, value) {
+    var w = document.createElement('label'); w.className = 'lab-f';
+    w.innerHTML = '<span class="lab-l"><span>' + label + '</span></span><input class="lb-in" spellcheck="false" autocomplete="off">';
+    L.panel.appendChild(w);
+    var i = w.querySelector('input'); i.value = value; i.setAttribute('aria-label', label);
+    i.addEventListener('input', L.update);
+    return i;
+  }
+  var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+  var sm = function (t) { return '<span class="lb-sm">' + t + '</span>'; };
+
+  /* ---------------- a tiny Git model ---------------- */
+  function Repo() {
+    this.c = {}; this.order = []; this.refs = {}; this.head = 'main'; this.n = 0; this.lanes = { main: 0 };
+  }
+  Repo.prototype.hash = function () {
+    this.n++;
+    var h = (Math.imul(this.n * 2654435761, 97) >>> 0).toString(16);
+    return ('0000000' + h).slice(-7);
+  };
+  Repo.prototype.add = function (msg, parents, lane, extra) {
+    var id = this.hash();
+    this.c[id] = { id: id, msg: msg, p: parents, lane: lane, i: this.order.length, ghost: false, from: extra || null };
+    this.order.push(id); return id;
+  };
+  Repo.prototype.commit = function (msg) {
+    var b = this.head, tip = this.refs[b];
+    var id = this.add(msg, tip ? [tip] : [], this.lanes[b]);
+    this.refs[b] = id; return id;
+  };
+  Repo.prototype.branch = function (name) {
+    if (this.refs[name]) return false;
+    this.refs[name] = this.refs[this.head];
+    this.lanes[name] = Object.keys(this.lanes).length;
+    this.head = name; return true;
+  };
+  Repo.prototype.anc = function (a, b) {        /* is a an ancestor of (or equal to) b? */
+    var st = [b], seen = {};
+    while (st.length) { var x = st.pop(); if (x === a) return true; if (seen[x]) continue; seen[x] = 1; (this.c[x] ? this.c[x].p : []).forEach(function (p) { st.push(p); }); }
+    return false;
+  };
+  Repo.prototype.merge = function (other) {
+    var a = this.refs[this.head], b = this.refs[other];
+    if (this.anc(b, a)) return 'up-to-date';
+    if (this.anc(a, b)) { this.refs[this.head] = b; return 'fast-forward'; }
+    this.refs[this.head] = this.add('Merge ' + other, [a, b], this.lanes[this.head]);
+    return 'merge-commit';
+  };
+  Repo.prototype.only = function (br, base) {   /* commits reachable from br but not from base, oldest first */
+    var self = this, out = [], st = [this.refs[br]], seen = {};
+    while (st.length) {
+      var x = st.pop(); if (!x || seen[x] || this.anc(x, this.refs[base])) continue; seen[x] = 1;
+      out.push(x); this.c[x].p.forEach(function (p) { st.push(p); });
+    }
+    return out.sort(function (a, b) { return self.c[a].i - self.c[b].i; });
+  };
+  Repo.prototype.rebase = function (onto) {
+    var self = this, mine = this.only(this.head, onto);
+    if (!mine.length) return 0;
+    var tip = this.refs[onto];
+    mine.forEach(function (id) { self.c[id].ghost = true; tip = self.add(self.c[id].msg, [tip], self.lanes[self.head], id); });
+    this.refs[this.head] = tip; return mine.length;
+  };
+  Repo.prototype.reset = function () {
+    var tip = this.refs[this.head], c = this.c[tip];
+    if (!c || !c.p.length) return false;
+    c.ghost = true; this.refs[this.head] = c.p[0]; return true;
+  };
+  Repo.prototype.revert = function () {
+    var tip = this.refs[this.head], c = this.c[tip];
+    if (!c || !c.p.length) return false;
+    this.commit('Revert "' + c.msg + '"'); return true;
+  };
+  Repo.prototype.cherry = function (id) {
+    var c = this.c[id];
+    var nid = this.add(c.msg, [this.refs[this.head]], this.lanes[this.head], id);
+    this.refs[this.head] = nid; return nid;
+  };
+
+  /* ---------------- shared graph renderer ---------------- */
+  var LANE_COL = [blue, green, purple, amber];
+  function drawRepo(K, L, r, o) {
+    o = o || {};
+    var ids = r.order.filter(function (id) { return o.showGhosts !== false || !r.c[id].ghost; });
+    var sp = Math.min(84, 660 / Math.max(1, ids.length - 1)), x0 = 70;
+    var X = function (id) { return x0 + ids.indexOf(id) * sp; }, Y = function (id) { return 70 + r.c[id].lane * 90; };
+    ids.forEach(function (id) {
+      r.c[id].p.forEach(function (p) {
+        if (ids.indexOf(p) === -1) return;
+        var x1 = X(p), y1 = Y(p), x2 = X(id), y2 = Y(id), ghost = r.c[id].ghost;
+        var d = y1 === y2 ? 'M ' + x1 + ' ' + y1 + ' L ' + x2 + ' ' + y2 : 'M ' + x1 + ' ' + y1 + ' C ' + (x1 + sp * 0.6) + ' ' + y1 + ' ' + (x2 - sp * 0.6) + ' ' + y2 + ' ' + x2 + ' ' + y2;
+        K.P(d, { s: ghost ? 'var(--line-strong)' : LANE_COL[r.c[id].lane % 4], sw: 3, d: ghost ? '5 5' : '' });
+      });
+    });
+    var tips = {}; Object.keys(r.refs).forEach(function (b) { (tips[r.refs[b]] = tips[r.refs[b]] || []).push(b); });
+    ids.forEach(function (id) {
+      var c = r.c[id], x = X(id), y = Y(id), col = LANE_COL[c.lane % 4], hl = o.hl && o.hl.indexOf(id) !== -1;
+      K.C(x, y, hl ? 15 : 12, { f: c.ghost ? 'var(--surface)' : c.p.length > 1 ? amber : col, s: c.ghost ? 'var(--line-strong)' : hl ? red : 'var(--surface)', sw: hl ? 4 : 2.5 });
+      K.T(x, y + 32, id.slice(0, 4) + (c.from ? "'" : ''), { a: 'middle', fs: 14, mono: 1, c: c.ghost ? MUTED : 'var(--text)' });
+      if (tips[id]) tips[id].forEach(function (b, k) {
+        var isHead = b === r.head, lbl = (isHead ? 'HEAD → ' : '') + b, w = lbl.length * 8.4 + 18;
+        var ly = y - 34 - k * 28;
+        K.R(x - w / 2, ly - 16, w, 24, { f: LANE_COL[r.lanes[b] % 4], fo: isHead ? 1 : 0.2, s: LANE_COL[r.lanes[b] % 4], rx: 12 });
+        K.T(x, ly + 1, lbl, { a: 'middle', fs: 14, w: 800, c: isHead ? '#fff' : 'var(--text)' });
+      });
+    });
+    return ids.length;
+  }
+  function logText(r) { var c = r.c[r.refs[r.head]]; return c ? c.msg : '–'; }
+
+  /* builder for graph labs */
+  function graphLab(cfg) {
+    return {
+      title: cfg.title, goal: cfg.goal, h: cfg.h || 330,
+      build: function (L) {
+        var K = kit(L), g = K.G(); K.p = g;
+        var r, msg = '', hl = [], n = 0;
+        function reset() { r = new Repo(); cfg.setup(r); msg = cfg.start; hl = []; n = 0; L.update(); }
+        var api = {
+          commit: function () { n++; hl = [r.commit((cfg.msgs || ['fix typo', 'add login', 'tests', 'refactor', 'docs'])[n % 5])]; },
+          say: function (m) { msg = m; }, hl: function (h) { hl = h; }, repo: function () { return r; }
+        };
+        cfg.buttons.forEach(function (b) { L.button(b[0], function () { b[1](r, api); L.update(); }, { primary: b[2] }); });
+        L.button('やり直す', reset);
+        var oH = L.out('HEAD'), oC = L.out('コミット'), oT = L.out('ヒントメッセージ');
+        L.on(function () {
+          g.innerHTML = '';
+          var shown = drawRepo(K, L, r, { hl: hl });
+          K.T(24, cfg.h ? cfg.h - 16 : 314, '$ ' + (cfg.cmd ? cfg.cmd(r) : 'git log --graph --oneline --all'), { fs: 14, mono: 1, c: MUTED });
+          oH.set(r.head); oC.set(sm(''+r.order.filter(function (id) { return !r.c[id].ghost; }).length + (shown > r.order.filter(function (id) { return !r.c[id].ghost; }).length ? ' (+' + (shown - r.order.filter(function (id) { return !r.c[id].ghost; }).length) + ' 個が孤立)' : '')));
+          oT.set(sm(logText(r).slice(0, 22)));
+          L.say(msg);
+        });
+        reset();
+      }
+    };
+  }
+
+  /* ======================= Branch & switch ======================= */
+  LABS['branch'] = graphLab({
+    title: 'ブランチを作成し、その上でコミットする',
+    goal: 'コミットし、ブランチを作り、ブランチ間を切り替えます。ブランチはコミットに付く移動可能なラベルにすぎません。',
+    start: 'いまは<b>main</b>にいます。コミットしてから、ブランチを作りましょう。',
+    setup: function (r) { r.commit('initial'); r.commit('readme'); },
+    buttons: [
+      ['git commit', function (r, a) { a.commit(); a.say('<b>' + r.head + '</b>に新しいコミット：ブランチのラベルがそこへ進みました。他のブランチは動いていません。'); }, true],
+      ['featureブランチを作成', function (r, a) { if (r.branch('feature')) a.say('<code>git switch -c feature</code>は、<b>同じコミット</b>に新しいラベルを付けます。ファイルはコピーされません。コミットすると道が分かれます。'); else { r.head = 'feature'; a.say('featureはすでにあります — そこへ切り替えました。'); } }],
+      ['mainに切り替え', function (r, a) { r.head = 'main'; a.say('HEADは<b>main</b>を指しています。新しいコミットはここに入り、featureは元の位置のままです。'); }],
+      ['featureに切り替え', function (r, a) { if (r.refs.feature) { r.head = 'feature'; a.say('HEAD → <b>feature</b>。作業ファイルは、その先端の状態に一致します。'); } else a.say('先にfeatureブランチを作りましょう。'); }]
+    ]
+  });
+
+  /* ======================= Merge ======================= */
+  LABS['merge'] = graphLab({
+    title: 'ファストフォワードと本物のマージコミット',
+    goal: 'mainに独自の新しいコミットが入る前と後で、featureをmainにマージします。Gitの動きを比べてみましょう。',
+    start: 'featureにはmainにないコミットが2件あります。いまマージする（ファストフォワード）か、先にmainでコミットしてください。',
+    setup: function (r) { r.commit('initial'); r.commit('readme'); r.branch('feature'); r.commit('add login'); r.commit('login tests'); r.head = 'main'; },
+    buttons: [
+      ['mainにコミット', function (r, a) { r.head = 'main'; a.commit(); a.say('mainが先へ進んだため、履歴が<b>分岐</b>しています。マージにはマージコミットが必要になります。'); }],
+      ['featureをmainにマージ', function (r, a) {
+        r.head = 'main'; var how = r.merge('feature');
+        a.hl([r.refs.main]);
+        a.say(how === 'fast-forward' ? '<b>Fast-forward</b>：mainに新しいコミットがないので、Gitはmainのラベルをfeatureまで進めただけです。新しいコミットはありません。'
+          : how === 'merge-commit' ? '2つの親を持つ<b>マージコミット</b>（琥珀色）が両方の履歴を結びます。何も書き換えられません。'
+            : 'すでに最新です — mainはfeatureを含んでいます。');
+      }, true],
+      ['featureにコミット', function (r, a) { r.head = 'feature'; a.commit(); a.say('featureにコミットがもう1つ。'); }]
+    ]
+  });
+
+  /* ======================= Rebase ======================= */
+  LABS['rebase'] = graphLab({
+    title: 'ブランチをリベースして、コミットが書き換わる様子を見る',
+    goal: 'featureをmainにリベースします。古いコミットは新しいコミットとしてコピーされ（新しいハッシュ、′付き）、元のコミットは孤立します。',
+    start: 'mainとfeatureが分岐しています。featureをmainにリベースして直線にしましょう。',
+    setup: function (r) { r.commit('initial'); r.commit('readme'); r.branch('feature'); r.commit('add login'); r.commit('login tests'); r.head = 'main'; r.commit('fix header'); r.commit('bump deps'); r.head = 'feature'; },
+    buttons: [
+      ['featureをmainにリベース', function (r, a) {
+        r.head = 'feature'; var k = r.rebase('main');
+        a.hl(k ? [r.refs.feature] : []);
+        a.say(k ? '<b>' + k + '</b>個のコミットをmainの上に<b>新しいハッシュを持つ新しいコミット</b>（′）として再適用しました。破線の元のコミットは孤立します — 他の人がすでにpullしたコミットは決してリベースしないでください。' : 'リベースするものはありません：featureはすでにmainの上にあります。');
+      }, true],
+      ['その後mainにマージ', function (r, a) { r.head = 'main'; var how = r.merge('feature'); a.say(how === 'fast-forward' ? 'リベースの後は、きれいな<b>ファストフォワード</b>でマージできます。履歴は直線です。' : 'マージコミットでマージしました（一直線にしたいなら先にリベース）。'); }],
+      ['mainにコミット', function (r, a) { r.head = 'main'; a.commit(); r.head = 'feature'; a.say('mainがまた進み、featureが遅れています。もう一度リベースしましょう。'); }]
+    ]
+  });
+
+  /* ======================= Reset vs revert ======================= */
+  LABS['reset-revert'] = graphLab({
+    title: '問題のあるコミットを2通りで取り消す',
+    goal: 'reset（ブランチを戻す。履歴は書き換わる）とrevert（逆の内容のコミットを追加する。履歴は残る）を試します。',
+    start: '最後のコミット「バグ追加」が本番を壊しました。取り消しましょう。',
+    setup: function (r) { r.commit('initial'); r.commit('feature A'); r.commit('機能B'); r.commit('add bug'); },
+    buttons: [
+      ['git reset --hard HEAD~1', function (r, a) { if (r.reset()) a.say('<b>reset</b>でmainを1コミット戻しました。「' + r.c[r.order.filter(function (id) { return r.c[id].ghost; }).pop()].msg + '」は孤立しました（破線）。ローカルなら問題ありませんが、すでにpullした人には<b>違う履歴</b>が残ります。'); else a.say('リセットするものはありません。'); }],
+      ['git revert HEAD', function (r, a) { var t = r.c[r.refs[r.head]].msg; if (r.revert()) { a.hl([r.refs[r.head]]); a.say('<b>revert</b>で「' + t + '」を打ち消す新しいコミットを追加しました。履歴は増えるだけなので、共有ブランチでも安全です。'); } }, true],
+      ['git commit', function (r, a) { a.commit(); a.say('別のコミット。'); }]
+    ]
+  });
+
+  /* ======================= Cherry-pick ======================= */
+  LABS['cherry-pick'] = graphLab({
+    title: 'ブランチから修正を1つだけmainにコピーする',
+    goal: 'cherry-pickをクリックすると、ブランチの残りをマージせずに、ホットフィックスのコミットだけをmainにコピーします。',
+    start: 'featureには未完成の作業に混じって、緊急の「クラッシュ修正」が含まれています。修正だけをmainに持ってきましょう。',
+    setup: function (r) { r.commit('initial'); r.commit('readme'); r.branch('feature'); r.commit('WIP search'); r.commit('fix crash'); r.commit('WIP filters'); r.head = 'main'; r.commit('リリース1.0'); },
+    buttons: [
+      ['cherry-pick「クラッシュ修正」', function (r, a) {
+        r.head = 'main';
+        var fix = r.order.filter(function (id) { return r.c[id].msg === 'fix crash' && !r.c[id].from; })[0];
+        var nid = r.cherry(fix); a.hl([fix, nid]);
+        a.say('修正はmainへ新しいコミットとして<b>コピー</b>されました（新しいハッシュ ' + nid.slice(0, 4) + "′）。WIPコミットはfeatureに残ったままです。後でfeatureをマージすると、通常は同じ変更として飛ばされます。");
+      }, true],
+      ['mainにコミット', function (r, a) { r.head = 'main'; a.commit(); a.say('mainが進みます。'); }]
+    ]
+  });
+
+  /* ======================= Add & commit (staging area) ======================= */
+  LABS['add-commit'] = {
+    title: 'ファイルを編集し、一部をステージして、スナップショットをコミットする',
+    goal: 'ファイルを編集し、変更されたファイルをクリックしてステージ（git add）してからコミットします。コミットに入るのはステージした変更だけです。',
+    h: 330,
+    build: function (L) {
+      var K = kit(L), g = K.G(); K.p = g;
+      var FILES = ['index.html', 'app.js', 'style.css', 'notes.txt'];
+      var st, commits, msg;
+      function reset() { st = FILES.map(function () { return 'clean'; }); commits = []; msg = 'ファイルを編集すると、作業ディレクトリで変更されます。'; L.update(); }
+      var ADDED = '</code> — 現在の内容が次のコミット用に<b>ステージ</b>されました。';
+      L.button('app.jsを編集', function () { st[1] = st[1] === 'staged' ? 'stagedmod' : 'mod'; msg = '<b>app.js</b>は作業ディレクトリで変更されていますが、<b>ステージされていません</b>。'; L.update(); });
+      L.button('style.cssを編集', function () { st[2] = st[2] === 'staged' ? 'stagedmod' : 'mod'; msg = '<b>style.css</b>が変更されました。'; L.update(); });
+      L.button('notes.txtを編集', function () { st[3] = 'mod'; msg = '<b>notes.txt</b>が変更されました。これはコミットしたくないかもしれません。'; L.update(); });
+      /* keyboard path for "click a changed file to stage it" */
+      var addPick = L.select({ label: 'ステージするファイル', options: FILES.map(function (f, i) { return [i, f]; }), value: 1 });
+      L.button('git add file', function () {
+        var i = +addPick.value, f = FILES[i];
+        if (st[i] === 'mod' || st[i] === 'stagedmod') { st[i] = 'staged'; msg = '<code>git add ' + f + ADDED; }
+        else msg = '<b>' + f + '</b>にはステージされていない変更がありません — まず編集しましょう。';
+        L.update();
+      });
+      L.button('git add -A', function () { st = st.map(function (s) { return s === 'clean' ? s : 'staged'; }); msg = '変更したものがすべてステージされました（notes.txtも含む）。addする対象には注意しましょう。'; L.update(); });
+      L.button('git commit', function () {
+        var inc = []; st = st.map(function (s, i) { if (s === 'staged') { inc.push(FILES[i]); return 'clean'; } if (s === 'stagedmod') { inc.push(FILES[i]); return 'mod'; } return s; });
+        if (!inc.length) msg = '何もステージされていません — <code>git commit</code>で記録するものがありません。変更されたファイルをクリックしてステージしましょう。';
+        else { commits.unshift(inc); msg = 'コミットで<b>' + inc.join(', ') + '</b>のスナップショットを保存しました。ステージされていない変更は作業ディレクトリに残ります。'; }
+        L.update();
+      }, { primary: true });
+      L.button('やり直す', reset);
+      var oM = L.out('変更あり'), oS = L.out('ステージ済み'), oC = L.out('コミット');
+      var COLS = [[30, '作業ディレクトリ', amber], [290, 'ステージングエリア（インデックス）', blue], [550, 'リポジトリ', green]];
+      L.on(function () {
+        g.innerHTML = '';
+        COLS.forEach(function (c) { K.R(c[0], 24, 230, 270, { f: c[2], fo: 0.06, s: c[2] }); K.T(c[0] + 115, 50, c[1], { a: 'middle', fs: 15, w: 800, c: c[2] }); });
+        var wi = 0, si = 0;
+        FILES.forEach(function (f, i) {
+          var s = st[i];
+          if (s === 'mod' || s === 'stagedmod') {
+            var y = 70 + wi++ * 46, r = K.R(46, y, 198, 36, { f: 'var(--surface)', s: amber, sw: 2 });
+            K.T(60, y + 23, '✎ ' + f, { fs: 14, mono: 1, w: 700 });
+            r.style.cursor = 'pointer';
+            r.addEventListener('pointerdown', function () { st[i] = 'staged'; msg = '<code>git add ' + f + ADDED; L.update(); });
+          }
+          if (s === 'staged' || s === 'stagedmod') {
+            var y2 = 70 + si++ * 46;
+            K.R(306, y2, 198, 36, { f: blue, fo: 0.15, s: blue, sw: 2 });
+            K.T(320, y2 + 23, '+ ' + f, { fs: 14, mono: 1, w: 700 });
+          }
+        });
+        if (!wi) K.T(145, 90, 'clean', { a: 'middle', fs: 14, c: MUTED });
+        if (!si) K.T(405, 90, 'ステージなし', { a: 'middle', fs: 14, c: MUTED });
+        commits.slice(0, 4).forEach(function (c, k) {
+          var y = 70 + k * 54;
+          K.R(566, y, 198, 46, { f: green, fo: 0.13, s: green });
+          K.T(580, y + 20, 'コミット ' + (commits.length - k), { fs: 14, w: 800 });
+          K.T(580, y + 38, c.join(', ').slice(0, 24), { fs: 14, mono: 1, c: MUTED });
+        });
+        if (!commits.length) K.T(665, 90, 'コミットなし', { a: 'middle', fs: 14, c: MUTED });
+        K.T(260, 180, '→', { a: 'middle', fs: 22, w: 800, c: MUTED }); K.T(520, 180, '→', { a: 'middle', fs: 22, w: 800, c: MUTED });
+        K.T(24, 318, '✎のファイルをクリックしてgit add', { fs: 14, c: MUTED });
+        oM.set(st.filter(function (s) { return s === 'mod' || s === 'stagedmod'; }).length);
+        oS.set(st.filter(function (s) { return s.indexOf('staged') === 0; }).length); oC.set(commits.length);
+        L.say(msg);
+      });
+      reset();
+    }
+  };
+
+  /* ======================= Bisect ======================= */
+  LABS['bisect'] = {
+    title: 'バグを持ち込んだコミットを突き止める',
+    goal: 'バグは履歴のどこかに潜んでいます。「次のステップ」を押すと、Gitが中間のコミットをテストし、そのたびに範囲が半分になります。',
+    h: 300,
+    build: function (L) {
+      var K = kit(L), g = K.G(); K.p = g;
+      var N = L.slider({ label: '履歴のコミット', min: 8, max: 64, step: 8, value: 32 });
+      var bad, lo, hi, tested, steps, done, seed = 4, lastT = -1;
+      function reset() { var rnd = L.rand(seed++); bad = 1 + Math.floor(rnd() * (N.value - 1)); lo = 0; hi = N.value - 1; tested = {}; steps = 0; done = false; }
+      L.button('次のステップ', function () {
+        if (done) return;
+        var mid = Math.floor((lo + hi) / 2); steps++;
+        var isBad = mid >= bad; tested[mid] = isBad ? 'bad' : 'good'; lastT = mid;
+        if (isBad) hi = mid; else lo = mid;
+        if (hi - lo <= 1) done = true;
+        L.update();
+      }, { primary: true });
+      L.button('新しいバグ', function () { reset(); L.update(); });
+      var oS = L.out('実施したステップ'), oMax = L.out('最悪の場合'), oLin = L.out('1つずつ確認した場合'), oR = L.out('残りの範囲');
+      reset();
+      var lastN = N.value;
+      L.on(function () {
+        if (N.value !== lastN) { lastN = N.value; reset(); }
+        g.innerHTML = '';
+        var n = N.value, sp = 720 / (n - 1), x0 = 40, y = 140;
+        K.R(x0 + lo * sp - 10, y - 26, (hi - lo) * sp + 20, 52, { f: amber, fo: 0.15, s: amber, rx: 26 });
+        K.Ln(x0, y, x0 + (n - 1) * sp, y, { s: 'var(--line-strong)', sw: 3 });
+        for (var i = 0; i < n; i++) {
+          var t = tested[i], col = i === 0 ? green : i === n - 1 ? red : t === 'good' ? green : t === 'bad' ? red : '#8A7A70';
+          K.C(x0 + i * sp, y, n > 40 ? 6.5 : 9, { f: col, sw: 1.5 });
+        }
+        K.T(x0, y + 50, 'good（古い）', { fs: 14, w: 700, c: green }); K.T(x0 + (n - 1) * sp, y + 50, 'bad（HEAD）', { a: 'end', fs: 14, w: 700, c: red });
+        if (done) {
+          K.C(x0 + hi * sp, y, 16, { f: 'none', s: red, sw: 4 });
+          K.T(x0 + hi * sp, y - 40, '最初の悪いコミット #' + hi, { a: 'middle', fs: 15, w: 800, c: red });
+        } else K.T(400, 60, '容疑：コミット ' + (lo + 1) + '–' + hi, { a: 'middle', fs: 15, w: 700, c: amber });
+        var worst = Math.ceil(Math.log2(n - 1));
+        K.T(400, 250, 'テストごとに範囲が半分： ' + n + ' コミットなら最大 ⌈log₂ ' + (n - 1) + '⌉ = ' + worst + ' 回のテスト。', { a: 'middle', fs: 14, c: MUTED });
+        oS.set(steps, done ? 'good' : ''); oMax.set(worst); oLin.set('最大 ' + (n - 2)); oR.set(hi - lo);
+        L.say(done ? '<b>' + steps + '</b>ステップで発見：コミット #' + hi + ' がバグを入れました。<code>git bisect run ./test.sh</code>はまさにこれを自動化します。'
+          : steps ? 'テスト：#' + lastT + ' — 結果は<b>' + tested[lastT] + '</b>なので、容疑の半分が晴れました。' : '最新のコミットをbad、古いコミットをgoodとマークすると、Gitがテスト用に中間のコミットを選びます。');
+      });
+    }
+  };
+
+  /* ======================= Push & pull: two copies kept in sync ======================= */
+  LABS['push-pull'] = {
+    title: 'ノートPCとoriginの同期を保つ',
+    goal: '手元でコミットし、チームメイトにpushしてもらってから、push、fetch、pull、pull --rebaseを試します。Gitは、他の人の作業を消してしまうpushを拒否します。',
+    h: 330,
+    build: function (L) {
+      var K = kit(L), g = K.G(); K.p = g;
+      var col = { blue: L.color('blue'), amber: L.color('amber'), purple: L.color('purple'), green: L.color('green'), red: L.color('red') };
+      var st, n = 0, msg = '', tone = '';
+      var MSGS = ['add search', 'fix footer', 'tests', 'docs', 'refactor', 'bump deps'];
+      function hash() { n++; return ('000' + (Math.imul(n * 2654435761 + 77, 97) >>> 0).toString(16)).slice(-4); }
+      function mk(kind, m) { return { id: hash(), kind: kind, msg: m }; }
+      function reset() {
+        n = 0;
+        st = { base: [mk('base', 'initial'), mk('base', 'readme'), mk('base', 'login')], lo: [], ro: [], known: true, lost: 0, last: 'start' };
+        msg = 'どちらのコピーにも同じコミットが3件あります。ノートPCでコミットしてみましょう。'; tone = ''; L.update();
+      }
+      function act(fn) { return function () { fn(); L.update(); }; }
+      L.button('git commit', act(function () {
+        if (st.lo.length >= 4) { msg = 'ローカルのコミットが多すぎます — 先にpushかpullをしましょう。'; return; }
+        st.lo.push(mk('local', MSGS[n % MSGS.length])); st.last = 'commit';
+        msg = '新しいコミットはノートPCにだけあります。<b>push</b>するまでoriginは知りません。'; tone = '';
+      }), { primary: true });
+      L.button('チームメイトが push', act(function () {
+        if (st.ro.length >= 3) { msg = 'チームメイトはもう十分忙しいです — 先にその作業をpullしましょう。'; return; }
+        st.ro.push(mk('remote', 'teammate ' + (st.ro.length + 1))); st.known = false; st.last = 'mate';
+        msg = 'チームメイトがoriginにpushしました。ノートPCは<b>まだ気づいておらず</b>、fetchするまで<code>git status</code>は「up to date」のままです。'; tone = 'warn';
+      }));
+      L.button('git push', act(function () {
+        st.last = 'push';
+        if (st.ro.length) { msg = '<b>拒否</b>（non-fast-forward）：originにはあなたの持っていないコミットがあります。先にpullしてからpushしましょう。'; tone = 'bad'; return; }
+        if (!st.lo.length) { msg = 'すべて最新です — pushするものはありません。'; tone = ''; return; }
+        var k = st.lo.length; st.base = st.base.concat(st.lo); st.lo = [];
+        msg = 'プッシュ：<b>' + k + '</b> 件のコミット' + (k > 1 ? '' : '') + '。originのmainがあなたの先端までfast-forwardしました。'; tone = 'good';
+      }));
+      L.button('git fetch', act(function () {
+        st.last = 'fetch'; st.known = true;
+        msg = st.ro.length ? '<b>fetch</b> で ' + st.ro.length + ' 個のコミットを<code>origin/main</code>（破線）にダウンロードしました。自分のmainとファイルは変わっていません。' : 'fetch：originに新しいものはありません。'; tone = '';
+      }));
+      L.button('git pull', act(function () {
+        st.last = 'pull'; st.known = true;
+        if (!st.ro.length) { msg = 'すでに最新です。'; tone = ''; return; }
+        var k = st.ro.length; st.base = st.base.concat(st.ro); st.ro = [];
+        if (!st.lo.length) { msg = 'pull = fetch + merge。新しいコミットがなかったので、<b>fast-forward</b>しました： ' + k + ' 個のコミット。'; tone = 'good'; return; }
+        st.lo.push(mk('merge', 'Merge origin/main'));
+        msg = '両側に新しい作業があったため、pullが両者を結ぶ<b>マージコミット</b>（紫）を作りました。あとはpushするだけです。'; tone = 'good';
+      }));
+      L.button('pull --rebase', act(function () {
+        st.last = 'rebase'; st.known = true;
+        if (!st.ro.length) { msg = 'すでに最新です。'; tone = ''; return; }
+        st.base = st.base.concat(st.ro); st.ro = [];
+        st.lo = st.lo.filter(function (c) { return c.kind !== 'merge'; }).map(function (c) { var c2 = mk('local', c.msg); c2.re = true; return c2; });
+        msg = 'あなたの ' + st.lo.length + ' 個のローカルコミットが新しいハッシュ（′）で<b>上に再適用</b>されました — 一直線の履歴で、マージコミットはありません。'; tone = 'good';
+      }));
+      L.button('push --force', act(function () {
+        st.last = 'force';
+        var k = st.ro.length; st.lost += k; st.base = st.base.concat(st.lo); st.lo = []; st.ro = []; st.known = true;
+        msg = k ? '<b>force pushでoriginを上書き</b>： ' + k + ' 個のチームメイトのコミットが共有ブランチから消えました。<code>--force-with-lease</code>を使いましょう。' : '上書きするものがないforce pushです。今回は通常のpushと同じ結果です。'; tone = k ? 'bad' : '';
+      }));
+      L.button('やり直す', reset);
+      var oA = L.out('先行（pushする分）'), oB = L.out('遅れ（pullする分）'), oS = L.out('origin/mainの表示'), oL = L.out('チームメイトのコミットが消えた');
+      var KIND = { base: 'var(--muted)', local: col.blue, remote: col.amber, merge: col.purple };
+      function row(list, y, x0, label, opt) {
+        var sp = 74;
+        list.forEach(function (c, i) {
+          var x = x0 + i * sp;
+          if (i) K.Ln(x - sp + 14, y, x - 14, y, { s: opt.ghost ? 'var(--line-strong)' : 'var(--muted)', sw: 2.5, d: opt.ghost ? '5 5' : '' });
+          K.C(x, y, 13, { f: opt.ghost ? 'var(--surface)' : KIND[c.kind], s: opt.ghost ? col.amber : 'var(--surface)', sw: opt.ghost ? 2.5 : 2 });
+          K.T(x, y + 30, c.kind === 'merge' ? 'M' : c.id + (c.re ? '′' : ''), { a: 'middle', fs: 14, mono: 1, c: opt.ghost ? 'var(--muted)' : 'var(--text)' });
+        });
+        return x0 + (list.length - 1) * sp;
+      }
+      function tag(x, y, text, c, solid) {
+        var w = text.length * 8.4 + 18;
+        K.R(x - w / 2, y - 16, w, 24, { f: c, fo: solid ? 0.9 : 0.18, s: c, rx: 12 });
+        K.T(x, y + 1, text, { a: 'middle', fs: 14, w: 800, c: solid ? 'var(--surface)' : 'var(--text)' });
+      }
+      L.on(function () {
+        g.innerHTML = '';
+        K.R(14, 14, 772, 156, { f: col.blue, fo: 0.05, s: col.blue, rx: 12 });
+        K.R(14, 184, 772, 118, { f: col.amber, fo: 0.05, s: col.amber, rx: 12 });
+        K.T(772, 38, 'あなたのノートPC', { a: 'end', fs: 15, w: 800, c: col.blue });
+        K.T(772, 208, 'origin（共有サーバー）', { a: 'end', fs: 15, w: 800, c: col.amber });
+        var older = st.base.length - 2, bt = st.base.slice(-2), x0 = older > 0 ? 150 : 80;
+        [[64, 0], [250, 1]].forEach(function (r) { if (older > 0) K.T(84, r[0] + 18, '+' + older + ' 件の古いコミット', { a: 'middle', fs: 14, c: 'var(--muted)' }); });
+        /* local row */
+        var lx = row(bt.concat(st.lo), 64, x0, '', {});
+        tag(lx, 36, 'main', col.blue, true);
+        /* fetched-but-not-merged commits show as dashed ghosts under the local row */
+        var bx = x0 + (bt.length - 1) * 74;
+        if (st.known && st.ro.length) {
+          var gx = bx + 74;
+          K.P('M ' + (bx + 10) + ' 74 Q ' + (bx + 30) + ' 122 ' + (gx - 14) + ' 122', { s: 'var(--line-strong)', sw: 2, d: '5 5' });
+          row(st.ro, 122, gx, '', { ghost: true });
+          K.T(gx + (st.ro.length - 1) * 74 + 24, 127, 'origin/main', { fs: 14, w: 700, c: col.amber });
+        } else {
+          K.T(bx, 120, st.ro.length ? 'origin/main（古い）' : 'origin/main', { a: 'middle', fs: 14, w: 700, c: st.ro.length ? col.red : col.amber });
+        }
+        /* origin row */
+        var ox = row(bt.concat(st.ro), 250, x0, '', {});
+        tag(ox, 222, 'main', col.amber, true);
+        K.T(400, 324, '青 = 自分のコミット · 琥珀 = チームメイト · 紫 = マージ · ′ = リベースで書き換え', { a: 'middle', fs: 14, c: 'var(--muted)' });
+        oA.set(st.lo.length, st.lo.length ? 'warn' : 'good');
+        oB.set(st.known ? st.ro.length : '0 ?', st.ro.length ? (st.known ? 'warn' : 'bad') : 'good');
+        oS.set(st.ro.length && !st.known ? '古い' : '最新', st.ro.length && !st.known ? 'bad' : 'good');
+        oL.set(st.lost, st.lost ? 'bad' : 'good');
+        L.say((tone === 'bad' ? '⚠ ' : '') + msg);
+      });
+      reset();
+    }
+  };
+
+  /* ======================= Interactive rebase: squash, fixup, drop, reorder ======================= */
+  LABS['squash'] = {
+    title: 'リベースの作業リストを編集して、できあがる履歴を見る',
+    goal: '行を選び、コマンド（pick、squash、fixup、drop）を割り当てるか、上へ移動します。Gitはリストを上から順に再適用します。競合や作業の消失に注意しましょう。',
+    h: 340,
+    build: function (L) {
+      var K = kit(L), g = K.G(); K.p = g;
+      var col = { blue: L.color('blue'), amber: L.color('amber'), purple: L.color('purple'), green: L.color('green'), red: L.color('red'), teal: L.color('teal') };
+      /* oldest first, as in git-rebase-todo. dep = commit it builds on (replaying it earlier conflicts) */
+      var BASE = [
+        { h: '3f1e', m: 'WIP ログイン', add: 40, del: 0, dep: null, junk: false },
+        { h: '8d2a', m: 'fix typo', add: 1, del: 1, dep: '3f1e', junk: false },
+        { h: '5c07', m: 'add login tests', add: 25, del: 0, dep: '3f1e', junk: false },
+        { h: 'b71c', m: 'oops forgot test', add: 6, del: 0, dep: '5c07', junk: false },
+        { h: 'e02b', m: 'debug print', add: 2, del: 0, dep: null, junk: true }
+      ];
+      var VERB = { pick: col.blue, squash: col.purple, fixup: col.teal, drop: col.red };
+      var todo, sel;
+      function reset() { todo = BASE.map(function (c) { return { c: c, v: 'pick' }; }); sel = 1; L.update(); }
+      var line = L.select({ label: '作業リストの行', options: [[0, '1'], [1, '2'], [2, '3'], [3, '4'], [4, '5']], value: 1 });
+      ['pick', 'squash', 'fixup', 'drop'].forEach(function (v) {
+        L.button(v, function () { todo[line.value].v = v; L.update(); }, { primary: v === 'squash' });
+      });
+      L.button('上へ ↑', function () {
+        var i = line.value; if (i < 1) return;
+        var t = todo[i]; todo[i] = todo[i - 1]; todo[i - 1] = t; line.set(i - 1); L.update();
+      });
+      L.button('すべて1つにsquash', function () { todo.forEach(function (t, i) { t.v = i ? 'squash' : 'pick'; }); L.update(); });
+      L.button('やり直す', function () { line.set(1); reset(); });
+      var oB = L.out('コミット 前 → 後'), oR = L.out('再適用'), oD = L.out('保持される差分');
+      function hashOf(s) { var x = 2166136261; for (var i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); } return ('000' + (x >>> 0).toString(16)).slice(-4); }
+      L.on(function () {
+        g.innerHTML = '';
+        /* replay the todo list */
+        var out = [], err = null, applied = {}, prevHash = 'a0c3';
+        todo.forEach(function (t, i) {
+          if (err) return;
+          var c = t.c;
+          if (t.v === 'drop') return;
+          if (c.dep && !applied[c.dep]) { err = '「' + c.m + '」の再適用でCONFLICT：次のコミットのコードを変更しています： ' + c.dep + (todo.some(function (u) { return u.c.h === c.dep && u.v === 'drop'; }) ? '（あなたがdropしたもの）' : '（まだ適用されていないもの）'); return; }
+          applied[c.h] = 1;
+          if (t.v === 'pick') { out.push({ msgs: [c.m], add: c.add, del: c.del, parts: [c.h], junk: c.junk }); return; }
+          if (!out.length) { err = 'error：「' + t.v + '」（ ' + (i + 1) + ' 行目）は前のコミットがないと実行できません'; return; }
+          var last = out[out.length - 1];
+          if (t.v === 'squash') last.msgs.push(c.m);
+          last.add += c.add; last.del += c.del; last.parts.push(c.h); last.junk = last.junk || c.junk;
+        });
+        out.forEach(function (o) { o.id = hashOf(prevHash + o.parts.join() + o.msgs.join()); prevHash = o.id; });
+        /* left: the todo list */
+        K.T(24, 30, 'git-rebase-todo · 古い順', { fs: 14, w: 800, c: 'var(--muted)' });
+        todo.forEach(function (t, i) {
+          var y = 44 + i * 50, on = i === line.value, r = K.R(20, y, 360, 40, { f: on ? col.blue : 'var(--surface)', fo: on ? 0.12 : 1, s: on ? col.blue : 'var(--line-strong)', sw: on ? 2.5 : 1.5 });
+          K.T(34, y + 26, (i + 1) + '', { fs: 14, w: 800, c: 'var(--muted)' });
+          K.T(56, y + 26, t.v, { fs: 15, w: 800, mono: 1, c: VERB[t.v] });
+          var mt = K.T(136, y + 26, t.c.h + ' ' + t.c.m, { fs: 14, mono: 1, c: t.v === 'drop' ? 'var(--muted)' : 'var(--text)' });
+          if (t.v === 'drop') mt.setAttribute('text-decoration', 'line-through');
+          r.style.cursor = 'pointer';
+          r.addEventListener('pointerdown', function () { line.set(i); L.update(); });
+        });
+        /* right: resulting history, newest on top */
+        K.T(420, 30, err ? 'リベースが停止' : 'リベース後の履歴 · 新しい順', { fs: 14, w: 800, c: err ? col.red : 'var(--muted)' });
+        K.Ln(400, 40, 400, 300, { s: 'var(--line)', sw: 1.5 });
+        if (err) {
+          K.R(420, 50, 360, 112, { f: col.red, fo: 0.1, s: col.red });
+          var words = err.split(' '), ln = '', lines = [];
+          words.forEach(function (w) { if ((ln + ' ' + w).length > 40) { lines.push(ln); ln = w; } else ln = (ln + ' ' + w).trim(); }); lines.push(ln);
+          lines.slice(0, 4).forEach(function (s, k) { K.T(436, 78 + k * 22, s, { fs: 14, w: 700, c: col.red }); });
+          K.T(436, 190, '修正してから git rebase --continue', { fs: 14, mono: 1, c: 'var(--muted)' });
+          K.T(436, 214, 'または git rebase --abort ですべて取り消し', { fs: 14, mono: 1, c: 'var(--muted)' });
+        } else {
+          var shown = out.slice().reverse();
+          shown.forEach(function (o, k) {
+            var y = 44 + k * 47, h = 41;
+            K.R(420, y, 360, h, { f: o.junk ? col.amber : col.green, fo: 0.1, s: o.junk ? col.amber : col.green });
+            K.T(434, y + 18, o.id + ' ' + o.msgs[0].slice(0, 30), { fs: 14, mono: 1, w: 700 });
+            K.T(434, y + 35, '+' + o.add + ' −' + o.del + (o.parts.length > 1 ? ' · ' + o.parts.length + ' 件のコミットを結合' : '') + (o.msgs.length > 1 ? ' · ' + o.msgs.length + ' 件のメッセージ' : ''), { fs: 14, c: 'var(--muted)' });
+          });
+          K.T(434, 44 + shown.length * 47 + 16, 'a0c3 main（ベース、変更なし）', { fs: 14, mono: 1, c: 'var(--muted)' });
+        }
+        var keptAdd = 0, totalAdd = 0, junk = false;
+        BASE.forEach(function (c) { if (!c.junk) totalAdd += c.add; });
+        out.forEach(function (o) { keptAdd += o.add; junk = junk || o.junk; });
+        var lostReal = todo.filter(function (t) { return t.v === 'drop' && !t.c.junk; }).map(function (t) { return t.c.m; });
+        oB.set(err ? '5 → ?' : '5 → ' + out.length, err ? 'bad' : out.length === 1 && !junk ? 'good' : '');
+        oR.set(err ? 'conflict' : 'clean', err ? 'bad' : 'good');
+        oD.set(err ? '–' : '+' + keptAdd + ' 行', lostReal.length ? 'bad' : junk ? 'warn' : 'good');
+        K.T(20, 328, '書き換えたコミットはすべて新しいハッシュになります。まだpushしていないコミットだけをリベースしましょう。', { fs: 14, c: 'var(--muted)' });
+        L.say(err ? 'Gitはtodoを<b>上から下へ</b>再適用します。 ' + (err.indexOf('without a previous') !== -1 ? '最初の行は<b>pick</b>でなければなりません — squashはコミットを1つ上のコミットに溶かし込みます。' : '土台となるコミットより上に移した（または土台のない）コミットは、きれいに適用できません。')
+          : lostReal.length ? '⚠ 本物の作業をdropしました：<b>' + lostReal.join(', ') + '</b>。dropはメッセージだけでなく変更そのものを消します。'
+          : out.length === 1 && !junk ? 'きれいなコミットが1つになりました。<b>squash</b>はすべてのメッセージを編集用に残します。<b>fixup</b>なら黙って最初の1つだけを残します。'
+          : junk ? '「デバッグ出力」のコミットがまだ残っています。<b>drop</b>しましょう。まさにインタラクティブリベースの出番です。'
+          : out.length + ' 個のコミット、不要なものなし。「fix typo」や「oops」のコミットを、それが直すコミットにsquashすると履歴がすっきりします。');
+      });
+      reset();
+    }
+  };
+})();

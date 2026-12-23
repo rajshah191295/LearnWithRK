@@ -1,0 +1,32 @@
+name: Check site
+
+# Runs on every push and pull request: broken local links, then every Live Learning lesson
+# played in headless Chrome in English and Japanese. A failing lesson fails the run.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Local links and assets
+        run: python scripts/check_links.py
+
+  lessons:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [en, ja]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Play every lesson (${{ matrix.lang }})
+        env:
+          CHROME: google-chrome
+        run: sh scripts/check-all.sh ${{ matrix.lang }}

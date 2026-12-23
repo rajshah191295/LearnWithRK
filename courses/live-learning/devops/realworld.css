@@ -1,0 +1,136 @@
+/* DevOps track — real-world lessons (realworld.js). Every class is prefixed ddo-p-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+/* hide/show for SVG shapes (the shared .hidden also scales, which misplaces SVG) */
+.ddo-p-off { opacity: 0 !important; }
+.ddo-p-svg { display: block; overflow: visible; }
+.ddo-p-svg path, .ddo-p-svg text, .ddo-p-svg circle { transition: opacity var(--t); }
+.ddo-p-axis { fill: none; stroke: var(--line-strong); stroke-width: 1.6; }
+.ddo-p-thr { fill: none; stroke: var(--red); stroke-width: 1.6; stroke-dasharray: 6 5; }
+.ddo-p-mk { fill: none; stroke-width: 1.6; stroke-dasharray: 4 4; stroke: var(--muted); }
+.ddo-p-mk.ddo-p-red { stroke: var(--red); }
+.ddo-p-mk.ddo-p-blue { stroke: var(--blue); }
+.wire.ddo-p-line { stroke: var(--c, var(--blue)); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round;
+  transition: stroke-dashoffset calc(1.1s / var(--spd)) ease, opacity var(--t); }
+.ddo-p-t { fill: var(--muted); font: 500 11.5px var(--mono); }
+.ddo-p-t.ddo-p-red { fill: var(--red); font-weight: 700; }
+.ddo-p-t.ddo-p-blue { fill: var(--blue); font-weight: 700; }
+.ddo-p-t.ddo-p-gray { fill: var(--text); font-weight: 600; }
+.ddo-p-dot { fill: var(--red); stroke: var(--card); stroke-width: 2; }
+
+/* key / value rows */
+.ddo-p-kv {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  font: 12px/1.2 var(--mono); padding: 3px 7px; margin-top: 3px; border-radius: 6px; white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent);
+  transition: background-color var(--t), box-shadow var(--t), opacity var(--t);
+}
+.ddo-p-kv i { font-style: normal; color: var(--muted); }
+.ddo-p-kv b { font-weight: 700; color: var(--c, var(--text)); padding: 0 3px; border-radius: 4px; }
+.ddo-p-kv.gray b, .card.gray .ddo-p-kv:not(.red):not(.green) b { color: var(--text); }
+
+/* console panel */
+.ddo-p-term {
+  box-sizing: border-box; padding: 9px 12px; border-radius: 12px;
+  font: 12px/1.45 var(--mono); color: var(--text); white-space: nowrap; overflow: hidden;
+  background: color-mix(in srgb, var(--surface-2) 75%, var(--card)); border: 1.5px solid var(--line-strong);
+  box-shadow: 0 8px 20px -16px rgba(15, 20, 40, .5);
+}
+.ddo-p-term .hd { color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+.ddo-p-tl { min-height: 21px; padding: 1px 5px; border-radius: 5px; }
+.ddo-p-tl.amber, .ddo-p-tl.red, .ddo-p-tl.blue, .ddo-p-tl.green { color: var(--c); font-weight: 700; background: color-mix(in srgb, var(--c) 12%, transparent); }
+
+/* ---------- incident timeline + postmortem ---------- */
+.ddo-p-tr {
+  display: grid; grid-template-columns: 46px 1fr; gap: 8px; align-items: center;
+  font: 12px/1.2 var(--mono); padding: 3px 6px; margin-top: 3px; border-radius: 6px; white-space: nowrap;
+  border-left: 3px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 9%, transparent);
+}
+.ddo-p-tr b { color: var(--c, var(--text)); }
+.ddo-p-tr.gray b { color: var(--text); }
+.ddo-p-tr span { color: var(--text); overflow: hidden; text-overflow: ellipsis; }
+.ddo-p-act { display: grid; grid-template-columns: 20px 1fr auto; gap: 8px; align-items: center; margin-top: 4px;
+  font: 12.5px/1.25 var(--sans); color: var(--text); }
+.ddo-p-act b { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font: 700 11.5px var(--mono);
+  color: var(--badge-ink); background: var(--c, var(--green)); }
+.ddo-p-act i { font: 600 12px var(--mono); font-style: normal; color: var(--muted); }
+
+/* ---------- pipeline gantt ---------- */
+.ddo-p-seg {
+  display: flex; align-items: center; justify-content: space-between; gap: 4px; box-sizing: border-box; padding: 0 6px;
+  overflow: hidden; border-radius: 6px; white-space: nowrap;
+  font: 600 12px/1 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 20%, var(--card));
+  transition: left calc(.8s / var(--spd)) ease, width calc(.8s / var(--spd)) ease, opacity var(--t), transform var(--t),
+    background-color var(--t), border-color var(--t), box-shadow var(--t) !important;
+}
+.ddo-p-seg b { font-weight: 600; overflow: hidden; text-overflow: clip; min-width: 0; }
+.ddo-p-seg i { font-style: normal; font-weight: 700; color: var(--c, var(--text)); flex: none; }
+.ddo-p-seg.gray i { color: var(--muted); }
+.ddo-p-seg.gray b { color: var(--muted); font-weight: 500; }
+.ddo-p-rl { display: flex; flex-direction: column; justify-content: center; gap: 2px; font: 600 12.5px/1.1 var(--mono); color: var(--text); white-space: nowrap; }
+.ddo-p-rl b { font: 700 13px/1 var(--mono); }
+.ddo-p-rl small { font: 500 11.5px/1 var(--mono); color: var(--muted); }
+.ddo-p-tick { font: 500 11.5px/1 var(--mono); color: var(--muted); text-align: center; }
+.ddo-p-cap { font: 600 11px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .07em; white-space: nowrap; }
+.ddo-p-badge { box-sizing: border-box; padding: 3px 0; border-radius: 6px; text-align: center; white-space: nowrap;
+  font: 700 11.5px/1 var(--mono); color: var(--badge-ink); background: var(--c, var(--accent)); }
+.ddo-p-wall { border-left: 2px dashed var(--accent); box-sizing: border-box; z-index: 3; }
+.ddo-p-wall span { position: absolute; top: -18px; left: -40px; width: 80px; text-align: center;
+  font: 600 12px/1 var(--mono); color: var(--accent); white-space: nowrap; }
+.ddo-p-cells { display: grid; grid-template-columns: 1fr 1fr 1.25fr 1.25fr; gap: 8px; }
+.ddo-p-cells div { display: flex; flex-direction: column; gap: 4px; padding: 4px 8px; border-radius: 8px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, transparent); }
+.ddo-p-cells i { font: 500 11.5px/1.1 var(--mono); font-style: normal; color: var(--muted); white-space: nowrap; }
+.ddo-p-cells b { font: 700 14px/1.1 var(--mono); color: var(--text); white-space: nowrap; padding: 1px 3px; border-radius: 4px; align-self: flex-start; }
+.card.green .ddo-p-cells div:last-child b { color: var(--green); }
+
+/* ---------- SLO ---------- */
+.ddo-p-rule { display: grid; grid-template-columns: 26px 46px 1fr 46px; gap: 6px; align-items: center;
+  font: 12px/1.2 var(--mono); padding: 3px 6px; margin-top: 3px; border-radius: 6px; white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent);
+  transition: background-color var(--t), box-shadow var(--t); }
+.ddo-p-rule i { font-style: normal; font-weight: 700; color: var(--text); }
+.ddo-p-rule b { color: var(--c, var(--amber)); }
+.ddo-p-rule.gray b { color: var(--amber); }
+.ddo-p-rule span { color: var(--muted); }
+.ddo-p-rule em { font-style: normal; font-weight: 700; text-align: right; color: var(--c, var(--text)); }
+.ddo-p-two { display: grid; grid-template-columns: 1fr 150px; gap: 10px; align-items: stretch; }
+.ddo-p-two > div:first-child .ddo-p-kv:first-child { margin-top: 0; }
+.ddo-p-verdict { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; border-radius: 10px;
+  text-align: center; padding: 6px; color: var(--badge-ink); background: var(--c, var(--red)); }
+.ddo-p-verdict b { font: 700 13.5px/1.1 var(--sans); white-space: nowrap; }
+.ddo-p-verdict span { font: 500 12px/1.2 var(--sans); }
+
+/* ---------- Kubernetes migration ---------- */
+.ddo-p-svc { display: flex; align-items: center; font: 700 12.5px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.ddo-p-vm { box-sizing: border-box; border-radius: 5px;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--blue)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--blue)) 22%, var(--card)); }
+.ddo-p-vm::after { content: ""; position: absolute; left: 6px; right: 6px; top: 7px; height: 2px; border-radius: 1px; background: var(--c, var(--blue)); opacity: .6; box-shadow: 0 5px 0 var(--c, var(--blue)); }
+.ddo-p-vm.ddo-p-gone { opacity: .25; border-style: dashed; }
+.ddo-p-cpu { display: flex; align-items: center; font: 500 12px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.ddo-p-ord { display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 999px;
+  font: 700 11.5px/1 var(--mono); white-space: nowrap; color: var(--c, var(--muted));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card)); }
+.ddo-p-note { font: 500 12px/1.35 var(--mono); color: var(--muted); white-space: nowrap; padding: 2px 4px; border-radius: 6px; }
+.ddo-p-note.glow { --c: var(--amber); color: var(--text); }
+.ddo-p-eq { color: var(--text); background: var(--surface-2); padding: 5px 8px; }
+.ddo-p-eq b { color: var(--accent); }
+.ddo-p-node { box-sizing: border-box; padding: 8px 10px; }
+.ddo-p-node .hd { color: var(--text); margin-bottom: 0; font-size: 13px; }
+.ddo-p-node small { font: 500 11.5px var(--mono); color: var(--muted); }
+.ddo-p-pod { display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 8px; z-index: 3;
+  font: 700 12.5px/1 var(--mono); color: var(--text); white-space: nowrap;
+  border: 2px solid var(--c, var(--blue)); background: color-mix(in srgb, var(--c, var(--blue)) 18%, var(--card)); }
+.ddo-p-split { height: 14px; border-radius: 7px; overflow: hidden; background: color-mix(in srgb, var(--gray) 35%, var(--surface-2)); }
+.ddo-p-split i { display: block; height: 100%; width: 0; background: var(--c, var(--blue)); transition: width calc(.6s / var(--spd)) ease, background-color var(--t); }
+.ddo-p-legend { display: flex; justify-content: space-between; margin: 4px 0 2px; font: 600 12px/1.2 var(--mono); color: var(--muted); }
+.ddo-p-legend b { color: var(--c, var(--blue)); }
+.ddo-p-svg g { transition: opacity var(--t); }
+.ddo-p-inc { fill: var(--red); stroke: var(--card); stroke-width: 2; }
+.ddo-p-t.ddo-p-incn { fill: var(--badge-ink); font: 700 10.5px var(--mono); }
+.ddo-p-seg.ddo-p-nb { justify-content: center; padding: 0 2px; }
+.ddo-p-seg.ddo-p-nb b { display: none; }

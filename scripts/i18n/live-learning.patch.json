@@ -8,5 +8,11 @@
    "/\\d+ live demos/",
    "/\\d+ のライブデモ/"
   ]
+ ],
+ "sql/intermediate.js": [
+  [
+   "join(' and ')",
+   "join(' と ')"
+  ]
  ]
 }

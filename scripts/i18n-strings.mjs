@@ -44,6 +44,12 @@ function keyName(node) {
   return null;
 }
 
+function isNotesObject(obj) {
+  return !!obj && obj.type === 'ObjectExpression' && obj.properties.some(p =>
+    p.type === 'Property' && p.value.type === 'Literal' && typeof p.value.value === 'string' &&
+    ((keyName(p.key) === 'lang' && p.value.value === 'notes') || (keyName(p.key) === 'file' && /\.md$/.test(p.value.value))));
+}
+
 // Collect [start, end, value, raw-quote] for every prose string literal in the file.
 export function scan(src, force) {
   const ast = acorn.parse(src, { ecmaVersion: 'latest', sourceType: 'script', allowHashBang: true });
@@ -59,6 +65,8 @@ export function scan(src, force) {
       const child = ancestors[i + 1];
       if (a.type === 'Property') {
         if (a.key === child && !a.computed) return;           // object key
+        // A notes panel written inline (`code: [...]` in an object with lang: 'notes') is prose, not code.
+        if (keyName(a.key) === 'code' && isNotesObject(ancestors[i - 1])) continue;
         if (SKIP_KEYS.has(keyName(a.key))) return;
       }
       if (a.type === 'ImportDeclaration' || a.type === 'ExportAllDeclaration') return;

@@ -1,0 +1,35 @@
+/* OOP track — styles for the Intermediate lessons (intermediate.js). Every class is prefixed dop-m-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it, with a fallback. */
+
+/* exceptions: console lines */
+.stage .dop-m-ln {
+  font: 500 13px/1.2 var(--mono); color: var(--text);
+  padding: 6px 8px; margin-top: 5px; border-radius: 7px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent);
+}
+.stage .dop-m-ln::before { content: '> '; color: var(--muted); }
+.stage .dop-m-lnr { color: var(--red); }
+.stage .dop-m-lng { color: var(--green); }
+
+/* exceptions: a statement that never ran */
+.stage .dop-m-strike {
+  opacity: .5; text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 2px;
+}
+
+/* a small wrapped note */
+.stage .dop-m-note {
+  box-sizing: border-box; padding: 7px 11px; border-radius: 9px;
+  font: 500 12.5px/1.4 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--amber) 60%, transparent);
+  background: color-mix(in srgb, var(--amber) 8%, var(--card));
+}
+
+/* liskov: readout + the shape drawn to scale */
+.stage .dop-m-read { font: 500 13px/1.4 var(--mono); color: var(--muted); white-space: nowrap; }
+.stage .dop-m-read b { color: var(--text); font-weight: 700; padding: 0 2px; border-radius: 4px; }
+.stage .dop-m-shape {
+  position: absolute; left: 16px; top: 66px; width: 0; height: 0; box-sizing: border-box;
+  border: 2px solid var(--c, var(--blue)); border-radius: 4px;
+  background: color-mix(in srgb, var(--c, var(--blue)) 22%, transparent);
+  transition: width var(--t), height var(--t), background-color var(--t), border-color var(--t);
+}

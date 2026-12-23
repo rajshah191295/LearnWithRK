@@ -1,0 +1,120 @@
+/* Cloud track — intermediate lessons (intermediate.js). Every class and id is prefixed dcl-m-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+/* generic box: bold title + status line (same look as the core lessons) */
+.dcl-m-box {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  box-sizing: border-box; border-radius: 12px; padding: 4px 6px; text-align: center; z-index: 2;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .45);
+  transition: background-color var(--t), border-color var(--t);
+}
+.dcl-m-box b { font: 700 13px/1.1 var(--sans); color: var(--text); white-space: nowrap; }
+.dcl-m-box small { font: 600 12px/1.15 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; }
+.dcl-m-box.gray small { color: var(--muted); }
+
+.dcl-m-kv {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  font: 12px/1.2 var(--mono); padding: 5px 8px; margin-top: 4px; border-radius: 6px; white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent);
+  transition: opacity var(--t);
+}
+.dcl-m-kv i { font-style: normal; color: var(--muted); }
+.dcl-m-kv b { color: var(--text); font-weight: 700; }
+.dcl-m-dimr { opacity: .35; }
+.dcl-m-txt { font: 500 12px/1.35 var(--mono); color: var(--muted); margin-top: 6px; }
+.dcl-m-pill {
+  box-sizing: border-box; padding: 7px 10px; border-radius: 999px; text-align: center; white-space: nowrap;
+  font: 600 12.5px/1.1 var(--mono); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+  transition: background-color var(--t), border-color var(--t);
+}
+.dcl-m-pill b { color: var(--text); }
+.wire.dcl-m-w { stroke-width: 2.4; }
+.wire.dcl-m-wnew { stroke: var(--blue); }
+.packet.dcl-m-dot { padding: 0; width: 10px; height: 10px; background: var(--c, var(--accent)); }
+
+/* policy / lever rows */
+.dcl-m-pr {
+  display: flex; justify-content: space-between; gap: 8px; font: 12px/1.2 var(--mono); padding: 6px 8px; margin-top: 4px;
+  border-radius: 6px; background: var(--surface-2); white-space: nowrap; border: 1.5px solid transparent;
+  transition: opacity var(--t), background-color var(--t), border-color var(--t);
+}
+.dcl-m-pr span { color: var(--muted); }
+.dcl-m-pr b { color: var(--text); }
+.dcl-m-pr.dcl-m-on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--surface-2)); }
+.dcl-m-pr.dcl-m-on span { color: var(--text); }
+
+/* ---------- autoscaling chart ---------- */
+.dcl-m-col { box-sizing: border-box; border-radius: 6px 6px 0 0; background: color-mix(in srgb, var(--surface-2) 70%, transparent); }
+.dcl-m-col i {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 0; border-radius: 5px 5px 0 0;
+  background: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card));
+  border: 2px solid var(--c, var(--gray)); border-bottom: 0; box-sizing: border-box;
+  transition: height calc(.8s / var(--spd)) ease, background-color var(--t);
+}
+.dcl-m-thr { height: 0; border-top: 2px dashed var(--c, var(--gray)); z-index: 3; }
+.dcl-m-thl { font: 700 12px/1.3 var(--mono); color: var(--c, var(--muted)); }
+.dcl-m-v { font: 700 12px/1.2 var(--mono); color: var(--c, var(--text)); text-align: center; }
+.dcl-m-tk { font: 500 11.5px/1.2 var(--mono); color: var(--muted); text-align: center; }
+.dcl-m-chip {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; box-sizing: border-box;
+  border-radius: 9px; border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+  transition: background-color var(--t), border-color var(--t);
+}
+.dcl-m-chip b { font: 700 12.5px/1 var(--mono); color: var(--text); }
+.dcl-m-chip small { font: 600 11px/1 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; }
+.dcl-m-chip.dcl-m-ghost { border-style: dashed; }
+
+/* ---------- managed databases ---------- */
+.dcl-m-ep {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 8px; white-space: nowrap;
+  font: 500 12px/1 var(--mono); color: var(--text); z-index: 2;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.dcl-m-ep b { color: var(--c, var(--text)); margin-right: 4px; }
+.region.dcl-m-down { border-color: var(--red); background: color-mix(in srgb, var(--red) 8%, transparent); }
+.dcl-m-tl { border-radius: 3px; background: var(--line-strong); }
+.dcl-m-logs {
+  border-radius: 4px; border: 1.5px solid var(--amber);
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--amber) 45%, var(--card)) 0 5px, var(--card) 5px 8px);
+}
+.dcl-m-mk { border-radius: 2px; background: var(--c, var(--gray)); z-index: 3; }
+.chip.dcl-m-c { justify-content: center; box-sizing: border-box; font-size: 12px; font-weight: 600; }
+
+/* ---------- queues ---------- */
+.dcl-m-tile {
+  box-sizing: border-box; border-radius: 5px; z-index: 2;
+  border: 2px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 22%, var(--card));
+  transition: background-color var(--t), border-color var(--t);
+}
+.dcl-m-kpis { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.dcl-m-kpi { padding: 6px 4px; border-radius: 7px; text-align: center; background: color-mix(in srgb, var(--c, var(--gray)) 13%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 40%, transparent); }
+.dcl-m-kpi i { display: block; font: 12px/1.2 var(--mono); font-style: normal; color: var(--muted); white-space: nowrap; }
+.dcl-m-kpi b { display: block; font: 800 18px/1.3 var(--mono); color: var(--c, var(--text)); }
+
+/* ---------- cost ---------- */
+.dcl-m-row {
+  display: grid; grid-template-columns: 76px 1fr 64px; align-items: center; gap: 10px; box-sizing: border-box; padding: 0 12px;
+  border-radius: 9px; border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+  transition: background-color var(--t), border-color var(--t);
+}
+.dcl-m-rn { font: 700 13px/1 var(--mono); color: var(--text); }
+.dcl-m-rv { font: 700 13px/1 var(--mono); color: var(--c, var(--text)); text-align: right; }
+.dcl-m-row.gray .dcl-m-rv { color: var(--text); }
+.dcl-m-trk { position: relative; display: block; height: 14px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.dcl-m-trk i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; }
+.dcl-m-trk .dcl-m-gh { box-sizing: border-box; border: 1.5px dashed var(--line-strong); }
+.dcl-m-trk .dcl-m-now { background: var(--c, var(--gray)); transition: width calc(.9s / var(--spd)) ease, background-color var(--t); }
+.dcl-m-row.gray .dcl-m-now { background: color-mix(in srgb, var(--blue) 65%, var(--card)); }
+.dcl-m-note {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 8px; white-space: nowrap;
+  font: 600 12.5px/1.3 var(--mono); color: var(--text);
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}

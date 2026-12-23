@@ -474,7 +474,7 @@
       }, wait: 2600 },
       { line: [13, 14], say: 'Each feature adds its SHAP value: beds = 3 pulls <b>−6</b> (blue), a garage pushes <b>+12</b> (red) → 306.', run: function (a) {
         [4, 3].forEach(function (k, n) {
-          a.later(n * 700, function () { a.rm('wl' + k + ' wv' + k, 'xds-hide'); a.add('wb' + k, 'on'); a.rm('cn' + k, 'xds-off'); });
+          a.later(n * 700, function () { a.rm('wl' + k + ' wv' + k, 'xds-hide'); a.add('wb' + k, 'on'); if (k) a.rm('cn' + k, 'xds-off'); });
         });
       }, wait: 2800 },
       { line: [13, 14], say: 'An old house (age = 45) drags the price down by <b>28</b>: running total 278.', run: function (a) {
@@ -482,7 +482,7 @@
       }, wait: 2400 },
       { line: [13, 14, 16], say: 'Near the centre (<b>+41</b>) and 2100 sqft (<b>+62</b>) push it up to exactly <b>' + PRED + '</b> = f(x).', run: function (a) {
         [1, 0].forEach(function (k, n) {
-          a.later(n * 700, function () { a.rm('wl' + k + ' wv' + k, 'xds-hide'); a.add('wb' + k, 'on'); a.rm('cn' + k, 'xds-off'); });
+          a.later(n * 700, function () { a.rm('wl' + k + ' wv' + k, 'xds-hide'); a.add('wb' + k, 'on'); if (k) a.rm('cn' + k, 'xds-off'); });
         });
         a.later(1500, function () { a.rm('fl', 'xds-off'); a.rm('flt', 'xds-hide'); });
       }, wait: 3000 },

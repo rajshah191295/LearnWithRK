@@ -1,0 +1,120 @@
+/* Computer Vision track — real-world lessons (realworld.js). Every class is prefixed dcv-p-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback.
+ * Literal colours are used only for image content (drawn photos). */
+
+.dcv-p-center { text-align: center; }
+.dcv-p-photo { border-radius: 8px; overflow: hidden; box-shadow: 0 10px 24px -14px rgba(15, 20, 40, .55); }
+.dcv-p-photo svg { display: block; }
+.dcv-p-note { margin: 7px 0 0; font: 12.5px/1.4 var(--sans); color: var(--muted); white-space: normal; }
+.dcv-p-rl small { font-size: 11.5px; color: var(--muted); }
+.dcv-p-arrow { color: var(--muted); font: 700 18px/1 var(--sans); }
+.field.green { background: color-mix(in srgb, var(--green) 13%, transparent); }
+.field.green b { color: var(--green); }
+.field.red { background: color-mix(in srgb, var(--red) 11%, transparent); }
+.field.red b { color: var(--red); }
+.field.amber { background: color-mix(in srgb, var(--amber) 13%, transparent); }
+.field.amber b { color: var(--amber); }
+
+/* ---------- 1. defect inspection: score histograms ---------- */
+.dcv-p-bar {
+  border-radius: 4px 4px 0 0; box-sizing: border-box;
+  border: 1.5px solid var(--c, var(--gray));
+  background: color-mix(in srgb, var(--c, var(--gray)) 45%, var(--card));
+}
+.dcv-p-bn { text-align: center; font: 600 11.5px/1 var(--mono); color: var(--text); }
+.dcv-p-axis { border-top: 1.5px solid var(--line-strong); }
+.dcv-p-tick { text-align: center; font: 600 11px/1 var(--mono); color: var(--muted); }
+.dcv-p-thr { border-left: 2.5px dashed var(--accent); z-index: 3; }
+.dcv-p-thr span {
+  position: absolute; left: 5px; top: 0; padding: 3px 7px; border-radius: 5px; white-space: nowrap;
+  font: 700 12px/1 var(--mono); color: var(--accent-ink); background: var(--accent);
+}
+.dcv-p-trow, .dcv-p-srow, .dcv-p-arow {
+  display: grid; align-items: center; gap: 4px; margin-top: 4px; padding: 5px 8px; border-radius: 7px;
+  font: 600 12.5px/1.1 var(--mono); color: var(--text); white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent);
+  transition: background-color var(--t), opacity var(--t), box-shadow var(--t);
+}
+.dcv-p-trow { grid-template-columns: 30px 1fr 1fr 1fr 64px; }
+.dcv-p-trow > *, .dcv-p-srow > *, .dcv-p-arow > * { text-align: right; }
+.dcv-p-trow > :first-child, .dcv-p-srow > :first-child, .dcv-p-arow > :first-child { text-align: left; }
+.dcv-p-trow b { color: var(--c, var(--text)); }
+.dcv-p-thead { background: transparent; font: 600 11px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+.dcv-p-thead b { color: var(--muted); font-weight: 600; }
+.dcv-p-trow.dcv-p-cut { opacity: .55; }
+.dcv-p-trow.dcv-p-cut span:nth-child(4) { color: var(--red); text-decoration: line-through; }
+.dcv-p-trow.green, .dcv-p-trow.amber { background: color-mix(in srgb, var(--c) 20%, transparent); }
+
+/* ---------- 2. shelf counting ---------- */
+.dcv-p-box {
+  box-sizing: border-box; border: 2.5px solid var(--c, var(--blue)); border-radius: 4px; pointer-events: none;
+  background: color-mix(in srgb, var(--c, var(--blue)) 7%, transparent);
+}
+.dcv-p-box.dcv-p-dup { border-style: dashed; }
+.stage .dcv-p-box.dcv-p-gone { opacity: .1; }
+.dcv-p-pill {
+  display: flex; justify-content: center; align-items: center; gap: 10px; padding: 7px 12px; border-radius: 999px;
+  font: 600 13px/1 var(--mono); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+}
+.dcv-p-pill span { color: var(--c, var(--muted)); }
+.dcv-p-srow { grid-template-columns: 1fr 36px 44px 44px 44px; }
+.dcv-p-srow span.green { color: var(--green); }
+.dcv-p-srow span.red { color: var(--red); }
+.dcv-p-srow span.amber { color: var(--amber); }
+.dcv-p-srow.dcv-p-tfoot { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+#dcv-p-sc-nms .field i { white-space: nowrap; }
+
+/* ---------- 3. privacy blur ---------- */
+.dcv-p-ring { box-sizing: border-box; border: 3px dashed var(--red); border-radius: 50%; }
+.dcv-p-ring span {
+  position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: 3px; padding: 2px 5px; border-radius: 4px;
+  font: 700 11.5px/1 var(--mono); color: var(--badge-ink); background: var(--red); white-space: nowrap;
+}
+.stage .dcv-p-box.dcv-p-mosaic {
+  border-style: solid;
+  background-color: #8d8d8d;
+  background-image:
+    linear-gradient(45deg, #6f6f6f 25%, transparent 25%, transparent 75%, #6f6f6f 75%),
+    linear-gradient(45deg, #6f6f6f 25%, transparent 25%, transparent 75%, #6f6f6f 75%);
+  background-size: 12px 12px; background-position: 0 0, 6px 6px;
+}
+.dcv-p-arow { grid-template-columns: 52px 1fr 1fr 1fr; }
+.dcv-p-arow b { color: var(--c, var(--text)); }
+.dcv-p-arow.green, .dcv-p-arow.red { background: color-mix(in srgb, var(--c) 14%, transparent); }
+.dcv-p-pxrow { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 4px; }
+.dcv-p-pxg { display: grid; width: 104px; height: 104px; border-radius: 4px; overflow: hidden; border: 1.5px solid var(--line-strong); }
+.dcv-p-px8 { grid-template-columns: repeat(8, 1fr); }
+.dcv-p-px2 { grid-template-columns: repeat(2, 1fr); }
+.dcv-p-pxg i { display: flex; align-items: center; justify-content: center; font-style: normal; }
+.dcv-p-px2 b { font: 700 13px/1 var(--mono); color: #111; background: rgba(255, 255, 255, .75); padding: 2px 4px; border-radius: 4px; }
+.dcv-p-flow { display: flex; flex-wrap: wrap; gap: 4px; }
+.dcv-p-flow .chip { font-size: 12px; padding: 5px 8px; }
+
+/* ---------- 4. edge deployment ---------- */
+.dcv-p-vn { font: 700 13px/1.2 var(--mono); color: var(--text); white-space: nowrap; text-align: right; }
+.dcv-p-vm { font: 12px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.dcv-p-lat { display: flex; align-items: center; gap: 0; white-space: nowrap; }
+.dcv-p-seg { display: block; height: 22px; box-sizing: border-box; }
+.dcv-p-seg:first-child { border-radius: 5px 0 0 5px; }
+.dcv-p-seg:nth-child(3) { border-radius: 0 5px 5px 0; }
+.dcv-p-pre { background: color-mix(in srgb, var(--blue) 55%, var(--card)); }
+.dcv-p-inf { background: color-mix(in srgb, var(--purple) 70%, var(--card)); }
+.dcv-p-post { background: color-mix(in srgb, var(--amber) 60%, var(--card)); }
+.dcv-p-tot {
+  display: inline-block; padding: 3px 6px; border-radius: 5px; font: 700 12px/1 var(--mono);
+  color: var(--c, var(--text)); background: color-mix(in srgb, var(--c, var(--gray)) 15%, transparent);
+}
+.dcv-p-lat.glow, .dcv-p-tc.glow { border-radius: 6px; }
+.dcv-p-tc { width: fit-content !important; }
+.dcv-p-budget { border-left: 2.5px dashed var(--red); z-index: 3; }
+.dcv-p-budget span {
+  position: absolute; left: -46px; top: -2px; padding: 3px 7px; border-radius: 5px; white-space: nowrap;
+  font: 700 11.5px/1 var(--mono); color: var(--badge-ink); background: var(--red);
+}
+.dcv-p-legend { display: flex; gap: 16px; font: 12px/1 var(--mono); color: var(--muted); }
+.dcv-p-legend span { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.dcv-p-legend i { display: inline-block; width: 14px; height: 10px; border-radius: 2px; }
+#dcv-p-ed-pick .field b { white-space: nowrap; font-size: 12px; }
+#dcv-p-ed-pick .field { gap: 4px; padding: 6px 6px; }

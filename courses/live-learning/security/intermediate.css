@@ -1,0 +1,83 @@
+/* Cybersecurity track — intermediate lessons (intermediate.js). Every class/id is prefixed dsc-m-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+.dsc-m-ghost { opacity: 0 !important; }
+.dsc-m-note {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 9px;
+  font: 500 13px/1.4 var(--sans); color: var(--text);
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.dsc-m-note b { color: var(--c, var(--text)); }
+.dsc-m-big { display: block; font: 800 24px/1.15 var(--mono); color: var(--c, var(--text)); }
+.dsc-m-hit { box-shadow: 0 0 0 2px var(--amber); }
+.dsc-m-ok { color: var(--green); font-weight: 800; }
+.dsc-m-no { color: var(--red); font-weight: 800; }
+
+/* ---------- secrets ---------- */
+.dsc-m-code { font: 600 13px/1.5 var(--mono); color: var(--text); white-space: nowrap; }
+.dsc-m-code .dsc-m-hl { color: var(--red); background: color-mix(in srgb, var(--red) 16%, transparent); border-radius: 3px; padding: 0 2px; }
+.dsc-m-code .dsc-m-dim { color: var(--muted); }
+.dsc-m-cm {
+  display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 8px;
+  font: 12.5px/1 var(--mono); color: var(--text); padding: 6px 8px; margin-top: 5px; border-radius: 7px; white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent);
+  transition: opacity var(--t), background-color var(--t), box-shadow var(--t);
+}
+.dsc-m-cm code { font: 700 12.5px/1 var(--mono); color: var(--purple); }
+.dsc-m-cm.dsc-m-bad { background: color-mix(in srgb, var(--red) 14%, transparent); box-shadow: inset 0 0 0 1.5px var(--red); }
+.dsc-m-tagk { font: 700 11.5px/1 var(--mono); padding: 4px 7px; border-radius: 999px; color: var(--badge-ink); background: var(--red); }
+.dsc-m-tagk.dsc-m-tago { background: var(--green); }
+.dsc-m-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+.dsc-m-chips .chip { font-size: 12px; padding: 5px 9px; color: var(--text); }
+.dsc-m-logs { display: flex; flex-direction: column; gap: 6px; }
+.dsc-m-er { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 7px; font: 12.5px/1.2 var(--mono); color: var(--text); white-space: nowrap; }
+.dsc-m-er b { color: var(--c, var(--text)); }
+.dsc-m-trk { position: relative; display: block; height: 10px; margin-top: 4px; border-radius: 5px; background: var(--surface-2); }
+.dsc-m-trk i { display: block; height: 100%; width: 0; border-radius: 5px; background: var(--c, var(--accent)); transition: width calc(1s / var(--spd)) ease; }
+.dsc-m-trk em { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--text); opacity: .55; }
+
+/* ---------- MFA ---------- */
+.dsc-m-pl { font: 13px/1.5 var(--mono); color: var(--text); white-space: nowrap; padding: 2px 0; transition: opacity var(--t); }
+.dsc-m-pl b { color: var(--c, var(--blue)); }
+.dsc-m-pl b.dsc-m-code6 { font-size: 17px; color: var(--green); letter-spacing: .04em; }
+.dsc-m-by { display: flex; gap: 2px; margin: 4px 0 6px; transition: opacity var(--t); }
+.dsc-m-by i {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 1px; font: 600 12.5px/1.1 var(--mono); font-style: normal;
+  padding: 3px 0; border-radius: 5px; color: var(--text); background: var(--surface-2); border: 1.5px solid transparent;
+  transition: background-color var(--t), border-color var(--t), color var(--t);
+}
+.dsc-m-by i small { font: 500 9.5px/1 var(--mono); color: var(--muted); }
+.dsc-m-by i.dsc-m-lo { border-color: var(--amber); background: color-mix(in srgb, var(--amber) 18%, var(--card)); }
+.dsc-m-by i.dsc-m-hot { border-color: var(--purple); background: color-mix(in srgb, var(--purple) 22%, var(--card)); color: var(--purple); }
+.dsc-m-ws { display: flex; gap: 10px; margin: 2px 0 8px; }
+.dsc-m-w {
+  flex: 1; text-align: center; padding: 7px 6px; border-radius: 9px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  transition: border-color var(--t), background-color var(--t);
+}
+.dsc-m-w small { display: block; font: 500 12px/1.3 var(--mono); color: var(--muted); white-space: nowrap; }
+.dsc-m-w b { display: block; font: 800 20px/1.25 var(--mono); color: var(--c, var(--text)); letter-spacing: .04em; }
+.dsc-m-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.dsc-m-two .sc-res b { display: block; font-size: 13.5px; margin-bottom: 2px; }
+
+/* ---------- input validation ---------- */
+.dsc-m-tr {
+  display: grid; grid-template-columns: 1fr 90px; align-items: center; gap: 8px;
+  font: 12.5px/1 var(--mono); color: var(--text); padding: 6px 8px; margin-top: 4px; border-radius: 7px; white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, transparent);
+}
+.dsc-m-tr.dsc-m-tr3 { grid-template-columns: 1fr 100px 100px; }
+.dsc-m-tr.dsc-m-th { background: transparent; color: var(--muted); font-size: 11.5px; font-weight: 600; padding-top: 0; padding-bottom: 0; }
+.dsc-m-tr > :not(:first-child) { text-align: center; }
+.dsc-m-tr code { font: inherit; }
+.dsc-m-tr i { color: var(--muted); }
+.dsc-m-chain { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 6px; }
+.dsc-m-chain code {
+  font: 600 13px/1 var(--mono); padding: 6px 8px; border-radius: 7px; color: var(--text);
+  background: var(--surface-2); border: 1.5px solid var(--line-strong); white-space: nowrap;
+}
+.dsc-m-chain code.dsc-m-okc { border-color: var(--green); color: var(--green); }
+.dsc-m-chain span { font: 600 11.5px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.dsc-m-sp { display: inline-block; width: 8px; height: 10px; margin-left: 2px; vertical-align: -1px; border: 1.5px dashed var(--amber); border-top: 0; }

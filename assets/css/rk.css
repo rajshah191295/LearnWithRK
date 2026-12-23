@@ -28,9 +28,10 @@
 /* Home / About · Sage Ivory */
 :root {
   --rk-bg: #fbf8f0; --rk-surface: #fffdf7; --rk-surface-2: #ebeadb;
-  --rk-text: #2b3127; --rk-muted: #6a6f60; --rk-line: #e7e3d3; --rk-line-strong: #cfcab4;
-  --rk-accent: #6f8f62; --rk-accent-strong: #56744b; --rk-accent-soft: #e8eedf; --rk-on-accent: #ffffff;
-  --rk-ok: #56744b;
+  /* accent / muted are dark enough for 4.5:1 text (white on accent, muted on surface-2) */
+  --rk-text: #2b3127; --rk-muted: #62675a; --rk-line: #e7e3d3; --rk-line-strong: #cfcab4;
+  --rk-accent: #5e7b52; --rk-accent-strong: #4d6a43; --rk-accent-soft: #e8eedf; --rk-on-accent: #ffffff;
+  --rk-ok: #4d6a43;
   --rk-bar: #fbf8f0; --rk-bar-text: #2b3127; --rk-bar-on: var(--rk-accent-strong); --rk-bar-line: var(--rk-line);
   --rk-logo-bg: var(--rk-accent); --rk-logo-ink: #ffffff;
   --rk-shadow: 0 1px 3px rgba(60, 60, 30, .06), 0 8px 24px rgba(60, 60, 30, .05);
@@ -197,6 +198,19 @@ body { font-family: var(--rk-font); background: var(--rk-bg); color: var(--rk-te
 .rk-menu { display: none; }
 .rk-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+/* skip link (added by rk.js when the page has no own one): hidden until focused */
+.rk-skip {
+  position: absolute; left: 12px; top: -80px; z-index: 2000; padding: 10px 16px; border-radius: 10px;
+  background: var(--rk-accent-strong); color: var(--rk-on-accent); font: 600 14px/1.3 var(--rk-font); text-decoration: none;
+}
+.rk-skip:focus { top: 10px; outline: 2px solid var(--rk-text); outline-offset: 2px; }
+main[tabindex="-1"]:focus { outline: none; }
+
+/* one visible keyboard focus ring everywhere (zero specificity, so a page's own ring still wins) */
+:where(a[href], button, summary, select, input, textarea, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--rk-accent-strong); outline-offset: 2px;
+}
+
 /* ================= footer ================= */
 .rk-foot {
   display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: space-between; align-items: center;
@@ -220,7 +234,71 @@ body { font-family: var(--rk-font); background: var(--rk-bg); color: var(--rk-te
 .rk-btn-p:hover { background: var(--rk-accent-strong); }
 .rk-btn-g { background: transparent; color: var(--rk-accent-strong); border-color: var(--rk-line-strong); }
 .rk-btn-g:hover { border-color: var(--rk-accent); }
-.rk-tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 99px; background: var(--rk-accent-soft); color: var(--rk-accent-strong); }
+.rk-tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 99px; background: var(--rk-accent-soft); color: var(--rk-accent-strong); }
+
+/* ================= site search (added to the title bar by rk.js) ================= */
+.rk-search { position: relative; display: flex; align-items: center; }
+.rk-s-open { display: none; }
+.rk-s-box { position: relative; display: flex; align-items: center; }
+.rk-s-ic { position: absolute; left: 10px; width: 16px; height: 16px; fill: currentColor; opacity: .6; pointer-events: none; }
+.rk-search input {
+  width: 210px; height: 36px; padding: 0 30px 0 32px; border-radius: 9px;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent); background: transparent;
+  color: inherit; font: 500 13.5px var(--rk-font); transition: width .15s, border-color .15s;
+}
+.rk-search input::placeholder { color: inherit; opacity: .75; }
+.rk-search input:hover { border-color: currentColor; }
+.rk-search input:focus { width: 280px; outline: 2px solid var(--rk-bar-on); outline-offset: 1px; border-color: transparent; }
+.rk-search input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.rk-s-kbd {
+  position: absolute; right: 8px; min-width: 18px; padding: 0 4px; border-radius: 4px; text-align: center;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent); font: 600 11px/16px var(--rk-mono); opacity: .6; pointer-events: none;
+}
+.rk-search input:focus ~ .rk-s-kbd, .rk-search input:not(:placeholder-shown) ~ .rk-s-kbd { display: none; }
+.rk-s-pop {
+  position: absolute; top: calc(100% + 8px); right: 0; width: min(440px, calc(100vw - 24px)); z-index: 1001;
+  background: var(--rk-surface); color: var(--rk-text); border: 1px solid var(--rk-line-strong); border-radius: var(--rk-radius);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .18); overflow: hidden; text-align: left;
+}
+.rk-s-pop[hidden] { display: none; }
+.rk-s-pop ul { list-style: none; margin: 0; padding: 6px; max-height: min(60vh, 460px); overflow-y: auto; }
+.rk-s-pop li[role="option"] { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+.rk-s-pop li[role="option"]:hover, .rk-s-pop li[aria-selected="true"] { background: var(--rk-accent-soft); }
+.rk-s-pop li[aria-selected="true"] { outline: 2px solid var(--rk-accent); outline-offset: -2px; }
+.rk-s-t { min-width: 0; }
+.rk-s-t b { display: block; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+.rk-s-t small { display: block; font-size: 12px; color: var(--rk-muted); overflow-wrap: anywhere; }
+.rk-s-k {
+  flex: none; margin-top: 2px; min-width: 64px; padding: 1px 6px; border-radius: 99px; text-align: center;
+  font-size: 10.5px; font-weight: 700; background: var(--rk-surface-2); color: var(--rk-muted);
+}
+.rk-s-lesson { background: color-mix(in srgb, var(--rk-c-live) 14%, transparent); color: var(--rk-text); }
+.rk-s-track { background: var(--rk-accent-soft); color: var(--rk-accent-strong); }
+.rk-s-msg { padding: 12px; color: var(--rk-muted); font-size: 13.5px; }
+.rk-s-all { display: block; padding: 10px 16px; border-top: 1px solid var(--rk-line); font-size: 13px; font-weight: 600; color: var(--rk-accent-strong) !important; }
+.rk-s-all[hidden] { display: none; }
+.rk-s-all:hover { background: var(--rk-surface-2); }
+@media (max-width: 1280px) {
+  .rk-s-open { display: grid; }
+  .rk-s-box { display: none; }
+  .rk-bar.rk-s-on .rk-s-box {
+    display: flex; position: absolute; top: calc(100% + 1px); right: 0; width: min(440px, calc(100vw - 2 * var(--rk-pad)));
+    padding: 10px; background: var(--rk-bar); border: 1px solid var(--rk-bar-line); border-radius: 0 0 var(--rk-radius) var(--rk-radius);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, .12);
+  }
+  .rk-bar.rk-s-on .rk-s-ic { left: 20px; }
+  .rk-bar.rk-s-on .rk-search input, .rk-bar.rk-s-on .rk-search input:focus { width: 100%; font-size: 16px; height: 42px; }
+  .rk-bar.rk-s-on .rk-s-pop { top: calc(100% + 4px); left: 0; right: 0; width: auto; }
+}
+@media (max-width: 560px) {
+  .rk-search { position: static; }
+  .rk-bar.rk-s-on .rk-s-box { left: 0; right: 0; width: auto; border-radius: 0; border-width: 0 0 1px; }
+}
+
+/* footer links to the site-wide pages */
+.rk-foot-links { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.rk-foot-links a { text-decoration: none; font-weight: 600; }
+.rk-foot-links a:hover { text-decoration: underline; }
 
 /* ================= tablets and phones ================= */
 @media (max-width: 1020px) {
@@ -241,5 +319,21 @@ body { font-family: var(--rk-font); background: var(--rk-bg); color: var(--rk-te
   .rk-titles b { font-size: 15px; }
   .rk-logo { width: 34px; height: 34px; font-size: 13px; }
   .rk-lang select { padding: 0 24px 0 8px; background-position: right 7px center; }
+  /* phones: 40 px tap targets in the bar and the footer */
+  .rk-tools { gap: 6px; }
+  .rk-btn, .rk-lang select { height: 40px; }
+  .rk-btn { width: 40px; }
+  .rk-foot-links a { display: inline-block; padding: 10px 0; }
+  .rk-foot > span a { display: inline-block; padding: 8px 0; }
 }
+/* narrow phones (390 px): the brand words would push the menu button off screen, so only the logo shows
+   (the words stay for screen readers) */
+@media (max-width: 420px) {
+  .rk-titles { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+/* AWS: white bar text must stay solid to keep 4.5:1 on the blue bar */
+:root[data-rk-course="aws-ai-strategist"]:not([data-theme="dark"]) .rk-nav a,
+:root[data-rk-course="aws-ai-strategist"]:not([data-theme="dark"]) .rk-titles small,
+:root[data-rk-course="aws-ai-strategist"]:not([data-theme="dark"]) .rk-search input::placeholder { opacity: 1; }
 @media print { .rk-bar, .rk-foot { display: none; } }
+@media (prefers-reduced-motion: reduce) { .rk-search input { transition: none; } html { scroll-behavior: auto; } }

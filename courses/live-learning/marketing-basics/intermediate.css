@@ -1,0 +1,38 @@
+/* Marketing Basics & Digital Marketing track: Intermediate lessons (mkb2-*). Shared pieces (mkb-*) live in core.css. */
+
+/* ---------- 4. Owned, earned, paid ---------- */
+.mkb2-col { min-height: 200px; }
+.mkb2-col .mkb-chips { margin: 2px 0 6px; min-height: 28px; }
+.mkb2-col .mkb-ln { font-size: 12.5px; }
+.mkb2-flow { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: nowrap; }
+.mkb2-flow .chip { white-space: normal; line-height: 1.2; font-size: 12px; max-width: 170px; text-align: center; }
+.mkb2-flow em { font-style: normal; color: var(--muted); font-weight: 700; }
+.mkb2-stack { display: flex; height: 26px; border-radius: 8px; overflow: hidden; margin-top: 6px; }
+.mkb2-stack span { display: flex; align-items: center; justify-content: center; font: 700 11.5px/1 var(--mono); color: var(--badge-ink); background: var(--c); white-space: nowrap; transition: flex-basis var(--t); }
+
+/* ---------- 5. Content marketing ---------- */
+.mkb2-pc { padding: 7px 10px; }
+.mkb2-pc .hd { font-size: 12px; margin-bottom: 2px; }
+.mkb2-pc .mkb-ln { margin-top: 2px; font-size: 12.5px; }
+.mkb2-q .mkb-ln { font-size: 12.5px; }
+.mkb2-arrow { font: 800 20px/1 var(--sans); color: var(--muted); }
+.mkb2-tl { padding: 8px 6px; }
+.mkb2-cal { display: grid; grid-template-columns: 120px repeat(4, 1fr); gap: 5px; margin-top: 4px; font: 500 12px/1.25 var(--sans); }
+.mkb2-cal > span { padding: 6px 7px; border-radius: 7px; background: var(--surface-2); color: var(--text); min-height: 30px; }
+.mkb2-cal > span.mkb2-ch { background: transparent; font: 700 11.5px/1.2 var(--mono); color: var(--muted); }
+.mkb2-cal > span.mkb2-c0 { background: color-mix(in srgb, var(--purple) 22%, var(--card)); }
+.mkb2-cal > span.mkb2-c1 { background: color-mix(in srgb, var(--blue) 18%, var(--card)); }
+.mkb2-cal > span.mkb2-c2 { background: color-mix(in srgb, var(--green) 18%, var(--card)); }
+
+/* ---------- 6. SEO ---------- */
+.mkb2-pg { font: 600 12px/1.25 var(--sans); text-align: center; padding: 7px 8px; border-radius: 9px; z-index: 3;
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card)); border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent); }
+.mkb2-site { height: 220px; }
+.mkb2-idx .mkb-ln { font: 500 12px/1.3 var(--mono); }
+.mkb2-serp { height: 272px; }
+.mkb2-q2 { font: 500 12.5px/1.2 var(--sans); padding: 6px 10px; border-radius: 999px; border: 1.5px solid var(--line-strong); background: var(--card); white-space: nowrap; }
+.mkb2-res { box-sizing: border-box; height: 28px; padding: 5px 9px; border-radius: 7px; font: 500 12px/1.3 var(--sans); white-space: nowrap; z-index: 3;
+  background: var(--surface-2); color: var(--text); }
+.mkb2-res i { font-style: normal; font-family: var(--mono); color: var(--muted); margin-right: 6px; }
+.mkb2-res.mkb2-me { background: color-mix(in srgb, var(--green) 22%, var(--card)); box-shadow: inset 3px 0 0 var(--green); font-weight: 700; }
+.mkb2-wrap { white-space: normal; line-height: 1.25; }

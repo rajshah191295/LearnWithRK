@@ -1,0 +1,106 @@
+{
+  "id": "write-a-paper",
+  "kind": "skill",
+  "n": 4,
+  "family": "skills",
+  "tracks": ["communication", "learning-to-learn", "ai"],
+  "title": ["Writing a Research Paper or Technical Report", "研究論文・技術レポートの書き方"],
+  "short": ["Write a paper", "論文を書く"],
+  "one": [
+    "Write a paper around one clear claim, show the evidence with honest figures and tables, place it fairly among earlier work, and say plainly where it stops working.",
+    "1 つの明確な主張を軸に論文を書き、正直な図と表で証拠を示し、先行研究の中に公平に位置づけ、どこで通用しなくなるかをはっきり書きます。"
+  ],
+  "sections": [
+    {
+      "h": ["Start from one claim", "1 つの主張から始める"],
+      "p": [
+        ["Before writing, state the paper's contribution in one or two sentences. Every section, figure and table should support that claim. If something does not, move it to the appendix or cut it.", "書き始める前に、論文の貢献を 1〜2 文で書きます。すべての章・図・表がその主張を支えるようにします。支えないものは付録に移すか削ります。"]
+      ],
+      "list": [
+        ["Write the claim on a sticky note and keep it in view.", "主張を付箋に書き、いつも見える場所に置きます。"],
+        ["Draft the abstract first; it forces you to know the story.", "要旨を最初に下書きします。話の筋を自分で把握せざるを得なくなります。"],
+        ["Plan the figures before the text; the figures carry the argument.", "本文より先に図を計画します。論証を運ぶのは図です。"]
+      ]
+    },
+    {
+      "h": ["The standard structure", "標準的な構成"],
+      "p": [
+        ["Readers know where to look for things, so use the usual order. A technical report can be freer, but the same parts still help.", "読者はどこに何があるかを知っているので、いつもの順序を使います。技術レポートはもっと自由でもよいですが、同じ構成要素はやはり役立ちます。"]
+      ],
+      "list": [
+        ["**Abstract**: problem, approach, main result, why it matters, in a few sentences.", "**要旨**：問題、手法、主な結果、意義を数文で。"],
+        ["**Introduction**: the problem, why current methods fall short, your idea, and a short list of contributions.", "**序論**：問題、既存手法の不足点、あなたの考え、貢献の短いリスト。"],
+        ["**Method**: enough detail that a reader could rebuild it.", "**手法**：読者が作り直せるだけの細部。"],
+        ["**Experiments**: setup, baselines, main results, ablations.", "**実験**：設定、ベースライン、主な結果、アブレーション。"],
+        ["**Limitations and conclusion**: what it does not do, and what to try next.", "**限界と結論**：できないこと、次に試すこと。"],
+        ["**Appendix**: full hyperparameters, extra results, proofs.", "**付録**：すべてのハイパーパラメータ、追加の結果、証明。"]
+      ]
+    },
+    {
+      "h": ["Figures and tables that explain", "伝わる図と表"],
+      "p": [
+        ["Many readers look only at the figures. Each one should make one point and be understandable from its caption alone.", "多くの読者は図しか見ません。どの図も 1 つの点を伝え、説明文だけで理解できるようにします。"]
+      ],
+      "list": [
+        ["Label axes with units; use readable font sizes.", "軸には単位付きのラベルを付け、読める大きさの文字を使います。"],
+        ["Use colours that work in greyscale and for colour-blind readers.", "白黒でも、色覚に違いのある読者にも区別できる色を使います。"],
+        ["Show error bars or ranges, and say what they mean (standard deviation over 5 seeds, and so on).", "誤差棒や範囲を示し、その意味を書きます（5 つのシードでの標準偏差など）。"],
+        ["In tables, bold the best result only where the difference is meaningful.", "表では、差に意味がある場合にだけ最良の結果を太字にします。"],
+        ["Start axes at sensible values; do not stretch small gaps to look large.", "軸は妥当な値から始めます。小さな差を大きく見せるように引き伸ばしません。"]
+      ]
+    },
+    {
+      "h": ["Related work, written fairly", "公平な関連研究"],
+      "p": [
+        ["Related work is not a list of names. Group earlier papers by approach, say what each group does well, and explain how your work differs. Describe others' work as its authors would agree with.", "関連研究は名前の羅列ではありません。先行論文を手法ごとにまとめ、それぞれの長所を述べ、自分の研究との違いを説明します。他者の研究は、その著者が同意できる形で紹介します。"]
+      ],
+      "list": [
+        ["Cite the original source of an idea, not only the newest paper.", "最新の論文だけでなく、考えの元になった原典を引用します。"],
+        ["Include strong recent work, even if it makes your gain look smaller.", "自分の改善が小さく見えるとしても、強力な最近の研究を含めます。"],
+        ["Write every sentence in your own words; quote only short phrases, with a citation.", "すべての文を自分の言葉で書きます。引用は短い語句だけにし、出典を示します。"]
+      ]
+    },
+    {
+      "h": ["Honest limitations", "正直な限界"],
+      "p": [
+        ["A limitations section makes a paper more trustworthy, not weaker. Reviewers and readers will find the weak spots anyway; it is better that you name them first.", "限界の章は論文を弱くするのではなく、信頼できるものにします。査読者や読者はいずれ弱点を見つけるので、自分から先に挙げるほうがよいのです。"]
+      ],
+      "list": [
+        ["Where was it not tested: languages, data sizes, model sizes?", "どこで試していないか：言語、データ量、モデルの大きさ。"],
+        ["What does it cost in compute or memory?", "計算量やメモリはどれだけかかるか。"],
+        ["Which results rest on few seeds or a single dataset?", "どの結果が少ないシードや 1 つのデータセットに頼っているか。"],
+        ["What could go wrong if someone used it in practice?", "実際に使われたら何が問題になりうるか。"]
+      ]
+    },
+    {
+      "h": ["Revise before you submit", "提出前に推敲する"],
+      "list": [
+        ["Let the draft rest a day, then read it as a reviewer would.", "下書きを 1 日寝かせ、査読者の目で読み直します。"],
+        ["Ask a colleague outside your project to read the abstract and figures only, then tell you the claim.", "プロジェクト外の同僚に要旨と図だけを読んでもらい、主張を言ってもらいます。"],
+        ["Check that every number in the text matches the tables.", "本文の数値がすべて表と一致しているかを確かめます。"],
+        ["Release code and configs, or say clearly why you cannot.", "コードと設定を公開するか、できない理由をはっきり書きます。"],
+        ["Read the venue's formatting and ethics rules before the deadline week.", "締め切りの週より前に、投稿先の書式と倫理に関する規定を読みます。"]
+      ]
+    }
+  ],
+  "terms": [
+    {"t": ["Contribution", "貢献"], "d": ["What is new in the paper: a method, a result, a dataset or an analysis.", "論文で新しいもの。手法、結果、データセット、分析など。"]},
+    {"t": ["Related work", "関連研究"], "d": ["The section that places a paper among earlier research and explains how it differs.", "論文を先行研究の中に位置づけ、違いを説明する章。"]},
+    {"t": ["Technical report", "技術レポート"], "d": ["A document published by a lab or company, often without peer review, describing a system or result.", "研究所や企業が公開する文書。多くは査読なしで、システムや結果を説明します。"]},
+    {"t": ["Limitations section", "限界の章"], "d": ["A part of the paper that says honestly where the method or evidence stops.", "手法や証拠がどこまでしか通用しないかを正直に書く部分。"]}
+  ],
+  "quiz": [
+    {"q": ["What should you decide before writing any section?", "どの章を書くよりも前に決めるべきことは何ですか？"],
+     "o": [["The font", "フォント"], ["The one main claim of the paper", "論文の一番の主張"], ["The number of references", "参考文献の数"], ["The author order", "著者の順番"]],
+     "a": 1,
+     "e": ["Every part of the paper should support one clear claim.", "論文のすべての部分が 1 つの明確な主張を支えるべきです。"]},
+    {"q": ["What makes a good related-work section?", "良い関連研究の章とはどんなものですか？"],
+     "o": [["A long list of names", "名前の長いリスト"], ["Only papers that your method beats", "自分の手法が勝っている論文だけ"], ["Earlier work grouped by approach, described fairly, with clear differences", "先行研究を手法ごとにまとめ、公平に紹介し、違いを明確にしたもの"], ["Copied abstracts of other papers", "他の論文の要旨をそのまま写したもの"]],
+     "a": 2,
+     "e": ["Fair grouping helps readers see where your work fits.", "公平にまとめると、読者はあなたの研究の位置づけがわかります。"]},
+    {"q": ["Why include a limitations section?", "限界の章を入れるのはなぜですか？"],
+     "o": [["It is required to fill space", "ページを埋めるため"], ["It makes the paper more trustworthy", "論文の信頼性が高まるため"], ["It hides the weak results", "弱い結果を隠すため"], ["It replaces the conclusion", "結論の代わりになるため"]],
+     "a": 1,
+     "e": ["Naming weak spots yourself shows care and helps others use the work safely.", "弱点を自分から挙げると丁寧さが伝わり、他の人が安全に研究を使えるようになります。"]}
+  ]
+}

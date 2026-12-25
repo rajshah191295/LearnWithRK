@@ -57,7 +57,7 @@
   var TL_ACC = [
     { k: 'ゼロから学習', v: 0.41, t: 'red' },
     { k: '凍結 + 新しいヘッド', v: 0.86, t: 'blue' },
-    { k: '+ layer4 をファインチューニング', v: 0.93, t: 'green' }
+    { k: '+ layer4 を微調整', v: 0.93, t: 'green' }
   ];
   var TL_X = function (k) { return 100 + k * 96; };
   var tlBlock = function (b, k) {

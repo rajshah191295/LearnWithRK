@@ -1,0 +1,79 @@
+{
+  "id": "instructgpt",
+  "kind": "paper",
+  "year": 2022,
+  "authors": "Ouyang et al.",
+  "org": "OpenAI",
+  "venue": "NeurIPS 2022",
+  "url": "https://arxiv.org/abs/2203.02155",
+  "family": "alignment",
+  "builds": ["gpt3"],
+  "tracks": ["llm", "ai-safety", "fine-tuning", "rl"],
+  "title": ["Training language models to follow instructions with human feedback", "Training language models to follow instructions with human feedback"],
+  "short": ["InstructGPT", "InstructGPT"],
+  "one": [
+    "Fine-tuning GPT-3 with human demonstrations and human rankings of its answers made it follow instructions much better, so that people preferred a far smaller tuned model over the original.",
+    "人間の手本と、回答に対する人間の順位付けを使って GPT-3 をファインチューニングすると、指示にずっとよく従うようになり、人はずっと小さな調整済みモデルを元のモデルより好むようになりました。"
+  ],
+  "problem": [
+    "A model trained to predict the next word on web text is not trained to help the user. Asked a question, GPT-3 might continue with more questions, ignore the instruction, invent facts or produce toxic text. Making models bigger did not fix this by itself.",
+    "Web テキストで次の単語を予測するように学習したモデルは、ユーザーを助けるようには学習していません。質問されても、GPT-3 はさらに質問を続けたり、指示を無視したり、事実をでっち上げたり、有害なテキストを出したりすることがありました。モデルを大きくするだけでは、これは解決しませんでした。"
+  ],
+  "idea": [
+    "Use people's judgement as the training signal. First show the model good answers written by people. Then have people rank the model's answers, train a **reward model** to predict those rankings, and use reinforcement learning to make the language model produce answers the reward model scores highly. This is **reinforcement learning from human feedback (RLHF)**.",
+    "人の判断を学習の信号として使います。まず、人が書いた良い回答をモデルに見せます。次に、モデルの回答を人に順位付けしてもらい、その順位を予測する**報酬モデル**を学習し、強化学習によって報酬モデルが高く評価する回答を言語モデルが出すようにします。これが**人間のフィードバックによる強化学習（RLHF）**です。"
+  ],
+  "how": [
+    ["Collect prompts, many of them sent by users to the OpenAI API, and hire a team of labellers.", "プロンプトを集め（多くは OpenAI API にユーザーが送ったもの）、ラベル付けを行う作業者のチームを雇います。"],
+    ["**Step 1, supervised fine-tuning:** labellers write good answers to prompts, and GPT-3 is fine-tuned on these demonstrations.", "**ステップ 1、教師ありファインチューニング：**作業者がプロンプトへの良い回答を書き、その手本で GPT-3 をファインチューニングします。"],
+    ["**Step 2, reward model:** for each prompt, labellers rank several model answers from best to worst, and a model is trained to give higher scores to preferred answers.", "**ステップ 2、報酬モデル：**各プロンプトについて、作業者がモデルの複数の回答を良い順に並べ、好まれた回答に高い点を付けるモデルを学習します。"],
+    ["**Step 3, reinforcement learning:** the fine-tuned model is optimised with PPO to maximise the reward, with a penalty for moving too far from the step-1 model.", "**ステップ 3、強化学習：**ファインチューニングしたモデルを PPO で最適化して報酬を最大化します。ステップ 1 のモデルから離れすぎると罰則がかかります。"],
+    ["A variant mixes in ordinary pre-training updates during RL to reduce drops on standard NLP benchmarks.", "派生版では、強化学習中に通常の事前学習の更新も混ぜ、標準的な NLP ベンチマークでの性能低下を減らします。"]
+  ],
+  "results": [
+    ["Labellers preferred answers from the 1.3-billion-parameter InstructGPT over those from the 175-billion-parameter GPT-3, despite it being over 100 times smaller.", "作業者は、100 倍以上小さいにもかかわらず、13 億パラメータの InstructGPT の回答を、1,750 億パラメータの GPT-3 の回答より好みました。"],
+    ["InstructGPT made up facts less often and was somewhat more truthful on the TruthfulQA test.", "InstructGPT は事実をでっち上げる頻度が減り、TruthfulQA のテストでもいくらか真実に近い回答をしました。"],
+    ["When asked to be respectful it produced less toxic output, but it showed no clear improvement on bias benchmarks.", "丁寧に答えるよう求められたときには有害な出力が減りましたが、偏りのベンチマークでははっきりした改善は見られませんでした。"],
+    ["The tuned models also followed instructions in settings that were rare in the training data, such as other languages and code.", "調整済みモデルは、他の言語やコードなど、学習データにまれな場面でも指示に従いました。"]
+  ],
+  "why": [
+    "This three-step recipe became the template for turning a pre-trained model into an assistant, and closely related methods were used for ChatGPT and many later chat models. It showed that alignment work can matter more to users than raw model size.",
+    "この 3 段階のやり方は、事前学習済みモデルをアシスタントに変える手本になり、ChatGPT や後の多くのチャットモデルにも近い方法が使われました。ユーザーにとって、アラインメントの取り組みが単なるモデルの大きさより重要になりうることを示しました。"
+  ],
+  "limits": [
+    ["The model is aligned to the preferences of a small group of labellers and researchers, not to everyone who uses it.", "モデルが合わせているのは少人数の作業者と研究者の好みであり、使うすべての人の好みではありません。"],
+    ["It still made simple mistakes, invented facts and would follow harmful instructions if asked.", "依然として単純な誤りをし、事実をでっち上げ、求められれば有害な指示にも従いました。"],
+    ["RLHF is complex: it needs a separate reward model and an unstable RL step, and the model can learn to exploit flaws in the reward model.", "RLHF は複雑です。別の報酬モデルと不安定な強化学習の段階が必要で、モデルが報酬モデルの欠点を突くことを覚えてしまう場合があります。"]
+  ],
+  "next": [
+    ["Constitutional AI (2022) replaced much of the human harmlessness feedback with AI feedback guided by written principles.", "Constitutional AI（2022）は、無害性についての人間のフィードバックの多くを、書かれた原則に導かれた AI のフィードバックに置き換えました。"],
+    ["DPO (2023) learned directly from preference pairs, removing the separate reward model and the RL loop.", "DPO（2023）は好みのペアから直接学習し、別の報酬モデルと強化学習のループをなくしました。"]
+  ],
+  "read": [
+    ["Start with the diagram of the three training steps; it is the core of the paper.", "まず 3 つの学習ステップの図を見ます。これが論文の核心です。"],
+    ["Look at the plot of human preference against model size for GPT-3, the supervised model and the RLHF model.", "GPT-3、教師ありモデル、RLHF モデルについて、人の好みをモデルの大きさに対して描いたグラフを見ます。"],
+    ["Read how labellers were chosen and instructed; it shows whose preferences the model learns.", "作業者がどう選ばれ、どう指示されたかを読みます。モデルが誰の好みを学ぶのかがわかります。"],
+    ["Finish with the discussion of limitations and of who the model is aligned to.", "最後に、限界と、モデルが誰に合わせているのかについての議論を読みます。"]
+  ],
+  "terms": [
+    {"t": ["RLHF", "RLHF（人間のフィードバックによる強化学習）"], "d": ["Training a model with reinforcement learning, using a reward learned from human preferences.", "人の好みから学んだ報酬を使い、強化学習でモデルを学習すること。"]},
+    {"t": ["Reward model", "報酬モデル"], "d": ["A model that scores an answer by how much people would prefer it.", "人がどれだけ好むかで回答に点を付けるモデル。"]},
+    {"t": ["Supervised fine-tuning", "教師ありファインチューニング"], "d": ["Training on example answers written by people.", "人が書いた回答例で学習すること。"]},
+    {"t": ["PPO", "PPO"], "d": ["Proximal Policy Optimization, a reinforcement-learning method that limits how far each update moves the model.", "Proximal Policy Optimization。1 回の更新でモデルが動きすぎないように制限する強化学習の手法。"]},
+    {"t": ["Alignment", "アラインメント"], "d": ["Making a model's behaviour match what its users and developers intend.", "モデルの振る舞いを、ユーザーや開発者の意図に合わせること。"]}
+  ],
+  "quiz": [
+    {"q": ["What are the three steps of the InstructGPT recipe?", "InstructGPT の 3 つのステップは何ですか？"],
+     "o": [["Pre-train, prune, quantise", "事前学習、枝刈り、量子化"], ["Supervised fine-tuning, reward model, reinforcement learning", "教師ありファインチューニング、報酬モデル、強化学習"], ["Retrieve, read, answer", "検索、読解、回答"], ["Mask, predict, translate", "マスク、予測、翻訳"]],
+     "a": 1,
+     "e": ["Demonstrations, then rankings, then RL against the learned reward.", "手本、次に順位付け、そして学んだ報酬に対する強化学習です。"]},
+    {"q": ["What does the reward model learn to predict?", "報酬モデルは何を予測するように学習しますか？"],
+     "o": [["The next word", "次の単語"], ["Which answers people prefer", "人がどの回答を好むか"], ["The length of an answer", "回答の長さ"], ["The topic of a prompt", "プロンプトの話題"]],
+     "a": 1,
+     "e": ["It is trained on labellers' rankings of model answers.", "モデルの回答に対する作業者の順位付けで学習します。"]},
+    {"q": ["What surprising comparison did the paper report?", "論文はどんな驚くべき比較を報告しましたか？"],
+     "o": [["GPT-3 beat every tuned model", "GPT-3 がすべての調整済みモデルに勝った"], ["A much smaller InstructGPT was preferred over the 175B GPT-3", "ずっと小さい InstructGPT が 1,750 億パラメータの GPT-3 より好まれた"], ["RLHF made models larger", "RLHF でモデルが大きくなった"], ["Bias disappeared completely", "偏りが完全になくなった"]],
+     "a": 1,
+     "e": ["Alignment training mattered more to labellers than a hundredfold increase in size.", "作業者にとっては、100 倍の規模よりアラインメントの学習のほうが重要でした。"]}
+  ]
+}

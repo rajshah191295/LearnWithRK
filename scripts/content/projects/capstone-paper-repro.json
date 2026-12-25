@@ -1,0 +1,87 @@
+{
+  "id": "capstone-paper-repro",
+  "group": "capstone",
+  "level": "advanced",
+  "school": "ai-data",
+  "hours": 100,
+  "stack": ["Python", "PyTorch", "NumPy", "pandas", "matplotlib", "Jupyter", "Google Colab", "Kaggle Notebooks", "Weights & Biases (free tier) or TensorBoard", "Git", "Markdown or LaTeX"],
+  "skills": [
+    ["Reading a paper closely", "論文の精読"],
+    ["Reproducing experiments", "実験の再現"],
+    ["Debugging training runs", "学習の不具合の調査"],
+    ["Experiment tracking", "実験の記録と管理"],
+    ["Comparing results fairly", "結果の公平な比較"],
+    ["Writing a technical report", "技術レポートの執筆"]
+  ],
+  "title": ["Research reproduction: rebuild one paper's main result", "研究の再現：1 本の論文の主な結果を作り直す"],
+  "summary": [
+    "Pick one machine learning paper, rebuild its main experiment at a scale you can afford, and write a report that compares your numbers with the paper's and explains every difference.",
+    "機械学習の論文を 1 本選び、手の届く規模で主な実験を作り直し、自分の数値と論文の数値を比べて、すべての違いを説明するレポートを書きます。"
+  ],
+  "learn": [
+    ["Turn a paper into a complete list of the settings an experiment needs: data, model, training and evaluation", "論文から、実験に必要な設定（データ、モデル、学習、評価）を漏れなく書き出す"],
+    ["Build a small, honest version of an experiment when you cannot afford the original compute", "元の計算資源が使えないときに、小さくても正直な実験を組む"],
+    ["Find bugs in training code by starting tiny and growing step by step", "ごく小さく始めて少しずつ広げることで、学習コードのバグを見つける"],
+    ["Report results with several random **seeds** (starting values for randomness) and say how much they vary", "複数の乱数 **シード**（乱数の初期値）で結果を出し、ばらつきの大きさを示す"],
+    ["Write a clear reproduction report that others can check and rerun", "他の人が確かめて再実行できる、わかりやすい再現レポートを書く"]
+  ],
+  "build": [
+    ["A public repository that trains and evaluates the model with one documented command", "1 つの記載済みコマンドでモデルを学習・評価できる公開リポジトリ"],
+    ["A settings sheet that lists every detail taken from the paper and marks each guess you had to make", "論文から取ったすべての詳細を並べ、推測で決めた点に印を付けた設定表"],
+    ["Fixed seeds, pinned library versions and saved configs so a run can be repeated", "実行を繰り返せるよう、固定したシード、固定したライブラリのバージョン、保存した設定ファイル"],
+    ["A results table that puts your numbers next to the paper's, with the spread across seeds", "自分の数値を論文の数値の隣に置き、シード間のばらつきも示した結果表"],
+    ["At least one **ablation** (a run with one part removed) that tests a claim from the paper", "論文の主張を確かめる **アブレーション**（一部を取り除いた実行）を 1 つ以上"],
+    ["A written report of about 4–8 pages: goal, setup, results, differences and lessons", "4〜8 ページほどのレポート：目的、設定、結果、違い、学んだこと"]
+  ],
+  "before": ["ai", "neural"],
+  "steps": [
+    {"t": ["Choose the paper and define the target", "論文を選び、目標を決める"],
+     "d": ["Read the Research pages first, especially **Reproducing a Paper** and **How to Read a Research Paper**. Pick a paper whose main experiment fits a free GPU in hours, not weeks: for example a small image classifier, a regularisation trick, an optimiser, or a small language model on a small dataset. Write one sentence naming the exact table or figure you will reproduce and what counts as success, such as \"within a few points of the reported accuracy\". **Demo:** a one-page plan in the README with the paper, the target result and the compute budget.",
+           "まず Research ページ、特に **論文を再現する** と **研究論文の読み方** を読みます。主な実験が無料の GPU で数週間ではなく数時間で収まる論文を選びます。たとえば小さな画像分類器、正則化の工夫、最適化手法、小さなデータセットでの小さな言語モデルなどです。再現する表や図と、何をもって成功とするか（例：「報告された精度から数ポイント以内」）を 1 文で書きます。**成果物：** 論文、目標の結果、計算予算を書いた 1 ページの計画を README に載せます。"]},
+    {"t": ["Extract every setting", "すべての設定を書き出す"],
+     "d": ["Go through the paper, its appendix and any official code, and fill a settings sheet: dataset and split, preprocessing, model size, optimiser, learning rate and schedule, batch size, number of steps, and the evaluation metric. Mark each row as \"from the paper\", \"from the code\" or \"my guess\". **Demo:** the sheet is in the repository, and every guess has a short reason.",
+           "論文、付録、公式コードがあればそれも読み、設定表を埋めます。データセットと分割、前処理、モデルの大きさ、最適化手法、学習率とその変化、バッチサイズ、ステップ数、評価指標です。各行に「論文から」「コードから」「自分の推測」の印を付けます。**成果物：** 設定表がリポジトリにあり、推測した点すべてに短い理由が書かれています。"]},
+    {"t": ["Build the baseline and overfit a tiny batch", "ベースラインを作り、小さなバッチに過学習させる"],
+     "d": ["Write the data loading, model and training loop, or start from the official code if it exists and say so. Before any long run, train on a handful of examples until the loss is near zero; if it cannot, there is a bug. Check shapes, the loss at the first step, and that the evaluation code gives sensible numbers on a known case. **Demo:** a short notebook or log showing the tiny-batch loss falling close to zero.",
+           "データの読み込み、モデル、学習ループを書きます。公式コードがあればそこから始めてもよく、その場合はそう明記します。長い実行の前に、ごく少数の例で損失がほぼ 0 になるまで学習させます。できなければバグがあります。テンソルの形、最初のステップの損失、既知の例で評価コードがもっともな数値を出すかも確認します。**成果物：** 小さなバッチで損失が 0 近くまで下がる様子を示す短いノートブックかログ。"]},
+    {"t": ["Run the main experiment at your scale", "自分の規模で主な実験を回す"],
+     "d": ["Run the full setup, scaled down only where you must (fewer steps, a smaller model or a data subset), and write down each change. Use Google Colab or Kaggle Notebooks for free GPU time, save checkpoints so a disconnect does not lose work, and log every run with TensorBoard or the free tier of Weights & Biases. Repeat with at least 3 seeds. **Demo:** training curves and a first results table with the mean and spread across seeds.",
+           "設定をそのまま実行し、どうしても必要な部分だけ縮小します（ステップ数を減らす、モデルを小さくする、データの一部を使うなど）。変更点はすべて書き留めます。無料の GPU 時間には Google Colab か Kaggle Notebooks を使い、接続が切れても作業を失わないようチェックポイントを保存し、すべての実行を TensorBoard か Weights & Biases の無料プランで記録します。少なくとも 3 つのシードで繰り返します。**成果物：** 学習曲線と、シード間の平均とばらつきを載せた最初の結果表。"]},
+    {"t": ["Investigate the gap", "差を調べる"],
+     "d": ["Compare your result with the paper's. If they differ, test one cause at a time: a guessed setting, the scaled-down size, a preprocessing detail, or the metric being computed differently. Keep a log of each hypothesis, the run that tested it and what you learned. **Demo:** a \"differences\" table where each row names a cause and the evidence for or against it.",
+           "自分の結果と論文の結果を比べます。違いがあれば、原因を 1 つずつ確かめます。推測した設定、縮小した規模、前処理の細部、指標の計算方法の違いなどです。仮説ごとに、確かめた実行とわかったことを記録します。**成果物：** 各行に原因とその賛否の根拠を書いた「違い」の表。"]},
+    {"t": ["Test one claim with an ablation", "アブレーションで主張を 1 つ確かめる"],
+     "d": ["Pick the paper's key claim, such as \"this component is what makes it work\", and run the experiment without that component, with the same seeds and budget. Decide in advance what result would support or weaken the claim. **Demo:** a chart or table comparing the full method and the ablation, with seed spread shown.",
+           "論文の中心的な主張（例：「この部品があるからうまくいく」）を 1 つ選び、その部品を外した実験を、同じシードと予算で実行します。どんな結果なら主張を支持し、どんな結果なら弱めるかを先に決めておきます。**成果物：** 完全な手法とアブレーションを比べ、シード間のばらつきも示した図か表。"]},
+    {"t": ["Make it rerunnable", "再実行できるようにする"],
+     "d": ["Pin library versions in `requirements.txt` or an environment file, keep configs in files rather than in notebook cells, and add one command that reproduces the main table. Ask a friend, or use a fresh Colab session, to follow the README from scratch. **Demo:** a clean run from a fresh environment that matches your saved numbers within the seed spread.",
+           "`requirements.txt` や環境ファイルでライブラリのバージョンを固定し、設定はノートブックのセルではなくファイルに置き、主な表を再現するコマンドを 1 つ用意します。友人に頼むか、新しい Colab のセッションで、README に沿って最初から実行します。**成果物：** 新しい環境からの実行で、保存した数値とシード間のばらつきの範囲内で一致すること。"]},
+    {"t": ["Write the report", "レポートを書く"],
+     "d": ["Write about 4–8 pages in Markdown or LaTeX (Overleaf's free plan works): the claim you tested, your setup and every change from the paper, results with seed spread, the differences table, the ablation, and what you would try with more compute. Use the **Writing a Research Paper or Technical Report** page in the Research section as a guide, and be fair to the original authors. **Demo:** the report as a PDF or Markdown file linked from the README.",
+           "Markdown か LaTeX（Overleaf の無料プランで十分です）で 4〜8 ページほど書きます。確かめた主張、設定と論文からの変更点すべて、シード間のばらつきを含む結果、違いの表、アブレーション、計算資源が増えたら試したいことです。Research ページの **研究論文・技術レポートの書き方** を手引きにし、元の著者に対して公平に書きます。**成果物：** README からリンクされた PDF か Markdown のレポート。"]}
+  ],
+  "done": [
+    ["Running the documented command in a fresh environment produces the main results table", "記載されたコマンドを新しい環境で実行すると、主な結果表ができる"],
+    ["The results table shows at least 3 seeds per setting, with mean and spread, next to the paper's number", "結果表に、設定ごとに 3 つ以上のシードの平均とばらつきが、論文の数値の隣に載っている"],
+    ["Every value in the settings sheet is marked as from the paper, from the code, or a guess with a reason", "設定表のすべての値に、論文から・コードから・理由付きの推測のいずれかの印がある"],
+    ["Each gap between your result and the paper's has a row in the differences table with evidence", "自分の結果と論文の結果の差それぞれに、根拠付きで違いの表の行がある"],
+    ["The ablation uses the same seeds and budget as the full run, and the report states whether it supports the claim", "アブレーションが完全な実行と同じシードと予算を使い、主張を支持するかどうかがレポートに書かれている"],
+    ["The report and README name the paper with a link and credit any official code used", "レポートと README に論文名とリンクがあり、使った公式コードの出典が示されている"]
+  ],
+  "pitfalls": [
+    ["Choosing a paper that needs far more compute than you have. Check the training cost in the paper first, and prefer one whose main result shows up at small scale.", "手持ちよりはるかに多くの計算資源が必要な論文を選ぶこと。まず論文の学習コストを確かめ、小さな規模でも主な結果が現れる論文を選びましょう。"],
+    ["Launching long runs before the tiny-batch test passes. Most bugs show up in minutes on a few examples, so check there first.", "小さなバッチのテストに通る前に長い実行を始めること。多くのバグは少数の例で数分のうちに見つかるので、まずそこで確かめましょう。"],
+    ["Reporting one lucky seed. Results can move a lot between seeds, so always show the spread before claiming a match or a gap.", "たまたま良かった 1 つのシードだけを報告すること。シードによって結果は大きく動くことがあるので、一致や差を主張する前に必ずばらつきを示しましょう。"],
+    ["Changing several things at once while chasing a gap. Change one setting per run so you know which one mattered.", "差を追いかけるときに一度に複数を変えること。1 回の実行で変える設定は 1 つにし、どれが効いたかわかるようにしましょう。"]
+  ],
+  "stretch": [
+    ["Reproduce a second table or figure from the same paper", "同じ論文の 2 つ目の表か図を再現する"],
+    ["Try the method on a new dataset the paper did not use and report whether the result holds", "論文が使わなかった新しいデータセットで手法を試し、結果が保たれるかを報告する"],
+    ["Write a short blog post or a Japanese summary of your findings", "わかったことを短いブログ記事か日本語の要約にまとめる"],
+    ["Share the report with the paper's community, for example in a reproducibility challenge or the official repository's discussion page", "再現性チャレンジや公式リポジトリの議論ページなどで、レポートを論文のコミュニティと共有する"]
+  ],
+  "show": [
+    "Put the report link, the results table next to the paper's numbers, two or three training curves and the one-command rerun at the top of the README. Add a short section listing what you could not reproduce and why. In an interview, explain one gap you tracked down and how you proved the cause.",
+    "README の冒頭に、レポートへのリンク、論文の数値と並べた結果表、2〜3 枚の学習曲線、1 コマンドでの再実行方法を載せます。再現できなかった点とその理由を短い節にまとめます。面接では、自分で突き止めた差を 1 つ取り上げ、どうやって原因を証明したかを説明しましょう。"
+  ]
+}

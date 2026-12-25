@@ -1,0 +1,33 @@
+/* Clean Code & Refactoring track: Advanced lessons. Shared pieces are in core.css; every class and id starts with tcleancode-. */
+
+/* commit timeline (safe-refactoring) */
+.tcleancode-adv-bar { background: var(--line-strong); border-radius: 2px; }
+.tcleancode-adv-cm { text-align: center; font: 600 11.5px/1.3 var(--sans); color: var(--text); white-space: normal; }
+.tcleancode-adv-cm b.tcleancode-adv-dot {
+  display: block; width: 20px; height: 20px; margin: 0 auto 6px; border-radius: 50%;
+  background: var(--c, var(--gray)); border: 3px solid var(--stage); box-shadow: 0 0 0 2px var(--c, var(--gray));
+}
+.tcleancode-adv-cm.tcleancode-x { text-decoration: line-through; opacity: .55; }
+.tcleancode-adv-cm small { display: block; font: 500 10px/1.2 var(--mono); color: var(--muted); margin-top: 2px; }
+
+/* plan x behaviour matrix (polymorphism) */
+.tcleancode-adv-cell {
+  box-sizing: border-box; display: grid; place-items: center; border-radius: 7px;
+  font: 700 12px/1 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.tcleancode-adv-lab { font: 600 11px/30px var(--mono); color: var(--text); white-space: nowrap; }
+.tcleancode-adv-colh { font: 700 11px/1 var(--mono); color: var(--muted); text-align: center; white-space: nowrap; }
+.tcleancode-adv-frame { box-sizing: border-box; border-radius: 10px; border: 2px dashed var(--c, var(--gray)); background: transparent; pointer-events: none; }
+
+/* onion: functional core, imperative shell (io-logic) */
+.tcleancode-adv-shell { box-sizing: border-box; }
+.tcleancode-adv-core .tcleancode-chips { margin-top: 6px; }
+.tcleancode-adv-core .chip, .tcleancode-adv-io .chip { font-size: 11.5px; }
+
+/* dependency boxes (di-seams) */
+.tcleancode-adv-dep { box-sizing: border-box; text-align: center; font: 600 12px/1.3 var(--mono); white-space: normal; padding: 8px 10px; }
+.tcleancode-adv-dep small { display: block; font: 500 11px/1.3 var(--sans); color: var(--muted); margin-top: 3px; }
+.tcleancode-adv-red { stroke: var(--red); stroke-width: 2.4; }
+.tcleancode-adv-green { stroke: var(--green); stroke-width: 2.4; }

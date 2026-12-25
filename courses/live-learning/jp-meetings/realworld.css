@@ -1,0 +1,38 @@
+/* Real-world lessons: every class and id starts with jpmt-. Shared kit styles are in core.css. */
+
+/* r1: visit timeline, price card */
+.jpmt-r-tl { display: flex; gap: 8px; }
+.jpmt-r-tk { flex: 1; position: relative; padding: 8px 8px 7px; border-radius: 10px; text-align: center;
+  background: var(--surface-2); border: 2px solid transparent; transition: background var(--t), border-color var(--t), transform var(--t); }
+.jpmt-r-tk i { display: block; height: 4px; border-radius: 4px; margin-bottom: 5px; background: var(--line-strong); transition: background var(--t); }
+.jpmt-r-tk b { display: block; font: 700 12px/1.2 var(--mono); color: var(--muted); }
+.jpmt-r-tk span { display: block; font: 700 15px/1.3 var(--sans); }
+.jpmt-r-tk small { display: block; font: 500 11px/1.2 var(--sans); color: var(--muted); }
+.jpmt-r-tk.jpmt-done i { background: color-mix(in srgb, var(--c) 60%, transparent); }
+.jpmt-r-tk.jpmt-on { border-color: var(--c); background: color-mix(in srgb, var(--c) 16%, var(--card)); transform: translateY(-3px); }
+.jpmt-r-tk.jpmt-on i { background: var(--c); }
+.jpmt-r-pl { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-top: 1px solid var(--line); font-size: 13px; }
+.jpmt-r-pl b { font: 700 13px/1.3 var(--mono); }
+.jpmt-r-tot b { color: var(--purple); font-size: 15px; }
+
+/* r2: five blocks, test grid, working days */
+.jpmt-r-blk { text-align: center; padding: 7px 6px; }
+.jpmt-r-blk .jpmt-jp { font-size: 17px; }
+.jpmt-r-blk.jpmt-on { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 45%, transparent); transform: translateY(-3px); }
+.jpmt-r-grid { display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px; }
+.jpmt-r-grid i { height: 9px; border-radius: 2px; background: color-mix(in srgb, var(--green) 65%, transparent); }
+.jpmt-r-grid i.bad { background: var(--red); }
+.jpmt-r-days { display: flex; gap: 5px; margin: 4px 0 6px; }
+.jpmt-r-days span { flex: 1; text-align: center; padding: 6px 0; border-radius: 7px; font: 700 12px/1 var(--mono); background: var(--surface-2); color: var(--muted); }
+.jpmt-r-days span.rel { background: var(--green); color: var(--card); }
+.jpmt-r-days span.old { background: transparent; color: var(--red); text-decoration: line-through; box-shadow: inset 0 0 0 2px var(--red); }
+.jpmt-r-days span.fix { background: color-mix(in srgb, var(--amber) 40%, transparent); color: var(--text); }
+
+/* r3: notes, minutes, email */
+.jpmt-r-scr { font: 500 12.5px/1.7 var(--mono); color: var(--muted); }
+.jpmt-r-fl { display: flex; gap: 10px; align-items: flex-start; padding: 7px 6px; border-top: 1px solid var(--line); border-radius: 6px; min-height: 22px; transition: background var(--t); }
+.jpmt-r-fl b { flex: none; width: 82px; font: 700 13px/1.25 var(--sans); }
+.jpmt-r-fl b small { display: block; font: 500 10.5px/1.2 var(--mono); color: var(--muted); }
+.jpmt-r-fl span { font: 600 13px/1.4 var(--sans); }
+.jpmt-r-fl.jpmt-on { background: color-mix(in srgb, var(--amber) 20%, transparent); }
+.jpmt-r-mail .jpmt-row .jpmt-jp { font-size: 14px; }

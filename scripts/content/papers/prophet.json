@@ -1,0 +1,77 @@
+{
+  "id": "prophet",
+  "kind": "paper",
+  "year": 2018,
+  "authors": "Taylor & Letham",
+  "org": "Facebook",
+  "venue": "The American Statistician, 2018",
+  "url": "https://doi.org/10.1080/00031305.2017.1380080",
+  "family": "applied",
+  "builds": [],
+  "tracks": ["time-series", "renewables", "retail"],
+  "title": ["Forecasting at Scale", "Forecasting at Scale（Prophet）"],
+  "short": ["Prophet", "Prophet"],
+  "one": [
+    "A forecasting model built from simple, readable parts (trend, seasonality, holidays) that analysts can tune without deep time-series training, released as the open-source Prophet library.",
+    "傾向、季節性、祝日という読みやすい部品で組み立てた予測モデルで、時系列の深い専門知識がなくても分析者が調整できます。オープンソースの Prophet ライブラリとして公開されました。"
+  ],
+  "problem": [
+    "Companies need many forecasts, for many metrics, and there are few experts to build them. Classic models such as ARIMA are hard to tune for non-experts and handle messy business data poorly: missing days, outliers, holidays and trend changes.",
+    "企業は多くの指標について大量の予測を必要としますが、作れる専門家は少数です。ARIMA などの古典的なモデルは専門家でないと調整が難しく、欠損日、外れ値、祝日、傾向の変化といった乱雑な業務データにうまく対応できませんでした。"
+  ],
+  "idea": [
+    "Treat forecasting as curve fitting. Write the series as **trend + seasonality + holiday effects + noise**, where each part has settings with a plain meaning. Analysts adjust those settings with their business knowledge, and the system flags forecasts that look poor.",
+    "予測を曲線の当てはめとして扱います。系列を**傾向 + 季節性 + 祝日の効果 + ノイズ**として表し、各部品にはわかりやすい意味の設定があります。分析者は業務の知識でその設定を調整し、システムは出来の悪そうな予測に印を付けます。"
+  ],
+  "how": [
+    ["The trend is piecewise linear, or a logistic curve with a cap for growth that saturates. It may change slope at **changepoints**.", "傾向は区分的な直線、または上限のあるロジスティック曲線（伸びが頭打ちになる場合）です。**変化点**で傾きが変わることができます。"],
+    ["Many possible changepoints are placed, and a prior keeps most of the slope changes near zero, so only real shifts remain.", "変化点の候補を多く置き、事前分布でほとんどの傾きの変化を 0 近くに抑えるので、本当の変化だけが残ります。"],
+    ["Yearly and weekly seasonality are modelled with Fourier series (sums of sine and cosine waves).", "年と週の季節性は、フーリエ級数（正弦波と余弦波の和）で表します。"],
+    ["Holidays and special events are given as a list, and each gets its own effect.", "祝日や特別な行事はリストとして与え、それぞれに固有の効果を持たせます。"],
+    ["The model is fitted with Stan, and uncertainty ranges come from simulating future trend changes.", "モデルは Stan で当てはめ、将来の傾向の変化をシミュレーションして不確かさの幅を出します。"],
+    ["Forecasts are checked by simulated historical forecasts: forecast from many past cut-off dates and compare with what really happened.", "過去の多くの時点から予測し、実際の結果と比べる「過去の予測のシミュレーション」で予測を評価します。"]
+  ],
+  "results": [
+    ["On Facebook event data, the model was compared with simple baselines and classic methods, and was usually as accurate or better across forecast horizons.", "Facebook のイベントのデータで単純な基準や古典的な手法と比べ、予測期間を通じて同等かそれ以上の精度であることが多かったと報告されています。"],
+    ["Fitting was fast enough to run many forecasts automatically.", "当てはめが速く、多くの予測を自動で実行できました。"],
+    ["Analysts with little forecasting training could improve forecasts by changing settings with a clear meaning.", "予測の訓練をあまり受けていない分析者でも、意味の明確な設定を変えることで予測を改善できました。"]
+  ],
+  "why": [
+    "Prophet became one of the most widely used forecasting tools in business, energy and retail. Its decomposition into trend, seasonality and holidays is a clear way to explain any forecast, and its backtesting method is good practice for all models.",
+    "Prophet は、ビジネス、エネルギー、小売で最も広く使われる予測ツールの 1 つになりました。傾向・季節性・祝日への分解はどんな予測の説明にも役立ち、過去にさかのぼる評価の方法はすべてのモデルにとって良い習慣です。"
+  ],
+  "limits": [
+    ["It does not use recent values directly the way autoregressive models do, so it can react slowly to short-term changes.", "自己回帰モデルのように直近の値を直接使わないため、短期的な変化への反応が遅いことがあります。"],
+    ["Later independent tests found that on many datasets it was not more accurate than simpler methods or gradient-boosted models.", "後の第三者による検証では、多くのデータで単純な手法や勾配ブースティングより精度が高いわけではないとされました。"],
+    ["Uncertainty ranges assume future trend changes look like past ones, which can be far off.", "不確かさの幅は将来の傾向の変化が過去と似ていると仮定するので、大きく外れることがあります。"]
+  ],
+  "next": [
+    ["NeuralProphet added autoregression and neural network parts to the same design.", "NeuralProphet は同じ構造に自己回帰とニューラルネットワークの部品を加えました。"],
+    ["Forecasting competitions such as M4 and M5 pushed the field toward combining many models and gradient boosting.", "M4 や M5 などの予測コンペは、複数モデルの組み合わせや勾配ブースティングへと分野を進めました。"]
+  ],
+  "read": [
+    ["Start with the model equation that adds trend, seasonality and holidays; every later section explains one part of it.", "傾向、季節性、祝日を足し合わせるモデルの式から始めましょう。後の各節はその一部を説明しています。"],
+    ["Read the trend section and look at how changepoints and their prior work.", "傾向の節を読み、変化点とその事前分布の働きを見ます。"],
+    ["Read the evaluation section on simulated historical forecasts closely; you can use it with any model.", "過去の予測のシミュレーションによる評価の節を丁寧に読みます。どのモデルにも使えます。"]
+  ],
+  "terms": [
+    {"t": ["Changepoint", "変化点"], "d": ["A moment where the trend’s growth rate is allowed to change.", "傾向の伸び方が変わってよいとされる時点。"]},
+    {"t": ["Seasonality", "季節性"], "d": ["A pattern that repeats over a fixed period, such as every week or every year.", "毎週や毎年など、決まった周期で繰り返すパターン。"]},
+    {"t": ["Fourier series", "フーリエ級数"], "d": ["A sum of sine and cosine waves used to draw a smooth repeating shape.", "なめらかに繰り返す形を描くために使う正弦波と余弦波の和。"]},
+    {"t": ["Backtesting", "バックテスト"], "d": ["Testing a forecast method by pretending to stand at past dates and checking what it would have predicted.", "過去の時点に立ったつもりで予測し、その結果を確かめることで予測手法を評価する方法。"]}
+  ],
+  "quiz": [
+    {"q": ["How does Prophet describe a time series?", "Prophet は時系列をどのように表しますか？"],
+     "o": [["As a deep neural network", "深層ニューラルネットワークとして"], ["As trend + seasonality + holidays + noise", "傾向 + 季節性 + 祝日 + ノイズとして"], ["As a list of past values only", "過去の値のリストだけとして"], ["As a decision tree", "決定木として"]],
+     "a": 1,
+     "e": ["The series is split into readable parts that are added together.", "系列を読みやすい部品に分け、それらを足し合わせます。"]},
+    {"q": ["What is the role of the prior on changepoints?", "変化点の事前分布の役割は何ですか？"],
+     "o": [["It removes holidays", "祝日を取り除く"], ["It makes the model run on a GPU", "モデルを GPU で動かす"], ["It keeps most slope changes small so only real shifts remain", "ほとんどの傾きの変化を小さく抑え、本当の変化だけを残す"], ["It sets weekly seasonality", "週の季節性を決める"]],
+     "a": 2,
+     "e": ["Many candidate changepoints are placed; the prior stops the trend from bending at every one.", "変化点の候補を多く置きますが、事前分布によって傾向がそのすべてで曲がらないようにします。"]},
+    {"q": ["How does the paper suggest evaluating forecasts?", "論文は予測の評価方法として何を勧めていますか？"],
+     "o": [["Forecast from many past dates and compare with what happened", "過去の多くの時点から予測し、実際の結果と比べる"], ["Use accuracy on a random split", "ランダムに分けたデータの正解率を使う"], ["Ask users which forecast they like", "どの予測が好きかをユーザーに聞く"], ["Count the number of parameters", "パラメータの数を数える"]],
+     "a": 0,
+     "e": ["Simulated historical forecasts show how the method would really have done over time.", "過去の予測のシミュレーションで、その手法が時間を通じて実際にどうだったかがわかります。"]}
+  ]
+}

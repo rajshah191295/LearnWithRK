@@ -1,0 +1,77 @@
+{
+  "id": "multimodal-receipts",
+  "group": "ai",
+  "level": "intermediate",
+  "school": "ai-data",
+  "hours": 25,
+  "stack": ["Python", "Ollama", "pydantic", "Pillow", "Streamlit", "python-dotenv"],
+  "skills": [
+    ["Vision-language models", "画像と言語を扱うモデル"],
+    ["Structured extraction", "構造化された情報抽出"],
+    ["Data validation", "データの検証"],
+    ["Image preprocessing", "画像の前処理"],
+    ["Field-level evaluation", "項目単位の評価"]
+  ],
+  "title": ["Receipt reader: image to validated JSON", "レシート読み取り：画像から検証済み JSON へ"],
+  "summary": [
+    "An app that reads a photo of a receipt with a vision-capable model, returns the shop, date, items and total as JSON, and checks the numbers add up.",
+    "画像を扱えるモデルでレシートの写真を読み取り、店名・日付・品目・合計を JSON で返し、数字の合計が合うかを確認するアプリです。"
+  ],
+  "learn": [
+    ["Send an image to a **vision-language model** (a model that reads images and text together)", "**画像と言語を扱うモデル**（画像とテキストを一緒に読むモデル）に画像を送る"],
+    ["Define the output with `pydantic` and reject answers that do not fit", "`pydantic` で出力の形を定義し、合わない回答を拒否する"],
+    ["Add business-rule checks, such as \"the items add up to the total\"", "「品目の合計が総額と一致する」などの業務ルールのチェックを加える"],
+    ["Measure accuracy per field, not just \"it looked right\"", "「合っていそう」ではなく、項目ごとに正確さを測る"]
+  ],
+  "build": [
+    ["Upload a photo of a receipt in a web page", "Web ページでレシートの写真をアップロードする"],
+    ["Get JSON with shop name, date, currency, line items (name, quantity, price), tax and total", "店名、日付、通貨、明細（品名・数量・価格）、税、合計を含む JSON を得る"],
+    ["Validation errors are shown clearly, for example \"items add up to 1,280 but total says 1,380\"", "「品目の合計は 1,280 だが合計欄は 1,380」のように、検証エラーをわかりやすく表示する"],
+    ["The user can correct a field by hand before saving", "保存前にユーザーが項目を手で直せる"],
+    ["Works with Japanese receipts (yen, 税込/税抜, dates like 2026年12月24日)", "日本のレシート（円、税込/税抜、2026年12月24日 のような日付）にも対応する"],
+    ["A short description mode for any other image", "その他の画像を短く説明するモード"]
+  ],
+  "before": ["llm", "multimodal-ai", "cv"],
+  "steps": [
+    {"t": ["Collect test receipts", "テスト用のレシートを集める"],
+     "d": ["Photograph 20 of your own receipts, including some crumpled, faded or at an angle, and some Japanese ones. Blur or crop out card numbers and anything personal. Type the correct JSON for each by hand: this is your answer key.",
+           "自分のレシートを 20 枚撮影します。しわのあるもの、色あせたもの、斜めに撮ったもの、日本のものも入れます。カード番号や個人的な情報はぼかすか切り取ります。それぞれ正しい JSON を手で入力し、これを正解データにします。"]},
+    {"t": ["Choose a vision model", "画像対応モデルを選ぶ"],
+     "d": ["Use an LLM API (any provider) that accepts images, or a local vision model via `Ollama`. Keep the API key in `.env`, listed in `.gitignore`, and set a spending limit. Resize images with `Pillow` before sending; smaller images cost fewer tokens and are faster.",
+           "画像を受け付ける LLM の API（どのプロバイダーでも可）か、`Ollama` のローカル画像対応モデルを使います。API キーは `.gitignore` に入れた `.env` に置き、利用上限も設定します。送る前に `Pillow` で画像を縮小します。小さい画像のほうがトークンが少なく、速くなります。"]},
+    {"t": ["Define the schema", "スキーマを定義する"],
+     "d": ["Write `pydantic` models for the receipt and a line item. Use proper types: a date, decimal amounts, a currency code. Make fields the model may not find optional instead of forcing a guess.",
+           "レシートと明細の `pydantic` モデルを書きます。日付、小数を正しく扱える金額、通貨コードなど、適切な型を使います。モデルが見つけられないかもしれない項目は、推測させずに任意項目にします。"]},
+    {"t": ["Extract and validate", "抽出して検証する"],
+     "d": ["Send the image with the schema and ask for JSON only. Parse it with `pydantic`. Then check the rules: line totals equal quantity times price, items plus tax equal the total (within a small rounding margin), and the date is not in the future. On failure, retry once with the error, then show it to the user.",
+           "画像とスキーマを送り、JSON だけを求めます。`pydantic` で解析し、ルールを確認します。明細の金額が数量×単価と一致するか、品目と税の合計が総額と一致するか（小さな端数の誤差は許容）、日付が未来でないかです。失敗したらエラーを添えて 1 回だけ再試行し、それでもだめならユーザーに表示します。"]},
+    {"t": ["Build the review page", "確認画面を作る"],
+     "d": ["Make a `Streamlit` page that shows the photo next to an editable form filled from the JSON, with warnings beside the fields that failed a rule. Save confirmed receipts to a local CSV or `SQLite` file.",
+           "写真の横に、JSON から埋めた編集できるフォームを並べる `Streamlit` の画面を作ります。ルールに合わなかった項目の横には警告を出します。確定したレシートはローカルの CSV か `SQLite` ファイルに保存します。"]},
+    {"t": ["Measure accuracy per field", "項目ごとの正確さを測る"],
+     "d": ["Run all 20 receipts and compare with your answer key field by field: shop, date, total, and how many line items match. Print a table of accuracy per field and the cost or time per receipt.",
+           "20 枚すべてを実行し、店名、日付、合計、一致した明細の数を、正解データと項目ごとに比べます。項目別の正解率と、1 枚あたりの費用または時間を表にして表示します。"]}
+  ],
+  "done": [
+    ["Every saved receipt passes the schema and the add-up rule, or was corrected by the user", "保存したすべてのレシートがスキーマと合計のルールを満たすか、ユーザーが直したものである"],
+    ["A receipt whose items do not add up shows a warning naming the difference", "品目の合計が合わないレシートでは、差額を示す警告が出る"],
+    ["The accuracy table covers all 20 test receipts and each key field", "正解率の表が、20 枚のテストレシートと主な項目すべてを含んでいる"],
+    ["A Japanese receipt gives a date in `YYYY-MM-DD` form and the currency `JPY`", "日本のレシートで、日付が `YYYY-MM-DD` 形式、通貨が `JPY` になる"],
+    ["No API key or unblurred card number is in the repository", "リポジトリに API キーや、ぼかしていないカード番号がない"]
+  ],
+  "pitfalls": [
+    ["Storing money as floating-point numbers. Rounding errors appear; use `Decimal` or whole yen and cents.", "金額を浮動小数点数で保存すること。丸め誤差が出ます。`Decimal` か、円やセントの整数で扱いましょう。"],
+    ["Trusting the JSON because it parsed. Valid JSON can still have the wrong total; always run the business rules.", "JSON が解析できたから信用すること。形式が正しくても合計が間違っていることがあります。必ず業務ルールを確認します。"],
+    ["Sending full-size photos. They cost more and are slower, often with no accuracy gain; resize first and measure.", "元のサイズの写真を送ること。費用も時間も増え、正確さが上がらないことも多いです。先に縮小して測りましょう。"],
+    ["Putting real receipts with personal data in a public repository. Use blurred or made-up receipts for the demo.", "個人情報のある本物のレシートを公開リポジトリに入れること。デモにはぼかしたものか架空のレシートを使います。"]
+  ],
+  "stretch": [
+    ["Run a local OCR tool such as `Tesseract` first and give its text to the model as a hint; compare accuracy", "先に `Tesseract` などのローカル OCR を実行し、その文字をヒントとしてモデルに渡し、正確さを比べる"],
+    ["Monthly spending chart by category from the saved receipts", "保存したレシートから、カテゴリ別の月間支出グラフを作る"],
+    ["Batch mode that processes a folder of images and writes one CSV", "画像フォルダをまとめて処理し、1 つの CSV に書き出すバッチモード"]
+  ],
+  "show": [
+    "Record a demo of one clean receipt and one that fails a rule and is corrected. In the README, show the schema, the list of validation rules, the per-field accuracy table, and the cost or time per receipt.",
+    "きれいなレシート 1 枚と、ルールに合わずに直すレシート 1 枚のデモを録画します。README には、スキーマ、検証ルールの一覧、項目別の正解率の表、1 枚あたりの費用または時間を載せます。"
+  ]
+}

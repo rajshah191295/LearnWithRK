@@ -1,0 +1,84 @@
+/* Hospitality & Hotels track: shared stage styles (used by all four level files) + Foundations lessons.
+ * Every class and id starts with thospitalit-. Tone classes (gray/blue/...) set --c; rules read var(--c, fallback). */
+
+/* ---------- shared text ---------- */
+.thospitalit-li { font: 500 13px/1.35 var(--sans); color: var(--text); padding: 5px 9px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); white-space: normal; }
+.thospitalit-li:first-child { margin-top: 0; }
+.thospitalit-li b { font-weight: 700; }
+.thospitalit-li.thospitalit-good { background: color-mix(in srgb, var(--green) 16%, transparent); }
+.thospitalit-li.thospitalit-bad { background: color-mix(in srgb, var(--red) 13%, transparent); }
+.thospitalit-side .hd, .thospitalit-card .hd { white-space: normal; }
+.thospitalit-card { padding: 8px 10px; }
+.thospitalit-cap { font: 600 13px/1.3 var(--mono); color: var(--muted); white-space: normal; }
+.thospitalit-jp { font: 700 14px/1.3 var(--sans); color: var(--text); }
+.thospitalit-ro { font: 500 12px/1.3 var(--mono); color: var(--c, var(--accent)); }
+.thospitalit-en { font: 500 12px/1.3 var(--sans); color: var(--muted); }
+.thospitalit-moral span { font-size: 15px; }
+.thospitalit-tag {
+  box-sizing: border-box; text-align: center; font: 600 12px/1.3 var(--mono); padding: 5px 8px; border-radius: 12px; z-index: 4;
+  color: var(--text); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card)); white-space: normal;
+}
+.thospitalit-tag b { color: var(--c, var(--text)); }
+
+/* ---------- flow nodes ---------- */
+.thospitalit-node {
+  box-sizing: border-box; border-radius: 12px; z-index: 3; text-align: center; padding: 6px 6px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+  transition: opacity var(--t), box-shadow var(--t), border-color var(--t), background var(--t), left var(--t), top var(--t);
+}
+.thospitalit-node b { font: 700 13px/1.2 var(--sans); color: var(--text); }
+.thospitalit-node small { font: 500 11px/1.25 var(--mono); color: var(--muted); }
+.thospitalit-node.thospitalit-on {
+  border-color: var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 18%, var(--card));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--gray)) 16%, transparent);
+}
+.thospitalit-dim { opacity: .3; }
+
+/* ---------- metric tiles ---------- */
+.thospitalit-tile {
+  box-sizing: border-box; border-radius: 12px; padding: 7px 9px; text-align: center; z-index: 3;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.thospitalit-tile small { display: block; font: 600 11.5px/1.25 var(--mono); color: var(--muted); }
+.thospitalit-tile b { display: block; font: 800 19px/1.2 var(--sans); color: var(--text); letter-spacing: -.01em; }
+.thospitalit-tile i { display: block; font: 500 11.5px/1.25 var(--sans); font-style: normal; color: var(--c, var(--muted)); }
+
+/* ---------- columns and bars ---------- */
+.thospitalit-col {
+  box-sizing: border-box; border-radius: 6px; z-index: 2;
+  background: color-mix(in srgb, var(--c, var(--gray)) 42%, var(--card)); border: 1.5px solid var(--c, var(--gray));
+  transition: height var(--t), top var(--t), opacity var(--t);
+}
+.thospitalit-val { font: 700 12px/1.2 var(--mono); color: var(--text); text-align: center; }
+.thospitalit-xl { font: 600 11.5px/1.2 var(--sans); color: var(--muted); text-align: center; white-space: normal; }
+.thospitalit-axis { border-top: 1.5px solid var(--line-strong); }
+.thospitalit-cap-line { border-top: 2px dashed var(--red); z-index: 4; pointer-events: none; }
+.thospitalit-cap-line span { position: absolute; right: 0; top: -18px; font: 700 11.5px/1 var(--mono); color: var(--red); white-space: nowrap; }
+.thospitalit-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: left; margin-top: 4px; }
+.thospitalit-row small { font: 600 11.5px/1.2 var(--sans); color: var(--muted); }
+.thospitalit-row b { font: 700 12.5px/1.2 var(--mono); color: var(--text); white-space: nowrap; }
+.thospitalit-row.thospitalit-sum { border-top: 1.5px solid var(--line-strong); padding-top: 4px; }
+.thospitalit-chip {
+  box-sizing: border-box; text-align: center; font: 700 11.5px/1.2 var(--mono); padding: 4px 6px; border-radius: 8px;
+  color: var(--text); border: 1.5px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 18%, var(--card));
+  transition: background var(--t), border-color var(--t), opacity var(--t);
+}
+
+/* ---------- Foundations: room grid ---------- */
+.thospitalit-grid { display: grid; grid-template-columns: repeat(12, 19px); gap: 3px; }
+.thospitalit-grid span { height: 17px; border-radius: 4px; border: 1.5px solid var(--line-strong); background: var(--card); transition: background var(--t), border-color var(--t); }
+.thospitalit-sold .thospitalit-grid span.thospitalit-s { background: color-mix(in srgb, var(--blue) 55%, var(--card)); border-color: var(--blue); }
+.thospitalit-lost .thospitalit-grid span:not(.thospitalit-s) { background: color-mix(in srgb, var(--red) 25%, var(--card)); border-color: var(--red); }
+.thospitalit-role { font: 700 11px/1 var(--mono); padding: 3px 6px; border-radius: 6px; margin: 2px; display: inline-block; color: var(--text); border: 1.5px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); }
+.thospitalit-role.r0 { --c: var(--purple); } .thospitalit-role.r1 { --c: var(--blue); } .thospitalit-role.r2 { --c: var(--green); }
+.thospitalit-mcard .hd { white-space: normal; margin-bottom: 4px; }
+.thospitalit-mcard small { display: block; font: 500 11.5px/1.3 var(--sans); color: var(--muted); margin-top: 4px; }
+.thospitalit-row.thospitalit-good-row { background: color-mix(in srgb, var(--green) 18%, transparent); border-radius: 6px; padding: 1px 5px; margin-left: -5px; margin-right: -5px; }
+.thospitalit-row.thospitalit-good-row b { color: var(--green); }
+.thospitalit-kcard .thospitalit-row { margin-top: 5px; }
+.thospitalit-kcard .thospitalit-row small { font-size: 12.5px; }
+.thospitalit-kcard .thospitalit-row b { font-size: 13.5px; }

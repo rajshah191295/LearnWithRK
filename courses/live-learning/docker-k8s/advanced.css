@@ -1,0 +1,81 @@
+/* Docker & Kubernetes · Advanced lessons (advanced.js). Every class and id starts with dk-a-.
+ * Tone classes (gray/blue/green/red/amber/purple) set --c; these rules read it with a fallback. */
+
+.dk-a-note {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 8px;
+  font: 500 13px/1.4 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.dk-a-note b { color: var(--text); }
+.dk-a-sm { font: 500 12.5px/1.35 var(--sans); color: var(--muted); }
+
+/* ---------- pods ---------- */
+.dk-a-pod {
+  box-sizing: border-box; padding: 6px 10px; border-radius: 10px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .45);
+}
+.dk-a-pn { font: 600 12.5px/1.3 var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dk-a-ps { display: flex; align-items: center; gap: 6px; margin-top: 4px; font: 500 12px/1.2 var(--mono); white-space: nowrap; }
+.dk-a-st { color: var(--c, var(--muted)); font-weight: 700; white-space: nowrap; }
+.dk-a-dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--c, var(--gray)); }
+.dk-a-lb {
+  font: 600 11px/1 var(--mono); font-style: normal; padding: 3px 6px; border-radius: 6px; margin-left: auto;
+  background: color-mix(in srgb, var(--blue) 14%, var(--card)); color: var(--text);
+  border: 1px solid color-mix(in srgb, var(--blue) 45%, transparent); transition: box-shadow var(--t);
+}
+.dk-a-lb.glow { --c: var(--blue); }
+.dk-a-ip { font: 500 11.5px/1 var(--mono); color: var(--muted); }
+.dk-a-cnt { font: 700 11.5px/1 var(--mono); color: var(--text); }
+.dk-a-pod .dk-a-ps .dk-a-ip { margin-left: 2px; }
+#dk-a-sv-p0 .dk-a-ps, #dk-a-sv-p1 .dk-a-ps, #dk-a-sv-p2 .dk-a-ps, #dk-a-sv-p3 .dk-a-ps { flex-wrap: wrap; row-gap: 5px; }
+
+/* rollout pods: version badge on top */
+.dk-a-pv { font: 700 12px/1 var(--mono); padding: 4px 6px; border-radius: 6px; color: var(--badge-ink); display: inline-block; }
+.dk-a-podv0 .dk-a-pv { background: var(--gray); }
+.dk-a-podv1 .dk-a-pv { background: var(--blue); }
+.dk-a-podv2 .dk-a-pv { background: var(--purple); }
+.dk-a-rs { margin-top: 4px; font: 500 11px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.dk-a-podv0 .dk-a-ps, .dk-a-podv1 .dk-a-ps, .dk-a-podv2 .dk-a-ps { margin-top: 6px; }
+
+/* ---------- services ---------- */
+.dk-a-eps { display: flex; flex-wrap: wrap; gap: 6px; }
+.dk-a-ep {
+  font: 600 12px/1 var(--mono); padding: 5px 8px; border-radius: 6px;
+  background: color-mix(in srgb, var(--green) 16%, var(--card)); border: 1px solid color-mix(in srgb, var(--green) 50%, transparent);
+}
+.dk-a-ep.hidden { display: none; }
+.dk-a-tr { display: flex; gap: 10px; align-items: baseline; margin-top: 5px; font: 500 12.5px/1.3 var(--sans); }
+.dk-a-tr b { flex: none; width: 92px; font: 700 12px/1.3 var(--mono); }
+.dk-a-tr span { color: var(--muted); }
+
+/* ---------- config & secrets ---------- */
+.dk-a-kvb {
+  margin-top: 5px; padding: 6px 8px; border-radius: 7px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent);
+}
+.dk-a-kvb i { display: block; font: 500 11.5px/1.3 var(--mono); font-style: normal; color: var(--muted); }
+.dk-a-kvb b { display: block; font: 700 13px/1.4 var(--mono); }
+.dk-a-cmd { font: 600 12.5px/1.2 var(--mono); color: var(--c, var(--red)); }
+.dk-a-box {
+  box-sizing: border-box; padding: 8px 10px; border-radius: 10px;
+  border: 1.5px solid var(--line-strong); background: color-mix(in srgb, var(--surface-2) 60%, var(--card));
+}
+.dk-a-box .field { --c: var(--gray); }
+.dk-a-box .field.green, .dk-a-box .field.red { transition: background-color var(--t); }
+.dk-a-box .field.green { --c: var(--green); }
+.dk-a-box .field.red { --c: var(--red); }
+.dk-a-sub { font: 600 11px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.dk-a-pr { font: 500 12.5px/1.3 var(--sans); padding: 5px 8px; margin-top: 5px; border-radius: 7px; background: color-mix(in srgb, var(--c, var(--purple)) 11%, transparent); }
+#dk-a-cs-cm .field b { white-space: nowrap; }
+
+/* ---------- rollout counters ---------- */
+.dk-a-cnt-bar {
+  box-sizing: border-box; display: flex; gap: 28px; align-items: center; padding: 8px 14px; border-radius: 9px;
+  border: 1.5px solid var(--line-strong); background: var(--card);
+}
+.dk-a-kv { display: inline-flex; align-items: baseline; gap: 7px; white-space: nowrap; }
+.dk-a-kv i { font: 500 12px/1 var(--mono); font-style: normal; color: var(--muted); }
+.dk-a-kv b { font: 700 15px/1 var(--mono); color: var(--text); }

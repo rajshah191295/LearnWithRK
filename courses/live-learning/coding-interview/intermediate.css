@@ -1,0 +1,16 @@
+/* mid lessons: every class and id starts with tcodinginte- (shared pieces live in core.css) */
+
+/* heap tree node */
+.tcodinginte-node {
+  box-sizing: border-box; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font: 700 20px/1 var(--mono); color: var(--text);
+  border: 2.5px solid var(--c, var(--blue));
+  background: color-mix(in srgb, var(--c, var(--blue)) 16%, var(--card));
+  box-shadow: 0 8px 18px -12px var(--c, var(--blue));
+}
+#tcodinginte-hp-arr { align-items: center; }
+.tcodinginte-hp-l { font: 600 12px/1.2 var(--sans); color: var(--muted); margin-right: 6px; white-space: nowrap; }
+.tcodinginte-hp-sw { gap: 5px; margin-top: 4px; }
+.tcodinginte-cell.tcodinginte-hp-sc { width: 36px; height: 40px; font-size: 14px; border-radius: 8px; }
+#tcodinginte-bf-q .row, #tcodinginte-df-sk .row { gap: 6px; }
+#tcodinginte-bf-q .chip, #tcodinginte-df-sk .chip { font-size: 12px; padding: 5px 8px; }

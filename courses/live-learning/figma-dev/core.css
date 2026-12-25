@@ -1,0 +1,77 @@
+/* Figma for Developers track. Shared stage pieces (fgd-*, used by every level) + Foundations visuals (fgd1-*).
+ * Tone classes (gray/blue/...) set --c; these rules read it as var(--c, fallback). */
+
+/* ---------- shared: design surface, selection, size badge ---------- */
+.fgd-art { box-sizing: border-box; background: var(--card); border: 1.5px solid var(--line-strong); border-radius: 10px; }
+.fgd-flabel { position: absolute; left: 2px; top: -19px; font: 600 11px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.fgd-sel { box-shadow: 0 0 0 2px var(--blue) !important; }
+.fgd-dim {
+  font: 700 11px/1 var(--mono); padding: 4px 7px; border-radius: 4px; white-space: nowrap; z-index: 6;
+  background: var(--blue); color: var(--badge-ink);
+}
+.fgd-tag {
+  display: inline-block; font: 700 11.5px/1 var(--mono); padding: 5px 8px; border-radius: 999px; white-space: nowrap;
+  color: var(--badge-ink); background: var(--c, var(--gray));
+}
+.fgd-note { font: 500 12.5px/1.4 var(--sans); color: var(--text); }
+.fgd-note b { color: var(--c, var(--text)); }
+
+/* ---------- shared: code card ---------- */
+.fgd-code { font: 500 12px/1.5 var(--mono); }
+.fgd-ln { padding: 1px 6px; border-radius: 5px; white-space: pre; color: var(--text); transition: background-color var(--t), opacity var(--t); }
+.fgd-ln.fgd-on { background: color-mix(in srgb, var(--c, var(--blue)) 24%, transparent); box-shadow: inset 3px 0 0 var(--c, var(--blue)); }
+.fgd-ln.fgd-mute { opacity: .35; }
+
+/* ---------- shared: red-line measurements ---------- */
+.fgd-mh, .fgd-mv { z-index: 7; box-sizing: border-box; }
+.fgd-mh { height: 10px; border-left: 1.5px solid var(--red); border-right: 1.5px solid var(--red); }
+.fgd-mh::before { content: ''; position: absolute; left: 0; right: 0; top: 4px; border-top: 1.5px solid var(--red); }
+.fgd-mv { width: 10px; border-top: 1.5px solid var(--red); border-bottom: 1.5px solid var(--red); }
+.fgd-mv::before { content: ''; position: absolute; top: 0; bottom: 0; left: 4px; border-left: 1.5px solid var(--red); }
+.fgd-mh b, .fgd-mv b {
+  position: absolute; font: 700 11px/1 var(--mono); padding: 3px 5px; border-radius: 4px; white-space: nowrap;
+  background: var(--red); color: var(--badge-ink);
+}
+.fgd-mh b { left: 50%; top: -19px; transform: translateX(-50%); }
+.fgd-mv b { left: 14px; top: 50%; transform: translateY(-50%); }
+
+/* ---------- shared: layer rows ---------- */
+.fgd-row {
+  display: flex; align-items: center; gap: 7px; padding: 4px 7px; margin-top: 3px; border-radius: 6px;
+  font: 500 12.5px/1.25 var(--sans); color: var(--text); white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, transparent); transition: background-color var(--t), opacity var(--t);
+}
+.fgd-row i { font-style: normal; font: 700 11px/1 var(--mono); width: 14px; text-align: center; color: var(--c, var(--muted)); }
+.fgd-row.fgd-gone { opacity: .4; text-decoration: line-through; }
+
+/* ================= Foundations: frames & layers ================= */
+.fgd1-pc { display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 30px; height: 100%; box-sizing: border-box; }
+.fgd1-av { width: 74px; height: 74px; border-radius: 50%; background: linear-gradient(135deg, var(--purple), var(--blue)); }
+.fgd1-pc b { font: 700 16px/1.2 var(--sans); color: var(--text); }
+.fgd1-pc small { font: 500 12.5px/1.2 var(--sans); color: var(--muted); }
+.fgd1-bt { margin-top: 18px; font: 600 13px/1 var(--sans); padding: 10px 26px; border-radius: 8px; background: var(--blue); color: var(--badge-ink); }
+.fgd1-ghost { margin-top: 6px; font: 600 11px/1 var(--mono); padding: 3px 8px; border-radius: 99px; border: 1.5px dashed var(--line-strong); color: var(--muted); opacity: .5; }
+.fgd1-ind1 { margin-left: 16px; }
+.fgd1-ind2 { margin-left: 32px; }
+.fgd1-tally { font: 700 15px/1.3 var(--mono); text-align: center; }
+
+/* ================= Foundations: inspect ================= */
+.fgd1-input { display: flex; align-items: center; padding: 0 18px; font: 500 20px/1 var(--sans); color: var(--muted); }
+.fgd1-btn {
+  display: flex; align-items: center; justify-content: center; border-radius: 12px;
+  background: var(--blue); color: var(--badge-ink); font: 600 24px/1 var(--sans);
+}
+.fgd1-spec .field { white-space: nowrap; }
+
+/* ================= Foundations: export ================= */
+.fgd1-asset {
+  display: flex; align-items: center; gap: 8px; box-sizing: border-box; padding: 5px 9px; border-radius: 8px; z-index: 5;
+  font: 600 12.5px/1.2 var(--mono); white-space: nowrap; color: var(--text);
+  background: var(--card); border: 1.5px solid var(--line-strong);
+}
+.fgd1-asset i { font-style: normal; width: 18px; text-align: center; }
+.fgd1-bin .hd { margin-bottom: 0; }
+.fgd1-icon { position: relative; width: 96px; height: 96px; margin: 6px auto 4px; border: 1.5px dashed var(--blue); border-radius: 4px; }
+.fgd1-icon::before { content: ''; position: absolute; inset: 8px; border: 1px solid color-mix(in srgb, var(--red) 60%, transparent); }
+.fgd1-icon span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 700 54px/1 var(--sans); color: var(--text); }
+.fgd1-cap { font: 500 11.5px/1.35 var(--mono); color: var(--muted); text-align: center; white-space: normal; }

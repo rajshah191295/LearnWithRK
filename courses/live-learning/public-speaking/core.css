@@ -1,0 +1,136 @@
+/* Public Speaking track: shared stage kit (pbs-, used by all four level files) + Foundations visuals (pbs1*-).
+ * Tone classes (gray/blue/green/...) set --c; these rules only read it. */
+
+/* ---------- shared kit ---------- */
+.pbs-box {
+  box-sizing: border-box; border-radius: 10px; padding: 7px 10px; font: 500 13px/1.35 var(--sans); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.pbs-box b { font-weight: 700; }
+.pbs-lab { font: 700 11.5px/1.2 var(--mono); color: var(--muted); letter-spacing: .02em; white-space: nowrap; }
+.pbs-cap { font: 500 12px/1.35 var(--sans); color: var(--muted); margin-top: 6px; }
+.pbs-cap b { color: var(--text); }
+.pbs-dim { opacity: .28; }
+.pbs-off { display: none !important; }
+.pbs-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.pbs-tag {
+  font: 700 12px/1 var(--mono); text-align: center; padding: 6px 10px; border-radius: 999px; white-space: nowrap; z-index: 4;
+  color: var(--badge-ink); background: var(--c, var(--gray)); box-shadow: 0 6px 14px -8px var(--c, var(--gray));
+}
+.pbs-row {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+  font: 500 12.5px/1.3 var(--sans); padding: 5px 0; border-top: 1px dashed var(--line);
+}
+.pbs-row > span { color: var(--muted); white-space: nowrap; }
+.pbs-row > b { text-align: right; font-weight: 600; color: var(--text); }
+.pbs-row.bad > span, .pbs-row.bad > b { color: var(--red); }
+.pbs-row.bad > b { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--red) 60%, transparent); }
+.pbs-row.good > span, .pbs-row.good > b { color: var(--green); }
+.pbs-bar { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; margin-top: 7px; font: 500 12px/1.2 var(--sans); transition: opacity var(--t); }
+.pbs-bar > span { color: var(--muted); white-space: nowrap; min-width: 70px; }
+.pbs-bar > i { position: relative; display: block; height: 12px; border-radius: 6px; background: var(--surface-2); }
+.pbs-bar > i > em { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 6px; background: var(--c, var(--accent)); transition: width var(--t); }
+.pbs-bar > b { font: 700 12px/1 var(--mono); color: var(--text); white-space: nowrap; }
+
+/* people: head, body, eyes, three mouths */
+.pbs-fig { text-align: center; z-index: 3; }
+.pbs-svg { display: block; width: 64px; height: 64px; overflow: visible; }
+.pbs-svg .pbs-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 65%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; transition: fill var(--t), stroke var(--t); }
+.pbs-svg .pbs-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; transition: fill var(--t), stroke var(--t); }
+.pbs-svg .pbs-eye { fill: var(--text); }
+.pbs-svg .pbs-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.pbs-fig:not(.pbs-hap):not(.pbs-sad) .pbs-mo-ok, .pbs-fig.pbs-hap .pbs-mo-hap, .pbs-fig.pbs-sad .pbs-mo-sad { opacity: 1; }
+.pbs-fig b, .pbs-fig small { display: block; width: 140px; margin-left: -38px; text-align: center; white-space: nowrap; }
+.pbs-fig b { font: 700 13px/1.2 var(--sans); color: var(--text); margin-top: 3px; }
+.pbs-fig small { font: 500 11.5px/1.2 var(--mono); color: var(--muted); }
+
+/* speech / thought bubbles: pbs-bl (tail down-left), pbs-br (down-right), pbs-th (thought) */
+.pbs-bub {
+  box-sizing: border-box; padding: 7px 11px; border-radius: 12px; z-index: 4;
+  font: 500 13px/1.35 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .5);
+}
+.pbs-bub::after {
+  content: ''; position: absolute; width: 11px; height: 11px; transform: rotate(45deg);
+  background: inherit; border: 0 solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+}
+.pbs-bub.pbs-bl::after { bottom: -7.5px; left: 22px; border-right-width: 2px; border-bottom-width: 2px; }
+.pbs-bub.pbs-br::after { bottom: -7.5px; right: 22px; border-right-width: 2px; border-bottom-width: 2px; }
+.pbs-bub.pbs-th { border-style: dashed; border-radius: 20px; font-style: italic; }
+.pbs-bub.pbs-th::after { display: none; }
+
+/* ---------- 1. why nerves happen ---------- */
+.pbs1a-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.pbs1a-ax { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+.pbs1a-zero { fill: none; stroke: var(--amber); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.pbs1a-yl { font: 500 11px var(--mono); fill: var(--muted); text-anchor: end; }
+.pbs1a-xl { font: 500 11px var(--mono); fill: var(--muted); text-anchor: middle; }
+.pbs1a-note { font: 600 11px var(--mono); fill: var(--amber); }
+.pbs1a-ln { fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0;
+  transition: stroke-dashoffset calc(1.2s / var(--spd)) ease, opacity var(--t); }
+.pbs1a-ln.drawn { stroke-dashoffset: 0; opacity: 1; }
+.pbs1a-red { stroke: var(--red); }
+.pbs1a-green { stroke: var(--green); }
+.pbs1a-big { font: 600 13px/1 var(--sans); color: var(--muted); }
+.pbs1a-big b { font: 800 34px/1.1 var(--sans); color: var(--text); margin-right: 4px; }
+.pbs1a-dots { display: flex; gap: 8px; margin: 4px 0 2px; }
+.pbs1a-dot { display: block; width: 16px; height: 16px; border-radius: 50%; background: var(--surface-2); border: 2px solid var(--line-strong); transition: background-color var(--t), border-color var(--t); }
+.pbs1a-dot.pbs1a-guess { border-color: var(--red); border-style: dashed; }
+.pbs1a-dot.pbs1a-on { background: var(--red); border-color: var(--red); }
+.pbs1a-breath { display: flex; align-items: center; gap: 12px; margin: 4px 0; }
+.pbs1a-ball { flex: none; display: block; width: 34px; height: 34px; border-radius: 50%; background: color-mix(in srgb, var(--blue) 45%, var(--card)); border: 2px solid var(--blue);
+  animation: pbs1a-box 8s linear infinite; }
+.pbs1a-bt { font: 600 12px/1.35 var(--mono); color: var(--text); }
+@keyframes pbs1a-box { 0% { transform: scale(.6); } 25% { transform: scale(1.15); } 50% { transform: scale(1.15); } 75% { transform: scale(.6); } 100% { transform: scale(.6); } }
+
+/* ---------- 2. shaping a talk for the ear ---------- */
+.pbs1b-road { box-sizing: border-box; border-radius: 17px; background: color-mix(in srgb, var(--gray) 18%, var(--card));
+  border: 2px solid var(--line-strong); background-image: linear-gradient(90deg, var(--line-strong) 50%, transparent 50%);
+  background-size: 28px 2px; background-repeat: repeat-x; background-position: 0 50%; }
+.pbs1b-stop { box-sizing: border-box; border-radius: 50%; background: var(--card); border: 3px solid var(--c, var(--line-strong)); z-index: 2; }
+.pbs1b-stop.blue, .pbs1b-stop.green, .pbs1b-stop.amber { background: var(--c); }
+.pbs1b-walk { box-sizing: border-box; border-radius: 50%; background: var(--purple); border: 3px solid var(--card); box-shadow: 0 0 0 2px var(--purple); z-index: 3; }
+.pbs1b-fog { box-sizing: border-box; border-radius: 14px; z-index: 4; display: flex; align-items: center; justify-content: center;
+  font: 600 14px/1.2 var(--sans); color: var(--muted); font-style: italic;
+  background: color-mix(in srgb, var(--surface-2) 88%, transparent); backdrop-filter: blur(3px); }
+.pbs1b-sign { font: 700 11.5px/1 var(--mono); padding: 5px 8px; border-radius: 6px; white-space: nowrap; color: var(--badge-ink); background: var(--purple); }
+.pbs1b-rc { font: 600 11px/1 var(--mono); text-align: center; padding: 4px 0; border-radius: 999px; color: var(--green); border: 1.5px dashed var(--green); white-space: nowrap; }
+.pbs1b-map { margin-top: 6px; padding: 5px 7px; border-radius: 7px; font: 600 12px/1.3 var(--sans); background: color-mix(in srgb, var(--purple) 14%, var(--card)); color: var(--text); transition: opacity var(--t); }
+#pbs1b-c0, #pbs1b-c1, #pbs1b-c2, #pbs1b-c3, #pbs1b-c4 { font-size: 13px; }
+
+/* ---------- 3. stance, gestures and eye contact ---------- */
+.pbs1c-fig { z-index: 2; }
+.pbs1c-big { display: block; width: 160px; height: 250px; overflow: visible; }
+.pbs1c-box { fill: none; stroke: var(--purple); stroke-width: 2; stroke-dasharray: 6 5; opacity: 0; transition: opacity var(--t); }
+.pbs1c-box.pbs1c-on { opacity: 1; }
+.pbs1c-leg { fill: none; stroke: var(--blue); stroke-width: 9; stroke-linecap: round; }
+.pbs1c-feet { fill: none; stroke: var(--line-strong); stroke-width: 5; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.pbs1c-plant .pbs1c-feet { opacity: 1; stroke: var(--green); }
+.pbs1c-body { fill: color-mix(in srgb, var(--blue) 60%, var(--card)); stroke: var(--blue); stroke-width: 2.5; }
+.pbs1c-head { fill: color-mix(in srgb, var(--blue) 16%, var(--card)); stroke: var(--blue); stroke-width: 2.5; }
+.pbs1c-face circle { fill: var(--text); }
+.pbs1c-face path { fill: none; stroke: var(--text); stroke-width: 2.4; stroke-linecap: round; }
+.pbs1c-away .pbs1c-face { opacity: 0; }
+.pbs1c-p { opacity: 0; transition: opacity var(--t); }
+.pbs1c-p path { fill: none; stroke: var(--blue); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.pbs1c-p circle { fill: color-mix(in srgb, var(--blue) 16%, var(--card)); stroke: var(--blue); stroke-width: 2.5; }
+.pbs1c-p .pbs1c-fing { stroke-width: 4; }
+.pbs1c-back .pbs1c-p-back, .pbs1c-down .pbs1c-p-down, .pbs1c-open .pbs1c-p-open, .pbs1c-three .pbs1c-p-three { opacity: 1; }
+.pbs1c-sway .pbs1c-big { animation: pbs1c-sway 1.4s ease-in-out infinite; transform-origin: 80px 240px; }
+@keyframes pbs1c-sway { 0%, 100% { transform: rotate(-4deg) translateX(-6px); } 50% { transform: rotate(4deg) translateX(6px); } }
+.pbs1c-st { box-sizing: border-box; }
+.pbs1c-slide { box-sizing: border-box; border: 2px solid var(--line-strong); border-radius: 6px; background: var(--card);
+  display: flex; align-items: center; justify-content: center; font: 600 11px var(--mono); color: var(--muted); }
+.pbs1c-room { display: block; width: 100%; height: auto; overflow: visible; }
+.pbs1c-stage { fill: color-mix(in srgb, var(--amber) 16%, var(--card)); stroke: var(--amber); stroke-width: 1.5; }
+.pbs1c-tx { font: 600 11px var(--mono); fill: var(--muted); text-anchor: middle; }
+.pbs1c-me { fill: var(--blue); }
+.pbs1c-seat { fill: var(--surface-2); stroke: var(--line-strong); stroke-width: 2; transition: fill var(--t), stroke var(--t); }
+.pbs1c-seat.pbs1c-seen { fill: color-mix(in srgb, var(--green) 45%, var(--card)); stroke: var(--green); }
+.pbs1c-seat.pbs1c-now { fill: var(--green); }
+.pbs1c-beam { fill: none; stroke: var(--green); stroke-width: 3; stroke-dasharray: 6 5; opacity: 0; transition: opacity var(--t); }
+.pbs1c-beam.pbs1c-on { opacity: 1; }
+.pbs1c-zone { fill: color-mix(in srgb, var(--surface-2) 40%, transparent); stroke: var(--line-strong); stroke-width: 1.2; stroke-dasharray: 5 4; }

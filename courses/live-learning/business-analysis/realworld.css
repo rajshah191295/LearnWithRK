@@ -1,0 +1,24 @@
+/* Business Analysis & Requirements: Real world lessons (realworld.js). Shared bza- styles live in core.css. */
+.bza-seg {
+  box-sizing: border-box; border-radius: 8px; padding: 4px 5px; z-index: 3; text-align: center;
+  display: flex; flex-direction: column; justify-content: center;
+  font: 600 11px/1.2 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+}
+.bza-seg small { font: 500 10.5px/1.2 var(--mono); color: var(--muted); margin-top: 2px; }
+.bza-seg.bza-on { border-color: var(--c); background: color-mix(in srgb, var(--c, var(--gray)) 32%, var(--card)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c, var(--gray)) 25%, transparent); }
+.bza-dots { color: var(--c, var(--accent)); letter-spacing: 1px; font-size: 12px; }
+.bza-sq {
+  box-sizing: border-box; border-radius: 6px; z-index: 3;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 70%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 40%, var(--card));
+}
+.bza-vbar {
+  box-sizing: border-box; border-radius: 6px 6px 2px 2px; z-index: 3; display: flex; justify-content: center; align-items: flex-start;
+  border: 1.5px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 38%, var(--card));
+}
+.bza-vbar span { font: 700 12px/1 var(--mono); color: var(--text); margin-top: -18px; }
+.bza-vbar.bza-on { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c, var(--gray)) 22%, transparent); }
+.bza-phase { padding: 4px 4px; }
+.bza-phase .bza-jp { font-size: 14px; }

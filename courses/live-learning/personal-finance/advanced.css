@@ -1,0 +1,23 @@
+/* Personal Finance Basics track: Advanced visuals (advanced.js). Every class and id starts with pfb-. */
+
+/* ---------- tax slabs ---------- */
+.pfb-slab { box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-align: center; border-radius: 6px 6px 0 0;
+  font: 700 12px/1.25 var(--mono); color: var(--badge-ink); white-space: nowrap;
+  background: color-mix(in srgb, var(--c) 82%, var(--card)); border: 2px solid var(--c); }
+.pfb-slab.pfb-ghost { color: var(--muted); background: transparent; border-style: dashed; }
+.pfb-tick { text-align: center; font: 600 11px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.pfb-vmark { width: 0; border-left: 2px dashed var(--purple); }
+.pfb-vmark span { position: absolute; top: -18px; left: -30px; width: 60px; text-align: center; font: 700 11.5px/1 var(--mono); color: var(--purple); }
+.pfb-brk { display: flex; justify-content: space-between; padding: 3px 7px; margin-top: 2px; border-radius: 6px; font: 600 12px/1.3 var(--mono); transition: background-color var(--t); }
+.pfb-brk.pfb-on { background: color-mix(in srgb, var(--amber) 28%, transparent); box-shadow: none; }
+
+/* ---------- NISA columns ---------- */
+.pfb-nc { position: absolute; top: 0; width: 120px; height: 330px; }
+#pfb-ni-n { transition: opacity var(--t); }
+
+/* ---------- averaging in ---------- */
+.pfb-pr { position: absolute; left: -8px; right: -8px; text-align: center; font: 700 11.5px/1.2 var(--mono); color: var(--text); }
+.pfb-col.pfb-on .pfb-bar { box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 55%, transparent); }
+.pfb-hline { height: 0; border-top: 2px dashed var(--c); z-index: 3; }
+.pfb-hline span { position: absolute; right: 0; top: -17px; font: 700 11px/1 var(--mono); color: var(--c); white-space: nowrap;
+  background: var(--stage); padding: 1px 4px; border-radius: 4px; }

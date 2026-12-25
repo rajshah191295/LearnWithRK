@@ -1,0 +1,19 @@
+/* Non-profits & NGOs track: Advanced lessons (level 'adv'). Every class and id starts with tnonprofits-. */
+
+/* governance: programme / core split bar */
+.tnonprofits-split { display: flex; height: 30px; margin: 8px 0 6px; border-radius: 8px; overflow: hidden; border: 1.5px solid var(--line-strong); }
+.tnonprofits-split span { display: flex; align-items: center; justify-content: center; font: 700 11.5px/1 var(--mono); color: var(--text); white-space: nowrap; overflow: hidden; }
+.tnonprofits-split .tnonprofits-sp-p { background: color-mix(in srgb, var(--blue) 26%, var(--card)); }
+.tnonprofits-split .tnonprofits-sp-c { background: color-mix(in srgb, var(--amber) 34%, var(--card)); }
+
+/* risk register: 5 x 5 heat map and risk dots */
+.tnonprofits-hm { display: grid; grid-template-columns: repeat(5, 50px); grid-template-rows: repeat(5, 50px); border: 1.5px solid var(--line-strong); border-radius: 8px; overflow: hidden; }
+.tnonprofits-hm span { display: flex; align-items: flex-end; justify-content: flex-end; padding: 3px 5px; font: 600 10.5px/1 var(--mono); color: var(--muted); border: .5px solid color-mix(in srgb, var(--line-strong) 60%, transparent); }
+.tnonprofits-hm-green { background: color-mix(in srgb, var(--green) 28%, var(--card)); }
+.tnonprofits-hm-amber { background: color-mix(in srgb, var(--amber) 32%, var(--card)); }
+.tnonprofits-hm-red { background: color-mix(in srgb, var(--red) 30%, var(--card)); }
+.tnonprofits-dot {
+  box-sizing: border-box; border-radius: 50%; z-index: 5; display: flex; align-items: center; justify-content: center;
+  font: 800 13px/1 var(--sans); color: #fff; background: var(--purple); border: 2px solid var(--card);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .25); transition: left var(--t), top var(--t), opacity var(--t);
+}

@@ -1,0 +1,25 @@
+/* Real world lessons: every class and id starts with tst-p- (shared tst- pieces are in core.css) */
+.tst-p-hist { display: flex; align-items: flex-end; gap: 4px; height: 90px; margin-top: 8px; }
+.tst-p-col { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
+.tst-p-col i { display: block; border-radius: 3px 3px 0 0; background: var(--c, var(--blue)); min-height: 2px; transition: height calc(.8s / var(--spd)) ease; }
+.tst-p-axis { display: flex; justify-content: space-between; font: 500 10.5px/1 var(--mono); color: var(--muted); margin-top: 4px; }
+.tst-p-ev { box-sizing: border-box; padding: 6px 8px; border-radius: 8px; font: 500 12px/1.35 var(--sans); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card)); }
+.tst-p-ev b { display: block; font: 700 11.5px/1.3 var(--mono); color: var(--c, var(--muted)); }
+.tst-p-seg {
+  box-sizing: border-box; display: flex; align-items: center; justify-content: center;
+  border-radius: 6px; font: 700 11px/1 var(--mono); color: var(--badge-ink);
+  background: var(--c, var(--gray)); border: 1px solid var(--card);
+  transition: left var(--t), width var(--t), opacity var(--t);
+}
+.tst-p-sheet { width: 100%; border-collapse: collapse; font: 500 12px/1.35 var(--sans); }
+.tst-p-sheet th { font: 700 11px/1.3 var(--mono); text-align: left; color: var(--muted); padding: 4px 6px; border-bottom: 1.5px solid var(--line-strong); }
+.tst-p-sheet td { padding: 5px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tst-p-vm { box-sizing: border-box; padding: 6px 8px; border-radius: 8px; text-align: center; font: 600 12px/1.3 var(--sans); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card)); }
+.tst-p-vm small { display: block; font: 500 11px/1.3 var(--mono); color: var(--muted); }
+.tst-p-runs { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 6px; }
+.tst-p-runs i { display: inline-block; width: 9px; height: 16px; border-radius: 2px; background: var(--c, var(--green)); transition: background-color var(--t); }
+.tst-p-bars .tst-row { margin-top: 4px; }

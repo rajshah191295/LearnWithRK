@@ -1,0 +1,79 @@
+{
+  "id": "jikoshoukai",
+  "group": "japanese",
+  "level": "beginner",
+  "school": "japanese",
+  "hours": 8,
+  "stack": ["Audacity", "OJAD", "Jisho.org", "Anki"],
+  "skills": [
+    ["Self-introduction (自己紹介)", "自己紹介"],
+    ["Interview keigo", "面接の敬語"],
+    ["Pronunciation and pitch accent", "発音とアクセント"],
+    ["Speaking with a time limit", "時間内に話す力"],
+    ["Self-review", "自己評価"]
+  ],
+  "title": ["2-minute self-introduction for a Japanese job interview", "日本語の就職面接のための 2 分間の自己紹介"],
+  "summary": [
+    "Write, practise and record a 2-minute 自己紹介 for a job interview in polite Japanese, then review the recording and improve it.",
+    "就職面接用の 2 分間の自己紹介を丁寧な日本語で書いて練習し、録音して見直し、改善します。"
+  ],
+  "learn": [
+    ["Build a self-introduction in the order Japanese interviewers expect: greeting, name, background, strengths, motivation, closing", "日本の面接官が期待する順序（あいさつ、名前、経歴、強み、志望動機、結び）で自己紹介を組み立てる"],
+    ["Use interview keigo correctly: です/ます, humble forms such as `申します` and `おります`", "面接の敬語を正しく使う：です/ます、`申します` や `おります` などの謙譲語"],
+    ["Speak at a steady pace within 2 minutes", "2 分以内に、落ち着いた速さで話す"],
+    ["Review your own recording with a checklist and fix specific problems", "チェックリストで自分の録音を見直し、具体的な問題を直す"]
+  ],
+  "build": [
+    ["A written script of about 500–600 Japanese characters, with furigana where you need it", "必要な所にふりがなを付けた、約 500〜600 字の原稿"],
+    ["An English version of the same script, so you know exactly what you are saying", "自分が何を言っているか正確にわかる、同じ原稿の英語版"],
+    ["A list of 10 key words and phrases with their readings and pitch accent", "読みとアクセントを付けた、重要な語句 10 個のリスト"],
+    ["A first recording and a final recording, both under 2 minutes", "どちらも 2 分以内の、最初の録音と最終の録音"],
+    ["A filled-in self-review checklist for each recording", "各録音について記入した自己評価のチェックリスト"]
+  ],
+  "before": ["business-japanese", "japanese-culture", "communication"],
+  "steps": [
+    {"t": ["Plan the content", "内容を計画する"],
+     "d": ["In English or Japanese notes, write one or two points for each part: greeting, name, education or work history, one strength with a short real example, why this company, and a closing. Choose a real or fictional company and keep it specific.",
+           "英語か日本語のメモで、各部分について 1〜2 点ずつ書きます。あいさつ、名前、学歴や職歴、短い実例を付けた強み 1 つ、その会社を選んだ理由、結びです。実在または架空の会社を 1 つ選び、具体的に書きます。"]},
+    {"t": ["Write the script", "原稿を書く"],
+     "d": ["Write the full script in です/ます form. Use humble forms for yourself (`申します`, `おります`, `いたします`) and keep sentences short: one idea per sentence. Write it yourself; do not copy a sample from a website or book. Aim for 500–600 characters.",
+           "原稿全体を です/ます 形で書きます。自分のことには謙譲語（`申します`、`おります`、`いたします`）を使い、1 文に 1 つの内容で短く書きます。Web サイトや本の例文は写さず、自分で書きます。500〜600 字を目安にします。"]},
+    {"t": ["Check the Japanese", "日本語を確認する"],
+     "d": ["Look up any word you are unsure of in `Jisho.org`. Check that you do not use honorific forms (尊敬語) for yourself by mistake. If possible, ask a teacher or a fluent friend to read it, and note every change they make and why.",
+           "自信のない語は `Jisho.org` で調べます。自分のことに誤って尊敬語を使っていないか確認します。できれば先生や日本語が堪能な友人に読んでもらい、直された箇所と理由をすべて記録します。"]},
+    {"t": ["Work on pronunciation", "発音を練習する"],
+     "d": ["Pick the 10 words that matter most (your job title, the company name, key verbs). Check their pitch accent in `OJAD` and listen to its sample. Add them to `Anki` and practise them until you can say them without stopping.",
+           "最も大事な語を 10 個選びます（職種、会社名、主な動詞など）。`OJAD` でアクセントを確認し、音声を聞きます。`Anki` に入れ、止まらずに言えるまで練習します。"]},
+    {"t": ["Practise in sections", "部分ごとに練習する"],
+     "d": ["Read each section aloud five times, then say it looking at only a keyword list. Then do the full script with a timer. If it is over 2 minutes, cut content rather than speaking faster.",
+           "各部分を 5 回音読し、次にキーワードの一覧だけを見て話します。それから全体をタイマーで計って話します。2 分を超えたら、速く話すのではなく内容を削ります。"]},
+    {"t": ["Record and review", "録音して見直す"],
+     "d": ["Record yourself with `Audacity` or a phone. Listen once without the script and fill in a checklist: time, long pauses, filler sounds (えーと, あの), keigo mistakes, unclear words, and whether the strength example was clear. Pick the two biggest problems.",
+           "`Audacity` かスマートフォンで録音します。原稿を見ずに 1 回聞き、チェックリストを記入します。時間、長い間、つなぎ言葉（えーと、あの）、敬語の誤り、聞き取りにくい語、強みの例がわかりやすかったか、です。最も大きな問題を 2 つ選びます。"]},
+    {"t": ["Improve and record again", "改善してもう一度録音する"],
+     "d": ["Fix the two problems, practise again, and make a final recording a few days later. Fill in the checklist again and compare. If you can, practise once with a friend asking a surprise follow-up question.",
+           "2 つの問題を直してもう一度練習し、数日後に最終の録音をします。チェックリストをもう一度記入して比べます。できれば友人に予想外の質問を 1 つしてもらい、練習します。"]}
+  ],
+  "done": [
+    ["The final recording is between 1 minute 45 seconds and 2 minutes", "最終の録音が 1 分 45 秒から 2 分の間に収まっている"],
+    ["The script uses です/ます throughout and no honorific forms for yourself", "原稿全体が です/ます で書かれ、自分に尊敬語を使っていない"],
+    ["The script has all six parts: greeting, name, background, strength, motivation, closing", "原稿に 6 つの部分（あいさつ、名前、経歴、強み、志望動機、結び）がすべてある"],
+    ["The final recording has fewer filler sounds than the first, counted on the checklist", "チェックリストで数えると、最終の録音のつなぎ言葉が最初より少ない"],
+    ["You can give the introduction without reading the script", "原稿を読まずに自己紹介ができる"]
+  ],
+  "pitfalls": [
+    ["Using 尊敬語 for yourself, for example `いらっしゃいます` about your own experience. Use humble forms such as `おります` for yourself.", "自分に尊敬語を使うこと。例えば自分の経験について `いらっしゃいます` と言うことです。自分には `おります` などの謙譲語を使います。"],
+    ["Writing a script that is too long and then rushing. Japanese interviewers value a calm pace; cut words instead.", "長すぎる原稿を書いて早口になること。日本の面接では落ち着いた話し方が好まれます。言葉を削りましょう。"],
+    ["Memorising the script word for word. You freeze if you forget one line; practise from a keyword list too.", "原稿を一字一句丸暗記すること。1 行忘れると止まってしまいます。キーワードの一覧からも練習しましょう。"],
+    ["Listing strengths with no example. Give one short, real situation that shows the strength.", "例のない強みを並べること。その強みがわかる、短く具体的な場面を 1 つ話しましょう。"]
+  ],
+  "stretch": [
+    ["Make a 1-minute and a 30-second version for different situations", "場面に合わせた 1 分版と 30 秒版を作る"],
+    ["Prepare answers to three common follow-up questions, such as why you want to work in Japan", "「なぜ日本で働きたいのか」など、よくある追加の質問 3 つへの答えを準備する"],
+    ["Record a video to check posture, eye contact and bowing", "動画を撮り、姿勢、視線、お辞儀を確認する"]
+  ],
+  "show": [
+    "Keep the script (Japanese and English), the key-word list, both recordings and both checklists in one folder. Write a short note on what you changed between the first and final recordings and why. Share the recording only if you are comfortable doing so.",
+    "原稿（日本語と英語）、重要語のリスト、2 つの録音、2 つのチェックリストを 1 つのフォルダにまとめます。最初と最終の録音の間で何をなぜ変えたかを短く書きます。録音は、共有してもよいと思える場合だけ公開しましょう。"
+  ]
+}

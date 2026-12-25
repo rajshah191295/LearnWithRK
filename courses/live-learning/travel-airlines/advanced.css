@@ -1,0 +1,11 @@
+/* Travel & Airlines: Advanced lessons (prefix tvl-). Shared styles are in core.css. */
+.tvl-otab { box-sizing: border-box; }
+.tvl-otab.card { padding: 4px 10px; border-radius: 8px; border-width: 1.5px; }
+.tvl-otab.card.tvl-on { --c: var(--green); }
+.tvl-orow { display: grid; grid-template-columns: 1.1fr 1fr 1fr 1.3fr; gap: 6px; font: 600 12.5px/1.35 var(--mono); color: var(--text); }
+.tvl-orow span { text-align: right; white-space: nowrap; }
+.tvl-orow span:first-child { text-align: left; }
+.tvl-orow.tvl-oh { font: 600 11.5px/1.25 var(--sans); color: var(--muted); padding: 0 11px; }
+.tvl-orow.tvl-oh span { white-space: normal; }
+.tvl-tight .hd { margin-bottom: 2px; }
+.tvl-tight .field { margin-top: 3px; padding: 4px 8px; }

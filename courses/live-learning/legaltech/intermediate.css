@@ -1,0 +1,26 @@
+/* Legal & LegalTech track: Intermediate lessons (intermediate.js). Every class and id starts with lgt2-.
+ * Shared node / list / side-panel classes (lgt1-*) come from core.css. */
+.stage .item[id^="lgt2-"] .hd { white-space: normal; }
+.lgt2-on { color: var(--text) !important; font-weight: 800 !important; background: color-mix(in srgb, var(--amber) 18%, transparent); }
+
+/* lesson 1: step timeline */
+.lgt2-hdr { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font: 600 13.5px/1.3 var(--sans); color: var(--text); }
+.lgt2-key { font: 500 12px/1.2 var(--sans); color: var(--muted); }
+.lgt2-key::before { content: ''; display: inline-block; width: 14px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.lgt2-kb::before { background: color-mix(in srgb, var(--gray) 45%, var(--card)); border: 1.5px solid var(--gray); }
+.lgt2-kg::before { background: color-mix(in srgb, var(--green) 55%, var(--card)); border: 1.5px solid var(--green); }
+.lgt2-rl { box-sizing: border-box; display: flex; align-items: center; padding: 0 8px; border-radius: 7px; font: 600 13px/1.15 var(--sans); color: var(--muted); transition: background var(--t), color var(--t); }
+.lgt2-bar { box-sizing: border-box; border-radius: 4px; background: color-mix(in srgb, var(--c, var(--gray)) 45%, var(--card)); border: 1.5px solid var(--c, var(--gray)); }
+.lgt2-tot { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+
+/* bar rows inside a card (wider label column than core) */
+.lgt2-brow { display: flex; align-items: center; gap: 8px; margin-top: 6px; font: 500 12.5px/1.2 var(--sans); }
+.lgt2-brow span { width: 130px; flex: none; color: var(--text); }
+.lgt2-brow i { display: block; height: 16px; border-radius: 4px; background: color-mix(in srgb, var(--c, var(--gray)) 50%, var(--card)); border: 1.5px solid var(--c, var(--gray)); }
+.lgt2-brow b { font: 700 12px/1 var(--mono); white-space: nowrap; }
+
+/* lesson 3: KPI tiles */
+.lgt2-tile { box-sizing: border-box; border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card)); }
+.lgt2-tile small { font: 600 11.5px/1.2 var(--sans); color: var(--muted); }
+.lgt2-tile b { font: 800 22px/1.1 var(--mono); color: var(--text); }

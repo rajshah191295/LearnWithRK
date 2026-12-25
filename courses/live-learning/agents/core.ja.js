@@ -585,7 +585,7 @@
         a.send('ag1-pl-err', 'ag1-pl-pn', 'DB タイムアウト', 'bad');
       }, wait: 2800 },
       { line: [1, 22, 23], say: '<b>再計画</b>: プランナーは失敗したステップの直後に「Load backup CSV」を追加します。後続のステップは 1 つずつ下がります。', run: function (a) {
-        a.set('ag1-pl-pnv', '+1 ステップ: バックアップ CSV');
+        a.set('ag1-pl-pnv', '+1 ステップ: CSV を退避');
         tone(a, 'ag1-pl-err', 'amber');
         a.text('ag1-pl-eh', '再計画');
         a.text('ag1-pl-eb', '新しいステップ 3: <b>Load backup CSV</b>');

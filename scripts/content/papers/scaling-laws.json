@@ -1,0 +1,78 @@
+{
+  "id": "scaling-laws",
+  "kind": "paper",
+  "year": 2020,
+  "authors": "Kaplan et al.",
+  "org": "OpenAI",
+  "venue": "arXiv preprint",
+  "url": "https://arxiv.org/abs/2001.08361",
+  "family": "scaling",
+  "builds": ["gpt2"],
+  "tracks": ["llm", "neural", "stats"],
+  "title": ["Scaling Laws for Neural Language Models", "Scaling Laws for Neural Language Models"],
+  "short": ["Scaling laws", "スケーリング則"],
+  "one": [
+    "The test loss of Transformer language models falls along smooth power laws as model size, data and compute grow, so the results of large training runs can be predicted from small ones.",
+    "Transformer の言語モデルのテスト損失は、モデルの大きさ・データ量・計算量が増えるにつれて滑らかなべき乗則に沿って下がります。そのため、大規模な学習の結果を小さな実験から予測できます。"
+  ],
+  "problem": [
+    "Training a large model is expensive, and in 2019 there was little guidance on how to spend a compute budget. Should you build a bigger model, use more data, or train longer? Each team tuned these choices by trial and error.",
+    "大規模モデルの学習には費用がかかりますが、2019 年当時は計算予算の使い方についての指針がほとんどありませんでした。モデルを大きくすべきか、データを増やすべきか、長く学習すべきか。各チームが試行錯誤でこれらを決めていました。"
+  ],
+  "idea": [
+    "Train many language models across a very wide range of sizes, dataset sizes and compute, and fit simple curves to the results. If loss follows a **power law** in each factor, you can extrapolate from cheap runs to expensive ones and choose the best way to spend compute.",
+    "大きさ・データ量・計算量をとても広い範囲で変えながら多数の言語モデルを学習し、結果に単純な曲線を当てはめます。損失が各要素について**べき乗則**に従うなら、安い実験から高価な実験へ外挿でき、計算量の最適な使い方を選べます。"
+  ],
+  "how": [
+    ["Train decoder-only Transformers on WebText2, varying the number of non-embedding parameters over many orders of magnitude.", "デコーダだけの Transformer を WebText2 で学習し、埋め込み以外のパラメータ数を何桁にもわたって変えます。"],
+    ["Measure test loss as a function of model size N, dataset size D and training compute C, each time making sure the other factors are not the bottleneck.", "テスト損失を、モデルの大きさ N、データ量 D、学習の計算量 C のそれぞれの関数として測ります。その際、他の要素がボトルネックにならないようにします。"],
+    ["Fit power laws to each curve, and a joint formula for how N and D together set the loss.", "それぞれの曲線にべき乗則を当てはめ、N と D がともに損失をどう決めるかを表す式も当てはめます。"],
+    ["Vary shape (depth, width, number of heads) at fixed size to see how much architecture details matter.", "大きさを固定したまま形（深さ、幅、ヘッド数）を変え、構造の細部がどれだけ重要かを調べます。"],
+    ["Use the fits to work out how to split a fixed compute budget between model size, data and training steps.", "当てはめた式を使い、決まった計算予算をモデルの大きさ、データ量、学習ステップにどう配分すべきかを求めます。"]
+  ],
+  "results": [
+    ["Loss followed smooth power laws in model size, data and compute over many orders of magnitude, with no sign of levelling off in the tested range.", "損失は、何桁にもわたって、モデルの大きさ・データ量・計算量のそれぞれについて滑らかなべき乗則に従い、試した範囲では頭打ちの兆しはありませんでした。"],
+    ["Within a wide range, the exact shape of the network (depth versus width) mattered much less than its total size.", "広い範囲で、ネットワークの正確な形（深さか幅か）は、全体の大きさに比べてずっと重要度が低いことがわかりました。"],
+    ["Larger models were more sample-efficient: they reached a given loss with fewer training tokens.", "大きいモデルほどサンプル効率が良く、より少ない学習トークンで同じ損失に届きました。"],
+    ["Their fits suggested that, as compute grows, most of it should go into a bigger model, trained on relatively less data and stopped before convergence.", "当てはめの結果は、計算量が増えたときにはその大部分をより大きなモデルに使い、比較的少ないデータで学習して収束前に止めるべきだと示唆しました。"]
+  ],
+  "why": [
+    "This paper made scaling a predictable engineering plan rather than a gamble. It shaped how labs planned models such as GPT-3, and the method of fitting loss curves on small runs is still used to plan large training runs today.",
+    "この論文によって、規模の拡大は賭けではなく、予測できる工学的な計画になりました。GPT-3 などのモデルの計画の立て方に影響を与え、小さな実験で損失曲線を当てはめる方法は、今も大規模な学習の計画に使われています。"
+  ],
+  "limits": [
+    ["Its advice on splitting compute was later revised by Chinchilla, partly because the learning-rate schedule was not matched to each run's length.", "計算量の配分についての助言は、後に Chinchilla によって修正されました。その一因は、学習率のスケジュールが各実行の長さに合わせられていなかったことです。"],
+    ["Loss is not the same as usefulness: the laws predict next-token loss, not which skills a model will have.", "損失は有用性と同じではありません。この法則が予測するのは次トークンの損失であり、モデルがどんな能力を持つかではありません。"],
+    ["The fits cover one model family and dataset; they must break down somewhere, for example when data runs out.", "当てはめは 1 つのモデル系統とデータセットに基づくもので、例えばデータが尽きたときなど、どこかで成り立たなくなるはずです。"]
+  ],
+  "next": [
+    ["GPT-3 (2020) used these trends to justify a model of about 175 billion parameters.", "GPT-3（2020）は、この傾向を根拠に約 1,750 億パラメータのモデルを作りました。"],
+    ["Chinchilla (2022) re-measured the trade-off and found that data should grow as fast as model size.", "Chinchilla（2022）はこのトレードオフを測り直し、データ量もモデルの大きさと同じ速さで増やすべきだと結論づけました。"]
+  ],
+  "read": [
+    ["Start with the summary figure showing loss against compute, data and parameters side by side.", "まず、損失を計算量・データ量・パラメータ数に対して並べて描いた要約の図を見ます。"],
+    ["Read the short list of key findings near the start; it is a compact map of the paper.", "冒頭近くにある主な発見の短いリストを読みます。論文全体の簡潔な地図になっています。"],
+    ["Look at the plots of loss against model shape to see how little depth and width matter.", "損失をモデルの形に対して描いたグラフを見て、深さや幅の影響がいかに小さいかを確かめます。"],
+    ["Then read the part on the compute-efficient frontier with Chinchilla's later correction in mind.", "次に、計算効率の良い境界を扱う部分を、Chinchilla による後の修正を念頭に置いて読みます。"]
+  ],
+  "terms": [
+    {"t": ["Power law", "べき乗則"], "d": ["A relationship where one quantity changes as a fixed power of another; it looks like a straight line on a log-log plot.", "ある量が別の量の決まったべき乗に従って変わる関係。両対数グラフでは直線に見えます。"]},
+    {"t": ["Compute budget", "計算予算"], "d": ["The total amount of computation available for training, often measured in floating-point operations.", "学習に使える計算量の総量。よく浮動小数点演算の回数で測ります。"]},
+    {"t": ["Sample efficiency", "サンプル効率"], "d": ["How much a model learns from each training example or token.", "学習の例やトークン 1 つあたりから、モデルがどれだけ学ぶか。"]},
+    {"t": ["Test loss", "テスト損失"], "d": ["How badly a model predicts held-out text; lower is better.", "学習に使っていないテキストをモデルがどれだけ予測し損なうか。低いほど良い。"]}
+  ],
+  "quiz": [
+    {"q": ["What shape did loss follow as models, data and compute grew?", "モデル・データ・計算量が増えると、損失はどんな形に従いましたか？"],
+     "o": [["Random jumps", "ランダムな跳び"], ["Smooth power laws", "滑らかなべき乗則"], ["A sudden drop then flat", "急に下がってから平ら"], ["It went up", "上がった"]],
+     "a": 1,
+     "e": ["Smooth power laws let small runs predict large ones.", "滑らかなべき乗則のおかげで、小さな実験から大きな実験を予測できます。"]},
+    {"q": ["What mattered most for loss, according to the paper?", "論文によると、損失に最も影響したのは何ですか？"],
+     "o": [["The exact ratio of depth to width", "深さと幅の正確な比率"], ["Total model size, data and compute", "モデル全体の大きさ、データ量、計算量"], ["The number of attention heads", "注意のヘッド数"], ["The choice of activation function", "活性化関数の選び方"]],
+     "a": 1,
+     "e": ["Within a wide range, shape mattered far less than overall scale.", "広い範囲で、形は全体の規模に比べてずっと影響が小さいものでした。"]},
+    {"q": ["Which later paper revised its advice on splitting compute?", "計算量の配分についての助言を修正した後の論文はどれですか？"],
+     "o": [["BERT", "BERT"], ["Chinchilla", "Chinchilla"], ["GPT-2", "GPT-2"], ["DPO", "DPO"]],
+     "a": 1,
+     "e": ["Chinchilla found that data should be scaled up about as fast as parameters.", "Chinchilla は、データもパラメータとほぼ同じ速さで増やすべきだと示しました。"]}
+  ]
+}

@@ -1,0 +1,17 @@
+/* adv lessons: every class and id starts with tmathml- */
+/* bar columns: value on top, bar grows from the bottom, name under the baseline */
+.tmathml-bars { --c: var(--blue); display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; }
+.tmathml-bval { font: 700 14px/1 var(--mono); color: var(--text); text-align: center; margin-bottom: 6px; white-space: nowrap; }
+.tmathml-bar {
+  display: block; height: 0; border-radius: 7px 7px 0 0;
+  background: color-mix(in srgb, var(--c) 55%, transparent); border: 2px solid var(--c); border-bottom: 0;
+  transition: height var(--t), background-color var(--t), border-color var(--t);
+}
+.tmathml-bname { font: 600 13px/1 var(--mono); color: var(--muted); text-align: center; margin-top: 10px; height: 14px; white-space: nowrap; }
+.tmathml-bars.red .tmathml-bval { color: var(--red); }
+/* contour ellipses and the descent path */
+.tmathml-ell { fill: none; stroke: color-mix(in srgb, var(--blue) 55%, transparent); stroke-width: 1.4; transition: rx var(--t), ry var(--t), opacity var(--t); }
+.tmathml-kpath { fill: none; stroke: var(--amber); stroke-width: 2.2; stroke-linejoin: round; }
+/* a wider 2x2 matrix */
+.tmathml-mcols.tmathml-wide { grid-template-columns: 92px 92px; }
+.tmathml-mcols.tmathml-wide b { font-size: 19px; }

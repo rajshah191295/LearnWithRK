@@ -1,0 +1,76 @@
+/* Database Internals track: shared stage pieces (used by all four levels) + Foundations lessons.
+ * Every class and id starts with dbi-. Tone classes (gray/blue/...) set --c; these rules read it with a fallback. */
+
+.dbi-note {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 9px; color: var(--text);
+  font: 500 13px/1.45 var(--sans); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.dbi-note b { color: var(--text); }
+.dbi-lbl { font: 600 11px/1.2 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+.dbi-lbl b { color: var(--text); }
+
+/* a cell: page, slot, row, frame, key ... */
+.dbi-cell {
+  box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  font: 600 12.5px/1.2 var(--mono); color: var(--text); text-align: center; border-radius: 8px;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 13%, var(--card));
+}
+.dbi-cell small { display: block; font: 500 10.5px/1.15 var(--mono); color: var(--muted); }
+.dbi-cell.dbi-dead { border-style: dashed; opacity: .6; }
+.dbi-cell.dbi-dead b, .dbi-cell.dbi-dead span { text-decoration: line-through; }
+.dbi-cell.dbi-free { border-style: dashed; background: none; color: var(--muted); }
+
+/* a region (box with a label) */
+.dbi-reg {
+  box-sizing: border-box; border-radius: 14px; border: 1.5px dashed var(--line-strong);
+  background: color-mix(in srgb, var(--surface-2) 45%, transparent);
+}
+.dbi-reg.dbi-solid { border-style: solid; border-color: color-mix(in srgb, var(--c, var(--gray)) 55%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 6%, var(--card)); }
+
+/* a B-tree node: keys side by side */
+.dbi-node {
+  display: flex; gap: 4px; justify-content: center; box-sizing: border-box; padding: 5px; border-radius: 9px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.dbi-node i {
+  font-style: normal; min-width: 20px; text-align: center; font: 600 12.5px/1.2 var(--mono);
+  padding: 4px 4px; border-radius: 5px; background: var(--surface-2); color: var(--text);
+}
+.dbi-node i.dbi-hit { background: var(--c, var(--green)); color: var(--badge-ink); }
+
+/* key/value rows inside cards */
+.dbi-kv { display: flex; justify-content: space-between; align-items: center; gap: 10px; font: 500 13px/1.2 var(--mono); padding: 5px 8px; border-radius: 7px; margin-top: 5px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); }
+.dbi-kv i { font-style: normal; color: var(--muted); }
+.dbi-kv b { font-weight: 700; }
+
+/* horizontal bar */
+.dbi-bar { position: relative; height: 16px; border-radius: 6px; background: var(--surface-2); }
+.dbi-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 6px; background: var(--c, var(--blue)); transition: width var(--t); }
+
+/* a log / table row */
+.dbi-row {
+  box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 10px; border-radius: 8px;
+  font: 500 12.5px/1.2 var(--mono); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.dbi-row b { font-weight: 700; }
+.dbi-row em { font-style: normal; color: var(--muted); }
+
+/* small solid badge */
+.dbi-badge { display: inline-block; font: 700 10.5px/1 var(--mono); padding: 3px 6px; border-radius: 5px; background: var(--c, var(--gray)); color: var(--badge-ink); white-space: nowrap; }
+.dbi-big { font: 700 22px/1.1 var(--mono); color: var(--c, var(--text)); }
+
+/* lesson: buffer pool frames */
+.dbi-frame .dbi-pgno { font: 700 22px/1.1 var(--mono); }
+/* lesson: WAL crash overlay */
+.dbi-crash { display: flex; flex-direction: column; text-align: center; box-sizing: border-box; padding: 10px; align-items: center; justify-content: center; font: 800 20px/1 var(--mono); color: var(--red); border-radius: 14px; border: 2px dashed var(--red); background: color-mix(in srgb, var(--red) 10%, var(--card)); }
+
+/* highlighted wire (B-tree path, wait-for edges ...) */
+.stage .wire.dbi-wire-on { stroke: var(--green); stroke-width: 3.4; }
+.stage .wire.dbi-wire-bad { stroke: var(--red); stroke-width: 3.4; }
+.stage .wire.dbi-ptr { stroke: color-mix(in srgb, var(--blue) 75%, transparent); }

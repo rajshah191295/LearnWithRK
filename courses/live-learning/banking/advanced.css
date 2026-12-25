@@ -1,0 +1,11 @@
+/* Banking track: Advanced lessons. Ids and classes bnv-; kit classes bnk- are in core.css. */
+.bnv-big { font-size: 17px; padding: 9px 12px; }
+.bnv-segl { font-size: 12.5px; color: var(--text); }
+.bnv-hl { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--gray)) 35%, transparent); }
+.bnv-fun { justify-content: center; }
+.bnv-fun span { font-size: 12.5px; white-space: normal; text-align: center; }
+.bnv-split { display: flex; gap: 4px; margin: 4px 0 2px; font: 600 12px/1.3 var(--sans); color: var(--text); }
+.bnv-split > div { box-sizing: border-box; padding: 8px; border-radius: 8px; }
+.bnv-hi { background: color-mix(in srgb, var(--red) 28%, var(--card)); border: 1.5px solid var(--red); }
+.bnv-lo { flex: 1; background: color-mix(in srgb, var(--gray) 18%, var(--card)); border: 1.5px solid var(--gray); }
+#bnv-ai-chk b { white-space: normal; }

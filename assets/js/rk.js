@@ -40,20 +40,21 @@
 
   var SHELL = {
     ja: {
-      home: 'ホーム', live: 'ライブラーニング', aws: 'AWS AI ストラテジスト', jlpt: '日本語 JLPT', about: 'RKについて',
+      home: 'ホーム', live: 'ライブラーニング', aws: 'AWS AI ストラテジスト', jlpt: 'JLPT 書籍学習', about: 'RKについて',
+      schools: 'スクール', 's-all': 'すべてのスクール', 'live-all': 'ライブラーニングの全トラック', 'nav-paths': '学習パス', 'nav-practice': '練習', 'nav-exams': '試験', 'nav-projects': 'プロジェクト', 'nav-research': '研究',
       sub: 'RKと学ぶ', 'foot-about': 'RKについて',
       language: '言語', free: '無料で利用できます · 学習の進捗はお使いのブラウザに保存されます',
       'aria-theme': 'ライト / ダーク表示の切り替え', 'aria-menu': 'メニュー', 'aria-courses': 'コース',
       search: '検索', 'search-ph': 'レッスンや用語を検索…', 'search-label': 'レッスン・早見表・コースページを検索', 'search-all': '「{q}」の結果をすべて見る',
       'search-none': '「{q}」に一致する項目はありません', 'search-load': '読み込み中…', 'search-fail': '検索データを読み込めませんでした',
-      paths: '学習パス', progress: '学習の進捗', 'whats-new': '新着レッスン',
+      paths: '学習パス', progress: '学習の進捗', 'whats-new': '新着レッスン', practice: '練習', exams: '試験と修了証', projects: 'プロジェクト', research: '研究論文',
       lesson: 'レッスン', track: 'トラック', cheat: '早見表', page: 'ページ', lessons: '{n} レッスン',
       core: '基礎', mid: '中級', adv: '上級', pro: '実践', site: 'サイト', skip: '本文へスキップ'
     },
     en: {
       search: 'Search', 'search-ph': 'Search lessons…', 'search-label': 'Search lessons, cheat sheets and course pages', 'search-all': 'See all results for “{q}”',
       'search-none': 'Nothing matches “{q}”', 'search-load': 'Loading…', 'search-fail': 'Could not load the search data',
-      paths: 'Learning paths', progress: 'My progress', 'whats-new': "What's new",
+      paths: 'Learning paths', progress: 'My progress', 'whats-new': "What's new", practice: 'Practice', exams: 'Exams & certificates', projects: 'Projects', research: 'Research papers',
       lesson: 'Lesson', track: 'Track', cheat: 'Cheat sheet', page: 'Page', lessons: '{n} lessons',
       core: 'Foundations', mid: 'Intermediate', adv: 'Advanced', pro: 'Real world', site: 'Site',
       skip: 'Skip to content'
@@ -95,8 +96,8 @@
         key: norm(r.t + ' ' + (r.tj || '')), hay: norm([r.t, r.tj, r.d, r.dj, r.h, r.hj].join(' ')) });
     });
     (c.pages || []).forEach(function (p) {
-      items.push({ kind: 'page', w: 15, title: pick(p.t, p.tj), url: p.u, sub: pick(p.s, p.sj) || '',
-        key: norm(p.t + ' ' + (p.tj || '')), hay: norm([p.t, p.tj, p.s, p.sj].join(' ')) });
+      items.push({ kind: 'page', w: 15, title: pick(p.t, p.tj), url: p.u, sub: pick(p.s, p.sj) || '', desc: p.d ? pick(p.d, p.dj) : undefined,
+        key: norm(p.t + ' ' + (p.tj || '')), hay: norm([p.t, p.tj, p.s, p.sj, p.d, p.dj].join(' ')) });
     });
     return (IDX = items);
   }
@@ -153,6 +154,25 @@
     root: ROOT,
     T: T,
     esc: esc,
+    /* Learning activity per day, for the daily goal, streaks and the weekly summary:
+       localStorage 'rk-activity' = { "YYYY-MM-DD": { l: lessons, q: quizzes, e: exams, c: flashcards } }
+       (local dates; the last 400 days are kept). RK.log(kind, n) adds to today; kinds: l lesson watched,
+       q quiz finished, r review answer, e exam or placement test, c flashcard, a paper read, p project finished. */
+    log: function (kind, n) {
+      try {
+        var a = JSON.parse(localStorage.getItem('rk-activity') || '{}') || {}, d = RK.day(0);
+        var t = a[d] = a[d] || {};
+        t[kind] = (t[kind] || 0) + (n || 1);
+        var keys = Object.keys(a).sort();
+        while (keys.length > 400) delete a[keys.shift()];
+        localStorage.setItem('rk-activity', JSON.stringify(a));
+      } catch (e) { /* storage full or blocked */ }
+    },
+    /* local date string, back = days before today */
+    day: function (back) {
+      var d = new Date(); d.setDate(d.getDate() - (back || 0));
+      return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    },
     /* Site catalog (tracks, lessons, cheat sheets, course pages), fetched once. */
     catalog: function () {
       if (!catP) {
@@ -189,11 +209,23 @@
       var w = words[tx[i].getAttribute('data-rk')];
       if (w) tx[i].textContent = w;
     }
-    var course = cfg.course === 'site' ? (cfg.page === 'about' ? 'about' : /(^|\/)(index\.html)?$/.test(location.pathname) ? 'home' : '') : cfg.course;
-    var links = bar.querySelectorAll('.rk-nav a');
+    /* Which menu item is "here": site pages by their address; Live Learning and AWS live under Schools;
+       the book-based JLPT course has its own item (JLPT Books). */
+    var path = location.pathname;
+    var course = cfg.course === 'site'
+      ? (cfg.page === 'about' ? 'about' : /\/schools\//.test(path) ? 'schools' : /\/projects\//.test(path) ? 'projects' : /\/research\//.test(path) ? 'research' : /paths\.html$/.test(path) ? 'paths'
+        : /progress\.html$/.test(path) ? 'progress' : /(practice|conversation)\.html$/.test(path) ? 'practice'
+        : /(exams?|certificate)\.html$/.test(path) ? 'exams' : /(^|\/)(index\.html)?$/.test(path) ? 'home' : '')
+      : cfg.course === 'japanese-jlpt' ? 'japanese-jlpt' : 'schools';
+    var links = bar.querySelectorAll('.rk-nav > a');
     for (var k = 0; k < links.length; k++) {
       if (links[k].getAttribute('data-sec') === course) links[k].setAttribute('aria-current', 'page');
     }
+    if (lang === 'ja') {
+      var jas = bar.querySelectorAll('[data-ja]');
+      for (var q = 0; q < jas.length; q++) { var sp = jas[q].querySelector('span') || jas[q]; sp.textContent = jas[q].getAttribute('data-ja'); }
+    }
+    dropdown(bar, course === 'schools');
     searchBox(bar);
     var sel = document.getElementById('rk-lang');
     if (sel) {
@@ -224,6 +256,26 @@
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(nav.contains(document.activeElement) || document.activeElement === mb); });
       document.addEventListener('mousedown', function (e) { if (!bar.contains(e.target)) shut(false); });
     }
+  }
+
+  /* The Schools menu: a button that opens a panel (a list under the button on phones).
+     Escape, a click outside or tabbing away closes it. The current school page is marked. */
+  function dropdown(bar, here) {
+    var dd = bar.querySelector('.rk-dd');
+    if (!dd) return;
+    var btn = dd.querySelector('.rk-dd-btn');
+    if (here) dd.classList.add('rk-on');
+    var cur = location.href.split(/[?#]/)[0];
+    Array.prototype.forEach.call(dd.querySelectorAll('.rk-dd-panel a'), function (a) {
+      if (a.href.split(/[?#]/)[0] === cur) a.setAttribute('aria-current', 'page');
+    });
+    var set = function (o) { dd.classList.toggle('rk-dd-open', o); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); };
+    btn.addEventListener('click', function () { set(!dd.classList.contains('rk-dd-open')); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && dd.classList.contains('rk-dd-open')) { set(false); btn.focus(); e.stopImmediatePropagation(); }
+    }, true);
+    document.addEventListener('mousedown', function (e) { if (!dd.contains(e.target)) set(false); });
+    dd.addEventListener('focusout', function (e) { if (e.relatedTarget && !dd.contains(e.relatedTarget)) set(false); });
   }
 
   /* "Skip to content" link before the title bar, unless the page has its own. It moves focus to <main>
@@ -358,7 +410,7 @@
     var nav = document.createElement('nav');
     nav.className = 'rk-foot-links';
     nav.setAttribute('aria-label', T('site'));
-    nav.innerHTML = [['paths.html', 'paths'], ['progress.html', 'progress'], ['whats-new.html', 'whats-new'], ['search.html', 'search']]
+    nav.innerHTML = [['paths.html', 'paths'], ['projects/index.html', 'projects'], ['research/index.html', 'research'], ['practice.html', 'practice'], ['exams.html', 'exams'], ['progress.html', 'progress'], ['whats-new.html', 'whats-new'], ['search.html', 'search']]
       .map(function (x) { return '<a href="' + ROOT + x[0] + '">' + esc(T(x[1])) + '</a>'; }).join('');
     f.insertBefore(nav, f.children[1] || null);
   }

@@ -1,0 +1,14 @@
+/* Python & FastAPI track — Real world lessons. Every class and id starts with tfastapi-.
+ * Shared pieces (box, json, note, srv, row) live in core.css. */
+.wire.tfastapi-ps-bad { stroke: var(--red); stroke-width: 2.6; }
+.tfastapi-bi-bar {
+  box-sizing: border-box; border-radius: 6px 6px 2px 2px; background: var(--c, var(--gray));
+  transition: opacity var(--t), background-color var(--t);
+}
+.tfastapi-bi-v { font: 600 11px/16px var(--mono); color: var(--muted); text-align: center; white-space: nowrap; transition: opacity var(--t); }
+.tfastapi-bi-ev {
+  box-sizing: border-box; text-align: center; white-space: nowrap; overflow: hidden;
+  font: 700 11px/22px var(--sans); border-radius: 6px; padding: 0 6px;
+  background: color-mix(in srgb, var(--c, var(--amber)) 18%, var(--card)); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--amber)) 60%, transparent);
+}

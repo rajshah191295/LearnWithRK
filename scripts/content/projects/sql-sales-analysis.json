@@ -1,0 +1,81 @@
+{
+  "id": "sql-sales-analysis",
+  "group": "beginner",
+  "level": "beginner",
+  "school": "ai-data",
+  "hours": 12,
+  "stack": ["SQL", "SQLite", "DB Browser for SQLite", "CSV"],
+  "skills": [
+    ["SQL joins", "SQL の結合（JOIN）"],
+    ["Aggregation with GROUP BY", "GROUP BY による集計"],
+    ["Window functions", "ウィンドウ関数"],
+    ["Data modelling", "データモデリング"],
+    ["Business questions", "ビジネス上の問い"]
+  ],
+  "title": ["SQL analysis of a sales dataset", "売上データの SQL 分析"],
+  "summary": [
+    "Load a small sales dataset into SQLite and answer 8 to 10 real business questions with SQL, from simple totals to window functions.",
+    "小さな売上データを SQLite に読み込み、単純な合計からウィンドウ関数まで、8〜10 個の実際的なビジネスの問いに SQL で答えます。"
+  ],
+  "learn": [
+    ["Split data into related tables (customers, products, orders, order lines) with keys", "データをキーでつながった表（顧客、商品、注文、注文明細）に分ける"],
+    ["Join tables and aggregate with `GROUP BY`, `HAVING` and `CASE`", "表を結合し、`GROUP BY`、`HAVING`、`CASE` で集計する"],
+    ["Rank and compare rows with window functions such as `RANK()`, `LAG()` and running `SUM()`", "`RANK()`、`LAG()`、累計の `SUM()` などのウィンドウ関数で行を順位付け・比較する"],
+    ["Check a query’s answer against a second, simpler query", "クエリの答えを、別のより単純なクエリで検算する"],
+    ["Write findings in plain words for someone who does not read SQL", "SQL を読まない人に向けて、分かったことを平易な言葉で書く"]
+  ],
+  "build": [
+    ["A SQLite database with 4 tables, primary keys and foreign keys", "主キーと外部キーを持つ 4 つの表の SQLite データベース"],
+    ["A `schema.sql` file and a load script that rebuild the database from CSV in one go", "CSV からデータベースを一度に作り直せる `schema.sql` と読み込み用スクリプト"],
+    ["8 to 10 saved queries, each answering one written business question", "それぞれ 1 つのビジネス上の問いに答える、保存された 8〜10 本のクエリ"],
+    ["At least 2 queries that use window functions", "ウィンドウ関数を使うクエリを 2 本以上"],
+    ["A short report with each question, the answer and one sentence on what it means", "各問い、答え、その意味を 1 文で書いた短いレポート"]
+  ],
+  "before": ["sql"],
+  "steps": [
+    {"t": ["Get or make the data", "データを用意する"],
+     "d": ["Either use a public sample sales dataset with an open licence, or make your own: about 50 customers, 20 products and 500 orders over 12 months, created with a short Python script and the `random` module. Use invented names. Save each table as a CSV file.",
+           "オープンライセンスの公開サンプル売上データを使うか、自分で作ります。自作する場合は、短い Python スクリプトと `random` モジュールで、顧客約 50 人、商品 20 点、12 か月分の注文約 500 件を作ります。名前は架空のものにし、表ごとに CSV で保存します。"]},
+    {"t": ["Write the schema", "スキーマを書く"],
+     "d": ["In `schema.sql`, create the 4 tables with column types, `PRIMARY KEY` and `REFERENCES`. Store dates as `YYYY-MM-DD` text so SQLite’s date functions work.",
+           "`schema.sql` に、列の型、`PRIMARY KEY`、`REFERENCES` を付けて 4 つの表を作ります。SQLite の日付関数が使えるよう、日付は `YYYY-MM-DD` 形式の文字列で保存します。"]},
+    {"t": ["Load and check", "読み込んで確認する"],
+     "d": ["Load the CSVs with the `sqlite3` shell’s `.import` command or a small Python script. Run `PRAGMA foreign_keys = ON`, then count rows in each table and look for orders that point to a missing customer.",
+           "`sqlite3` シェルの `.import` コマンドか小さな Python スクリプトで CSV を読み込みます。`PRAGMA foreign_keys = ON` を実行し、各表の行数を数え、存在しない顧客を指す注文がないか調べます。"]},
+    {"t": ["Write the questions first", "先に問いを書く"],
+     "d": ["Before any query, write 8 to 10 questions a shop manager would ask, for example: monthly revenue, top 5 products, customers who bought only once, revenue by region, best month for each category.",
+           "クエリを書く前に、店長が聞きそうな問いを 8〜10 個書きます。例：月別売上、売上上位 5 商品、1 回しか買っていない顧客、地域別売上、カテゴリごとの最も売れた月。"]},
+    {"t": ["Answer with joins and GROUP BY", "JOIN と GROUP BY で答える"],
+     "d": ["Write one query per question in its own `.sql` file with the question as a comment on top. Check each total by also summing the order lines in a simpler way.",
+           "問いごとに 1 本のクエリを別々の `.sql` ファイルに書き、先頭に問いをコメントで書きます。合計はそれぞれ、注文明細を別の単純な方法で足し上げて検算します。"]},
+    {"t": ["Add window functions", "ウィンドウ関数を加える"],
+     "d": ["Answer at least 2 questions with window functions: month-over-month change with `LAG()`, product rank within each category with `RANK() OVER (PARTITION BY ...)`, or a running total.",
+           "少なくとも 2 つの問いにウィンドウ関数で答えます。`LAG()` による前月比、`RANK() OVER (PARTITION BY ...)` によるカテゴリ内の商品順位、累計などです。"]},
+    {"t": ["Write the report", "レポートを書く"],
+     "d": ["In a Markdown file, list each question, a small result table, and one plain sentence on what it means for the shop. End with 2 or 3 suggestions backed by your numbers.",
+           "Markdown ファイルに、各問い、小さな結果の表、店にとっての意味を平易に書いた 1 文を並べます。最後に、数字に裏付けられた提案を 2〜3 個書きます。"]}
+  ],
+  "done": [
+    ["Running the load script on an empty folder rebuilds the whole database", "空のフォルダで読み込みスクリプトを実行すると、データベース全体が作り直される"],
+    ["No order line points to a missing product or order", "存在しない商品や注文を指す注文明細が 1 件もない"],
+    ["The sum of monthly revenue equals the total revenue for the year", "月別売上の合計が年間の総売上と一致する"],
+    ["At least 2 queries use `OVER (...)` and give the expected result on a small hand-checked case", "2 本以上のクエリが `OVER (...)` を使い、手で確かめた小さなケースで期待どおりの結果になる"],
+    ["Every question in the report has its query file and a one-sentence answer", "レポートのすべての問いに、クエリファイルと 1 文の答えがある"]
+  ],
+  "pitfalls": [
+    ["Joining orders to order lines and then summing an order-level value, so it is counted once per line. Aggregate at the right level first.", "注文と注文明細を結合してから注文単位の値を合計し、明細の数だけ重複して数えること。先に正しい単位で集計します。"],
+    ["Using an inner join when you need customers with no orders. Use `LEFT JOIN` and check for `NULL`.", "注文のない顧客も必要なのに内部結合を使うこと。`LEFT JOIN` を使い、`NULL` を確認します。"],
+    ["Storing dates in mixed formats such as 3/4/2026, so sorting and `strftime` break. Use ISO `YYYY-MM-DD` everywhere.", "3/4/2026 のように日付の形式が混ざり、並べ替えや `strftime` が壊れること。どこでも ISO 形式の `YYYY-MM-DD` を使います。"],
+    ["Putting a non-aggregated column in `SELECT` with `GROUP BY`. SQLite allows it but returns an arbitrary row’s value.", "`GROUP BY` と一緒に、集計していない列を `SELECT` に入れること。SQLite はエラーにしませんが、どれか 1 行の値を返すだけです。"]
+  ],
+  "stretch": [
+    ["Customer cohorts: group customers by first-purchase month and track repeat buying", "コホート分析：初回購入月で顧客を分け、リピート購入を追う"],
+    ["Make 2 charts from query results with Python and matplotlib", "クエリ結果から Python と matplotlib でグラフを 2 枚作る"],
+    ["Run the same queries on PostgreSQL and note what syntax changed", "同じクエリを PostgreSQL で実行し、変わった構文を記録する"],
+    ["Add indexes and compare query plans with `EXPLAIN QUERY PLAN`", "インデックスを追加し、`EXPLAIN QUERY PLAN` で実行計画を比べる"]
+  ],
+  "show": [
+    "Put the schema, load script, query files and report in a GitHub repository. In the README, show a diagram of the 4 tables, say where the data came from (or that it is generated and fictional), and link the report.",
+    "スキーマ、読み込みスクリプト、クエリファイル、レポートを GitHub のリポジトリにまとめます。README には 4 つの表の図を載せ、データの出どころ（または自作の架空データであること）を書き、レポートにリンクします。"
+  ]
+}

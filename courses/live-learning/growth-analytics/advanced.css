@@ -1,0 +1,14 @@
+/* adv lessons: every class and id starts with tgrowthanal- (shared pieces live in core.css) */
+.wire.tgrowthanal-thick { stroke-width: 6; }
+
+/* LTV month bars */
+.tgrowthanal-mbar { border-radius: 3px 3px 0 0; background: color-mix(in srgb, var(--green) 70%, transparent); }
+
+/* channel mix rows (stacked organic / paid) */
+.tgrowthanal-mixrow { display: flex; align-items: center; gap: 10px; box-sizing: border-box; padding: 0 10px; border-radius: 9px; background: var(--surface-2); }
+.tgrowthanal-mixl { flex: none; width: 40px; font: 600 12.5px/1 var(--mono); }
+.tgrowthanal-mix { flex: 1; height: 16px; border-radius: 6px; overflow: hidden; display: flex; }
+.tgrowthanal-mix i { display: block; height: 100%; }
+.tgrowthanal-mix .tgrowthanal-mo { width: 0; background: var(--green); transition: width calc(.8s / var(--spd)) ease; }
+.tgrowthanal-mix .tgrowthanal-mp { flex: 1; background: var(--amber); }
+.tgrowthanal-mixv { flex: none; min-width: 62px; text-align: right; font: 700 12.5px/1 var(--mono); }

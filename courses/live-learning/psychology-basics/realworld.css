@@ -1,0 +1,70 @@
+/* Psychology Basics track: Real-world stage visuals (realworld.js). Every class and id starts with psy4-. */
+.psy4-sm { font: 500 12.5px/1.45 var(--sans); color: var(--muted); white-space: normal; }
+.psy4-cap { margin-top: 8px; font: 600 12.5px/1.3 var(--mono); color: var(--text); }
+.psy4-off { display: none !important; }
+.psy4-wide { white-space: normal; line-height: 1.3; }
+
+/* people */
+.psy4-fig { text-align: center; z-index: 3; }
+.psy4-svg { display: block; width: 56px; height: 56px; overflow: visible; }
+.psy4-svg .psy4-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.psy4-svg .psy4-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.psy4-svg .psy4-eye { fill: var(--text); }
+.psy4-svg .psy4-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.psy4-fig:not(.psy4-hap):not(.psy4-sad) .psy4-mo-ok, .psy4-fig.psy4-hap .psy4-mo-hap, .psy4-fig.psy4-sad .psy4-mo-sad { opacity: 1; }
+.psy4-fig b, .psy4-fig small { display: block; width: 110px; margin-left: -27px; text-align: center; white-space: nowrap; }
+.psy4-fig b { font: 700 12.5px/1.2 var(--sans); color: var(--text); margin-top: 2px; }
+.psy4-fig small { font: 500 11.5px/1.2 var(--mono); color: var(--muted); }
+.psy4-bub { box-sizing: border-box; padding: 7px 10px; border-radius: 12px; font: 500 13px/1.35 var(--sans); color: var(--text); border: 2px solid color-mix(in srgb, var(--c) 60%, transparent); background: color-mix(in srgb, var(--c) 10%, var(--card)); z-index: 4; }
+.psy4-bub.psy4-th { border-style: dashed; font-style: italic; border-radius: 20px; }
+
+/* ux design */
+.psy4-phone { box-sizing: border-box; padding: 8px 12px; border-radius: 24px; border: 3px solid var(--line-strong); background: var(--card); }
+.psy4-notch { width: 60px; height: 6px; margin: 0 auto 6px; border-radius: 3px; background: var(--line-strong); }
+.psy4-ptitle { font: 700 13px/1.3 var(--sans); color: var(--text); margin-bottom: 4px; }
+.psy4-fld { margin-top: 4px; padding: 4px 8px; border-radius: 7px; border: 1.5px solid var(--line-strong); font: 500 11.5px/1.3 var(--sans); color: var(--muted); }
+.psy4-dots { display: flex; gap: 6px; justify-content: center; margin-top: 12px; transition: opacity var(--t); }
+.psy4-dots i { width: 28px; height: 6px; border-radius: 3px; background: var(--surface-2); }
+.psy4-dots i.on { background: var(--green); }
+.psy4-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 4px; }
+.psy4-grid.psy4-few { grid-template-columns: repeat(3, 1fr); }
+.psy4-plan { font: 600 11.5px/28px var(--mono); font-style: normal; text-align: center; border-radius: 7px; color: var(--text); background: var(--surface-2); white-space: nowrap; }
+.psy4-grid.psy4-few .psy4-plan { line-height: 56px; font-size: 13px; }
+.psy4-plan.psy4-rec { background: color-mix(in srgb, var(--green) 28%, var(--card)); box-shadow: inset 0 0 0 2px var(--green); }
+.psy4-opt { display: flex; align-items: center; gap: 8px; margin-top: 10px; font: 500 13px/1.3 var(--sans); color: var(--text); transition: opacity var(--t); }
+.psy4-opt.psy4-bad { text-decoration: line-through; text-decoration-color: var(--red); color: var(--muted); }
+.psy4-tg { flex: none; position: relative; width: 34px; height: 18px; border-radius: 9px; background: var(--surface-2); transition: background-color var(--t); }
+.psy4-tg::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--card); transition: left var(--t); }
+.psy4-tg.on { background: var(--green); }
+.psy4-tg.on::after { left: 18px; }
+.psy4-cols { display: flex; align-items: flex-end; justify-content: space-around; height: 170px; margin-top: 6px; }
+.psy4-colw { display: flex; flex-direction: column; align-items: center; gap: 4px; transition: opacity var(--t); }
+.psy4-colw i { display: block; width: 52px; border-radius: 6px 6px 0 0; background: var(--c); }
+.psy4-colw b { font: 700 14px/1 var(--mono); color: var(--text); }
+.psy4-colw span { font: 500 12px/1.2 var(--sans); color: var(--muted); white-space: nowrap; }
+
+/* psychological safety */
+.psy4-quad { position: relative; height: 160px; margin: 4px 0 0 18px; border-left: 2px solid var(--line-strong); border-bottom: 2px solid var(--line-strong);
+  background: linear-gradient(var(--line) 0 0) 50% 0 / 1px 100% no-repeat, linear-gradient(var(--line) 0 0) 0 50% / 100% 1px no-repeat; }
+.psy4-zone { position: absolute; font: 600 12.5px/1.2 var(--mono); color: var(--muted); padding: 4px 8px; border-radius: 8px; white-space: nowrap; transition: background-color var(--t), color var(--t); }
+.psy4-zone.psy4-zon { color: var(--badge-ink); background: var(--accent); }
+.psy4-qy { position: absolute; left: -20px; top: 120px; transform: rotate(-90deg); transform-origin: left top; font: 500 11px/1 var(--mono); color: var(--muted); font-style: normal; white-space: nowrap; }
+.psy4-qx { position: absolute; right: 0; bottom: -16px; font: 500 11px/1 var(--mono); color: var(--muted); font-style: normal; white-space: nowrap; }
+.psy4-qdot { position: absolute; width: 16px; height: 16px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 4px color-mix(in srgb, var(--blue) 30%, transparent); transition: top var(--t), left var(--t), opacity var(--t); }
+.psy4-mv { --c: var(--blue); margin-top: 2px; padding: 2px 8px; border-left: 3px solid var(--c); font: 600 12.5px/1.35 var(--sans); color: var(--text); transition: opacity var(--t); }
+.psy4-spr { display: flex; align-items: flex-end; gap: 16px; height: 86px; margin: 4px 0 0 10px; }
+.psy4-sb { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.psy4-sb i { display: block; width: 28px; border-radius: 4px 4px 0 0; background: var(--green); }
+.psy4-sb b { font: 700 11px/1 var(--mono); color: var(--text); order: -1; }
+.psy4-sb span { font: 500 10.5px/1 var(--mono); color: var(--muted); }
+
+/* hiring */
+.psy4-tab { width: 100%; border-collapse: collapse; font: 500 12px/1.25 var(--sans); color: var(--text); }
+.psy4-tab th { font: 600 11px/1.2 var(--mono); color: var(--muted); text-align: center; padding: 3px 3px 6px; vertical-align: bottom; }
+.psy4-tab th:first-child, .psy4-tab td:first-child { text-align: left; }
+.psy4-tab td { text-align: center; padding: 6px 3px; border-top: 1px solid var(--line); font-family: var(--mono); transition: opacity var(--t); }
+.psy4-tab tr { transition: background-color var(--t); }
+.psy4-tab tr.psy4-glow { background: color-mix(in srgb, var(--green) 18%, transparent); }
+.psy4-tab tr.psy4-glow:first-child { background: color-mix(in srgb, var(--amber) 18%, transparent); }
+.psy4-gut.psy4-hi { color: var(--amber); font-weight: 700; }
+.psy4-tab .psy4-c.hidden { transform: none; }

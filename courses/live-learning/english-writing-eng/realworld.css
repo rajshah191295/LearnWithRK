@@ -1,0 +1,37 @@
+/* English Writing for Engineers: Real world lessons (incident updates, Japanese habits, time-zone handoffs).
+ * Shared pieces are in core.css; .ewr-pill and .ewr-fld come from advanced.css / intermediate.css.
+ * Every class and id starts with ewr-. */
+
+/* ---------- time axis (incident timeline, UTC axis) ---------- */
+.ewr-axis { height: 22px; border-bottom: 2px solid var(--line-strong); }
+.ewr-axis span, .ewr-axis b { position: absolute; top: 0; font: 600 11.5px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.ewr-axis b { color: var(--text); }
+
+/* ---------- 10. incident ---------- */
+.ewr-ut { color: var(--text); margin-top: 2px; }
+.ewr-pmf { grid-template-columns: 86px 1fr; }
+.ewr-pmf i { color: var(--purple); }
+.ewr-fld.ewr-pmf.ewr-on { background: color-mix(in srgb, var(--purple) 16%, transparent); }
+.ewr-ln.ewr-sm { font-size: 12px; }
+
+/* ---------- 11. Japanese habits ---------- */
+.ewr-jc { padding: 4px 6px; margin-top: 3px; border-radius: 7px; opacity: .5; transition: opacity var(--t), background-color var(--t); }
+.ewr-jc .ewr-jp { font-size: 14px; display: block; }
+.ewr-jc .ewr-ro { margin-left: 0; }
+.ewr-jc.ewr-on { opacity: 1; background: color-mix(in srgb, var(--purple) 18%, transparent); }
+.ewr-jc.ewr-done { opacity: .85; }
+.ewr-jbig { font: 800 30px/1.25 var(--sans); margin-top: 2px; }
+.ewr-rob { display: block; margin: 0 0 8px; font-size: 13px; }
+
+/* ---------- 12. time zones ---------- */
+.ewr-row { --c: var(--gray); }
+.ewr-city { position: absolute; left: 10px; top: 4px; font: 700 13px/1.2 var(--sans); }
+.ewr-city small { display: block; font: 600 11px/1.2 var(--mono); color: var(--muted); }
+.ewr-span {
+  position: absolute; top: 2px; height: 30px; box-sizing: border-box; border-radius: 8px; padding: 0 8px;
+  display: flex; align-items: center; font: 600 12px/1 var(--mono); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c) 65%, transparent); background: color-mix(in srgb, var(--c) 20%, var(--card));
+}
+.ewr-ov { box-sizing: border-box; border: 2px dashed var(--green); border-radius: 10px; background: color-mix(in srgb, var(--green) 10%, transparent); z-index: 2; }
+.ewr-ov span { position: absolute; left: 50%; bottom: 1px; transform: translateX(-50%); font: 700 11.5px/1.5 var(--mono); color: var(--green); white-space: nowrap; }
+.ewr-q2 { color: var(--text); }

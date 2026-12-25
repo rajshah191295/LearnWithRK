@@ -1,0 +1,11 @@
+/* Banking track: Intermediate lessons. Ids and classes bnm-; kit classes bnk- are in core.css. */
+.bnm-region {
+  box-sizing: border-box; border-radius: 16px; z-index: 1;
+  border: 2px dashed color-mix(in srgb, var(--green) 60%, transparent); background: color-mix(in srgb, var(--green) 5%, transparent);
+}
+.bnm-wide .bnk-li { margin-top: 0; }
+.bnm-eodl { font: 500 12.5px/1.3 var(--sans); color: var(--text); padding: 2px 0; }
+.bnm-kpt { display: flex; flex-direction: column; justify-content: center; gap: 2px; }
+.bnm-kpt i { white-space: normal; }
+.bnm-hl { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--gray)) 30%, transparent), 0 10px 22px -14px rgba(15, 20, 40, .55); }
+#bnm-cb-gw b, #bnm-cb-gw small { white-space: normal; }

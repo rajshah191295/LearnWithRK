@@ -1,0 +1,125 @@
+/* Mobility & MaaS: shared stage styles for every level (all four CSS files load on the page).
+ * Every class and id starts with tmaas-. Tone classes (gray/blue/...) set --c; these rules only read it. */
+
+/* ---------- text ---------- */
+.tmaas-li { font: 500 13px/1.35 var(--sans); color: var(--text); padding: 5px 9px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); white-space: normal; }
+.tmaas-li b { color: var(--text); font-weight: 700; }
+.tmaas-li.tmaas-ok { background: color-mix(in srgb, var(--green) 16%, transparent); }
+.tmaas-li.tmaas-bad { background: color-mix(in srgb, var(--red) 14%, transparent); }
+.tmaas-card { box-sizing: border-box; }
+.tmaas-card .hd { white-space: normal; }
+.tmaas-cap { font: 600 13px/1.3 var(--mono); color: var(--muted); white-space: normal; }
+.tmaas-ax { font: 500 11.5px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.tmaas-c { text-align: center; }
+.tmaas-r { text-align: right; }
+.tmaas-tag {
+  box-sizing: border-box; text-align: center; font: 600 12.5px/1.3 var(--mono); padding: 5px 10px; border-radius: 999px; z-index: 6;
+  color: var(--text); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card)); white-space: normal;
+}
+.tmaas-tag b { color: var(--c, var(--text)); }
+.tmaas-big { font: 800 24px/1.1 var(--sans); color: var(--c, var(--text)); letter-spacing: -.02em; }
+.tmaas-moral span { font-size: 15px; }
+.tmaas-jp { font: 700 13px/1.3 var(--sans); }
+
+/* ---------- boxes ---------- */
+.tmaas-node {
+  box-sizing: border-box; border-radius: 12px; z-index: 3;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; padding: 4px 6px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.tmaas-node b { font: 700 13px/1.2 var(--sans); color: var(--text); }
+.tmaas-node small { font: 500 11.5px/1.25 var(--mono); color: var(--muted); }
+.tmaas-ico { font-size: 20px; line-height: 1; }
+.tmaas-row { box-sizing: border-box; display: flex; flex-direction: row; align-items: center; gap: 8px; text-align: left; padding: 4px 10px; justify-content: flex-start; }
+.tmaas-row .tmaas-ico { font-size: 22px; }
+.tmaas-row b { display: block; }
+.tmaas-on {
+  border-color: var(--c, var(--gray)) !important;
+  background: color-mix(in srgb, var(--c, var(--gray)) 18%, var(--card));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--gray)) 16%, transparent), 0 10px 22px -14px rgba(15, 20, 40, .55);
+}
+.tmaas-dim { opacity: .3; }
+.tmaas-zone {
+  box-sizing: border-box; border-radius: 12px; border: 1.5px dashed var(--line-strong);
+  background: color-mix(in srgb, var(--c, var(--gray)) 6%, transparent);
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 6px; text-align: center;
+}
+.tmaas-zone b { font: 700 13px/1.2 var(--sans); color: var(--text); }
+.tmaas-zone small { font: 500 11px/1.25 var(--mono); color: var(--muted); padding: 0 4px; }
+.tmaas-zone.tmaas-on { border-style: solid; }
+
+/* tokens: vehicles, riders, small moving things */
+.tmaas-tok {
+  box-sizing: border-box; z-index: 9; border-radius: 9px; display: flex; align-items: center; justify-content: center; gap: 3px;
+  font: 700 12px/1.1 var(--mono); color: var(--text); text-align: center; padding: 2px 5px; white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--amber)) 28%, var(--card)); border: 2px solid var(--c, var(--amber));
+  box-shadow: 0 8px 16px -10px rgba(15, 20, 40, .6);
+}
+.stage .item.tmaas-tok { transition: left calc(1.1s / var(--spd)) cubic-bezier(.4, 0, .2, 1), top calc(1.1s / var(--spd)) cubic-bezier(.4, 0, .2, 1), opacity var(--t), transform var(--t), background-color var(--t), border-color var(--t); }
+.tmaas-dot {
+  box-sizing: border-box; z-index: 8; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font: 700 11.5px/1 var(--mono); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--blue)) 22%, var(--card)); border: 2px solid var(--c, var(--blue));
+}
+
+/* a city map: a soft street grid */
+.tmaas-map {
+  box-sizing: border-box; border-radius: 14px; border: 1.5px solid var(--line);
+  background-color: color-mix(in srgb, var(--green) 4%, var(--card));
+  background-image: linear-gradient(var(--line) 1.5px, transparent 1.5px), linear-gradient(90deg, var(--line) 1.5px, transparent 1.5px);
+  background-size: 50px 50px; background-position: -1px -1px;
+}
+
+/* ---------- bars and charts ---------- */
+.tmaas-blab { display: flex; align-items: center; justify-content: flex-end; font: 600 12.5px/1.15 var(--sans); color: var(--text); text-align: right; }
+.tmaas-bar {
+  box-sizing: border-box; border-radius: 6px; display: flex; align-items: center; justify-content: flex-end; padding: 0 7px; overflow: visible;
+  background: color-mix(in srgb, var(--c, var(--gray)) 42%, var(--card)); border: 1.5px solid var(--c, var(--gray));
+  transition: width var(--t), height var(--t), left var(--t), top var(--t), opacity var(--t), transform var(--t);
+}
+.tmaas-bar span { font: 700 12px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.tmaas-bar.tmaas-out span { position: relative; left: calc(100% + 10px); }
+.tmaas-seg {
+  box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 4px;
+  font: 600 11.5px/1.15 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 34%, var(--card)); border: 1.5px solid var(--c, var(--gray));
+}
+.tmaas-tbl { border-collapse: collapse; width: 100%; font: 500 12.5px/1.3 var(--sans); color: var(--text); }
+.tmaas-tbl th { font: 600 11.5px/1.2 var(--mono); color: var(--muted); text-align: left; padding: 3px 6px; border-bottom: 1.5px solid var(--line); }
+.tmaas-tbl td { padding: 4px 6px; border-bottom: 1px solid var(--line); }
+.tmaas-tbl td.tmaas-n, .tmaas-tbl th.tmaas-n { text-align: right; font-family: var(--mono); }
+.tmaas-tbl tr.tmaas-bad td { color: var(--red); font-weight: 700; }
+.tmaas-tbl tr.tmaas-ok td { color: var(--green); font-weight: 700; }
+.tmaas-tbl tr.tmaas-hi td { background: color-mix(in srgb, var(--amber) 18%, transparent); font-weight: 700; }
+.tmaas-tbl tr.tmaas-dimrow td { opacity: .35; }
+.wire.tmaas-wr { stroke: var(--red); }
+.wire.tmaas-wg { stroke: var(--green); }
+.wire.tmaas-wb { stroke: var(--blue); }
+.wire.tmaas-wa { stroke: var(--amber); }
+.wire.tmaas-wp { stroke: var(--purple); }
+.wire.tmaas-wl { stroke: var(--muted); }
+.wire.tmaas-thick { stroke-width: 3.5; }
+.wire.tmaas-thin { stroke-width: 1.4; }
+
+/* ---------- lesson 1: mode cards and the positioning map ---------- */
+.tmaas-mode { height: 58px; }
+.tmaas-mode small { display: block; font: 500 11.5px/1.2 var(--sans); }
+.tmaas-quad { box-sizing: border-box; border-radius: 10px; background: color-mix(in srgb, var(--c, var(--gray)) 7%, transparent); }
+.tmaas-qlab { font: 600 11.5px/1.25 var(--mono); color: var(--muted); white-space: normal; }
+
+/* ---------- lesson 3: MaaS level stairs ---------- */
+.tmaas-step {
+  box-sizing: border-box; border-radius: 10px 10px 0 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 6px; text-align: center;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent); border-bottom: none;
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.tmaas-step b { font: 800 18px/1 var(--sans); color: var(--c, var(--text)); }
+.tmaas-step small { font: 600 11px/1.2 var(--sans); color: var(--text); margin-top: 3px; padding: 0 3px; }
+.tmaas-step.tmaas-on { background: color-mix(in srgb, var(--c, var(--gray)) 26%, var(--card)); }
+.tmaas-leg { box-sizing: border-box; border-radius: 10px; text-align: center; padding: 5px 4px; font: 600 12px/1.25 var(--sans);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card)); }
+.tmaas-leg .tmaas-ico { display: block; margin-bottom: 2px; }
+.tmaas-app { box-sizing: border-box; border-radius: 9px; text-align: center; padding: 4px; font: 600 11.5px/1.2 var(--mono); color: var(--text);
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 70%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card)); }

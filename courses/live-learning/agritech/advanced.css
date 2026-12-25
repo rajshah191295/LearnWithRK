@@ -1,0 +1,13 @@
+/* Agriculture & AgriTech: Advanced extras (shared styles are in core.css). Every class starts with agr-a-. */
+.agr-a-grid { position: absolute; }
+.agr-a-cell { position: absolute; width: 40px; height: 40px; transition: background-color var(--t), border-color var(--t); }
+.agr-a-cell.agr-a-ring { box-shadow: 0 0 0 3px var(--card), 0 0 0 6px var(--red); z-index: 4; }
+.agr-a-trac { font-size: 26px; line-height: 1; text-align: center; z-index: 6; }
+.agr-a-dots { display: flex; flex-wrap: wrap; gap: 4px; align-content: flex-start; }
+.agr-a-dot {
+  width: 22px; height: 22px; border-radius: 50%; box-sizing: border-box;
+  background: color-mix(in srgb, var(--green) 18%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--green) 45%, transparent);
+  transition: background-color var(--t), border-color var(--t);
+}
+.agr-a-dot.agr-a-flag { background: color-mix(in srgb, var(--amber) 70%, var(--card)); border-color: var(--amber); }
+.agr-a-dot.agr-a-sick { border: 3px solid var(--red); }

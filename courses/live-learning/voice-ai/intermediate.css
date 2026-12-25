@@ -26,6 +26,7 @@
 }
 .vai-a-nt { display: flex; align-items: center; gap: 6px; font: 700 14px/1.1 var(--sans); white-space: nowrap; }
 .vai-a-ic { flex: none; font-size: 15px; line-height: 1; }
+[id^="vai-a-vp-n"].vai-a-node { padding: 0 6px; }   /* voice-pipeline: room for "テキスト → 音声" */
 .vai-a-nv { font: 500 11px/1.2 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .vai-a-out {
   box-sizing: border-box; padding: 7px 8px; border-radius: 10px;

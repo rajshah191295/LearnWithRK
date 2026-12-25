@@ -1,0 +1,34 @@
+/* real-world lessons: every class and id starts with hcx-. */
+.hcx-bar { position: relative; height: 14px; border-radius: 7px; background: color-mix(in srgb, var(--c, var(--gray)) 16%, transparent); margin: 6px 0 4px; }
+.hcx-bar > i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 7px; background: var(--c, var(--gray)); transition: width var(--t), background-color var(--t); }
+.hcx-bar > u { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--text); opacity: .7; }
+.hcx-bar.good { --c: var(--green); } .hcx-bar.poor { --c: var(--red); }
+.hcx-u10-iss .field i { white-space: normal; }
+.hcx-u10-iss .field { align-items: flex-start; }
+.hcx-u10-iss .field b { white-space: nowrap; }
+
+/* 11. Japanese text */
+.hcx-j11-jp { font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; }
+.hcx-j11-pg { font-size: 15px; line-height: 1.4; transition: line-height var(--t); }
+.hcx-j11-h { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+.hcx-j11-ln { font-size: 15px; line-height: 1.6; padding: 2px 6px; border-radius: 5px; }
+.hcx-j11-ln.bad { background: color-mix(in srgb, var(--red) 14%, transparent); }
+.hcx-j11-ln.good { background: color-mix(in srgb, var(--green) 14%, transparent); }
+.hcx-j11-ln em { font-style: normal; color: var(--red); font-weight: 700; }
+.hcx-j11-btns { display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; margin-top: 4px; }
+.hcx-j11-btn { padding: 0.6em 1.2em; border-radius: 8px; background: var(--blue); color: #fff; font: 700 14px/1.3 var(--sans); }
+.hcx-j11-btn.fixed { width: 56px; padding: 0.6em 0.4em; background: var(--red); text-align: center; }
+.hcx-j11-form .field { justify-content: flex-start; }
+.hcx-j11-form .field b { font-weight: 500; min-width: 110px; border: 1.5px solid var(--line-strong); border-radius: 6px; }
+.hcx-j11-vt { writing-mode: vertical-rl; font-size: 20px; font-weight: 700; line-height: 1.6; height: 150px; }
+
+/* 12. incident: a real flex row inside a phone frame */
+.hcx-i12-ph { padding: 10px; border-radius: 22px; border: 2px solid var(--line-strong); background: color-mix(in srgb, var(--surface-2) 60%, transparent); }
+.hcx-i12-scr { width: 300px; min-height: 220px; background: #ffffff; color: #1d2433; border-radius: 12px; padding: 0; }
+.hcx-i12-top { height: 18px; margin: 10px 12px; border-radius: 4px; background: #e4e7ee; }
+.hcx-i12-row { display: flex; align-items: center; gap: 8px; width: 276px; margin: 0 12px; padding: 10px 0; border-top: 1px solid #e4e7ee; border-bottom: 1px solid #e4e7ee; }
+.hcx-i12-name { font: 600 13px/1.35 var(--sans); }
+.hcx-i12-sku { font: 500 14px/1.35 var(--mono); color: #5a6273; }
+.hcx-i12-buy { padding: 9px 12px; border-radius: 8px; background: #1d4ed8; color: #fff; font: 700 13px/1.2 var(--sans); transition: box-shadow var(--t); }
+.hcx-i12-buy.bad { box-shadow: 0 0 0 3px var(--red); }
+.hcx-i12-buy.ok { box-shadow: 0 0 0 3px var(--green); }

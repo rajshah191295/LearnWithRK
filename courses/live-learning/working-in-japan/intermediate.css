@@ -1,0 +1,23 @@
+/* Working in Japan as an Engineer: Intermediate lessons (intermediate.js). Classes and ids prefixed wj2-; shared wj- classes are in core.css. */
+.wj2-dots { display: inline-flex; gap: 4px; }
+.wj2-dots i { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--line-strong); }
+.wj2-dots i.on { background: var(--accent); border-color: var(--accent); }
+.wj2-grid { width: 100%; border-collapse: collapse; font: 500 13px/1.3 var(--sans); color: var(--text); }
+.wj2-grid th { font: 700 13px/1.3 var(--mono); color: var(--muted); text-align: center; padding: 4px; }
+.wj2-grid td { padding: 7px 6px; text-align: center; border-top: 1px solid var(--line); }
+.wj2-grid td:first-child { text-align: left; font-weight: 600; }
+.wj2-grid tr.wj2-row td { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.wj2-amt { font-family: var(--mono) !important; color: var(--text) !important; font-weight: 700; }
+.wj2-week { display: flex; gap: 14px; align-items: flex-end; height: 130px; padding: 4px 8px 0; }
+.wj2-wcol { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+.wj2-wcol span { font: 600 12px/1.6 var(--mono); color: var(--muted); }
+.wj2-wbar { display: block; width: 100%; height: 0; border-radius: 6px 6px 2px 2px; background: color-mix(in srgb, var(--blue) 50%, var(--card)); border: 1.5px solid var(--blue); box-sizing: border-box;
+  transition: height calc(.6s / var(--spd, 1)) cubic-bezier(.2, .8, .2, 1); }
+.wj2-mbar { position: relative; height: 62px; margin-top: 18px; }
+.wj2-line { position: absolute; top: -16px; bottom: 6px; width: 0; border-left: 2px dashed var(--c, var(--amber)); font-style: normal; }
+.wj2-line b { position: absolute; top: -2px; left: 4px; font: 700 11px/1 var(--mono); color: var(--c, var(--amber)); white-space: nowrap; }
+.wj2-lrow { display: flex; align-items: center; gap: 8px; margin-top: 3px; }
+.wj2-lrow > span { flex: none; width: 64px; font: 600 11.5px/1 var(--mono); color: var(--muted); text-align: right; }
+.wj2-lrow .wj-seg { height: 17px; }
+#wj2-hra, #wj2-hrb, #wj2-hrt, #wj2-ckept { text-align: left; }
+.wj2-nogap { gap: 0; }

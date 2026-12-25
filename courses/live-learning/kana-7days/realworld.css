@@ -1,0 +1,5 @@
+/* Hiragana & Katakana in 7 Days track: realworld lessons. The stage styles they use are shared and live in core.css;
+ * this file holds only extras for this level. Every class and id starts with tkana7days-. */
+.tkana7days-board.tkana7days-dark .tkana7days-bl2 { text-align: center; }
+.tkana7days-board.tkana7days-dark .tkana7days-bt + .tkana7days-bl2 { font-size: 34px; line-height: 1.4; letter-spacing: .1em; }
+.tkana7days-board.tkana7days-dark .tkana7days-bt { font-size: 14px; text-align: left; opacity: .8; }

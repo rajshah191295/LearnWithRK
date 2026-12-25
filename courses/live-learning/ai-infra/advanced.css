@@ -1,0 +1,30 @@
+/* AI Infrastructure track: Advanced styles. Shared pieces live in core.css. */
+
+/* ---------- parallelism ---------- */
+.taiinfra-pa-gt { min-height: 32px; }
+.taiinfra-pa-row { display: flex; align-items: center; gap: 4px; margin-bottom: 4px; }
+.taiinfra-pa-sl { flex: none; width: 50px; font: 600 11px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.taiinfra-pa-row i {
+  display: block; flex: none; height: 20px; border-radius: 4px; box-sizing: border-box;
+  font: 700 10.5px/18px var(--mono); font-style: normal; text-align: center;
+}
+.taiinfra-pa-row i.busy { background: var(--purple); border: 1px solid var(--purple); color: var(--badge-ink); }
+.taiinfra-pa-row i.gap { border: 1px dashed color-mix(in srgb, var(--red) 50%, transparent); background: color-mix(in srgb, var(--red) 8%, transparent); }
+
+/* ---------- cost per token: hours of the day ---------- */
+.taiinfra-ct-day { display: flex; align-items: flex-end; gap: 3px; border-bottom: 1.5px solid var(--line-strong); }
+.taiinfra-ct-day i { display: block; flex: none; width: 12px; height: 0; border-radius: 2px 2px 0 0; background: var(--purple); transition: height calc(.6s / var(--spd)) ease; }
+
+/* ---------- autoscaling ---------- */
+.taiinfra-as-bars { display: flex; align-items: flex-end; gap: 10px; border-bottom: 1.5px solid var(--line-strong); }
+.taiinfra-as-b { position: relative; flex: none; width: 40px; height: 100%; }
+.taiinfra-as-b > b, .taiinfra-as-b > i { position: absolute; bottom: 0; display: block; box-sizing: border-box; transition: height calc(.7s / var(--spd)) ease, background-color var(--t); }
+.taiinfra-as-b > b { left: 0; width: 40px; height: 0; border: 1.5px dashed var(--green); border-bottom: 0; border-radius: 4px 4px 0 0; background: color-mix(in srgb, var(--green) 8%, transparent); }
+.taiinfra-as-b > i { left: 8px; width: 24px; height: 0; border-radius: 3px 3px 0 0; background: var(--c, var(--blue)); }
+.taiinfra-as-axis { display: flex; gap: 10px; }
+.taiinfra-as-axis span { flex: none; width: 40px; text-align: center; font: 600 10.5px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.taiinfra-as-chips span { color: var(--green); font-size: 12px; font-weight: 700; }
+.taiinfra-as-cold { display: flex; gap: 0; }
+.taiinfra-as-cold i { display: block; flex: none; font-style: normal; border-radius: 0; }
+.taiinfra-as-cold i:first-child { border-radius: 5px 0 0 5px; }
+.taiinfra-as-cold i:last-child { border-radius: 0 5px 5px 0; }

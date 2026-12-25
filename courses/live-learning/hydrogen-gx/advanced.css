@@ -1,0 +1,26 @@
+/* adv lessons: every class and id starts with hgx- (shared styles are in core.css) */
+
+/* ---------- 7. carbon pricing ---------- */
+#hgx-a1-bars { --lw: 110px; --vw: 40px; }
+#hgx-a1-opt .field, #hgx-a1-cost .field { font-size: 12.5px; }
+#hgx-a1-ex { font: 500 13px/1.45 var(--sans); }
+
+/* ---------- 8. safety and risk ---------- */
+.hgx-a2-cell { --c: var(--gray); border-radius: 8px; background: color-mix(in srgb, var(--c) 18%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--c) 45%, transparent); transition: opacity var(--t); }
+.hgx-a2-cell.green { --c: var(--green); } .hgx-a2-cell.amber { --c: var(--amber); } .hgx-a2-cell.red { --c: var(--red); }
+.hgx-a2-sc { position: absolute; right: 6px; top: 4px; font: 700 11px var(--mono); color: var(--muted); }
+.hgx-a2-dot { display: flex; align-items: center; justify-content: center; border-radius: 16px; background: var(--red); color: var(--badge-ink, #fff);
+  font: 700 12px var(--mono); box-shadow: 0 2px 6px rgba(0,0,0,.2); transition: left calc(.8s / var(--spd)) ease, top calc(.8s / var(--spd)) ease, opacity var(--t), background-color var(--t); }
+.hgx-a2-dot.hgx-a2-done { background: var(--green); }
+.hgx-a2-ax { font: 600 11px/1.2 var(--sans); color: var(--muted); text-align: center; }
+.hgx-a2-lgs { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.hgx-a2-lg { font: 500 12.5px/1.3 var(--sans); color: var(--text); }
+.hgx-a2-lg b { display: inline-block; min-width: 30px; font-family: var(--mono); color: var(--red); }
+#hgx-a2-pr .field { font-size: 12.5px; }
+
+/* ---------- 9. AI dispatch ---------- */
+#hgx-a3-cmp { --lw: 130px; --vw: 56px; }
+#hgx-a3-run .field { font-size: 12.5px; }
+#hgx-a3-gr .chip, #hgx-a3-oth .chip { font-size: 12px; }
+#hgx-a2-lay .chip { font-size: 12px; }

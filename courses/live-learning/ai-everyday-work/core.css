@@ -1,0 +1,72 @@
+/* AI for Everyday Work: Foundations stage visuals (core.js). Every class and id starts with taieveryday-core-. */
+.taieveryday-core-off { display: none !important; }
+.taieveryday-core-txt { font: 500 13px/1.4 var(--sans); color: var(--text); }
+.taieveryday-core-line { font: 500 13px/1.4 var(--sans); color: var(--text); margin-top: 5px; }
+
+/* side note / tip */
+.taieveryday-core-note {
+  box-sizing: border-box; padding: 9px 12px; border-radius: 10px; font: 500 13px/1.4 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--accent) 10%, var(--card)); border: 1.5px dashed color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.taieveryday-core-flag {
+  margin-top: 8px; padding: 5px 8px; border-radius: 8px; font: 600 12px/1.35 var(--sans);
+  color: var(--red); background: color-mix(in srgb, var(--red) 10%, var(--card));
+}
+.taieveryday-core-flag.taieveryday-core-good { color: var(--green); background: color-mix(in srgb, var(--green) 10%, var(--card)); }
+
+/* good at / be careful: next-word bars and task chips */
+.taieveryday-core-bar { display: flex; align-items: center; gap: 8px; margin-top: 4px; font: 600 12px/1.2 var(--mono); color: var(--text); }
+.taieveryday-core-bar span { width: 86px; white-space: nowrap; }
+.taieveryday-core-bar i { display: block; height: 10px; border-radius: 5px; background: var(--purple); }
+.taieveryday-core-bar b { color: var(--muted); }
+.taieveryday-core-task {
+  --c: var(--gray); box-sizing: border-box; padding: 6px 10px; border-radius: 9px; white-space: nowrap; overflow: hidden;
+  font: 500 13px/1.3 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c) 13%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c) 55%, transparent);
+}
+
+/* request parts and fit meter */
+.taieveryday-core-part { display: flex; gap: 8px; margin-top: 6px; font: 500 12.5px/1.35 var(--sans); color: var(--text); }
+.taieveryday-core-part b {
+  flex: none; width: 70px; text-align: center; padding: 3px 0; border-radius: 6px; font: 700 11.5px/1.3 var(--mono);
+  color: var(--badge-ink); background: var(--blue);
+}
+.taieveryday-core-meter { height: 12px; border-radius: 6px; background: color-mix(in srgb, var(--c) 15%, var(--card)); overflow: hidden; }
+.taieveryday-core-meter i { display: block; height: 100%; width: 0; background: var(--c); transition: width var(--t); }
+
+/* status rows (checks, claims) */
+.taieveryday-core-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 5px 8px; margin-top: 5px; border-radius: 8px; font: 500 12.5px/1.3 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--gray) 8%, transparent); box-shadow: inset 3px 0 0 transparent;
+  transition: background-color var(--t), box-shadow var(--t);
+}
+.taieveryday-core-row em {
+  flex: none; font: 600 11px/1 var(--mono); font-style: normal; white-space: nowrap;
+  padding: 4px 7px; border-radius: 999px; color: var(--badge-ink); background: var(--gray);
+}
+.taieveryday-core-row em:empty { display: none; }
+.taieveryday-core-row.taieveryday-core-ok { background: color-mix(in srgb, var(--green) 12%, var(--card)); box-shadow: inset 3px 0 0 var(--green); }
+.taieveryday-core-row.taieveryday-core-ok em { background: var(--green); }
+.taieveryday-core-row.taieveryday-core-bad { background: color-mix(in srgb, var(--red) 12%, var(--card)); box-shadow: inset 3px 0 0 var(--red); }
+.taieveryday-core-row.taieveryday-core-bad em { background: var(--red); }
+
+/* iteration loop */
+.taieveryday-core-node {
+  --c: var(--purple); position: absolute; box-sizing: border-box; width: 100px; padding: 8px 4px; border-radius: 10px; text-align: center;
+  font: 700 12.5px/1.3 var(--sans); color: var(--text); white-space: nowrap;
+  background: color-mix(in srgb, var(--purple) 12%, var(--card)); border: 2px solid color-mix(in srgb, var(--purple) 55%, transparent);
+  transition: box-shadow var(--t);
+}
+
+/* check chips + risk tiers */
+.taieveryday-core-chk { --c: var(--purple); margin: 4px 4px 0 0; }
+.taieveryday-core-tier { display: flex; align-items: center; gap: 10px; margin-top: 5px; font: 500 12.5px/1.3 var(--sans); color: var(--text); }
+.taieveryday-core-tier b {
+  flex: none; width: 80px; text-align: center; padding: 4px 0; border-radius: 6px; font: 700 12px/1.2 var(--mono);
+  color: var(--badge-ink); background: var(--c);
+}
+.taieveryday-core-eng { display: flex; gap: 14px; }
+.taieveryday-core-eng > div:first-child { flex: 1; }
+.taieveryday-core-eng > div:last-child { flex: none; width: 230px; }
+.taieveryday-core-eng .taieveryday-core-flag { margin-top: 6px; }

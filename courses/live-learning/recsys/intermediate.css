@@ -1,0 +1,80 @@
+/* Recommender Systems track — Intermediate lessons (intermediate.js). Self-contained: every class and id starts
+ * with trecsys-m-; only the player's shared stage classes (card, label, moral, tones, hidden) are used besides. */
+
+/* ---------- matrices (CSS grid of cells) ---------- */
+.trecsys-m-grid { display: grid; gap: 3px; font: 600 13px/1 var(--mono); color: var(--text); }
+.trecsys-m-grid > span {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 0;
+  border-radius: 6px; white-space: nowrap;
+  transition: background-color var(--t), color var(--t), opacity var(--t), box-shadow var(--t), outline-color var(--t);
+}
+.trecsys-m-grid > .trecsys-m-h { font: 600 11px/1.1 var(--mono); color: var(--muted); align-items: flex-end; padding-bottom: 3px; }
+.trecsys-m-grid > .trecsys-m-rn { justify-content: flex-start; padding-left: 2px; font: 600 12.5px/1.1 var(--sans, inherit); color: var(--text); }
+.trecsys-m-grid > .trecsys-m-c {
+  background: color-mix(in srgb, var(--line-strong) 16%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--line-strong) 45%, transparent);
+}
+.trecsys-m-grid > .trecsys-m-x { background: transparent; color: var(--muted); border-style: dashed; font-weight: 500; }
+.trecsys-m-grid > .trecsys-m-tgt {
+  background: color-mix(in srgb, var(--amber) 22%, var(--card)); border: 2px dashed var(--amber); color: var(--amber);
+}
+.trecsys-m-grid > .trecsys-m-on { background: color-mix(in srgb, var(--blue) 26%, var(--card)); border-color: var(--blue); }
+.trecsys-m-grid > .trecsys-m-ok { background: color-mix(in srgb, var(--green) 26%, var(--card)); border-color: var(--green); }
+.trecsys-m-grid > .trecsys-m-bad { background: color-mix(in srgb, var(--red) 22%, var(--card)); border-color: var(--red); color: var(--red); }
+.trecsys-m-grid > .trecsys-m-new {
+  background: color-mix(in srgb, var(--purple) 26%, var(--card)); border: 2px solid var(--purple); font-weight: 800;
+}
+.trecsys-m-grid > .trecsys-m-pick { outline: 2.5px solid var(--amber); outline-offset: -1px; font-weight: 800; }
+.trecsys-m-grid > .trecsys-m-dim { opacity: .28; }
+.trecsys-m-grid > .trecsys-m-gone { opacity: 0; }
+.trecsys-m-grid > .trecsys-m-rn.trecsys-m-on, .trecsys-m-grid > .trecsys-m-h.trecsys-m-on { background: none; border: 0; color: var(--blue); }
+.trecsys-m-grid > .trecsys-m-rn.trecsys-m-ok { background: none; border: 0; color: var(--green); }
+.trecsys-m-heat .trecsys-m-grid > .trecsys-m-c { font-size: 11px; letter-spacing: -.02em; border-color: transparent; }
+.trecsys-m-heat .trecsys-m-grid > .trecsys-m-h { font-size: 10px; letter-spacing: -.03em; }
+.trecsys-m-heat .trecsys-m-grid > .trecsys-m-rn { font: 600 11.5px/1.1 var(--mono); }
+
+/* ---------- cards ---------- */
+.trecsys-m-card { box-sizing: border-box; }
+.trecsys-m-hd { font: 700 13px/1.3 var(--mono); color: var(--c); margin-bottom: 6px; }
+.trecsys-m-ln { font: 500 12.5px/1.45 var(--mono); color: var(--text); min-height: 0; }
+.trecsys-m-ln:empty, .trecsys-m-res:empty { display: none; }
+.trecsys-m-res { margin-top: 6px; font: 600 13px/1.4 var(--sans, inherit); color: var(--text); }
+.trecsys-m-res b, .trecsys-m-ln b { color: var(--c); }
+.trecsys-m-wrap { white-space: normal; line-height: 1.3; }
+.trecsys-m-op { font: 700 26px/1 var(--mono); color: var(--muted); }
+
+/* ---------- similarity bars (user-based) ---------- */
+.trecsys-m-sr { display: flex; align-items: center; gap: 10px; height: 30px; transition: opacity var(--t); }
+.trecsys-m-sr.trecsys-m-dim { opacity: .3; }
+.trecsys-m-sr.trecsys-m-ok .trecsys-m-sn { color: var(--green); }
+.trecsys-m-sn { flex: none; width: 50px; font: 600 13px/1 var(--sans, inherit); }
+.trecsys-m-dv {
+  position: relative; flex: 1; height: 12px; border-radius: 6px;
+  background: color-mix(in srgb, var(--line-strong) 20%, transparent);
+}
+.trecsys-m-dv::after { content: ''; position: absolute; left: 50%; top: -4px; bottom: -4px; border-left: 1.5px solid var(--muted); }
+.trecsys-m-dv i {
+  position: absolute; top: 0; bottom: 0; left: 50%; width: 0; border-radius: 6px; background: var(--c, var(--blue));
+  transition: width calc(.7s / var(--spd)) ease, left calc(.7s / var(--spd)) ease;
+}
+.trecsys-m-sr > b { flex: none; width: 48px; text-align: right; font: 700 13px/1 var(--mono); }
+
+/* ---------- learning curve (matrix factorisation) ---------- */
+.trecsys-m-chart { height: 92px; }
+.trecsys-m-chart svg { display: block; overflow: visible; }
+.trecsys-m-ax { stroke: var(--line-strong); stroke-width: 1.2; }
+.trecsys-m-tk { font: 500 9.5px var(--mono); fill: var(--muted); }
+.trecsys-m-curve { fill: none; stroke: var(--blue); stroke-width: 2.4; stroke-linejoin: round; }
+.trecsys-m-dot { fill: var(--amber); stroke: var(--card); stroke-width: 1.5; }
+
+/* ---------- event log (implicit feedback) ---------- */
+.trecsys-m-lr {
+  display: flex; align-items: center; gap: 8px; height: 19px; padding: 0 4px; border-radius: 5px;
+  font: 500 12px/1 var(--mono); transition: background-color var(--t);
+}
+.trecsys-m-lr.trecsys-m-on { background: color-mix(in srgb, var(--blue) 22%, transparent); }
+.trecsys-m-lu { flex: none; width: 116px; white-space: nowrap; }
+.trecsys-m-le { flex: 1; white-space: nowrap; color: var(--muted); }
+.trecsys-m-lr > b { flex: none; width: 34px; text-align: right; color: var(--c); }
+.trecsys-m-wt { display: inline-block; margin: 0 12px 2px 0; font: 500 12.5px/1.4 var(--mono); white-space: nowrap; }
+.trecsys-m-wt b { color: var(--c); }

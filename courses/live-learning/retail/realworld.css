@@ -1,0 +1,14 @@
+/* Retail track: Real-world lessons (realworld.js). Every class and id starts with tretail-. */
+.tretail-pblk { box-sizing: border-box; border-radius: 12px; background: color-mix(in srgb, var(--surface-2, #888) 55%, transparent); border: 1.5px solid var(--line); }
+.tretail-prd { border-radius: 4px; background: color-mix(in srgb, var(--line-strong) 45%, transparent); }
+.tretail-prail { border-radius: 3px; background: repeating-linear-gradient(90deg, var(--muted) 0 10px, transparent 10px 16px); }
+.tretail-ppin {
+  box-sizing: border-box; border-radius: 10px; padding: 5px 8px; z-index: 3; text-align: center;
+  border: 2px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+  box-shadow: 0 8px 16px -12px rgba(15, 20, 40, .6);
+}
+.tretail-ppin b { display: block; font: 700 12.5px/1.2 var(--sans); color: var(--text); }
+.tretail-ppin small { display: block; font: 500 11px/1.2 var(--sans); color: var(--muted); }
+.tretail-pbar span { position: absolute; left: -10px; right: -10px; top: -17px; text-align: center; font: 700 11px/1 var(--mono); color: var(--text); }
+.tretail-pk { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin: 0 4px 0 10px; vertical-align: -1px; background: var(--c, var(--gray)); }
+.tretail-pk:first-child { margin-left: 0; }

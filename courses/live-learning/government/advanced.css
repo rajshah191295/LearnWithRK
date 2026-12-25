@@ -1,0 +1,7 @@
+/* Government & Public Services: Advanced lessons (privacy and security, buying better, AI in government).
+ * Every class and id starts with tgov-. Shared box, bar and tag classes live in core.css. */
+#tgov-a3-q0, #tgov-a3-q1, #tgov-a3-q2, #tgov-a3-q3 { z-index: 1; border-style: dashed; }
+#tgov-a3-qc0, #tgov-a3-qc1, #tgov-a3-qc2, #tgov-a3-qc3 { z-index: 2; }
+.tgov-node.tgov-x small { text-decoration: line-through; }
+/* a crossed-out or dimmed box must still vanish when hidden */
+.stage .tgov-x.hidden, .stage .tgov-dim.hidden { opacity: 0; }

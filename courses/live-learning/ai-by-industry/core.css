@@ -1,0 +1,84 @@
+/* AI Use Cases by Industry — shared stage pieces (used by every level) + Foundations lessons (core.js).
+ * Every class and id starts with taibyindust-. Tone classes (gray/blue/...) set --c. */
+
+/* ---------- shared ---------- */
+.taibyindust-card { box-sizing: border-box; }
+.taibyindust-card .hd { white-space: normal; }
+.taibyindust-kick, .taibyindust-c-kick { font: 600 12px/1.3 var(--mono); color: var(--muted); letter-spacing: .02em; }
+.taibyindust-t { font: 500 13px/1.35 var(--sans); color: var(--text); }
+.taibyindust-s { font: 500 12px/1.3 var(--sans); color: var(--muted); }
+.taibyindust-big { font: 700 22px/1.1 var(--mono); color: var(--c); }
+.taibyindust-bar { position: relative; height: 12px; border-radius: 6px; background: var(--surface-2); }
+.taibyindust-bar > i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 6px; background: var(--c, var(--gray)); transition: width var(--t); }
+
+/* ---------- 1. five types ---------- */
+.taibyindust-c-ask { text-align: center; font: 600 17px/1.3 var(--sans); padding: 8px 12px; border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--card)); border: 1.5px dashed color-mix(in srgb, var(--accent) 60%, transparent); }
+.taibyindust-c-vis { height: 84px; position: relative; }
+.taibyindust-c-chart { display: flex; align-items: flex-end; gap: 8px; height: 58px; padding: 0 6px; border-bottom: 1.5px solid var(--line-strong); }
+.taibyindust-c-bar { display: block; flex: 1; height: 0; border-radius: 4px 4px 0 0; background: color-mix(in srgb, var(--c) 70%, var(--card)); transition: height var(--t); }
+.taibyindust-c-bar.taibyindust-c-fc { background: transparent; border: 2px dashed var(--c); border-bottom: 0; }
+.taibyindust-c-cap { font: 500 12px/1.3 var(--sans); color: var(--muted); margin-top: 5px; opacity: .35; transition: opacity var(--t); }
+.taibyindust-c-cap.taibyindust-on, .taibyindust-c-cap b { opacity: 1; }
+.taibyindust-c-cap b { color: var(--c); font-family: var(--mono); }
+.taibyindust-c-dots { display: flex; flex-wrap: wrap; gap: 7px; padding: 8px 4px 4px; }
+.taibyindust-c-dots i { width: 22px; height: 22px; border-radius: 50%; background: color-mix(in srgb, var(--gray) 30%, var(--card));
+  border: 2px solid color-mix(in srgb, var(--gray) 60%, transparent); transition: background var(--t), border-color var(--t), transform var(--t); }
+.taibyindust-c-dots i.taibyindust-c-odd { background: var(--red); border-color: var(--red); transform: scale(1.15); box-shadow: 0 0 0 4px color-mix(in srgb, var(--red) 25%, transparent); }
+.taibyindust-c-rank { list-style: none; margin: 0; padding: 0; counter-reset: r; }
+.taibyindust-c-rank li { counter-increment: r; display: flex; justify-content: space-between; gap: 4px; font: 500 12px/1.2 var(--sans);
+  padding: 4px 6px; margin-bottom: 4px; border-radius: 6px; background: color-mix(in srgb, var(--c) 10%, transparent);
+  opacity: 0; transform: translateX(-8px); transition: opacity var(--t), transform var(--t); }
+.taibyindust-c-rank li::before { content: counter(r) '.'; color: var(--muted); margin-right: 2px; }
+.taibyindust-c-rank li span { flex: 1; }
+.taibyindust-c-rank li b { font: 600 12px var(--mono); color: var(--c); }
+.taibyindust-c-rank li.taibyindust-on { opacity: 1; transform: none; }
+.taibyindust-c-rank li:nth-child(2) { transition-delay: calc(.15s / var(--spd)); }
+.taibyindust-c-rank li:nth-child(3) { transition-delay: calc(.3s / var(--spd)); }
+.taibyindust-c-doc { padding: 8px; border-radius: 6px; background: var(--card); border: 1.5px solid color-mix(in srgb, var(--c) 45%, transparent); }
+.taibyindust-c-doc i { display: block; height: 7px; width: 0; margin: 5px 0; border-radius: 4px; background: color-mix(in srgb, var(--c) 55%, var(--card)); transition: width calc(.9s / var(--spd)) ease; }
+.taibyindust-c-doc i.taibyindust-on:nth-child(1) { width: 92%; }
+.taibyindust-c-doc i.taibyindust-on:nth-child(2) { width: 80%; transition-delay: calc(.2s / var(--spd)); }
+.taibyindust-c-doc i.taibyindust-on:nth-child(3) { width: 88%; transition-delay: calc(.4s / var(--spd)); }
+.taibyindust-c-doc i.taibyindust-on:nth-child(4) { width: 52%; transition-delay: calc(.6s / var(--spd)); }
+.taibyindust-c-flow { display: flex; flex-direction: column; gap: 5px; padding-top: 2px; }
+.taibyindust-c-flow .chip { justify-content: center; font-size: 12px; padding: 4px 8px; opacity: .35; }
+.taibyindust-c-flow .chip.taibyindust-on { opacity: 1; --c: var(--amber); }
+.taibyindust-c-flow .chip:nth-child(2) { transition-delay: calc(.25s / var(--spd)); }
+.taibyindust-c-flow .chip:nth-child(3) { transition-delay: calc(.5s / var(--spd)); }
+.taibyindust-c-q { font: 600 13px/1.3 var(--sans); color: var(--text); margin-top: 8px; min-height: 34px; opacity: 0; transition: opacity var(--t); }
+.taibyindust-c-out { font: 600 12px/1.3 var(--mono); color: var(--c); margin-top: 4px; opacity: 0; transition: opacity var(--t); }
+.taibyindust-c-q.taibyindust-on, .taibyindust-c-out.taibyindust-on { opacity: 1; }
+.taibyindust-c-scale { display: flex; align-items: center; gap: 10px; font: 600 13px/1.2 var(--sans); color: var(--muted); }
+.taibyindust-c-scale i { flex: 1; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--blue), var(--purple), var(--green), var(--amber)); }
+.taibyindust-c-right { text-align: right; }
+
+/* ---------- 2. problem to type ---------- */
+.taibyindust-c-prob { position: relative; padding: 7px 10px; font: 500 13px/1.3 var(--sans); min-height: 48px; box-sizing: border-box; }
+.taibyindust-c-tag { position: absolute; top: -9px; right: 8px; font: 600 11px/1 var(--mono); padding: 3px 7px; border-radius: 999px;
+  background: var(--c); color: var(--badge-ink, #fff); opacity: 0; transition: opacity var(--t); }
+.taibyindust-c-tag.taibyindust-on { opacity: 1; }
+.taibyindust-c-bin { border-style: dashed; }
+.taibyindust-c-slot { margin-top: 6px; font: 600 12px/1.3 var(--sans); text-align: center; padding: 8px 4px; border-radius: 8px;
+  background: color-mix(in srgb, var(--c) 18%, var(--card)); opacity: 0; transform: translateY(-6px); transition: opacity var(--t), transform var(--t); }
+.taibyindust-c-slot.taibyindust-on { opacity: 1; transform: none; }
+.taibyindust-c-wire { stroke: var(--red); stroke-width: 2.6; }
+.taibyindust-c-tally { font: 500 14px/1.3 var(--sans); text-align: center; padding: 8px; border-radius: 10px; background: var(--surface-2); }
+.taibyindust-c-tally b { font-family: var(--mono); color: var(--accent); }
+
+/* ---------- 3. where it fits ---------- */
+.taibyindust-c-ghead { position: relative; height: 26px; }
+.taibyindust-c-th { position: absolute; top: 0; text-align: center; font: 600 11px/1.2 var(--mono); color: var(--c); }
+.taibyindust-c-rl { position: absolute; left: 0; top: 0; bottom: 0; width: 106px; display: flex; align-items: center; font: 600 13px/1.2 var(--sans); }
+.taibyindust-c-cell { position: absolute; top: 0; bottom: 0; border-radius: 7px; background: var(--surface-2); display: flex; align-items: center; justify-content: center;
+  font-style: normal; transition: background var(--t); }
+.taibyindust-c-cell b { font: 700 14px var(--mono); color: var(--text); opacity: 0; transition: opacity var(--t); }
+.taibyindust-c-cell.taibyindust-l1 { background: color-mix(in srgb, var(--c) 18%, var(--card)); }
+.taibyindust-c-cell.taibyindust-l2 { background: color-mix(in srgb, var(--c) 42%, var(--card)); }
+.taibyindust-c-cell.taibyindust-l3 { background: color-mix(in srgb, var(--c) 75%, var(--card)); }
+.taibyindust-c-cell.taibyindust-l1 b, .taibyindust-c-cell.taibyindust-l2 b, .taibyindust-c-cell.taibyindust-l3 b { opacity: 1; }
+.taibyindust-c-tv { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; font: 700 15px var(--mono);
+  border-radius: 7px; border: 1.5px solid var(--line-strong); transition: background var(--t), color var(--t); }
+.taibyindust-c-tv.taibyindust-c-top { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.taibyindust-c-dr { display: flex; align-items: center; gap: 8px; margin-top: 5px; font: 500 12px/1.25 var(--sans); }
+.taibyindust-c-dr .chip { flex: 0 0 auto; min-width: 84px; justify-content: center; font-size: 11px; padding: 4px 6px; }

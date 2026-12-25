@@ -1,0 +1,94 @@
+/* Japanese for Daily Life in Japan: shared stage styles (used by all four level files) + core lessons.
+ * Every class and id starts with tdailylifej-. Tone classes (gray/blue/...) set --c. */
+
+/* ---------- a phrase: Japanese, reading, English ---------- */
+.tdailylifej-jp { font: 700 15px/1.35 var(--sans); color: var(--text); }
+.tdailylifej-ro { display: block; font: 500 12px/1.3 var(--mono); color: var(--c, var(--accent)); margin-top: 1px; }
+.tdailylifej-en { display: block; font: 500 12px/1.3 var(--sans); color: var(--muted); margin-top: 1px; }
+
+/* ---------- people ---------- */
+.tdailylifej-fig { text-align: center; z-index: 3; }
+.tdailylifej-svg { display: block; width: 60px; height: 60px; margin: 0 auto; overflow: visible; }
+.tdailylifej-svg .tdailylifej-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 65%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.tdailylifej-svg .tdailylifej-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.tdailylifej-svg .tdailylifej-eye { fill: var(--text); }
+.tdailylifej-svg .tdailylifej-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; }
+.tdailylifej-svg .tdailylifej-mo-sad { opacity: 0; }
+.tdailylifej-fig.tdailylifej-sad .tdailylifej-mo-hap { opacity: 0; }
+.tdailylifej-fig.tdailylifej-sad .tdailylifej-mo-sad { opacity: 1; }
+.tdailylifej-fig b, .tdailylifej-fig small { display: block; white-space: nowrap; text-align: center; }
+.tdailylifej-fig b { font: 700 13px/1.2 var(--sans); margin-top: 2px; }
+.tdailylifej-fig small { font: 500 11.5px/1.2 var(--mono); color: var(--muted); }
+
+/* ---------- speech bubbles ---------- */
+.tdailylifej-bub {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 12px; z-index: 4;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .5);
+}
+.tdailylifej-bub::after {
+  content: ''; position: absolute; bottom: -7.5px; width: 11px; height: 11px; transform: rotate(45deg);
+  background: inherit; border: 0 solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  border-right-width: 2px; border-bottom-width: 2px;
+}
+.tdailylifej-bub.tdailylifej-bl::after { left: 26px; }
+.tdailylifej-bub.tdailylifej-br::after { right: 26px; }
+
+/* ---------- cards, rows, tags ---------- */
+.tdailylifej-box { box-sizing: border-box; }
+.tdailylifej-strip {
+  box-sizing: border-box; text-align: center; padding: 8px 12px; border-radius: 12px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--purple)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--purple)) 9%, var(--card));
+}
+.tdailylifej-strip .tdailylifej-jp { font-size: 18px; }
+.tdailylifej-tag {
+  box-sizing: border-box; text-align: center; font: 600 12.5px/1.25 var(--mono); padding: 6px 10px; border-radius: 999px; z-index: 4;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card));
+}
+.tdailylifej-li { font: 500 13px/1.3 var(--sans); padding: 5px 8px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); }
+.tdailylifej-li .tdailylifej-jp { font-size: 14px; }
+.tdailylifej-small { font: 500 12.5px/1.35 var(--sans); color: var(--muted); }
+.tdailylifej-big { font: 800 22px/1.2 var(--sans); color: var(--c, var(--text)); }
+.tdailylifej-num { font: 700 13px/1.2 var(--mono); }
+
+/* ---------- state classes used by every lesson ---------- */
+.stage .tdailylifej-on { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--accent)) 30%, transparent), 0 10px 26px -12px var(--c, var(--accent)); }
+.stage .tdailylifej-dim:not(.hidden) { opacity: .35; }
+.stage .tdailylifej-done:not(.hidden) { opacity: .75; }
+.stage .tdailylifej-done::before { content: '✓'; position: absolute; right: 6px; top: 4px; font: 800 15px/1 var(--sans); color: var(--green); }
+.stage .tdailylifej-bad::before { content: '✗'; position: absolute; right: 6px; top: 4px; font: 800 15px/1 var(--sans); color: var(--red); }
+
+/* ---------- timeline node ---------- */
+.tdailylifej-node { box-sizing: border-box; text-align: center; padding: 8px 4px; }
+.tdailylifej-node .tdailylifej-n { display: inline-block; width: 24px; height: 24px; border-radius: 50%; font: 700 13px/24px var(--mono); background: var(--c, var(--gray)); color: var(--badge-ink); }
+.tdailylifej-node .tdailylifej-jp { display: block; font-size: 14px; margin-top: 4px; }
+.tdailylifej-node .tdailylifej-en { font-size: 11.5px; }
+
+/* ---------- bars (width set from data by the lesson) ---------- */
+.tdailylifej-bar { box-sizing: border-box; height: 24px; border-radius: 6px; background: color-mix(in srgb, var(--c, var(--blue)) 70%, var(--card)); transition: width var(--t), left var(--t), top var(--t), opacity var(--t); }
+.tdailylifej-bar-l { font: 600 12px/24px var(--mono); white-space: nowrap; }
+
+/* ---------- form with fields that fill in ---------- */
+.tdailylifej-fd { display: flex; gap: 8px; align-items: baseline; font: 12.5px/1.2 var(--sans); padding: 3px 6px; margin-top: 2px; border-bottom: 1.5px dashed var(--line-strong); }
+.tdailylifej-fd i { font-style: normal; color: var(--muted); min-width: 92px; }
+.tdailylifej-fd b { font-weight: 700; color: var(--c, var(--text)); }
+
+/* ---------- core lesson 2: the residence card mock-up ---------- */
+.tdailylifej-idc { border-radius: 16px; background: linear-gradient(135deg, color-mix(in srgb, var(--blue) 14%, var(--card)), color-mix(in srgb, var(--green) 12%, var(--card))); border: 2px solid color-mix(in srgb, var(--blue) 45%, transparent); }
+.tdailylifej-idf { box-sizing: border-box; padding: 3px 7px; border-radius: 7px; border: 1.5px solid transparent; font: 12px/1.25 var(--sans); }
+.tdailylifej-idf i { display: block; font-style: normal; font-size: 10.5px; color: var(--muted); }
+.tdailylifej-idf b { font: 700 13px/1.25 var(--sans); }
+.stage .tdailylifej-idf.tdailylifej-on { border-color: var(--c, var(--accent)); background: color-mix(in srgb, var(--c, var(--accent)) 12%, var(--card)); }
+.tdailylifej-photo { border-radius: 8px; background: color-mix(in srgb, var(--gray) 20%, var(--card)); border: 1.5px dashed var(--line-strong); }
+
+/* ---------- core lesson 3: queue board and ticket ---------- */
+.tdailylifej-board { text-align: center; font: 700 12px/1.3 var(--mono); }
+.tdailylifej-board .tdailylifej-big { font-family: var(--mono); }
+.tdailylifej-counter { border-radius: 8px; background: color-mix(in srgb, var(--gray) 24%, var(--card)); border: 1.5px solid var(--line-strong); }
+.tdailylifej-chip { box-sizing: border-box; text-align: center; padding: 5px 6px; border-radius: 10px; font: 500 11.5px/1.25 var(--sans); color: var(--muted);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 13%, var(--card)); }
+.tdailylifej-chip b { font: 700 13px/1.3 var(--sans); color: var(--text); }
+.stage .tdailylifej-wire { stroke: var(--amber); stroke-width: 2.6; }

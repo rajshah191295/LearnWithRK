@@ -1,0 +1,80 @@
+{
+  "id": "dynamo",
+  "kind": "paper",
+  "year": 2007,
+  "authors": "DeCandia et al.",
+  "org": "Amazon.com",
+  "venue": "SOSP 2007",
+  "url": "https://doi.org/10.1145/1294261.1294281",
+  "family": "systems",
+  "builds": ["lamport-clocks"],
+  "tracks": ["system-design", "cloud", "mongodb"],
+  "title": ["Dynamo: Amazon's Highly Available Key-value Store", "Dynamo: Amazon's Highly Available Key-value Store（Dynamo）"],
+  "short": ["Dynamo", "Dynamo"],
+  "one": [
+    "A key-value store can stay writable through server failures and network splits by giving up strong consistency, spreading data with consistent hashing and letting the application resolve conflicting versions later.",
+    "強い一貫性をあきらめ、コンシステントハッシュでデータを分散し、食い違ったバージョンの解決を後でアプリケーションに任せることで、サーバーの故障やネットワークの分断の間も書き込みを受け付け続けるキーバリューストアを作れることを示しました。"
+  ],
+  "problem": [
+    "Amazon's shopping cart and similar services had to accept customer actions at all times; a rejected \"add to cart\" meant lost sales and lost trust. Traditional databases favoured consistency, so during failures they would refuse writes. Many of these services also only needed to read and write by a primary key, so a full relational database added cost and complexity without benefit.",
+    "Amazon のショッピングカートなどのサービスは、顧客の操作を常に受け付けなければなりませんでした。「カートに入れる」が拒否されれば、売上も信頼も失います。従来のデータベースは一貫性を優先するので、故障中は書き込みを断ってしまいます。また、多くのサービスは主キーで読み書きするだけでよく、完全なリレーショナルデータベースは費用と複雑さを増やすだけでした。"
+  ],
+  "idea": [
+    "Design for being **always writeable**. Use **eventual consistency**: replicas may briefly disagree, but they will converge. Track the history of each value with **vector clocks** so the system can tell whether one version replaced another or whether two were written in parallel. When versions conflict, hand them all back on read, and let the application merge them.",
+    "**常に書き込める**ことを目標に設計します。**結果整合性**を使い、レプリカが一時的に食い違っても、最終的にはそろうようにします。各値の履歴を**ベクタークロック**で記録し、あるバージョンが別のバージョンを置き換えたのか、2 つが並行して書かれたのかを判別できるようにします。バージョンが衝突したら、読み込み時にすべてを返し、アプリケーションにまとめさせます。"
+  ],
+  "how": [
+    ["Keys are placed on a hash ring with **consistent hashing**, and each physical server owns several virtual nodes on the ring, so load spreads evenly and adding a server moves only a small share of keys.", "キーは**コンシステントハッシュ**でハッシュリング上に配置されます。各物理サーバーはリング上に複数の仮想ノードを持つので、負荷が均等に分散し、サーバーを追加しても動くキーはごく一部で済みます。"],
+    ["Each key is copied to N nodes that follow it on the ring. A read waits for R replies and a write for W replies; choosing R + W greater than N makes reads usually see the latest write, while smaller values favour speed and availability.", "各キーは、リング上でその後ろに続く N 台のノードに複製されます。読み込みは R 台、書き込みは W 台の応答を待ちます。R + W を N より大きくすると、読み込みはふつう最新の書き込みを見られます。小さな値にすると速さと可用性が優先されます。"],
+    ["Every stored version carries a vector clock, a list of counters per node. Comparing clocks shows whether one version descends from another or whether they are siblings that need merging.", "保存されるバージョンにはそれぞれベクタークロック、つまりノードごとのカウンターのリストが付きます。クロックを比べると、一方が他方から派生したのか、まとめる必要がある兄弟なのかがわかります。"],
+    ["If a target node is down, another node accepts the write and keeps a hint; it passes the data back when the node returns. This is called **hinted handoff** and uses a \"sloppy quorum\".", "書き込み先のノードが止まっていると、別のノードが書き込みを受けてヒントを残し、元のノードが戻ったらデータを渡し返します。これを**ヒント付きハンドオフ**と呼び、「緩いクォーラム」を使います。"],
+    ["Replicas find and repair differences in the background by comparing **Merkle trees**, hash trees that let two nodes spot which key ranges differ without sending all the data.", "レプリカは裏で **Merkle ツリー**を比べて違いを見つけ、修復します。Merkle ツリーはハッシュの木で、2 つのノードが全データを送らずに、どのキー範囲が違うかを見つけられます。"],
+    ["Nodes learn about membership and failures through a **gossip protocol**, so there is no central master; every node is equal.", "ノードは**ゴシッププロトコル**でメンバーや故障の情報を広めるので、中央のマスターはなく、すべてのノードが対等です。"]
+  ],
+  "results": [
+    ["Dynamo ran key Amazon services, including the shopping cart, through peak holiday traffic.", "Dynamo は、ショッピングカートを含む Amazon の主要なサービスを、年末の繁忙期のピークの間も支えました。"],
+    ["Most requests finished within tight latency targets measured at a high percentile, not just on average, which the paper argues is what matters for customer experience.", "ほとんどのリクエストが、平均だけでなく高いパーセンタイルで測った厳しい待ち時間の目標内に終わりました。論文は、顧客体験にとって大事なのはこの指標だと主張しています。"],
+    ["In practice, conflicting versions that needed application merging were rare in the measured period.", "実際には、測定期間中にアプリケーションによるマージが必要な衝突したバージョンはまれでした。"]
+  ],
+  "why": [
+    "Dynamo showed that a large company would knowingly trade consistency for availability, and it gave a toolkit that many systems reused: consistent hashing with virtual nodes, tunable N, R and W, hinted handoff, Merkle-tree repair and gossip. Cassandra, Riak and Voldemort all drew on it. It is a standard case study for the trade-off described by the **CAP theorem**.",
+    "Dynamo は、大企業が承知の上で一貫性を可用性と引き換えにすることを示し、多くのシステムが再利用した道具一式を示しました。仮想ノード付きのコンシステントハッシュ、調整できる N・R・W、ヒント付きハンドオフ、Merkle ツリーによる修復、ゴシップです。Cassandra、Riak、Voldemort はどれもこれを参考にしています。**CAP 定理**が説明するトレードオフの代表的な事例でもあります。"
+  ],
+  "limits": [
+    ["Pushing conflict resolution to the application makes the application harder to write; some merges, like a cart that brings back deleted items, can surprise users.", "衝突の解決をアプリケーションに任せると、アプリケーションを書くのが難しくなります。削除した商品がカートに戻ってくるようなマージは、ユーザーを驚かせることがあります。"],
+    ["It offers only get and put by key: no range queries, joins or multi-key transactions.", "キーによる取得と書き込みだけで、範囲検索、結合、複数キーのトランザクションはありません。"],
+    ["It assumed a trusted environment inside Amazon, with no defence against malicious nodes.", "Amazon 社内の信頼できる環境を前提にしており、悪意のあるノードへの対策はありません。"]
+  ],
+  "next": [
+    ["Cassandra (2008) combined Dynamo's ring and replication with a Bigtable-style data model and storage engine.", "Cassandra（2008）は、Dynamo のリングとレプリケーションに、Bigtable 型のデータモデルと保存エンジンを組み合わせました。"],
+    ["Research on CRDTs, data types that merge automatically, aimed to remove the need for hand-written conflict resolution.", "自動でマージできるデータ型 CRDT の研究は、手書きの衝突解決をなくすことを目指しました。"],
+    ["Amazon DynamoDB (2012) is a managed service that took lessons from Dynamo but uses a different, more consistent design.", "Amazon DynamoDB（2012）は Dynamo の教訓を取り入れたマネージドサービスですが、より一貫性の高い別の設計を使っています。"]
+  ],
+  "read": [
+    ["Begin with the background section on requirements and the focus on high-percentile latency, which explains every later choice.", "まず要件と、高いパーセンタイルの待ち時間を重視する理由を説明した背景の節を読みましょう。後のすべての選択の理由がわかります。"],
+    ["Read the table that lists each problem next to the technique used to solve it; it is a map of the whole paper.", "各問題と、それを解く技術を並べた表を読みます。論文全体の地図になります。"],
+    ["Work through the vector clock example by hand, writing down the clock after each write.", "ベクタークロックの例を、書き込みごとにクロックを書き出しながら手で追いましょう。"],
+    ["Finish with the lessons learned section, including how different services chose N, R and W.", "最後に教訓の節を読みます。サービスごとに N、R、W をどう選んだかも書かれています。"]
+  ],
+  "terms": [
+    {"t": ["Eventual consistency", "結果整合性"], "d": ["A guarantee that, if writes stop, all replicas will in time hold the same value.", "書き込みが止まれば、いずれすべてのレプリカが同じ値を持つという保証。"]},
+    {"t": ["Consistent hashing", "コンシステントハッシュ"], "d": ["Placing keys and nodes on a ring so that adding or removing a node moves only nearby keys.", "キーとノードをリング上に置き、ノードの追加や削除で近くのキーだけが動くようにする方法。"]},
+    {"t": ["Vector clock", "ベクタークロック"], "d": ["A set of per-node counters attached to data that shows which versions happened before others and which were concurrent.", "データに付けるノードごとのカウンターの集まりで、どのバージョンが先でどれが並行だったかを示します。"]},
+    {"t": ["Quorum", "クォーラム"], "d": ["The number of replicas that must answer before a read or write counts as done.", "読み込みや書き込みが完了とみなされるまでに応答しなければならないレプリカの数。"]},
+    {"t": ["Merkle tree", "Merkle ツリー"], "d": ["A tree of hashes where each parent hashes its children, so comparing roots quickly shows whether data differs.", "各親が子のハッシュをまとめたハッシュの木で、根を比べるだけでデータが違うかどうかがすぐわかります。"]}
+  ],
+  "quiz": [
+    {"q": ["What did Dynamo choose to prioritise?", "Dynamo は何を優先しましたか？"],
+     "o": [["Strong consistency over everything", "何よりも強い一貫性"], ["Availability for writes, accepting temporary inconsistency", "一時的な不一致を受け入れて、書き込みの可用性"], ["Complex SQL queries", "複雑な SQL クエリ"], ["Minimal storage use", "保存容量を最小にすること"]],
+     "a": 1,
+     "e": ["Dynamo is built to be always writeable and uses eventual consistency.", "Dynamo は常に書き込めるように作られ、結果整合性を使います。"]},
+    {"q": ["What do vector clocks let Dynamo detect?", "ベクタークロックで Dynamo は何を検出できますか？"],
+     "o": [["Slow disks", "遅いディスク"], ["Malicious users", "悪意のあるユーザー"], ["Whether two versions were written concurrently and need merging", "2 つのバージョンが並行して書かれ、マージが必要かどうか"], ["The physical location of a server", "サーバーの物理的な場所"]],
+     "a": 2,
+     "e": ["If neither clock descends from the other, the versions are concurrent siblings.", "どちらのクロックも他方から派生していなければ、それらは並行した兄弟のバージョンです。"]},
+    {"q": ["What happens in hinted handoff?", "ヒント付きハンドオフでは何が起こりますか？"],
+     "o": [["A healthy node temporarily stores a write for a down node and passes it back later", "正常なノードが、止まっているノードの代わりに書き込みを一時的に保存し、後で渡し返す"], ["The write is rejected until the node returns", "ノードが戻るまで書き込みを拒否する"], ["The client keeps the data", "クライアントがデータを保持する"], ["The master node takes over all writes", "マスターノードがすべての書き込みを引き受ける"]],
+     "a": 0,
+     "e": ["This keeps writes accepted during short failures, which is the main goal of the design.", "これにより短い故障の間も書き込みを受け付けられます。これが設計の主な目的です。"]}
+  ]
+}

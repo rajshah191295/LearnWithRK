@@ -1,0 +1,26 @@
+/* English for Japanese Speakers track: Intermediate (intermediate.js) stage visuals. Every class and id starts with ben-. */
+
+/* ---------- mid 1 · purpose-first email ---------- */
+.ben-m1-bk { box-sizing: border-box; padding: 8px 10px 6px; }
+.ben-m1-bk .ben-lb { position: absolute; top: -9px; right: 10px; margin: 0; padding: 1px 6px; font-size: 11px; border-radius: 6px; background: var(--card); }
+.ben-m1-s { font: 500 14px/1.3 var(--sans); color: var(--text); }
+.ben-m1-cr { display: flex; align-items: center; gap: 8px; margin: 4px 0; font: 500 13px/1.2 var(--sans); }
+.ben-m1-cr > span { width: 56px; color: var(--muted); }
+.ben-m1-cr > .ben-bar { flex: 1; }
+.ben-m1-cr > b { width: 82px; text-align: right; }
+
+/* ---------- mid 2 · meetings ---------- */
+.ben-m2-tr { display: flex; align-items: center; gap: 10px; margin-top: 6px; font: 600 14px/1.2 var(--sans); }
+.ben-m2-tr > span { width: 60px; }
+.ben-m2-bw { flex: 1; }
+.ben-m2-tr > b { width: 60px; text-align: right; font: 600 13px/1.2 var(--mono); }
+.ben-m2-pc { font: 500 14px/1.3 var(--sans); color: var(--muted); margin-top: 6px; opacity: .35; transition: opacity var(--t), color var(--t); }
+.ben-m2-pc.ben-on { opacity: 1; color: var(--text); font-weight: 600; }
+#ben-m2-bm, #ben-m2-by { font-size: 15px; }
+
+/* ---------- mid 3 · stand-up ---------- */
+.ben-m3-col { box-sizing: border-box; }
+.ben-m3-tk { box-sizing: border-box; padding: 7px 9px; font: 500 13px/1.25 var(--sans); z-index: 2; }
+.ben-m3-tk b { font: 700 12px/1.2 var(--mono); color: var(--c); }
+.ben-m3-tn { margin-top: 6px; font: 600 12px/1.3 var(--mono); color: var(--c); }
+.ben-m3-fl { font: 500 14px/1.35 var(--sans); margin-top: 5px; padding-left: 10px; border-left: 3px solid color-mix(in srgb, var(--c) 60%, transparent); }

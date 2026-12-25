@@ -1,0 +1,72 @@
+/* Hydrogen & Decarbonisation track: shared stage styles (used by all four levels) + Foundations visuals.
+ * Every class and id starts with hgx-. Tone classes (gray/blue/...) set --c; rules read var(--c). */
+
+/* ---------- shared ---------- */
+[id^="hgx-"] .hd { white-space: normal; }
+.hgx-sm { font: 500 12.5px/1.4 var(--sans); color: var(--text); }
+.hgx-sm b { font-weight: 700; }
+.hgx-xs { font: 500 11.5px/1.35 var(--sans); color: var(--muted); }
+.hgx-arrow { font: 700 26px/1 var(--sans); color: var(--muted); text-align: center; }
+.hgx-fd { gap: 8px; }
+.hgx-fd i { flex: 1 1 auto; min-width: 0; }
+.hgx-fd b { white-space: nowrap; }
+.hgx-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.hgx-chips .chip { font-size: 12.5px; white-space: normal; line-height: 1.25; }
+.hgx-chips .chip.red, .chip.hgx-red { --c: var(--red); } .hgx-chips .chip.green { --c: var(--green); } .hgx-chips .chip.blue { --c: var(--blue); }
+.hgx-chips .chip.amber { --c: var(--amber); } .hgx-chips .chip.purple { --c: var(--purple); } .hgx-chips .chip.gray { --c: var(--gray); }
+.hgx-ex { font: 500 13px/1.45 var(--sans); color: var(--text); }
+.hgx-ex b { color: var(--c); }
+.hgx-big { font: 800 26px/1.1 var(--mono); color: var(--c); }
+.hgx-big small { font: 600 12px var(--sans); color: var(--muted); margin-left: 6px; }
+
+/* horizontal bar rows */
+.hgx-row { display: grid; grid-template-columns: var(--lw, 150px) 1fr var(--vw, 74px); align-items: center; gap: 8px; margin-top: 10px;
+  transition: opacity var(--t), transform var(--t); }
+.hgx-rl { font: 600 12.5px/1.25 var(--sans); color: var(--text); }
+.hgx-track { position: relative; height: 18px; border-radius: 6px; background: color-mix(in srgb, var(--gray) 14%, transparent); }
+.hgx-fill { --c: var(--gray); position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: var(--c);
+  transform-origin: 0 50%; transition: transform calc(.8s / var(--spd)) ease, width var(--t), background-color var(--t); }
+.hgx-fill.gray { --c: var(--gray); } .hgx-fill.blue { --c: var(--blue); } .hgx-fill.green { --c: var(--green); }
+.hgx-fill.red { --c: var(--red); } .hgx-fill.amber { --c: var(--amber); } .hgx-fill.purple { --c: var(--purple); }
+.stage .hgx-row.hidden { transform: none; }
+.stage .hgx-row.hidden .hgx-fill { transform: scaleX(0); }
+.hgx-rv { font: 700 12.5px/1 var(--mono); color: var(--text); text-align: right; white-space: nowrap; }
+.hgx-mark { position: absolute; top: -5px; bottom: -5px; width: 0; border-left: 2px dashed var(--red); transition: opacity var(--t); }
+.hgx-mark.hidden { opacity: 0; }
+
+/* svg charts */
+.hgx-svg { display: block; overflow: visible; }
+.stage .hgx-svg .hidden { transform: none; opacity: 0; }
+.hgx-tick { font: 500 11px var(--mono); fill: var(--muted); }
+.hgx-lbl { font: 600 11.5px var(--sans); fill: var(--text); }
+.hgx-val { font: 700 12px var(--mono); fill: var(--text); }
+.hgx-axis { stroke: var(--line-strong); stroke-width: 1.5; }
+.hgx-line { stroke: var(--red); stroke-width: 2; stroke-dasharray: 6 4; }
+.hgx-bar { transform-box: fill-box; transform-origin: 50% 100%; transition: transform calc(.7s / var(--spd)) ease, opacity var(--t), fill var(--t); }
+.stage .hgx-svg .hgx-bar.hidden { transform: scaleY(0); opacity: 0; }
+.hgx-b-gray { fill: var(--gray); } .hgx-b-blue { fill: var(--blue); } .hgx-b-green { fill: var(--green); }
+.hgx-b-red { fill: var(--red); } .hgx-b-amber { fill: var(--amber); } .hgx-b-purple { fill: var(--purple); }
+.hgx-b-ghost { fill: color-mix(in srgb, var(--gray) 22%, transparent); }
+.hgx-dim { opacity: .35; }
+
+/* table rows (worked calculations) */
+.hgx-tbl { width: 100%; border-collapse: collapse; font: 500 12.5px/1.3 var(--mono); }
+.hgx-tbl th { font: 600 11.5px/1.2 var(--sans); color: var(--muted); text-align: left; padding: 3px 6px; border-bottom: 1.5px solid var(--line-strong); }
+.hgx-tbl td { padding: 5px 6px; border-bottom: 1px solid color-mix(in srgb, var(--gray) 25%, transparent); transition: opacity var(--t); }
+.hgx-tbl td.hgx-n, .hgx-tbl th.hgx-n { text-align: right; white-space: nowrap; }
+.hgx-tbl tr.hidden { opacity: 0; transform: none; }
+.hgx-tbl tr.hgx-hot td { background: color-mix(in srgb, var(--amber) 16%, transparent); }
+
+/* ---------- 1. pathways ---------- */
+#hgx-c1-chart { --c: var(--green); }
+
+/* ---------- 2. colours ---------- */
+.hgx-proc { font: 600 12px/1.35 var(--mono); color: var(--text); margin-top: 4px; }
+#hgx-c2-bars { --lw: 168px; --vw: 64px; }
+
+/* ---------- 3. value chain ---------- */
+#hgx-c3-cost { --lw: 120px; --vw: 72px; }
+#hgx-c2-bars .hgx-row { margin-top: 15px; }
+#hgx-c2-bars .hgx-track { height: 24px; }
+#hgx-c2-bars .hgx-rl, #hgx-c2-bars .hgx-rv { font-size: 13.5px; }
+#hgx-c2-lim { margin-top: 16px !important; }

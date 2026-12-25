@@ -1,0 +1,78 @@
+{
+  "id": "plant-sensor-anomaly",
+  "group": "ai",
+  "level": "intermediate",
+  "school": "industries",
+  "hours": 30,
+  "stack": ["Python", "pandas", "scikit-learn", "Plotly", "Streamlit"],
+  "skills": [
+    ["Anomaly detection", "異常検知"],
+    ["Sensor time series", "センサーの時系列"],
+    ["Feature engineering", "特徴量エンジニアリング"],
+    ["Alert design", "アラートの設計"]
+  ],
+  "title": ["Power plant sensor anomaly detection", "発電所センサーの異常検知"],
+  "summary": [
+    "Watch many sensor streams from a simulated power plant and raise a clear alert when something starts to behave strangely.",
+    "模擬の発電所から届く多数のセンサー値を監視し、何かがおかしくなり始めたときにわかりやすいアラートを出します。"
+  ],
+  "learn": [
+    ["Generate realistic synthetic sensor data with known faults", "既知の故障を含む、現実的な合成センサーデータを作る"],
+    ["Build rolling-window features from sensor readings", "センサー値から移動窓の特徴量を作る"],
+    ["Detect anomalies with z-scores and with Isolation Forest, and compare them", "z スコアと Isolation Forest で異常を検知し、比べる"],
+    ["Tune alerts so operators are not flooded with false alarms", "運転員が誤報に埋もれないようにアラートを調整する"]
+  ],
+  "build": [
+    ["A simulator that produces temperature, pressure, vibration and output readings every minute", "温度、圧力、振動、出力の値を 1 分ごとに出すシミュレーター"],
+    ["Injected faults with labels: slow drift, sudden spike and stuck sensor", "ラベル付きで埋め込んだ故障：ゆっくりした変化、急な跳ね上がり、値が固まるセンサー"],
+    ["A rule-based z-score detector as the baseline", "基準となる、ルールベースの z スコア検知器"],
+    ["An Isolation Forest detector on rolling features", "移動窓の特徴量を使う Isolation Forest の検知器"],
+    ["An alert log that merges nearby alerts into one event", "近い時刻のアラートを 1 つの事象にまとめるアラート記録"],
+    ["A dashboard showing sensors, anomaly scores and alerts on one timeline", "センサー値、異常スコア、アラートを 1 本の時間軸で表示するダッシュボード"]
+  ],
+  "before": ["power-plants", "anomaly", "time-series"],
+  "steps": [
+    {"t": ["Simulate the plant", "発電所を模擬する"],
+     "d": ["Write a generator for 30 days of minute-level readings from 6–10 sensors that move together (output up means temperature up). Add normal noise and a daily load pattern. You may also try the public Numenta Anomaly Benchmark (NAB) data, which includes machine sensor series.",
+           "連動して動く 6〜10 個のセンサー（出力が上がれば温度も上がる）の、1 分ごと 30 日分の値を作る生成器を書きます。普通のノイズと 1 日の負荷パターンを加えます。機械センサーの系列を含む公開データ Numenta Anomaly Benchmark（NAB）を試しても構いません。"]},
+    {"t": ["Inject faults", "故障を埋め込む"],
+     "d": ["Add at least three fault types at known times and save a label column. These labels are only for scoring; the detectors must never see them.",
+           "少なくとも 3 種類の故障を決まった時刻に入れ、ラベルの列を保存します。ラベルは評価のためだけに使い、検知器には決して見せません。"]},
+    {"t": ["Baseline detector", "基準の検知器"],
+     "d": ["For each sensor, compute a rolling mean and standard deviation and flag readings more than 4 standard deviations away. Measure precision, recall and how many minutes after the fault started the first alert came.",
+           "センサーごとに移動平均と標準偏差を計算し、4 標準偏差より離れた値に印を付けます。適合率、再現率、故障開始から最初のアラートまでの分数を測ります。"]},
+    {"t": ["Build features", "特徴量を作る"],
+     "d": ["Create rolling features such as mean, slope, range and the gap between related sensors (temperature expected from output versus actual). A stuck sensor shows up as a range of zero.",
+           "平均、傾き、値の幅、関係するセンサー間の差（出力から期待される温度と実際の温度の差）などの移動窓の特徴量を作ります。値が固まったセンサーは幅が 0 として現れます。"]},
+    {"t": ["Isolation Forest", "Isolation Forest"],
+     "d": ["Train `scikit-learn`’s `IsolationForest` on a period with no faults, then score the whole month. Pick the alert threshold on a validation week, and compare all metrics with the baseline.",
+           "`scikit-learn` の `IsolationForest` を故障のない期間で学習し、1 か月全体に点数を付けます。アラートのしきい値は検証用の 1 週間で決め、すべての指標を基準の検知器と比べます。"]},
+    {"t": ["Make alerts usable", "使えるアラートにする"],
+     "d": ["Merge alerts within 15 minutes into one event and list which sensors contributed most. Count false events per day; aim for a number an operator would accept.",
+           "15 分以内のアラートを 1 つの事象にまとめ、どのセンサーの影響が大きかったかを示します。1 日あたりの誤報の事象数を数え、運転員が受け入れられる数を目指します。"]},
+    {"t": ["Dashboard and write-up", "ダッシュボードとまとめ"],
+     "d": ["Build a `Streamlit` page with sensor charts, the anomaly score and shaded alert events. Write which fault types each method catches and which it misses.",
+           "センサーのグラフ、異常スコア、色付けしたアラート事象を持つ `Streamlit` のページを作ります。各手法がどの故障を検知でき、どれを見逃すかを書きます。"]}
+  ],
+  "done": [
+    ["The detectors are trained without using the fault labels", "検知器は故障のラベルを使わずに学習している"],
+    ["Precision, recall and detection delay are reported for both methods", "両方の手法で適合率、再現率、検知の遅れが報告されている"],
+    ["Every injected fault type is caught by at least one method, or the miss is explained", "埋め込んだすべての故障が少なくとも 1 つの手法で検知されるか、見逃した理由が説明されている"],
+    ["Nearby alerts are grouped into single events", "近いアラートが 1 つの事象にまとめられている"],
+    ["The dashboard shows sensors and alerts on the same time axis", "ダッシュボードでセンサー値とアラートが同じ時間軸に表示される"]
+  ],
+  "pitfalls": [
+    ["Training the detector on data that contains the faults. It then learns that faults are normal.", "故障を含むデータで検知器を学習すること。故障を正常だと学んでしまいます。"],
+    ["Judging only by accuracy. Faults are rare, so a model that never alerts looks 99% accurate.", "正解率だけで判断すること。故障はまれなので、一度もアラートを出さないモデルでも 99% 正しく見えます。"],
+    ["Alerting on every single minute. Group alerts into events, or operators will start ignoring them.", "1 分ごとにアラートを出すこと。事象にまとめないと、運転員がアラートを無視し始めます。"]
+  ],
+  "stretch": [
+    ["Add an autoencoder in PyTorch and compare it with Isolation Forest", "PyTorch のオートエンコーダを追加し、Isolation Forest と比べる"],
+    ["Stream readings in real time and score them as they arrive", "値をリアルタイムで流し、届くたびに点数を付ける"],
+    ["Explain each alert with the sensors that moved most from normal", "正常から最も外れたセンサーで、各アラートを説明する"]
+  ],
+  "show": [
+    "Put a screenshot of the dashboard during a fault at the top of the README, then the comparison table of both methods and a short description of the simulator.",
+    "README の先頭に故障発生時のダッシュボードのスクリーンショットを置き、続けて 2 つの手法の比較表とシミュレーターの短い説明を載せます。"
+  ]
+}

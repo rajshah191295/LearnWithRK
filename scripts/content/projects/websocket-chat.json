@@ -1,0 +1,82 @@
+{
+  "id": "websocket-chat",
+  "group": "intermediate",
+  "level": "intermediate",
+  "school": "software",
+  "hours": 30,
+  "stack": ["Node.js", "ws", "JavaScript", "HTML", "CSS", "SQLite"],
+  "skills": [
+    ["WebSocket protocol", "WebSocket プロトコル"],
+    ["Real-time state", "リアルタイムの状態管理"],
+    ["Message protocols", "メッセージの取り決め"],
+    ["Reconnection and backoff", "再接続とバックオフ"],
+    ["Input sanitising", "入力の無害化"]
+  ],
+  "title": ["Real-time chat with WebSocket", "WebSocket で作るリアルタイムチャット"],
+  "summary": [
+    "A chat app with rooms, an online list and automatic reconnect, built on raw WebSocket so you see how real-time messaging works.",
+    "ルーム、オンライン一覧、自動再接続のあるチャットアプリを素の WebSocket で作り、リアルタイム通信の仕組みを体験します。"
+  ],
+  "learn": [
+    ["Explain how a WebSocket connection starts and why it differs from normal HTTP requests", "WebSocket の接続がどう始まり、通常の HTTP リクエストと何が違うかを説明する"],
+    ["Design a small JSON message protocol with a `type` field and handle each type", "`type` 項目を持つ小さな JSON のメッセージ形式を設計し、種類ごとに処理する"],
+    ["Track who is connected and in which room on the server", "誰がどのルームに接続しているかをサーバーで管理する"],
+    ["Reconnect after a drop with exponential backoff, and catch up on missed messages", "切断後に指数バックオフで再接続し、取りこぼしたメッセージを取り戻す"],
+    ["Defend against unsafe input: escape text, limit size and rate", "危険な入力を防ぐ：文字をエスケープし、サイズと頻度を制限する"]
+  ],
+  "build": [
+    ["Pick a display name and join a room, or create a new one", "表示名を決めてルームに入る、または新しく作る"],
+    ["Messages appear for everyone in the room straight away, with time and sender", "メッセージが送信者と時刻付きで、ルームの全員にすぐ表示される"],
+    ["An online list per room that updates when people join and leave", "入退室に合わせて更新される、ルームごとのオンライン一覧"],
+    ["A “someone is typing…” hint", "「〇〇さんが入力中…」の表示"],
+    ["Automatic reconnect with a visible connection status", "接続状態が見える自動再接続"],
+    ["The last 50 messages of a room are loaded on join", "入室時にルームの直近 50 件のメッセージを読み込む"]
+  ],
+  "before": ["networking", "system-design", "git"],
+  "steps": [
+    {"t": ["Design the protocol", "メッセージ形式を設計する"],
+     "d": ["Write down every message type both ways, such as `join`, `leave`, `chat`, `typing`, `presence`, `history` and `error`, with their fields. Every message is JSON with a `type`.",
+           "`join`、`leave`、`chat`、`typing`、`presence`、`history`、`error` など、双方向のメッセージの種類と項目をすべて書き出します。どのメッセージも `type` を持つ JSON にします。"]},
+    {"t": ["Echo server", "エコーサーバー"],
+     "d": ["Create a Node.js server with the `ws` library that serves a static HTML page and accepts WebSocket connections. Send back whatever arrives. Open the Network tab in DevTools and look at the WS frames.",
+           "`ws` ライブラリを使い、静的な HTML ページを返しつつ WebSocket の接続を受け付ける Node.js のサーバーを作ります。届いたものをそのまま送り返します。DevTools の Network タブで WS のフレームを見てみましょう。"]},
+    {"t": ["Rooms and broadcast", "ルームと一斉送信"],
+     "d": ["Keep a `Map` from room name to the set of connected sockets. A `chat` message goes only to sockets in the same room. Test with 3 browser windows in 2 rooms.",
+           "ルーム名から接続中のソケットの集合への `Map` を持ちます。`chat` メッセージは同じルームのソケットにだけ送ります。2 つのルームに 3 つのブラウザウィンドウで試します。"]},
+    {"t": ["Presence and typing", "在室表示と入力中表示"],
+     "d": ["On join and on close, send the updated online list to the room. Send `typing` at most once every 2 seconds and hide the hint after a few seconds of silence. Closing a tab must remove the user from the list.",
+           "入室時と切断時に、更新したオンライン一覧をルームに送ります。`typing` は 2 秒に 1 回までにし、しばらく入力がなければ表示を消します。タブを閉じたら一覧から消えなければなりません。"]},
+    {"t": ["Store history", "履歴を保存する"],
+     "d": ["Save each message with an increasing id in SQLite (for example with `better-sqlite3`). On join, send the last 50. Give each message a server time, not the client’s clock.",
+           "各メッセージを、増えていく ID 付きで SQLite に保存します（例：`better-sqlite3`）。入室時に直近 50 件を送ります。時刻はクライアントの時計ではなくサーバーの時刻を使います。"]},
+    {"t": ["Reconnect", "再接続"],
+     "d": ["On the client, when the socket closes, retry after 1, 2, 4, 8 seconds up to a limit, with some random jitter. On reconnect, rejoin the room and ask for messages after the last id you saw. Show “Reconnecting…”.",
+           "クライアントでは、ソケットが閉じたら 1、2、4、8 秒と間隔をあけ、上限まで少しランダムな揺らぎを加えて再接続します。再接続したらルームに入り直し、最後に見た ID より後のメッセージを求めます。「再接続中…」と表示します。"]},
+    {"t": ["Harden and test", "守りを固めてテストする"],
+     "d": ["Render messages with `textContent`, never `innerHTML`. Reject messages over a size limit and limit messages per second per user. Use a server ping to drop dead connections. Test by stopping and restarting the server while 2 clients are open.",
+           "メッセージは `innerHTML` ではなく `textContent` で表示します。サイズの上限を超えるメッセージを拒否し、ユーザーごとに 1 秒あたりの件数を制限します。サーバーからの ping で死んだ接続を切ります。2 つのクライアントを開いたまま、サーバーを止めて再起動して試します。"]}
+  ],
+  "done": [
+    ["A message sent in room A never appears in room B", "ルーム A で送ったメッセージがルーム B に出ない"],
+    ["Closing a tab removes that user from the online list within a few seconds", "タブを閉じると、数秒以内にそのユーザーがオンライン一覧から消える"],
+    ["After restarting the server, clients reconnect by themselves and show messages sent while they were away", "サーバーを再起動すると、クライアントが自動で再接続し、離れている間のメッセージも表示する"],
+    ["Sending `<script>alert(1)</script>` shows that text, and no script runs", "`<script>alert(1)</script>` を送ると、その文字がそのまま表示され、スクリプトは実行されない"],
+    ["Joining a room shows its last 50 messages in the right order", "ルームに入ると、直近 50 件のメッセージが正しい順で表示される"]
+  ],
+  "pitfalls": [
+    ["Inserting messages with `innerHTML`, which lets anyone run scripts in other users’ browsers (XSS).", "メッセージを `innerHTML` で挿入し、誰でも他人のブラウザでスクリプトを実行できてしまうこと（XSS）。"],
+    ["Reconnecting instantly in a loop, which floods a server that is trying to restart. Use backoff with jitter.", "すぐに再接続を繰り返し、再起動中のサーバーに接続が殺到すること。揺らぎ付きのバックオフを使います。"],
+    ["Forgetting to remove sockets on `close`, so the online list fills with ghosts and memory grows.", "`close` 時にソケットを消し忘れ、オンライン一覧に幽霊が残り、メモリも増え続けること。"],
+    ["Trusting the sender name the client sends with each message. Use the name the server stored when the socket joined.", "クライアントがメッセージごとに送る送信者名を信じること。ソケットの入室時にサーバーが記録した名前を使います。"]
+  ],
+  "stretch": [
+    ["Read receipts per message", "メッセージごとの既読表示"],
+    ["Run 2 server instances and share messages through Redis pub/sub", "サーバーを 2 台動かし、Redis の pub/sub でメッセージを共有する"],
+    ["Direct messages between two users", "2 人だけのダイレクトメッセージ"],
+    ["Rebuild the same app with Socket.IO and compare what it does for you", "同じアプリを Socket.IO で作り直し、何を肩代わりしてくれるかを比べる"]
+  ],
+  "show": [
+    "Record a short video with two browser windows side by side, including a server restart and reconnect. In the README, include the message protocol table and a diagram of how rooms are kept on the server.",
+    "2 つのブラウザウィンドウを並べ、サーバーの再起動と再接続も含めた短い動画を撮ります。README にはメッセージ形式の表と、サーバーでルームをどう管理しているかの図を載せましょう。"
+  ]
+}

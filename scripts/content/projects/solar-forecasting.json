@@ -1,0 +1,77 @@
+{
+  "id": "solar-forecasting",
+  "group": "ai",
+  "level": "intermediate",
+  "school": "industries",
+  "hours": 30,
+  "stack": ["Python", "pandas", "pvlib", "LightGBM", "Open-Meteo API", "Plotly"],
+  "skills": [
+    ["Energy forecasting", "エネルギー予測"],
+    ["Weather data", "気象データ"],
+    ["Gradient boosting", "勾配ブースティング"],
+    ["Forecast evaluation", "予測の評価"]
+  ],
+  "title": ["Solar power output forecasting", "太陽光発電の出力予測"],
+  "summary": [
+    "Predict tomorrow’s hourly output of a solar site from weather forecasts, and measure how much better you do than simple rules.",
+    "気象予報から太陽光発電所の明日の 1 時間ごとの出力を予測し、単純なルールよりどれだけ良いかを測ります。"
+  ],
+  "learn": [
+    ["Pull historical weather and sun-angle data for any location", "任意の地点の過去の気象データと太陽の角度を取得する"],
+    ["Simulate a solar site’s output with a physics model", "物理モデルで太陽光発電所の出力を模擬する"],
+    ["Train a model that corrects the physics estimate using weather features", "気象の特徴量を使って物理モデルの推定を補正するモデルを学習する"],
+    ["Evaluate day-ahead forecasts with skill scores against baselines", "前日予測を、基準モデルに対するスキルスコアで評価する"]
+  ],
+  "build": [
+    ["A data step that downloads hourly weather history for one location", "1 地点の 1 時間ごとの気象履歴をダウンロードするデータ処理"],
+    ["A synthetic output series for a small solar site, made with `pvlib`", "`pvlib` で作った小さな太陽光発電所の合成出力系列"],
+    ["Two baselines: same as yesterday, and clear-sky output", "2 つの基準モデル：前日と同じ値、快晴時の出力"],
+    ["A `LightGBM` model that predicts output for each hour of the next day", "翌日の各時刻の出力を予測する `LightGBM` モデル"],
+    ["An evaluation table and charts by season and by cloudy versus clear days", "季節別、曇りの日と晴れの日別の評価表とグラフ"]
+  ],
+  "before": ["renewables", "time-series", "datasci"],
+  "steps": [
+    {"t": ["Pick a site and get weather", "地点を決めて気象データを取る"],
+     "d": ["Choose a city and download two years of hourly irradiance, temperature and cloud cover from the free Open-Meteo historical API. Check for gaps and the time zone.",
+           "都市を 1 つ選び、無料の Open-Meteo の過去データ API から 2 年分の 1 時間ごとの日射量、気温、雲量を取得します。欠損とタイムゾーンを確認します。"]},
+    {"t": ["Simulate the solar site", "発電所を模擬する"],
+     "d": ["Use `pvlib` to model a small site (panel size, tilt, direction) and turn the weather into hourly output. Add a little noise and a few outage days so the data looks real. This is your target series.",
+           "`pvlib` で小さな発電所（パネルの容量、傾き、向き）をモデル化し、気象から 1 時間ごとの出力を求めます。少しのノイズと数日の停止を加えて現実らしくします。これが予測対象の系列です。"]},
+    {"t": ["Baselines", "基準モデル"],
+     "d": ["Score two simple forecasts on the last 6 months: tomorrow equals today, and clear-sky output from `pvlib`. Use MAE and only count daylight hours.",
+           "最後の 6 か月で 2 つの単純な予測を評価します。明日は今日と同じ、および `pvlib` の快晴時出力です。MAE を使い、日中の時間帯だけを数えます。"]},
+    {"t": ["Features", "特徴量"],
+     "d": ["For each hour build features the model would really have the day before: forecast cloud cover and temperature, sun elevation, hour and day of year, and the clear-sky output.",
+           "各時刻について、前日の時点で本当に手に入る特徴量を作ります。予報の雲量と気温、太陽高度、時刻、年内の日付、快晴時の出力です。"]},
+    {"t": ["Train the model", "モデルを学習する"],
+     "d": ["Train `LightGBM` on the first 18 months, tune it on a validation slice, and test on the last 6 months. Clip predictions to between zero and the site’s capacity.",
+           "最初の 18 か月で `LightGBM` を学習し、検証用の期間で調整し、最後の 6 か月でテストします。予測は 0 から発電所の容量までの範囲に収めます。"]},
+    {"t": ["Evaluate in depth", "詳しく評価する"],
+     "d": ["Report MAE and a skill score (how much the model improves on the best baseline). Break the error down by season and by cloud cover, and plot three good and three bad days.",
+           "MAE とスキルスコア（最良の基準モデルからどれだけ改善したか）を報告します。誤差を季節別、雲量別に分け、うまくいった日と外れた日を 3 日ずつグラフにします。"]},
+    {"t": ["Write it up", "まとめる"],
+     "d": ["Write a README with the site setup, the results table and an honest note: in this project the past weather stands in for a real forecast, so real errors would be larger.",
+           "発電所の設定、結果の表、正直な注意書きを README に書きます。この課題では過去の実測の気象を予報の代わりにしているので、実際の誤差はもっと大きくなります。"]}
+  ],
+  "done": [
+    ["Output at night is always zero", "夜間の出力が常に 0 になっている"],
+    ["The test months are later than all training months", "テスト期間の月は、すべての学習期間の月より後である"],
+    ["The model beats both baselines on daylight MAE", "日中の MAE でモデルが両方の基準モデルを上回る"],
+    ["No prediction is below zero or above the site’s capacity", "0 未満や発電所の容量を超える予測がない"],
+    ["The README explains where the forecast is weakest", "予測が最も弱い条件を README で説明している"]
+  ],
+  "pitfalls": [
+    ["Using measured weather from the same hour as a feature and calling it a forecast. Only use what is known the day before.", "同じ時刻の実測の気象を特徴量にして予測と呼ぶこと。前日に分かる情報だけを使います。"],
+    ["Mixing time zones. Keep every series in UTC and convert only for charts.", "タイムゾーンを混ぜること。すべての系列を UTC で持ち、グラフのときだけ変換します。"],
+    ["Counting night hours in the error. They are easy zeros and make the model look better than it is.", "夜間の時間を誤差に含めること。簡単に当たる 0 なので、モデルが実際より良く見えます。"]
+  ],
+  "stretch": [
+    ["Give a range (for example the 10th and 90th percentile) with quantile regression", "分位点回帰で幅（例：10% 点と 90% 点）を出す"],
+    ["Forecast several sites at once and the total of all of them", "複数の発電所とその合計を同時に予測する"],
+    ["Use a real archived weather forecast instead of measured weather", "実測ではなく、保存された実際の気象予報を使う"]
+  ],
+  "show": [
+    "Lead the README with a chart of forecast versus actual for one cloudy week, then the results table with skill scores and a diagram of the data flow.",
+    "README の先頭に曇りの多い 1 週間の予測と実際を比べたグラフを置き、続けてスキルスコアを含む結果の表とデータの流れの図を載せます。"
+  ]
+}

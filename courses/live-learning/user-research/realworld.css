@@ -1,0 +1,56 @@
+/* User Research track, Real-world stage visuals (realworld.js). Every class and id starts with uxr4-. */
+.uxr4-off { display: none !important; }
+.uxr4-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.uxr4-small { font: 500 12.5px/1.35 var(--sans); color: var(--text); margin-top: 5px; }
+.uxr4-q { font: 600 14px/1.35 var(--sans); color: var(--text); }
+.uxr4-li { font: 500 13px/1.3 var(--sans); color: var(--text); padding: 5px 8px; margin-top: 5px; border-radius: 7px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); }
+.uxr4-li.uxr4-struck { text-decoration: line-through; color: var(--muted); }
+.uxr4-li.uxr4-ans { border-left: 3px solid var(--green); font-style: italic; }
+
+/* Japan */
+.uxr4-row { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.uxr4-av {
+  flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 700 12px var(--mono); font-style: normal;
+  border: 2px solid var(--c); background: color-mix(in srgb, var(--c) 16%, var(--card)); color: var(--text);
+}
+.uxr4-bub { flex: 1; font: 600 14px/1.3 var(--sans); padding: 7px 10px; border-radius: 12px; border: 2px solid color-mix(in srgb, var(--purple) 60%, transparent); background: color-mix(in srgb, var(--purple) 10%, var(--card)); }
+.uxr4-bub small { font-weight: 500; color: var(--muted); }
+.uxr4-log { display: flex; gap: 6px; margin-top: 8px; }
+.uxr4-log span { flex: 1; text-align: center; font: 500 11.5px/1.3 var(--mono); color: var(--muted); padding: 5px 4px; border-radius: 7px; background: color-mix(in srgb, var(--red) 12%, transparent); }
+.uxr4-log b { display: block; font: 700 15px var(--mono); color: var(--red); }
+.uxr4-gap { margin-top: 8px; text-align: center; font: 700 12.5px/1.3 var(--mono); color: var(--badge-ink); background: var(--red); border-radius: 999px; padding: 5px 8px; }
+.uxr4-res { font: 500 13px var(--sans); margin-top: 6px; }
+.uxr4-res b { font: 700 16px var(--mono); color: var(--c); }
+
+/* plan */
+.uxr4-gr { display: grid; grid-template-columns: 96px 1fr; gap: 6px; align-items: center; margin-top: 5px; font: 600 12px var(--sans); }
+.uxr4-gr > span { color: var(--muted); }
+.uxr4-gday > div { display: grid; grid-template-columns: repeat(10, 1fr); }
+.uxr4-gday i { font: 600 11px var(--mono); font-style: normal; color: var(--muted); text-align: center; }
+.uxr4-lane { position: relative; height: 18px; border-radius: 5px; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--text) 7%, transparent) 0 calc(10% - 2px), transparent calc(10% - 2px) 10%); }
+.uxr4-bar { position: absolute; top: 0; bottom: 0; border-radius: 5px; background: var(--c); transform: scaleX(0); transform-origin: left; transition: transform calc(.7s / var(--spd)) ease; }
+.uxr4-bar.uxr4-on { transform: scaleX(1); }
+.uxr4-sqs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 2px; }
+.uxr4-sq { height: 20px; border-radius: 5px; background: var(--amber); font-style: normal; transition: opacity var(--t); }
+.uxr4-sq.uxr4-x { opacity: .25; background: var(--red); }
+
+/* findings table */
+.uxr4-frow {
+  --c: var(--gray);
+  box-sizing: border-box; height: 34px; display: flex; align-items: center; gap: 6px; padding: 0 8px; border-radius: 9px;
+  border: 1.5px solid color-mix(in srgb, var(--c) 55%, transparent); background: color-mix(in srgb, var(--c) 9%, var(--card));
+  font: 500 12.5px/1.2 var(--sans);
+}
+.uxr4-frow.uxr4-fhead { border: 0; background: none; font: 700 11.5px var(--mono); color: var(--muted); }
+.uxr4-fid { flex: none; width: 24px; font: 700 12px var(--mono); }
+.uxr4-ft { flex: 1; min-width: 0; }
+.uxr4-frow > b { flex: none; width: 46px; text-align: center; font: 700 12.5px var(--mono); transition: opacity var(--t); }
+.uxr4-frow > b.uxr4-blank { opacity: 0; }
+.uxr4-frow > b.uxr4-sc { color: var(--accent); }
+.uxr4-fhead > b { font: 700 11px var(--mono); }
+.uxr4-bk { padding: 6px 8px; margin-top: 6px; border-radius: 8px; background: color-mix(in srgb, var(--c) 10%, transparent); }
+.uxr4-bk:first-child { margin-top: 0; }
+.uxr4-bk > b { display: block; font: 700 12.5px var(--mono); color: var(--c); margin-bottom: 4px; }
+.uxr4-bk > div { min-height: 26px; }
+.uxr4-mrow { display: flex; justify-content: space-between; align-items: center; font: 500 13px var(--sans); }
+.uxr4-mrow b { font: 700 17px var(--mono); color: var(--green); }

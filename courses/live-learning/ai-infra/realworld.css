@@ -1,0 +1,19 @@
+/* AI Infrastructure track: Real-world styles. Shared pieces live in core.css. */
+
+/* ---------- incident ---------- */
+.taiinfra-in-ev { font-size: 12.5px; }
+.taiinfra-in-ev b { font-family: var(--mono); color: var(--c); margin-right: 4px; }
+
+/* ---------- break-even chart ---------- */
+.wire.taiinfra-bv-axis { stroke: var(--line-strong); stroke-width: 1.5; }
+.wire.taiinfra-bv-wa { stroke: var(--blue); stroke-width: 3; }
+.wire.taiinfra-bv-ws { stroke: var(--purple); stroke-width: 3; }
+.wire.taiinfra-bv-wm { stroke: var(--muted); stroke-width: 1.5; }
+.wire.taiinfra-bv-we { stroke: var(--amber); stroke-width: 2; }
+.taiinfra-bv-cb { color: var(--blue); }
+.taiinfra-bv-cp { color: var(--purple); }
+.taiinfra-bv-c { text-align: center; }
+
+/* ---------- capacity plan ---------- */
+.taiinfra-cp-op { text-align: center; font-family: var(--mono); font-size: 11px; }
+.taiinfra-cp-g { display: inline-block; width: 22px; height: 22px; margin: 0 5px 6px 0; border-radius: 5px; background: var(--c, var(--blue)); opacity: .85; transition: background-color var(--t); }

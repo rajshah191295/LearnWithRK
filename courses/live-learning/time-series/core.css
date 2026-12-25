@@ -1,0 +1,61 @@
+/* Time Series track: shared chart pieces (used by every level) + Foundations lessons.
+ * Every class and id starts with tms-. Tone classes (gray/blue/...) set --c; these rules read it. */
+
+/* ---------- SVG chart pieces (inside LL.svg) ---------- */
+.stage .tms-ax { fill: none; stroke: var(--line-strong); stroke-width: 1.2; }
+.stage .tms-grid { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 4; }
+.stage .tms-tx { font: 500 10.5px var(--mono); fill: var(--muted); }
+.stage .tms-tx.r { text-anchor: end; }
+.stage .tms-tx.c { text-anchor: middle; }
+/* a series line: LL.wire(id, d, { cls: 'tms-ln blue', marker: 'none' }) then a.draw(id) */
+.stage .wire.tms-ln { stroke: var(--c, var(--gray)); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.stage .wire.tms-ln.thin { stroke-width: 1.6; }
+.stage .wire.tms-ln.fat { stroke-width: 3.4; }
+.stage .wire.tms-ln.dash { stroke-dasharray: .012 .01; stroke-dashoffset: 0; transition: opacity calc(.5s / var(--spd)); }
+.stage .tms-pt { fill: var(--c, var(--gray)); stroke: var(--stage); stroke-width: 1.4; transform-box: fill-box; transform-origin: center;
+  transition: opacity var(--t), transform var(--t), fill var(--t); }
+.stage .tms-pt.big { stroke-width: 2.4; }
+.stage .tms-bar { fill: var(--c, var(--gray)); fill-opacity: .78; transform-box: fill-box; transform-origin: bottom;
+  transition: opacity var(--t), transform var(--t), fill var(--t); }
+.stage .tms-band { fill: var(--c, var(--blue)); fill-opacity: .16; stroke: none; transition: opacity var(--t); }
+.stage .tms-zone { fill: var(--c, var(--amber)); fill-opacity: .1; stroke: var(--c, var(--amber)); stroke-opacity: .5; stroke-dasharray: 4 4;
+  transition: opacity var(--t); }
+.stage .tms-mark { stroke: var(--c, var(--red)); stroke-width: 1.6; stroke-dasharray: 4 3; fill: none; transition: opacity var(--t); }
+.stage svg .hidden { transform: none; }
+
+/* ---------- HTML pieces ---------- */
+.tms-lbl { font: 600 11.5px/1.25 var(--mono); color: var(--muted); white-space: nowrap; }
+.tms-lbl b { color: var(--c, var(--text)); }
+.tms-key { display: flex; gap: 14px; align-items: center; font: 500 11.5px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.tms-key i { display: inline-block; width: 16px; height: 4px; border-radius: 2px; margin-right: 5px; vertical-align: middle; background: var(--c, var(--gray)); }
+.tms-key span { display: inline-flex; align-items: center; }
+.tms-note {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 9px;
+  font: 500 12.5px/1.42 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.tms-note b { color: var(--text); }
+.tms-stat {
+  box-sizing: border-box; padding: 7px 10px; border-radius: 10px; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.tms-stat i { display: block; font: 500 10.5px/1.25 var(--mono); font-style: normal; color: var(--muted); white-space: normal; }
+.tms-stat b { display: block; margin-top: 3px; font: 700 15px/1.2 var(--mono); color: var(--c, var(--text)); white-space: normal; }
+.tms-tbl { box-sizing: border-box; border-radius: 9px; overflow: hidden; border: 1.5px solid var(--line); background: var(--card); }
+.tms-tr { display: flex; align-items: center; height: 24px; border-top: 1px solid var(--line); font: 500 11.5px/1 var(--mono); color: var(--text); }
+.tms-tr:first-child { border-top: 0; }
+.tms-tr.h { background: var(--surface-2); color: var(--muted); font-weight: 700; font-size: 10.5px; }
+.tms-tr span { flex: none; box-sizing: border-box; padding: 0 6px; text-align: right; white-space: nowrap; }
+.tms-tr span:first-child { text-align: left; }
+.tms-tr.on { background: color-mix(in srgb, var(--c, var(--amber)) 16%, var(--card)); }
+.tms-tr .bad { color: var(--red); font-weight: 700; }
+.tms-tr .good { color: var(--green); font-weight: 700; }
+.tms-chip {
+  display: inline-block; box-sizing: border-box; padding: 5px 9px; border-radius: 999px; white-space: nowrap;
+  font: 600 11.5px/1 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 13%, var(--card));
+}
+.tms-sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; background: var(--c, var(--gray)); }

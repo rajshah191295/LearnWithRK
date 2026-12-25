@@ -1,0 +1,117 @@
+/* Recommender Systems track — Foundations (core.js). Every class and id starts with trecsys-c-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+.trecsys-c-note {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 8px;
+  font: 500 13px/1.4 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.trecsys-c-sm { font: 500 12.5px/1.4 var(--sans); color: var(--text); white-space: normal; margin-top: 4px; }
+.trecsys-c-sm b { font-family: var(--mono); }
+.trecsys-c-ex:empty { display: none; }
+.trecsys-c-ex { margin-top: 8px; font: 500 12.5px/1.3 var(--mono); }
+
+/* ---------- table rows and cells ---------- */
+.trecsys-c-row {
+  display: flex; align-items: center; gap: 8px; box-sizing: border-box; padding: 0 10px; border-radius: 9px; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}
+.trecsys-c-row.trecsys-c-head {
+  border-color: transparent; background: none;
+  font: 600 11px/1 var(--mono); color: var(--muted); letter-spacing: .03em;
+}
+.trecsys-c-c { flex: none; box-sizing: border-box; white-space: nowrap; font: 500 13px/1.2 var(--sans); }
+.trecsys-c-head .trecsys-c-c { font: inherit; }
+.trecsys-c-c.r { text-align: right; }
+.trecsys-c-c.ctr { text-align: center; }
+.trecsys-c-c.m { font: 500 13px/1.2 var(--mono); }
+.trecsys-c-c.b { font: 700 13px/1.2 var(--mono); }
+.trecsys-c-c.sc { font: 700 13px/1.2 var(--mono); color: var(--c, var(--text)); }
+
+/* ---------- item chips ---------- */
+.trecsys-c-it {
+  display: inline-block; box-sizing: border-box; white-space: nowrap; text-align: center;
+  font: 600 12px/1 var(--mono); padding: 5px 7px; border-radius: 6px; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+  transition: background-color var(--t), border-color var(--t), opacity var(--t);
+}
+.trecsys-c-row .trecsys-c-it { width: 70px; flex: none; padding: 5px 2px; }
+.trecsys-c-it:empty { visibility: hidden; }
+.trecsys-c-it.seen { text-decoration: line-through; text-decoration-thickness: 2px; opacity: .75; }
+.trecsys-c-it.hit { background: var(--c, var(--green)); color: var(--badge-ink); }
+.trecsys-c-gap { flex: none; width: 4px; }
+.trecsys-c-hit { flex: none; width: 20px; text-align: center; font: 800 16px/1 var(--sans); color: var(--c, var(--muted)); }
+
+/* ---------- lesson 1: catalogue tiles, "where you meet it", pipeline ---------- */
+.trecsys-c-tiles { display: grid; grid-template-columns: repeat(20, 18px); gap: 4px; margin: 6px 0 4px; }
+.trecsys-c-tiles i { display: block; width: 18px; height: 18px; border-radius: 4px; background: color-mix(in srgb, var(--blue) 30%, var(--card)); }
+.trecsys-c-tiles i:nth-child(3n) { background: color-mix(in srgb, var(--green) 32%, var(--card)); }
+.trecsys-c-tiles i:nth-child(7n) { background: color-mix(in srgb, var(--amber) 36%, var(--card)); }
+.trecsys-c-tiles i:nth-child(11n) { background: color-mix(in srgb, var(--purple) 32%, var(--card)); }
+.trecsys-c-kv { display: flex; flex-direction: column; gap: 3px; margin-top: 10px; }
+.trecsys-c-kv i { font: 600 11px/1.2 var(--mono); font-style: normal; color: var(--muted); }
+.trecsys-c-kv b { font: 600 13px/1.35 var(--sans); color: var(--text); white-space: normal; }
+.trecsys-c-pipe { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.trecsys-c-pipe i { font-style: normal; font: 700 18px/1 var(--sans); color: var(--muted); }
+.trecsys-c-st {
+  font: 600 14px/1 var(--sans); padding: 10px 14px; border-radius: 10px; white-space: nowrap;
+  background: color-mix(in srgb, var(--accent) 14%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+/* ---------- lesson 2: the matrix ---------- */
+.trecsys-c-colh { text-align: center; font: 600 11px/1.2 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; }
+.trecsys-c-colh.green, .trecsys-c-colh.amber { font-weight: 800; }
+.trecsys-c-uname { display: flex; align-items: center; font: 700 13px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.trecsys-c-uname.trecsys-c-small { font: 600 11px/1 var(--mono); color: var(--muted); }
+.trecsys-c-cell {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 7px;
+  border: 1.5px dashed var(--line-strong); font: 700 15px/1 var(--mono); color: var(--muted);
+}
+.trecsys-c-cell.on {
+  border-style: solid; color: var(--text);
+  border-color: color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 20%, var(--card));
+}
+.trecsys-c-cell.q { border: 2px solid var(--amber); color: var(--amber); background: color-mix(in srgb, var(--amber) 12%, var(--card)); }
+.trecsys-c-cnt {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 6px;
+  font: 700 13px/1 var(--mono); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+}
+.trecsys-c-stack { height: 10px; margin-top: 9px; border-radius: 5px; overflow: hidden; background: var(--surface-2); }
+.trecsys-c-stack i { display: block; height: 100%; background: var(--c, var(--blue)); }
+.trecsys-c-tr { display: flex; align-items: center; gap: 6px; height: 20px; }
+.trecsys-c-tr b { flex: none; width: 66px; font: 600 11.5px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.trecsys-c-tr em { flex: none; width: 14px; text-align: right; font: 700 11.5px/1 var(--mono); font-style: normal; color: var(--text); }
+.trecsys-c-bar { flex: 1; height: 10px; border-radius: 6px; background: var(--surface-2); overflow: hidden; display: flex; }
+.trecsys-c-bar i { display: block; height: 100%; border-radius: 6px; background: var(--c, var(--accent)); }
+
+/* ---------- lesson 3: bar rows ---------- */
+.trecsys-c-rk { flex: none; width: 24px; font: 700 11.5px/1 var(--mono); color: var(--muted); }
+.trecsys-c-bn { flex: none; width: 74px; font: 700 12.5px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.trecsys-c-bv { flex: none; width: 32px; text-align: right; font: 700 12.5px/1 var(--mono); color: var(--text); }
+
+/* ---------- lesson 4: tags, vectors ---------- */
+.trecsys-c-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--line-strong); box-sizing: border-box; vertical-align: middle; }
+.trecsys-c-dot.on { border-color: var(--c, var(--blue)); background: var(--c, var(--blue)); }
+.trecsys-c-row.gray .trecsys-c-dot.on { --c: var(--blue); }
+.trecsys-c-cosw { display: flex; gap: 10px; align-items: flex-start; }
+.trecsys-c-ang { position: relative; flex: none; width: 124px; height: 108px; border-radius: 8px; background: color-mix(in srgb, var(--surface-2) 70%, transparent); }
+.trecsys-c-vec {
+  position: absolute; left: 10px; top: 92px; width: 104px; height: 3px; border-radius: 2px; transform-origin: 0 50%;
+  background: var(--c, var(--blue)); transform: rotate(var(--ang, 0deg));
+  transition: transform calc(.8s / var(--spd)) ease;
+}
+.trecsys-c-vec::after {
+  content: ""; position: absolute; right: -2px; top: -4px; border: 5px solid transparent; border-left: 8px solid var(--c, var(--blue)); border-right: 0;
+}
+.trecsys-c-vl { position: absolute; left: 8px; top: 6px; font: 700 11px/1.2 var(--mono); color: var(--text); white-space: nowrap; }
+.trecsys-c-ftx { display: flex; flex-direction: column; gap: 6px; font: 500 12px/1.2 var(--mono); color: var(--text); white-space: nowrap; }
+.trecsys-c-kvr { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 5px 0; }
+.trecsys-c-kvr i { font: 600 12px/1.2 var(--mono); font-style: normal; color: var(--muted); white-space: nowrap; }
+.trecsys-c-kvr b { font: 700 15px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.trecsys-c-shr { padding: 3px 0; }
+.trecsys-c-shr i b { font: 700 13px/1 var(--mono); color: var(--text); }

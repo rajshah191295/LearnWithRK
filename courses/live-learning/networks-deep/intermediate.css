@@ -1,0 +1,7 @@
+/* intermediate lessons: every class and id starts with tnetworksde- */
+.tnetworksde-good { color: var(--green); }
+.tnetworksde-frame { box-sizing: border-box; height: 26px; border-radius: 6px; text-align: center; font: 600 12px/22px var(--mono);
+  background: color-mix(in srgb, var(--c, var(--gray)) 26%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent); }
+.stage .tnetworksde-frame.tnetworksde-off { opacity: .25; }
+.tnetworksde-lane { display: inline-block; width: 84px; font: 600 13px/30px var(--mono); color: var(--muted); white-space: nowrap; }
+.tnetworksde-nat .field b { font-size: 12px; }

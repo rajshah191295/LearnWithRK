@@ -1,0 +1,8 @@
+/* Sports & Fitness Business track: Advanced lessons. Every selector starts with tsportsbusi-. */
+.tsportsbusi-cell { box-sizing: border-box; border-radius: 6px; z-index: 1;
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, transparent); border: 1px solid color-mix(in srgb, var(--c, var(--gray)) 30%, transparent); }
+.tsportsbusi-rk { box-sizing: border-box; z-index: 5; text-align: center; font: 600 11.5px/1.25 var(--sans); padding: 3px 5px; border-radius: 10px;
+  color: var(--text); white-space: normal; overflow-wrap: anywhere;
+  border: 1.5px solid var(--c, var(--accent)); background: color-mix(in srgb, var(--c, var(--accent)) 20%, var(--card));
+  transition: left var(--t), top var(--t), opacity var(--t); }
+.tsportsbusi-col.tsportsbusi-plan { border-style: dashed; }

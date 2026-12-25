@@ -1,0 +1,79 @@
+{
+  "id": "pagerank",
+  "kind": "paper",
+  "year": 1998,
+  "authors": "Brin & Page",
+  "org": "Stanford University",
+  "venue": "WWW7 (Computer Networks and ISDN Systems), 1998",
+  "url": "https://doi.org/10.1016/S0169-7552(98)00110-X",
+  "family": "cs-classics",
+  "builds": [],
+  "tracks": ["algorithms", "recsys", "system-design", "data-engineering"],
+  "title": ["The Anatomy of a Large-Scale Hypertextual Web Search Engine", "The Anatomy of a Large-Scale Hypertextual Web Search Engine（PageRank と Google）"],
+  "short": ["PageRank", "PageRank"],
+  "one": [
+    "A web search engine gives much better results when it uses the link structure of the web, scoring each page by how many important pages link to it, and this design can be built to scale on cheap computers.",
+    "ウェブのリンク構造を使い、重要なページからどれだけリンクされているかで各ページに点数を付けると、検索の結果がずっと良くなること、そしてその設計は安いコンピュータの上で大きな規模まで作れることを示しました。"
+  ],
+  "problem": [
+    "By the late 1990s the web was growing very fast, and search engines ranked pages mostly by matching words in the text. That made results noisy: pages could repeat popular words to climb the list, and the truly useful page was often buried. Academic researchers also had little insight into how large commercial engines worked.",
+    "1990 年代の終わり、ウェブは急速に大きくなっていましたが、検索エンジンは主に本文の単語の一致でページを並べていました。そのため結果には雑音が多く、人気の単語を繰り返すだけで上位に来るページもあり、本当に役立つページが埋もれがちでした。また、大きな商用の検索エンジンの中身は、研究者にはほとんど分かりませんでした。"
+  ],
+  "idea": [
+    "Treat a link as a vote. A page is important if important pages link to it, so importance flows along links. This score, **PageRank**, is the chance that a random surfer, who keeps clicking links and sometimes jumps to a random page, ends up on that page. Combine it with text signals such as **anchor text**, the words on the links that point to a page.",
+    "リンクを投票とみなします。重要なページからリンクされているページは重要なので、重要さはリンクに沿って流れます。この点数 **PageRank** は、リンクをクリックし続け、ときどき無作為なページに飛ぶ「ランダムサーファー」が、そのページにたどり着く確率です。これを、ページを指すリンクに書かれた言葉である**アンカーテキスト**などの本文の手がかりと組み合わせます。"
+  ],
+  "how": [
+    ["Crawlers download many pages in parallel and store them compressed in a repository.", "クローラーが多くのページを並列にダウンロードし、圧縮してリポジトリに保存します。"],
+    ["An indexer parses each page into word occurrences called hits, recording position, font size and whether the word is in a title or anchor.", "インデクサーが各ページを「ヒット」と呼ばれる単語の出現に分解し、位置、文字の大きさ、タイトルやアンカーの中かどうかを記録します。"],
+    ["All links are collected, and PageRank is computed by repeatedly passing each page's score to the pages it links to, mixed with a small chance of a random jump.", "すべてのリンクを集め、各ページの点数をリンク先のページに繰り返し配ることで PageRank を計算します。そこに無作為に飛ぶ小さな確率を混ぜます。"],
+    ["The hits are sorted into an **inverted index** that maps each word to the documents that contain it.", "ヒットを並べ替えて、各単語をそれを含む文書に対応させる**転置インデックス**を作ります。"],
+    ["At query time, the engine finds documents with all query words, scores them using hit type, word proximity and PageRank, and returns the best ones.", "検索時には、検索語をすべて含む文書を見つけ、ヒットの種類、単語同士の近さ、PageRank を使って点数を付け、良いものから返します。"]
+  ],
+  "results": [
+    ["The prototype indexed roughly 24 million pages and answered most queries within seconds.", "試作システムは約 2,400 万ページを索引し、ほとんどの検索に数秒以内で答えました。"],
+    ["The authors showed example searches where link-based ranking put clearly useful pages at the top, unlike text-only ranking.", "著者は、本文だけの順位付けと違い、リンクに基づく順位付けが明らかに役立つページを上位に出す検索の例を示しました。"],
+    ["PageRank for the whole crawl could be computed in a few hours on one machine, so the method was practical at web scale.", "収集したページ全体の PageRank は 1 台の機械で数時間で計算でき、ウェブの規模でも現実的な方法でした。"]
+  ],
+  "why": [
+    "This paper describes the first version of Google. Link analysis became a core part of web search, and the random-surfer idea is now used far beyond the web: ranking people in social networks, finding key nodes in citation and knowledge graphs, and scoring items in recommenders. It is also a clear early example of designing a large system on many cheap machines.",
+    "この論文は Google の最初の版を説明しています。リンク解析はウェブ検索の中心になり、ランダムサーファーの考えは今ではウェブ以外にも広く使われています。ソーシャルネットワークで人を順位付けしたり、引用や知識グラフで重要なノードを見つけたり、推薦システムで項目に点数を付けたりします。また、多数の安い機械の上に大きなシステムを設計した、早い時期の分かりやすい例でもあります。"
+  ],
+  "limits": [
+    ["Links can be faked: link farms and paid links later became a major way to game PageRank.", "リンクは偽造できます。後にリンクファームや有料リンクが、PageRank を不正に操作する大きな手段になりました。"],
+    ["PageRank is computed for the whole web, not for the query, so a page important in general can rank high for a topic it barely covers.", "PageRank は検索ごとではなくウェブ全体で計算されるので、全体として重要なページが、ほとんど扱っていない話題でも上位に来ることがあります。"],
+    ["The paper gives few formal quality measurements; most evidence is example queries and the authors' judgment.", "論文には正式な品質の測定がほとんどなく、根拠の多くは検索の例と著者の判断です。"]
+  ],
+  "next": [
+    ["HITS, a link-analysis method by Kleinberg from the same period, scored pages as hubs and authorities for each query.", "同じ時期の Kleinberg によるリンク解析の方法 HITS は、検索ごとにページをハブとオーソリティとして点数付けしました。"],
+    ["Topic-sensitive and personalised PageRank biased the random jump toward chosen pages or topics.", "トピック別 PageRank や個人化 PageRank は、無作為な飛び先を選んだページや話題に偏らせました。"],
+    ["Google's own later papers on GFS, MapReduce and Bigtable describe the infrastructure that grew from this prototype.", "後の Google 自身による GFS、MapReduce、Bigtable の論文は、この試作から育った基盤を説明しています。"]
+  ],
+  "read": [
+    ["Read the PageRank section first and work through the random-surfer explanation with a tiny graph of three or four pages.", "まず PageRank の節を読み、3〜4 ページの小さなグラフを使ってランダムサーファーの説明を追ってみましょう。"],
+    ["Look at the high-level architecture diagram and trace one page from crawler to index.", "全体の構成図を見て、1 つのページがクローラーから索引までどう流れるかをたどりましょう。"],
+    ["Read the ranking section to see how text signals and PageRank are combined.", "順位付けの節を読み、本文の手がかりと PageRank がどう組み合わされるかを確かめましょう。"],
+    ["Skim the data-structure details, and finish with the appendix on advertising and mixed motives, which is still discussed today.", "データ構造の細部はざっと読み、最後に広告と利害の対立についての付録を読みましょう。今でも議論される内容です。"]
+  ],
+  "terms": [
+    {"t": ["PageRank", "PageRank"], "d": ["A score for each page based on how many pages link to it and how important those pages are.", "どれだけのページから、どれだけ重要なページからリンクされているかに基づく、各ページの点数。"]},
+    {"t": ["Random surfer", "ランダムサーファー"], "d": ["An imagined user who follows links at random and sometimes jumps to any page; PageRank is where they spend their time.", "無作為にリンクをたどり、ときどき任意のページに飛ぶ想像上の利用者。PageRank はその人が時間を過ごす場所を表します。"]},
+    {"t": ["Damping factor", "減衰係数"], "d": ["The chance that the surfer keeps following links instead of jumping; the paper suggests 0.85.", "サーファーが飛ばずにリンクをたどり続ける確率。論文では 0.85 が示されています。"]},
+    {"t": ["Anchor text", "アンカーテキスト"], "d": ["The clickable words of a link, which often describe the target page well.", "リンクのクリックできる言葉。リンク先のページをうまく説明していることが多いです。"]},
+    {"t": ["Inverted index", "転置インデックス"], "d": ["A table from each word to the list of documents that contain it, used to answer searches fast.", "各単語から、それを含む文書の一覧への表。検索に速く答えるために使います。"]}
+  ],
+  "quiz": [
+    {"q": ["In PageRank, what makes a page important?", "PageRank では、何がページを重要にしますか？"],
+     "o": [["Repeating the search word many times", "検索語を何度も繰り返すこと"], ["Being linked to by other important pages", "他の重要なページからリンクされること"], ["Having a long URL", "長い URL を持つこと"], ["Being updated often", "頻繁に更新されること"]],
+     "a": 1,
+     "e": ["Importance flows along links, so links from important pages count more.", "重要さはリンクに沿って流れるので、重要なページからのリンクほど重く数えられます。"]},
+    {"q": ["Why does the random surfer sometimes jump to a random page?", "ランダムサーファーがときどき無作為なページに飛ぶのはなぜですか？"],
+     "o": [["To save memory", "メモリを節約するため"], ["To count words faster", "単語を速く数えるため"], ["So the surfer never gets stuck and every page gets some score", "サーファーが行き詰まらず、すべてのページが少しは点数を得るように"], ["To block spam", "スパムを防ぐため"]],
+     "a": 2,
+     "e": ["Without jumps, the surfer could get trapped in pages with no way out, and the scores would not settle well.", "飛ぶことがなければ、出口のないページに閉じ込められ、点数がうまく定まらなくなります。"]},
+    {"q": ["How did the engine use anchor text?", "この検索エンジンはアンカーテキストをどう使いましたか？"],
+     "o": [["It linked the words of a link to the page the link points to", "リンクの言葉を、リンク先のページに結び付けた"], ["It deleted it", "削除した"], ["It used it only for ads", "広告だけに使った"], ["It translated it", "翻訳した"]],
+     "a": 0,
+     "e": ["Link text often describes the target well, and it even lets the engine find pages it has not crawled, such as images.", "リンクの言葉はリンク先をうまく説明していることが多く、画像などまだ収集していないページも見つけられるようになります。"]}
+  ]
+}

@@ -1,0 +1,15 @@
+/* Advanced lessons: every class and id starts with tst-a- (shared tst- pieces are in core.css) */
+.tst-a-node {
+  box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-align: center;
+  border-radius: 50%; font: 700 14px/1.2 var(--sans); color: var(--text);
+  border: 2.5px solid color-mix(in srgb, var(--c, var(--gray)) 70%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+}
+.tst-a-hist { display: flex; gap: 5px; margin-top: 6px; flex-wrap: wrap; }
+.tst-a-hist i {
+  display: inline-block; width: 22px; height: 22px; border-radius: 5px; font: 700 12px/22px var(--mono); text-align: center; font-style: normal;
+  background: color-mix(in srgb, var(--c, var(--gray)) 75%, transparent); color: var(--badge-ink);
+}
+.tst-a-tl { position: relative; height: 16px; border-radius: 6px; background: var(--surface-2); margin-top: 6px; }
+.tst-a-tl i { position: absolute; top: 0; height: 100%; border-radius: 6px; background: var(--c, var(--accent)); transition: width calc(.8s / var(--spd)) ease; }
+.tst-a-tl b { position: absolute; top: -3px; width: 3px; height: 22px; background: var(--text); border-radius: 2px; }

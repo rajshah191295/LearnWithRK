@@ -1,0 +1,65 @@
+/* CRM track — Real world stage visuals (realworld.js). Every class and id starts with tcrm-r-.
+ * Tone classes (gray/blue/...) set --c; these rules read it. */
+.tcrm-r-sub { font-size: 12.5px; color: var(--muted); line-height: 1.35; margin-top: 2px; }
+.tcrm-r-big { font: 700 17px/1.3 var(--mono); color: var(--c); }
+.tcrm-r-li { font-size: 12.5px; line-height: 1.35; padding: 3px 0 3px 16px; position: relative; }
+.tcrm-r-li::before { content: '•'; position: absolute; left: 3px; color: var(--c); }
+.tcrm-r-li.tcrm-r-done::before { content: '✓'; color: var(--green); font-weight: 700; }
+
+/* japan-b2b-rollout */
+.tcrm-r-xl { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin: 8px 0 6px; }
+.tcrm-r-xl i { font: 600 9.5px/18px var(--mono); font-style: normal; text-align: center; border-radius: 4px; color: var(--green); border: 1px solid color-mix(in srgb, var(--green) 50%, transparent); }
+.tcrm-r-route { display: flex; gap: 10px; margin: 6px 0; }
+.tcrm-r-stamp { flex: 1; text-align: center; font-size: 12px; color: var(--muted); }
+.tcrm-r-stamp i {
+  display: block; width: 40px; height: 40px; margin: 0 auto 4px; border-radius: 50%; font: 700 16px/36px var(--sans); font-style: normal;
+  border: 2px dashed var(--line-strong); color: transparent; transition: all var(--t);
+}
+.tcrm-r-stamp.tcrm-r-on { color: var(--text); }
+.tcrm-r-stamp.tcrm-r-on i { border: 2.5px solid #dc2626; color: #dc2626; background: color-mix(in srgb, #dc2626 10%, transparent); transform: rotate(-12deg); }
+.tcrm-r-flow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; margin: 4px 0; }
+.tcrm-r-flow span { padding: 4px 8px; border-radius: 7px; border: 1px solid var(--line-strong); }
+.tcrm-r-flow span.tcrm-r-ok { border-color: var(--green); color: var(--green); font-weight: 600; }
+.tcrm-r-tree { font-size: 12.5px; }
+.tcrm-r-tree div { display: flex; gap: 10px; margin: 6px 0 4px 18px; }
+.tcrm-r-tree div span { padding: 3px 8px; border-radius: 6px; border: 1px solid var(--line-strong); }
+.tcrm-r-tree em { display: block; font-style: normal; color: var(--purple); margin-left: 18px; }
+.tcrm-r-ph {
+  box-sizing: border-box; padding: 7px 9px; border-radius: 10px; font-size: 13px;
+  border: 1.5px solid color-mix(in srgb, var(--c) 60%, transparent); background: color-mix(in srgb, var(--c) 10%, var(--card));
+}
+.tcrm-r-ph em { font: 600 11.5px var(--mono); font-style: normal; color: var(--c); }
+.tcrm-r-cols { display: flex; align-items: flex-end; gap: 8px; height: 70px; }
+.tcrm-r-cols div { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; }
+.tcrm-r-cols i { display: block; height: 0; border-radius: 3px 3px 0 0; background: var(--blue); transition: height var(--t); }
+.tcrm-r-cols span { font: 10px var(--mono); color: var(--muted); text-align: center; margin-top: 2px; }
+
+/* backlog-crisis */
+.tcrm-r-bl { position: relative; display: flex; align-items: flex-end; gap: 4px; height: 150px; border-bottom: 1.5px solid var(--line-strong); margin-bottom: 14px; }
+.tcrm-r-bl div { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; position: relative; }
+.tcrm-r-bl i { display: block; height: 0; border-radius: 3px 3px 0 0; background: color-mix(in srgb, var(--red) 70%, transparent); transition: height var(--t), background-color var(--t); }
+.tcrm-r-bl i.tcrm-r-dn { background: color-mix(in srgb, var(--green) 70%, transparent); }
+.tcrm-r-bl i.tcrm-r-hi { background: var(--red); box-shadow: 0 0 0 2px color-mix(in srgb, var(--red) 35%, transparent); }
+.tcrm-r-bl span { position: absolute; bottom: -15px; left: 0; right: 0; font: 9.5px var(--mono); color: var(--muted); text-align: center; }
+.tcrm-r-bl em { position: absolute; left: 0; right: 0; border-top: 1.5px dashed var(--green); }
+.tcrm-r-q .chip { margin: 3px 0; font-size: 12px; }
+
+/* customer-data-privacy */
+#tcrm-r-p-rec .field { transition: opacity var(--t); }
+#tcrm-r-p-rec .field.tcrm-r-gone { opacity: .35; text-decoration: line-through; }
+.tcrm-r-tg { display: flex; gap: 8px; flex-wrap: wrap; }
+.tcrm-r-tg span { font-size: 12.5px; padding: 5px 10px 5px 26px; border-radius: 999px; position: relative; border: 1.5px solid var(--line-strong); color: var(--muted); }
+.tcrm-r-tg span::before { content: '✕'; position: absolute; left: 9px; color: var(--red); font-weight: 700; }
+.tcrm-r-tg span.tcrm-r-on { color: var(--text); border-color: var(--green); }
+.tcrm-r-tg span.tcrm-r-on::before { content: '✓'; color: var(--green); }
+.tcrm-r-roles { display: flex; gap: 8px; }
+.tcrm-r-roles div { flex: 1; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line-strong); font-size: 12px; }
+.tcrm-r-roles b { display: block; font-size: 12.5px; }
+.tcrm-r-roles span { color: var(--muted); }
+.tcrm-r-steps { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+.tcrm-r-steps span { font-size: 12px; padding: 4px 9px; border-radius: 999px; border: 1.5px dashed var(--line-strong); color: var(--muted); }
+.tcrm-r-steps span.tcrm-r-done { border: 1.5px solid var(--green); color: var(--text); }
+.tcrm-r-steps span.tcrm-r-done::before { content: '✓ '; color: var(--green); }
+.tcrm-r-dl { font-size: 12.5px; line-height: 1.35; padding: 4px 0; opacity: .35; transition: opacity var(--t); }
+.tcrm-r-dl b { display: inline-block; width: 18px; height: 18px; border-radius: 50%; text-align: center; font: 700 11px/18px var(--mono); background: var(--red); color: var(--badge-ink); margin-right: 6px; }
+.tcrm-r-dl.tcrm-r-on { opacity: 1; }

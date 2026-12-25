@@ -1,0 +1,86 @@
+/* Strategy & Business Models — Foundations stage visuals (core.js). Every class and id starts with stm1-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it. */
+.stm1-off { display: none !important; }
+
+/* ---------- strategy choices ---------- */
+.stm1-casc { box-sizing: border-box; padding: 6px 10px; min-height: 60px; }
+.stm1-casc .hd { font-size: 13px; margin-bottom: 2px; }
+.stm1-ct { font: 500 12.5px/1.3 var(--sans); color: var(--text); }
+.stm1-opt {
+  box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: 6px;
+  min-height: 32px; padding: 5px 10px; border-radius: 10px; font: 500 12.5px/1.2 var(--sans); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.stm1-opt b { font-weight: 600; }
+.stm1-opt i { font: 600 12px/1 var(--mono); font-style: normal; color: var(--muted); white-space: nowrap; }
+.stm1-opt.stm1-no { opacity: .6; }
+.stm1-opt.stm1-no b { text-decoration: line-through; text-decoration-color: var(--red); }
+.stm1-colh { font: 700 13px/1 var(--mono); color: var(--c); }
+.stm1-track { position: relative; height: 16px; border-radius: 8px; background: color-mix(in srgb, var(--line) 70%, transparent); margin-top: 4px; }
+.stm1-track i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 8px; background: var(--c); transition: width var(--t), background-color var(--t); }
+.stm1-track em { position: absolute; top: -4px; bottom: -4px; width: 0; border-left: 2.5px solid var(--text); }
+.stm1-cap { display: flex; justify-content: space-between; margin-top: 5px; font: 500 12px/1.2 var(--mono); color: var(--muted); }
+.stm1-cap b { color: var(--c); font-size: 13px; }
+.stm1-test .hd { margin-bottom: 3px; }
+.stm1-tr { font: 500 12px/1.35 var(--sans); color: var(--text); }
+.stm1-x, .stm1-v { display: inline-block; width: 16px; font-weight: 700; }
+.stm1-x { color: var(--red); }
+.stm1-v { color: var(--green); }
+
+/* ---------- business model canvas ---------- */
+.stm1-blk { box-sizing: border-box; padding: 8px 10px; }
+.stm1-blk .hd { font-size: 12.5px; }
+.stm1-bct { font: 500 12px/1.35 var(--sans); color: var(--text); }
+.stm1-fit { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.stm1-profit { font: 700 13px/1.2 var(--mono); color: var(--green); text-align: center; }
+
+/* ---------- unit economics ---------- */
+.stm1-bar { display: flex; height: 26px; border-radius: 6px; overflow: hidden; margin: 4px 0 6px; }
+.stm1-bar i { display: block; height: 100%; transition: width var(--t), background-color var(--t); }
+.stm1-food { background: var(--amber); }
+.stm1-pack { background: color-mix(in srgb, var(--amber) 55%, var(--card)); }
+.stm1-deli { background: var(--red); }
+.stm1-cm { background: var(--green); }
+.stm1-bar i.stm1-dim { background: color-mix(in srgb, var(--gray) 35%, var(--card)); }
+.stm1-lg { margin-top: 3px; padding: 4px 8px; }
+.stm1-lgcm { background: color-mix(in srgb, var(--green) 16%, transparent); }
+.stm1-lgcm b { color: var(--green); }
+.stm1-eq { font: 500 12.5px/1.4 var(--mono); color: var(--text); margin-top: 3px; }
+.stm1-eq.stm1-warn b { color: var(--red); }
+.stm1-chart { border-radius: 14px; background: color-mix(in srgb, var(--surface-2, #eef0f6) 55%, transparent); }
+.wire.stm1-axis { stroke: var(--muted); stroke-width: 1.6; }
+.wire.stm1-l-fix { stroke: var(--gray); stroke-width: 2; stroke-dasharray: 1; }
+.wire.stm1-l-tc { stroke: var(--red); stroke-width: 2.6; }
+.wire.stm1-l-rev { stroke: var(--green); stroke-width: 2.6; }
+.wire.stm1-l-rev2 { stroke: var(--amber); stroke-width: 2.6; }
+.wire.stm1-l-now { stroke: var(--blue); stroke-width: 1.6; }
+.stm1-tick { font: 500 11px/1 var(--mono); color: var(--muted); text-align: center; }
+.stm1-tick.stm1-tr, .stm1-ll.stm1-tr { text-align: right; }
+.stm1-axl { font: 500 11.5px/1 var(--mono); color: var(--muted); text-align: right; }
+.stm1-legend div { font: 600 11.5px/1.5 var(--mono); }
+.stm1-legend div::before { content: ''; display: inline-block; width: 14px; height: 3px; margin-right: 6px; vertical-align: middle; background: currentColor; }
+.stm1-c-fix { color: var(--gray); }
+.stm1-c-tc { color: var(--red); }
+.stm1-c-rev { color: var(--green); }
+.stm1-c-rev2 { color: var(--amber); }
+.stm1-c-be { color: var(--purple); }
+.stm1-ll { font: 700 11.5px/1.25 var(--mono); padding: 2px 4px; border-radius: 5px; background: color-mix(in srgb, var(--stage) 85%, transparent); }
+.stm1-dot { box-sizing: border-box; border-radius: 50%; background: var(--c); border: 2px solid var(--card); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 35%, transparent); }
+
+/* ---------- revenue models ---------- */
+.stm1-cap2 { font: 600 12.5px/1.2 var(--mono); color: var(--muted); }
+.stm1-rml { box-sizing: border-box; padding: 8px 10px; }
+.stm1-rml .hd { font-size: 12.5px; margin-bottom: 4px; white-space: normal; }
+.stm1-sub { font: 500 11.5px/1.3 var(--mono); color: var(--muted); }
+.stm1-rmrow { border-bottom: 1.5px solid var(--line-strong); }
+.stm1-col { display: flex; align-items: flex-end; }
+.stm1-col i { display: block; width: 100%; height: 0; border-radius: 4px 4px 0 0; background: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); transition: height var(--t); }
+#stm1-rm-r0 { --c: var(--amber); }
+#stm1-rm-r1 { --c: var(--blue); }
+#stm1-rm-r2 { --c: var(--green); }
+.stm1-tot b { display: block; font: 700 20px/1.1 var(--mono); color: var(--text); }
+.stm1-tot small { font: 500 11.5px/1.2 var(--mono); color: var(--muted); }
+.stm1-pass { box-sizing: border-box; border: 2px dashed var(--purple); border-radius: 8px; }
+.stm1-ptag { font: 600 11.5px/1.25 var(--mono); color: var(--purple); }
+.stm1-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.stm1-lbl { font: 700 12px/1 var(--mono); color: var(--muted); }

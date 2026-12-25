@@ -1,0 +1,77 @@
+{
+  "id": "dpr",
+  "kind": "paper",
+  "year": 2020,
+  "authors": "Karpukhin et al.",
+  "org": "Facebook AI, University of Washington, Princeton University",
+  "venue": "EMNLP 2020",
+  "url": "https://arxiv.org/abs/2004.04906",
+  "family": "retrieval",
+  "builds": ["bert"],
+  "tracks": ["rag", "nlp", "llm"],
+  "title": ["Dense Passage Retrieval for Open-Domain Question Answering", "Dense Passage Retrieval for Open-Domain Question Answering（密な文章検索）"],
+  "short": ["DPR", "DPR"],
+  "one": [
+    "Two BERT encoders, trained on a modest set of question and passage pairs, found relevant passages much better than classic keyword search and lifted open-domain question answering.",
+    "質問と文章の組をそれほど多くない量だけ使って学習した 2 つの BERT エンコーダが、従来のキーワード検索よりずっとうまく関連する文章を見つけ、オープンドメイン質問応答の成績を引き上げることを示しました。"
+  ],
+  "problem": [
+    "To answer a question from a large collection like Wikipedia, a system must first find the right passages. The standard tools were TF-IDF and BM25, which match exact words, so they miss passages that use different words for the same idea. Earlier dense retrievers needed complex extra pre-training to work well.",
+    "Wikipedia のような大きな文書の集まりから質問に答えるには、まず正しい文章を見つける必要があります。標準的な道具は TF-IDF や BM25 で、単語の完全一致で照合するため、同じ意味を別の言葉で書いた文章を見落とします。それまでの密な検索器は、うまく動かすのに複雑な追加の事前学習が必要でした。"
+  ],
+  "idea": [
+    "Use a **dual encoder**: one BERT turns the question into a vector, another turns each passage into a vector, and relevance is their dot product. Train it simply but well, so that each question's vector is close to its correct passage and far from the others in the same batch.",
+    "**デュアルエンコーダ**を使います。1 つの BERT が質問をベクトルにし、別の BERT が各文章をベクトルにして、両者の内積を関連度とします。学習は単純ながら丁寧に行い、各質問のベクトルが正しい文章には近く、同じバッチ内の他の文章からは遠くなるようにします。"
+  ],
+  "how": [
+    ["Split Wikipedia into passages of about 100 words, giving roughly 21 million passages.", "Wikipedia を約 100 語ずつの文章に分け、約 2100 万の文章にします。"],
+    ["Train the two encoders on question and correct-passage pairs from existing QA datasets.", "既存の質問応答データセットにある、質問と正しい文章の組で 2 つのエンコーダを学習します。"],
+    ["Use **in-batch negatives**: the correct passages of the other questions in the batch serve as wrong answers, which gives many negatives for free. Add one hard negative found by BM25.", "**バッチ内ネガティブ**を使います。バッチ内の他の質問の正解文章を不正解として扱うことで、多くの負例をただで得られます。さらに BM25 で見つけた紛らわしい負例を 1 つ加えます。"],
+    ["Encode all passages once and store the vectors in a FAISS index for fast nearest-neighbour search.", "すべての文章を一度だけベクトルにし、高速な近傍探索ができるように FAISS の索引に保存します。"],
+    ["At question time, encode the question, fetch the top passages, and let a separate BERT reader pick the answer span.", "質問が来たらそれをベクトルにして上位の文章を取り出し、別の BERT の読解器が答えの部分を選びます。"]
+  ],
+  "results": [
+    ["On several QA datasets, DPR found a passage containing the answer in its top 20 results far more often than BM25, a gain of roughly 9 to 19 percentage points.", "いくつかの質問応答データセットで、DPR は上位 20 件の中に答えを含む文章を BM25 よりずっと多く見つけ、その差はおよそ 9〜19 ポイントでした。"],
+    ["Combined with the reader, it set new best results on several open-domain QA benchmarks such as Natural Questions.", "読解器と組み合わせることで、Natural Questions など、いくつかのオープンドメイン質問応答のベンチマークで当時の最高結果を出しました。"],
+    ["A good retriever could be trained from only a few thousand examples, with no special extra pre-training.", "特別な追加の事前学習なしで、数千件ほどの例から良い検索器を学習できました。"]
+  ],
+  "why": [
+    "DPR made dense retrieval practical and showed that the training recipe matters. The same pattern, embed documents once, embed the query, search by vector similarity, is how embedding models and vector databases work in today's RAG systems.",
+    "DPR は密な検索を実用的なものにし、学習の手順が重要であることを示しました。文書を一度ベクトルにし、質問もベクトルにし、ベクトルの類似度で検索する、という同じ形は、今日の RAG システムで埋め込みモデルとベクトルデータベースが動く仕組みそのものです。"
+  ],
+  "limits": [
+    ["On SQuAD, where questions were written while looking at the passage and share many words with it, BM25 still did better.", "質問が文章を見ながら書かれ、文章と多くの単語を共有している SQuAD では、BM25 のほうが良い結果でした。"],
+    ["Rare names and exact terms can be missed by dense vectors, which is why many systems combine dense and keyword search.", "珍しい固有名詞や正確な用語は密ベクトルでは見落とされることがあり、そのため多くのシステムは密な検索とキーワード検索を組み合わせます。"],
+    ["Storing a vector for every passage takes a lot of memory, and the index must be rebuilt when the passage encoder changes.", "すべての文章のベクトルを保存するには多くのメモリが必要で、文章エンコーダを変えると索引を作り直さなければなりません。"]
+  ],
+  "next": [
+    ["RAG (2020) used DPR as the retriever for a text generator and trained them together.", "RAG（2020）は DPR を生成モデルの検索器として使い、一緒に学習しました。"],
+    ["ColBERT kept one vector per token for finer matching, and later embedding models were trained on far larger and more varied data.", "ColBERT はより細かく照合するためにトークンごとにベクトルを持ち、後の埋め込みモデルはずっと大量で多様なデータで学習されました。"]
+  ],
+  "read": [
+    ["Read the section on training the encoders, especially the part on choosing negative passages.", "エンコーダの学習の節、特に負例の文章の選び方の部分を読みましょう。"],
+    ["Look at the retrieval accuracy table and compare DPR with BM25 on each dataset.", "検索精度の表を見て、データセットごとに DPR と BM25 を比べてください。"],
+    ["Read the analysis of how retrieval quality changes with the number of training examples.", "学習例の数によって検索の質がどう変わるかの分析を読みます。"]
+  ],
+  "terms": [
+    {"t": ["Dense retrieval", "密な検索"], "d": ["Search where queries and documents are vectors of learned numbers, matched by similarity rather than shared words.", "質問と文書を学習した数値のベクトルで表し、共通の単語ではなく類似度で照合する検索。"]},
+    {"t": ["BM25", "BM25"], "d": ["A classic keyword search score based on how often query words appear in a document and how rare they are.", "質問の単語が文書に何回現れるか、その単語がどれだけ珍しいかに基づく、昔からあるキーワード検索のスコア。"]},
+    {"t": ["Dual encoder", "デュアルエンコーダ"], "d": ["Two separate encoders, one for queries and one for documents, whose output vectors are compared.", "質問用と文書用に分かれた 2 つのエンコーダ。出力したベクトルどうしを比べます。"]},
+    {"t": ["In-batch negatives", "バッチ内ネガティブ"], "d": ["Using the correct passages of the other examples in a training batch as wrong answers for each question.", "学習バッチ内の他の例の正解文章を、各質問に対する不正解として使うこと。"]},
+    {"t": ["Hard negative", "ハードネガティブ"], "d": ["A wrong passage that looks very similar to the right one, which forces the model to learn fine differences.", "正解と非常によく似た不正解の文章。モデルに細かな違いを学ばせます。"]}
+  ],
+  "quiz": [
+    {"q": ["How does DPR score how relevant a passage is to a question?", "DPR は文章が質問にどれだけ関係するかをどう採点しますか？"],
+     "o": [["By counting shared words", "共通の単語を数えて"], ["By the dot product of their two vectors", "2 つのベクトルの内積で"], ["By asking a human", "人に聞いて"], ["By passage length", "文章の長さで"]],
+     "a": 1,
+     "e": ["Each side gets its own BERT encoder; relevance is the dot product of the outputs.", "質問と文章はそれぞれ専用の BERT でベクトルになり、出力の内積が関連度になります。"]},
+    {"q": ["What are in-batch negatives?", "バッチ内ネガティブとは何ですか？"],
+     "o": [["Questions with no answer", "答えのない質問"], ["Passages deleted from the index", "索引から削除した文章"], ["Other questions' correct passages used as wrong answers", "他の質問の正解文章を不正解として使うもの"], ["Negative numbers in the vectors", "ベクトル内の負の数"]],
+     "a": 2,
+     "e": ["They give many negatives for each question at almost no extra cost.", "ほとんど追加の費用なしに、各質問に多くの負例を与えられます。"]},
+    {"q": ["Where did BM25 still beat DPR?", "BM25 が DPR に勝ったのはどこですか？"],
+     "o": [["On SQuAD, where questions share many words with the passage", "質問が文章と多くの単語を共有する SQuAD"], ["On every dataset", "すべてのデータセット"], ["On Natural Questions", "Natural Questions"], ["Nowhere", "どこでもない"]],
+     "a": 0,
+     "e": ["When the words match closely, exact keyword matching is hard to beat.", "単語がよく一致する場合、キーワードの完全一致は手強い相手です。"]}
+  ]
+}

@@ -1,0 +1,16 @@
+/* SaaS Business track — Real-world lessons. Every class and id starts with tsaasbusine-. Shared styles: core.css */
+.tsaasbusine-q { font-size: 13.5px; line-height: 1.35; font-style: italic; margin-top: 6px; padding-left: 10px; border-left: 3px solid var(--c); }
+.tsaasbusine-stamps { display: flex; align-items: center; gap: 6px; }
+.tsaasbusine-stamps > i { font-style: normal; color: var(--muted); }
+.tsaasbusine-stamp {
+  flex: 1; text-align: center; font: 600 12.5px/1.25 var(--sans); padding: 10px 4px; border-radius: 10px;
+  border: 2px solid color-mix(in srgb, var(--c) 60%, transparent); background: color-mix(in srgb, var(--c) 12%, var(--card));
+  transition: background-color var(--t), border-color var(--t);
+}
+.tsaasbusine-cal { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; margin-bottom: 4px; }
+.tsaasbusine-cal span {
+  font: 600 10.5px/1 var(--sans); text-align: center; padding: 7px 0; border-radius: 5px;
+  background: color-mix(in srgb, var(--c) 22%, var(--card)); border: 1px solid color-mix(in srgb, var(--c) 50%, transparent);
+}
+.tsaasbusine-pg { grid-template-columns: 120px repeat(3, 1fr); }
+.tsaasbusine-pg .tsaasbusine-gm, .tsaasbusine-pg .tsaasbusine-gc { padding: 5px 6px; font-size: 12.5px; }

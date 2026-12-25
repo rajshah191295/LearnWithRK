@@ -1,0 +1,32 @@
+/* Environment & ESG Reporting track: Intermediate visuals (level 'mid'). Every class and id starts with sesg-.
+ * Shared classes (sesg-row, sesg-mini, sesg-svg ...) live in core.css, which every page of the track loads. */
+
+/* stacked bar (lesson: scopes) */
+.sesg-stk { display: flex; height: 20px; border-radius: 6px; overflow: hidden; background: var(--line); margin: 2px 0 6px; }
+.sesg-seg { display: block; height: 100%; width: 0; background: var(--c); transition: width var(--t); }
+.sesg-legend { display: flex; gap: 14px; flex-wrap: wrap; font: 500 12px/1.3 var(--sans); color: var(--text); }
+.sesg-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--c); margin-right: 5px; vertical-align: -1px; }
+.sesg-legend b { font-family: var(--mono); }
+
+/* formula banner (lesson: activity x factor) */
+.sesg-formula { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.sesg-formula .chip { font-size: 14px; padding: 8px 14px; }
+.sesg-op { font: 700 22px/1 var(--sans); color: var(--muted); }
+.sesg-calc { display: grid; grid-template-columns: 92px 1fr auto; gap: 8px; align-items: baseline; padding: 4px 7px; margin-top: 4px;
+  border-radius: 7px; background: color-mix(in srgb, var(--c) 9%, transparent); font: 500 12px/1.3 var(--sans); }
+.sesg-calc i { font: 500 11.5px/1.3 var(--mono); font-style: normal; color: var(--muted); }
+.sesg-calc b { font: 700 12.5px/1.2 var(--mono); white-space: nowrap; }
+.sesg-calc.sesg-hl { background: color-mix(in srgb, var(--amber) 22%, transparent); }
+.sesg-calc.sesg-bad { background: color-mix(in srgb, var(--red) 18%, transparent); }
+
+/* architecture (lesson: data platform) */
+.sesg-node { font: 600 12px/1.25 var(--sans); padding: 7px 9px; }
+.sesg-node small { display: block; font: 500 11px/1.25 var(--sans); color: var(--muted); }
+.sesg-col { font: 700 10.5px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .07em; }
+
+/* chart (lesson: KPIs and targets) */
+.sesg-path { fill: none; stroke: var(--amber); stroke-width: 2; stroke-dasharray: 6 5; transition: opacity var(--t); }
+.sesg-act { fill: none; stroke: var(--blue); stroke-width: 2.5; transition: opacity var(--t); }
+.sesg-pt { fill: var(--blue); stroke: var(--card); stroke-width: 2; transition: opacity var(--t), fill var(--t); }
+.sesg-pt.sesg-tg { fill: var(--amber); }
+.sesg-pt.sesg-on { fill: var(--accent); }

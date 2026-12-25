@@ -1,0 +1,12 @@
+/* Environment & ESG Reporting track: Real world visuals (level 'pro'). Every class and id starts with sesg-.
+ * Shared classes (sesg-row, sesg-mini ...) live in core.css; the stacked bar in intermediate.css. */
+.sesg-stk2 { display: flex; height: 22px; border-radius: 6px; overflow: hidden; background: var(--line); margin: 2px 0 6px; }
+.sesg-stk2 i { display: block; height: 100%; width: 0; background: var(--c); transition: width var(--t); }
+.sesg-phase { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.sesg-phase > div { border-radius: 9px; padding: 6px 8px; background: color-mix(in srgb, var(--c) 12%, transparent); font: 500 11.5px/1.3 var(--sans); color: var(--text); transition: opacity var(--t); }
+.sesg-phase b { display: block; font: 700 12px/1.3 var(--mono); color: var(--c); }
+.sesg-phase > div.sesg-dimrow { opacity: .35; }
+.sesg-g12 { display: grid; grid-template-columns: 30px repeat(12, 1fr); gap: 3px; align-items: center; font: 500 10px/1 var(--mono); color: var(--muted); }
+.sesg-g12 i { display: block; height: 13px; border-radius: 3px; background: color-mix(in srgb, var(--green) 55%, transparent); transition: background-color var(--t); }
+.sesg-g12 i.sesg-gap { background: var(--red); }
+.sesg-g12 span { text-align: center; }

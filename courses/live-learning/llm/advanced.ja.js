@@ -294,7 +294,7 @@
   var AG_TEMP = 18, AG_F = C_TO_F(AG_TEMP);          /* 64.4 */
   var AG_FS = String(Math.round(AG_F * 10) / 10);
   var AG_M = [
-    ['system', 'gray', 'あなたはツールを呼び出せます。簡潔に答えてください。'],
+    ['system', 'gray', 'ツールを使えます。簡潔に。'],
     ['user', 'blue', 'パリの天気を °F で教えて'],
     ['assistant', 'purple', '→ get_weather(city="Paris")'],
     ['tool', 'amber', '{"temp_c": ' + AG_TEMP + ', "sky": "rain"}'],

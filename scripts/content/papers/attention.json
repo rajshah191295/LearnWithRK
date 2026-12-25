@@ -1,0 +1,76 @@
+{
+  "id": "attention",
+  "kind": "paper",
+  "year": 2017,
+  "authors": "Vaswani et al.",
+  "org": "Google Brain, Google Research, University of Toronto",
+  "venue": "NeurIPS 2017",
+  "url": "https://arxiv.org/abs/1706.03762",
+  "family": "transformer",
+  "builds": [],
+  "tracks": ["llm", "nlp", "neural"],
+  "title": ["Attention Is All You Need", "Attention Is All You Need"],
+  "short": ["Transformer", "Transformer"],
+  "one": [
+    "A translation model built only from attention, with no recurrence, trained faster and translated better than the models before it.",
+    "再帰（RNN）を使わず注意機構だけで作った翻訳モデルが、従来のモデルより速く学習でき、翻訳の質も上回ることを示しました。"
+  ],
+  "problem": [
+    "In 2017 the best translation models were recurrent networks (RNNs). They read a sentence one word at a time, so training could not be spread across many words in parallel, and information from early words faded over long sentences.",
+    "2017 年当時、最良の翻訳モデルは再帰型ニューラルネットワーク（RNN）でした。文を 1 語ずつ順に読むため、学習を多くの語で並列化できず、長い文では前のほうの語の情報が薄れてしまいました。"
+  ],
+  "idea": [
+    "Drop recurrence completely. Let every word look at every other word directly with **self-attention**, and decide how much each one matters. All words are processed at once, so training runs in parallel on GPUs.",
+    "再帰を完全にやめます。**自己注意（self-attention）**によって、各単語が他のすべての単語を直接見て、それぞれがどれだけ重要かを決めます。全単語を同時に処理できるので、GPU で並列に学習できます。"
+  ],
+  "how": [
+    ["Each word becomes a vector, and a **positional encoding** is added so the model knows word order.", "各単語をベクトルにし、語順がわかるように**位置エンコーディング**を加えます。"],
+    ["For each word the model makes a query, a key and a value. Comparing a query with every key gives attention weights; the output is the weighted sum of the values.", "各単語からクエリ・キー・バリューを作ります。クエリとすべてのキーを比べて注意の重みを求め、バリューの重み付き和を出力にします。"],
+    ["**Multi-head attention** runs several attentions side by side, so different heads can follow different relationships.", "**マルチヘッド注意**では複数の注意を並べて動かし、ヘッドごとに別の関係をとらえられます。"],
+    ["Each layer adds a small feed-forward network, with residual connections and layer normalisation around both parts.", "各層には小さな全結合ネットワークがあり、両方の部分の周りに残差接続とレイヤー正規化が入ります。"],
+    ["An encoder stack reads the source sentence; a decoder stack writes the translation one word at a time, attending to its own earlier words and to the encoder.", "エンコーダの層が原文を読み、デコーダの層が訳文を 1 語ずつ書きます。デコーダは自分がすでに書いた語とエンコーダの出力に注意を向けます。"]
+  ],
+  "results": [
+    ["New best scores on the WMT 2014 English→German and English→French translation tests (about 28 and 41 BLEU).", "WMT 2014 の英→独・英→仏の翻訳テストで当時の最高スコアを達成しました（BLEU で約 28 と約 41）。"],
+    ["Training took a fraction of the compute of earlier top models: the big model trained in about 3.5 days on 8 GPUs.", "学習に必要な計算量は従来の最上位モデルのごく一部で、大きいモデルでも 8 台の GPU で約 3.5 日でした。"],
+    ["The same design also worked on English sentence parsing, a sign that it was not only a translation trick.", "同じ構造が英語の構文解析でもうまく動き、翻訳だけの工夫ではないことを示しました。"]
+  ],
+  "why": [
+    "Almost every large language model today, including GPT, BERT, Claude and Gemini, is built from Transformer blocks. The same design now also reads images, audio and code.",
+    "GPT、BERT、Claude、Gemini など、今日のほぼすべての大規模言語モデルは Transformer のブロックでできています。同じ構造は今や画像、音声、コードにも使われています。"
+  ],
+  "limits": [
+    ["Attention compares every word with every other word, so cost grows with the square of the text length.", "注意は全単語どうしを比べるため、計算量は文の長さの 2 乗で増えます。"],
+    ["The fixed positional encoding made very long texts hard; later models changed how position is encoded.", "固定の位置エンコーディングでは非常に長い文が苦手で、後のモデルは位置の表し方を変えました。"]
+  ],
+  "next": [
+    ["BERT (2018) used only the encoder and pre-trained it on plain text.", "BERT（2018）はエンコーダだけを使い、普通のテキストで事前学習しました。"],
+    ["GPT-2 and GPT-3 used only the decoder and scaled it up.", "GPT-2 と GPT-3 はデコーダだけを使い、規模を大きくしました。"],
+    ["Vision Transformer (2020) applied the same blocks to image patches.", "Vision Transformer（2020）は同じブロックを画像の小片に使いました。"]
+  ],
+  "read": [
+    ["Start with the model diagram (Figure 1) and keep it open while you read section 3.", "まずモデルの図（Figure 1）を見て、3 章を読む間は開いたままにしておきましょう。"],
+    ["Read section 3.2 on attention slowly; write the formula out by hand once.", "注意について述べた 3.2 節はゆっくり読み、数式を一度手で書いてみましょう。"],
+    ["Skim the training details, then read the table comparing cost and quality with earlier models.", "学習の詳細は流し読みし、従来モデルと計算量・品質を比べた表を読みます。"]
+  ],
+  "terms": [
+    {"t": ["Self-attention", "自己注意"], "d": ["Each word in a sequence weighs every other word in the same sequence to build its new meaning.", "系列の中の各単語が、同じ系列の他のすべての単語に重みを付けて、自分の新しい意味を作る仕組み。"]},
+    {"t": ["Query, key, value", "クエリ・キー・バリュー"], "d": ["Three vectors made from each word: the query asks, keys are matched against it, values are what gets mixed.", "各単語から作る 3 つのベクトル。クエリが問い、キーがそれと照合され、バリューが混ぜ合わされる中身になります。"]},
+    {"t": ["Multi-head attention", "マルチヘッド注意"], "d": ["Several attentions run in parallel, each free to learn a different kind of relationship.", "複数の注意を並列に動かし、それぞれが別の種類の関係を学べるようにしたもの。"]},
+    {"t": ["Positional encoding", "位置エンコーディング"], "d": ["Numbers added to each word vector that tell the model where the word is in the sentence.", "単語ベクトルに足す数値で、その単語が文のどこにあるかをモデルに伝えます。"]}
+  ],
+  "quiz": [
+    {"q": ["What did the Transformer remove that earlier translation models relied on?", "Transformer が取り除いた、従来の翻訳モデルが頼っていたものは何ですか？"],
+     "o": [["Recurrence: reading one word at a time", "再帰：1 語ずつ順に読むこと"], ["Word vectors", "単語ベクトル"], ["Training on GPUs", "GPU での学習"], ["Encoder and decoder", "エンコーダとデコーダ"]],
+     "a": 0,
+     "e": ["Without recurrence, all words are processed at once, so training runs in parallel.", "再帰がなくなったことで全単語を同時に処理でき、学習を並列化できます。"]},
+    {"q": ["Why does the Transformer need positional encoding?", "Transformer に位置エンコーディングが必要なのはなぜですか？"],
+     "o": [["To make the model smaller", "モデルを小さくするため"], ["Attention alone does not know word order", "注意だけでは語順がわからないため"], ["To translate into more languages", "より多くの言語に訳すため"], ["To speed up the GPU", "GPU を速くするため"]],
+     "a": 1,
+     "e": ["Attention treats the words as a set; positional encoding adds where each word is.", "注意は単語を集合として扱うので、位置エンコーディングで各単語の位置を加えます。"]},
+    {"q": ["How does the cost of attention grow with text length?", "注意の計算量は文の長さに対してどう増えますか？"],
+     "o": [["It stays the same", "変わらない"], ["Linearly", "長さに比例して"], ["With the square of the length", "長さの 2 乗で"], ["It gets smaller", "小さくなる"]],
+     "a": 2,
+     "e": ["Every word is compared with every other word: n words means about n × n comparisons.", "全単語どうしを比べるので、n 語ならおよそ n × n 回の比較になります。"]}
+  ]
+}

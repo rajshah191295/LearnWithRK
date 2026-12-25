@@ -1,0 +1,59 @@
+/* Presentation Skills track: Intermediate visuals. Every class and id starts with psk2 (shared kit: core.css). */
+
+/* ---------- 4. one idea per slide ---------- */
+.psk2a-off { display: none !important; }
+#psk2a-ti { font-size: 19px; line-height: 1.25; margin-bottom: 8px; }
+.psk2a-busy #psk2a-ti { font-size: 13px; }
+.psk2a-busy .psk-bl { font-size: 11px; line-height: 1.25; color: var(--text); }
+.psk2a-busy .psk2a-ts { color: var(--blue); }
+.psk2a-busy .psk2a-tc { color: var(--red); }
+.psk2a-busy .psk2a-th { color: var(--purple); }
+.psk2a-busy .psk2a-to { color: var(--amber); }
+#psk2a-slide:not(.psk2a-busy) .psk-bl { font-size: 14px; line-height: 1.4; margin-top: 6px; }
+.psk2a-chart { position: relative; display: flex; align-items: flex-end; gap: 26px; height: 196px; padding-left: 20px; }
+.psk2a-col { display: flex; flex-direction: column; align-items: stretch; width: 120px; text-align: center; }
+.psk2a-col > b { font: 700 13px/1.2 var(--mono); margin-bottom: 3px; }
+.psk2a-col > i { display: flex; align-items: center; justify-content: center; font: 600 11px/1.15 var(--sans); font-style: normal; color: var(--text); box-sizing: border-box; transition: background-color var(--t); }
+.psk2a-on { background: color-mix(in srgb, var(--purple) 45%, var(--card)); border-radius: 6px 6px 0 0; }
+.psk2a-stc { background: color-mix(in srgb, var(--amber) 45%, var(--card)); }
+.psk2a-hl .psk2a-on { background: var(--accent); color: var(--accent-ink); }
+.psk2a-hl .psk2a-stc { background: color-mix(in srgb, var(--gray) 30%, var(--card)); }
+.psk2a-col > span { font: 600 12px/1.4 var(--mono); color: var(--muted); border-top: 2px solid var(--line-strong); }
+.psk2a-note { align-self: center; max-width: 150px; font: 500 14px/1.35 var(--sans); color: var(--text); }
+.psk2a-hl .psk2a-note b { color: var(--accent); }
+.psk2a-gd i, .psk2a-gd u { position: absolute; border: 0 dashed color-mix(in srgb, var(--blue) 60%, transparent); pointer-events: none; }
+.psk2a-gd i { top: 6px; bottom: 6px; border-left-width: 1.5px; }
+.psk2a-gd u { left: 6px; right: 6px; border-top-width: 1.5px; }
+
+/* ---------- 5. charts that make the point ---------- */
+.psk2b-pie { width: 150px; height: 150px; border-radius: 50%; margin: 6px 0 0 8px; }
+.psk2b-leg { position: absolute; left: 190px; top: 56px; }
+.psk2b-leg div { display: flex; align-items: center; gap: 7px; font: 500 12.5px/1.2 var(--sans); margin-bottom: 8px; white-space: nowrap; }
+.psk2b-leg i { width: 12px; height: 12px; border-radius: 3px; background: var(--c); }
+.psk2b-grid { background-image: repeating-linear-gradient(90deg, transparent 0 51px, color-mix(in srgb, var(--line-strong) 70%, transparent) 51px 52px); background-position: 96px 0; }
+.psk2b-row { display: flex; align-items: center; gap: 8px; height: 26px; z-index: 2; }
+.psk2b-nm { width: 82px; flex: none; text-align: right; font: 500 12.5px/1.2 var(--sans); color: var(--text); }
+.psk2b-bar { display: block; height: 18px; border-radius: 0 5px 5px 0; background: var(--c); transition: background-color var(--t); }
+.psk2b-v { font: 700 12px/1 var(--mono); color: var(--text); opacity: 0; transition: opacity var(--t); }
+.psk2b-lab .psk2b-v { opacity: 1; }
+.psk2b-line { display: block; width: 100%; height: 100px; overflow: visible; }
+.psk2b-line path { fill: none; stroke: var(--green); stroke-width: 3; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset calc(1.2s / var(--spd)) ease; }
+.psk2b-line circle { fill: var(--green); opacity: 0; transition: opacity var(--t); }
+.psk2b-line text { font: 700 11px var(--mono); fill: var(--text); text-anchor: middle; opacity: 0; transition: opacity var(--t); }
+.psk2b-drawn .psk2b-line path { stroke-dashoffset: 0; }
+.psk2b-drawn .psk2b-line circle, .psk2b-drawn .psk2b-line text { opacity: 1; }
+.psk2b-ax { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.psk2b-ax > span { font: 600 12px/1.2 var(--mono); color: var(--muted); }
+.psk2b-ab { display: flex; align-items: center; gap: 8px; }
+.psk2b-ab i { display: block; height: 16px; border-radius: 0 4px 4px 0; background: var(--c); transition: width var(--t), background-color var(--t); }
+.psk2b-ab em { font: 500 12px/1 var(--mono); font-style: normal; color: var(--text); white-space: nowrap; }
+.psk2b-ax > b { font: 800 16px/1.2 var(--sans); color: var(--c); }
+.psk2b-src { text-align: right; }
+
+/* ---------- 6. rehearsal and Q&A ---------- */
+.psk2c-off { display: none !important; }
+.psk2c-run { display: grid; grid-template-columns: 58px 1fr 46px; align-items: center; gap: 8px; margin-top: 12px; font: 500 12.5px/1.2 var(--sans); }
+.psk2c-run .psk-meter { margin-top: 0; height: 16px; }
+.psk2c-run b { font: 700 13px/1 var(--mono); text-align: right; }
+.psk2c-b { font: 500 13px/1.4 var(--sans); color: var(--text); }
+#psk2b-bt { white-space: normal; }

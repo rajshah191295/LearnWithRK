@@ -1,0 +1,9 @@
+/* pro lessons: every class and id starts with tjavascript- */
+.tjavascript-input {
+  box-sizing: border-box; padding: 10px 14px; border-radius: 10px;
+  font: 600 18px/1.3 var(--mono); color: var(--text); white-space: nowrap;
+  background: var(--card); border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 70%, transparent);
+}
+.tjavascript-input small { display: block; font: 500 12px/1.3 var(--sans); color: var(--c, var(--muted)); margin-top: 4px; white-space: normal; }
+.tjavascript-input.red { --c: var(--red); }
+.tjavascript-input.green { --c: var(--green); }

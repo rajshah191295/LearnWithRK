@@ -1,0 +1,80 @@
+{
+  "id": "switch-transformer",
+  "kind": "paper",
+  "year": 2021,
+  "authors": "Fedus et al.",
+  "org": "Google",
+  "venue": "JMLR 2022",
+  "url": "https://arxiv.org/abs/2101.03961",
+  "family": "efficiency",
+  "builds": ["attention"],
+  "tracks": ["llm", "neural", "system-design"],
+  "title": ["Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity", "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity（スパースな専門家混合）"],
+  "short": ["Switch Transformer", "Switch Transformer"],
+  "one": [
+    "A Transformer that sends each token to just one of many expert sub-networks can have far more parameters at the same compute per token, and it trains several times faster than a dense model.",
+    "各トークンを多数の専門家サブネットワークのうち 1 つだけに送る Transformer は、トークンあたりの計算量を変えずにずっと多くのパラメータを持てて、密なモデルより何倍も速く学習できることを示しました。"
+  ],
+  "problem": [
+    "Bigger language models work better, but in a normal (dense) model every parameter is used for every token, so compute grows with size. **Mixture of experts (MoE)** had been proposed to fix this: keep many expert networks but run only a few per input. Yet earlier MoE models were complex, unstable to train and costly to communicate across machines, so they were rarely used.",
+    "言語モデルは大きいほど性能が上がりますが、通常の（密な）モデルではすべてのパラメータをすべてのトークンに使うので、計算量は規模とともに増えます。これを解決するために**専門家混合（MoE）**が提案されていました。多数の専門家ネットワークを持ちつつ、入力ごとに少数だけを動かす方法です。しかし従来の MoE は複雑で、学習が不安定で、マシン間の通信の費用も大きかったため、あまり使われませんでした。"
+  ],
+  "idea": [
+    "Simplify MoE as much as possible. Replace the feed-forward layer in some Transformer blocks with many copies, the **experts**, and add a small **router** that picks exactly one expert for each token. Parameters grow with the number of experts, but each token still does the work of one feed-forward layer.",
+    "MoE をできるかぎり単純にします。一部の Transformer ブロックの全結合層を多数のコピー、つまり**専門家（エキスパート）**に置き換え、各トークンにちょうど 1 つの専門家を選ぶ小さな**ルーター**を加えます。パラメータは専門家の数とともに増えますが、各トークンの計算は全結合層 1 つ分のままです。"
+  ],
+  "how": [
+    ["The router is a small linear layer followed by softmax; it gives each token a score for every expert, and the token goes to the top-scoring one (top-1 routing).", "ルーターは小さな線形層とソフトマックスで、各トークンにすべての専門家へのスコアを付け、トークンは最もスコアの高い専門家に送られます（top-1 ルーティング）。"],
+    ["The expert's output is multiplied by the router's probability, so the router still gets a learning signal.", "専門家の出力にルーターの確率を掛けるので、ルーターにも学習の信号が届きます。"],
+    ["Each expert has a fixed **capacity**, the number of tokens it can take per batch; tokens over the limit skip the layer through the residual connection.", "各専門家には、バッチごとに受け取れるトークン数である**容量**が決まっています。上限を超えたトークンは残差接続を通ってその層を飛ばします。"],
+    ["An extra **load-balancing loss** pushes the router to spread tokens evenly, so no expert is idle or overloaded.", "追加の**負荷分散の損失**でルーターがトークンを均等に配るよう促し、遊んでいる専門家や過負荷の専門家が出ないようにします。"],
+    ["For stability, the router is computed in full 32-bit precision while the rest uses bfloat16, and weights are started at a smaller scale.", "安定させるため、他の部分は bfloat16 で計算しつつルーターだけは 32 ビットの完全な精度で計算し、重みの初期値も小さめにします。"],
+    ["Experts are placed on different devices, so the model grows by adding hardware rather than by making each device do more.", "専門家は別々のデバイスに置かれるので、各デバイスの負担を増やすのではなく、ハードウェアを足すことでモデルを大きくできます。"]
+  ],
+  "results": [
+    ["With the same compute per token, Switch models reached a dense T5 model's quality up to about 7 times faster in pre-training.", "トークンあたりの計算量が同じ条件で、Switch モデルは事前学習において密な T5 モデルの品質に最大で約 7 倍速く到達しました。"],
+    ["The authors trained models with up to about 1.6 trillion parameters.", "著者たちは最大で約 1.6 兆パラメータのモデルを学習しました。"],
+    ["Gains held after fine-tuning and across a multilingual setting, and large sparse models could be distilled into small dense ones that kept part of the improvement.", "効果はファインチューニング後や多言語の設定でも保たれ、大きなスパースモデルを小さな密なモデルに蒸留しても、改善の一部が残りました。"]
+  ],
+  "why": [
+    "Mixture of experts is now a common design for large language models, including well-known open models such as Mixtral and DeepSeek's models. It lets a model hold a lot of knowledge while keeping the cost of each generated token moderate.",
+    "専門家混合は今では大規模言語モデルの一般的な設計で、Mixtral や DeepSeek のモデルなど、よく知られたオープンモデルにも使われています。モデルに多くの知識を持たせつつ、生成するトークン 1 つあたりの費用を抑えられます。"
+  ],
+  "limits": [
+    ["All experts must sit in memory even though each token uses one, so total memory is large.", "各トークンが使うのは 1 つでも、すべての専門家をメモリに置く必要があるので、全体のメモリは大きくなります。"],
+    ["Training the largest models was still sometimes unstable, and fine-tuning sparse models was harder than dense ones.", "最大級のモデルの学習はなお不安定になることがあり、スパースモデルのファインチューニングは密なモデルより難しいものでした。"],
+    ["Sending tokens to experts on other devices adds communication, which needs fast links between chips.", "他のデバイス上の専門家にトークンを送るため通信が増え、チップ間の高速な接続が必要です。"]
+  ],
+  "next": [
+    ["GLaM and ST-MoE improved quality and training stability of sparse models.", "GLaM や ST-MoE は、スパースモデルの品質と学習の安定性を高めました。"],
+    ["Mixtral 8x7B (2023) showed an open MoE model sending each token to two of eight experts.", "Mixtral 8x7B（2023）は、各トークンを 8 つの専門家のうち 2 つに送るオープンな MoE モデルを示しました。"],
+    ["DeepSeek-MoE and later models used many small experts plus shared ones that every token uses.", "DeepSeek-MoE や後のモデルは、多数の小さな専門家に加えて、すべてのトークンが使う共有の専門家を用いました。"]
+  ],
+  "read": [
+    ["Start with the figure of a Switch layer: tokens, router, experts and how outputs are combined.", "Switch 層の図から始めましょう。トークン、ルーター、専門家、そして出力の組み合わせ方が描かれています。"],
+    ["Read the parts on capacity factor and the load-balancing loss; they explain most of the engineering.", "容量係数と負荷分散の損失の部分を読みましょう。工学的な工夫の大部分がここで説明されています。"],
+    ["Read the training-stability tricks: selective precision and smaller initialisation.", "学習を安定させる工夫、つまり部分的な高精度計算と小さめの初期化について読みます。"],
+    ["Then read the scaling results comparing Switch and T5 at equal compute.", "次に、同じ計算量で Switch と T5 を比べたスケーリングの結果を読みます。"]
+  ],
+  "terms": [
+    {"t": ["Mixture of experts (MoE)", "専門家混合（MoE）"], "d": ["A layer with many expert sub-networks where a router sends each input to only a few of them.", "多数の専門家サブネットワークを持ち、ルーターが各入力をそのうち少数だけに送る層。"]},
+    {"t": ["Router", "ルーター"], "d": ["A small learned layer that decides which expert each token goes to.", "各トークンをどの専門家に送るかを決める、学習される小さな層。"]},
+    {"t": ["Sparse model", "スパースモデル"], "d": ["A model where only part of the parameters are used for any one input.", "1 つの入力に対してパラメータの一部しか使わないモデル。"]},
+    {"t": ["Capacity factor", "容量係数"], "d": ["A setting for how many tokens each expert may take, relative to an even split; extra tokens are dropped from that layer.", "均等に分けた場合と比べて、各専門家が何トークンまで受け取れるかを決める設定。超えたトークンはその層では処理されません。"]},
+    {"t": ["Load balancing", "負荷分散"], "d": ["Keeping the work spread evenly across experts so none is idle or overloaded.", "専門家の間で仕事を均等に分け、遊んでいるものも過負荷のものも出ないようにすること。"]}
+  ],
+  "quiz": [
+    {"q": ["How many experts does the Switch router choose for each token?", "Switch のルーターは各トークンに専門家をいくつ選びますか？"],
+     "o": [["All of them", "すべて"], ["Exactly one", "ちょうど 1 つ"], ["Two", "2 つ"], ["Half of them", "半分"]],
+     "a": 1,
+     "e": ["Top-1 routing was the main simplification compared with earlier MoE work, which used two or more.", "top-1 ルーティングが、2 つ以上を使っていた従来の MoE と比べた主な単純化でした。"]},
+    {"q": ["What is the load-balancing loss for?", "負荷分散の損失は何のためにありますか？"],
+     "o": [["To make the model smaller", "モデルを小さくするため"], ["To translate better", "翻訳を良くするため"], ["To spread tokens evenly across experts", "トークンを専門家に均等に配るため"], ["To remove the router", "ルーターを取り除くため"]],
+     "a": 2,
+     "e": ["Without it, the router can send most tokens to a few experts and waste the rest.", "これがないと、ルーターがほとんどのトークンを少数の専門家に送り、残りが無駄になることがあります。"]},
+    {"q": ["What stays about the same when you add more experts?", "専門家を増やしても、ほぼ変わらないものは何ですか？"],
+     "o": [["Compute per token", "トークンあたりの計算量"], ["Total parameter count", "パラメータの総数"], ["Total memory", "全体のメモリ"], ["Number of devices needed", "必要なデバイスの数"]],
+     "a": 0,
+     "e": ["Each token still passes through one expert, so its compute does not grow with the expert count.", "各トークンが通る専門家は 1 つのままなので、計算量は専門家の数とともには増えません。"]}
+  ]
+}

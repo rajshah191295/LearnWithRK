@@ -1,0 +1,97 @@
+/* Startup Basics track: shared stage styles (used by all four levels) + Foundations lessons.
+ * Every class and id starts with stb-. Tone classes (gray/blue/...) set --c; rules here read var(--c). */
+
+/* ---------- shared ---------- */
+.stb-h { font: 700 13px/1.3 var(--mono); color: var(--c, var(--gray)); margin-bottom: 5px; }
+.stb-txt { font: 500 13px/1.42 var(--sans); color: var(--text); }
+.stb-txt b, .stb-eq b, .stb-big b { color: var(--text); }
+.stb-big { font: 700 16px/1.3 var(--sans); color: var(--text); margin: 4px 0 8px; }
+.stb-q { font: 600 13px/1.3 var(--sans); color: var(--red); }
+.stb-sm { font: 500 12px/1.3 var(--sans); color: var(--muted); }
+.stb-eq { font: 500 13.5px/1.4 var(--mono); color: var(--text); }
+.stb-note {
+  box-sizing: border-box; padding: 7px 12px; border-radius: 10px; font: 600 13px/1.35 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--accent) 10%, var(--card)); border: 1.5px dashed color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.stb-tag {
+  box-sizing: border-box; padding: 5px 9px; border-radius: 10px; font: 600 12px/1.3 var(--sans); text-align: center;
+  color: var(--badge-ink); background: var(--c, var(--gray)); box-shadow: 0 6px 14px -8px var(--c, var(--gray)); z-index: 4;
+}
+.stb-tag b { color: inherit; }
+.stb-chip {
+  display: inline-block; font: 600 12.5px/1.25 var(--sans); padding: 5px 10px; border-radius: 999px; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+}
+.stb-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.stb-arr { font: 700 14px/1 var(--mono); color: var(--muted); }
+.stb-strike { text-decoration: line-through; text-decoration-color: var(--red); color: var(--muted); }
+.stb-dot {
+  display: grid; place-items: center; border-radius: 50%; font: 700 14px/1 var(--mono); z-index: 3;
+  color: var(--badge-ink); background: var(--c, var(--gray)); box-shadow: 0 6px 14px -6px var(--c, var(--gray));
+}
+.stb-hot { box-shadow: 0 0 0 5px color-mix(in srgb, var(--c, var(--accent)) 28%, transparent) !important; }
+/* bar rows: label | track | value */
+.stb-brow { display: grid; grid-template-columns: 96px 1fr 70px; align-items: center; gap: 8px; margin-top: 7px; }
+.stb-brow > span { font: 500 12px/1.2 var(--sans); color: var(--text); }
+.stb-brow > b { font: 700 12.5px/1.2 var(--mono); color: var(--text); text-align: right; }
+.stb-track { position: relative; height: 14px; border-radius: 7px; background: var(--surface-2); }
+.stb-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 7px; background: var(--c, var(--gray)); transition: width var(--t); }
+.stb-node {
+  box-sizing: border-box; padding: 9px 6px; border-radius: 12px; text-align: center; font: 700 14px/1.2 var(--sans); color: var(--text);
+  border: 2px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+}
+.stb-ck { display: flex; gap: 8px; align-items: baseline; font: 500 13px/1.35 var(--sans); color: var(--text); margin-top: 5px; }
+.stb-ck b { color: var(--green); }
+
+/* ---------- 1. problem first ---------- */
+.stb-chart { box-sizing: border-box; }
+.stb-plot { position: absolute; left: 40px; top: 20px; width: 350px; height: 300px; border-left: 2px solid var(--line-strong); border-bottom: 2px solid var(--line-strong); }
+.stb-ax { position: absolute; font: 600 12px/1.2 var(--sans); color: var(--muted); white-space: nowrap; }
+.stb-axx { left: 40px; top: 334px; }
+.stb-axy { left: -38px; top: 150px; transform: rotate(-90deg); transform-origin: center; width: 110px; text-align: center; }
+.stb-tk { position: absolute; font: 500 11px/1 var(--mono); color: var(--muted); }
+.stb-quad {
+  box-sizing: border-box; padding: 6px 8px; border-radius: 10px; font: 500 12px/1.3 var(--sans); color: var(--text);
+  border: 1.5px dashed var(--green); background: color-mix(in srgb, var(--green) 9%, transparent);
+}
+.stb-tbl { box-sizing: border-box; }
+.stb-tr { display: grid; grid-template-columns: 22px 1fr 44px 34px 38px; gap: 5px; align-items: center; padding: 5px 4px; border-radius: 8px; margin-top: 3px; transition: background-color var(--t); }
+.stb-tr span { font: 500 12.5px/1.3 var(--sans); color: var(--text); }
+.stb-tr b { font: 700 13px/1 var(--mono); text-align: center; color: var(--text); }
+.stb-th span, .stb-th b { font: 600 11px/1.2 var(--sans); color: var(--muted); }
+.stb-tr.stb-win { background: color-mix(in srgb, var(--green) 18%, transparent); }
+.stb-lt { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font: 700 12px/1 var(--mono); font-style: normal; color: var(--badge-ink); background: var(--c, var(--gray)); }
+
+/* ---------- 2. customer segments ---------- */
+.stb-cnt { font: 600 15px/1.3 var(--sans); color: var(--text); }
+.stb-cnt b { font-family: var(--mono); color: var(--accent); }
+.stb-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 14px 10px; align-content: start; }
+.stb-pp { display: block; width: 30px; height: 30px; border-radius: 50%; margin: 0 auto; background: var(--gray); opacity: .85; transition: opacity var(--t), background-color var(--t), box-shadow var(--t), transform var(--t); }
+.stb-grid.stb-f1 .stb-pp:not(.stb-isc),
+.stb-grid.stb-f2 .stb-pp:not(.stb-isp),
+.stb-grid.stb-f3 .stb-pp:not(.stb-ist) { opacity: .14; }
+.stb-grid.stb-f1 .stb-isc { background: var(--blue); }
+.stb-grid.stb-f2 .stb-isp { background: var(--amber); }
+.stb-grid.stb-f3 .stb-isp { background: var(--amber); opacity: .45; }
+.stb-grid.stb-f3 .stb-ist { background: var(--green); opacity: 1; transform: scale(1.15); box-shadow: 0 0 0 5px color-mix(in srgb, var(--green) 25%, transparent); }
+.stb-path { font: 700 15px/1.3 var(--mono); color: var(--text); }
+.stb-roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.stb-roles div { padding: 6px; border-radius: 8px; background: color-mix(in srgb, var(--purple) 10%, transparent); }
+.stb-roles b { display: block; font: 700 13px/1.3 var(--sans); color: var(--text); }
+.stb-roles span { font: 500 12px/1.3 var(--sans); color: var(--muted); }
+
+/* ---------- 3. market size ---------- */
+.stb-ring {
+  box-sizing: border-box; border-radius: 50%; text-align: center;
+  border: 2.5px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 8%, transparent);
+}
+.stb-rl { margin-top: 14px; font: 600 13px/1.2 var(--mono); color: var(--text); }
+.stb-rl b { color: var(--c, var(--gray)); }
+#stb-ms-som .stb-rl { margin-top: 30px; }
+
+/* ---------- 4. MVP ---------- */
+.stb-blocks { margin-top: 9px; }
+.stb-blocks span { font: 500 12px/1.2 var(--sans); color: var(--text); }
+.stb-blocks div { display: flex; gap: 4px; margin-top: 5px; }
+.stb-blocks i { width: 20px; height: 12px; border-radius: 3px; background: var(--green); }

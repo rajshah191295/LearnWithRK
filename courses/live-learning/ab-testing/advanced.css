@@ -1,0 +1,26 @@
+/* Experimentation & A/B Testing track: Advanced (advanced.js). Every class and id starts with abx-. */
+
+/* ---------- cuped: scatter and strips ---------- */
+.abx-cdot { border-radius: 50%; background: var(--c, var(--blue)); border: 2px solid var(--card); box-sizing: border-box; }
+.wire.abx-fit { stroke: var(--purple); stroke-width: 2.4; stroke-dasharray: .03 .02; stroke-dashoffset: 0; }
+.abx-strip {
+  box-sizing: border-box; border-radius: 10px; border: 1.5px dashed var(--line-strong);
+  background: color-mix(in srgb, var(--surface-2) 50%, transparent);
+}
+
+/* ---------- multiple-testing: tiles and verdicts ---------- */
+.abx-tiles { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
+.abx-tile {
+  display: flex; align-items: center; justify-content: center; height: 26px; border-radius: 6px; font: 700 11px/1 var(--mono); font-style: normal;
+  background: color-mix(in srgb, var(--c, var(--blue)) 22%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c, var(--blue)) 60%, transparent);
+  transition: background-color var(--t), border-color var(--t);
+}
+.abx-tile.red { background: var(--red); color: var(--badge-ink); }
+.abx-mth { flex: none; width: 76px; text-align: right; font: 600 11.5px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.abx-mk { flex: none; width: 22px; text-align: center; font: 700 15px/1 var(--mono); color: var(--c, var(--muted)); }
+
+/* ---------- novelty-effects: weekly columns ---------- */
+.abx-col { border-radius: 4px; background: var(--c, var(--blue)); }
+.stage .item.abx-col { transition: top var(--t), height var(--t), opacity var(--t), transform var(--t); }
+.abx-colv { font: 700 10.5px/1 var(--mono); text-align: center; color: var(--text); white-space: nowrap; }
+.stage .item.abx-colv { transition: top var(--t), opacity var(--t), transform var(--t); }

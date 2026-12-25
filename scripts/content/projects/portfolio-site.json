@@ -1,0 +1,82 @@
+{
+  "id": "portfolio-site",
+  "group": "beginner",
+  "level": "beginner",
+  "school": "software",
+  "hours": 8,
+  "stack": ["HTML", "CSS", "GitHub Pages", "Lighthouse"],
+  "skills": [
+    ["Semantic HTML", "セマンティック HTML"],
+    ["Responsive layout", "レスポンシブレイアウト"],
+    ["CSS Flexbox and Grid", "CSS の Flexbox と Grid"],
+    ["Web accessibility", "Web アクセシビリティ"],
+    ["Static hosting", "静的ホスティング"]
+  ],
+  "title": ["Personal portfolio website", "個人ポートフォリオサイト"],
+  "summary": [
+    "A fast, accessible one-page site that shows who you are and what you have built, made with plain HTML and CSS.",
+    "自分が誰で何を作ってきたかを見せる、軽くて使いやすい 1 ページのサイトを、素の HTML と CSS で作ります。"
+  ],
+  "learn": [
+    ["Structure a page with meaningful tags such as `header`, `main`, `section` and `footer`", "`header`、`main`、`section`、`footer` など意味のあるタグでページを組み立てる"],
+    ["Lay out content with Flexbox and Grid, and adapt it to phone width with media queries", "Flexbox と Grid で内容を並べ、メディアクエリでスマホの幅に合わせる"],
+    ["Keep colours, spacing and fonts in CSS custom properties so the design stays consistent", "色・余白・フォントを CSS カスタムプロパティにまとめ、デザインを統一する"],
+    ["Check a page with Lighthouse and fix what it reports", "Lighthouse でページを検査し、指摘された点を直す"],
+    ["Publish a static site for free and update it with Git", "静的サイトを無料で公開し、Git で更新する"]
+  ],
+  "build": [
+    ["A top section with your name, one line about you and a contact link", "名前、ひと言の自己紹介、連絡先リンクのある先頭セクション"],
+    ["A projects section with 3 cards: picture, short text, and links to the code and demo", "3 枚のカード（画像、短い説明、コードとデモへのリンク）が並ぶプロジェクト欄"],
+    ["An about section with your skills and what you are learning now", "スキルと今学んでいることを書いた自己紹介欄"],
+    ["A navigation bar that jumps to each section and stays usable on a phone", "各セクションへ移動でき、スマホでも使えるナビゲーションバー"],
+    ["A dark and light colour scheme that follows the visitor’s system setting", "訪問者のシステム設定に合わせて切り替わるダーク・ライトの配色"],
+    ["A live site with its own address on GitHub Pages", "GitHub Pages 上の専用アドレスで公開されたサイト"]
+  ],
+  "before": ["git"],
+  "steps": [
+    {"t": ["Write the content first", "先に中身を書く"],
+     "d": ["In a plain text file, write your one-line intro, a short about paragraph, and for 3 projects a title, two sentences and the links. Content decides the layout, not the other way round.",
+           "テキストファイルに、ひと言の自己紹介、短い自己紹介文、3 つのプロジェクトのタイトル・2 文の説明・リンクを書きます。レイアウトは中身に合わせて決めるもので、その逆ではありません。"]},
+    {"t": ["Mark up the page", "HTML を組み立てる"],
+     "d": ["Write `index.html` with `header`, `nav`, `main`, one `section` per part, and `footer`. Use one `h1` and `h2` for each section. Open it with no CSS: it should still read well from top to bottom.",
+           "`index.html` を `header`、`nav`、`main`、パートごとの `section`、`footer` で書きます。`h1` は 1 つだけにし、各セクションに `h2` を付けます。CSS なしで開いても上から順に読めれば合格です。"]},
+    {"t": ["Set up the design system", "デザインの基本を決める"],
+     "d": ["In `style.css`, define colours, font sizes and spacing as custom properties on `:root`. Pick 2 colours and 1 font family. Check text contrast with the contrast checker in the browser DevTools.",
+           "`style.css` の `:root` に、色・文字サイズ・余白をカスタムプロパティとして定義します。色は 2 色、フォントは 1 種類に絞ります。ブラウザの DevTools のコントラストチェッカーで文字の見やすさを確認します。"]},
+    {"t": ["Lay out for a phone, then widen", "スマホ幅から作って広げる"],
+     "d": ["Style the page for a narrow screen first. Then add a media query that puts the project cards in a Grid of 2 or 3 columns on wider screens. Test with the device toolbar in DevTools at 360 px and 1280 px.",
+           "まず狭い画面用にスタイルを書きます。次にメディアクエリを加え、広い画面ではプロジェクトカードを Grid で 2〜3 列に並べます。DevTools のデバイスツールバーで 360 px と 1280 px の幅を確認します。"]},
+    {"t": ["Images and dark mode", "画像とダークモード"],
+     "d": ["Resize screenshots to the size they are shown at, save them as WebP, and give each one useful `alt` text. Add a `prefers-color-scheme: dark` block that only swaps the colour variables.",
+           "スクリーンショットを表示サイズに縮めて WebP で保存し、それぞれに意味のある `alt` テキストを付けます。`prefers-color-scheme: dark` のブロックを加え、色の変数だけを入れ替えます。"]},
+    {"t": ["Audit and fix", "検査して直す"],
+     "d": ["Run Lighthouse in Chrome DevTools and the W3C HTML validator. Fix every error, then tab through the whole page with the keyboard and make sure the focus outline is always visible.",
+           "Chrome DevTools の Lighthouse と W3C の HTML バリデーターを実行します。エラーをすべて直したら、キーボードの Tab キーでページ全体を移動し、フォーカスの枠が常に見えることを確認します。"]},
+    {"t": ["Publish", "公開する"],
+     "d": ["Push the files to a GitHub repository and turn on GitHub Pages in the repository settings. Open the live address on your phone and check every link.",
+           "ファイルを GitHub のリポジトリに push し、リポジトリの設定で GitHub Pages を有効にします。公開アドレスをスマホで開き、すべてのリンクを確認します。"]}
+  ],
+  "done": [
+    ["The W3C validator reports no errors", "W3C のバリデーターでエラーが 0 件"],
+    ["Lighthouse scores at least 90 for Accessibility and Performance", "Lighthouse のアクセシビリティとパフォーマンスがどちらも 90 以上"],
+    ["At 360 px wide there is no sideways scrolling", "幅 360 px で横スクロールが出ない"],
+    ["Every link works, and every image has `alt` text", "すべてのリンクが動き、すべての画像に `alt` テキストがある"],
+    ["The site opens from its public GitHub Pages address", "GitHub Pages の公開アドレスでサイトが開ける"]
+  ],
+  "pitfalls": [
+    ["Using huge, unresized photos, so the page loads slowly. Resize and compress every image before adding it.", "縮小していない大きな写真を使い、表示が遅くなること。画像は追加する前に必ず縮小・圧縮します。"],
+    ["Building only for your own wide screen. Check phone width from the start, not at the end.", "自分の広い画面でしか確認しないこと。最後ではなく最初からスマホ幅で確認します。"],
+    ["Using `div` for everything and headings only for size. Pick tags for meaning, then style them.", "何でも `div` にし、見出しを文字の大きさのためだけに使うこと。意味でタグを選び、見た目は CSS で整えます。"],
+    ["Linking to private repositories or broken demos. Visitors click them; test each link in a private window.", "非公開のリポジトリや動かないデモにリンクすること。訪問者は実際にクリックします。シークレットウィンドウで 1 つずつ確認しましょう。"]
+  ],
+  "stretch": [
+    ["A contact form that uses a free form service, with a fallback email link", "無料のフォームサービスを使った問い合わせフォーム（予備としてメールリンクも置く）"],
+    ["A Japanese version of the page with a language switch", "言語切り替え付きの日本語版ページ"],
+    ["A custom domain pointed at GitHub Pages", "GitHub Pages に独自ドメインを設定"],
+    ["Small, motion-safe animations that respect `prefers-reduced-motion`", "`prefers-reduced-motion` を尊重した控えめなアニメーション"]
+  ],
+  "show": [
+    "Put the live link at the top of the repository README, add screenshots at phone and desktop width, and list your Lighthouse scores. Use this site as the link on your CV and profiles.",
+    "リポジトリの README の先頭に公開リンクを置き、スマホ幅とデスクトップ幅のスクリーンショット、Lighthouse のスコアを載せます。このサイトを履歴書やプロフィールのリンク先にしましょう。"
+  ]
+}

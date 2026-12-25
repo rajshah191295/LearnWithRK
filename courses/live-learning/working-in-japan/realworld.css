@@ -1,0 +1,19 @@
+/* Working in Japan as an Engineer: Real-world lessons (realworld.js). Classes and ids prefixed wj4-; shared wj- classes are in core.css. */
+.wj4-axis { height: 0; border-top: 3px solid var(--line-strong); margin: 4px 0 3px; }
+.wj4-dot { border-radius: 50%; background: var(--c, var(--accent)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c, var(--accent)) 25%, transparent); z-index: 3; }
+.wj4-meter { height: 14px; border-radius: 999px; background: color-mix(in srgb, var(--gray) 20%, var(--card)); border: 1.5px solid var(--line-strong); overflow: hidden; margin-top: 4px; }
+.wj4-meter i { display: block; height: 100%; width: 0; background: var(--green); transition: width calc(.8s / var(--spd, 1)) ease; }
+.wj4-ev { text-align: center; z-index: 3; }
+.wj4-ev b { display: block; font: 700 12px/1.2 var(--mono); color: var(--c, var(--text)); }
+.wj4-ev small { display: block; font: 500 11px/1.2 var(--sans); color: var(--muted); }
+.wj4-ev::after { content: ''; display: block; width: 10px; height: 10px; margin: 3px auto 0; border-radius: 50%; background: var(--c, var(--accent)); }
+.wj4-jp { font: 600 13.5px/1.5 var(--sans); color: var(--text); padding: 6px 9px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); }
+.wj4-doc .field { align-items: flex-start; }
+.wj4-doc .field i { flex: none; width: 150px; }
+.wj4-why { box-sizing: border-box; padding: 5px 10px; border-radius: 9px; border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card)); }
+.wj4-why small { display: block; font: 600 11px/1.2 var(--mono); color: var(--muted); }
+.wj4-why b { display: block; font: 600 13px/1.3 var(--sans); color: var(--text); }
+.wj4-route { display: flex; align-items: center; gap: 10px; }
+.wj4-rl { flex: none; width: 170px; font: 600 13px/1.2 var(--sans); color: var(--text); text-align: right; }
+.wj4-route .wj-seg { height: 28px; }
+.wj4-total { font-weight: 700; }

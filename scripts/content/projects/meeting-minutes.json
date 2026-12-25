@@ -1,0 +1,77 @@
+{
+  "id": "meeting-minutes",
+  "group": "ai",
+  "level": "beginner",
+  "school": "ai-data",
+  "hours": 18,
+  "stack": ["Python", "Ollama", "pydantic", "python-docx", "python-dotenv"],
+  "skills": [
+    ["Prompt design", "プロンプト設計"],
+    ["Structured output", "構造化出力"],
+    ["Long-text handling", "長文の扱い"],
+    ["Bilingual JP/EN writing", "日英バイリンガルの文書作成"]
+  ],
+  "title": ["Bilingual meeting-minutes generator", "日英議事録ジェネレーター"],
+  "summary": [
+    "A tool that turns a meeting transcript into minutes in Japanese and English, with a summary, decisions and owned action items.",
+    "会議の文字起こしから、要約・決定事項・担当者付きのアクションアイテムを含む日英の議事録を作るツールです。"
+  ],
+  "learn": [
+    ["Ask a model for **structured output** (JSON that follows a fixed shape) and check it with `pydantic`", "**構造化出力**（決まった形に従う JSON）をモデルに求め、`pydantic` で確認する"],
+    ["Handle transcripts longer than the model's context by splitting and merging", "モデルの文脈長より長い文字起こしを、分割と統合で扱う"],
+    ["Keep facts the same across the Japanese and English versions", "日本語版と英語版で内容を一致させる"],
+    ["Check the output against the transcript instead of trusting it", "出力を鵜呑みにせず、文字起こしと照らし合わせて確認する"]
+  ],
+  "build": [
+    ["Read a transcript from a `.txt` or `.vtt` file", "`.txt` または `.vtt` ファイルから文字起こしを読み込む"],
+    ["Minutes with: attendees, summary, decisions, action items (owner, task, due date), open questions", "出席者、要約、決定事項、アクションアイテム（担当・内容・期限）、未解決事項を含む議事録"],
+    ["The same minutes in Japanese and English, side by side or as two files", "同じ議事録を日本語と英語で、並べて、または 2 つのファイルで出力"],
+    ["Output as Markdown and as a Word file", "Markdown と Word ファイルで出力"],
+    ["Items with no clear owner or date are marked \"to confirm\" instead of guessed", "担当者や期限がはっきりしない項目は、推測せず「要確認」と表示する"]
+  ],
+  "before": ["llm", "business-japanese", "communication"],
+  "steps": [
+    {"t": ["Make test transcripts", "テスト用の文字起こしを作る"],
+     "d": ["Write or record 3 short fictional meetings (10–20 minutes of talk), at least one in Japanese and one mixed. Write the correct minutes for one of them by hand. This is your answer key.",
+           "架空の短い会議（10〜20 分の会話）を 3 つ書くか録音します。少なくとも 1 つは日本語、1 つは日英混在にします。そのうち 1 つについて、正しい議事録を手で書きます。これが正解データになります。"]},
+    {"t": ["Set up the model safely", "モデルを安全に準備する"],
+     "d": ["Use an LLM API (any provider) or a local model via `Ollama`. Put the API key in `.env` and add it to `.gitignore`, and set a spending limit with your provider. A local model keeps real meeting content on your own machine, which matters for work meetings.",
+           "LLM の API（どのプロバイダーでも可）か、`Ollama` のローカルモデルを使います。API キーは `.env` に置いて `.gitignore` に加え、プロバイダーで利用上限も設定します。ローカルモデルなら実際の会議内容が自分のマシンから出ないので、仕事の会議では重要です。"]},
+    {"t": ["Define the minutes shape", "議事録の形を決める"],
+     "d": ["Write a `pydantic` model for the minutes: lists of attendees, decisions and action items, each action item with owner, task and due date (which may be empty). Ask the model for JSON in this shape and validate it; if it fails, retry once with the error message.",
+           "議事録の `pydantic` モデルを書きます。出席者、決定事項、アクションアイテムのリストで、各アクションアイテムには担当・内容・期限（空でも可）を持たせます。この形の JSON をモデルに求めて検証し、失敗したらエラーメッセージを添えて 1 回だけ再試行します。"]},
+    {"t": ["Handle long transcripts", "長い文字起こしに対応する"],
+     "d": ["If the transcript is too long, split it into parts by time or speaker turn, extract notes from each part, then merge them in a final call. Check that a decision made in the first part still appears in the final minutes.",
+           "文字起こしが長すぎる場合は、時間や発言の区切りで分け、各部分からメモを抜き出し、最後の呼び出しでまとめます。最初の部分で決まったことが、最終の議事録にも残っているか確認します。"]},
+    {"t": ["Write both languages", "両方の言語で書く"],
+     "d": ["Produce the minutes in one language first, then translate the JSON fields, not free text, so both versions have the same items. Use polite business Japanese (です/ます) and keep names, dates and numbers unchanged.",
+           "まず 1 つの言語で議事録を作り、自由文ではなく JSON の各項目を翻訳します。こうすると両方の版で項目が一致します。日本語は丁寧なビジネス文（です/ます）にし、名前・日付・数字はそのまま保ちます。"]},
+    {"t": ["Export", "出力する"],
+     "d": ["Render the JSON to Markdown with a fixed template, and to a Word file with `python-docx`. The template, not the model, decides the headings and layout.",
+           "JSON を決まったテンプレートで Markdown にし、`python-docx` で Word ファイルにします。見出しとレイアウトを決めるのはモデルではなくテンプレートです。"]},
+    {"t": ["Check against the answer key", "正解データと比べる"],
+     "d": ["Compare the generated minutes with your hand-written ones: count missed decisions, missed action items and anything invented. Fix the prompt and re-check until nothing is invented.",
+           "生成した議事録を手書きの正解と比べ、抜けた決定事項、抜けたアクションアイテム、作り話の数を数えます。作り話がなくなるまで、プロンプトを直して確認し直します。"]}
+  ],
+  "done": [
+    ["Every decision in the answer key appears in the generated minutes", "正解データのすべての決定事項が、生成した議事録に含まれる"],
+    ["No action item names an owner or date that is not in the transcript", "文字起こしにない担当者や期限を書いたアクションアイテムがない"],
+    ["The Japanese and English versions have the same number of decisions and action items", "日本語版と英語版で、決定事項とアクションアイテムの数が同じ"],
+    ["Invalid JSON from the model is caught and retried, not passed to the export", "モデルの不正な JSON は検出して再試行され、出力処理に渡らない"],
+    ["A transcript longer than the model's context still produces complete minutes", "モデルの文脈長より長い文字起こしでも、完全な議事録ができる"]
+  ],
+  "pitfalls": [
+    ["Letting the model guess owners and due dates. Tell it to leave them empty and mark them \"to confirm\" when nobody said them.", "担当者や期限をモデルに推測させること。誰も言っていない場合は空にして「要確認」と書くよう指示します。"],
+    ["Translating the finished Markdown. Items get merged or dropped; translate field by field instead.", "完成した Markdown をまるごと翻訳すること。項目がまとまったり抜けたりします。項目ごとに翻訳しましょう。"],
+    ["Sending real company meetings to a cloud API without permission. Use made-up transcripts or a local model.", "実際の社内会議を、許可なくクラウドの API に送ること。架空の文字起こしかローカルモデルを使いましょう。"]
+  ],
+  "stretch": [
+    ["Add speech-to-text with `faster-whisper` so the input can be an audio file", "`faster-whisper` で音声認識を加え、音声ファイルから入力できるようにする"],
+    ["Link each decision to the transcript time where it was made", "各決定事項に、それが決まった文字起こし上の時刻を付ける"],
+    ["Export the action items to a CSV file for a task tracker", "アクションアイテムをタスク管理用の CSV ファイルに書き出す"]
+  ],
+  "show": [
+    "Put one fictional transcript and its generated minutes (both languages) in the repository. In the README, show the JSON shape, explain how long transcripts are handled, and give your comparison with the answer key.",
+    "架空の文字起こし 1 つと、生成した議事録（両言語）をリポジトリに入れます。README では JSON の形を示し、長い文字起こしの扱い方を説明し、正解データとの比較結果を載せます。"
+  ]
+}

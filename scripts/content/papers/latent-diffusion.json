@@ -1,0 +1,78 @@
+{
+  "id": "latent-diffusion",
+  "kind": "paper",
+  "year": 2021,
+  "authors": "Rombach et al.",
+  "org": "LMU Munich, Heidelberg University, Runway ML",
+  "venue": "CVPR 2022",
+  "url": "https://arxiv.org/abs/2112.10752",
+  "family": "generative",
+  "builds": ["ddpm"],
+  "tracks": ["generative-media", "multimodal-ai", "cv"],
+  "title": ["High-Resolution Image Synthesis with Latent Diffusion Models", "High-Resolution Image Synthesis with Latent Diffusion Models（潜在拡散モデル）"],
+  "short": ["Latent diffusion", "潜在拡散"],
+  "one": [
+    "Running diffusion in the compressed latent space of an autoencoder, instead of on pixels, gives high-quality, text-guided images at a fraction of the compute; this is the method behind Stable Diffusion.",
+    "ピクセルではなくオートエンコーダの圧縮した潜在空間で拡散を行うことで、テキストで指示できる高品質な画像を、ごく一部の計算量で生成できることを示しました。Stable Diffusion の元になった手法です。"
+  ],
+  "problem": [
+    "Pixel-space diffusion models made excellent images, but training and sampling were very expensive, often hundreds of GPU-days, because every step works on every pixel. Much of that effort goes into tiny details the eye barely notices.",
+    "ピクセル空間の拡散モデルは優れた画像を作りましたが、各段階ですべてのピクセルを扱うため、学習とサンプリングに非常に費用がかかり、数百 GPU 日になることもよくありました。その労力の多くは、目にはほとんどわからない細かな部分に費やされていました。"
+  ],
+  "idea": [
+    "Split the job in two. First train an **autoencoder** that compresses an image into a smaller **latent** grid and decodes it back with little visible loss. Then train the diffusion model in that latent space, where it only has to learn the meaningful structure of images. Add **cross-attention** layers so text or other inputs can guide the denoising.",
+    "仕事を 2 つに分けます。まず、画像を小さな**潜在**の格子に圧縮し、見た目の劣化がほとんどないように元に戻す**オートエンコーダ**を学習します。次に、その潜在空間で拡散モデルを学習します。そこでは画像の意味のある構造だけを学べばよいのです。さらに**クロスアテンション**の層を加え、テキストなどの入力でノイズ除去を導けるようにします。"
+  ],
+  "how": [
+    ["Train an autoencoder with a reconstruction loss, a perceptual loss and an adversarial loss, so decoded images stay sharp; it shrinks each side of the image by a factor such as 4 or 8.", "再構成の損失、知覚的な損失、敵対的な損失でオートエンコーダを学習し、復元した画像がくっきりするようにします。画像の各辺は 4 や 8 などの倍率で縮まります。"],
+    ["Freeze the autoencoder and encode all training images into latents.", "オートエンコーダを固定し、すべての学習画像を潜在表現に変換します。"],
+    ["Train a U-Net diffusion model to denoise these latents, exactly as DDPM does for pixels.", "DDPM がピクセルで行うのとまったく同じように、これらの潜在表現のノイズを除く U-Net の拡散モデルを学習します。"],
+    ["Turn the condition (a text prompt, a class label, a layout map) into vectors with an encoder, and let the U-Net attend to them through cross-attention.", "条件（テキストのプロンプト、クラスのラベル、配置図など）をエンコーダでベクトルにし、U-Net がクロスアテンションでそれに注意を向けられるようにします。"],
+    ["To generate, denoise a random latent under the condition, then pass the result once through the decoder to get the image.", "生成するときは、条件のもとでランダムな潜在表現のノイズを除き、その結果をデコーダに 1 回通して画像を得ます。"]
+  ],
+  "results": [
+    ["Moderate compression (factors around 4 to 8) gave the best balance: much faster training than pixel diffusion with similar or better quality.", "適度な圧縮（倍率 4〜8 程度）が最もバランスが良く、ピクセルでの拡散よりずっと速く学習でき、品質は同等かそれ以上でした。"],
+    ["One design handled many tasks: unconditional and class-conditional generation, text-to-image, super-resolution, inpainting and layout-to-image, with strong results on several, including a new best score for inpainting.", "1 つの設計で、条件なし生成、クラス条件付き生成、テキストからの画像生成、超解像、インペインティング、配置図からの画像生成など多くのタスクをこなし、インペインティングでの当時の最高スコアを含め、いくつかで高い成績を出しました。"],
+    ["A text-to-image model trained on the large LAION dataset was competitive with much larger models while using far fewer parameters and less compute.", "大規模な LAION データセットで学習したテキストからの画像生成モデルは、はるかに少ないパラメータと計算量で、ずっと大きなモデルと競える結果を出しました。"]
+  ],
+  "why": [
+    "Stable Diffusion, released in 2022 by the same group with Stability AI and Runway, scaled this recipe up and used a frozen CLIP text encoder. Because it was open and ran on a consumer GPU, it started a wave of open image generation, fine-tuning and tools. Most image and video generators still work in a latent space.",
+    "同じグループが Stability AI や Runway とともに 2022 年に公開した Stable Diffusion は、この手順を大規模にし、固定した CLIP のテキストエンコーダを使いました。オープンで一般向けの GPU でも動いたため、オープンな画像生成、ファインチューニング、ツールの波を生み出しました。今も多くの画像・動画の生成モデルは潜在空間で動いています。"
+  ],
+  "limits": [
+    ["Sampling still needs many denoising steps, so it is slower than a GAN.", "サンプリングにはなお多くのノイズ除去の段階が必要で、GAN より遅いです。"],
+    ["Very fine detail, such as small text or exact pixel accuracy, is limited by how well the autoencoder can reconstruct.", "小さな文字や正確なピクセル単位の精度のような非常に細かい部分は、オートエンコーダの再構成能力に制限されます。"],
+    ["Training on large web-scraped image data brings bias and copyright questions that the method itself does not solve.", "Web から集めた大量の画像データで学習するため、偏りや著作権の問題が生じ、手法そのものではそれを解決できません。"]
+  ],
+  "next": [
+    ["Stable Diffusion (2022) and SDXL (2023) scaled up latent diffusion for open text-to-image generation.", "Stable Diffusion（2022）と SDXL（2023）は、潜在拡散を大規模にしてオープンなテキストからの画像生成を実現しました。"],
+    ["ControlNet and LoRA fine-tuning gave users fine control over layout and style.", "ControlNet や LoRA によるファインチューニングで、利用者が配置やスタイルを細かく制御できるようになりました。"],
+    ["Diffusion Transformers replaced the U-Net with a Transformer working on latent patches, used in later image and video models.", "Diffusion Transformer は U-Net を、潜在表現の小片を扱う Transformer に置き換え、後の画像・動画モデルで使われました。"]
+  ],
+  "read": [
+    ["Start with the overview figure showing the pixel space, the latent space and the conditioning branch.", "ピクセル空間、潜在空間、条件付けの分岐を示した概要図から始めましょう。"],
+    ["Read the method part on perceptual image compression, then the part on conditioning with cross-attention.", "手法のうち知覚的な画像圧縮の部分を読み、次にクロスアテンションによる条件付けの部分を読みます。"],
+    ["Look at the experiment comparing different compression factors; it explains the main trade-off.", "異なる圧縮倍率を比べた実験を見てください。主なトレードオフがよくわかります。"],
+    ["Browse the sample figures for each task to see how one model design covers them all.", "タスクごとの生成例の図を眺め、1 つのモデル設計がどのようにすべてをこなすかを見ましょう。"]
+  ],
+  "terms": [
+    {"t": ["Latent space", "潜在空間"], "d": ["A compressed set of numbers that captures the important content of an image.", "画像の重要な中身をとらえた、圧縮された数値の集まり。"]},
+    {"t": ["Autoencoder", "オートエンコーダ"], "d": ["A network with an encoder that compresses data and a decoder that rebuilds it.", "データを圧縮するエンコーダと、それを復元するデコーダからなるネットワーク。"]},
+    {"t": ["Cross-attention", "クロスアテンション"], "d": ["Attention where one sequence (image features) looks up information in another (text vectors).", "ある系列（画像の特徴）が、別の系列（テキストのベクトル）から情報を取り出す注意。"]},
+    {"t": ["Inpainting", "インペインティング"], "d": ["Filling in a masked or missing part of an image so it blends with the rest.", "画像のマスクした部分や欠けた部分を、周りになじむように埋めること。"]}
+  ],
+  "quiz": [
+    {"q": ["Where does the diffusion process run in latent diffusion?", "潜在拡散では、拡散の過程はどこで行われますか？"],
+     "o": [["On full-resolution pixels", "高解像度のピクセル上"], ["In the compressed latent space of an autoencoder", "オートエンコーダの圧縮した潜在空間"], ["In the text encoder", "テキストエンコーダの中"], ["On a GAN discriminator", "GAN の識別器の上"]],
+     "a": 1,
+     "e": ["Working on smaller latents saves most of the compute.", "小さな潜在表現で計算するので、計算量の大部分を節約できます。"]},
+    {"q": ["How does text guide the image in this model?", "このモデルでは、テキストはどう画像を導きますか？"],
+     "o": [["The text is pasted onto the image", "テキストを画像に貼り付ける"], ["The text replaces the noise", "テキストがノイズの代わりになる"], ["Cross-attention layers let the U-Net look at text vectors", "クロスアテンションの層で U-Net がテキストのベクトルを参照する"], ["It cannot use text", "テキストは使えない"]],
+     "a": 2,
+     "e": ["The condition is encoded into vectors and attended to at several layers.", "条件はベクトルに変換され、いくつかの層で注意の対象になります。"]},
+    {"q": ["Which widely used model grew out of this paper?", "この論文から生まれた広く使われているモデルはどれですか？"],
+     "o": [["Stable Diffusion", "Stable Diffusion"], ["BERT", "BERT"], ["AlphaGo", "AlphaGo"], ["Word2vec", "Word2vec"]],
+     "a": 0,
+     "e": ["Stable Diffusion scaled up this latent diffusion recipe and released it openly.", "Stable Diffusion はこの潜在拡散の手順を大規模にし、オープンに公開しました。"]}
+  ]
+}

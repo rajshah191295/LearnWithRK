@@ -1,0 +1,155 @@
+/* Course facts, study roadmap and reference pages. Facts checked 2026-12 against the official exam page
+   and exam guide (see examInfo.sources). */
+window.COURSE_DATA = window.COURSE_DATA || {};
+window.COURSE_DATA.examInfo = {
+  "code": "GenAI Leader",
+  "name": "Google Cloud Certified Generative AI Leader",
+  "level": "あらゆる職種向けの、ビジネスレベルの基礎的な認定資格（実務的な技術経験は不要）",
+  "status": "一般提供中（2026-12 確認）",
+  "questions": "50〜60 問の多肢選択式（公式試験ページ）",
+  "duration": "90 分",
+  "durationNote": "",
+  "scoring": "合否判定。Google は合格点やスケールスコアの方式を公開していません。このコースの模擬試験で使う 700/1,000 は目安にすぎません。",
+  "passingScore": 700,
+  "price": "US$99（該当地域では別途税）（公式試験ページ）",
+  "languages": "英語、日本語、スペイン語（公式試験ページ）",
+  "delivery": "オンライン監視型またはテストセンターでの監視型（Google Cloud の認定ポータルで登録）",
+  "validity": "3 年間。更新資格期間内に更新できます（更新試験あり。更新に関する FAQ を参照）",
+  "retake": "不合格後には再受験の待機期間があります。公式の認定規約と FAQ を確認してください。",
+  "officialUrl": "https://cloud.google.com/learn/certification/generative-ai-leader",
+  "domains": [
+    {"n": 1, "title": "生成 AI の基礎", "weight": 30},
+    {"n": 2, "title": "Google Cloud の生成 AI サービス", "weight": 35},
+    {"n": 3, "title": "生成 AI モデルの出力を改善する手法", "weight": 20},
+    {"n": 4, "title": "生成 AI ソリューションを成功させるビジネス戦略", "weight": 15}
+  ],
+  "audience": "ビジネスリーダー、マネージャー、プロダクトオーナー、コンサルタント、営業など、生成 AI の取り組みに影響を与えるすべての人。試験で問われるのは実装ではなく、生成 AI と Google Cloud のサービスに関する戦略的・ビジネスレベルの理解です。前提条件はありません。",
+  "notes": [
+    "独立した学習ガイド：このコースは Google および Google Cloud と提携しておらず、後援や承認も受けていません。問題と解説はすべて独自に作成したもので、実際の試験から取ったものはありません。",
+    "セクションの配分は、公式試験ガイドに記載された概算値（約 30%、約 35%、約 20%、約 15%）です。Google が変更する場合があるため、必ず最新のガイドを確認してください。",
+    "製品名は最新の試験ガイドに従っています：「Agent Platform」（Vertex AI から発展した Gemini Enterprise Agent Platform）、「Agent Search」（旧 Vertex AI Search）、「Agent Studio」。古い学習教材では Vertex AI の名前が使われています。",
+    "Google は合格点を公開していません。ここでの模擬試験のスコアは、700/1,000 を大まかな目標として使っているだけです。",
+    "当コースの模擬試験は 90 分で 45 問ですが、本試験は同じ時間で 50〜60 問なので、1 問あたり約 1.5 分のペースを保つ練習をしましょう。"
+  ],
+  "sources": [
+    {"title": "Google Cloud：Generative AI Leader 認定ページ（2026-12 確認）", "url": "https://cloud.google.com/learn/certification/generative-ai-leader"},
+    {"title": "Generative AI Leader 試験ガイド（PDF、2026-12 確認）", "url": "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf"},
+    {"title": "Generative AI Leader 学習ガイド（PDF）", "url": "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf"},
+    {"title": "Google Cloud 認定の更新に関する FAQ", "url": "https://support.google.com/cloud-certification/answer/9907853"}
+  ],
+  "examsIntro": "時間制限付きの模擬試験が 2 つあり、それぞれ 90 分で 45 問の新しいシナリオ問題を、試験ガイドと同じ配分（約 30/35/20/15）で出題します。本試験は 90 分で 50〜60 問で、Google は合格点を公開していないため、700/1,000 の推定値は大まかな目標として扱い、予約前に 80% 以上を目指しましょう。",
+  "servicesTitle": "Google Cloud 生成 AI チートシート"
+};
+window.COURSE_DATA.roadmap = [
+  { n: 1, label: "週", title: "基礎：概念、学習、ユースケース（30%）", hours: "4–5 h", items: [
+    { id: "r1a", t: "タスク 1.1 のレッスン：用語、ML の手法、モデルの選び方、ユースケース", link: "#learn-d1", auto: "task:1.1" },
+    { id: "r1b", t: "タスク 1.2〜1.4 のレッスン：データ、ランドスケープのレイヤー、Google のモデル", link: "#learn-d1", auto: "task:1.2,1.3,1.4" },
+    { id: "r1c", t: "ドメイン 1 のクイズで 80% 以上を取る", link: "#quiz-d1", auto: "quiz:d1" }] },
+  { n: 2, label: "週", title: "サービス I：強み、生産性、顧客体験（35%）", hours: "4–5 h", items: [
+    { id: "r2a", t: "タスク 2.1 のレッスン：Google Cloud を選ぶ理由、AI インフラ", link: "#learn-d2", auto: "task:2.1" },
+    { id: "r2b", t: "タスク 2.2 のレッスン：Gemini アプリ、Gems、Workspace、Gemini Enterprise", link: "#learn-d2", auto: "task:2.2" },
+    { id: "r2c", t: "タスク 2.3 のレッスン：Agent Search、Customer Engagement Suite", link: "#learn-d2", auto: "task:2.3" }] },
+  { n: 3, label: "週", title: "サービス II：AI による構築とエージェントのツール", hours: "4 h", items: [
+    { id: "r3a", t: "タスク 2.4〜2.5 のレッスン：Agent Platform、RAG サービス、エージェントのツールと API", link: "#learn-d2", auto: "task:2.4,2.5" },
+    { id: "r3b", t: "ドメイン 2 のクイズで 80% 以上を取る", link: "#quiz-d2", auto: "quiz:d2" },
+    { id: "r3c", t: "サービスのチートシートを復習する", link: "#reference" }] },
+  { n: 4, label: "週", title: "出力の改善：限界、プロンプト、グラウンディング（20%）", hours: "4 h", items: [
+    { id: "r4a", t: "タスク 3.1 のレッスン：限界と監視", link: "#learn-d3", auto: "task:3.1" },
+    { id: "r4b", t: "タスク 3.2〜3.3 のレッスン：プロンプト、グラウンディング、サンプリング", link: "#learn-d3", auto: "task:3.2,3.3" },
+    { id: "r4c", t: "ドメイン 3 のクイズで 80% 以上を取る", link: "#quiz-d3", auto: "quiz:d3" }] },
+  { n: 5, label: "週", title: "ビジネス戦略、セキュアな AI、責任ある AI（15%）", hours: "3–4 h", items: [
+    { id: "r5a", t: "タスク 4.1 のレッスン：ソリューションの選択、導入、効果の測定", link: "#learn-d4", auto: "task:4.1" },
+    { id: "r5b", t: "タスク 4.2〜4.3 のレッスン：SAIF、セキュリティツール、責任ある AI、プライバシー", link: "#learn-d4", auto: "task:4.2,4.3" },
+    { id: "r5c", t: "ドメイン 4 のクイズで 80% 以上を取る", link: "#quiz-d4", auto: "quiz:d4" }] },
+  { n: 6, label: "週", title: "模擬試験と最終復習", hours: "4–5 h", items: [
+    { id: "r6a", t: "すべてのフラッシュカードを一通り解く", link: "#flashcards" },
+    { id: "r6b", t: "模擬試験 1 を受ける（時間制限あり、メモなし）", link: "#exams", auto: "exam:exam1" },
+    { id: "r6c", t: "間違えた問題について弱点克服クイズを受ける", link: "#quizzes", auto: "quizany:weak" },
+    { id: "r6d", t: "模擬試験 2 を受け、すべての解説を確認する", link: "#exams", auto: "exam:exam2" }] }
+];
+window.COURSE_DATA.resources = [
+  { "category": "公式試験情報", "title": "Generative AI Leader 認定ページ", "url": "https://cloud.google.com/learn/certification/generative-ai-leader", "why": "価格、試験時間、言語、受験方法、登録。" },
+  { "category": "公式試験情報", "title": "Generative AI Leader 試験ガイド（PDF）", "url": "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf", "why": "公式のセクション構成と配分。すべてのレッスンはこれに対応しています。" },
+  { "category": "公式試験情報", "title": "Generative AI Leader 学習ガイド（PDF）", "url": "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf", "why": "推奨学習リソースを含む Google 自身の学習ガイド。" },
+  { "category": "公式試験情報", "title": "Generative AI Leader ラーニングパス（Google Cloud Skills Boost）", "url": "https://www.cloudskillsboost.google/paths/1951", "why": "この試験のための Google の無料公式コースシリーズ。" },
+  { "category": "Google Cloud", "title": "生成 AI とは", "url": "https://cloud.google.com/learn/what-is-generative-ai", "why": "中核概念を平易な言葉で解説した概要。" },
+  { "category": "Google Cloud", "title": "Gemini エンタープライズプラットフォーム（Agent Platform）", "url": "https://cloud.google.com/gemini/platform", "why": "開発者向けのモデル、エージェント、グラウンディング、ガバナンス。" },
+  { "category": "Google Cloud", "title": "Gemini Enterprise", "url": "https://cloud.google.com/gemini-enterprise", "why": "社員向けの全社的な AI 検索とエージェント。" },
+  { "category": "Google Cloud", "title": "Customer Engagement Suite", "url": "https://cloud.google.com/solutions/customer-engagement-ai", "why": "Conversational Agents、Agent Assist、Conversational Insights、CCaaS。" },
+  { "category": "Google Cloud", "title": "グラウンディングの概要", "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/grounding/overview", "why": "自社データと Google 検索によるグラウンディング。" },
+  { "category": "Google Cloud", "title": "プロンプトの概要", "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/introduction-prompt-design", "why": "公式のプロンプト設計ガイダンス。" },
+  { "category": "セキュリティと責任", "title": "Secure AI Framework（SAIF）", "url": "https://saif.google/", "why": "AI システムを保護するための Google のフレームワーク。" },
+  { "category": "セキュリティと責任", "title": "Google の AI 原則", "url": "https://ai.google/responsibility/principles/", "why": "責任ある AI のための Google の原則。" },
+  { "category": "セキュリティと責任", "title": "Google Cloud の責任ある AI", "url": "https://cloud.google.com/responsible-ai", "why": "Google Cloud が製品に責任ある AI をどう適用しているか。" }
+];
+window.COURSE_DATA.services = [
+  { "name": "Gemini（モデル）", "what": "推論、チャット、分析、コードのための Google のマルチモーダル基盤モデルファミリー。", "businessUse": "汎用アシスタント、要約、文書・画像・音声・動画の分析。", "pricing": "Google Cloud での従量課金（トークン）。一部のサブスクリプションに含まれます。", "chooseWhen": "マネージドで高性能なマルチモーダルモデルが必要なとき。", "examAngle": "マルチモーダルな理解の基本の答え。", "sources": [{"title": "Gemini", "url": "https://deepmind.google/models/gemini/"}] },
+  { "name": "Gemma", "what": "Gemini の研究から生まれた軽量のオープンモデル。", "businessUse": "セルフホスト、オンデバイス、または完全にカスタマイズしたモデル。", "pricing": "オープンモデル。実行するインフラの費用を支払います。", "chooseWhen": "オープン、セルフホスト、オフライン、または重みの完全な制御。", "examAngle": "「オープン」や「自社で動かす」→ Gemma。", "sources": [{"title": "Gemma", "url": "https://ai.google.dev/gemma"}] },
+  { "name": "Imagen／Veo", "what": "画像生成（Imagen）と動画生成（Veo）のモデルファミリー。", "businessUse": "マーケティング画像、商品ビジュアル、短い動画クリップ。", "pricing": "Google Cloud で、生成した画像 1 枚または動画 1 秒ごとの課金。", "chooseWhen": "静止画 → Imagen、動画 → Veo。", "examAngle": "メディアの種類で対応付ける。", "sources": [{"title": "Veo", "url": "https://deepmind.google/models/veo/"}] },
+  { "name": "Gemini アプリと Gems", "what": "Google の対話型 AI アシスタント。Gems は保存されたカスタムアシスタントです。", "businessUse": "個人の生産性、調査、繰り返しの個人タスク。", "pricing": "無料プランと有料プラン。ビジネス向けエディションは Workspace 経由。", "chooseWhen": "1 人がアシスタントを必要としている、または同じ指示を繰り返しているとき。", "examAngle": "繰り返しの指示 → Gem。", "sources": [{"title": "Gems", "url": "https://gemini.google/overview/gems/"}] },
+  { "name": "Gemini for Google Workspace", "what": "Gmail、ドキュメント、スプレッドシート、スライド、Meet、ドライブの中の Gemini。", "businessUse": "社員が既に働いている場所での起案、要約、議事録。", "pricing": "Google Workspace のプランに含まれる、または追加できます。", "chooseWhen": "開発なしで Workspace アプリ内の生産性を支援するとき。", "examAngle": "「社員が既に働いている場所」→ Workspace。", "sources": [{"title": "Workspace の AI", "url": "https://workspace.google.com/solutions/ai/"}] },
+  { "name": "Gemini Enterprise", "what": "職場向け AI プラットフォーム：社内データを横断した検索、チャット、一元的なガバナンスを備えたエージェント。", "businessUse": "多くのシステムを横断して答えを見つける。社員向けエージェントを利用・構築する。", "pricing": "ユーザー単位のサブスクリプションエディション。", "chooseWhen": "Google とサードパーティのシステムを横断する、全社的な検索とエージェント。", "examAngle": "「多くのシステムを横断」＋「社員向けエージェント」。", "sources": [{"title": "Gemini Enterprise", "url": "https://cloud.google.com/gemini-enterprise"}] },
+  { "name": "Agent Search", "what": "組織自身のコンテンツに対するマネージド検索とグラウンディングされた生成 AI の回答（旧 Vertex AI Search）。事前構築済み RAG としても使えます。", "businessUse": "ウェブサイトやアプリの検索、顧客のセルフサービス、開発者向け RAG。", "pricing": "クエリ数とインデックス化したデータ量に応じた課金。", "chooseWhen": "顧客やアプリが、自社コンテンツからすばやく答えを得る必要があるとき。", "examAngle": "事前構築済み RAG／サイト検索。", "sources": [{"title": "エンタープライズ検索", "url": "https://cloud.google.com/enterprise-search"}] },
+  { "name": "Customer Engagement Suite", "what": "Conversational Agents、Agent Assist、Conversational Insights、Contact Center as a Service。", "businessUse": "セルフサービス、ライブ対応の支援、会話の分析、クラウドコンタクトセンター。", "pricing": "コンポーネントごとの従量課金。", "chooseWhen": "コンタクトセンターのあらゆるシナリオ。", "examAngle": "誰が恩恵を受けるかでコンポーネントを対応付ける。", "sources": [{"title": "Customer Engagement Suite", "url": "https://cloud.google.com/solutions/customer-engagement-ai"}] },
+  { "name": "Agent Platform（Gemini Enterprise Agent Platform）", "what": "モデル（Model Garden）、Agent Studio、AutoML、RAG、チューニング、エージェント、MLOps のための統合プラットフォーム（Vertex AI から発展）。", "businessUse": "開発者がカスタム AI ソリューションを構築、グラウンディング、チューニング、デプロイ、管理します。", "pricing": "コンポーネントごとの従量課金。", "chooseWhen": "開発者がいる場合の、差別化につながるカスタムソリューション。", "examAngle": "「構築する」ときの答え。", "sources": [{"title": "Gemini エンタープライズプラットフォーム", "url": "https://cloud.google.com/gemini/platform"}] },
+  { "name": "Model Garden", "what": "Google、パートナー、オープンのモデルのカタログ。", "businessUse": "モデルを比較・デプロイし、ロックインを避ける。", "pricing": "選んだモデルによって異なります。", "chooseWhen": "モデルの選択や比較が必要なとき。", "examAngle": "オープンなアプローチ。", "sources": [{"title": "Model Garden", "url": "https://cloud.google.com/model-garden"}] },
+  { "name": "Google AI Studio", "what": "Gemini ですばやくプロトタイプを作り、Gemini API キーを取得するためのウェブツール。", "businessUse": "高速な試行とプロトタイプ。", "pricing": "無料で開始。API の利用は有料。", "chooseWhen": "エンタープライズのガバナンス要件がない、簡単なプロトタイプ。", "examAngle": "Agent Studio（エンタープライズ向け、ガバナンスあり）との比較。", "sources": [{"title": "Google AI Studio", "url": "https://aistudio.google.com/"}] },
+  { "name": "事前構築済み AI API", "what": "Speech-to-Text、Text-to-Speech、Translation、Document AI、Cloud Vision、Video Intelligence、Natural Language。", "businessUse": "すぐに使える AI 機能。エージェントのツールとしてよく使われます。", "pricing": "リクエスト数または処理単位ごとの課金。", "chooseWhen": "API が既に得意とする定型的なタスク。", "examAngle": "データの種類を API に対応付ける。", "sources": [{"title": "AI API", "url": "https://cloud.google.com/ai/apis"}] },
+  { "name": "TPU と AI Hypercomputer", "what": "Google 独自の ML 用チップと、統合 AI スーパーコンピューティングアーキテクチャ。", "businessUse": "大規模でコスト効率の良い学習と提供。", "pricing": "オンデマンド、確約利用、または予約容量。", "chooseWhen": "大規模な学習や推論のワークロード。", "examAngle": "インフラストラクチャレイヤー。", "sources": [{"title": "AI Hypercomputer", "url": "https://cloud.google.com/ai-hypercomputer"}] },
+  { "name": "SAIF、IAM、Security Command Center", "what": "Google の Secure AI Framework、アクセス制御、一元的なセキュリティ態勢と脅威の管理。", "businessUse": "AI システムを攻撃や悪用から守る。", "pricing": "SAIF は無料のフレームワーク、IAM は追加料金なし、Security Command Center には複数の階層があります。", "chooseWhen": "AI に関するセキュリティの問題。", "examAngle": "フレームワーク＝SAIF、アクセス＝IAM、一元的な把握＝SCC。", "sources": [{"title": "SAIF", "url": "https://saif.google/"}] },
+  { "name": "Sensitive Data Protection", "what": "機密データを発見、分類、匿名化する。", "businessUse": "AI で処理する前に、個人データをマスクまたはトークン化する。", "pricing": "検査または変換したデータ量に応じた課金。", "chooseWhen": "プライバシーと匿名化のニーズ。", "examAngle": "匿名化／仮名化の支援。", "sources": [{"title": "Sensitive Data Protection", "url": "https://cloud.google.com/sensitive-data-protection"}] }
+];
+window.COURSE_DATA.glossary = [
+  { "term": "人工知能（AI）", "def": "通常は人間の知能を必要とするタスクを行うシステムを作る分野。", "domain": 1 },
+  { "term": "機械学習（ML）", "def": "明示的なルールに従うのではなく、データからパターンを学習する AI。", "domain": 1 },
+  { "term": "深層学習", "def": "多層ニューラルネットワークを使う機械学習。", "domain": 1 },
+  { "term": "生成 AI", "def": "テキスト、画像、音声、動画、コードなどの新しいコンテンツを作り出す AI。", "domain": 1 },
+  { "term": "自然言語処理（NLP）", "def": "人間の言語を理解または生成する AI。", "domain": 1 },
+  { "term": "基盤モデル", "def": "幅広いデータで学習し、多くのタスクに適応できる大規模モデル。", "domain": 1 },
+  { "term": "大規模言語モデル（LLM）", "def": "テキストの理解と生成に特化した基盤モデル。", "domain": 1 },
+  { "term": "マルチモーダルモデル", "def": "テキスト、画像、音声など、複数のデータ型を扱うモデル。", "domain": 1 },
+  { "term": "拡散モデル", "def": "ノイズを徐々に取り除くことで画像や動画を作る生成モデル。", "domain": 1 },
+  { "term": "教師あり学習", "def": "ラベル付きの例から学習すること。", "domain": 1 },
+  { "term": "教師なし学習", "def": "ラベルなしでデータ内のパターンを見つけること。", "domain": 1 },
+  { "term": "強化学習", "def": "行動に対する報酬と罰から学習すること。", "domain": 1 },
+  { "term": "トークン", "def": "モデルが読み書きするテキストの小さな単位。多くの場合、課金の単位になります。", "domain": 1 },
+  { "term": "コンテキストウィンドウ", "def": "1 回のリクエストでモデルが考慮できる入力の最大量。", "domain": 1 },
+  { "term": "構造化データ", "def": "行と列の固定スキーマを持つデータ。", "domain": 1 },
+  { "term": "非構造化データ", "def": "文書、画像、音声、動画など、固定スキーマのないデータ。", "domain": 1 },
+  { "term": "ラベル付きデータ", "def": "各例に正解が付いたデータ。", "domain": 1 },
+  { "term": "Gemma", "def": "Google の軽量オープンモデルファミリー。", "domain": 1 },
+  { "term": "Imagen", "def": "Google のテキストから画像を生成するモデルファミリー。", "domain": 1 },
+  { "term": "Veo", "def": "Google の動画生成モデルファミリー。", "domain": 1 },
+  { "term": "TPU", "def": "Tensor Processing Unit：Google 独自の ML アクセラレータチップ。", "domain": 2 },
+  { "term": "AI Hypercomputer", "def": "ハードウェア、ソフトウェア、利用オプションを統合した、Google Cloud の AI 最適化アーキテクチャ。", "domain": 2 },
+  { "term": "Gems", "def": "指示を保存した、再利用可能な Gemini のカスタム版。", "domain": 2 },
+  { "term": "Gemini Enterprise", "def": "社内データを横断する検索とエージェントのための、Google Cloud の職場向け AI プラットフォーム。", "domain": 2 },
+  { "term": "Agent Platform", "def": "Gemini Enterprise Agent Platform：モデル、エージェント、MLOps のための Google Cloud の統合プラットフォーム（旧 Vertex AI）。", "domain": 2 },
+  { "term": "Model Garden", "def": "Google Cloud 上の Google、パートナー、オープンのモデルのカタログ。", "domain": 2 },
+  { "term": "Agent Search", "def": "組織のコンテンツに対するマネージド検索とグラウンディングされた回答（旧 Vertex AI Search）。", "domain": 2 },
+  { "term": "Agent Assist", "def": "人間のコンタクトセンター担当者向けのリアルタイム AI 支援。", "domain": 2 },
+  { "term": "Conversational Insights", "def": "顧客との会話の分析。", "domain": 2 },
+  { "term": "AI エージェント", "def": "推論し、計画を立て、ツールを使ってタスクを完了する AI システム。", "domain": 2 },
+  { "term": "関数呼び出し", "def": "モデルが定義済みの関数を引数付きで要求し、アプリケーションがそれを実行すること。", "domain": 2 },
+  { "term": "ハルシネーション", "def": "自信に満ちているが、誤っている、または裏付けのないモデルの出力。", "domain": 3 },
+  { "term": "知識のカットオフ", "def": "それ以降の学習知識をモデルが持たない日付。", "domain": 3 },
+  { "term": "グラウンディング", "def": "モデルの出力を検証可能なソースに結び付けること。", "domain": 3 },
+  { "term": "検索拡張生成（RAG）", "def": "生成の前に関連情報を検索し、プロンプトに追加すること。", "domain": 3 },
+  { "term": "ファインチューニング", "def": "タスク固有の例でモデルをさらに学習させること。", "domain": 3 },
+  { "term": "フューショットプロンプティング", "def": "プロンプトに複数の例を含めること。", "domain": 3 },
+  { "term": "Chain-of-Thought", "def": "段階的に推論するようモデルに促すこと。", "domain": 3 },
+  { "term": "ReAct", "def": "推論とツールの行動を交互に行うプロンプトのパターン。", "domain": 3 },
+  { "term": "temperature", "def": "出力のランダム性を制御する設定。", "domain": 3 },
+  { "term": "top-p", "def": "ニュークリアスサンプリング：累積確率が p に達するトークンだけからサンプリングすること。", "domain": 3 },
+  { "term": "ドリフト", "def": "時間の経過に伴うデータや振る舞いの変化で、モデルの性能を下げるもの。", "domain": 3 },
+  { "term": "ヒューマンインザループ（HITL）", "def": "AI のワークフロー内での人間のレビューや承認。", "domain": 3 },
+  { "term": "SAIF", "def": "Google の Secure AI Framework。", "domain": 4 },
+  { "term": "プロンプトインジェクション", "def": "入力に指示を隠し、モデルのルールを上書きする攻撃。", "domain": 4 },
+  { "term": "データポイズニング", "def": "学習データを改ざんしてモデルを損なわせること。", "domain": 4 },
+  { "term": "IAM", "def": "Identity and Access Management：誰がどのリソースに対して何をできるか。", "domain": 4 },
+  { "term": "Security Command Center", "def": "Google Cloud の一元的なセキュリティとリスク管理のプラットフォーム。", "domain": 4 },
+  { "term": "匿名化", "def": "データから識別子を元に戻せない形で削除すること。", "domain": 4 },
+  { "term": "仮名化", "def": "別の鍵で結び付け直せるトークンに識別子を置き換えること。", "domain": 4 },
+  { "term": "説明可能性", "def": "モデルがなぜその出力を生成したかを説明できること。", "domain": 4 },
+  { "term": "説明責任", "def": "AI の結果に対する人間の明確な責任。", "domain": 4 }
+];

@@ -1,0 +1,83 @@
+{
+  "id": "serverless-url-shortener",
+  "group": "intermediate",
+  "level": "intermediate",
+  "school": "cloud-security",
+  "hours": 25,
+  "stack": ["AWS Lambda", "Amazon API Gateway", "Amazon DynamoDB", "AWS SAM", "Python", "AWS Budgets"],
+  "skills": [
+    ["Serverless architecture", "サーバーレスアーキテクチャ"],
+    ["Infrastructure as code", "Infrastructure as Code"],
+    ["IAM least privilege", "IAM の最小権限"],
+    ["NoSQL data modelling", "NoSQL のデータモデリング"],
+    ["Cloud cost control", "クラウドのコスト管理"]
+  ],
+  "title": ["Serverless URL shortener on AWS", "AWS で作るサーバーレス URL 短縮サービス"],
+  "summary": [
+    "A URL shortener built from Lambda, API Gateway and DynamoDB, defined as code with AWS SAM, kept inside the free tier and torn down cleanly at the end.",
+    "Lambda、API Gateway、DynamoDB で URL 短縮サービスを作り、AWS SAM でコードとして定義し、無料枠の中で動かし、最後にきれいに削除します。"
+  ],
+  "learn": [
+    ["Explain how a request flows from API Gateway to Lambda to DynamoDB and back", "リクエストが API Gateway から Lambda、DynamoDB へ流れて戻る仕組みを説明する"],
+    ["Define every resource in a SAM template so the stack can be created and deleted with one command", "すべてのリソースを SAM のテンプレートで定義し、1 つのコマンドでスタックを作成・削除できるようにする"],
+    ["Give each function only the IAM permissions it needs", "各関数に必要な IAM 権限だけを与える"],
+    ["Design a DynamoDB table around its access pattern and use conditional writes", "アクセスパターンに合わせて DynamoDB のテーブルを設計し、条件付き書き込みを使う"],
+    ["Set a budget alert and check what you are being charged for", "予算アラートを設定し、何に課金されているかを確認する"]
+  ],
+  "build": [
+    ["`POST /links` takes a long URL and returns a short code", "`POST /links` が長い URL を受け取り、短いコードを返す"],
+    ["`GET /{code}` redirects to the long URL with a 301 or 302", "`GET /{code}` が 301 または 302 で元の URL へリダイレクトする"],
+    ["A click counter and an optional expiry date per link", "リンクごとのクリック数と、任意の有効期限"],
+    ["URL validation that rejects non-HTTP links and very long input", "HTTP 以外のリンクや長すぎる入力を拒否する URL の検証"],
+    ["API Gateway throttling to limit abuse", "乱用を防ぐ API Gateway のスロットリング"],
+    ["A SAM template, a budget alarm and a written teardown step", "SAM のテンプレート、予算アラーム、文書化した削除手順"]
+  ],
+  "before": ["cloud", "security", "finops"],
+  "steps": [
+    {"t": ["Protect your account first", "まずアカウントを守る"],
+     "d": ["Cost warning: AWS bills by usage, and a mistake can cost real money. Before building, turn on MFA for the root user, create an IAM user or IAM Identity Center user for daily work, and create a zero-spend or small monthly budget in AWS Budgets with an email alert. Check the current free-tier terms for your account, as they differ by account age.",
+           "コストの注意：AWS は使った分だけ請求され、ミスをすると実際にお金がかかります。作り始める前に、ルートユーザーの MFA を有効にし、普段使い用の IAM ユーザーか IAM Identity Center のユーザーを作り、AWS Budgets でゼロ支出または少額の月予算をメール通知付きで作ります。無料枠の条件はアカウントの作成時期によって違うので、自分のアカウントの最新の条件を確認します。"]},
+    {"t": ["Design the table and API", "テーブルと API を設計する"],
+     "d": ["Write the 2 endpoints with their requests, responses and status codes. Design one DynamoDB table with `code` as the partition key and attributes for the URL, creation time, click count and expiry. Use on-demand capacity.",
+           "2 つのエンドポイントのリクエスト、レスポンス、ステータスコードを書きます。`code` をパーティションキーとし、URL、作成日時、クリック数、有効期限の属性を持つ DynamoDB のテーブルを 1 つ設計します。キャパシティはオンデマンドにします。"]},
+    {"t": ["Start with SAM", "SAM で始める"],
+     "d": ["Install the AWS SAM CLI and create a Python project with `sam init`. Define the table, 2 functions and an HTTP API in `template.yaml`. Use SAM policy templates such as `DynamoDBCrudPolicy` scoped to your table only.",
+           "AWS SAM CLI を入れ、`sam init` で Python のプロジェクトを作ります。`template.yaml` にテーブル、2 つの関数、HTTP API を定義します。`DynamoDBCrudPolicy` などの SAM のポリシーテンプレートを、自分のテーブルだけに限定して使います。"]},
+    {"t": ["Write the functions", "関数を書く"],
+     "d": ["The create function checks the URL, makes a random 7-character code, and saves it with a condition that the code does not exist yet, retrying on a clash. The redirect function reads the item, increases the counter with an atomic update, and returns a `Location` header.",
+           "作成用の関数は URL を検証し、ランダムな 7 文字のコードを作り、そのコードがまだ存在しないことを条件に保存します。衝突したら作り直します。リダイレクト用の関数は項目を読み、アトミックな更新でカウンターを増やし、`Location` ヘッダーを返します。"]},
+    {"t": ["Test locally, then deploy", "ローカルで試してからデプロイする"],
+     "d": ["Write `pytest` unit tests for the URL check and code generation. Try the functions with `sam local invoke`, then run `sam build` and `sam deploy --guided`. Test the live API with `curl -i` and look at the logs in CloudWatch.",
+           "URL の検証とコード生成に `pytest` の単体テストを書きます。`sam local invoke` で関数を試してから、`sam build` と `sam deploy --guided` を実行します。公開された API を `curl -i` で試し、CloudWatch でログを見ます。"]},
+    {"t": ["Harden it", "守りを固める"],
+     "d": ["Set throttling limits on the API, a short Lambda timeout, and a log retention period of a few days so logs do not pile up. Turn on DynamoDB TTL on the expiry attribute so old links delete themselves.",
+           "API にスロットリングの上限、Lambda に短いタイムアウトを設定し、ログがたまらないようログの保持期間を数日にします。有効期限の属性に DynamoDB の TTL を設定し、古いリンクが自動で消えるようにします。"]},
+    {"t": ["Check costs and tear down", "コストを確認して削除する"],
+     "d": ["Open Billing and Cost Explorer and confirm the charges are zero or close to it. When finished, run `sam delete` and check in the console that the stack, table, functions, log groups and the SAM deploy bucket are gone. Keep the budget alert.",
+           "Billing と Cost Explorer を開き、請求がゼロかそれに近いことを確認します。終わったら `sam delete` を実行し、スタック、テーブル、関数、ロググループ、SAM のデプロイ用バケットが消えたことをコンソールで確認します。予算アラートは残しておきます。"]}
+  ],
+  "done": [
+    ["Creating a link and opening the short URL in a browser lands on the original page", "リンクを作り、短縮 URL をブラウザで開くと元のページに移動する"],
+    ["`javascript:` links and URLs over a length limit are rejected with 400", "`javascript:` のリンクや長さの上限を超える URL は 400 で拒否される"],
+    ["An unknown code returns 404, and the click count goes up by exactly 1 per visit", "存在しないコードは 404 を返し、クリック数は 1 回の訪問でちょうど 1 増える"],
+    ["The Lambda roles can access only this one table", "Lambda のロールは、この 1 つのテーブルにしかアクセスできない"],
+    ["A budget alert exists, and the bill for the project month is zero or a few cents", "予算アラートがあり、プロジェクトの月の請求がゼロか数セント程度"],
+    ["After `sam delete`, no project resources remain in the account", "`sam delete` の後、プロジェクトのリソースがアカウントに 1 つも残っていない"]
+  ],
+  "pitfalls": [
+    ["Skipping the budget alert because “it’s all free tier”. Free-tier limits and terms vary, and a loop or a leaked endpoint can run up a bill.", "「全部無料枠だから」と予算アラートを省くこと。無料枠の上限や条件は一様ではなく、無限ループや漏れたエンドポイントで請求が膨らむことがあります。"],
+    ["Giving Lambda `AmazonDynamoDBFullAccess` or `*` permissions. Scope the policy to one table and the actions you use.", "Lambda に `AmazonDynamoDBFullAccess` や `*` の権限を与えること。ポリシーは 1 つのテーブルと使う操作だけに絞ります。"],
+    ["Creating resources by clicking in the console, so teardown misses some of them. Put everything in the template.", "コンソールのクリックでリソースを作り、削除のときに取り残すこと。すべてテンプレートに書きます。"],
+    ["Overwriting an existing short code because the write had no condition. Use a condition expression that the key does not exist.", "条件なしの書き込みで既存の短縮コードを上書きしてしまうこと。キーが存在しないことを条件式で指定します。"]
+  ],
+  "stretch": [
+    ["Custom short codes chosen by the user, checked for clashes", "ユーザーが選ぶ独自の短縮コード（衝突チェック付き）"],
+    ["A small static front end on S3 with CloudFront", "S3 と CloudFront で小さな静的フロントエンドを作る"],
+    ["An API key or Cognito login for creating links", "リンク作成に API キーまたは Cognito のログインを付ける"],
+    ["Deploy from GitHub Actions using OIDC instead of stored access keys", "保存したアクセスキーではなく OIDC を使い、GitHub Actions からデプロイする"]
+  ],
+  "show": [
+    "In the README, include an architecture diagram, the SAM template’s main parts, the IAM policy you used and why, a screenshot of the zero-cost bill, and the teardown command. Do not leave the live API running for others to use.",
+    "README に構成図、SAM テンプレートの主な部分、使った IAM ポリシーとその理由、ゼロ円の請求画面のスクリーンショット、削除用のコマンドを載せます。公開した API を他人が使える状態で放置しないでください。"
+  ]
+}

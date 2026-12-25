@@ -1,0 +1,10 @@
+/* Spark & Big Data track: Intermediate lessons. Every class starts with tspark-. Shared styles are in core.css. */
+
+/* one column of a table (file-formats lesson) */
+.tspark-ffcol {
+  box-sizing: border-box; border-radius: 4px;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 25%, var(--card));
+  transition: opacity calc(.5s / var(--spd)) ease;
+}
+.tspark-ffcol.gone { opacity: .15; }

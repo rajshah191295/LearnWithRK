@@ -26,11 +26,18 @@ from html.parser import HTMLParser
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPTS = os.path.join(ROOT, "scripts")
 I18N = os.path.join(SCRIPTS, "i18n")
-TRANSLATED = ("live-learning", "aws-ai-strategist")   # courses with a Japanese layer
-JS_SKIP = {"theme.js"}
+# Courses with a Japanese layer: every folder in courses/ except JLPT Books Learning, which is kept as
+# it is (only the shared header switches language there).
+TRANSLATED = tuple(sorted(d for d in os.listdir(os.path.join(ROOT, "courses"))
+                          if d != "japanese-jlpt" and os.path.isfile(os.path.join(ROOT, "courses", d, "index.html"))))
+JS_SKIP = {"theme.js", "changes.js", "simpler.js", "tutor.js"}   # changes.js / simpler.js (Live Learning) carry their own Japanese
 SITE_URL = "https://rajshah191295.github.io/LearnWithRK/"
 OG_IMAGE = SITE_URL + "assets/img/og-image.png"
-NO_INDEX = ("404.html", "login.html")   # never in the sitemap, never given share tags
+# Top-level folders written by scripts/library.py: each has its own dictionary and <folder>/i18n.ja.js,
+# so their long texts do not weigh down site.ja.js on every other page.
+SECTIONS = ("projects", "research")
+NO_INDEX = ("404.html", "login.html", "exam.html", "certificate.html")   # never in the sitemap, never given share tags
+# (exam.html and certificate.html only work with ?t=<track>)
 
 INLINE = {"a", "abbr", "b", "bdi", "bdo", "br", "cite", "code", "data", "dfn", "em", "i", "kbd",
           "mark", "q", "s", "samp", "small", "span", "strong", "sub", "sup", "time", "u", "var",
@@ -218,15 +225,36 @@ def annotate(src, collect):
 SHELL_RE = re.compile(r"<!--rk:(\w+)-->.*?<!--/rk:\1-->\s*", re.S)
 
 
+def school_links(p):
+    """The Schools menu, from assets/data/schools.json (English text, Japanese in data-ja for rk.js)."""
+    data = json.load(open(os.path.join(ROOT, "assets", "data", "schools.json"), encoding="utf-8"))
+    return "\n".join(
+        f'        <a class="s-{x["id"]}" href="{p}schools/{x["id"]}.html" data-ja="{html_escape(x["tj"], quote=True)}">'
+        f'<i aria-hidden="true">{html_escape(x["icon"])}</i><span>{html_escape(x["t"])}</span></a>'
+        for x in data["schools"])
+
+
 def header(p):
     return f"""<!--rk:header--><header class="rk-bar" id="rk-bar">
   <a class="rk-brand" href="{p}index.html"><span class="rk-logo" aria-hidden="true">RK</span><span class="rk-titles"><b>RK Innovation</b><small>Learn With RK</small></span></a>
   <nav class="rk-nav" id="rk-nav" aria-label="Courses">
-    <a href="{p}index.html" data-rk="home" data-sec="home">Home</a>
-    <a href="{p}courses/live-learning/index.html" data-rk="live" data-sec="live-learning">Live Learning</a>
-    <a href="{p}courses/aws-ai-strategist/index.html" data-rk="aws" data-sec="aws-ai-strategist">AWS AI Strategist</a>
-    <a href="{p}courses/japanese-jlpt/index.html" data-rk="jlpt" data-sec="japanese-jlpt">Japanese JLPT</a>
-    <a href="{p}about.html" data-rk="about" data-sec="about">About</a>
+    <div class="rk-dd" data-sec="schools">
+      <button class="rk-dd-btn" type="button" aria-expanded="false" aria-controls="rk-dd-schools"><span data-rk="schools">Schools</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg></button>
+      <div class="rk-dd-panel" id="rk-dd-schools">
+{school_links(p)}
+        <span class="rk-dd-sep" role="presentation"></span>
+        <a class="rk-dd-more" href="{p}schools/index.html" data-rk="s-all">All schools</a>
+        <a class="rk-dd-more" href="{p}courses/live-learning/index.html" data-rk="live-all">All Live Learning tracks</a>
+        <a class="rk-dd-more" href="{p}courses/aws-ai-strategist/index.html" data-rk="aws">AWS AI Strategist</a>
+      </div>
+    </div>
+    <a href="{p}paths.html" data-rk="nav-paths" data-sec="paths">Paths</a>
+    <a href="{p}projects/index.html" data-rk="nav-projects" data-sec="projects">Projects</a>
+    <a href="{p}research/index.html" data-rk="nav-research" data-sec="research">Research</a>
+    <a href="{p}practice.html" data-rk="nav-practice" data-sec="practice">Practice</a>
+    <a href="{p}exams.html" data-rk="nav-exams" data-sec="exams">Exams</a>
+    <a href="{p}progress.html" data-rk="progress" data-sec="progress">My progress</a>
+    <a href="{p}courses/japanese-jlpt/index.html" data-rk="jlpt" data-sec="japanese-jlpt">JLPT Books</a>
   </nav>
   <div class="rk-tools">
     <label class="rk-lang"><span class="rk-sr" data-rk="language">Language</span>
@@ -408,7 +436,7 @@ def build(extract):
                 pages.append(os.path.join(dp, f))
 
     indexed = []
-    sections = {name: {"dict": load_dict(name), "seen": {}} for name in ("site",) + TRANSLATED}
+    sections = {name: {"dict": load_dict(name), "seen": {}} for name in ("site",) + SECTIONS + TRANSLATED}
     js_sets = {c: js_files(os.path.join(ROOT, "courses", c)) for c in TRANSLATED}
 
     if extract:
@@ -430,7 +458,8 @@ def build(extract):
         if course == "japanese-jlpt":
             ja_dict = ""
         else:
-            sec = sections[course]
+            dict_name = parts[0] if parts[0] in SECTIONS and len(parts) > 1 else course
+            sec = sections[dict_name]
 
             def collect(text, attr=False, sec=sec):
                 sec["seen"][key_of(text)] = text
@@ -438,7 +467,8 @@ def build(extract):
                     sec["dict"][text] = None
             src = annotate(src, collect)
             base = "" if course == "site" else f"courses/{course}/"
-            ja_dict = p + (base + "i18n.ja.js" if course != "site" else "assets/js/site.ja.js")
+            ja_dict = p + (base + "i18n.ja.js" if course != "site" else
+                           f"{dict_name}/i18n.ja.js" if dict_name in SECTIONS else "assets/js/site.ja.js")
         if course in js_sets:
             src = use_loader(src, os.path.dirname(path), set(js_sets[course]))
         if os.path.basename(rel) not in NO_INDEX and not is_redirect(src):
@@ -452,7 +482,10 @@ def build(extract):
             save_dict(name, d)
         page = {k: d[t] for k, t in sec["seen"].items() if d.get(t) not in (None, "=")}
         target = (os.path.join(ROOT, "assets", "js", "site.ja.js") if name == "site"
+                  else os.path.join(ROOT, name, "i18n.ja.js") if name in SECTIONS
                   else os.path.join(ROOT, "courses", name, "i18n.ja.js"))
+        if name in SECTIONS and not os.path.isdir(os.path.dirname(target)):
+            continue
         write(target, "window.RK_JA=" + json.dumps(page, ensure_ascii=False, separators=(",", ":")) + ";\n")
         missing = sum(1 for t in d if d[t] is None)
         print(f"  {name:18} {len(d)} strings, {missing} untranslated")

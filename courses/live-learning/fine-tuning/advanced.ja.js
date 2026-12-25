@@ -292,7 +292,7 @@
     { k: 'valid', t: '有効な JSON + ラベル', drop: 36 },
     { k: 'dup', t: 'ほぼ重複ではない', drop: 88 },
     { k: 'len', t: '4〜60 語', drop: 20 },
-    { k: 'agree', t: '2 人目のラベル付けと一致', drop: 31 }
+    { k: 'agree', t: '2 人目の判定と一致', drop: 31 }
   ];
   var SD_LEFT = []; SD_F.reduce(function (n, f) { var m = n - f.drop; SD_LEFT.push(m); return m; }, SD_GEN);
   var SD_KEPT = SD_LEFT[SD_LEFT.length - 1];

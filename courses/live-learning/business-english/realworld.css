@@ -1,0 +1,34 @@
+/* English for Japanese Speakers track: Real world (realworld.js) stage visuals. Every class and id starts with ben-. */
+
+/* ---------- pro 1 · incident updates ---------- */
+.ben-r1-bars { display: flex; gap: 8px; align-items: flex-end; height: 120px; margin-top: 4px; }
+.ben-r1-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+.ben-r1-col i { display: block; width: 70%; height: 0; border-radius: 5px 5px 0 0; background: var(--red); transition: height var(--t); }
+.ben-r1-col small { margin-top: 3px; font: 500 11px/1 var(--mono); color: var(--muted); }
+.ben-r1-tm { font: 700 20px/1.25 var(--mono); }
+.ben-r1-tu { color: var(--c); }
+.ben-r1-ut { float: right; font: 500 12px/1.2 var(--mono); color: var(--muted); }
+.ben-r1-um { margin-top: 6px; font-size: 16px; }
+#ben-r1-av .ben-small, #ben-r1-tn .ben-small, #ben-r1-pm .ben-small { margin-top: 5px; color: var(--text); }
+#ben-r1-tn .ben-small b { color: var(--c); }
+
+/* ---------- pro 2 · requirements ---------- */
+.ben-r2-vt { font: 600 19px/1.4 var(--sans); margin-top: 4px; }
+.ben-r2-v { padding: 0 3px; border-radius: 5px; transition: background-color var(--t), color var(--t); }
+.ben-r2-v.ben-on { background: color-mix(in srgb, var(--red) 22%, transparent); color: var(--red); text-decoration: underline wavy; }
+.ben-r2-ig { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; margin-top: 4px; font: 500 15px/1.35 var(--sans); }
+.ben-r2-ig s { color: var(--red); }
+
+/* ---------- pro 3 · presenting ---------- */
+.ben-r3-seg { box-sizing: border-box; padding: 6px 8px; text-align: center; }
+.ben-r3-seg b { display: block; font: 600 13px/1.2 var(--sans); white-space: nowrap; }
+.ben-r3-seg small { display: block; font: 500 11px/1.2 var(--mono); color: var(--muted); }
+.ben-r3-seg.ben-on { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 30%, transparent); }
+.ben-r3-chip { font-size: 13px; }
+.ben-r3-st { font: 700 20px/1.3 var(--sans); margin: 2px 0 8px; transition: color var(--t); }
+.ben-msg .ben-r3-st { color: var(--green); }
+.ben-r3-cb { display: flex; align-items: center; gap: 10px; margin-top: 6px; font: 500 13px/1.2 var(--sans); }
+.ben-r3-cb span { width: 70px; color: var(--muted); }
+.ben-r3-cb i { display: block; height: 16px; border-radius: 6px; background: var(--blue); }
+.ben-r3-cb + .ben-r3-cb i { background: var(--green); }
+#ben-r3-bq, #ben-r3-ba { font-size: 15px; }

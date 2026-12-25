@@ -1,0 +1,52 @@
+/* Time & Energy Management, Intermediate stage visuals (intermediate.js). Every class and id starts with tem2-. */
+
+[id^="tem2-"].card .hd { white-space: normal; }
+.tem2-small { font: 500 13px/1.45 var(--sans); color: var(--text); }
+.tem2-tiny { font: 500 11px/1.3 var(--mono); color: var(--muted); margin-top: 6px; }
+.tem2-big { display: block; font: 800 26px/1.1 var(--mono); color: var(--c); }
+.tem2-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.tem2-rl { font: 600 12px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.tem2-tick { font: 500 11px/1 var(--mono); color: var(--muted); text-align: center; }
+
+/* ---------- 4. weekly plan ---------- */
+.tem2-dh { font: 700 12px/1 var(--mono); color: var(--muted); text-align: center; }
+.tem2-hl { font: 500 11px/1 var(--mono); color: var(--muted); text-align: right; }
+.tem2-blk {
+  box-sizing: border-box; padding: 4px 6px; border-radius: 7px; z-index: 3; overflow: hidden;
+  font: 600 11px/1.2 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c) 22%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--c) 65%, transparent);
+  overflow-wrap: anywhere;
+}
+.tem2-blk.tem2-rock { background: color-mix(in srgb, var(--c) 34%, var(--card)); }
+.tem2-buf, .tem2-tb.tem2-buf {
+  border-style: dashed; color: var(--muted);
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--c) 14%, var(--card)) 0 6px, var(--card) 6px 12px);
+}
+.tem2-fire { z-index: 5; color: var(--badge-ink); background: var(--c); }
+.tem2-list span { display: block; font: 500 13px/1.6 var(--sans); }
+.tem2-cap { font: 500 13px/1.5 var(--sans); }
+.tem2-out { display: flex; gap: 8px; align-items: baseline; font: 600 13px/1.35 var(--sans); padding: 5px 8px; margin-top: 5px; border-radius: 8px;
+  background: color-mix(in srgb, var(--green) 10%, transparent); }
+.tem2-out i { font-style: normal; color: var(--green); }
+.tem2-out.tem2-ok i::after { content: ' ✓'; }
+.tem2-out.tem2-ok { background: color-mix(in srgb, var(--green) 26%, transparent); }
+
+/* ---------- 5. time blocks ---------- */
+.tem2-tb {
+  box-sizing: border-box; padding: 4px 6px; border-radius: 8px; z-index: 3; overflow: hidden;
+  font: 600 12px/1.2 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c) 24%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--c) 70%, transparent);
+  display: flex; align-items: center; overflow-wrap: anywhere;
+}
+.tem2-tb.tem2-late { --c: var(--red); background: color-mix(in srgb, var(--red) 30%, var(--card)); }
+.tem2-endl { background: repeating-linear-gradient(180deg, var(--red) 0 6px, transparent 6px 11px); z-index: 2; }
+
+/* ---------- 6. focus ---------- */
+.tem2-fbar { border-radius: 10px; background: color-mix(in srgb, var(--green) 40%, var(--card)); border: 2px solid var(--green); box-sizing: border-box; }
+.tem2-lost {
+  z-index: 3; box-sizing: border-box; border-radius: 4px;
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--red) 70%, var(--card)) 0 5px, color-mix(in srgb, var(--red) 35%, var(--card)) 5px 10px);
+}
+.tem2-ping { font-size: 22px; z-index: 4; }

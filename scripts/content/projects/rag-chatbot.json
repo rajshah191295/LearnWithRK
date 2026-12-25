@@ -1,0 +1,81 @@
+{
+  "id": "rag-chatbot",
+  "group": "ai",
+  "level": "intermediate",
+  "school": "ai-data",
+  "hours": 30,
+  "stack": ["Python", "sentence-transformers", "Chroma", "Ollama", "Streamlit", "python-dotenv"],
+  "skills": [
+    ["Retrieval-augmented generation (RAG)", "検索拡張生成（RAG）"],
+    ["Text chunking", "テキストのチャンク分割"],
+    ["Embeddings and vector search", "埋め込みとベクトル検索"],
+    ["Citing sources", "出典の提示"],
+    ["Evaluating answers", "回答の評価"]
+  ],
+  "title": ["RAG chatbot over your own documents", "自分の文書に答える RAG チャットボット"],
+  "summary": [
+    "A chatbot that answers questions from your own notes or PDFs, shows where each answer came from, and is checked against a small test set.",
+    "自分のメモや PDF から質問に答え、各回答の出典を示し、小さなテストセットで確認するチャットボットを作ります。"
+  ],
+  "learn": [
+    ["Split documents into chunks and turn them into **embeddings** (lists of numbers that capture meaning)", "文書をチャンクに分け、**埋め込み**（意味を表す数値の列）に変換する"],
+    ["Store and search embeddings in a vector store such as `Chroma`", "`Chroma` などのベクトルストアに埋め込みを保存し、検索する"],
+    ["Write a prompt that makes the model answer only from the retrieved text and cite it", "取得したテキストだけを根拠に答え、出典を示すようモデルに指示するプロンプトを書く"],
+    ["Measure retrieval and answer quality with your own evaluation set", "自分で作った評価セットで、検索と回答の質を測る"],
+    ["Keep API keys out of your code and keep costs low", "API キーをコードに入れず、コストを低く抑える"]
+  ],
+  "build": [
+    ["Load a folder of `.md`, `.txt` and `.pdf` files and index them", "`.md`、`.txt`、`.pdf` のフォルダを読み込み、インデックスを作る"],
+    ["A chat page where you ask a question and get an answer", "質問すると回答が返るチャット画面"],
+    ["Every answer lists its sources: file name and page or section", "すべての回答に出典（ファイル名とページまたは節）が付く"],
+    ["The bot says \"I don't know\" when the documents do not cover the question", "文書に答えがない質問には「わかりません」と答える"],
+    ["Re-indexing only processes files that changed", "再インデックスでは変更されたファイルだけを処理する"],
+    ["An evaluation script that prints a score for a fixed list of questions", "決まった質問リストのスコアを出す評価スクリプト"]
+  ],
+  "before": ["llm", "rag", "ai-evaluation"],
+  "steps": [
+    {"t": ["Set up and choose a model", "準備とモデル選び"],
+     "d": ["Create a Python virtual environment. Use an LLM API (any provider) or a local model via `Ollama`, which is free. Put any API key in a `.env` file, load it with `python-dotenv`, and add `.env` to `.gitignore` before your first commit. Set a monthly spending limit in the provider's dashboard.",
+           "Python の仮想環境を作ります。LLM の API（どのプロバイダーでも可）か、無料で使える `Ollama` のローカルモデルを使います。API キーは `.env` ファイルに置いて `python-dotenv` で読み込み、最初のコミットの前に `.env` を `.gitignore` に加えます。プロバイダーの管理画面で月の利用上限も設定しましょう。"]},
+    {"t": ["Collect documents and write test questions", "文書を集め、テスト用の質問を書く"],
+     "d": ["Pick 10–30 documents you know well. Before building anything, write 20 questions with the expected answer and the file it comes from. Include 3–4 questions the documents cannot answer.",
+           "よく知っている文書を 10〜30 件選びます。作り始める前に、質問 20 個と、その正解と出典ファイルを書きます。文書では答えられない質問も 3〜4 個入れます。"]},
+    {"t": ["Load and chunk", "読み込みとチャンク分割"],
+     "d": ["Read the files (use `pypdf` for PDFs) and split them into chunks of a few hundred words with a small overlap. Keep the file name and page with each chunk. Print a few chunks and check they are readable and not cut mid-sentence too often.",
+           "ファイルを読み込み（PDF は `pypdf` を使います）、数百語ほどのチャンクに少し重なりを持たせて分けます。各チャンクにファイル名とページを付けておきます。いくつかチャンクを表示し、読める内容か、文の途中で切れすぎていないかを確認します。"]},
+    {"t": ["Embed and store", "埋め込みと保存"],
+     "d": ["Turn each chunk into an embedding with a free model from `sentence-transformers` (or your provider's embedding API) and save it in `Chroma`. Check it works: search for a phrase you know is in one file and see that file come back near the top.",
+           "`sentence-transformers` の無料モデル（またはプロバイダーの埋め込み API）で各チャンクを埋め込みに変え、`Chroma` に保存します。動作確認として、あるファイルにあるとわかっている言葉で検索し、そのファイルが上位に出ることを見ます。"]},
+    {"t": ["Answer with citations", "出典付きで答える"],
+     "d": ["For each question, retrieve the top few chunks and put them in the prompt with their source labels. Tell the model to answer only from these chunks, to cite the labels, and to say it does not know otherwise. Show the answer and sources in a `Streamlit` page.",
+           "質問ごとに上位数件のチャンクを取得し、出典ラベル付きでプロンプトに入れます。これらのチャンクだけから答え、ラベルを引用し、そうでなければ「わからない」と言うようモデルに指示します。回答と出典を `Streamlit` の画面に表示します。"]},
+    {"t": ["Evaluate", "評価する"],
+     "d": ["Write a script that runs your 20 questions and records two things: did the right file appear in the retrieved chunks (retrieval hit rate), and is the answer correct (mark it by hand at first). Save the results to a CSV file so you can compare runs.",
+           "20 個の質問を実行し、2 つを記録するスクリプトを書きます。正しいファイルが取得チャンクに入ったか（検索ヒット率）と、回答が正しいか（最初は手で判定します）です。結果を CSV ファイルに保存し、実行どうしを比べられるようにします。"]},
+    {"t": ["Improve one thing at a time", "1 つずつ改善する"],
+     "d": ["Change one setting, such as chunk size, overlap or the number of chunks retrieved, then re-run the evaluation. Keep a change only if the score goes up. Note each result in the README.",
+           "チャンクサイズ、重なり、取得するチャンク数などの設定を 1 つだけ変えて、評価をもう一度実行します。スコアが上がった変更だけを残します。結果はそれぞれ README に記録します。"]}
+  ],
+  "done": [
+    ["Each answer shows at least one source, and that source really contains the answer", "どの回答にも出典が 1 つ以上あり、その出典に本当に答えが書かれている"],
+    ["The unanswerable test questions get \"I don't know\", not an invented answer", "答えられないテスト質問には、作り話ではなく「わかりません」と答える"],
+    ["The evaluation script runs with one command and prints the hit rate and answer score", "評価スクリプトが 1 つのコマンドで動き、ヒット率と回答スコアを表示する"],
+    ["`git log` and the repository contain no API key; `.env` is in `.gitignore`", "`git log` とリポジトリに API キーがなく、`.env` が `.gitignore` に入っている"],
+    ["Adding a new file and re-indexing makes it searchable without rebuilding everything", "新しいファイルを追加して再インデックスすると、全体を作り直さずに検索できる"]
+  ],
+  "pitfalls": [
+    ["Skipping the evaluation set and judging by \"it looks good\". Write the questions first so you can see whether a change helps.", "評価セットを作らず「良さそう」で判断すること。変更が効いたかわかるよう、先に質問を書きましょう。"],
+    ["Losing the source when chunking. Store the file name and page with every chunk from the start, or citations become impossible.", "チャンク分割で出典情報を失うこと。最初からすべてのチャンクにファイル名とページを付けないと、出典を示せなくなります。"],
+    ["Using a different embedding model for the documents and for the questions. Both must use the same model, or the search returns noise.", "文書と質問で別の埋め込みモデルを使うこと。両方を同じモデルにしないと、検索結果が無意味になります。"],
+    ["Re-embedding every file on each run with a paid API. Cache embeddings and only process changed files to keep costs down.", "有料 API で毎回すべてのファイルを埋め込み直すこと。埋め込みをキャッシュし、変更されたファイルだけを処理してコストを抑えます。"]
+  ],
+  "stretch": [
+    ["Hybrid search: combine keyword search (BM25) with vector search", "ハイブリッド検索：キーワード検索（BM25）とベクトル検索を組み合わせる"],
+    ["A reranking step that reorders the retrieved chunks before answering", "回答前に取得チャンクを並べ替えるリランキング"],
+    ["Answer in Japanese or English, whichever the question is in", "質問の言語に合わせて日本語か英語で答える"]
+  ],
+  "show": [
+    "Write a README with a short screen recording of a question and its cited answer, a diagram of the pipeline (load, chunk, embed, retrieve, answer), and a table of your evaluation results before and after each change. Use public or made-up documents in the demo, never private ones.",
+    "README に、質問と出典付き回答の短い画面録画、パイプライン（読み込み・分割・埋め込み・検索・回答）の図、変更ごとの評価結果の前後比較表を載せます。デモには公開文書か架空の文書を使い、個人的な文書は使わないでください。"
+  ]
+}

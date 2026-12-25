@@ -1,0 +1,37 @@
+/* Kanji Builder track: Advanced lessons (curve, review calendar, bars). Every class and id starts with tkanjibuild-. */
+
+/* ---------- curve ---------- */
+.tkanjibuild-cv { position: relative; margin-top: 6px; }
+.tkanjibuild-cv svg { display: block; width: 760px; height: 240px; overflow: visible; }
+.tkanjibuild-cv .tkanjibuild-ax { fill: none; stroke: var(--line-strong); stroke-width: 2; }
+.tkanjibuild-cv .tkanjibuild-th { fill: none; stroke: var(--red); stroke-width: 1.5; stroke-dasharray: 6 5; opacity: .7; }
+.tkanjibuild-cv .tkanjibuild-ln { fill: none; stroke: var(--c); stroke-width: 3.2; stroke-linejoin: round; }
+.tkanjibuild-cv .tkanjibuild-rv { fill: var(--c); stroke: var(--card); stroke-width: 2; }
+.tkanjibuild-cv .tkanjibuild-tk { fill: var(--muted); font: 600 11.5px var(--mono); text-anchor: middle; }
+.tkanjibuild-cvl { position: absolute; font: 600 12px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.tkanjibuild-cvy { left: 0; top: 0; }
+.tkanjibuild-cvt { right: 40px; top: 92px; color: var(--red); }
+.tkanjibuild-cvx { right: 30px; top: 224px; }
+.tkanjibuild-lgs { display: flex; justify-content: center; gap: 22px; margin-top: 4px; }
+.tkanjibuild-lg { font: 600 13px/1.2 var(--sans); color: var(--text); }
+.tkanjibuild-lg i { display: inline-block; width: 18px; height: 4px; border-radius: 2px; background: var(--c); margin-right: 6px; vertical-align: middle; }
+
+/* ---------- review calendar ---------- */
+.tkanjibuild-cal { display: flex; flex-direction: column; gap: 6px; margin-top: 26px; }
+.tkanjibuild-cr { display: flex; align-items: center; gap: 2px; }
+.tkanjibuild-cr b { flex: none; width: 70px; font: 700 20px/1 var(--sans); color: var(--text); text-align: center; }
+.tkanjibuild-cr i { flex: none; width: 10px; height: 26px; border-radius: 3px; background: color-mix(in srgb, var(--gray) 14%, transparent); }
+.tkanjibuild-cr.tkanjibuild-chd b { font: 700 11.5px/1 var(--mono); color: var(--muted); }
+.tkanjibuild-cr.tkanjibuild-chd i { height: 14px; background: none; font: 600 10.5px/14px var(--mono); font-style: normal; color: var(--muted); overflow: visible; white-space: nowrap; }
+.tkanjibuild-learn { background: var(--purple) !important; }
+.tkanjibuild-rev { background: var(--green) !important; }
+.tkanjibuild-miss { background: var(--red) !important; }
+.tkanjibuild-key { display: flex; justify-content: center; gap: 22px; margin-top: 16px; font: 500 13px/1.2 var(--sans); color: var(--muted); }
+.tkanjibuild-key i { display: inline-block; width: 10px; height: 14px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+
+/* ---------- bars ---------- */
+.tkanjibuild-bars { display: grid; grid-template-columns: 170px 1fr 150px; gap: 10px 14px; align-items: center; margin-top: 22px; }
+.tkanjibuild-bl { font: 700 15px/1.25 var(--sans); color: var(--text); text-align: right; }
+.tkanjibuild-bt { height: 26px; border-radius: 8px; background: color-mix(in srgb, var(--gray) 12%, transparent); }
+.tkanjibuild-bb { height: 100%; border-radius: 8px; background: color-mix(in srgb, var(--c) 70%, transparent); }
+.tkanjibuild-bv { font: 700 14px/1.2 var(--mono); color: var(--text); }

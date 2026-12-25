@@ -1,0 +1,80 @@
+/* How to Learn a New Domain Fast — Intermediate stage visuals (intermediate.js). Every class and id starts with tlearnadoma-m-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it. */
+
+.tlearnadoma-m-off { display: none !important; }
+.tlearnadoma-m-sub { font: 500 12.5px/1.3 var(--mono); color: var(--muted); }
+.tlearnadoma-m-note { margin-top: 8px; font: 700 13px/1.3 var(--mono); color: var(--red); }
+.tlearnadoma-m-note.tlearnadoma-m-ok { color: var(--green); }
+.tlearnadoma-m-li { padding: 4px 8px; margin-top: 5px; border-radius: 7px; font: 500 13.5px/1.3 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); box-shadow: inset 3px 0 0 var(--c, var(--gray)); }
+
+/* ---------- 1. swimlanes ---------- */
+.tlearnadoma-m-pool { box-sizing: border-box; border: 1.5px solid var(--line-strong); border-radius: 12px; overflow: visible; }
+.tlearnadoma-m-lane { position: absolute; left: 0; right: 0; box-sizing: border-box; border-top: 1.5px dashed var(--line-strong); }
+.tlearnadoma-m-lane:first-child { border-top: 0; }
+.tlearnadoma-m-lane:nth-child(even) { background: color-mix(in srgb, var(--surface-2) 55%, transparent); }
+.tlearnadoma-m-lane b {
+  position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 92px;
+  font: 700 13px/1.2 var(--mono); color: var(--muted);
+}
+.tlearnadoma-m-bx {
+  --c: var(--blue); box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: 3px 6px; border-radius: 9px; z-index: 3; font: 600 12.5px/1.2 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c) 12%, var(--card)); border: 2px solid color-mix(in srgb, var(--c) 60%, transparent);
+  box-shadow: 0 6px 14px -10px rgba(15, 20, 40, .5);
+}
+.tlearnadoma-m-bx.tlearnadoma-m-m { --c: var(--red); border-style: dashed; }
+.tlearnadoma-m-bx.tlearnadoma-m-m span::before { content: '✎ '; }
+.tlearnadoma-m-bx.tlearnadoma-m-d { --c: var(--amber); border-radius: 22px; }
+.tlearnadoma-m-bx.tlearnadoma-m-d::before {
+  content: '◇'; position: absolute; top: -9px; left: 50%; transform: translateX(-50%); font-size: 13px; line-height: 1; color: var(--amber);
+  background: var(--card); padding: 0 2px;
+}
+.tlearnadoma-m-bx.tlearnadoma-m-exc { --c: var(--purple); }
+.tlearnadoma-m-bx.tlearnadoma-m-new { --c: var(--green); }
+.tlearnadoma-m-bx.tlearnadoma-m-new.tlearnadoma-m-exc { --c: var(--purple); }
+.wire.tlearnadoma-m-wx { stroke: var(--purple); }
+.wire.tlearnadoma-m-hand { stroke: var(--red); stroke-width: 3.2; }
+.tlearnadoma-m-stats { display: flex; gap: 12px; }
+.tlearnadoma-m-srow {
+  flex: 1; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 8px;
+  background: color-mix(in srgb, var(--c) 10%, transparent); font: 500 13px/1.2 var(--mono); color: var(--text);
+}
+.tlearnadoma-m-srow b { font: 700 16px/1 var(--mono); color: var(--c); white-space: nowrap; }
+
+/* ---------- 2. interviews ---------- */
+.tlearnadoma-m-who { --c: var(--blue); text-align: center; z-index: 3; transition: opacity var(--t), filter var(--t); }
+.tlearnadoma-m-who.purple { --c: var(--purple); }
+.tlearnadoma-m-who.amber { --c: var(--amber); }
+.tlearnadoma-m-av {
+  display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: 0 auto 4px; border-radius: 50%;
+  font: 700 18px/1 var(--sans); font-style: normal; color: var(--badge-ink); background: var(--c);
+}
+.tlearnadoma-m-who b { display: block; font: 700 13.5px/1.2 var(--sans); color: var(--text); }
+.tlearnadoma-m-who small { display: block; font: 500 12px/1.2 var(--mono); color: var(--muted); }
+.tlearnadoma-m-who.tlearnadoma-m-dim { opacity: .45; }
+.tlearnadoma-m-bub {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 12px; z-index: 4; font: 500 14px/1.35 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .5);
+}
+.tlearnadoma-m-bar { display: grid; grid-template-columns: 58px 1fr 40px; gap: 8px; align-items: center; margin-top: 8px; }
+.tlearnadoma-m-bar span { font: 500 13px/1.2 var(--mono); color: var(--text); }
+.tlearnadoma-m-bar b { font: 700 14px/1 var(--mono); color: var(--text); text-align: right; }
+.tlearnadoma-m-track { height: 16px; border-radius: 8px; background: var(--surface-2); }
+.tlearnadoma-m-track i {
+  display: block; height: 100%; width: 0; border-radius: 8px; background: var(--c);
+  transition: width calc(.9s / var(--spd)) ease;
+}
+
+/* ---------- 3. systems and data ---------- */
+.wire.tlearnadoma-m-wa { stroke: var(--green); }
+.wire.tlearnadoma-m-wm { stroke: var(--red); stroke-dasharray: .04 .025; }
+.wire.tlearnadoma-m-wm.drawn { stroke-dashoffset: 0; }
+.tlearnadoma-m-tr { display: flex; justify-content: space-between; gap: 10px; padding: 5px 8px; margin-top: 5px; border-radius: 7px;
+  background: color-mix(in srgb, var(--c) 10%, transparent); font: 500 13px/1.25 var(--mono); }
+.tlearnadoma-m-tr b { font-weight: 700; text-align: right; }
+.tlearnadoma-m-big { font: 800 26px/1.1 var(--mono); color: var(--blue); }
+.tlearnadoma-m-big.red { color: var(--red); }
+#tlearnadoma-m-sum { text-align: center; font: 500 13px/1.3 var(--mono); }

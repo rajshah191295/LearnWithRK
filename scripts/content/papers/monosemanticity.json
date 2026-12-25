@@ -1,0 +1,79 @@
+{
+  "id": "monosemanticity",
+  "kind": "paper",
+  "year": 2023,
+  "authors": "Bricken et al.",
+  "org": "Anthropic",
+  "venue": "Transformer Circuits Thread",
+  "url": "https://transformer-circuits.pub/2023/monosemantic-features",
+  "family": "interpretability",
+  "builds": ["induction-heads"],
+  "tracks": ["ai-safety", "llm", "neural"],
+  "title": ["Towards Monosemanticity: Decomposing Language Models With Dictionary Learning", "Towards Monosemanticity: Decomposing Language Models With Dictionary Learning（辞書学習による言語モデルの分解）"],
+  "short": ["Sparse autoencoders", "スパースオートエンコーダ"],
+  "one": [
+    "A sparse autoencoder can split a small language model's tangled neuron activations into thousands of features, each of which mostly means one understandable thing.",
+    "スパースオートエンコーダを使うと、小さな言語モデルの絡み合ったニューロンの活性を数千もの特徴に分けられ、その 1 つ 1 つがおおむね 1 つの理解できる意味を持つことを示しました。"
+  ],
+  "problem": [
+    "To understand a network, it would help if each neuron meant one thing. In practice most neurons are **polysemantic**: one neuron may fire for several unrelated things, such as a foreign script, citations and web requests. A leading explanation is **superposition**: the model represents more concepts than it has neurons by storing them as overlapping directions, so no single neuron lines up with one concept.",
+    "ネットワークを理解するには、各ニューロンが 1 つのことを意味していると助かります。しかし実際には、ほとんどのニューロンは**多義的（polysemantic）**です。1 つのニューロンが、外国語の文字、引用、Web のリクエストなど、互いに関係のない複数のものに反応したりします。有力な説明が**重ね合わせ（superposition）**です。モデルは概念を重なり合った方向として保存することで、ニューロンの数より多くの概念を表しており、そのため 1 つのニューロンが 1 つの概念にそろうことはありません。"
+  ],
+  "idea": [
+    "Use **dictionary learning** to undo the superposition. Train a **sparse autoencoder** on the model's activations: it rewrites each activation as a combination of a much larger set of directions, called **features**, with only a few active at a time. If the method works, each feature should be **monosemantic**, meaning one thing.",
+    "**辞書学習**で重ね合わせをほどきます。モデルの活性で**スパースオートエンコーダ**を学習し、各活性を、**特徴**と呼ぶずっと大きな方向の集合の組み合わせとして書き直します。一度に活性化する特徴はわずかです。うまくいけば、各特徴は**単義的（monosemantic）**、つまり 1 つのことを意味するはずです。"
+  ],
+  "how": [
+    ["Pick a small model: a one-layer Transformer whose MLP layer has 512 neurons, and collect its MLP activations over a very large amount of text.", "小さなモデルを選びます。MLP 層に 512 個のニューロンを持つ 1 層の Transformer で、大量のテキストに対するその MLP の活性を集めます。"],
+    ["The encoder maps each 512-number activation to a much wider vector of feature activations, with a ReLU so they are zero or positive.", "エンコーダは、512 個の数からなる各活性を、ずっと幅の広い特徴の活性のベクトルに変換します。ReLU を使うので、値はゼロか正になります。"],
+    ["The decoder rebuilds the original activation as a weighted sum of feature directions.", "デコーダは、特徴の方向の重み付き和として元の活性を復元します。"],
+    ["Train with two goals: rebuild the activation accurately, and keep most feature activations at zero (an L1 sparsity penalty).", "2 つの目標で学習します。活性を正確に復元することと、ほとんどの特徴の活性をゼロに保つこと（L1 のスパース性の罰則）です。"],
+    ["Interpret features by looking at the texts that activate them most, and check them with human review, automated scoring by a language model, and by turning features on to see how the model's output changes.", "特徴を最も強く活性化させるテキストを見て解釈し、人による確認、言語モデルによる自動の採点、そして特徴を人為的に活性化させてモデルの出力がどう変わるかを見ることで検証します。"]
+  ],
+  "results": [
+    ["Many features were clearly monosemantic, for example features for DNA sequences, Arabic script, base64 strings, Hebrew text and legal language, while the model's neurons were much harder to interpret.", "多くの特徴ははっきりと単義的で、たとえば DNA の配列、アラビア文字、base64 の文字列、ヘブライ語の文、法律の言葉に反応する特徴がありました。一方、モデルのニューロンはずっと解釈しにくいものでした。"],
+    ["Turning a feature on changed the model's output in the expected way, which suggests the features are used by the model and not just found in the data.", "特徴を人為的に活性化させると、モデルの出力は予想どおりに変わりました。特徴がデータの中に見つかるだけでなく、モデルが実際に使っていることを示しています。"],
+    ["Larger dictionaries showed **feature splitting**: one broad feature in a small dictionary split into several finer ones in a larger dictionary. Similar features also appeared across separately trained models.", "辞書を大きくすると**特徴の分裂**が見られました。小さな辞書での 1 つの大まかな特徴が、大きな辞書ではより細かいいくつかの特徴に分かれたのです。また、別々に学習したモデルの間でも似た特徴が現れました。"]
+  ],
+  "why": [
+    "Sparse autoencoders became the main tool for finding features inside language models. Anthropic later scaled the method to a production model, Claude 3 Sonnet, and other labs released open feature sets for their models. Features give a way to audit, monitor and even steer what a model represents.",
+    "スパースオートエンコーダは、言語モデルの内部の特徴を見つける主な道具になりました。Anthropic は後にこの手法を実運用のモデルである Claude 3 Sonnet にまで拡大し、他の研究機関も自分たちのモデルの特徴の集合を公開しました。特徴は、モデルが何を表しているかを監査し、監視し、さらには操作するための手段になります。"
+  ],
+  "limits": [
+    ["The study used a tiny one-layer model, and scaling to large models is far more costly.", "この研究は非常に小さな 1 層のモデルを使っており、大きなモデルへの拡大はずっと費用がかかります。"],
+    ["The autoencoder does not rebuild the activations perfectly, so some of what the model computes is missed.", "オートエンコーダは活性を完全には復元できないので、モデルが計算していることの一部は取りこぼされます。"],
+    ["Some features never activate or are hard to interpret, and the number of features you get depends on the dictionary size you choose.", "まったく活性化しない特徴や解釈の難しい特徴もあり、得られる特徴の数は選んだ辞書の大きさに左右されます。"]
+  ],
+  "next": [
+    ["Scaling Monosemanticity (2024) applied sparse autoencoders to Claude 3 Sonnet and found abstract, multilingual and multimodal features.", "Scaling Monosemanticity（2024）はスパースオートエンコーダを Claude 3 Sonnet に適用し、抽象的で、多言語・マルチモーダルな特徴を見つけました。"],
+    ["Other labs trained and released sparse autoencoders for open models, such as Gemma Scope.", "他の研究機関も、Gemma Scope のようにオープンなモデル向けのスパースオートエンコーダを学習して公開しました。"],
+    ["Circuit-tracing work used features as building blocks to map how a model computes a specific answer.", "回路をたどる研究は、特徴を部品として、モデルが特定の答えをどう計算するかを地図のように描きました。"]
+  ],
+  "read": [
+    ["Start with the overview and summary of findings at the top of the page.", "ページの冒頭にある概要と発見のまとめから始めましょう。"],
+    ["Read the problem setup on superposition and why neurons are polysemantic.", "重ね合わせと、なぜニューロンが多義的になるのかを説明した問題設定を読みます。"],
+    ["Then read one detailed feature analysis, such as the Arabic or DNA feature, to see how a feature is checked.", "次に、アラビア文字や DNA の特徴のような、詳しい特徴の分析を 1 つ読み、特徴がどう検証されるかを見ましょう。"],
+    ["Explore the interactive feature browser that comes with the paper.", "論文に付属している対話式の特徴ブラウザを触ってみましょう。"]
+  ],
+  "terms": [
+    {"t": ["Polysemantic neuron", "多義的なニューロン"], "d": ["A neuron that responds to several unrelated things.", "互いに関係のない複数のものに反応するニューロン。"]},
+    {"t": ["Superposition", "重ね合わせ"], "d": ["A model storing more concepts than it has neurons by using overlapping directions in activation space.", "活性の空間で重なり合った方向を使うことで、モデルがニューロンの数より多くの概念を保存すること。"]},
+    {"t": ["Sparse autoencoder", "スパースオートエンコーダ"], "d": ["An autoencoder trained to rebuild its input from a wide set of units, only a few of which are active at once.", "幅の広いユニットの集合から入力を復元するよう学習するオートエンコーダ。一度に活性化するユニットはわずかです。"]},
+    {"t": ["Feature", "特徴"], "d": ["A direction in activation space that corresponds to one understandable property of the input.", "入力の 1 つの理解できる性質に対応する、活性の空間の方向。"]},
+    {"t": ["Dictionary learning", "辞書学習"], "d": ["Learning a set of basic directions so each data point can be written as a sparse combination of them.", "各データ点をまばらな組み合わせで書けるような、基本となる方向の集合を学ぶこと。"]}
+  ],
+  "quiz": [
+    {"q": ["What problem do sparse autoencoders address in this paper?", "この論文で、スパースオートエンコーダはどんな問題に取り組みますか？"],
+     "o": [["Slow training", "学習が遅いこと"], ["Neurons that each respond to many unrelated things", "各ニューロンが関係のない多くのものに反応すること"], ["Too little training data", "学習データが少なすぎること"], ["Image noise", "画像のノイズ"]],
+     "a": 1,
+     "e": ["Features from the autoencoder are much more often about one thing than the original neurons.", "オートエンコーダの特徴は、元のニューロンよりずっと多くの場合、1 つのことに対応します。"]},
+    {"q": ["Why does the training loss include a sparsity penalty?", "学習の損失にスパース性の罰則が含まれるのはなぜですか？"],
+     "o": [["To make the model larger", "モデルを大きくするため"], ["To speed up the GPU", "GPU を速くするため"], ["So only a few features are active for each input", "各入力で活性化する特徴をわずかにするため"], ["To remove the decoder", "デコーダを取り除くため"]],
+     "a": 2,
+     "e": ["Sparsity pushes each feature to cover one specific thing rather than many.", "スパース性によって、各特徴は多くのことではなく 1 つの特定のことを担うようになります。"]},
+    {"q": ["What is feature splitting?", "特徴の分裂とは何ですか？"],
+     "o": [["One broad feature becomes several finer ones in a larger dictionary", "大きな辞書で 1 つの大まかな特徴がより細かいいくつかの特徴に分かれること"], ["A neuron breaking during training", "学習中にニューロンが壊れること"], ["Splitting the model across GPUs", "モデルを複数の GPU に分けること"], ["Dividing text into tokens", "テキストをトークンに分けること"]],
+     "a": 0,
+     "e": ["Dictionary size sets how finely the model's concepts are divided.", "辞書の大きさによって、モデルの概念がどれだけ細かく分けられるかが決まります。"]}
+  ]
+}

@@ -1,0 +1,17 @@
+/* Intermediate lessons: every class and id starts with tst-m- (shared tst- pieces are in core.css) */
+.tst-m-layer {
+  box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
+  padding: 6px 10px; border-radius: 8px; color: var(--text); text-align: center;
+  font: 600 13px/1.3 var(--sans);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+  transition: left var(--t), top var(--t), width var(--t), opacity var(--t), box-shadow var(--t);
+}
+.tst-m-layer b { font-family: var(--mono); }
+.tst-m-gut { display: inline-block; width: 10px; height: 14px; border-radius: 3px; margin-right: 8px; vertical-align: middle; background: var(--surface-2); }
+.tst-m-gut.on { background: var(--green); }
+.tst-m-gut.half { background: var(--amber); }
+.tst-m-code { font: 500 12.5px/1.3 var(--mono); padding: 4px 6px; border-radius: 6px; margin-top: 3px; white-space: pre; }
+.tst-m-code.hot { background: color-mix(in srgb, var(--red) 18%, transparent); }
+.tst-m-db td { padding: 3px 10px; font: 500 12.5px/1.3 var(--mono); border-bottom: 1px solid var(--line); }
+.tst-m-db th { padding: 3px 10px; font: 700 11px/1.3 var(--mono); color: var(--muted); text-align: left; }

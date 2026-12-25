@@ -1,0 +1,79 @@
+{
+  "id": "business-email-set",
+  "group": "japanese",
+  "level": "intermediate",
+  "school": "japanese",
+  "hours": 10,
+  "stack": ["Jisho.org", "Google Docs", "Anki"],
+  "skills": [
+    ["Business email structure", "ビジネスメールの構成"],
+    ["Keigo (honorific and humble forms)", "敬語（尊敬語と謙譲語）"],
+    ["Set phrases", "定型表現"],
+    ["Requests, apologies and follow-ups", "依頼・おわび・フォローアップ"]
+  ],
+  "title": ["Business email set in Japanese", "日本語のビジネスメール集"],
+  "summary": [
+    "Write three Japanese business emails, a request, an apology and a follow-up, using the standard structure and set phrases, and build a reusable phrase sheet.",
+    "依頼、おわび、フォローアップの 3 通の日本語ビジネスメールを、標準的な構成と定型表現で書き、使い回せる表現集を作ります。"
+  ],
+  "learn": [
+    ["Follow the usual structure: subject, addressee, opening, name, main point, details, closing, signature", "一般的な構成に従う：件名、宛名、あいさつ、名乗り、要件、詳細、結び、署名"],
+    ["Choose between 尊敬語 (raising the other person) and 謙譲語 (lowering yourself) correctly", "尊敬語（相手を高める）と謙譲語（自分を低める）を正しく使い分ける"],
+    ["Use **cushion words** (クッション言葉) that soften a request or refusal", "依頼や断りをやわらげる**クッション言葉**を使う"],
+    ["Write a clear subject line and get to the point in the first lines", "わかりやすい件名を書き、最初の数行で要件を伝える"]
+  ],
+  "build": [
+    ["A request email: asking a client contact to review a document by a date", "依頼メール：取引先の担当者に、期日までに資料の確認をお願いする"],
+    ["An apology email: a delivery is late, with the cause, the new date and a prevention step", "おわびメール：納品の遅れについて、原因、新しい日付、再発防止策を伝える"],
+    ["A follow-up email: a polite reminder when there has been no reply", "フォローアップメール：返信がないときの丁寧な催促"],
+    ["An English version of each email, so the meaning can be checked", "意味を確認できるよう、各メールの英語版"],
+    ["A phrase sheet of set phrases sorted by email part, all in your own example sentences", "メールの部分ごとに並べた定型表現集（例文はすべて自作）"],
+    ["A checklist for reviewing any Japanese business email", "日本語のビジネスメールを見直すためのチェックリスト"]
+  ],
+  "before": ["business-japanese", "japanese-culture", "communication"],
+  "steps": [
+    {"t": ["Set the scene", "場面を決める"],
+     "d": ["Invent a fictional setting: your company (for example Sakura Systems), a client company, the people and their roles. For each email, write in English who it is to, what you need and by when. Use only fictional names and companies.",
+           "架空の設定を作ります。自分の会社（例：Sakura Systems）、取引先、登場人物とその役割です。各メールについて、誰宛てか、何が必要か、いつまでかを英語で書きます。名前や会社はすべて架空のものにします。"]},
+    {"t": ["Learn the structure", "構成を学ぶ"],
+     "d": ["Write the skeleton that all three emails share: subject, addressee with 様, opening line, your company and name, main point, details, closing line, signature. Note where the three emails differ.",
+           "3 通に共通する骨組みを書きます。件名、様 を付けた宛名、あいさつの 1 文、会社名と名前、要件、詳細、結びの 1 文、署名です。3 通で違う所もメモします。"]},
+    {"t": ["Build the phrase sheet", "表現集を作る"],
+     "d": ["For each part of an email, collect two or three set phrases, such as `お世話になっております` for the opening or `よろしくお願いいたします` for the closing. Write your own example sentence for each, fitted to your fictional scene. Do not copy example emails from books or websites.",
+           "メールの各部分について、定型表現を 2〜3 個集めます。例えば、あいさつの `お世話になっております` や、結びの `よろしくお願いいたします` です。それぞれに、自分の架空の場面に合わせた例文を自分で書きます。本や Web サイトのメール例は写しません。"]},
+    {"t": ["Write the request", "依頼メールを書く"],
+     "d": ["State the request in the first lines, give the date and what you need, and soften it with a cushion word such as `お手数ですが`. Use humble forms for your actions (`お送りします`) and honorific forms for theirs (`ご確認ください`).",
+           "最初の数行で依頼を伝え、期日と必要なものを書き、`お手数ですが` などのクッション言葉でやわらげます。自分の行為には謙譲語（`お送りします`）、相手の行為には尊敬語（`ご確認ください`）を使います。"]},
+    {"t": ["Write the apology and the follow-up", "おわびとフォローアップを書く"],
+     "d": ["In the apology, apologise clearly at the start, then give the cause in one or two sentences, the new date and what you will change. In the follow-up, do not blame the reader; assume the email was missed and offer to resend.",
+           "おわびでは、最初にはっきり謝り、その後 1〜2 文で原因、新しい日付、改善することを書きます。フォローアップでは相手を責めず、メールが見落とされた可能性を前提に、再送を申し出ます。"]},
+    {"t": ["Review with a checklist", "チェックリストで見直す"],
+     "d": ["Make a checklist: subject says the topic and action; 様 after the name; no 尊敬語 for yourself; no double keigo (such as `おっしゃられる`); the request and date are in the first lines; one topic per email. Check each email and fix what fails.",
+           "チェックリストを作ります。件名に話題と必要な行動がある、名前の後に 様 がある、自分に尊敬語を使っていない、二重敬語（`おっしゃられる` など）がない、依頼と期日が最初の数行にある、1 通に 1 つの話題、などです。各メールを確認し、合わない所を直します。"]},
+    {"t": ["Get feedback and practise", "意見をもらい、練習する"],
+     "d": ["Ask a teacher or fluent colleague to read the three emails and note every change. Put the corrected phrases into `Anki`. A week later, write a fresh request email without looking, then compare.",
+           "先生か日本語が堪能な同僚に 3 通を読んでもらい、直された所をすべて記録します。直した表現を `Anki` に入れます。1 週間後、何も見ずに新しい依頼メールを書いて比べます。"]}
+  ],
+  "done": [
+    ["Each email has all parts of the structure, from subject to signature", "どのメールにも、件名から署名まで構成のすべての部分がある"],
+    ["The main request or apology appears within the first three lines after the opening", "主な依頼やおわびが、あいさつの後 3 行以内に出てくる"],
+    ["The checklist finds no 尊敬語 used for yourself and no double keigo", "チェックリストで確認して、自分への尊敬語も二重敬語もない"],
+    ["Every phrase on the phrase sheet has its own example sentence that you wrote", "表現集のすべての表現に、自分で書いた例文がある"],
+    ["The English versions say the same as the Japanese, item for item", "英語版が、項目ごとに日本語と同じ内容を伝えている"]
+  ],
+  "pitfalls": [
+    ["Mixing up whose action it is, for example asking the reader to `拝見してください` (a humble verb) instead of `ご覧ください`. Ask \"whose action is this?\" for every verb.", "誰の行為かを取り違えること。例えば `ご覧ください` ではなく、謙譲語を使って `拝見してください` と相手に頼むことです。動詞ごとに「これは誰の行為か」を確かめます。"],
+    ["Burying the request after a long opening. Japanese emails are polite, but the reader still wants the point early.", "長いあいさつの後に依頼を埋もれさせること。日本語のメールは丁寧ですが、読み手は要件を早く知りたいものです。"],
+    ["Stacking keigo until it becomes wrong, for example double keigo. Polite and correct beats extra polite.", "敬語を重ねすぎて誤りになること。二重敬語がその例です。余分に丁寧にするより、丁寧で正しいほうが大切です。"],
+    ["An apology with no new date or next step. Always say what happens next.", "新しい日付や次の対応のないおわび。次に何が起こるかを必ず伝えましょう。"]
+  ],
+  "stretch": [
+    ["Add a fourth email: politely declining a request", "4 通目として、依頼を丁寧に断るメールを加える"],
+    ["Write a casual-but-polite Slack version of the follow-up and compare the tone", "フォローアップを、くだけすぎない丁寧な Slack 版でも書き、口調を比べる"],
+    ["Turn the phrase sheet into a small searchable web page", "表現集を、検索できる小さな Web ページにする"]
+  ],
+  "show": [
+    "Keep the three emails (Japanese and English), the phrase sheet and the checklist in one document. Add a short section listing the corrections you received and what you learned from each. Note that all people and companies are fictional.",
+    "3 通のメール（日本語と英語）、表現集、チェックリストを 1 つの文書にまとめます。受けた訂正とそれぞれから学んだことを短くまとめた節を加えます。登場する人物と会社はすべて架空であると明記します。"
+  ]
+}

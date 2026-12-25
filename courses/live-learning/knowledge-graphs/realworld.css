@@ -1,0 +1,13 @@
+/* Graph ML & Knowledge Graphs track: Real-world lessons. Every class and id starts with tknowledgeg-.
+ * Shared pieces (nodes, edges, boxes, tables) live in core.css. */
+
+/* numbered facts in the GraphRAG prompt */
+.tknowledgeg-fx { font-size: 11px; line-height: 1.6; }
+.tknowledgeg-fx span { display: block; }
+
+/* a shaded zone around a suspicious group */
+.tknowledgeg-zone {
+  box-sizing: border-box; border-radius: 18px; z-index: 0;
+  border: 2px dashed color-mix(in srgb, var(--c) 60%, transparent);
+  background: color-mix(in srgb, var(--c) 7%, transparent);
+}

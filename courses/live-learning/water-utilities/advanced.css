@@ -1,0 +1,43 @@
+/* Water & Utilities: Advanced lessons. Every class and id starts with twaterutili- (shared kit in core.css). */
+
+/* ---------- a1 pipe renewal ---------- */
+.twaterutili-a1-r { display: grid; grid-template-columns: 92px 1fr 60px; align-items: center; gap: 8px; font: 500 12px/1.3 var(--mono); margin-top: 3px; padding: 1px 4px; border-radius: 6px; border: 1.5px solid transparent; }
+.twaterutili-a1-r .twaterutili-hbar { margin-top: 0; }
+.twaterutili-a1-r b { font-weight: 600; white-space: nowrap; }
+.twaterutili-a1-r em { font-style: normal; text-align: right; font-weight: 700; white-space: nowrap; }
+.twaterutili-a1-r.twaterutili-hl { background: color-mix(in srgb, var(--c) 14%, transparent); box-shadow: none; }
+.twaterutili-a1-mx { display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(5, 1fr); gap: 2px; }
+.twaterutili-a1-mx > i { display: block; border-radius: 4px; background: color-mix(in srgb, var(--c) 22%, var(--card)); }
+.twaterutili-a1-pin, .twaterutili-a2-pin {
+  box-sizing: border-box; text-align: center; font: 700 11px/1.2 var(--mono); padding: 2px 3px; border-radius: 999px;
+  background: var(--card); color: var(--text); border: 1.5px solid var(--line-strong); z-index: 4; white-space: nowrap;
+  transition: background-color var(--t), border-color var(--t), color var(--t);
+}
+.twaterutili-a1-sel { background: var(--text); color: var(--card); border-color: var(--text); }
+.twaterutili-a1-tbl { width: 100%; border-collapse: collapse; font: 500 11.5px/1.25 var(--sans); color: var(--text); }
+.twaterutili-a1-tbl th { text-align: left; font: 600 11px/1.2 var(--mono); color: var(--muted); padding: 2px 4px; border-bottom: 1px solid var(--line-strong); }
+.twaterutili-a1-tbl td { padding: 3px 4px; border-bottom: 1px solid var(--line); }
+.twaterutili-a1-tbl td:last-child { white-space: nowrap; text-align: right; font-family: var(--mono); }
+.twaterutili-a1-tbl tr { transition: background-color var(--t); }
+.twaterutili-a1-tbl tr.twaterutili-a1-on { background: color-mix(in srgb, var(--green) 18%, transparent); }
+
+/* ---------- a2 rules and risks ---------- */
+.twaterutili-a2-hm { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 3px; }
+.twaterutili-a2-hm > i { display: block; border-radius: 6px; background: color-mix(in srgb, var(--c) 20%, var(--card)); }
+.twaterutili-a2-pin { font: 600 10.5px/1.15 var(--sans); white-space: normal; border-radius: 8px; padding: 2px 4px; }
+.twaterutili-a2-c { display: grid; grid-template-columns: 112px 1fr; gap: 8px; align-items: start; font: 500 11.5px/1.3 var(--sans); padding: 3px 5px; margin-top: 3px; border-radius: 6px; opacity: .35; transition: opacity var(--t), background-color var(--t); }
+.twaterutili-a2-c b { color: var(--c); font-weight: 700; }
+.twaterutili-a2-c.twaterutili-a2-on { opacity: 1; background: color-mix(in srgb, var(--c) 10%, transparent); }
+
+/* ---------- a3 AI use cases ---------- */
+.twaterutili-a3-plot { position: relative; display: flex; justify-content: space-around; align-items: flex-end; height: 150px; padding-top: 4px; }
+.twaterutili-a3-g { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.twaterutili-a3-g small { text-align: center; }
+.twaterutili-a3-bars { display: flex; align-items: flex-end; gap: 8px; height: 110px; }
+.twaterutili-a3-b { position: relative; display: block; width: 38px; height: calc(var(--v, 0) * 1.3%); min-height: 2px; background: color-mix(in srgb, var(--c) 70%, transparent); border-radius: 5px 5px 0 0; transition: height var(--t), box-shadow var(--t); }
+.twaterutili-a3-b em { position: absolute; left: -6px; right: -6px; bottom: calc(100% + 2px); text-align: center; font: 700 11.5px/1.2 var(--mono); font-style: normal; color: var(--text); opacity: 0; transition: opacity var(--t); }
+.twaterutili-a3-b.twaterutili-on em { opacity: 1; }
+.twaterutili-a3-hl { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 35%, transparent); }
+.twaterutili-a3-key { position: absolute; top: 0; left: 4px; display: flex; flex-direction: column; gap: 2px; font: 500 11px/1.2 var(--sans); color: var(--muted); }
+.twaterutili-a3-key span { display: flex; align-items: center; gap: 5px; }
+.twaterutili-a3-key i { width: 10px; height: 10px; border-radius: 3px; background: var(--c); display: block; }

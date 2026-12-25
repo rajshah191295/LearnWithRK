@@ -1,0 +1,84 @@
+/* JLPT N5 (original) track — Intermediate (mid) lesson styles. Every class and id starts with tjlptn5-m-.
+ * Shared tjlptn5- styles (Japanese text, tiles, grids, bubbles, figures) live in core.css. */
+.tjlptn5-m-off { opacity: 0; }
+.tjlptn5-m-left { justify-content: flex-start; }
+
+/* 1. particles: sentence blocks */
+.tjlptn5-m-blocks { display: flex; justify-content: center; gap: 8px; }
+.tjlptn5-m-blk {
+  min-width: 96px; text-align: center; padding: 6px 10px; border-radius: 12px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+  transition: opacity var(--t), background-color var(--t), box-shadow var(--t);
+}
+.tjlptn5-m-blk .tjlptn5-jp { font-size: 19px; white-space: nowrap; }
+.tjlptn5-m-blk .tjlptn5-ro { display: block; font-size: 11.5px; }
+.tjlptn5-m-blk small { display: block; font: 600 11px/1.3 var(--sans); text-transform: uppercase; letter-spacing: .03em; color: var(--c, var(--muted)); }
+.tjlptn5-m-pt { font-style: normal; margin-left: 2px; padding: 0 4px; border-radius: 6px; color: var(--c, var(--text)); background: color-mix(in srgb, var(--c, var(--gray)) 22%, transparent); }
+.tjlptn5-m-tr { text-align: center; }
+.tjlptn5-m-tr .tjlptn5-en { font-size: 15px; }
+.tjlptn5-m-rc { box-sizing: border-box; display: flex; align-items: center; gap: 16px; }
+.tjlptn5-m-big { font: 800 48px/1 var(--sans); color: var(--c); width: 62px; text-align: center; flex: none; }
+.tjlptn5-m-ex { font: 500 14px/1.4 var(--sans); color: var(--text); }
+.tjlptn5-m-q { margin-top: 8px; padding: 8px 12px; }
+.tjlptn5-m-q .tjlptn5-jp { font-size: 18px; }
+
+/* 2. verbs */
+.tjlptn5-m-vr { display: grid; grid-template-columns: 112px 16px 1fr 70px; align-items: center; gap: 6px; padding: 4px 8px; }
+.tjlptn5-m-vr .tjlptn5-jp { font-size: 16px; line-height: 1.45; }
+.tjlptn5-m-dict small { display: block; font: 500 11px/1.2 var(--sans); color: var(--muted); }
+.tjlptn5-m-vr > i { font-style: normal; color: var(--muted); }
+.tjlptn5-m-vr > b { font: 700 16px/1.2 var(--sans); color: var(--text); }
+.tjlptn5-m-grp { font: 600 11px/1.2 var(--mono); color: var(--c); text-align: right; }
+.tjlptn5-m-g2 { display: grid; grid-template-columns: 96px 1fr 1fr; gap: 6px; align-items: center; }
+.tjlptn5-m-ax { font: 600 11.5px/1.2 var(--mono); color: var(--muted); text-align: center; }
+.tjlptn5-m-cell {
+  text-align: center; padding: 8px 4px; border-radius: 10px;
+  border: 1.5px solid color-mix(in srgb, var(--c) 55%, transparent); background: color-mix(in srgb, var(--c) 10%, var(--card));
+  transition: opacity var(--t), background-color var(--t), box-shadow var(--t);
+}
+.tjlptn5-m-cell b { display: block; font: 700 17px/1.3 var(--sans); color: var(--text); white-space: nowrap; }
+.tjlptn5-m-cell small { display: block; font: 500 11px/1.2 var(--mono); color: var(--c); }
+.tjlptn5-m-tl { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); padding-top: 4px; }
+.tjlptn5-m-rail { position: absolute; left: 12%; right: 12%; top: 11px; height: 3px; border-radius: 2px; background: var(--line-strong); }
+.tjlptn5-m-tp { position: relative; text-align: center; opacity: .4; transition: opacity var(--t); }
+.tjlptn5-m-tp i { display: block; width: 14px; height: 14px; margin: 0 auto 4px; border-radius: 50%; background: var(--card); border: 3px solid var(--accent); }
+.tjlptn5-m-tp b { display: block; font: 700 15px/1.2 var(--sans); color: var(--text); }
+.tjlptn5-m-tp small { display: block; font: 500 11px/1.2 var(--mono); color: var(--muted); }
+.tjlptn5-m-tp.tjlptn5-on { opacity: 1; box-shadow: none; background: none; }
+.tjlptn5-m-tp.tjlptn5-on i { background: var(--accent); }
+.tjlptn5-m-sx .tjlptn5-jp { font-size: 17px; }
+
+/* 3. adjectives */
+.tjlptn5-m-aj { box-sizing: border-box; }
+.tjlptn5-m-ah { margin-bottom: 4px; }
+.tjlptn5-m-ah .tjlptn5-jp { display: inline; font-size: 22px; margin-right: 8px; }
+.tjlptn5-m-fr { display: flex; align-items: baseline; gap: 10px; padding: 3px 9px; margin-top: 4px; border-radius: 8px; background: color-mix(in srgb, var(--c) 8%, transparent); transition: opacity var(--t), background-color var(--t), box-shadow var(--t); }
+.tjlptn5-m-fr small { width: 96px; flex: none; font: 600 11px/1.2 var(--mono); color: var(--muted); }
+.tjlptn5-m-fr b { font: 700 17px/1.35 var(--sans); color: var(--text); white-space: nowrap; }
+.tjlptn5-m-exr { text-align: center; }
+.tjlptn5-m-exr > .tjlptn5-jp { font-size: 18px; }
+
+/* 4. numbers, counters, time */
+.tjlptn5-m-d10 { grid-template-columns: repeat(10, 1fr); }
+.tjlptn5-m-d10 .tjlptn5-tile b { font: 800 20px/1.2 var(--mono); }
+.tjlptn5-m-d10 .tjlptn5-tile small { font-size: 11px; white-space: nowrap; }
+.tjlptn5-m-nr { display: flex; align-items: center; gap: 14px; padding: 4px 10px; }
+.tjlptn5-m-nr > b { width: 52px; text-align: right; font: 800 18px/1.2 var(--mono); color: var(--text); }
+.tjlptn5-m-nr .tjlptn5-jp { font-size: 17px; }
+.tjlptn5-m-tot { font-weight: 700; }
+.tjlptn5-m-say { margin-top: 8px; text-align: center; }
+.tjlptn5-m-say .tjlptn5-jp { font-size: 19px; }
+.tjlptn5-m-g5 { grid-template-columns: 150px repeat(4, 1fr); }
+.tjlptn5-m-g5 b { white-space: nowrap; }
+.tjlptn5-m-irr { color: var(--amber) !important; }
+.tjlptn5-m-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: left; }
+.tjlptn5-m-face { position: relative; width: 200px; height: 200px; margin: 0 auto; border-radius: 50%; border: 3px solid var(--line-strong); background: var(--card); }
+.tjlptn5-m-face > i { position: absolute; left: 99px; top: 6px; width: 2px; height: 10px; background: var(--muted); transform-origin: 1px 94px; }
+.tjlptn5-m-hand { position: absolute; left: 50%; bottom: 50%; border-radius: 3px; transform-origin: 50% 100%; transition: transform var(--t); }
+.tjlptn5-m-hh { width: 6px; margin-left: -3px; height: 52px; background: var(--text); }
+.tjlptn5-m-mh { width: 4px; margin-left: -2px; height: 80px; background: var(--accent); }
+.tjlptn5-m-face > b { position: absolute; left: 92px; top: 92px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); }
+.tjlptn5-m-cr { text-align: center; margin-top: 8px; }
+.tjlptn5-m-cr .tjlptn5-jp { font-size: 20px; }
+.tjlptn5-m-blk.tjlptn5-m-off { display: none; }

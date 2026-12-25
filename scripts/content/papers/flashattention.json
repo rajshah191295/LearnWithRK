@@ -1,0 +1,79 @@
+{
+  "id": "flashattention",
+  "kind": "paper",
+  "year": 2022,
+  "authors": "Dao et al.",
+  "org": "Stanford University, University at Buffalo",
+  "venue": "NeurIPS 2022",
+  "url": "https://arxiv.org/abs/2205.14135",
+  "family": "efficiency",
+  "builds": ["attention"],
+  "tracks": ["llm", "system-design", "mlops"],
+  "title": ["FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness", "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness（IO を意識した高速な注意計算）"],
+  "short": ["FlashAttention", "FlashAttention"],
+  "one": [
+    "By planning attention around how data moves between a GPU's slow and fast memory, FlashAttention computes exactly the same result several times faster and with memory that grows only linearly with text length.",
+    "GPU の遅いメモリと速いメモリの間でデータがどう動くかを考えて注意を計算することで、FlashAttention はまったく同じ結果を何倍も速く、しかも文の長さに比例するだけのメモリで求めることを示しました。"
+  ],
+  "problem": [
+    "Standard attention builds an n × n score matrix for n tokens, writes it to the GPU's main memory, reads it back for the softmax, writes it again, and reads it again to mix the values. On modern GPUs the arithmetic is fast but these trips to main memory are slow, so attention was limited by memory traffic. Many approximate attention methods cut the arithmetic but often did not run faster in practice.",
+    "通常の注意は、n 個のトークンに対して n × n のスコア行列を作り、GPU のメインメモリに書き込み、ソフトマックスのために読み戻し、また書き込み、バリューと混ぜるためにまた読みます。最近の GPU では計算そのものは速いのですが、メインメモリへの往復が遅く、注意はメモリの転送量に縛られていました。多くの近似的な注意の手法は計算量を減らしましたが、実際には速くならないことがよくありました。"
+  ],
+  "idea": [
+    "Be **IO-aware**: count reads and writes to slow memory, not just arithmetic. Split Q, K and V into blocks that fit in the GPU's small, fast on-chip memory (SRAM), do the whole attention for each block there, and never write the full n × n matrix to main memory (HBM). The result is exact, not an approximation.",
+    "**IO を意識**します。計算の量だけでなく、遅いメモリへの読み書きの回数を数えます。Q・K・V を、GPU のチップ上にある小さく速いメモリ（SRAM）に収まるブロックに分け、各ブロックの注意計算をすべてそこで行い、n × n の行列全体をメインメモリ（HBM）には一度も書きません。結果は近似ではなく厳密です。"
+  ],
+  "how": [
+    ["**Tiling**: load a block of queries and loop over blocks of keys and values, computing partial attention in fast memory.", "**タイリング**：クエリのブロックを読み込み、キーとバリューのブロックを順に回しながら、速いメモリの中で部分的な注意を計算します。"],
+    ["Keep a running maximum and running sum for the softmax, so the partial results can be rescaled and combined correctly as new blocks arrive.", "ソフトマックスのために最大値と合計を途中経過として保持し、新しいブロックが来るたびに部分的な結果を正しく尺度を合わせて組み合わせます。"],
+    ["Do all steps (scores, masking, softmax, weighted sum) in one fused GPU kernel, so intermediate results never leave fast memory.", "スコア計算、マスク、ソフトマックス、重み付き和のすべてを 1 つの融合した GPU カーネルで行い、途中結果が速いメモリの外に出ないようにします。"],
+    ["In the backward pass, recompute the attention scores from the saved softmax statistics instead of storing the big matrix; extra arithmetic is cheaper than extra memory trips.", "逆伝播では、大きな行列を保存する代わりに、保存しておいたソフトマックスの統計量から注意のスコアを計算し直します。余分な計算のほうが、余分なメモリの往復より安く済みます。"],
+    ["Prove that this needs far fewer slow-memory accesses than standard attention, and extend the same kernel to block-sparse attention.", "この方法が通常の注意よりずっと少ない遅いメモリへのアクセスで済むことを証明し、同じカーネルをブロックスパースな注意にも広げます。"]
+  ],
+  "results": [
+    ["Training GPT-2 was up to about 3 times faster than the Hugging Face implementation and clearly faster than Megatron-LM, and BERT-large trained about 15% faster than the previous MLPerf speed record.", "GPT-2 の学習は Hugging Face の実装より最大で約 3 倍速く、Megatron-LM よりもはっきり速くなりました。また、BERT-large の学習は MLPerf の以前の速度記録より約 15% 速くなりました。"],
+    ["Attention memory grew linearly instead of quadratically with sequence length, so much longer contexts fit on a GPU.", "注意のメモリは系列の長さの 2 乗ではなく 1 乗に比例して増えるようになり、ずっと長いコンテキストを GPU に載せられました。"],
+    ["Longer context improved model quality, and Transformers solved the very long Path-X task (16K tokens) better than chance for the first time.", "長いコンテキストによりモデルの品質が上がり、非常に長い Path-X タスク（16K トークン）で、Transformer が初めて偶然を上回る成績を出しました。"]
+  ],
+  "why": [
+    "FlashAttention and its later versions are the default attention kernel in PyTorch and most LLM training and serving stacks. They are a big reason today's models can handle long contexts affordably, and the paper made IO-aware thinking standard in ML systems work.",
+    "FlashAttention とその後継は、PyTorch や多くの LLM の学習・推論の基盤で標準の注意カーネルになっています。今日のモデルが長いコンテキストを手頃な費用で扱える大きな理由の 1 つであり、この論文は IO を意識した考え方を機械学習システムの研究の常識にしました。"
+  ],
+  "limits": [
+    ["It needs hand-written low-level GPU code, and each new attention variant or GPU generation needs new engineering.", "低レベルの GPU コードを手で書く必要があり、新しい注意の変種や GPU の世代ごとに新たな作業が必要です。"],
+    ["The amount of compute is still quadratic in sequence length; only the memory traffic and memory use are reduced.", "計算量そのものは系列の長さの 2 乗のままで、減るのはメモリの転送量と使用量だけです。"],
+    ["The analysis covers one GPU; splitting attention across many GPUs is a separate problem.", "分析は GPU 1 台が対象で、注意を多数の GPU に分割することは別の問題です。"]
+  ],
+  "next": [
+    ["FlashAttention-2 (2023) reorganised the work across GPU threads for roughly twice the speed.", "FlashAttention-2（2023）は GPU のスレッド間での仕事の分け方を整理し直し、速さをおよそ 2 倍にしました。"],
+    ["FlashAttention-3 (2024) used features of newer NVIDIA Hopper GPUs, including lower-precision formats.", "FlashAttention-3（2024）は、低精度の形式を含め、新しい NVIDIA Hopper GPU の機能を使いました。"],
+    ["PagedAttention in vLLM applied memory-aware ideas to serving, managing the key-value cache like pages of memory.", "vLLM の PagedAttention は、メモリを意識した考え方を推論に応用し、キー・バリューのキャッシュをメモリのページのように管理しました。"]
+  ],
+  "read": [
+    ["Start with the first figure showing the GPU memory hierarchy and the tiling loop.", "GPU のメモリ階層とタイリングのループを示した最初の図から始めましょう。"],
+    ["Read the background on GPU memory (HBM and SRAM) and why many operations are memory-bound.", "GPU のメモリ（HBM と SRAM）と、なぜ多くの演算がメモリに縛られるのかを説明した背景を読みます。"],
+    ["Work through the algorithm with a small example, focusing on how the softmax is combined across blocks.", "小さな例でアルゴリズムを追い、ブロックをまたいでソフトマックスをどう組み合わせるかに注目しましょう。"],
+    ["Then read the benchmarks on speed and memory versus sequence length.", "その後、系列の長さに対する速さとメモリのベンチマークを読みます。"]
+  ],
+  "terms": [
+    {"t": ["HBM", "HBM"], "d": ["The GPU's large main memory; big but slow to read and write compared with on-chip memory.", "GPU の大きなメインメモリ。容量は大きいものの、チップ上のメモリに比べると読み書きが遅いです。"]},
+    {"t": ["SRAM", "SRAM"], "d": ["Small, very fast memory on the GPU chip itself, close to where the arithmetic happens.", "GPU のチップそのものにある、小さく非常に速いメモリ。計算が行われる場所のすぐ近くにあります。"]},
+    {"t": ["IO-aware", "IO を意識した"], "d": ["Designing an algorithm by counting data movement between memory levels, not only arithmetic.", "計算の量だけでなく、メモリの階層間のデータの移動を数えてアルゴリズムを設計すること。"]},
+    {"t": ["Kernel fusion", "カーネル融合"], "d": ["Combining several GPU operations into one so intermediate results stay in fast memory.", "複数の GPU 演算を 1 つにまとめ、途中結果を速いメモリにとどめること。"]},
+    {"t": ["Tiling", "タイリング"], "d": ["Splitting a large computation into blocks small enough to fit in fast memory.", "大きな計算を、速いメモリに収まる大きさのブロックに分けること。"]}
+  ],
+  "quiz": [
+    {"q": ["Is FlashAttention an approximation of attention?", "FlashAttention は注意の近似ですか？"],
+     "o": [["Yes, it drops some tokens", "はい、一部のトークンを捨てる"], ["No, it computes exact attention with fewer memory trips", "いいえ、少ないメモリの往復で厳密な注意を計算する"], ["Yes, it uses low-rank matrices", "はい、低ランク行列を使う"], ["Only during inference", "推論時だけ近似"]],
+     "a": 1,
+     "e": ["The output matches standard attention; only the order of work and memory use change.", "出力は通常の注意と同じで、変わるのは計算の順序とメモリの使い方だけです。"]},
+    {"q": ["What was the main bottleneck of standard attention on GPUs?", "GPU での通常の注意の主なボトルネックは何でしたか？"],
+     "o": [["Too few multiply operations", "掛け算が少なすぎること"], ["The tokenizer", "トークナイザ"], ["Reading and writing the large score matrix in slow memory", "大きなスコア行列を遅いメモリで読み書きすること"], ["The size of the vocabulary", "語彙の大きさ"]],
+     "a": 2,
+     "e": ["Arithmetic was fast; memory traffic to HBM was the slow part.", "計算は速く、遅いのは HBM とのメモリ転送でした。"]},
+    {"q": ["Why does FlashAttention recompute scores in the backward pass?", "FlashAttention が逆伝播でスコアを計算し直すのはなぜですか？"],
+     "o": [["Extra arithmetic is cheaper than storing and reloading the big matrix", "大きな行列を保存して読み直すより、余分な計算のほうが安いから"], ["The first result was wrong", "最初の結果が間違っていたから"], ["To add randomness", "ランダム性を加えるため"], ["PyTorch requires it", "PyTorch がそれを要求するから"]],
+     "a": 0,
+     "e": ["Recomputing in fast memory beats memory trips to HBM.", "速いメモリでの再計算のほうが、HBM への往復より速いのです。"]}
+  ]
+}

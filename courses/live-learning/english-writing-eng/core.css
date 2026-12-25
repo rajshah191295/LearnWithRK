@@ -1,0 +1,91 @@
+/* English Writing for Engineers: shared stage styles for all four levels (windows, lines, tags, meters)
+ * plus the Foundations lessons. Every class and id starts with ewr-.
+ * Tone classes (gray/blue/...) set --c; these rules read it as var(--c, fallback). */
+
+/* ---------- a tool / document window ---------- */
+.ewr-win {
+  --c: var(--gray); box-sizing: border-box; border-radius: 12px; background: var(--card);
+  border: 2px solid color-mix(in srgb, var(--c) 55%, transparent);
+  box-shadow: 0 10px 24px -16px rgba(15, 20, 40, .5);
+}
+.ewr-bar {
+  display: flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 10px 10px 0 0;
+  border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--c) 12%, var(--card));
+  font: 600 12px/1.2 var(--mono); color: var(--muted);
+}
+.ewr-bar i { width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--c) 45%, var(--card)); flex: none; }
+.ewr-bar span { margin-left: 6px; white-space: nowrap; }
+.ewr-body { padding: 7px 9px; }
+
+/* ---------- a line of text that can be marked ---------- */
+.ewr-ln {
+  font: 500 13px/1.38 var(--sans); padding: 3px 7px; margin: 2px 0; border-radius: 6px; border-left: 3px solid transparent;
+  transition: background-color var(--t), border-color var(--t), opacity var(--t), color var(--t), transform var(--t);
+}
+.ewr-ln.ewr-mono { font: 500 12px/1.4 var(--mono); }
+.ewr-ln.ewr-big { font-size: 16px; line-height: 1.5; }
+.ewr-ln.ewr-tight { margin: 0; padding-top: 1px; padding-bottom: 1px; }
+.ewr-ln.ewr-hl { background: color-mix(in srgb, var(--amber) 22%, transparent); border-left-color: var(--amber); }
+.ewr-ln.ewr-ok { background: color-mix(in srgb, var(--green) 15%, transparent); border-left-color: var(--green); }
+.ewr-ln.ewr-bad { background: color-mix(in srgb, var(--red) 13%, transparent); border-left-color: var(--red); }
+.ewr-ln.ewr-info { background: color-mix(in srgb, var(--blue) 13%, transparent); border-left-color: var(--blue); }
+.ewr-ln.ewr-dim { opacity: .35; }
+.ewr-lbl { display: inline-block; min-width: 54px; font: 600 11px/1.2 var(--mono); color: var(--muted); text-transform: uppercase; }
+.ewr-sha { color: var(--amber); font-weight: 600; }
+.ewr-x, .ewr-x0 { text-decoration: line-through; text-decoration-thickness: 2px; color: var(--red); }
+.ewr-new { color: var(--green); font-weight: 700; }
+.ewr-wordy { background: color-mix(in srgb, var(--amber) 22%, transparent); border-radius: 4px; padding: 0 2px; }
+.ewr-small { font: 500 12.5px/1.4 var(--sans); color: var(--muted); margin-top: 6px; }
+.ewr-small b { color: var(--text); }
+.ewr-num { font: 800 34px/1.1 var(--mono); color: var(--c, var(--text)); }
+.ewr-jp { font-weight: 700; }
+.ewr-ro { font: 500 11.5px/1.3 var(--mono); color: var(--c, var(--accent)); margin-left: 6px; }
+
+/* ---------- tags, pieces, flows ---------- */
+.ewr-tag {
+  --c: var(--gray); box-sizing: border-box; text-align: center; z-index: 4; padding: 6px 10px; border-radius: 999px;
+  font: 600 12.5px/1.3 var(--sans); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c) 65%, transparent);
+  background: color-mix(in srgb, var(--c) 15%, var(--card));
+  box-shadow: 0 6px 16px -12px rgba(15, 20, 40, .5);
+}
+.ewr-flow { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.ewr-flow em { font-style: normal; color: var(--muted); font-weight: 700; }
+.ewr-pc {
+  --c: var(--gray); display: inline-block; padding: 6px 10px; border-radius: 9px; font: 600 12.5px/1.2 var(--sans);
+  border: 1.5px solid color-mix(in srgb, var(--c) 60%, transparent); background: color-mix(in srgb, var(--c) 14%, var(--card));
+  transition: opacity var(--t), transform var(--t), background-color var(--t);
+}
+.ewr-pc.ewr-dim { opacity: .3; }
+.ewr-pc.ewr-on { transform: scale(1.06); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 30%, transparent); }
+
+/* ---------- meters ---------- */
+.ewr-meter { --c: var(--gray); margin-top: 6px; }
+.ewr-mlab { display: flex; justify-content: space-between; gap: 8px; font: 500 12px/1.3 var(--sans); color: var(--muted); }
+.ewr-mlab b { font-family: var(--mono); color: var(--text); }
+.ewr-track { height: 9px; border-radius: 999px; background: var(--surface-2); margin-top: 3px; }
+.ewr-fill { height: 100%; width: 0; border-radius: 999px; background: var(--c); transition: width var(--t); }
+
+/* ---------- 1. busy reader: the "most readers stop here" line ---------- */
+.ewr-cut { position: relative; border-top: 2px dashed var(--red); margin: 6px 0 4px; height: 0; }
+.ewr-cut span {
+  position: absolute; right: 4px; top: -10px; padding: 1px 7px; border-radius: 6px; background: var(--card);
+  font: 600 11px/1.4 var(--mono); color: var(--red); white-space: nowrap;
+}
+#ewr-c1-m .ewr-meter:first-child { margin-top: 0; }
+
+/* ---------- 2. plain words: the swap list ---------- */
+.ewr-sw { display: grid; grid-template-columns: 190px 18px 1fr 36px; align-items: center; gap: 4px; font: 500 12.5px/1.3 var(--sans); padding: 2px 4px; border-radius: 6px; opacity: .45; transition: opacity var(--t), background-color var(--t); }
+.ewr-sw em { font-style: normal; color: var(--muted); }
+.ewr-sw small { font: 700 12px/1 var(--mono); color: var(--green); text-align: right; }
+.ewr-sw .ewr-x0 { text-decoration: none; color: var(--text); }
+.ewr-sw.ewr-on { opacity: 1; background: color-mix(in srgb, var(--green) 10%, transparent); }
+.ewr-sw.ewr-on .ewr-x0 { text-decoration: line-through; color: var(--red); }
+
+/* ---------- 3. commits: the 50-character ruler ---------- */
+.ewr-ruler { --v: 0%; position: relative; height: 16px; margin: 2px 7px 0; border-radius: 4px; background: var(--surface-2); }
+.ewr-ruler::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: var(--v); max-width: 100%; border-radius: 4px; background: color-mix(in srgb, var(--green) 45%, transparent); transition: width var(--t), background-color var(--t); }
+.ewr-ruler.ewr-over::before { background: color-mix(in srgb, var(--red) 50%, transparent); }
+.ewr-ruler span { position: relative; display: block; text-align: right; padding-right: 5px; font: 600 11px/16px var(--mono); color: var(--text); }
+.ewr-blank { min-height: 8px; padding-top: 0; padding-bottom: 0; }
+#ewr-c3-ed .ewr-ln.ewr-mono { font-size: 11px; }

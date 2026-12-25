@@ -1,0 +1,52 @@
+/* Advertising & Marketing Tech track: shared stage styles (used by all four level files) and the
+ * Foundations lessons. Every class and id starts with tadtech-. Tone classes set --c. */
+.tadtech-off { display: none !important; }
+.tadtech-sub { font-size: 12.5px; color: var(--muted); line-height: 1.3; margin-top: 2px; }
+.tadtech-big { font: 700 20px/1.25 var(--mono); color: var(--c); }
+.tadtech-mid { font: 700 16px/1.25 var(--mono); color: var(--c); }
+.tadtech-dim { opacity: .4; }
+.tadtech-center { text-align: center; }
+.tadtech-ok { color: var(--green); font-weight: 600; }
+.tadtech-bad { color: var(--red); font-weight: 600; }
+.tadtech-strike { text-decoration: line-through; opacity: .55; }
+.tadtech-bar { height: 10px; border-radius: 5px; background: var(--surface-2, var(--line)); overflow: hidden; margin: 3px 0 6px; }
+.tadtech-bar i { display: block; height: 100%; width: 0; border-radius: 5px; background: var(--c, var(--accent)); transition: width var(--t); }
+.tadtech-stack { display: flex; height: 22px; border-radius: 8px; overflow: hidden; background: var(--surface-2, var(--line)); }
+.tadtech-stack i { display: block; height: 100%; width: 0; background: var(--k); transition: width var(--t); }
+.tadtech-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12.5px; margin-top: 7px; }
+.tadtech-legend span::before {
+  content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 3px;
+  background: var(--k); margin-right: 6px; vertical-align: -1px;
+}
+.tadtech-chipline { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 5px; }
+.tadtech-chipline .chip { font-size: 12px; padding: 4px 8px; }
+.tadtech-row { display: flex; justify-content: space-between; gap: 8px; font: 13px/1.35 var(--mono); padding: 2px 0; }
+.tadtech-row i { font-style: normal; color: var(--muted); }
+.tadtech-rate { font: 600 12px var(--mono); color: var(--c); text-align: right; margin: -2px 0 2px; }
+.tadtech-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.tadtech-tbl th { text-align: left; font: 600 11.5px var(--mono); color: var(--muted); padding: 3px 5px; border-bottom: 1px solid var(--line-strong); }
+.tadtech-tbl td { padding: 4px 5px; border-bottom: 1px dashed var(--line); vertical-align: top; }
+.tadtech-tbl td.tadtech-n { font-family: var(--mono); text-align: right; white-space: nowrap; }
+.tadtech-note { font-size: 13px; line-height: 1.4; }
+
+/* ad-ecosystem */
+#tadtech-c-e-rep { font-size: 12px; }
+
+/* ad-auction */
+.tadtech-bid { display: flex; gap: 14px; font: 13px var(--mono); margin-top: 4px; }
+.tadtech-bid i { font-style: normal; color: var(--muted); }
+.tadtech-slot {
+  border: 1.5px dashed var(--line-strong); border-radius: 9px; padding: 7px 10px; margin-top: 6px;
+  font-size: 13px; min-height: 18px;
+}
+.tadtech-slot.tadtech-won { border-style: solid; border-color: var(--green); background: color-mix(in srgb, var(--green) 9%, var(--card)); }
+
+/* funnel-kpis */
+.tadtech-tile { text-align: center; padding: 8px 6px; box-sizing: border-box; }
+.tadtech-tile .hd { margin-bottom: 2px; font-size: 13px; }
+
+/* buying-models */
+.tadtech-mrow { display: flex; gap: 16px; align-items: center; }
+.tadtech-mrow > div:first-child { width: 190px; flex: none; }
+.tadtech-mrow > div:last-child { flex: 1; }
+.tadtech-mrow .field { margin-top: 3px; }

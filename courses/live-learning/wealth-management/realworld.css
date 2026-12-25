@@ -1,0 +1,16 @@
+/* Asset & Wealth Management track: Real-world lessons (ids and classes awr-). The shared kit (awm-) is in core.css. */
+.awr-ns-track {
+  box-sizing: border-box; z-index: 1; border-radius: 6px; border: 1.5px dashed var(--line-strong);
+  background: color-mix(in srgb, var(--surface-2) 50%, transparent);
+}
+.awr-ns-lab { position: absolute; left: 0; top: -18px; white-space: nowrap; font: 600 12px/1.2 var(--sans); color: var(--muted); }
+.awr-ns-fill { z-index: 2; }
+.awr-ns-seg { z-index: 2; justify-content: center; font: 600 11.5px/1 var(--mono); color: var(--text); }
+.awr-ne-gauge {
+  box-sizing: border-box; border-radius: 6px; border: 1.5px solid var(--line-strong); background: var(--surface-2);
+  display: flex; align-items: center; justify-content: flex-end; padding: 0 10px;
+}
+.awr-ne-gauge span { font: 600 12px/1 var(--mono); color: var(--muted); z-index: 3; }
+.awr-ne-line { z-index: 5; background: var(--text); border-radius: 2px; }
+.awr-ne-fill { justify-content: flex-start; z-index: 2; }
+.awr-ne-line span { position: absolute; left: 8px; top: 13px; white-space: nowrap; font: 700 11.5px/1 var(--mono); color: var(--text); }

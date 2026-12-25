@@ -1,0 +1,19 @@
+/* pro lessons: every class and id starts with tdailylifej- (shared styles are in core.css) */
+
+/* payslip rows */
+.tdailylifej-ps { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px 6px; margin-top: 3px; border-bottom: 1.5px dashed var(--line-strong); font: 700 14px/1.25 var(--sans); }
+.tdailylifej-ps small { display: block; font: 500 11px/1.2 var(--mono); color: var(--muted); }
+.tdailylifej-ps b { font: 700 14px/1.2 var(--mono); color: var(--c, var(--text)); white-space: nowrap; }
+.tdailylifej-ps.tdailylifej-sum { border-bottom: 0; border-top: 2px solid var(--c, var(--line-strong)); margin-top: 6px; }
+
+/* relocation gantt */
+.tdailylifej-wk { box-sizing: border-box; text-align: center; font: 700 12px/26px var(--mono); border-radius: 6px; background: color-mix(in srgb, var(--gray) 16%, var(--card)); }
+.tdailylifej-tl { box-sizing: border-box; font: 600 12.5px/30px var(--sans); white-space: nowrap; padding-left: 4px; }
+
+/* leak: drips from a ceiling */
+.tdailylifej-drip { position: relative; height: 26px; border-top: 4px solid var(--line-strong); }
+.tdailylifej-drip i { position: absolute; top: 2px; width: 8px; height: 12px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: var(--blue); animation: tdailylifej-fall calc(1.4s / var(--spd)) infinite ease-in; }
+.tdailylifej-drip i:nth-child(1) { left: 22%; }
+.tdailylifej-drip i:nth-child(2) { left: 50%; animation-delay: calc(.5s / var(--spd)); }
+.tdailylifej-drip i:nth-child(3) { left: 76%; animation-delay: calc(.9s / var(--spd)); }
+@keyframes tdailylifej-fall { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(18px); opacity: 0; } }

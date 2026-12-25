@@ -1,0 +1,10 @@
+/* Retail track: Advanced lessons (advanced.js). Every class and id starts with tretail-. */
+.tretail-abar span { position: absolute; left: -4px; right: -4px; top: -17px; text-align: center; font: 700 11px/1 var(--mono); color: var(--text); }
+.tretail-afc { border-radius: 3px; background: var(--c, var(--amber)); z-index: 5; box-shadow: 0 0 0 1.5px var(--card); }
+.tretail-agrid {
+  box-sizing: border-box; border-left: 2px solid var(--line-strong); border-bottom: 2px solid var(--line-strong);
+  background:
+    linear-gradient(90deg, transparent calc(50% - 1px), color-mix(in srgb, var(--line-strong) 60%, transparent) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)),
+    linear-gradient(0deg, transparent calc(50% - 1px), color-mix(in srgb, var(--line-strong) 60%, transparent) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px));
+}
+.tretail-azone { border-radius: 0 0 14px 0; background: color-mix(in srgb, var(--green) 12%, transparent); }

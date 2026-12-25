@@ -237,7 +237,7 @@
       node('el-l1', 160, 258, 112, 54, '📤', 'Load', 'raw, as is', 'gray') +
       elTable('el-tb1', 300, 244, 176, 'raw (id, amt, cur)', EL_RAW.map(function (r) { return r[0] + '  ' + elAmt(r) + ' ' + r[2]; }), 'blue') +
       node('el-t1', 502, 258, 112, 54, '🧮', 'Transform', 'in SQL', 'gray') +
-      elTotal('el-k1', 640, 244, 132, 'SUM in USD', 'green') +
+      elTotal('el-k1', 640, 244, 140, 'SUM in USD', 'green') +
       I('el-p1', 28, 364, '+ raw data kept &nbsp;·&nbsp; + re-run SQL when rules change &nbsp;·&nbsp; − more storage, raw data must be protected', { w: 744, cls: 'label hidden' }) +
       moral('el-moral', 398, 'Keep the raw data, and a changed rule is just a re-run'),
     steps: [
@@ -253,7 +253,7 @@
       { line: [10, 11, 12], say: 'The warehouse receives only the converted rows: total <b>' + EL_T0.toFixed(2) + '</b> USD. Small and tidy — and the original yen amounts are not stored.', run: function (a) {
         tone(a, 'el-t0', 'green');
         a.show('el-l0'); tone(a, 'el-l0', 'green'); a.draw('el-a1 el-a2');
-        a.show('el-tb0 el-k0'); a.set('el-k0v', EL_T0.toFixed(2)); a.text('el-k0s', 'rate ' + EL_R0 + ' baked in');
+        a.show('el-tb0 el-k0'); a.set('el-k0v', EL_T0.toFixed(2)); a.text('el-k0s', 'fixed rate ' + EL_R0);
       }, wait: 3200 },
       { line: [13, 14, 15, 16], say: '<b>ELT</b>: Extract, then <b>Load the raw rows as they are</b> into a raw table. Nothing is changed on the way in.', run: function (a) {
         a.show('el-e1 el-l1 el-tb1'); a.draw('el-b0 el-b1');
@@ -261,7 +261,7 @@
       }, wait: 2800 },
       { line: [17, 18, 19, 20, 21, 22, 23], say: 'Then <b>Transform inside the warehouse</b> with SQL. Same answer: <b>' + EL_T0.toFixed(2) + '</b>.', run: function (a) {
         a.show('el-t1 el-k1'); a.draw('el-b2 el-b3'); tone(a, 'el-t1', 'green');
-        a.set('el-k1v', EL_T0.toFixed(2)); a.text('el-k1s', 'SQL with rate ' + EL_R0);
+        a.set('el-k1v', EL_T0.toFixed(2)); a.text('el-k1s', 'SQL: rate ' + EL_R0);
       }, wait: 2800 },
       { line: 24, say: 'A week later Finance corrects the yen rate: ' + EL_R0 + ' → <b>' + EL_R1.toFixed(4) + '</b>. Every total built with the old rate is now wrong.', run: function (a) {
         a.set('el-rv', EL_R1.toFixed(4)); a.add('el-rate', 'glow');

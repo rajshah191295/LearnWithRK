@@ -1,0 +1,8 @@
+/* Advanced lessons: every class and id starts with tms-. Shared chart pieces live in core.css. */
+/* feature table: columns fade in as the lesson adds them (k-* cells, s-* switches on the table) */
+.tms-ml-tb .tms-tr span { transition: opacity var(--t), color var(--t); }
+.tms-ml-tb .k-lag, .tms-ml-tb .k-roll, .tms-ml-tb .k-cal, .tms-ml-tb .k-leak, .tms-ml-tb .k-pred { opacity: .12; }
+.tms-ml-tb.s-lag .k-lag, .tms-ml-tb.s-roll .k-roll, .tms-ml-tb.s-cal .k-cal, .tms-ml-tb.s-leak .k-leak, .tms-ml-tb.s-pred .k-pred { opacity: 1; }
+.tms-ml-tb.s-leak .k-leak { color: var(--red); font-weight: 700; }
+.tms-ml-tb.s-pred .k-pred { color: var(--green); font-weight: 700; }
+.tms-ml-tb .tms-tr.on { background: color-mix(in srgb, var(--amber) 16%, var(--card)); }

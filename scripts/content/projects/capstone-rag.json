@@ -1,0 +1,88 @@
+{
+  "id": "capstone-rag",
+  "group": "capstone",
+  "level": "advanced",
+  "school": "ai-data",
+  "hours": 90,
+  "stack": ["Python", "FastAPI", "PostgreSQL", "pgvector", "sentence-transformers", "Ollama", "Docker Compose", "Prometheus", "Grafana", "pytest", "GitHub Actions"],
+  "skills": [
+    ["RAG evaluation sets", "RAG の評価セット"],
+    ["Guardrails for LLM input and output", "LLM の入出力のガードレール"],
+    ["Token and cost tracking", "トークンとコストの記録"],
+    ["Monitoring and alerting", "監視とアラート"],
+    ["Regression testing in CI", "CI での回帰テスト"],
+    ["Hybrid retrieval and reranking", "ハイブリッド検索とリランキング"]
+  ],
+  "title": ["Production RAG system with evaluation, guardrails, cost tracking and monitoring", "評価・ガードレール・コスト記録・監視を備えた本番向け RAG システム"],
+  "summary": [
+    "A question-answering service over a real document set that is measured by its own evaluation set, blocks unsafe input and output, records the cost of every request, and shows its health on a dashboard.",
+    "実際の文書群に答える質問応答サービスを作ります。独自の評価セットで品質を測り、危険な入出力を止め、リクエストごとのコストを記録し、状態をダッシュボードに表示します。"
+  ],
+  "learn": [
+    ["Build an **evaluation set** (a fixed list of questions with known answers and sources) and use it to decide which changes to keep", "**評価セット**（正解と出典がわかっている決まった質問のリスト）を作り、どの変更を残すかをそれで決める"],
+    ["Add **guardrails** (checks before and after the model runs) against prompt injection, personal data leaks and answers without sources", "プロンプトインジェクション、個人情報の漏えい、出典のない回答に対して**ガードレール**（モデルの実行前後のチェック）を加える"],
+    ["Count tokens and turn them into a cost per request, per user and per day", "トークン数を数え、リクエスト・ユーザー・日ごとのコストに換算する"],
+    ["Export metrics and structured logs, and set alerts on latency, errors and spending", "メトリクスと構造化ログを出力し、遅延・エラー・支出にアラートを設定する"],
+    ["Run the evaluation in CI so a change that lowers quality cannot be merged", "評価を CI で実行し、品質を下げる変更をマージできないようにする"]
+  ],
+  "build": [
+    ["An HTTP API (`FastAPI`) that takes a question and returns an answer with cited sources", "質問を受け取り、出典付きの回答を返す HTTP API（`FastAPI`）"],
+    ["An ingestion job that indexes a document folder into `PostgreSQL` with `pgvector` and only re-processes changed files", "文書フォルダを `pgvector` 付きの `PostgreSQL` にインデックスし、変更されたファイルだけを再処理する取り込みジョブ"],
+    ["An evaluation set of at least 100 questions and a script that prints retrieval and answer scores", "100 問以上の評価セットと、検索と回答のスコアを表示するスクリプト"],
+    ["Input and output guardrails, each with its own test cases and a logged reason when it blocks", "入力と出力のガードレール。それぞれにテストケースがあり、止めたときは理由をログに残す"],
+    ["A cost ledger that stores tokens, model and estimated cost for every request, with a daily budget limit", "リクエストごとにトークン数・モデル・推定コストを保存し、1 日の予算上限を持つコスト台帳"],
+    ["A `Grafana` dashboard fed by `Prometheus` showing traffic, latency, errors, guardrail blocks and cost", "`Prometheus` のデータで、トラフィック・遅延・エラー・ガードレールの遮断・コストを表示する `Grafana` ダッシュボード"],
+    ["A `Docker Compose` file that starts the whole system with one command", "1 つのコマンドでシステム全体を起動する `Docker Compose` ファイル"]
+  ],
+  "before": ["rag", "ai-evaluation", "mlops"],
+  "steps": [
+    {"t": ["Week 1: scope, documents and a baseline", "1 週目：範囲、文書、ベースライン"],
+     "d": ["Choose a public document set you can share, such as the docs of an open-source project or public government guidance. Write a one-page design note: who asks questions, what a good answer looks like, and what the system must refuse. Build the simplest working pipeline (chunk, embed with `sentence-transformers`, store in `pgvector`, answer with a local model in `Ollama`) behind one `FastAPI` endpoint. Demo: a `curl` request returns an answer with at least one source.",
+           "共有できる公開文書群を選びます。オープンソースプロジェクトのドキュメントや、行政の公開ガイドなどです。1 ページの設計メモに、誰が質問するか、良い回答とは何か、システムが断るべきことは何かを書きます。最も単純な動くパイプライン（チャンク分割、`sentence-transformers` で埋め込み、`pgvector` に保存、`Ollama` のローカルモデルで回答）を 1 つの `FastAPI` エンドポイントの裏に作ります。デモ：`curl` のリクエストで、出典が 1 つ以上付いた回答が返ること。"]},
+    {"t": ["Week 2: the evaluation set", "2 週目：評価セット"],
+     "d": ["Write at least 100 questions with the expected answer and source file. Mix easy lookups, questions that need two chunks, questions the documents cannot answer, and a few hostile ones. Keep a held-out part you never tune on. Write a script that reports retrieval hit rate, the share of correct answers and the share of correct refusals, and saves each run to a CSV file. Demo: one command prints the baseline scores.",
+           "期待する回答と出典ファイル付きの質問を 100 問以上書きます。簡単な検索、2 つのチャンクが必要な質問、文書では答えられない質問、悪意のある質問をいくつか混ぜます。調整に使わない保留用の部分も残します。検索ヒット率、正答の割合、正しく断った割合を報告し、実行ごとに CSV ファイルへ保存するスクリプトを書きます。デモ：1 つのコマンドでベースラインのスコアが表示されること。"]},
+    {"t": ["Week 3: improve retrieval with evidence", "3 週目：根拠をもって検索を改善する"],
+     "d": ["Try one change at a time: chunk size, hybrid search (keyword BM25 plus vectors), a reranking model, or metadata filters. Re-run the evaluation after each change and keep only those that raise the score without hurting the held-out part. Demo: a table in the README comparing each change with the baseline.",
+           "チャンクサイズ、ハイブリッド検索（キーワードの BM25 とベクトル）、リランキングモデル、メタデータでの絞り込みなどを 1 つずつ試します。変更ごとに評価を再実行し、保留用の部分を悪化させずにスコアを上げたものだけを残します。デモ：各変更とベースラインを比べた表が README にあること。"]},
+    {"t": ["Week 4: guardrails", "4 週目：ガードレール"],
+     "d": ["Add input checks: length limits, a prompt-injection detector (start with simple rules, then try a small classifier), and masking of personal data such as emails and phone numbers. Add output checks: every answer must cite a retrieved chunk, and answers whose claims are not supported by the chunks are replaced with a refusal. Log every block with its reason. Demo: a `pytest` suite of attack and safe prompts where each attack is blocked and each safe prompt passes.",
+           "入力のチェックを加えます。長さの上限、プロンプトインジェクションの検出（まず単純なルールから始め、次に小さな分類器を試します）、メールアドレスや電話番号などの個人情報のマスキングです。出力のチェックも加えます。すべての回答は取得したチャンクを引用しなければならず、チャンクで裏付けられない回答は「答えられません」に置き換えます。止めたものはすべて理由とともにログに残します。デモ：攻撃用と安全なプロンプトの `pytest` テストで、攻撃はすべて止まり、安全なものはすべて通ること。"]},
+    {"t": ["Week 5: cost tracking and budgets", "5 週目：コスト記録と予算"],
+     "d": ["Count input and output tokens for every request and store them in a ledger table with the model name and an estimated cost from a price table you keep in config. Even with a free local model, record the tokens and use a sample price so the numbers are meaningful. Add a daily budget: when it is reached, the API returns a clear error instead of calling the model. Add response caching for repeated questions. Demo: a report of cost per day and per endpoint, and a test that shows the budget limit works.",
+           "リクエストごとに入力と出力のトークン数を数え、モデル名と、設定ファイルの料金表から出した推定コストとともに台帳テーブルへ保存します。無料のローカルモデルでもトークン数を記録し、仮の料金を使って数値に意味を持たせます。1 日の予算を設け、上限に達したらモデルを呼ばずにわかりやすいエラーを返します。同じ質問への回答のキャッシュも加えます。デモ：日ごと・エンドポイントごとのコストのレポートと、予算上限が効くことを示すテスト。"]},
+    {"t": ["Week 6: monitoring and alerts", "6 週目：監視とアラート"],
+     "d": ["Expose metrics with `prometheus-client`: request count, latency, errors, retrieval time, model time, guardrail blocks and cost. Write structured JSON logs with a request ID that links the question, retrieved chunks, answer and cost. Build a `Grafana` dashboard and add alert rules for high latency, a rising error rate and spending near the budget. Demo: run a load script with `Locust`, watch the dashboard react, and trigger at least one alert on purpose.",
+           "`prometheus-client` でメトリクスを公開します。リクエスト数、遅延、エラー、検索時間、モデル時間、ガードレールの遮断、コストです。質問・取得チャンク・回答・コストを結びつけるリクエスト ID 付きの構造化 JSON ログを書きます。`Grafana` ダッシュボードを作り、遅延の増加、エラー率の上昇、予算に近い支出へのアラートルールを加えます。デモ：`Locust` で負荷スクリプトを実行し、ダッシュボードが反応する様子を見せ、少なくとも 1 つのアラートをわざと発生させること。"]},
+    {"t": ["Week 7: quality gate in CI and a feedback loop", "7 週目：CI の品質ゲートとフィードバックの仕組み"],
+     "d": ["Add a `GitHub Actions` workflow that runs unit tests, guardrail tests and a fast subset of the evaluation set on every pull request, and fails if scores drop below a threshold you choose. Add a thumbs-up and thumbs-down endpoint; store the feedback and review the bad answers each week, turning useful ones into new evaluation questions. Demo: a pull request that lowers quality on purpose and is blocked by CI.",
+           "プルリクエストごとに単体テスト、ガードレールのテスト、評価セットの短い部分を実行し、決めたしきい値をスコアが下回ったら失敗する `GitHub Actions` のワークフローを加えます。良い・悪いを送るエンドポイントを作り、フィードバックを保存して毎週悪い回答を見直し、役立つものを新しい評価用の質問にします。デモ：わざと品質を下げたプルリクエストが CI で止められること。"]},
+    {"t": ["Week 8: package, document and present", "8 週目：まとめ、文書化、発表"],
+     "d": ["Make `docker compose up` start the API, database, ingestion job, `Prometheus` and `Grafana` from a clean machine. Write a runbook: how to re-index, what each alert means and what to do, and how to roll back a bad prompt or model. Write a short report of final scores on the held-out set, cost per 1,000 requests, and known weaknesses. Demo: a 10-minute walkthrough from a fresh clone to a working dashboard.",
+           "`docker compose up` で、API、データベース、取り込みジョブ、`Prometheus`、`Grafana` がまっさらなマシンから起動するようにします。運用手順書（ランブック）に、再インデックスの方法、各アラートの意味と対応、悪いプロンプトやモデルを元に戻す方法を書きます。保留用セットでの最終スコア、1,000 リクエストあたりのコスト、既知の弱点を短い報告にまとめます。デモ：新しくクローンしてからダッシュボードが動くまでを 10 分で案内すること。"]}
+  ],
+  "done": [
+    ["`docker compose up` on a fresh clone starts every service, and a sample question returns a cited answer", "新しくクローンして `docker compose up` を実行するとすべてのサービスが起動し、サンプルの質問に出典付きの回答が返る"],
+    ["The evaluation script runs with one command and its held-out scores are written in the README", "評価スクリプトが 1 つのコマンドで動き、保留用セットのスコアが README に書かれている"],
+    ["Every prompt in the attack test suite is blocked, every safe prompt passes, and each block appears in the logs with a reason", "攻撃テストのプロンプトはすべて止まり、安全なプロンプトはすべて通り、止めたものはそれぞれ理由とともにログに出る"],
+    ["Every request has a ledger row with tokens and cost, and requests beyond the daily budget get an error without calling the model", "すべてのリクエストにトークン数とコストの台帳行があり、1 日の予算を超えたリクエストはモデルを呼ばずにエラーになる"],
+    ["The dashboard shows latency, errors, guardrail blocks and cost, and a deliberately triggered alert fires", "ダッシュボードに遅延・エラー・ガードレールの遮断・コストが表示され、わざと起こしたアラートが発火する"],
+    ["A pull request that lowers the evaluation score below the threshold fails in CI", "評価スコアをしきい値より下げるプルリクエストが CI で失敗する"]
+  ],
+  "pitfalls": [
+    ["Tuning on the whole evaluation set until it looks perfect. Keep a held-out part and report its score, or you only measure how well you memorised your own questions.", "評価セット全体で完璧に見えるまで調整すること。保留用の部分を残してそのスコアを報告しないと、自分の質問をどれだけ覚えたかを測るだけになります。"],
+    ["Treating guardrails as one big prompt instruction. Put checks in code before and after the model, and test them like any other feature.", "ガードレールをプロンプトの指示 1 つで済ませること。チェックはモデルの前後にコードで置き、ほかの機能と同じようにテストしましょう。"],
+    ["Logging full questions and answers that contain personal data. Mask personal data before logging and keep logs only as long as you need them.", "個人情報を含む質問と回答をそのままログに残すこと。ログに書く前に個人情報をマスキングし、必要な期間だけ保存します。"],
+    ["Building dashboards nobody watches. Every alert should have a written action in the runbook; remove alerts you would ignore.", "誰も見ないダッシュボードを作ること。どのアラートにもランブックに書かれた対応が必要です。無視するようなアラートは外しましょう。"]
+  ],
+  "stretch": [
+    ["Use an LLM as a judge to grade answers automatically, and check how often it agrees with your own hand grading", "LLM を採点者として回答を自動で評価し、自分の手作業の採点とどれくらい一致するかを確かめる"],
+    ["Route easy questions to a small model and hard ones to a larger model, and compare cost and quality", "簡単な質問は小さなモデル、難しい質問は大きなモデルに振り分け、コストと品質を比べる"],
+    ["Add tracing with `OpenTelemetry` so one request can be followed through retrieval, reranking and generation", "`OpenTelemetry` でトレースを加え、1 つのリクエストを検索・リランキング・生成まで追えるようにする"],
+    ["Support questions in both Japanese and English with a multilingual embedding model, and add Japanese questions to the evaluation set", "多言語の埋め込みモデルで日本語と英語の両方の質問に対応し、評価セットに日本語の質問を加える"]
+  ],
+  "show": [
+    "Publish the repository with a README that has an architecture diagram, the evaluation results table (baseline, each kept change, held-out score), a screenshot of the dashboard, the cost per 1,000 requests, and a short video of the 10-minute walkthrough. Link the runbook and the design note. Use only public documents in the demo, and never commit API keys or real user data.",
+    "リポジトリを公開し、README にアーキテクチャ図、評価結果の表（ベースライン、残した各変更、保留用セットのスコア）、ダッシュボードのスクリーンショット、1,000 リクエストあたりのコスト、10 分の案内の短い動画を載せます。ランブックと設計メモへのリンクも付けます。デモには公開文書だけを使い、API キーや実際のユーザーデータは決してコミットしないでください。"
+  ]
+}

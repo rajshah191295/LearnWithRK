@@ -1,0 +1,36 @@
+/* Technical Writing track: Advanced lessons (advanced.js). Shared tw- toolkit lives in core.css. */
+
+/* ======================= design docs ======================= */
+.tw-dd .tw-ln { font-size: 12px; padding: 4px 8px; }
+.tw-dd .tw-ln b { color: var(--c, var(--text)); font: 700 11px/1.3 var(--mono); margin-right: 4px; }
+.tw-box {
+  box-sizing: border-box; text-align: center; padding: 7px 6px; border-radius: 10px;
+  font: 600 11.5px/1.25 var(--mono); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.tw-tb { width: 100%; border-collapse: collapse; font: 500 11.5px/1.3 var(--mono); color: var(--text); }
+.tw-tb th, .tw-tb td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+.tw-tb th { color: var(--muted); font-weight: 600; }
+.tw-tb tr.tw-win td { background: color-mix(in srgb, var(--green) 22%, transparent); font-weight: 700; }
+.tw-tb td.tw-best { color: var(--green); font-weight: 700; }
+
+/* ======================= ADRs ======================= */
+.tw-adr-chip {
+  box-sizing: border-box; padding: 6px 8px; border-radius: 10px; font: 600 11px/1.25 var(--mono); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.tw-adr-chip b { display: block; color: var(--c, var(--text)); font-size: 11.5px; }
+.tw-adr-chip.tw-old { opacity: .55; }
+.tw-adr .field { font-size: 11.5px; align-items: flex-start; }
+.tw-adr .field i { flex: 0 0 96px; }
+.tw-adr .field span { flex: 1; font-family: var(--sans); text-align: left; }
+.tw-chat .tw-ln { font: 500 11px/1.3 var(--sans); padding: 3px 7px; opacity: .75; }
+
+/* ======================= docs as code ======================= */
+.tw-dc-st { box-sizing: border-box; }
+.tw-dc-st.tw-run { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 30%, transparent); }
+.tw-dc-res .tw-ln { font: 500 11.5px/1.35 var(--mono); }
+.tw-dc-dir { font: 600 11.5px/1.4 var(--mono); color: var(--text); padding: 3px 8px; border-radius: 6px; margin-top: 4px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, transparent); }

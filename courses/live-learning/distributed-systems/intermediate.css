@@ -1,0 +1,12 @@
+/* mid lessons: every class and id starts with tdistribute- (shared pieces in core.css) */
+.tdistribute-qbox { box-sizing: border-box; border: 2px dashed var(--line-strong); border-radius: 12px; background: color-mix(in srgb, var(--surface-2, #eee) 40%, transparent); }
+.tdistribute-msg { box-sizing: border-box; width: 44px; padding: 6px 0; border-radius: 7px; text-align: center; font: 700 12px/1 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+  transition: left var(--t), top var(--t), opacity var(--t), background-color var(--t), border-color var(--t); }
+.tdistribute-ringd { box-sizing: border-box; border-radius: 50%; border: 2px solid var(--line-strong); }
+.tdistribute-kd { box-sizing: border-box; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font: 700 10px/1 var(--mono); color: var(--text); border: 2px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 22%, var(--card));
+  transition: background-color var(--t), border-color var(--t), opacity var(--t); }
+.tdistribute-nd { box-sizing: border-box; font: 700 12px/1 var(--mono); padding: 5px 8px; border-radius: 6px; color: var(--badge-ink); background: var(--c, var(--gray)); white-space: nowrap; transform: translate(-50%, -50%); }
+.stage .tdistribute-nd.hidden { transform: translate(-50%, -50%) scale(.85); }
+.tdistribute-tbl td.tdistribute-mv { color: var(--red); font-weight: 700; }

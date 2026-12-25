@@ -1,0 +1,26 @@
+/* Agile Coaching & Scrum Master track: Intermediate lessons. Every class and id starts with tagilecoach-. */
+
+/* sprint-planning */
+.tagilecoach-m1-avg { border-top: 2px dashed var(--purple); z-index: 4; }
+.tagilecoach-m1-avg span { position: absolute; right: 0; top: -20px; font: 700 12px/1 var(--mono); color: var(--purple); background: var(--card); padding: 2px 4px; border-radius: 4px; }
+.tagilecoach-m1-crow { display: flex; align-items: center; gap: 8px; }
+.tagilecoach-m1-nm { flex: none; width: 48px; font: 600 13px/1.2 var(--sans); color: var(--text); }
+.tagilecoach-m1-crow .tagilecoach-bar { font-style: normal; }
+
+/* daily-scrum */
+.tagilecoach-m2-blk { box-sizing: border-box; font: 700 11px/1.2 var(--mono); color: var(--badge-ink); background: var(--red); padding: 4px 6px; border-radius: 6px; z-index: 5; text-align: center; }
+.tagilecoach-m2-timer span { display: block; margin-top: 6px; font: 600 12.5px/1.2 var(--mono); color: var(--text); }
+.tagilecoach-m2-tt { position: relative; height: 14px; border-radius: 7px; background: var(--surface-2); }
+.tagilecoach-m2-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 7px; background: var(--c, var(--gray)); }
+.tagilecoach-m2-lim { position: absolute; top: -5px; bottom: -5px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--text); z-index: 2; }
+
+/* retrospective */
+.tagilecoach-m3-past { opacity: .55; }
+.tagilecoach-m3-dots { font: 700 13px/1.2 var(--mono); color: var(--purple); letter-spacing: 2px; z-index: 4; }
+.tagilecoach-m3-dots b { color: var(--text); letter-spacing: 0; }
+.tagilecoach-m3-fr { display: flex; align-items: center; gap: 8px; margin-top: 7px; }
+.tagilecoach-m3-fr span { flex: none; width: 58px; font: 600 12.5px/1.2 var(--mono); color: var(--text); }
+.tagilecoach-m3-fr .tagilecoach-bar { font-style: normal; }
+.tagilecoach-m3-fr b { font: 700 12.5px/1.2 var(--mono); color: var(--text); }
+.tagilecoach-m3-ph { font-size: 11.5px; padding: 5px 4px; white-space: nowrap; }
+.tagilecoach-m1-vl { text-align: center; }

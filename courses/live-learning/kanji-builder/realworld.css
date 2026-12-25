@@ -1,0 +1,49 @@
+/* Kanji Builder track: Real-world lessons (signs, documents, tiles, word grids). Every class and id starts with tkanjibuild-. */
+
+/* ---------- signs ---------- */
+.tkanjibuild-sgs { display: flex; justify-content: center; gap: 22px; margin-top: 30px; }
+.tkanjibuild-sgs.tkanjibuild-sgr { margin-top: 12px; }
+.tkanjibuild-sg { box-sizing: border-box; width: 160px; height: 96px; display: flex; align-items: center; justify-content: center; border-radius: 10px;
+  box-shadow: 0 10px 22px -14px rgba(15, 20, 40, .7); }
+.tkanjibuild-sg b { font: 800 34px/1.1 var(--sans); letter-spacing: .04em; white-space: nowrap; }
+.tkanjibuild-sg-plate { background: #1f2a44; border: 3px solid #f2c230; }
+.tkanjibuild-sg-plate b { color: #f7f8fb; }
+.tkanjibuild-sg-exit { background: #13804a; border: 3px solid #e8f5ec; }
+.tkanjibuild-sg-exit b { color: #ffffff; }
+.tkanjibuild-sg-door { background: #ffffff; border: 3px solid #c62828; }
+.tkanjibuild-sg-door b { color: #c62828; font-size: 40px; }
+.tkanjibuild-sg-shop { background: #f6efe1; border: 3px solid #6b4a2b; }
+.tkanjibuild-sg-shop b { color: #3d2a17; font-size: 28px; }
+.tkanjibuild-sgt { box-sizing: border-box; width: 160px; text-align: center; }
+.tkanjibuild-sgt .tkanjibuild-jp { font-size: 15px; }
+.tkanjibuild-sgt .tkanjibuild-ro { font-size: 12px; }
+
+/* ---------- doc: text with marked words + callouts ---------- */
+.tkanjibuild-dw { display: grid; grid-template-columns: 470px 1fr; gap: 18px; align-items: start; margin-top: 6px; }
+.tkanjibuild-doc { box-sizing: border-box; padding: 12px 16px; border-radius: 8px; background: var(--card); border: 1.5px solid var(--line-strong);
+  box-shadow: 0 10px 22px -14px rgba(15, 20, 40, .55); }
+.tkanjibuild-dt { font: 600 12px/1.3 var(--mono); color: var(--muted); padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1px solid var(--line-strong); }
+.tkanjibuild-dl { font: 600 16px/1.75 var(--sans); color: var(--text); }
+.tkanjibuild-mk { border-radius: 4px; padding: 0 2px; transition: background-color var(--t), box-shadow var(--t); }
+.tkanjibuild-mk.tkanjibuild-on { background: color-mix(in srgb, var(--c) 30%, transparent); box-shadow: 0 2px 0 var(--c); }
+.tkanjibuild-calls { display: flex; flex-direction: column; gap: 8px; }
+.tkanjibuild-call { box-sizing: border-box; padding: 7px 10px; border-radius: 10px; font: 500 13px/1.35 var(--sans); color: var(--text);
+  border-left: 5px solid var(--c); background: color-mix(in srgb, var(--c) 12%, var(--card)); }
+.tkanjibuild-call b { display: block; font: 700 13px/1.3 var(--sans); color: var(--c); margin-bottom: 2px; }
+
+/* ---------- tiles ---------- */
+.tkanjibuild-tth { display: flex; justify-content: space-between; align-items: baseline; margin: 14px 0 8px; }
+.tkanjibuild-tth span { font: 700 14px/1.2 var(--mono); color: var(--c); }
+.tkanjibuild-tth b { font: 700 14px/1.2 var(--mono); color: var(--text); }
+.tkanjibuild-tiles { display: grid; grid-template-columns: repeat(11, 1fr); gap: 7px; }
+.tkanjibuild-tile { box-sizing: border-box; text-align: center; padding: 6px 2px 7px; border-radius: 9px;
+  border: 1.5px solid color-mix(in srgb, var(--c) 45%, transparent); background: color-mix(in srgb, var(--c) 8%, var(--card)); }
+.tkanjibuild-tile b { display: block; font: 700 30px/1.15 var(--sans); color: var(--text); }
+.tkanjibuild-tile span { display: block; font: 600 12px/1.3 var(--sans); color: var(--c); white-space: nowrap; }
+
+/* ---------- words ---------- */
+.tkanjibuild-wds { display: grid; grid-template-columns: repeat(var(--n, 4), 1fr); gap: 10px; margin-top: 14px; }
+.tkanjibuild-wd { box-sizing: border-box; padding: 7px 10px; text-align: center; }
+.tkanjibuild-wd .tkanjibuild-jp { font-size: 21px; }
+.tkanjibuild-wd .tkanjibuild-ka, .tkanjibuild-wd .tkanjibuild-ro { font-size: 11.5px; }
+.tkanjibuild-wd .tkanjibuild-en { font-size: 12px; }

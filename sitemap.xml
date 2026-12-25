@@ -2,7 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://rajshah191295.github.io/LearnWithRK/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/about.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/conversation.html</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/aws-ai-strategist/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/aws-clf-c02/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/aws-dva-c02/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/aws-mla-c01/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/aws-saa-c03/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/azure-ai-900/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/bjt/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/ckad/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/fe-exam/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/gcp-genai-leader/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/it-passport/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/japanese-jlpt/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/japanese-jlpt/about.html</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/japanese-jlpt/n1/</loc></url>
@@ -3726,68 +3737,350 @@
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/japanese-jlpt/n5/textbooks/shokyu-honsatsu/lesson-14.html</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/japanese-jlpt/n5/textbooks/shokyu-honsatsu/lesson-15.html</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/japanese-jlpt/n5/vocabulary.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/jlpt-original-n1/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/jlpt-original-n2/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/jlpt-original-n3/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/jlpt-original-n4/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/jlpt-original-n5/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/ab-testing/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/accounting-basics/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/accounting-tax/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/adtech/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/aerospace/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/agents/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/agile-coaching/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/agritech/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/ai-apis/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/ai-by-industry/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/ai-evaluation/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/ai-everyday-work/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/ai-governance/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/ai-infra/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/ai-literacy/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/ai-product/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/ai-safety/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/ai/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/algorithms/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/analytics-engineering/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/anomaly/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/api-design/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/applied-ai/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/automotive/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/aws-security/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/banking/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/behavior/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/business-analysis/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/business-english/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/business-japanese/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/capital-markets/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/chemicals/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/clean-code/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/cloud/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/coaching/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/coding-ai/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/coding-interview/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/communication/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/compilers/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/construction-realestate/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/conversation-scenes/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/crm/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/cross-cultural/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/csharp-dotnet/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/cv/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/daily-life-japan/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/data-engineering/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/data-viz/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/datasci/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/db-internals/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/decision-making/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/devops/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/digital-health/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/distributed-systems/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/docker-k8s/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/ds/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/ecommerce/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/economics-basics/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/edtech/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/elderly-care/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/electricity-markets/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/emotional-ai/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/emotional-intelligence/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/english-writing-eng/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/erp/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/fashion/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/fastapi/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/figma-dev/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/fine-tuning/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/finops/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/fintech/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/fmcg/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/food-beverage/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/freelancing/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/generative-media/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/git/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/golang/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/government/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/graded-readers/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/grammar-visualized/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/graphql/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/growth-analytics/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/health-data-privacy/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/health-fitness/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/health-insurance/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/healthcare/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/history-computing/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/hospitality/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/hr-tech/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/html-css/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/http-web/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/hydrogen-gx/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/iac/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/identity-auth/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/insurance/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/interview-prep/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/investing-basics/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/it-law/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/it-services/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/japanese-culture/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/japanese-it/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/japanese-tech-reading/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/java-spring/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/javascript/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/jlpt-n1/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/jlpt-n2/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/jlpt-n3/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/jlpt-n4/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/jlpt-n5/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/jp-email-chat/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/jp-job-hunting/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/jp-meetings/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/kana-7days/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/kanji-builder/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/keigo-deep-dive/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/knowledge-graphs/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/leadership/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/learn-a-domain/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/learning-to-learn/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/legaltech/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/linux-shell/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/listening-practice/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/llm/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/local-models/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/logistics/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/maas/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/manufacturing/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/marketing-basics/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/math-ml/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/mcp-tooling/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/media-entertainment/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/medical-devices/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/methodologies/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/microservices/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/mlops/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/mobile-apps/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/mongodb/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/multimodal-ai/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/negotiation/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/networking/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/networks-deep/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/neural/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/nextjs/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/nlp/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/node-express/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/nonprofits/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/observability/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/oil-gas/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/onomatopoeia/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/oops/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/operating-systems/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/owasp-top10/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/patterns/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/payments/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/people/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/personal-finance/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/pharma/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/philosophy/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/physical-ai/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/physics-programmers/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/pitch-accent/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/power-grid/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/power-plants/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/presentation-skills/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/product-management/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/productivity/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/project-management/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/prompt-engineering/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/psychology-basics/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/public-speaking/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/python-deep/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/rag/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/railways/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/react/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/recsys/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/regex/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/regulations/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/renewables/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/retail/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/rl/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/rust/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/saas-business/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/sales-presales/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/search-ranking/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/secure-ai-apps/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/security/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/semiconductors/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/serverless-aws/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/shipping-ports/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/smart-cities/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/smart-factory/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/spark/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/sports-business/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/sql/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/sre/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/startup-basics/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/stats/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/strategy-models/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/supply-chain/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/sustainability-esg/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/system-design/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/teams/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/technical-writing/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/telecom/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/testing/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/time-energy/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/time-series/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/travel-airlines/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/typescript/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/ui-design-systems/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/user-research/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/ux-basics/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/vector-db/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/voice-ai/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/water-utilities/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/wealth-management/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/web-performance/</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/wellbeing/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/working-in-japan/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/live-learning/yojijukugo/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/pmp/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/courses/psm-1/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/exams.html</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/paths.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/plan.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/practice.html</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/progress.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/ai-agent-tools.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/app-i18n-japanese.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/business-email-set.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/capstone-data-platform.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/capstone-industry-sdlc.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/capstone-paper-repro.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/capstone-rag.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/capstone-saas.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/cicd-pipeline.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/cli-expense-tracker.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/data-pipeline.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/ecommerce-recommender.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/fastapi-service.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/fhir-booking.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/fraud-detection.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/fullstack-notes.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/graded-reader-story.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/image-classifier.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/japanese-tutor-bot.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/jikoshoukai.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/kana-game.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/llm-eval-harness.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/lora-finetune.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/mcp-server.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/meeting-minutes.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/multimodal-receipts.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/plant-sensor-anomaly.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/portfolio-site.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/predictive-maintenance.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/rag-chatbot.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/retail-forecast-dashboard.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/route-optimisation.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/serverless-url-shortener.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/solar-forecasting.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/sql-sales-analysis.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/todo-app.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/voice-assistant.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/weather-dashboard.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/projects/websocket-chat.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/adam.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/alexnet.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/alphago.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/attention.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/backprop.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/bahdanau-attention.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/batchnorm.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/bert.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/bigtable.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/bitcoin.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/chain-of-thought.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/chinchilla.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/clip.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/codd-1970.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/constitutional-ai.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/ddpm.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/dpo.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/dpr.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/dqn.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/dropout.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/dynamo.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/ehr-deep-learning.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/find-papers.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/flashattention.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/gan.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/gfs.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/glove.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/gpt2.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/gpt3.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/induction-heads.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/instructgpt.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/isolation-forest.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/lamport-clocks.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/latent-diffusion.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/lenet.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/lora.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/mapreduce.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/matrix-factorization.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/monosemanticity.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/pagerank.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/paxos.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/prophet.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/qlora.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/raft.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/rag.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/react.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/read-a-paper.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/reproduce-a-paper.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/research-methods.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/resnet.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/scaling-laws.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/seq2seq.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/shannon-1948.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/switch-transformer.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/toolformer.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/turing-1950.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/vae.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/vgg.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/vit.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/word2vec.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/research/write-a-paper.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/schools/</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/schools/ai-data.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/schools/business-career.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/schools/cloud-security.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/schools/industries.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/schools/japanese.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/schools/mind-life.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/schools/product-delivery.html</loc></url>
+  <url><loc>https://rajshah191295.github.io/LearnWithRK/schools/software.html</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/search.html</loc></url>
   <url><loc>https://rajshah191295.github.io/LearnWithRK/whats-new.html</loc></url>
 </urlset>

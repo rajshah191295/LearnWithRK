@@ -1,0 +1,55 @@
+/* How to Learn a New Domain Fast — Real world stage visuals (realworld.js). Every class and id starts with tlearnadoma-p-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it. */
+
+.tlearnadoma-p-off { display: none !important; }
+.tlearnadoma-p-li {
+  padding: 5px 9px; margin-top: 5px; border-radius: 7px; font: 500 13px/1.3 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); box-shadow: inset 3px 0 0 var(--c, var(--gray));
+  transition: background-color var(--t), box-shadow var(--t);
+}
+.tlearnadoma-p-li b { font-weight: 700; }
+.tlearnadoma-p-sm { margin-top: 6px; font: 500 12px/1.35 var(--mono); color: var(--muted); }
+.tlearnadoma-p-big { margin-top: 8px; font: 800 24px/1.1 var(--mono); color: var(--c); }
+
+/* ---------- 1. first two weeks ---------- */
+.tlearnadoma-p-tl { box-sizing: border-box; }
+.tlearnadoma-p-day {
+  position: absolute; top: 0; box-sizing: border-box; padding: 6px 0; text-align: center; border-radius: 8px;
+  font: 700 12.5px/1.2 var(--mono); color: var(--muted); background: var(--surface-2); border: 1.5px solid transparent;
+  transition: background-color var(--t), color var(--t), border-color var(--t);
+}
+.tlearnadoma-p-day.tlearnadoma-p-now { color: var(--accent-ink); background: var(--accent); }
+.tlearnadoma-p-wk {
+  position: absolute; top: 32px; box-sizing: border-box; padding-top: 3px; text-align: center;
+  font: 600 11px/1.2 var(--mono); color: var(--muted); border-top: 2px solid var(--line-strong);
+}
+.tlearnadoma-p-blk {
+  --c: var(--blue); box-sizing: border-box; min-height: 46px; display: flex; flex-direction: column; justify-content: center;
+  padding: 4px 6px; border-radius: 8px; text-align: center; font: 600 12px/1.2 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c) 14%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c) 60%, transparent);
+}
+.tlearnadoma-p-blk small { display: block; font: 500 10.5px/1.2 var(--mono); color: var(--muted); }
+
+/* ---------- 2. misunderstanding ---------- */
+.tlearnadoma-p-li.tlearnadoma-p-bad { --c: var(--red); text-decoration: underline wavy color-mix(in srgb, var(--red) 70%, transparent); text-underline-offset: 3px; }
+.tlearnadoma-p-li.tlearnadoma-p-red { --c: var(--red); }
+.tlearnadoma-p-li.tlearnadoma-p-code { font: 600 12px/1.35 var(--mono); --c: var(--green); }
+.tlearnadoma-p-bub {
+  box-sizing: border-box; padding: 9px 12px; border-radius: 12px; z-index: 4; font: 600 14px/1.35 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .5);
+}
+.tlearnadoma-p-bub::before { content: 'Ueno-san'; display: block; margin-bottom: 3px; font: 600 11px/1 var(--mono); color: var(--muted); }
+
+/* ---------- 3. domain map ---------- */
+.tlearnadoma-p-page {
+  box-sizing: border-box; border-radius: 14px; border: 2px dashed var(--line-strong);
+  background: color-mix(in srgb, var(--surface-2) 45%, transparent); transition: border-color var(--t), opacity var(--t), transform var(--t);
+}
+.tlearnadoma-p-page.tlearnadoma-p-ok { border-style: solid; border-color: color-mix(in srgb, var(--green) 70%, transparent); }
+.tlearnadoma-p-ph { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px 0; }
+.tlearnadoma-p-ph b { font: 700 15px/1.2 var(--sans); color: var(--text); }
+.tlearnadoma-p-tile { box-sizing: border-box; padding: 8px 11px; }
+.tlearnadoma-p-tile .hd { margin-bottom: 4px; }
+.tlearnadoma-p-tb { font: 500 13px/1.35 var(--sans); color: var(--text); }

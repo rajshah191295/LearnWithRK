@@ -1,0 +1,107 @@
+/* How to Learn a New Domain Fast — Advanced stage visuals (advanced.js). Every class and id starts with tlearnadoma-a-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it. */
+
+.tlearnadoma-a-off { display: none !important; }
+.tlearnadoma-a-sm { margin-top: 6px; font: 500 13px/1.35 var(--sans); color: var(--text); }
+.tlearnadoma-a-sm b { font-weight: 700; }
+.tlearnadoma-a-res { margin-top: 10px; padding: 7px 10px; border-radius: 8px; font: 600 15px/1.3 var(--mono); color: var(--text);
+  background: color-mix(in srgb, var(--c) 14%, transparent); }
+.tlearnadoma-a-res b { color: var(--c); font-size: 17px; }
+
+/* ---------- 1. KPIs ---------- */
+.tlearnadoma-a-bar { margin-top: 10px; }
+.tlearnadoma-a-bl { display: flex; justify-content: space-between; gap: 10px; font: 500 13px/1.3 var(--mono); color: var(--text); }
+.tlearnadoma-a-bl b { font-weight: 700; white-space: nowrap; }
+.tlearnadoma-a-tk { height: 16px; margin-top: 5px; border-radius: 8px; background: var(--surface-2); }
+.tlearnadoma-a-tk i {
+  display: block; height: 100%; width: 0; border-radius: 8px; background: var(--c);
+  transition: width calc(.9s / var(--spd)) ease;
+}
+.tlearnadoma-a-tk i.tlearnadoma-a-g { background: var(--green); }
+.tlearnadoma-a-kr {
+  display: grid; grid-template-columns: 170px 1fr 90px; gap: 10px; align-items: center; padding: 6px 10px; margin-top: 5px; border-radius: 8px;
+  background: color-mix(in srgb, var(--c) 9%, transparent); font: 500 13px/1.3 var(--mono); color: var(--text);
+}
+.tlearnadoma-a-kr b { font-family: var(--sans); font-weight: 700; }
+.tlearnadoma-a-kr em { font-style: normal; font-weight: 700; text-align: right; color: var(--c); white-space: nowrap; }
+
+/* ---------- 2. regulations ---------- */
+.tlearnadoma-a-step {
+  --c: var(--blue); box-sizing: border-box; text-align: center; padding: 8px 6px; border-radius: 9px;
+  font: 700 13.5px/1.2 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c) 14%, var(--card)); border: 2px solid color-mix(in srgb, var(--c) 60%, transparent);
+  transition: background-color var(--t), border-color var(--t), opacity var(--t), transform var(--t);
+}
+.tlearnadoma-a-step.amber { --c: var(--amber); }
+.tlearnadoma-a-rule {
+  box-sizing: border-box; padding: 6px 9px; border-radius: 8px; font: 600 12.5px/1.3 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--amber) 12%, var(--card)); border: 1.5px dashed color-mix(in srgb, var(--amber) 70%, transparent);
+}
+.tlearnadoma-a-kr2 {
+  display: grid; grid-template-columns: 1fr 96px 80px; gap: 8px; padding: 5px 8px; margin-top: 5px; border-radius: 7px;
+  background: color-mix(in srgb, var(--c) 10%, transparent); font: 500 13px/1.25 var(--mono); color: var(--text);
+}
+.tlearnadoma-a-kr2 span + span, .tlearnadoma-a-kr2 b { text-align: right; white-space: nowrap; }
+.tlearnadoma-a-kr2.tlearnadoma-a-tot { font-weight: 700; background: color-mix(in srgb, var(--c) 22%, transparent); }
+.tlearnadoma-a-rk { display: flex; gap: 12px; align-items: flex-start; }
+.tlearnadoma-a-ax { position: relative; padding: 0 0 16px 0; }
+.tlearnadoma-a-ax > span { display: block; font: 500 11px/1.2 var(--mono); color: var(--muted); margin-bottom: 3px; white-space: nowrap; }
+.tlearnadoma-a-ax > span.tlearnadoma-a-axx { margin: 3px 0 0; }
+.tlearnadoma-a-mx { display: grid; gap: 2px; }
+.tlearnadoma-a-cell {
+  display: flex; align-items: center; justify-content: center; border-radius: 4px;
+  background: color-mix(in srgb, var(--c) 18%, var(--card)); opacity: .55; transition: opacity var(--t);
+}
+.tlearnadoma-a-live .tlearnadoma-a-cell { opacity: 1; }
+.tlearnadoma-a-dot {
+  display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%;
+  font: 700 12px/1 var(--mono); font-style: normal; color: var(--badge-ink); background: var(--text);
+  transition: transform var(--t), box-shadow var(--t);
+}
+.tlearnadoma-a-dot.tlearnadoma-a-big { transform: scale(1.25); box-shadow: 0 0 0 3px var(--red); }
+.tlearnadoma-a-ol { margin: 0; padding-left: 18px; font: 500 12px/1.3 var(--sans); color: var(--text); }
+.tlearnadoma-a-ol li { margin-bottom: 4px; }
+.tlearnadoma-a-ol b { font-family: var(--mono); }
+
+/* ---------- 3. IT and AI ---------- */
+.tlearnadoma-a-opp { box-sizing: border-box; padding: 7px 10px; }
+.tlearnadoma-a-ot { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.tlearnadoma-a-ot b { font: 700 13.5px/1.2 var(--sans); color: var(--text); }
+.tlearnadoma-a-ot .chip { padding: 3px 8px; font-size: 11.5px; }
+.tlearnadoma-a-om { display: flex; gap: 10px; align-items: baseline; margin-top: 6px; padding-right: 30px; font: 500 12px/1.2 var(--mono); color: var(--muted); }
+.tlearnadoma-a-om span { flex: 1; white-space: nowrap; }
+.tlearnadoma-a-om b { font-weight: 700; color: var(--text); white-space: nowrap; }
+.tlearnadoma-a-om em { font-style: normal; font-weight: 700; color: var(--c); white-space: nowrap; }
+.tlearnadoma-a-q { position: absolute; top: 34px; font: 700 12px/1.2 var(--mono); color: var(--muted); padding: 3px 8px; border-radius: 6px; }
+.tlearnadoma-a-qw { left: 10px; }
+.tlearnadoma-a-qb { right: 10px; }
+.tlearnadoma-a-q.tlearnadoma-a-glowq { color: var(--badge-ink); background: var(--green); }
+.tlearnadoma-a-vl { position: absolute; left: 144px; top: 30px; height: 250px; border-left: 1.5px dashed var(--line-strong); }
+.tlearnadoma-a-hl { position: absolute; left: 8px; top: 173px; width: 340px; border-top: 1.5px dashed var(--line-strong); }
+.tlearnadoma-a-yl { position: absolute; left: 10px; bottom: 8px; font: 500 11px/1 var(--mono); color: var(--muted); }
+.tlearnadoma-a-xl { position: absolute; right: 10px; bottom: 8px; font: 500 11px/1 var(--mono); color: var(--muted); }
+.tlearnadoma-a-pt {
+  --c: var(--gray); z-index: 5; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 50%;
+  font: 700 13px/1 var(--mono); color: var(--badge-ink); background: var(--c);
+  transition: left calc(1.2s / var(--spd)) ease-in-out, top calc(1.2s / var(--spd)) ease-in-out, opacity var(--t), transform var(--t), box-shadow var(--t);
+}
+.tlearnadoma-a-pt.tlearnadoma-a-win { box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 55%, transparent); }
+.tlearnadoma-a-pt.tlearnadoma-a-bet { box-shadow: 0 0 0 4px color-mix(in srgb, var(--purple) 45%, transparent); }
+
+/* ---------- 4. validation ---------- */
+.tlearnadoma-a-cf { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px; font: 500 13.5px/1.2 var(--sans); color: var(--text); }
+.tlearnadoma-a-lv {
+  --c: var(--gray); min-width: 58px; text-align: center; padding: 4px 8px; border-radius: 999px;
+  font: 700 12px/1 var(--mono); color: var(--badge-ink); background: var(--c); transition: background-color var(--t);
+}
+.tlearnadoma-a-fix { margin-top: 6px; padding: 5px 9px; border-radius: 7px; font: 600 13px/1.3 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--amber) 16%, transparent); box-shadow: inset 3px 0 0 var(--amber); }
+.tlearnadoma-a-ch { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.tlearnadoma-a-ch > i { font-style: normal; color: var(--muted); }
+.tlearnadoma-a-doc {
+  --c: var(--green); display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 66px; padding: 6px 6px; border-radius: 8px;
+  font: 600 12.5px/1.2 var(--sans); color: var(--text); text-align: center;
+  background: color-mix(in srgb, var(--c) 10%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c) 50%, transparent);
+}
+.tlearnadoma-a-doc b { min-height: 16px; font: 700 15px/1 var(--mono); color: var(--c); }
+#tlearnadoma-a-rg { margin-top: 10px; }

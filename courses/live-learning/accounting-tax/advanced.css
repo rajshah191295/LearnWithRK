@@ -1,0 +1,15 @@
+/* Advanced lessons: extras on top of the shared kit in core.css. Every class and id starts with taccounting-. */
+/* numbered marker on an invoice field */
+.taccounting-mk {
+  display: inline-block; min-width: 15px; height: 15px; border-radius: 50%; text-align: center; font: 700 10px/15px var(--sans);
+  color: #fff !important; background: var(--amber); margin-right: 2px; vertical-align: 1px;
+}
+/* a row of process cells joined by arrows */
+.taccounting-flow { display: flex; align-items: stretch; gap: 4px; margin-top: 6px; }
+.taccounting-flow > .taccounting-cell { flex: 1; min-width: 0; padding: 6px 5px; font-size: 11px; }
+.taccounting-flow > .taccounting-cell b { font-size: 11.5px; }
+.taccounting-flow > i { align-self: center; font-style: normal; font: 700 14px/1 var(--mono); color: var(--muted); }
+.taccounting-flow + .taccounting-small { margin-top: 10px; }
+/* a table whose headings may wrap (narrow matrix) */
+.taccounting-wrap .taccounting-t th { white-space: normal; text-align: center; vertical-align: bottom; }
+.taccounting-wrap .taccounting-t th:first-child { text-align: left; }

@@ -1,0 +1,7 @@
+/* pro lessons: every class and id starts with tfmcg- (shared kit styles live in core.css) */
+.tfmcg-truck b { display: block; font: 700 13px/1.2 var(--sans); color: var(--text); }
+.tfmcg-truck small { display: block; font: 600 12px/1.2 var(--mono); color: var(--muted); margin-top: 4px; }
+.tfmcg-bar { height: 16px; border-radius: 6px; margin-top: 8px; border: 1.5px solid var(--line-strong); background: color-mix(in srgb, var(--surface-2) 60%, transparent); overflow: hidden; }
+.tfmcg-bar i { display: block; height: 100%; background: color-mix(in srgb, var(--c, var(--gray)) 60%, var(--card)); }
+.tfmcg-ql.tfmcg-c { text-align: center; }
+.tfmcg-seg small { white-space: normal; }

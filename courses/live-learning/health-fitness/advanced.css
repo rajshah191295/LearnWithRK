@@ -1,0 +1,21 @@
+/* Health & Fitness Basics track: Advanced lessons (energy balance, heart-rate zones, habits). Every class and id starts with hfb-.
+ * Shared pieces (meters, stacks, charts) live in core.css. */
+
+/* ---------- energy ---------- */
+.hfb-en-row { display: grid; grid-template-columns: 70px 1fr; gap: 8px; align-items: center; margin-top: 8px; }
+.hfb-en-row > span { font: 600 12px/1.2 var(--mono); color: var(--text); }
+.hfb-en-row .hfb-stack { margin-top: 0; }
+.hfb-en-x { box-shadow: none; background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--green) 40%, transparent) 0 6px, transparent 6px 12px); border: 1.5px dashed var(--green); }
+
+/* ---------- habits ---------- */
+.hfb-hb-node { text-align: center; padding: 8px 6px; }
+.hfb-hb-node b { display: block; font: 700 12px/1.2 var(--mono); color: var(--c); text-transform: uppercase; letter-spacing: .06em; }
+.hfb-hb-node span { display: block; font: 600 13px/1.3 var(--sans); color: var(--text); margin-top: 4px; }
+.hfb-hb-node span s { color: var(--muted); }
+.hfb-hb-arrows path { fill: none; stroke: var(--line-strong); stroke-width: 2.4; }
+.hfb-hb-grid { display: grid; grid-template-columns: repeat(22, 1fr); gap: 3px; margin-top: 8px; }
+.hfb-hb-grid i { height: 14px; border-radius: 3px; background: var(--surface-2); transition: background-color var(--t); }
+.hfb-hb-grid i.hfb-y { background: color-mix(in srgb, var(--green) 70%, var(--card)); }
+.hfb-hb-grid i.hfb-n { background: color-mix(in srgb, var(--red) 60%, var(--card)); }
+.hfb-hb-if { font: 600 14px/1.45 var(--sans); color: var(--text); }
+.hfb-hb-if em { font-style: normal; padding: 1px 6px; border-radius: 6px; background: color-mix(in srgb, var(--c) 20%, transparent); color: var(--c); }

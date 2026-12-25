@@ -1,0 +1,67 @@
+/* Operating Systems track: shared stage pieces (used by every level file) + Foundations lessons.
+ * Every class and id starts with tos-. Tone classes (gray/blue/...) set --c; these rules only read it. */
+
+.tos-band {
+  box-sizing: border-box; border: 1.5px dashed var(--line-strong); border-radius: 14px;
+  background: color-mix(in srgb, var(--surface-2) 45%, transparent);
+}
+.tos-lbl { font: 600 11px/1.2 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+.tos-note {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 10px;
+  font: 500 13px/1.4 var(--sans); color: var(--text);
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.tos-note b { color: var(--text); }
+.tos-cell {
+  box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  border-radius: 7px; font: 600 13px/1.15 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 13%, var(--card));
+}
+.tos-cell small { display: block; font: 500 10.5px/1.2 var(--mono); color: var(--muted); }
+.tos-cell.tos-empty { border-style: dashed; color: var(--muted); background: transparent; }
+.tos-seg {
+  box-sizing: border-box; display: flex; align-items: center; justify-content: center; height: 28px;
+  border-radius: 5px; font: 700 12px/1 var(--mono); color: var(--badge-ink);
+  background: var(--c, var(--gray)); border: 1px solid color-mix(in srgb, var(--c, var(--gray)) 70%, #000);
+}
+.tos-seg.tos-thr {
+  color: var(--red); background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--red) 22%, var(--card)) 0 6px, var(--card) 6px 12px);
+  border: 1.5px dashed color-mix(in srgb, var(--red) 60%, transparent);
+}
+.tos-tok {
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+  font: 700 13px/1 var(--mono); padding: 7px 11px; border-radius: 999px; white-space: nowrap;
+  color: var(--badge-ink); background: var(--c, var(--accent)); box-shadow: 0 8px 18px -8px var(--c, var(--accent));
+}
+.tos-big { font: 700 22px/1.1 var(--mono); color: var(--c, var(--text)); white-space: nowrap; }
+.tos-rows { font: 500 12.5px/1.25 var(--mono); }
+.tos-rows div { display: flex; justify-content: space-between; gap: 8px; padding: 3px 6px; border-radius: 5px; white-space: nowrap; }
+.tos-rows div:nth-child(odd) { background: color-mix(in srgb, var(--c, var(--gray)) 9%, transparent); }
+.tos-rows i { font-style: normal; color: var(--muted); }
+.tos-axis { font: 500 11px/1 var(--mono); color: var(--muted); text-align: center; white-space: nowrap; }
+.tos-tick { position: absolute; top: 0; width: 1px; height: 6px; background: var(--line-strong); }
+.tos-on { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--accent)) 30%, transparent); }
+.tos-strike { text-decoration: line-through; opacity: .55; }
+.tos-chart-bar {
+  box-sizing: border-box; border-radius: 6px 6px 0 0; background: var(--c, var(--blue));
+  transition: height var(--t), top var(--t), background-color var(--t);
+}
+.tos-limit { border-top: 2px dashed var(--red); height: 0; }
+.tos-limit span { position: absolute; right: 0; top: -18px; font: 600 11px/1 var(--mono); color: var(--red); white-space: nowrap; }
+
+/* lesson 1: kernel and system calls */
+#tos-k-app, #tos-k-fd { min-height: 62px; }
+/* lesson 2: process states */
+.tos-st { box-sizing: border-box; text-align: center; font: 600 14px/1.2 var(--mono); padding: 12px 6px; }
+/* lesson 3: comparison grid */
+.tos-grid3 { display: grid; grid-template-columns: 170px 1fr 1fr; gap: 6px 10px; font: 500 14px/1.3 var(--sans); }
+.tos-grid3 > * { padding: 6px 8px; border-radius: 6px; background: color-mix(in srgb, var(--c, var(--gray)) 8%, transparent); }
+.tos-grid3 i { font: 500 12.5px/1.3 var(--mono); font-style: normal; color: var(--muted); }
+.tos-grid3 b { font: 700 13px/1.3 var(--mono); color: var(--text); background: none; }
+/* wires that light up */
+.stage .wire.tos-hot { stroke: var(--accent); stroke-width: 3; }
+.stage .wire.tos-okw { stroke: var(--green); stroke-width: 3; }
+.stage .wire.tos-badw { stroke: var(--red); stroke-width: 3; }
+.tos-limit.tos-limit-l span { right: auto; left: 0; }

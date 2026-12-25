@@ -91,6 +91,65 @@ window.LL_DEEPER = {
 };
 ```
 
+## Smart features (static, no AI call needed)
+
+All optional; a track without them works exactly as before. Personal data stays in `localStorage`.
+
+**Last updated + "What changed" notes (8.1).** Each lesson shows *Last updated &lt;date&gt;* beside its pill
+row. The date comes from `assets/data/lesson-dates.json` (`"<track>/<lessonId>": "YYYY-MM-DD"`, kept by
+`build_catalog.mjs`; read over http only, so from `file://` only a change note's date shows). Notes for
+fast-moving lessons live in one shared file, `assets/js/changes.js`, which the player loads on demand:
+
+```js
+window.LL_CHANGES = {
+  'llm/context-window': { date: '2026-12-25', en: ['html', ...], ja: ['html', ...] }
+};
+```
+
+The note appears as a small expandable box under the tag line; its `date` also counts as an update. Write
+only facts you are sure of, phrased generally, and bump `date` when you rewrite a note.
+
+**"Explain it again, simpler" (8.2).** An optional `<track>/simpler.js`, loaded with a plain script tag
+(not `RK.load`, it carries its own Japanese) after `labs.js` in the track page:
+
+```html
+<script src="simpler.js"></script>
+```
+```js
+window.LL_SIMPLER = { 'lesson-id': { en: ['paragraph html', ...], ja: ['段落', ...] } };
+```
+
+A toggle under the player shows it; its open / closed state is remembered. Pilot: `llm/`.
+`changes.js` and `simpler.js` are listed in `scripts/build.py` `JS_SKIP`, so the i18n extractor leaves them alone.
+
+**Try-it answer checks and staged hints (8.3).** Extra, optional fields on a practice `tryit`:
+
+```js
+tryit: {
+  task, hint, solution, lang,                      // as before
+  hints: ['nudge', 'more specific', 'almost the answer'],      // shown one by one, then "Show solution"
+  checks: [
+    { has: /\breadonly\s+id\s*:\s*number/, msg: 'Make the id unchangeable: <code>readonly id: number</code>.' },
+    { not: /\bany\b/, msg: 'Avoid <code>any</code>.' },              // must NOT appear
+    { has: /@ts-check/, raw: true, msg: '…' }                        // raw: also look inside comments
+  ],
+  starter: 'optional code the answer box starts with'
+}
+```
+
+With `checks` the card gets an answer box (saved per lesson in `ll-tryit`), a **Check my answer** button
+(Ctrl + Enter) and a pass / fail list; the solution unlocks after the last hint or when every check passes.
+Checks ignore comments unless `raw: true`, and look for the key parts of a good answer: they never run code.
+Use regex literals for code patterns (the i18n extractor skips them; `msg` and `hints` are translated as usual).
+`?llcheck` fails a lesson whose own solution misses one of its checks. Without `hints` / `checks` the card is
+unchanged. Pilot: `typescript/`.
+
+**AI tutor button (8.7, optional).** Every lesson has a small *AI tutor (your own key)* button (not in
+`?llcheck`). The first click loads `assets/js/tutor.js` and calls `window.LLTutor.open(ctx)`; each lesson
+change calls `window.LLTutor.update(ctx)` once it is loaded, with
+`ctx = { track, sceneId, title, lang: 'en' | 'ja', text }` (`text`: the tag line, every caption, the code /
+notes panel and the Go deeper facts, as plain text). Nothing is loaded or sent until the learner opens it.
+
 ## Viewer features
 
 Progress (✓ per lesson, watched counts on the home page) and "Continue watching" are stored in the

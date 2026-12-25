@@ -1,0 +1,77 @@
+{
+  "id": "qlora",
+  "kind": "paper",
+  "year": 2023,
+  "authors": "Dettmers et al.",
+  "org": "University of Washington",
+  "venue": "NeurIPS 2023",
+  "url": "https://arxiv.org/abs/2305.14314",
+  "family": "efficiency",
+  "builds": ["lora"],
+  "tracks": ["fine-tuning", "llm", "mlops"],
+  "title": ["QLoRA: Efficient Finetuning of Quantized LLMs", "QLoRA: Efficient Finetuning of Quantized LLMs（量子化 LLM の効率的なファインチューニング）"],
+  "short": ["QLoRA", "QLoRA"],
+  "one": [
+    "By storing the frozen model in 4 bits and training LoRA adapters on top, a 65-billion-parameter model can be fine-tuned on a single 48 GB GPU with no clear loss of quality.",
+    "固定したモデルを 4 ビットで保存し、その上で LoRA アダプタを学習することで、650 億パラメータのモデルを 48 GB の GPU 1 台で、目立った品質の低下なくファインチューニングできることを示しました。"
+  ],
+  "problem": [
+    "LoRA shrinks what you train, but the frozen base model must still sit in GPU memory in 16-bit form. A 65B model needs well over 100 GB just for its weights, so fine-tuning it took several high-end GPUs. Quantising to fewer bits saved memory for inference, but it was thought to hurt quality when training.",
+    "LoRA は学習する部分を小さくしますが、固定したベースモデルは 16 ビットのまま GPU メモリに置く必要があります。65B のモデルでは重みだけで 100 GB を大きく超えるため、ファインチューニングには高性能な GPU が何台も必要でした。少ないビット数への量子化は推論のメモリを節約しましたが、学習では品質を損なうと考えられていました。"
+  ],
+  "idea": [
+    "Keep the base model frozen in a carefully designed **4-bit** format, and turn values back to 16 bits only on the fly when they are needed for a calculation. Gradients flow through the frozen 4-bit model into LoRA adapters, which stay in 16 bits and are the only part that learns.",
+    "ベースモデルを、工夫した **4 ビット**の形式で固定したまま保存し、計算に必要なときだけその場で 16 ビットに戻します。勾配は固定された 4 ビットのモデルを通って LoRA アダプタに流れ、16 ビットのままのアダプタだけが学習します。"
+  ],
+  "how": [
+    ["**4-bit NormalFloat (NF4)**: a data type whose 16 levels are spaced to suit weights that follow a bell-shaped (normal) distribution.", "**4 ビット NormalFloat（NF4）**：重みが釣り鐘型（正規分布）に従うことに合わせて、16 段階の値を配置したデータ型。"],
+    ["**Double quantisation**: the scaling constants used for each block of weights are themselves quantised, saving a bit more memory.", "**二重量子化**：重みのブロックごとに使う尺度の定数そのものも量子化し、さらにメモリを節約します。"],
+    ["**Paged optimisers**: optimiser state can spill over to CPU memory during memory spikes, avoiding out-of-memory crashes on long inputs.", "**ページング最適化**：メモリ使用量が急に増えたときに最適化手法の状態を CPU メモリへ逃がし、長い入力でのメモリ不足による停止を防ぎます。"],
+    ["Add LoRA adapters to every linear layer of the model, not just attention; the paper found this was needed to match 16-bit quality.", "注意機構だけでなく、モデルのすべての線形層に LoRA アダプタを付けます。論文では、16 ビットの品質に並ぶにはこれが必要でした。"],
+    ["Fine-tune many models on several instruction datasets to compare data sources and model sizes.", "複数の指示データセットで多くのモデルをファインチューニングし、データの出どころやモデルの規模を比べます。"]
+  ],
+  "results": [
+    ["QLoRA matched 16-bit full fine-tuning and 16-bit LoRA on the benchmarks tested, while using far less memory.", "QLoRA は、試したベンチマークで 16 ビットの全体ファインチューニングや 16 ビットの LoRA と同等の結果を、はるかに少ないメモリで出しました。"],
+    ["Their Guanaco chatbot models, trained in about a day on one GPU, came close to ChatGPT on the Vicuna benchmark, judged mainly by GPT-4 and checked with human ratings.", "1 台の GPU で約 1 日学習した Guanaco というチャットボットのモデルは、主に GPT-4 による判定（人による評価でも確認）で、Vicuna ベンチマークにおいて ChatGPT に迫りました。"],
+    ["A small, high-quality instruction dataset (OASST1) gave better chatbots than much larger datasets, so data quality mattered more than size.", "小さくても質の高い指示データセット（OASST1）のほうが、ずっと大きなデータセットより良いチャットボットになり、データの量より質が重要でした。"]
+  ],
+  "why": [
+    "QLoRA put fine-tuning of large open models within reach of one GPU, even a consumer card for smaller models. It is built into common libraries such as Hugging Face PEFT and bitsandbytes and is a standard first option for custom fine-tunes.",
+    "QLoRA は、大きなオープンモデルのファインチューニングを GPU 1 台で、小さめのモデルなら一般向けの GPU でもできるようにしました。Hugging Face の PEFT や bitsandbytes などの定番ライブラリに組み込まれ、独自のファインチューニングで最初に選ぶ標準的な方法になっています。"
+  ],
+  "limits": [
+    ["Turning weights back to 16 bits at every step makes training slower than plain 16-bit LoRA.", "毎回の計算で重みを 16 ビットに戻すため、通常の 16 ビットの LoRA より学習は遅くなります。"],
+    ["Chatbot quality was judged largely by GPT-4 and on small benchmarks, and the authors themselves warned that such evaluations can be unreliable.", "チャットボットの品質は主に GPT-4 による判定と小さなベンチマークで評価されており、著者自身もそのような評価は信頼性に欠けることがあると注意しています。"],
+    ["The match with full 16-bit fine-tuning could not be fully checked at the largest model sizes because of the cost.", "最大級のモデルでは費用の都合で、16 ビットの全体ファインチューニングとの一致を十分に確かめられませんでした。"]
+  ],
+  "next": [
+    ["4-bit and lower-bit quantisation became common for running models locally, with formats such as GPTQ, AWQ and GGUF.", "GPTQ、AWQ、GGUF などの形式により、4 ビット以下の量子化はモデルをローカルで動かすときの一般的な方法になりました。"],
+    ["Later methods explored training adapters with even lower precision and quantisation-aware fine-tuning.", "後の研究は、さらに低い精度でのアダプタ学習や、量子化を考慮したファインチューニングを探りました。"]
+  ],
+  "read": [
+    ["Start with the figure comparing memory use of full fine-tuning, LoRA and QLoRA.", "全体のファインチューニング、LoRA、QLoRA のメモリ使用量を比べた図から始めましょう。"],
+    ["Read the background on block-wise quantisation first; NF4 builds on it.", "まずブロックごとの量子化の背景を読みましょう。NF4 はその上に成り立っています。"],
+    ["Then read the three new parts: NF4, double quantisation and paged optimisers.", "次に、NF4、二重量子化、ページング最適化という 3 つの新しい部分を読みます。"],
+    ["Read the evaluation discussion critically, noting where GPT-4 is used as a judge.", "評価についての議論は、GPT-4 が判定役として使われている箇所に注意しながら批判的に読みましょう。"]
+  ],
+  "terms": [
+    {"t": ["Quantisation", "量子化"], "d": ["Storing numbers with fewer bits, such as 4 instead of 16, by mapping them to a small set of levels.", "数値を少数の段階に対応させて、16 ビットではなく 4 ビットなど、より少ないビット数で保存すること。"]},
+    {"t": ["NF4", "NF4"], "d": ["A 4-bit data type whose levels are placed to suit normally distributed weights.", "正規分布に従う重みに合うように段階を配置した 4 ビットのデータ型。"]},
+    {"t": ["Dequantisation", "逆量子化"], "d": ["Turning low-bit stored values back into higher-precision numbers for a calculation.", "少ないビットで保存した値を、計算のために精度の高い数値に戻すこと。"]},
+    {"t": ["Optimiser state", "最適化手法の状態"], "d": ["Extra numbers an optimiser such as Adam keeps for each trained parameter, often larger than the parameters themselves.", "Adam などの最適化手法が、学習する各パラメータについて保持する追加の数値。パラメータそのものより大きいことも多いです。"]}
+  ],
+  "quiz": [
+    {"q": ["In QLoRA, which part is stored in 4 bits?", "QLoRA で 4 ビットで保存するのはどの部分ですか？"],
+     "o": [["The LoRA adapters", "LoRA アダプタ"], ["The frozen base model", "固定したベースモデル"], ["The training data", "学習データ"], ["The gradients", "勾配"]],
+     "a": 1,
+     "e": ["The base model is frozen in 4 bits; the adapters stay in 16 bits and are trained.", "ベースモデルは 4 ビットで固定され、アダプタは 16 ビットのまま学習されます。"]},
+    {"q": ["What did QLoRA find about instruction data?", "QLoRA は指示データについて何を見つけましたか？"],
+     "o": [["Bigger datasets are always better", "データセットは大きいほど常に良い"], ["Data does not matter", "データは関係ない"], ["A small, high-quality dataset can beat much larger ones", "小さくても質の高いデータセットが、ずっと大きなものに勝てる"], ["Only synthetic data works", "合成データしか効かない"]],
+     "a": 2,
+     "e": ["OASST1 was small but carefully written, and gave better chatbots than larger sets.", "OASST1 は小さいものの丁寧に作られており、より大きなデータセットより良いチャットボットになりました。"]},
+    {"q": ["What is the main cost of QLoRA compared with 16-bit LoRA?", "16 ビットの LoRA と比べた QLoRA の主な代償は何ですか？"],
+     "o": [["Slower training because weights are dequantised at each step", "毎回重みを逆量子化するので学習が遅くなる"], ["Much worse accuracy", "精度が大きく下がる"], ["It needs more GPUs", "より多くの GPU が必要"], ["It cannot use LoRA", "LoRA が使えない"]],
+     "a": 0,
+     "e": ["It trades some speed for a large saving in memory.", "多少の速さと引き換えに、メモリを大きく節約します。"]}
+  ]
+}

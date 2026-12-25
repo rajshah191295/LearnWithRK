@@ -1,0 +1,81 @@
+/* Healthcare & Hospitals — Intermediate lessons (intermediate.js). Every class and id is prefixed thealthcare-m-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+.thealthcare-m-side .hd { white-space: normal; }
+.thealthcare-m-li { font: 500 13px/1.35 var(--sans); color: var(--text); padding: 6px 9px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); white-space: normal; }
+.thealthcare-m-li b { font-weight: 700; }
+.thealthcare-m-jp { font: 700 14px/1.3 var(--sans); color: var(--text); }
+.thealthcare-m-ro { font: 500 12px/1.3 var(--mono); color: var(--c, var(--accent)); }
+.thealthcare-m-cap { font: 600 13px/1.3 var(--mono); color: var(--muted); white-space: normal; }
+.thealthcare-m-moral span { font-size: 15px; }
+.thealthcare-m-tag {
+  box-sizing: border-box; text-align: center; font: 600 12.5px/1.25 var(--mono); padding: 5px 10px; border-radius: 999px; z-index: 4;
+  color: var(--text); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card)); white-space: normal;
+}
+/* boxes: actors, flow steps, departments */
+.thealthcare-m-node {
+  box-sizing: border-box; border-radius: 12px; z-index: 3; padding: 4px 8px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 40%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}
+.thealthcare-m-node b { font: 700 13px/1.2 var(--sans); color: var(--text); }
+.thealthcare-m-node small { font: 500 11.5px/1.2 var(--mono); color: var(--muted); }
+.thealthcare-m-node.thealthcare-m-on {
+  border-color: var(--c, var(--gray));
+  background: color-mix(in srgb, var(--c, var(--gray)) 18%, var(--card));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--gray)) 16%, transparent);
+}
+.thealthcare-m-node.thealthcare-m-dim { opacity: .35; }
+.thealthcare-m-lane { font: 700 13px/1.2 var(--sans); color: var(--text); display: flex; flex-direction: column; justify-content: center; white-space: normal; }
+.thealthcare-m-lane small { font: 500 11px/1.2 var(--mono); color: var(--muted); }
+.thealthcare-m-grp { box-sizing: border-box; }
+.thealthcare-m-dept { font-size: 12px; }
+.thealthcare-m-dept b { font-size: 12px; line-height: 1.15; }
+/* bars */
+.thealthcare-m-blab { display: flex; align-items: center; justify-content: flex-end; text-align: right; font: 600 12.5px/1.15 var(--sans); color: var(--text); white-space: normal; }
+.thealthcare-m-bar {
+  box-sizing: border-box; border-radius: 6px; display: flex; align-items: center; justify-content: flex-end; padding: 0 7px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 45%, var(--card)); border: 1.5px solid var(--c, var(--gray));
+  transition: width var(--t), left var(--t), top var(--t), opacity var(--t), transform var(--t);
+}
+.thealthcare-m-bar span { font: 700 12px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.thealthcare-m-seg {
+  box-sizing: border-box; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  background: color-mix(in srgb, var(--c, var(--gray)) 30%, var(--card)); border: 1.5px solid var(--c, var(--gray));
+}
+.thealthcare-m-seg span { font: 500 11.5px/1.15 var(--sans); color: var(--text); }
+.thealthcare-m-seg b { font: 700 13px/1.2 var(--mono); color: var(--text); }
+.thealthcare-m-pchip {
+  box-sizing: border-box; border-radius: 10px; padding: 4px 8px; display: flex; align-items: center; gap: 8px;
+  border: 2px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+  font: 600 12.5px/1.2 var(--sans); color: var(--text); white-space: normal;
+}
+.thealthcare-m-pchip i { font: 800 15px/1 var(--mono); font-style: normal; color: var(--c, var(--text)); }
+.thealthcare-m-bed { box-sizing: border-box; border-radius: 3px; border: 1.5px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 40%, var(--card)); }
+.thealthcare-m-bed.thealthcare-m-free { background: transparent; }
+.thealthcare-m-grp .hd { white-space: normal; line-height: 1.15; }
+.thealthcare-m-grp .hd small { display: block; font: 600 12px/1.2 var(--sans); color: var(--muted); }
+/* records, messages, KPI tiles */
+.thealthcare-m-row { box-sizing: border-box; border-radius: 8px; padding: 5px 9px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  font: 600 12.5px/1.2 var(--sans); color: var(--text); }
+.thealthcare-m-row small { font: 500 11px/1.2 var(--mono); color: var(--muted); text-align: right; }
+.thealthcare-m-msg { font: 600 12.5px/1.5 var(--mono); color: var(--text); white-space: pre; }
+.thealthcare-m-msg i { font-style: normal; border-radius: 4px; padding: 0 1px; }
+.thealthcare-m-msg i.thealthcare-m-hl { background: color-mix(in srgb, var(--amber) 35%, transparent); outline: 1.5px solid var(--amber); }
+.thealthcare-m-json { font: 500 12.5px/1.45 var(--mono); color: var(--text); white-space: pre; }
+.thealthcare-m-json b { color: var(--blue); font-weight: 600; }
+.thealthcare-m-tile { box-sizing: border-box; border-radius: 12px; padding: 8px 10px; text-align: center;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card)); }
+.thealthcare-m-tile small { display: block; font: 600 11.5px/1.25 var(--sans); color: var(--muted); }
+.thealthcare-m-tile b { display: block; font: 800 24px/1.2 var(--mono); color: var(--text); margin-top: 4px; }
+.thealthcare-m-tile em { display: block; font: 500 11px/1.2 var(--mono); color: var(--muted); font-style: normal; margin-top: 2px; }
+.thealthcare-m-dot { width: 14px; height: 14px; border-radius: 50%; box-sizing: border-box; border: 2px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 45%, var(--card)); }
+.thealthcare-m-vline { width: 0; border-left: 2.5px dashed var(--c, var(--gray)); }
+.thealthcare-m-mk { font: 700 12px/1.2 var(--mono); color: var(--c, var(--text)); white-space: nowrap; }
+.thealthcare-m-axis { border-top: 1.5px solid var(--line-strong); }
+.thealthcare-m-ax { font: 500 11px/1 var(--mono); color: var(--muted); text-align: center; }
+.thealthcare-m-li.thealthcare-m-warn { background: color-mix(in srgb, var(--red) 16%, transparent); }
+.thealthcare-m-li.thealthcare-m-ok { background: color-mix(in srgb, var(--green) 16%, transparent); }
+.thealthcare-m-big .thealthcare-m-li { font-size: 13.5px; }

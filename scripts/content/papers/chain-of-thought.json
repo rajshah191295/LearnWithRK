@@ -1,0 +1,77 @@
+{
+  "id": "chain-of-thought",
+  "kind": "paper",
+  "year": 2022,
+  "authors": "Wei et al.",
+  "org": "Google Research, Brain Team",
+  "venue": "NeurIPS 2022",
+  "url": "https://arxiv.org/abs/2201.11903",
+  "family": "reasoning",
+  "builds": ["gpt3"],
+  "tracks": ["llm", "agents", "nlp"],
+  "title": ["Chain-of-Thought Prompting Elicits Reasoning in Large Language Models", "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models（思考の連鎖プロンプト）"],
+  "short": ["Chain-of-thought", "思考の連鎖"],
+  "one": [
+    "Showing a large language model a few worked examples that spell out the steps of reasoning makes it much better at math, common-sense and logic problems.",
+    "推論の途中経過を書いた解答例をいくつか見せるだけで、大規模言語モデルが算数・常識・論理の問題をずっとうまく解けるようになることを示しました。"
+  ],
+  "problem": [
+    "Making language models bigger helped with many tasks, but not much with multi-step problems such as math word problems. With ordinary few-shot prompting, the model sees question-answer pairs and has to jump straight to the answer, with no room to work things out. Earlier fixes needed a model trained on many hand-written solutions.",
+    "言語モデルを大きくすると多くのタスクが上達しましたが、文章題のように何段階も考える問題はあまり伸びませんでした。普通の few-shot プロンプトでは、モデルは質問と答えの組だけを見て、いきなり答えを出さなければならず、考える余地がありません。それまでの解決策は、人が書いた大量の解答例でモデルを学習させる必要がありました。"
+  ],
+  "idea": [
+    "Put the reasoning into the examples. Each example in the prompt shows a question, then a short **chain of thought** in plain words, then the answer. The model copies this pattern: it writes its own steps before it answers. No training or fine-tuning is needed, only a different prompt.",
+    "推論を例の中に書き込みます。プロンプトの各例は、質問、普通の言葉で書いた短い**思考の連鎖（chain of thought）**、そして答えの順に並びます。モデルはこの形をまね、答える前に自分で途中の手順を書きます。学習やファインチューニングは不要で、プロンプトを変えるだけです。"
+  ],
+  "how": [
+    ["Write about eight example problems by hand, each with a few sentences of step-by-step reasoning before the final answer.", "8 問ほどの例題を手で書き、それぞれ最終的な答えの前に数文の段階的な推論を付けます。"],
+    ["Put these examples in front of the new question, the same way as normal few-shot prompting.", "通常の few-shot プロンプトと同じように、これらの例を新しい質問の前に置きます。"],
+    ["The model generates its own reasoning steps, then the answer; the answer is read from the end of the output.", "モデルは自分で推論の手順を生成し、その後に答えを書きます。答えは出力の最後から読み取ります。"],
+    ["Test on arithmetic, common-sense and symbolic tasks, across model families such as GPT-3, LaMDA and PaLM and across model sizes.", "算数、常識、記号操作のタスクで、GPT-3、LaMDA、PaLM などのモデル群と、さまざまなモデルサイズで試します。"],
+    ["Run ablations: only an equation, only filler tokens, or reasoning written after the answer, to see what actually helps.", "アブレーションとして、数式だけ、意味のない埋め草のトークンだけ、答えの後に推論を書く、といった変種を試し、何が本当に効いているかを調べます。"]
+  ],
+  "results": [
+    ["With PaLM 540B and eight chain-of-thought examples, the model set a new best score on GSM8K grade-school math, ahead of a fine-tuned GPT-3 that used a separate verifier.", "PaLM 540B に 8 個の思考の連鎖の例を与えると、小学校レベルの算数文章題 GSM8K で当時の最高スコアを記録し、検証器付きでファインチューニングした GPT-3 を上回りました。"],
+    ["The benefit appeared only in large models (roughly 100B parameters and up). Smaller models wrote fluent but illogical steps and often did worse.", "効果が出たのは大きなモデル（おおよそ 1000 億パラメータ以上）だけでした。小さなモデルは流暢でも筋の通らない手順を書き、かえって悪くなることもありました。"],
+    ["The ablations failed to match it: the gain came from reasoning in words before the answer, not just from extra tokens or an equation.", "アブレーションの変種はどれも及ばず、効果は単にトークンが増えることや数式によるものではなく、答えの前に言葉で推論することから来ていました。"]
+  ],
+  "why": [
+    "Asking a model to think step by step is now a basic prompting habit. The idea also led to reasoning models that are trained to write long chains of thought before answering, and to agents that reason between actions.",
+    "モデルに段階的に考えさせることは、今ではプロンプトの基本的な習慣です。この考え方は、答える前に長い思考の連鎖を書くよう学習した推論モデルや、行動の合間に推論するエージェントにもつながりました。"
+  ],
+  "limits": [
+    ["The written chain is not guaranteed to be correct, and it may not reflect how the model really reached its answer.", "書かれた推論が正しいとは限らず、モデルが実際にどう答えにたどり着いたかを反映しているとも限りません。"],
+    ["It only worked well with very large models, which are costly to run, and the examples had to be written by hand.", "非常に大きなモデルでしかうまく動かず、そのようなモデルは動かすのに費用がかかります。また、例は手で書く必要がありました。"]
+  ],
+  "next": [
+    ["Zero-shot chain-of-thought (Kojima et al., 2022) showed that adding a phrase like 'Let's think step by step' works even without examples.", "ゼロショットの思考の連鎖（Kojima ら、2022）は、例がなくても「段階的に考えよう」のような一言を加えるだけで効くことを示しました。"],
+    ["Self-consistency (Wang et al., 2022) samples many chains and takes a majority vote on the answer; ReAct mixes reasoning with actions.", "自己一貫性（Wang ら、2022）は複数の推論をサンプリングして答えを多数決で決めます。ReAct は推論と行動を組み合わせました。"],
+    ["Later reasoning models are trained, often with reinforcement learning, to produce long chains of thought on their own.", "後の推論モデルは、多くの場合強化学習を使って、自分で長い思考の連鎖を生成するよう学習されています。"]
+  ],
+  "read": [
+    ["Start with the first figure, which puts a standard prompt and a chain-of-thought prompt side by side.", "まず、通常のプロンプトと思考の連鎖プロンプトを並べた最初の図を見ましょう。"],
+    ["Read the arithmetic results and look at how the gain changes with model size.", "算数の結果を読み、モデルサイズによって効果がどう変わるかを見てください。"],
+    ["Read the ablation study to see which parts of the prompt matter.", "アブレーションの部分を読み、プロンプトのどの部分が重要なのかを確かめましょう。"],
+    ["Skim the appendix with the full prompts; try one on a model yourself.", "完全なプロンプトを載せた付録は流し読みし、1 つを自分でモデルに試してみましょう。"]
+  ],
+  "terms": [
+    {"t": ["Chain of thought", "思考の連鎖"], "d": ["A series of short reasoning steps, written in plain language, that leads to the final answer.", "最終的な答えに至るまでの、普通の言葉で書いた短い推論の手順の並び。"]},
+    {"t": ["Few-shot prompting", "few-shot プロンプト"], "d": ["Putting a handful of solved examples in the prompt so the model can follow the pattern, with no training.", "解いた例をいくつかプロンプトに入れ、学習なしでモデルにその形をまねさせる方法。"]},
+    {"t": ["Emergent ability", "創発的能力"], "d": ["A skill that is near zero in small models and appears only once models pass a certain size.", "小さなモデルではほとんど見られず、ある規模を超えたモデルで初めて現れる能力。"]},
+    {"t": ["Ablation", "アブレーション"], "d": ["An experiment that removes or changes one part of a method to see how much that part matters.", "手法の一部を取り除いたり変えたりして、その部分がどれだけ重要かを調べる実験。"]}
+  ],
+  "quiz": [
+    {"q": ["What changes in a chain-of-thought prompt compared with a normal few-shot prompt?", "通常の few-shot プロンプトと比べて、思考の連鎖プロンプトでは何が変わりますか？"],
+     "o": [["The model is fine-tuned first", "先にモデルをファインチューニングする"], ["Each example shows reasoning steps before the answer", "各例で答えの前に推論の手順を示す"], ["The examples are removed", "例を取り除く"], ["The answer comes before the question", "答えを質問の前に置く"]],
+     "a": 1,
+     "e": ["Only the examples change: they now include the steps, so the model writes its own steps too.", "変わるのは例だけです。例に手順が含まれるので、モデルも自分で手順を書くようになります。"]},
+    {"q": ["Which models gained most from chain-of-thought prompting?", "思考の連鎖プロンプトで最も伸びたのはどのモデルですか？"],
+     "o": [["Very small models", "非常に小さなモデル"], ["All sizes equally", "すべてのサイズで同じ"], ["Very large models, around 100B parameters and up", "1000 億パラメータ前後以上の非常に大きなモデル"], ["Only image models", "画像モデルだけ"]],
+     "a": 2,
+     "e": ["The benefit emerged with scale; small models wrote steps that did not hold together.", "効果は規模とともに現れました。小さなモデルの書く手順は筋が通っていませんでした。"]},
+    {"q": ["What did the ablations show?", "アブレーションで何がわかりましたか？"],
+     "o": [["Reasoning in words before the answer is what helps", "答えの前に言葉で推論することが効いている"], ["Any extra tokens help equally", "トークンを増やせば何でも同じように効く"], ["Writing reasoning after the answer works best", "答えの後に推論を書くのが最もよい"], ["Equations alone are enough", "数式だけで十分"]],
+     "a": 0,
+     "e": ["Filler tokens, equations alone, or reasoning after the answer all did worse than real step-by-step reasoning.", "埋め草のトークン、数式だけ、答えの後の推論は、どれも本当の段階的な推論より劣っていました。"]}
+  ]
+}

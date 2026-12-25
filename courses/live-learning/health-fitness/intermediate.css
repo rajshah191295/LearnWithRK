@@ -1,0 +1,59 @@
+/* Health & Fitness Basics track: Intermediate lessons (plate, desk setup, strength). Every class and id starts with hfb-.
+ * Shared pieces (meters, charts, checks) live in core.css. */
+
+/* ---------- plate ---------- */
+.hfb-pl-seg { stroke: var(--card); stroke-width: 3; transition: opacity var(--t), fill var(--t); }
+.hfb-pl-veg { fill: color-mix(in srgb, var(--green) 62%, var(--card)); }
+.hfb-pl-pro { fill: color-mix(in srgb, var(--red) 55%, var(--card)); }
+.hfb-pl-grn { fill: color-mix(in srgb, var(--amber) 60%, var(--card)); }
+.hfb-pl-rim { fill: var(--surface-2); stroke: var(--line-strong); stroke-width: 2; }
+.hfb-pl-in { fill: var(--card); stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.hfb-svg .hfb-pl-t { font: 700 12px var(--sans); fill: var(--text); }
+.hfb-pl-glass { fill: color-mix(in srgb, var(--blue) 30%, var(--card)); stroke: var(--blue); stroke-width: 2; }
+.hfb-pl-jp { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 4px; }
+.hfb-pl-jp > div { border-radius: 10px; padding: 7px 6px; text-align: center; background: color-mix(in srgb, var(--c) 16%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c) 55%, transparent); }
+.hfb-pl-jp b { display: block; font: 700 13px/1.2 var(--sans); color: var(--c); }
+.hfb-pl-jp small { display: block; font: 500 11.5px/1.3 var(--sans); color: var(--muted); margin-top: 2px; }
+.hfb-pl-meal { display: grid; grid-template-columns: 82px 1fr 52px; gap: 8px; align-items: center; margin-top: 7px; }
+.hfb-pl-meal > span { font: 600 12px/1.2 var(--mono); color: var(--text); }
+.hfb-pl-meal > b { font: 700 13px/1 var(--mono); text-align: right; color: var(--text); }
+.hfb-pl-meal small { display: block; font: 500 11px/1.25 var(--sans); color: var(--muted); grid-column: 2 / 4; margin-top: -3px; }
+.hfb-pl-meal .hfb-meter { margin-top: 0; }
+
+/* ---------- desk setup ---------- */
+.hfb-ds-svg .hfb-ds-furn { stroke: var(--line-strong); stroke-width: 4; stroke-linecap: round; fill: none; }
+.hfb-ds-svg .hfb-ds-desk { fill: color-mix(in srgb, var(--amber) 30%, var(--card)); stroke: var(--amber); stroke-width: 1.5; }
+.hfb-ds-svg .hfb-ds-body { stroke: var(--c, var(--blue)); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.hfb-ds-svg .hfb-ds-head { fill: color-mix(in srgb, var(--c, var(--blue)) 25%, var(--card)); stroke: var(--c, var(--blue)); stroke-width: 3; }
+.hfb-ds-svg .hfb-ds-scr { fill: var(--text); stroke: none; }
+.hfb-ds-svg .hfb-ds-dev { stroke: var(--text); stroke-width: 3; stroke-linecap: round; fill: none; }
+.hfb-ds-svg .hfb-ds-sight { stroke: var(--green); stroke-width: 2; stroke-dasharray: 5 4; fill: none; }
+.hfb-ds-svg .hfb-ds-mk { stroke: var(--green); stroke-width: 3; fill: none; }
+.hfb-ds-svg .hfb-ds-ring { stroke: var(--green); stroke-width: 2.5; fill: color-mix(in srgb, var(--green) 14%, transparent); }
+.hfb-ds-svg .hfb-ds-warn { stroke: var(--red); stroke-width: 2.5; fill: color-mix(in srgb, var(--red) 14%, transparent); }
+.hfb-ds-svg text.hfb-ds-t { font: 700 11.5px var(--mono); fill: var(--green); }
+.hfb-ds-ticks { display: flex; gap: 4px; margin-top: 8px; }
+.hfb-ds-ticks i { flex: 1; height: 22px; border-radius: 5px; background: color-mix(in srgb, var(--blue) 26%, var(--card)); }
+.hfb-ds-ticks i.hfb-go { flex: none; width: 8px; background: var(--green); }
+
+/* ---------- strength ---------- */
+.hfb-st-pat { text-align: center; padding: 8px 6px; }
+.hfb-st-pat .hfb-ico { font: 700 20px/1.2 var(--mono); color: var(--c); }
+.hfb-st-pat b { display: block; font: 700 13.5px/1.25 var(--sans); color: var(--text); margin-top: 2px; }
+.hfb-st-pat small { display: block; font: 500 11.5px/1.3 var(--sans); color: var(--muted); }
+.hfb-st-bars { display: flex; gap: 10px; align-items: flex-end; height: 150px; margin-top: 8px; border-bottom: 1.5px solid var(--line-strong); }
+.hfb-st-col { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
+.hfb-st-bar {
+  height: 0; border-radius: 6px 6px 0 0; background: color-mix(in srgb, var(--c, var(--blue)) 62%, var(--card));
+  display: flex; justify-content: center; font: 700 11px/1 var(--mono); color: var(--text);
+  transition: height calc(.8s / var(--spd)) cubic-bezier(.2, .8, .2, 1), background-color var(--t);
+}
+.hfb-st-bar span { margin-top: -15px; white-space: nowrap; }
+.hfb-st-lbls { display: flex; gap: 10px; }
+.hfb-st-lbls em { flex: 1; text-align: center; font: 600 11px/1.3 var(--mono); font-style: normal; color: var(--muted); margin-top: 4px; }
+.hfb-st-reps { display: flex; gap: 5px; margin-top: 8px; }
+.hfb-st-reps i { flex: 1; height: 24px; border-radius: 6px; background: color-mix(in srgb, var(--green) 60%, var(--card)); font: 700 11px/24px var(--mono); font-style: normal; text-align: center; color: var(--text); }
+.hfb-st-reps i.hfb-res { background: transparent; border: 2px dashed var(--amber); line-height: 20px; }
+.hfb-st-wk { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 8px; }
+.hfb-st-wk span { text-align: center; font: 600 11px/1 var(--mono); padding: 7px 0; border-radius: 6px; background: var(--surface-2); color: var(--muted); }
+.hfb-st-wk span.hfb-on { background: var(--purple); color: var(--badge-ink); }

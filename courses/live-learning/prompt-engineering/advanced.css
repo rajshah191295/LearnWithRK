@@ -1,0 +1,88 @@
+/* Prompt Engineering track — Advanced lessons (advanced.js). Every class and id is prefixed pe3-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+.pe3-tag {
+  box-sizing: border-box; text-align: center; font: 600 12.5px/1.3 var(--mono); padding: 6px 10px; border-radius: 999px; z-index: 4;
+  color: var(--text); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+}
+.pe3-small { font: 500 13px/1.4 var(--sans); color: var(--text); }
+.pe3-small b { color: var(--c, var(--text)); }
+.pe3-sub { display: block; font: 500 12px/1.3 var(--mono); color: var(--muted); margin-top: 4px; }
+.pe3-big { font: 800 34px/1.1 var(--mono); color: var(--c, var(--text)); }
+.pe3-prompt {
+  font: 500 13.5px/1.45 var(--mono); color: var(--text); padding: 8px 10px; border-radius: 8px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); border-left: 3px solid var(--c, var(--gray));
+}
+.pe3-ln { font: 500 13px/1.35 var(--sans); color: var(--text); padding: 4px 0; }
+.pe3-ln b { color: var(--muted); font-weight: 600; }
+.pe3-err { color: var(--red); font-weight: 700; }
+.pe3-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.pe3-q { font: 500 12.5px/1.3 var(--sans); padding: 4px 7px; margin-top: 4px; border-radius: 6px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); }
+.pe3-q i { font: 600 11.5px var(--mono); color: var(--muted); font-style: normal; }
+
+/* bars */
+.pe3-bar { display: grid; grid-template-columns: 92px 1fr 28px; align-items: center; gap: 6px; margin-top: 8px; }
+.pe3-bar span { font: 500 12px/1.2 var(--mono); color: var(--text); }
+.pe3-bar i { display: block; height: 14px; border-radius: 7px; background: var(--c, var(--gray)); }
+.pe3-bar b { font: 700 13px/1 var(--mono); color: var(--text); text-align: right; }
+
+/* self-check */
+.pe3-draft { font: 500 13px/1.45 var(--sans); color: var(--text); margin-bottom: 8px; }
+.pe3-rub { display: flex; align-items: center; gap: 9px; margin-top: 7px; font: 500 13px/1.3 var(--sans); color: var(--text); }
+.pe3-mk {
+  flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
+  font: 700 13px/1 var(--mono); font-style: normal; color: var(--badge-ink); background: var(--line-strong);
+  transition: background-color var(--t);
+}
+.pe3-mk.pe3-ok { background: var(--green); }
+.pe3-mk.pe3-no { background: var(--red); }
+.pe3-mk.pe3-wait { background: var(--line-strong); }
+.pe3-note { font: 500 12.5px/1.35 var(--sans); color: var(--text); padding: 5px 8px; margin-top: 5px; border-radius: 7px; background: color-mix(in srgb, var(--red) 10%, transparent); }
+.pe3-note.pe3-okn { background: color-mix(in srgb, var(--green) 14%, transparent); }
+.pe3-loop {
+  box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 14px;
+  border: 1.5px dashed var(--line-strong); background: color-mix(in srgb, var(--surface-2) 60%, transparent);
+}
+.pe3-loop i { font-style: normal; color: var(--muted); font-weight: 700; }
+.pe3-loop b { font: 700 13px/1 var(--mono); color: var(--purple); margin-left: 6px; }
+.pe3-loop small { font: 500 12px/1.3 var(--mono); color: var(--muted); margin-left: auto; }
+.pe3-st {
+  font: 600 13px/1 var(--mono); padding: 7px 12px; border-radius: 999px; color: var(--text);
+  border: 1.5px solid var(--line-strong); background: var(--card); transition: background-color var(--t), border-color var(--t);
+}
+.pe3-st.pe3-on { border-color: var(--purple); background: color-mix(in srgb, var(--purple) 22%, var(--card)); }
+
+/* grounding */
+.pe3-ans { font: 500 13.5px/1.42 var(--sans); color: var(--text); }
+.pe3-verd { margin-top: 7px; font: 600 12px/1.3 var(--mono); color: var(--c, var(--muted)); }
+.pe3-pol { font: 500 13px/1.35 var(--sans); padding: 6px 8px; margin-top: 5px; border-radius: 7px; color: var(--text); transition: background-color var(--t), box-shadow var(--t); }
+.pe3-pol b { font: 700 12px var(--mono); color: var(--muted); margin-right: 4px; }
+.pe3-pol.pe3-hit { background: color-mix(in srgb, var(--amber) 22%, var(--card)); box-shadow: inset 3px 0 0 var(--amber); }
+#pe3-h-rules .chip { margin: 4px 2px 0 0; white-space: normal; line-height: 1.25; }
+
+/* injection */
+.pe3-mailrow { font: 500 12.5px/1.3 var(--sans); padding: 5px 7px; margin-top: 5px; border-radius: 7px; background: color-mix(in srgb, var(--gray) 10%, transparent); color: var(--text); }
+.pe3-mailrow.pe3-sus { background: color-mix(in srgb, var(--red) 12%, transparent); }
+.pe3-tools { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; margin-top: 8px; }
+.pe3-tools .chip { font-size: 12px; transition: opacity var(--t); }
+.pe3-tools .chip.pe3-cut { opacity: .35; text-decoration: line-through; }
+.pe3-hidden {
+  margin-top: 8px; padding: 6px 8px; border-radius: 7px; border: 1.5px dashed var(--red);
+  font: 500 12px/1.35 var(--mono); color: var(--red); background: color-mix(in srgb, var(--red) 6%, transparent);
+}
+.pe3-def {
+  box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 8px 12px; border-radius: 14px;
+  border: 1.5px dashed var(--line-strong); background: color-mix(in srgb, var(--surface-2) 60%, transparent);
+}
+.pe3-dhd { flex-basis: 100%; font: 600 11px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-right: 4px; }
+.pe3-layer {
+  font: 600 12.5px/1.2 var(--mono); padding: 7px 11px; border-radius: 10px; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); transition: opacity var(--t), background-color var(--t), border-color var(--t);
+}
+.pe3-layer b { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; margin-right: 4px; background: var(--c, var(--gray)); color: var(--badge-ink); font-size: 11px; }
+.pe3-layer.pe3-dim { opacity: .4; }
+.pe3-inrow { display: flex; align-items: baseline; gap: 10px; }
+.pe3-inrow .pe3-big { font-size: 28px; }
+.pe3-inrow small { font: 500 12px/1.3 var(--mono); color: var(--muted); }

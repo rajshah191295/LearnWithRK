@@ -1,0 +1,82 @@
+{
+  "id": "kana-game",
+  "group": "beginner",
+  "level": "beginner",
+  "school": "japanese",
+  "hours": 10,
+  "stack": ["HTML", "CSS", "JavaScript", "localStorage"],
+  "skills": [
+    ["Hiragana and katakana", "ひらがなとカタカナ"],
+    ["Game state in JavaScript", "JavaScript のゲーム状態管理"],
+    ["Random selection", "ランダムな出題"],
+    ["Keyboard input", "キーボード入力"],
+    ["Spaced review", "間違いの復習"]
+  ],
+  "title": ["Kana flashcard game", "かなフラッシュカードゲーム"],
+  "summary": [
+    "A browser quiz that shows a hiragana or katakana character, checks your romaji answer, keeps score and brings back the ones you missed.",
+    "ひらがなやカタカナを 1 文字ずつ出し、ローマ字の答えを判定し、点数を数え、間違えた文字をもう一度出すブラウザのクイズを作ります。"
+  ],
+  "learn": [
+    ["Turn a study list into data: each kana with its reading and its row (あ行, か行 and so on)", "学習リストをデータにする：各かなに読みと行（あ行、か行など）を持たせる"],
+    ["Keep game state (current card, score, streak, missed list) in one object", "ゲームの状態（今のカード、点数、連続正解、間違いリスト）を 1 つのオブジェクトで持つ"],
+    ["Pick random cards without showing the same one twice in a row", "同じカードが続けて出ないようにランダムに選ぶ"],
+    ["Accept more than one correct answer, such as `shi` and `si`", "`shi` と `si` のように複数の正解を受け付ける"],
+    ["Use a simple review rule so missed kana come back more often", "簡単な復習ルールで、間違えたかなをより多く出す"]
+  ],
+  "build": [
+    ["Choose hiragana, katakana or both, and which rows to practise", "ひらがな・カタカナ・両方と、練習する行を選べる"],
+    ["One big character on screen and an answer box; Enter checks the answer", "大きな 1 文字と回答欄。Enter キーで答え合わせ"],
+    ["Instant feedback that shows the right reading when you are wrong", "すぐに正誤を表示し、間違えたときは正しい読みを見せる"],
+    ["Score, accuracy and current streak", "点数、正答率、現在の連続正解数"],
+    ["A “review missed” round that uses only the kana you got wrong", "間違えたかなだけで出題する「復習」ラウンド"],
+    ["Best score and missed kana saved between visits", "最高点と間違えたかなを次回まで保存"]
+  ],
+  "before": ["japanese-culture", "git"],
+  "steps": [
+    {"t": ["Make the kana data", "かなのデータを作る"],
+     "d": ["Type the 46 basic hiragana and 46 katakana into a JavaScript array of objects such as `{ kana, answers, row, script }`. Type it yourself from a chart you trust. Count the entries to check none are missing.",
+           "基本のひらがな 46 字とカタカナ 46 字を、`{ kana, answers, row, script }` のようなオブジェクトの配列として入力します。信頼できる表を見ながら自分で打ち込み、件数を数えて抜けがないか確かめます。"]},
+    {"t": ["Build the screen", "画面を作る"],
+     "d": ["Write the HTML: a settings panel with checkboxes for scripts and rows, a large card, an answer input with a label, and a score bar. Set `lang=\"ja\"` on the card so screen readers read it correctly.",
+           "HTML を書きます。文字の種類と行を選ぶチェックボックスの設定欄、大きなカード、ラベル付きの回答欄、点数バーです。スクリーンリーダーが正しく読むよう、カードに `lang=\"ja\"` を付けます。"]},
+    {"t": ["Make one round work", "1 問の流れを作る"],
+     "d": ["Build the deck from the chosen settings, pick a random card, and check the typed answer after trimming spaces and making it lower case. Show right or wrong, then move to the next card.",
+           "設定から出題用のデッキを作り、ランダムに 1 枚選び、入力の前後の空白を除いて小文字にしてから答えを判定します。正誤を表示し、次のカードへ進みます。"]},
+    {"t": ["Score and streak", "点数と連続正解"],
+     "d": ["Keep score, total tries and streak in the state object, and update the score bar from it after every answer. Make sure the same card is not picked twice in a row.",
+           "点数、回答数、連続正解数を状態オブジェクトに持ち、回答のたびにそこから点数バーを更新します。同じカードが 2 回続けて出ないようにします。"]},
+    {"t": ["Track and review misses", "間違いを記録して復習する"],
+     "d": ["Count how many times each kana was missed. In normal play, give missed kana a higher chance of being picked. Add a review round that uses only kana with a miss count above zero.",
+           "かなごとに間違えた回数を数えます。通常のプレイでは、間違えたかなが出やすくなるようにします。間違い回数が 1 以上のかなだけで出す復習ラウンドを加えます。"]},
+    {"t": ["Save progress", "進み具合を保存する"],
+     "d": ["Save the best score and the miss counts with `localStorage` and `JSON`. Add a reset button that asks for confirmation first.",
+           "最高点と間違い回数を `localStorage` と `JSON` で保存します。確認を求めてからデータを消すリセットボタンも付けます。"]},
+    {"t": ["Test with real learners", "実際の学習者で試す"],
+     "d": ["Play 50 cards yourself, then ask a friend to try it on a phone. Check every kana in your data once with a test loop that checks each one has at least one answer.",
+           "自分で 50 枚解き、友だちにもスマホで試してもらいます。データのすべてのかなに答えが 1 つ以上あるかを確かめるテスト用のループを一度回します。"]}
+  ],
+  "done": [
+    ["All 46 hiragana and 46 katakana appear when every row is selected", "すべての行を選ぶと、ひらがな 46 字とカタカナ 46 字がすべて出題される"],
+    ["For し, `shi`, `si`, `SHI` and `shi` with spaces around it are all accepted", "し に対して `shi`、`si`、`SHI`、前後に空白の付いた `shi` がすべて正解になる"],
+    ["The same kana never appears twice in a row", "同じかなが 2 回続けて出ない"],
+    ["After missing a kana, it appears in the review round", "間違えたかなが復習ラウンドに出てくる"],
+    ["Best score and misses are still there after closing the browser", "ブラウザを閉じても最高点と間違いの記録が残る"]
+  ],
+  "pitfalls": [
+    ["Accepting only one romaji spelling. Learners use both Hepburn (`shi`, `tsu`) and Kunrei (`si`, `tu`); accept both.", "ローマ字の綴りを 1 つしか認めないこと。学習者はヘボン式（`shi`、`tsu`）も訓令式（`si`、`tu`）も使うので、両方を正解にします。"],
+    ["Mixing up look-alike kana in your data, such as シ and ツ or ソ and ン. Check these pairs twice.", "シ と ツ、ソ と ン のような似た字をデータで取り違えること。これらの組は 2 回確認します。"],
+    ["Comparing answers without trimming spaces or lower-casing, so correct answers are marked wrong.", "空白の除去や小文字化をせずに比べ、正しい答えが不正解になること。"],
+    ["Losing focus on the answer box after each card, so the learner must click every time. Move focus back to the input.", "カードごとに回答欄のフォーカスが外れ、毎回クリックが必要になること。入力欄にフォーカスを戻します。"]
+  ],
+  "stretch": [
+    ["Add dakuten and combination kana such as が and きゃ", "が や きゃ などの濁音・拗音を加える"],
+    ["Reverse mode: show romaji and choose the kana from 4 options", "逆モード：ローマ字を見て 4 択からかなを選ぶ"],
+    ["A 60-second timed mode", "60 秒のタイムアタックモード"],
+    ["Play each kana’s sound with the Web Speech API", "Web Speech API で各かなの音を読み上げる"]
+  ],
+  "show": [
+    "Publish on GitHub Pages. In the README, add a short GIF of a round, explain your rule for bringing back missed kana, and list the romaji spellings you accept.",
+    "GitHub Pages で公開します。README には 1 ラウンドの短い GIF、間違えたかなを再出題するルールの説明、受け付けるローマ字の綴りの一覧を載せましょう。"
+  ]
+}

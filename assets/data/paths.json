@@ -4,6 +4,7 @@
   {
    "id": "ai-engineer",
    "icon": "◆",
+   "school": "ai-data",
    "t": "AI engineer",
    "tj": "AI エンジニア",
    "d": "From how models learn to shipping LLM apps, RAG and agents that hold up in production.",
@@ -73,6 +74,7 @@
   {
    "id": "data-scientist",
    "icon": "▲",
+   "school": "ai-data",
    "t": "Data scientist",
    "tj": "データサイエンティスト",
    "d": "Statistics first, then the full workflow from messy data to a model you can explain.",
@@ -139,6 +141,7 @@
   {
    "id": "cloud-devops",
    "icon": "☁",
+   "school": "cloud-security",
    "t": "Cloud & DevOps engineer",
    "tj": "クラウド & DevOps エンジニア",
    "d": "How software travels, runs, ships and stays up — safely.",
@@ -184,6 +187,7 @@
   {
    "id": "software-craftsman",
    "icon": "⚙",
+   "school": "software",
    "t": "Software craftsman",
    "tj": "ソフトウェア職人",
    "d": "Solid fundamentals: data structures, algorithms, clean object design and the tools of the trade.",
@@ -237,6 +241,7 @@
   {
    "id": "team-lead",
    "icon": "★",
+   "school": "business-career",
    "t": "Team lead",
    "tj": "チームリーダー",
    "d": "From strong individual contributor to someone a team wants to follow.",
@@ -299,6 +304,7 @@
   {
    "id": "working-in-japan",
    "icon": "あ",
+   "school": "japanese",
    "t": "Working in Japan",
    "tj": "日本で働く",
    "d": "Culture, business manners, how Japanese IT projects run — and the language itself.",
@@ -383,6 +389,7 @@
   {
    "id": "ai-specialist",
    "icon": "◎",
+   "school": "ai-data",
    "t": "AI specialist: vision, voice & media",
    "tj": "AI スペシャリスト：画像・音声・メディア",
    "d": "Go deeper than chat: models that see, listen, speak, generate media and act in the physical world.",
@@ -448,6 +455,7 @@
   {
    "id": "ai-product-governance",
    "icon": "◇",
+   "school": "product-delivery",
    "t": "AI product & governance",
    "tj": "AI プロダクトとガバナンス",
    "d": "Decide what to build with AI, prove it works, keep it safe and meet the rules — no deep coding needed.",
@@ -499,6 +507,7 @@
   {
    "id": "solution-architect",
    "icon": "▣",
+   "school": "cloud-security",
    "t": "Solution architect",
    "tj": "ソリューションアーキテクト",
    "d": "Design systems that scale, stay secure and cost what they should — from the network up to the bill.",
@@ -549,6 +558,7 @@
   {
    "id": "delivery-lead",
    "icon": "▤",
+   "school": "product-delivery",
    "t": "Project & product delivery",
    "tj": "プロジェクトとプロダクトのデリバリー",
    "d": "Plan the work, build the right thing and keep people aligned from kickoff to launch.",
@@ -589,6 +599,7 @@
   {
    "id": "personal-growth",
    "icon": "✦",
+   "school": "mind-life",
    "t": "Personal effectiveness",
    "tj": "自分を高める",
    "d": "Learn faster, focus better, look after yourself and understand why people do what they do.",
@@ -623,6 +634,289 @@
      "track": "philosophy",
      "why": "Big ideas about how to live, decide and treat others.",
      "wj": "どう生き、どう決め、人とどう接するかについての大きな考え方。"
+    }
+   ]
+  },
+  {
+   "id": "fullstack-developer",
+   "icon": "⧉",
+   "school": "software",
+   "t": "Full-stack developer",
+   "tj": "フルスタック開発者",
+   "d": "Build a complete web app: how the web works, TypeScript, React, a Node.js API and MongoDB, tested and shipped.",
+   "dj": "Web のしくみ、TypeScript、React、Node.js の API、MongoDB を学び、テストして公開する完全な Web アプリを作ります。",
+   "steps": [
+    {
+     "track": "http-web",
+     "why": "What really happens between the browser and the server.",
+     "wj": "ブラウザとサーバーの間で実際に何が起きているかを学びます。"
+    },
+    {
+     "track": "typescript",
+     "why": "Types that catch mistakes before your users do.",
+     "wj": "ユーザーより先にミスを見つける型を身につけます。"
+    },
+    {
+     "track": "react",
+     "why": "Build the interface from components and state.",
+     "wj": "コンポーネントと状態で画面を作ります。"
+    },
+    {
+     "track": "node-express",
+     "why": "Serve data through a REST API you can trust in production.",
+     "wj": "本番で信頼できる REST API でデータを提供します。"
+    },
+    {
+     "track": "mongodb",
+     "why": "Store and query the app's data, with the right indexes.",
+     "wj": "適切なインデックスとともに、アプリのデータを保存・検索します。"
+    },
+    {
+     "track": "api-design",
+     "why": "Design endpoints other teams enjoy using.",
+     "wj": "他のチームが使いやすいエンドポイントを設計します。"
+    },
+    {
+     "track": "testing",
+     "why": "Prove it works, and keep it working.",
+     "wj": "動くことを証明し、動き続けるようにします。"
+    },
+    {
+     "url": "projects/fullstack-notes.html",
+     "t": "Project: full-stack notes app",
+     "tj": "プロジェクト：フルスタックのメモアプリ",
+     "why": "Put it all together in one app with login.",
+     "wj": "ログイン付きの 1 つのアプリにすべてをまとめます。"
+    }
+   ]
+  },
+  {
+   "id": "ai-app-builder",
+   "icon": "✦",
+   "school": "ai-data",
+   "t": "AI app builder",
+   "tj": "AI アプリ開発者",
+   "d": "From good prompts to production AI features: APIs, tools, retrieval, agents and evaluation.",
+   "dj": "良いプロンプトから本番の AI 機能まで。API、ツール、検索、エージェント、評価を学びます。",
+   "steps": [
+    {
+     "track": "prompt-engineering",
+     "why": "Write prompts that work, and test them like code.",
+     "wj": "うまく動くプロンプトを書き、コードのようにテストします。"
+    },
+    {
+     "track": "ai-apis",
+     "why": "Call models from code: streaming, tools, cost and latency.",
+     "wj": "コードからモデルを呼びます。ストリーミング、ツール、コスト、レイテンシ。"
+    },
+    {
+     "track": "vector-db",
+     "why": "Store embeddings and search them fast.",
+     "wj": "埋め込みを保存し、高速に検索します。"
+    },
+    {
+     "track": "rag",
+     "why": "Answer from your own documents, with sources.",
+     "wj": "自分たちの文書から、出典付きで答えます。"
+    },
+    {
+     "track": "mcp-tooling",
+     "why": "Connect assistants to tools and data safely.",
+     "wj": "アシスタントをツールやデータに安全につなぎます。"
+    },
+    {
+     "track": "agents",
+     "why": "Let the model plan and act, within limits.",
+     "wj": "制限の中で、モデルに計画と行動をさせます。"
+    },
+    {
+     "track": "ai-evaluation",
+     "why": "Measure quality before and after every change.",
+     "wj": "変更のたびに品質を測ります。"
+    },
+    {
+     "url": "projects/rag-chatbot.html",
+     "t": "Project: RAG chatbot",
+     "tj": "プロジェクト：RAG チャットボット",
+     "why": "Ship a chatbot over your own documents.",
+     "wj": "自分の文書に答えるチャットボットを公開します。"
+    }
+   ]
+  },
+  {
+   "id": "retail-ai-engineer",
+   "icon": "▣",
+   "school": "industries",
+   "t": "Retail AI engineer",
+   "tj": "小売 AI エンジニア",
+   "d": "Learn how retail and e-commerce work, then forecast demand and recommend products.",
+   "dj": "小売と EC のしくみを学び、需要予測と商品推薦を作ります。",
+   "steps": [
+    {
+     "track": "learn-a-domain",
+     "why": "How to learn any industry quickly.",
+     "wj": "どの業界でも素早く学ぶ方法を身につけます。"
+    },
+    {
+     "track": "retail",
+     "why": "Stores, stock, POS and the numbers retailers watch.",
+     "wj": "店舗、在庫、POS、そして小売が見る数字を学びます。"
+    },
+    {
+     "track": "ecommerce",
+     "why": "Catalogue, checkout, fulfilment and marketplaces.",
+     "wj": "カタログ、決済、配送、マーケットプレイスを学びます。"
+    },
+    {
+     "track": "time-series",
+     "why": "Forecast demand honestly, with backtests.",
+     "wj": "バックテストで誠実に需要を予測します。"
+    },
+    {
+     "track": "recsys",
+     "why": "Recommend the right products to each customer.",
+     "wj": "顧客ごとに適切な商品を推薦します。"
+    },
+    {
+     "url": "projects/retail-forecast-dashboard.html",
+     "t": "Project: demand forecast + reorder dashboard",
+     "tj": "プロジェクト：需要予測と発注ダッシュボード",
+     "why": "Turn forecasts into reorder decisions.",
+     "wj": "予測を発注の判断につなげます。"
+    }
+   ]
+  },
+  {
+   "id": "energy-data-engineer",
+   "icon": "⚡",
+   "school": "industries",
+   "t": "Energy data engineer",
+   "tj": "エネルギー分野のデータエンジニア",
+   "d": "How power is made, moved and balanced, and the data pipelines and forecasts behind it.",
+   "dj": "電力がどう作られ、送られ、バランスされるか。そしてそれを支えるデータ基盤と予測を学びます。",
+   "steps": [
+    {
+     "track": "power-plants",
+     "why": "How plants run and what their sensors report.",
+     "wj": "発電所の運転と、センサーが伝えることを学びます。"
+    },
+    {
+     "track": "renewables",
+     "why": "Solar, wind, storage and why forecasting matters.",
+     "wj": "太陽光、風力、蓄電、そして予測が重要な理由を学びます。"
+    },
+    {
+     "track": "power-grid",
+     "why": "Keeping supply and demand in balance every second.",
+     "wj": "需要と供給を毎秒バランスさせるしくみを学びます。"
+    },
+    {
+     "track": "data-engineering",
+     "why": "Pipelines for meter and sensor data.",
+     "wj": "メーターやセンサーのデータのためのパイプラインを作ります。"
+    },
+    {
+     "track": "time-series",
+     "why": "Forecast load and output.",
+     "wj": "需要と発電量を予測します。"
+    },
+    {
+     "track": "anomaly",
+     "why": "Spot failing equipment early.",
+     "wj": "故障しそうな設備を早く見つけます。"
+    },
+    {
+     "url": "projects/solar-forecasting.html",
+     "t": "Project: solar output forecasting",
+     "tj": "プロジェクト：太陽光発電量の予測",
+     "why": "Forecast a plant's output from weather data.",
+     "wj": "気象データから発電量を予測します。"
+    }
+   ]
+  },
+  {
+   "id": "healthcare-it-consultant",
+   "icon": "✚",
+   "school": "industries",
+   "t": "Healthcare IT consultant",
+   "tj": "医療 IT コンサルタント",
+   "d": "Understand hospitals, health data standards and privacy, then design systems clinicians trust.",
+   "dj": "病院、医療データの標準、プライバシーを理解し、医療者が信頼できるシステムを設計します。",
+   "steps": [
+    {
+     "track": "learn-a-domain",
+     "why": "Interview users and map processes fast.",
+     "wj": "ユーザーへのヒアリングと業務の整理を素早く行います。"
+    },
+    {
+     "track": "healthcare",
+     "why": "Patient flow, EHRs, HL7 and FHIR.",
+     "wj": "患者の流れ、電子カルテ、HL7 と FHIR を学びます。"
+    },
+    {
+     "track": "regulations",
+     "why": "Privacy rules that shape health systems.",
+     "wj": "医療システムを形づくるプライバシーの規則を学びます。"
+    },
+    {
+     "track": "api-design",
+     "why": "Design clean APIs for health data.",
+     "wj": "医療データのための整った API を設計します。"
+    },
+    {
+     "track": "ai-by-industry",
+     "why": "Where AI helps in healthcare, and where it should not.",
+     "wj": "医療で AI が役立つ場面と、使うべきでない場面を学びます。"
+    },
+    {
+     "url": "projects/fhir-booking.html",
+     "t": "Project: FHIR-style booking system",
+     "tj": "プロジェクト：FHIR 形式の予約システム",
+     "why": "Build an appointment system on standard data shapes.",
+     "wj": "標準的なデータ形式で予約システムを作ります。"
+    }
+   ]
+  },
+  {
+   "id": "jlpt-n5-to-n1",
+   "icon": "あ",
+   "school": "japanese",
+   "t": "Pass JLPT N5 → N1",
+   "tj": "JLPT N5 → N1 合格への道",
+   "d": "Our own animated JLPT lessons, level by level, from kana to N1 reading.",
+   "dj": "かなから N1 の読解まで、レベルごとに進むオリジナルのアニメーション JLPT レッスン。",
+   "steps": [
+    {
+     "track": "jlpt-n5",
+     "why": "Kana, first grammar and a self-introduction.",
+     "wj": "かな、最初の文法、自己紹介。"
+    },
+    {
+     "track": "jlpt-n4",
+     "why": "Plain forms, giving and receiving, everyday talk.",
+     "wj": "普通形、やりもらい、日常会話。"
+    },
+    {
+     "track": "jlpt-n3",
+     "why": "Bridging to natural, everyday Japanese.",
+     "wj": "自然な日常の日本語への橋渡し。"
+    },
+    {
+     "track": "jlpt-n2",
+     "why": "Formal grammar and newspaper-style reading.",
+     "wj": "硬い文法と新聞風の読解。"
+    },
+    {
+     "track": "jlpt-n1",
+     "why": "Advanced grammar and long texts.",
+     "wj": "上級の文法と長文。"
+    },
+    {
+     "url": "projects/graded-reader-story.html",
+     "t": "Project: write a graded reader story",
+     "tj": "プロジェクト：多読用の物語を書く",
+     "why": "Use what you know to write a story at your level.",
+     "wj": "学んだことを使って、自分のレベルの物語を書きます。"
     }
    ]
   }

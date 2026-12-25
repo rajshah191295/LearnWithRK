@@ -1,0 +1,81 @@
+{
+  "id": "bitcoin",
+  "kind": "paper",
+  "year": 2008,
+  "authors": "Satoshi Nakamoto",
+  "org": "Independent (pseudonymous author)",
+  "venue": "Self-published white paper",
+  "url": "https://bitcoin.org/bitcoin.pdf",
+  "family": "systems",
+  "builds": [],
+  "tracks": ["security", "payments", "fintech", "networking"],
+  "title": ["Bitcoin: A Peer-to-Peer Electronic Cash System", "Bitcoin: A Peer-to-Peer Electronic Cash System（ビットコイン）"],
+  "short": ["Bitcoin", "ビットコイン"],
+  "one": [
+    "Strangers on an open network can agree on one shared history of payments, with no bank in the middle, by chaining blocks of transactions together and making each block costly to produce.",
+    "取引のブロックを鎖のようにつなぎ、各ブロックを作るのにコストがかかるようにすることで、銀行を介さずに、開かれたネットワーク上の見知らぬ者同士が 1 つの共通の支払い履歴に合意できることを示しました。"
+  ],
+  "problem": [
+    "Digital money is just data, so the same coin can be copied and spent twice. Before Bitcoin, the usual fix was a trusted party, such as a bank, that keeps the one true ledger. Earlier digital cash designs also depended on a central server, and open peer-to-peer networks were thought unable to agree on an order of events when some members lie.",
+    "デジタルのお金はただのデータなので、同じコインをコピーして 2 回使えてしまいます（二重支払い）。ビットコイン以前の一般的な解決策は、銀行のような信頼できる第三者が唯一の正しい台帳を管理することでした。それまでのデジタル現金の設計も中央のサーバーに頼っており、一部の参加者が嘘をつく開かれた P2P ネットワークでは、出来事の順序に合意するのは難しいと考えられていました。"
+  ],
+  "idea": [
+    "Publish every transaction to all nodes and group them into **blocks**. Each block includes the hash of the block before it, forming a **chain**. To add a block, a node must solve a **proof-of-work** puzzle that takes a lot of computing. Honest nodes always build on the longest chain, so rewriting history would mean redoing more work than all honest nodes together.",
+    "すべての取引を全ノードに公開し、**ブロック**にまとめます。各ブロックには 1 つ前のブロックのハッシュが入っており、**チェーン**を作ります。ブロックを追加するには、大量の計算が必要な**プルーフ・オブ・ワーク**のパズルを解かなければなりません。正直なノードは常に最も長いチェーンの上に積み上げるので、履歴を書き換えるには、正直なノード全体よりも多くの計算をやり直す必要があります。"
+  ],
+  "how": [
+    ["A coin is a chain of digital signatures: to pay someone, the owner signs the previous transaction together with the new owner's public key.", "コインはデジタル署名の連なりです。誰かに支払うとき、持ち主は 1 つ前の取引と新しい持ち主の公開鍵をまとめて署名します。"],
+    ["New transactions are broadcast to all nodes, and each node collects them into a candidate block.", "新しい取引は全ノードに放送され、各ノードはそれらを集めて候補のブロックを作ります。"],
+    ["Nodes search for a number (a nonce) that makes the block's hash start with enough zero bits; the difficulty adjusts so blocks appear at a steady rate.", "ノードは、ブロックのハッシュの先頭に十分な数のゼロのビットが並ぶような数（ナンス）を探します。難しさは、ブロックが一定のペースで生まれるように調整されます。"],
+    ["The first node to find one broadcasts the block; others check that its transactions are valid and not already spent, then build the next block on top of it.", "最初に見つけたノードがそのブロックを放送します。他のノードは、中の取引が正しく二重に使われていないことを確かめ、その上に次のブロックを積み上げます。"],
+    ["The node that makes a block earns new coins plus transaction fees, which rewards honest work and slowly puts coins into circulation.", "ブロックを作ったノードは新しいコインと取引手数料を受け取ります。これが正直な作業への報酬になり、コインが少しずつ世の中に出回ります。"],
+    ["Transactions are hashed into a **Merkle tree**, so old data can be pruned and light clients can check a payment with only block headers.", "取引は**マークルツリー**にまとめてハッシュされるので、古いデータを削ることができ、軽量なクライアントはブロックヘッダーだけで支払いを確かめられます。"]
+  ],
+  "results": [
+    ["The paper shows that an attacker with less computing power than the honest nodes has a chance of catching up that drops exponentially as more blocks are added after a payment.", "論文は、正直なノードより計算力が少ない攻撃者が追いつける確率は、支払いの後にブロックが積み重なるほど指数関数的に下がることを示しました。"],
+    ["It gives a short calculation that lets a receiver decide how many blocks to wait for before trusting a payment.", "受け取る側が、支払いを信頼する前にいくつのブロックを待てばよいかを決められる、短い計算を示しました。"],
+    ["With block headers of about 80 bytes and a block about every 10 minutes, the headers grow by only a few megabytes a year, so light clients stay practical.", "ブロックヘッダーは約 80 バイト、ブロックは約 10 分に 1 つなので、ヘッダーは 1 年に数メガバイトしか増えず、軽量なクライアントは現実的に動かせます。"],
+    ["The network launched in early 2009 and has kept running since, which tested the design in practice far beyond the paper itself.", "ネットワークは 2009 年の初めに動き出し、それ以来動き続けています。これは論文の内容をはるかに超えて、設計を実際に試すことになりました。"]
+  ],
+  "why": [
+    "Bitcoin started the whole field of blockchains and cryptocurrencies. Its core ideas, an append-only chain of hashes, open consensus through proof-of-work, and economic incentives that keep members honest, are now studied in distributed systems, security and finance courses, and its high energy use drove later work on other consensus methods.",
+    "ビットコインは、ブロックチェーンと暗号資産という分野全体の出発点になりました。追記だけのハッシュの鎖、プルーフ・オブ・ワークによる開かれた合意、参加者を正直に保つ経済的な報酬という中心の考えは、今では分散システム、セキュリティ、金融の授業で学ばれています。また、電力の消費が大きいことが、別の合意方式の研究を促しました。"
+  ],
+  "limits": [
+    ["Proof-of-work uses a very large amount of electricity, and the safety depends on no single group controlling most of the computing power.", "プルーフ・オブ・ワークは非常に多くの電力を使い、安全性は 1 つのグループが計算力の大半を握らないことに頼っています。"],
+    ["Throughput is low and confirmations take minutes, so the base system is slow for everyday small payments.", "処理できる取引の数は少なく、確定には数分かかるので、基本の仕組みは日常の少額の支払いには遅いです。"],
+    ["Privacy is weaker than it looks: all transactions are public, and addresses can often be linked to real people.", "プライバシーは見た目ほど強くありません。すべての取引は公開されており、アドレスが実在の人物と結び付けられることも多いです。"]
+  ],
+  "next": [
+    ["Ethereum (2015) added a general programming language on top of a blockchain, so contracts can run as code.", "Ethereum（2015）は、ブロックチェーンの上に汎用のプログラミング言語を加え、契約をコードとして動かせるようにしました。"],
+    ["Proof-of-stake systems choose block makers by the coins they lock up instead of computing power, using far less energy.", "プルーフ・オブ・ステークの仕組みは、計算力ではなく預けたコインの量でブロックを作る者を選び、電力をずっと少なくしました。"],
+    ["Layer-2 designs such as the Lightning Network move many small payments off the main chain to make them fast and cheap.", "Lightning Network のようなレイヤー 2 の設計は、多くの少額の支払いをメインのチェーンの外で行い、速く安くしました。"]
+  ],
+  "read": [
+    ["The paper is only a few pages long; read it start to finish once before going back to any part.", "論文はわずか数ページです。どこかに戻る前に、まず最初から最後まで一度読みましょう。"],
+    ["Draw the chain-of-signatures diagram for a coin by hand, then the chain of blocks, and compare the two.", "コインの署名の連なりの図を手で描き、次にブロックの連なりの図を描いて、2 つを比べましょう。"],
+    ["Read the proof-of-work and network sections together; they explain how nodes agree on one chain.", "プルーフ・オブ・ワークとネットワークの節を一緒に読みましょう。ノードがどうやって 1 つのチェーンに合意するかが分かります。"],
+    ["Skim the attacker calculation at the end, and focus on the idea behind it rather than the exact math.", "最後の攻撃者の計算はざっと読み、細かい数式よりも、その背後の考えに注目しましょう。"]
+  ],
+  "terms": [
+    {"t": ["Double spending", "二重支払い"], "d": ["Spending the same digital coin more than once by sending copies to different people.", "同じデジタルのコインのコピーを別々の相手に送り、2 回以上使うこと。"]},
+    {"t": ["Hash", "ハッシュ"], "d": ["A short fixed-size fingerprint of data; changing even one bit of the data changes the hash completely.", "データの短い固定長の指紋。データを 1 ビット変えるだけでもハッシュはまったく変わります。"]},
+    {"t": ["Proof-of-work", "プルーフ・オブ・ワーク"], "d": ["A puzzle that is costly to solve but easy to check, used to show that real computing effort was spent.", "解くのは大変でも確かめるのは簡単なパズル。実際に計算の手間をかけたことを示すために使います。"]},
+    {"t": ["Block", "ブロック"], "d": ["A batch of transactions plus a header that links to the previous block by its hash.", "取引のまとまりと、1 つ前のブロックにハッシュでつながるヘッダーを合わせたもの。"]},
+    {"t": ["Merkle tree", "マークルツリー"], "d": ["A tree of hashes whose single top hash stands for all the data below it.", "ハッシュの木。一番上の 1 つのハッシュが、その下のすべてのデータを代表します。"]}
+  ],
+  "quiz": [
+    {"q": ["What problem does Bitcoin solve without a trusted third party?", "ビットコインは信頼できる第三者なしで何の問題を解決しますか？"],
+     "o": [["Sending email quickly", "メールを速く送ること"], ["Double spending of digital money", "デジタルのお金の二重支払い"], ["Compressing large files", "大きなファイルを圧縮すること"], ["Storing passwords safely", "パスワードを安全に保存すること"]],
+     "a": 1,
+     "e": ["The shared chain lets everyone see which transaction came first, so a coin cannot be spent twice.", "共通のチェーンによって、どの取引が先だったかを誰もが確認できるので、コインを 2 回使うことはできません。"]},
+    {"q": ["Which chain do honest nodes treat as the correct one?", "正直なノードはどのチェーンを正しいものとみなしますか？"],
+     "o": [["The newest one they heard about", "最後に聞いたチェーン"], ["The one with the most transactions", "取引の数が最も多いチェーン"], ["The longest one, which has the most work behind it", "最も長い、つまり最も多くの計算が積み重なったチェーン"], ["The one a central server picks", "中央のサーバーが選んだチェーン"]],
+     "a": 2,
+     "e": ["The longest chain has the most proof-of-work, so it is the hardest one to fake.", "最も長いチェーンには最も多くのプルーフ・オブ・ワークがあるので、偽造するのが最も難しいからです。"]},
+    {"q": ["Why does waiting for more blocks make a payment safer?", "ブロックを多く待つと支払いが安全になるのはなぜですか？"],
+     "o": [["Each added block makes rewriting the past need even more work", "ブロックが増えるたびに、過去を書き換えるのにさらに多くの計算が必要になるから"], ["Blocks get encrypted over time", "ブロックが時間とともに暗号化されるから"], ["The bank approves the payment", "銀行が支払いを承認するから"], ["Fees become higher", "手数料が上がるから"]],
+     "a": 0,
+     "e": ["An attacker must redo every block after the payment, and their chance of catching up falls quickly.", "攻撃者は支払いの後のすべてのブロックを作り直す必要があり、追いつける確率は急速に下がります。"]}
+  ]
+}

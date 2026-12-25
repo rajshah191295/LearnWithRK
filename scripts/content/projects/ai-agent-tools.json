@@ -1,0 +1,82 @@
+{
+  "id": "ai-agent-tools",
+  "group": "ai",
+  "level": "intermediate",
+  "school": "ai-data",
+  "hours": 30,
+  "stack": ["Python", "Ollama", "JSON Schema", "pydantic", "SQLite", "python-dotenv"],
+  "skills": [
+    ["Tool calling", "ツール呼び出し"],
+    ["Agent loops", "エージェントのループ"],
+    ["Input validation", "入力の検証"],
+    ["Logging and tracing", "ログとトレース"],
+    ["Cost and safety limits", "コストと安全のための上限"]
+  ],
+  "title": ["AI agent with tools", "ツールを使う AI エージェント"],
+  "summary": [
+    "An assistant that decides when to search, calculate or check a calendar, runs those tools in a loop with clear limits, and logs every step.",
+    "検索・計算・カレンダー確認をいつ使うかを自分で判断し、明確な上限のあるループでツールを実行し、すべての手順を記録するアシスタントを作ります。"
+  ],
+  "learn": [
+    ["Describe tools to a model with a name, a description and a **JSON Schema** for the arguments", "名前、説明、引数の **JSON Schema** でツールをモデルに伝える"],
+    ["Write the loop: ask the model, run the tool it picks, send back the result, repeat until it answers", "ループを書く：モデルに聞き、選ばれたツールを実行し、結果を返し、回答が出るまで繰り返す"],
+    ["Validate every tool argument before running anything", "実行する前に、ツールの引数をすべて検証する"],
+    ["Stop runaway agents with step, time and cost limits", "手順数・時間・コストの上限で暴走を止める"],
+    ["Read a step-by-step log to find out why the agent did something", "手順ごとのログを読み、エージェントがなぜその行動をしたかを調べる"]
+  ],
+  "build": [
+    ["A command-line chat with an assistant that can use three tools", "3 つのツールを使えるアシスタントとのコマンドラインチャット"],
+    ["A calculator tool that evaluates arithmetic safely, without `eval`", "`eval` を使わずに安全に計算する電卓ツール"],
+    ["A search tool over a local set of notes or a free search API", "ローカルのメモ、または無料の検索 API を対象にした検索ツール"],
+    ["A calendar tool that lists and adds events in a local `SQLite` database", "ローカルの `SQLite` データベースで予定を一覧・追加するカレンダーツール"],
+    ["A limit on steps per question and a clear message when it is reached", "質問ごとの手順数の上限と、上限に達したときのわかりやすいメッセージ"],
+    ["A JSON log file with every model call, tool call, argument, result and timing", "すべてのモデル呼び出し、ツール呼び出し、引数、結果、所要時間を記録する JSON ログファイル"]
+  ],
+  "before": ["llm", "agents", "ai-safety"],
+  "steps": [
+    {"t": ["Choose a model that can call tools", "ツールを呼べるモデルを選ぶ"],
+     "d": ["Use an LLM API (any provider) that supports tool calling, or a local model via `Ollama` that supports tools. Keep the API key in `.env`, never in code, and add `.env` to `.gitignore`. Check it works with a single question and no tools.",
+           "ツール呼び出しに対応した LLM の API（どのプロバイダーでも可）か、ツールに対応した `Ollama` のローカルモデルを使います。API キーはコードではなく `.env` に置き、`.env` を `.gitignore` に加えます。ツールなしで 1 つ質問し、動くことを確認します。"]},
+    {"t": ["Write the tools as plain functions", "ツールを普通の関数として書く"],
+     "d": ["Write the calculator, search and calendar as normal Python functions with tests, before any AI is involved. The calculator should parse the expression (for example with the `ast` module) and reject anything that is not arithmetic.",
+           "AI を使う前に、電卓・検索・カレンダーを普通の Python 関数として書き、テストも付けます。電卓は式を解析し（例えば `ast` モジュールで）、計算以外のものは拒否するようにします。"]},
+    {"t": ["Describe the tools", "ツールを説明する"],
+     "d": ["For each tool, write a short description of when to use it and a JSON Schema for its arguments. Use `pydantic` models so the same definition produces the schema and validates the arguments.",
+           "各ツールについて、いつ使うかの短い説明と、引数の JSON Schema を書きます。`pydantic` のモデルを使えば、同じ定義からスキーマを作り、引数の検証もできます。"]},
+    {"t": ["Build the loop", "ループを作る"],
+     "d": ["Send the question and the tool list. If the model asks for a tool, validate the arguments, run the tool, and send back the result (or the error message). Repeat until the model gives a final answer. Test it with \"What is 17% of 2,340?\" and \"What is on my calendar on Friday?\".",
+           "質問とツール一覧を送ります。モデルがツールを求めたら、引数を検証してツールを実行し、結果（またはエラーメッセージ）を返します。モデルが最終回答を出すまで繰り返します。「2,340 の 17% は？」や「金曜日の予定は？」で試します。"]},
+    {"t": ["Add limits", "上限を設ける"],
+     "d": ["Stop after a maximum number of steps (for example 6), a time limit, and a token budget per question. Make the calendar tool ask the user to confirm before it adds an event. Test that a question designed to loop forever stops cleanly.",
+           "質問ごとに最大手順数（例えば 6）、制限時間、トークン予算を決め、超えたら止めます。カレンダーツールは予定を追加する前にユーザーへ確認を求めるようにします。わざと無限に続くような質問をして、きちんと止まることを確認します。"]},
+    {"t": ["Log every step", "すべての手順を記録する"],
+     "d": ["Write one JSON line per event: the model's request, the tool name, the arguments, the result, the time taken and the tokens used. Write a small script that prints a readable trace of one conversation from this log.",
+           "イベントごとに JSON を 1 行書きます。モデルの要求、ツール名、引数、結果、所要時間、使ったトークン数です。このログから 1 回の会話の流れを読みやすく表示する小さなスクリプトも書きます。"]},
+    {"t": ["Test with a question list", "質問リストで確認する"],
+     "d": ["Write 15 questions: some need one tool, some need two, some need none, and some are bad input. Run them all and check the agent picks the right tools. Record how many it gets right.",
+           "質問を 15 個書きます。ツールが 1 つ必要なもの、2 つ必要なもの、不要なもの、不正な入力を含めます。すべて実行し、正しいツールを選んでいるか確認します。正解数を記録しておきます。"]}
+  ],
+  "done": [
+    ["\"What is 17% of 2,340?\" uses the calculator and gives 397.8", "「2,340 の 17% は？」で電卓を使い、397.8 と答える"],
+    ["A question that needs no tool is answered without calling one", "ツールが不要な質問には、ツールを呼ばずに答える"],
+    ["The agent never runs more than the step limit, even on a looping question", "繰り返しを誘う質問でも、手順数の上限を超えない"],
+    ["Bad arguments (such as a date like \"2026-13-45\") give an error to the model, not a crash", "不正な引数（\"2026-13-45\" のような日付など）は、クラッシュせずモデルにエラーとして返る"],
+    ["The log shows every tool call with its arguments, result and time", "ログに、すべてのツール呼び出しの引数・結果・時間が記録されている"],
+    ["No event is added to the calendar without the user saying yes", "ユーザーが承認しない限り、カレンダーに予定が追加されない"]
+  ],
+  "pitfalls": [
+    ["Using Python's `eval` for the calculator. A model can be tricked into sending code; parse the expression instead.", "電卓に Python の `eval` を使うこと。モデルがだまされてコードを送ることがあります。式は解析して扱いましょう。"],
+    ["No step limit. A confused model can call tools again and again and run up a large bill.", "手順数の上限がないこと。混乱したモデルがツールを何度も呼び、高額な請求につながることがあります。"],
+    ["Trusting text that comes back from a search tool. Web pages can contain instructions aimed at the model (prompt injection); treat tool results as data.", "検索ツールから返ったテキストを信用すること。Web ページにはモデルを狙った指示（プロンプトインジェクション）が含まれることがあります。ツールの結果はデータとして扱います。"],
+    ["Vague tool descriptions. If two tools sound alike, the model picks the wrong one; say clearly when each should be used.", "あいまいなツールの説明。2 つのツールが似て見えると、モデルは間違ったほうを選びます。それぞれをいつ使うかを明確に書きましょう。"]
+  ],
+  "stretch": [
+    ["A small web page that shows each step of the agent live", "エージェントの各手順をその場で表示する小さな Web ページ"],
+    ["A weather tool using a free API, with caching", "無料 API を使い、キャッシュ付きの天気ツール"],
+    ["Let the agent run independent tool calls in parallel", "互いに依存しないツール呼び出しを並列で実行させる"]
+  ],
+  "show": [
+    "Record a terminal session where the agent answers three questions with different tools. In the README, include the tool list, the limits you chose and why, one printed trace from the log, and your score on the 15-question test.",
+    "エージェントが別々のツールで 3 つの質問に答えるターミナルの様子を録画します。README には、ツール一覧、決めた上限とその理由、ログから出力した流れの例 1 つ、15 問テストのスコアを載せます。"
+  ]
+}

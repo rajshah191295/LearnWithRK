@@ -1,0 +1,77 @@
+{
+  "id": "retail-forecast-dashboard",
+  "group": "intermediate",
+  "level": "intermediate",
+  "school": "industries",
+  "hours": 30,
+  "stack": ["Python", "pandas", "statsmodels", "Streamlit", "Plotly"],
+  "skills": [
+    ["Demand forecasting", "需要予測"],
+    ["Time-series validation", "時系列の検証"],
+    ["Inventory reorder points", "在庫の発注点"],
+    ["Data dashboards", "データダッシュボード"]
+  ],
+  "title": ["Retail demand forecast and reorder dashboard", "小売の需要予測と発注ダッシュボード"],
+  "summary": [
+    "Forecast next month’s sales for each product and show a dashboard that tells a store manager what to reorder and when.",
+    "商品ごとに来月の売上を予測し、店長が何をいつ発注すべきかがわかるダッシュボードを作ります。"
+  ],
+  "learn": [
+    ["Turn raw sales rows into a clean daily series for each product", "生の売上データを、商品ごとのきれいな日次の系列に整える"],
+    ["Compare a simple baseline with a real forecasting model, using a fair time-based split", "時間で分けた公平な検証で、単純な基準モデルと本格的な予測モデルを比べる"],
+    ["Turn a forecast and its uncertainty into a reorder point and an order quantity", "予測とその不確かさから、発注点と発注量を決める"],
+    ["Build a dashboard that answers one business question per screen", "1 画面で 1 つの業務上の問いに答えるダッシュボードを作る"]
+  ],
+  "build": [
+    ["A data step that loads sales, fills missing days with zero and flags promotions", "売上を読み込み、売上のない日を 0 で埋め、販促日に印を付けるデータ処理"],
+    ["A forecast for each product for the next 28 days, with a low and a high range", "商品ごとの今後 28 日間の予測と、その下限・上限の幅"],
+    ["An error table comparing the model with a seasonal-naive baseline", "季節ナイーブ法（前年や前週の同じ日の値を使う方法）と比べた誤差の表"],
+    ["A reorder table: stock on hand, reorder point, suggested order and days of cover", "在庫数、発注点、推奨発注量、何日分の在庫かを並べた発注表"],
+    ["A dashboard with a product picker, a forecast chart and a list of items to reorder now", "商品の選択、予測グラフ、今すぐ発注すべき商品の一覧を持つダッシュボード"]
+  ],
+  "before": ["retail", "time-series", "datasci"],
+  "steps": [
+    {"t": ["Get the data", "データを用意する"],
+     "d": ["Use the public M5 Forecasting dataset (Walmart sales, on Kaggle) and pick one store and about 50 products, or generate synthetic daily sales with a weekly pattern, a trend and random promotions. Write down what one row means.",
+           "公開データの M5 Forecasting（Kaggle にある Walmart の売上）から 1 店舗と約 50 商品を選ぶか、週の周期、傾向、ランダムな販促を含む日次売上を合成します。1 行が何を表すかを書き出しておきます。"]},
+    {"t": ["Clean and explore", "整えて眺める"],
+     "d": ["Build one daily series per product, fill days with no sales with zero, and plot a few products. Note which ones sell every day and which sell rarely, because they need different handling.",
+           "商品ごとに日次の系列を作り、売上のない日を 0 で埋めて、いくつかの商品をグラフにします。毎日売れる商品とまれにしか売れない商品を分けて記録します。扱い方が違うためです。"]},
+    {"t": ["Set up a fair test", "公平なテストを作る"],
+     "d": ["Hold out the last 28 days as a test period and never use it for training. Score a seasonal-naive baseline first with MAE (mean absolute error). Every model you try later must beat this number.",
+           "最後の 28 日間をテスト期間として取り分け、学習には使いません。まず季節ナイーブ法を MAE（平均絶対誤差）で評価します。以後に試すモデルはこの数値を上回る必要があります。"]},
+    {"t": ["Fit a forecasting model", "予測モデルを当てはめる"],
+     "d": ["Fit exponential smoothing from `statsmodels` (or a gradient-boosted model with lag and calendar features). Produce a point forecast and a range. Compare its MAE with the baseline in a table.",
+           "`statsmodels` の指数平滑法（またはラグとカレンダーの特徴量を使う勾配ブースティング）を当てはめ、予測値と幅を出します。MAE を基準モデルと表で比べます。"]},
+    {"t": ["Compute reorder points", "発注点を計算する"],
+     "d": ["Pick a lead time (for example 7 days) and a service level. Reorder point = expected demand over the lead time plus safety stock. Give each product synthetic stock on hand and flag the ones below their reorder point.",
+           "リードタイム（例：7 日）とサービス水準を決めます。発注点はリードタイム中の予測需要に安全在庫を足したものです。各商品に合成の在庫数を与え、発注点を下回る商品に印を付けます。"]},
+    {"t": ["Build the dashboard", "ダッシュボードを作る"],
+     "d": ["In `Streamlit`, show three views: a forecast chart for the chosen product, the error table, and the reorder list sorted by urgency. Cache the model results so the page loads fast.",
+           "`Streamlit` で 3 つの画面を作ります。選んだ商品の予測グラフ、誤差の表、緊急度順の発注リストです。モデルの結果をキャッシュして、ページを速く開けるようにします。"]},
+    {"t": ["Check and publish", "確認して公開する"],
+     "d": ["Go through the done-when list, then deploy for free on Streamlit Community Cloud. Write in the README which products the model forecasts badly and why.",
+           "「完了の条件」を確認し、Streamlit Community Cloud で無料公開します。モデルがうまく予測できない商品とその理由を README に書きます。"]}
+  ],
+  "done": [
+    ["The test period is never used for training", "テスト期間のデータは一度も学習に使われていない"],
+    ["The model’s MAE is shown next to the baseline’s for every product", "すべての商品で、モデルの MAE が基準モデルの MAE と並んで表示される"],
+    ["Changing the lead time or service level updates the reorder list", "リードタイムやサービス水準を変えると発注リストが更新される"],
+    ["Each forecast chart shows the actual sales, the forecast and its range", "予測グラフに実際の売上、予測値、その幅が表示される"],
+    ["The dashboard opens in a few seconds", "ダッシュボードが数秒で開く"]
+  ],
+  "pitfalls": [
+    ["Shuffling the data before splitting. With time series, always train on the past and test on the future.", "分割の前にデータをシャッフルすること。時系列では必ず過去で学習し、未来でテストします。"],
+    ["Judging the model without a baseline. A fancy model that loses to last week’s sales is not useful.", "基準モデルなしで評価すること。先週の売上に負ける複雑なモデルは役に立ちません。"],
+    ["Treating rarely sold items like daily sellers. Their forecasts are mostly zero, so judge them on stock-outs, not on error alone.", "まれにしか売れない商品を毎日売れる商品と同じに扱うこと。予測はほぼ 0 になるので、誤差だけでなく欠品で評価します。"]
+  ],
+  "stretch": [
+    ["Add price and promotion effects as model features", "価格と販促の効果をモデルの特徴量に加える"],
+    ["Forecast at store level and add the stores up to a regional total", "店舗ごとに予測し、合計して地域全体の予測にする"],
+    ["Simulate a year of orders and count how often each policy runs out of stock", "1 年分の発注をシミュレーションし、方針ごとに欠品の回数を数える"]
+  ],
+  "show": [
+    "Deploy the dashboard and link it at the top of the README. Add a screenshot of the reorder list, the error table, and one paragraph on how the reorder point is calculated.",
+    "ダッシュボードを公開し、README の先頭にリンクを置きます。発注リストのスクリーンショット、誤差の表、発注点の計算方法を説明する 1 段落を加えましょう。"
+  ]
+}

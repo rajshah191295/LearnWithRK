@@ -1,0 +1,12 @@
+/* Shipping & Ports track: Real-world lessons (shp4-). Shared classes are in core.css. */
+.shp4-jp { font: 700 16px/1.2 var(--sans); }
+.shp-bar.shp4-vbar { justify-content: center; align-items: flex-start; padding: 3px 0 0; transition: height var(--t), top var(--t), background-color var(--t), border-color var(--t), opacity var(--t); }
+.shp4-grid { box-sizing: border-box; display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; padding: 8px; border-radius: 10px; border: 1.5px solid var(--line-strong); }
+.shp4-grid i { display: block; height: 18px; border-radius: 4px; }
+.shp4-bk { background: color-mix(in srgb, var(--green) 50%, var(--card)); border: 1px solid var(--green); }
+.shp4-wk { background: color-mix(in srgb, var(--amber) 50%, var(--card)); border: 1px solid var(--amber); }
+.shp4-wait { box-sizing: border-box; border-radius: 6px; border: 1.5px dashed var(--red);
+  background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--red) 22%, transparent) 0 6px, transparent 6px 12px);
+  transition: left var(--t), width var(--t), opacity var(--t); }
+.shp4-wait.item, .shp-seg.item { transition: left calc(.8s / var(--spd)) ease, width calc(.8s / var(--spd)) ease, opacity var(--t), background-color var(--t); }
+.shp4-fact .field { padding-top: 3px; padding-bottom: 3px; }

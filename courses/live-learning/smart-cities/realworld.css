@@ -1,0 +1,19 @@
+/* Real world lessons: ids smc4-. The shared kit (smc-) is in core.css. */
+.smc4-name { font: 500 11.5px/1.25 var(--sans); color: var(--muted); white-space: normal; }
+.smc4-name b { display: block; font: 700 13px/1.25 var(--sans); color: var(--text); }
+.smc4-ev {
+  box-sizing: border-box; text-align: center; padding: 4px 6px; border-radius: 10px; z-index: 4;
+  border: 2px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+  font: 500 11px/1.25 var(--sans); color: var(--muted); white-space: normal;
+}
+.smc4-ev b { display: block; font: 700 13px/1.2 var(--mono); color: var(--text); }
+.smc4-gap {
+  box-sizing: border-box; border-radius: 4px; z-index: 3; border: 1.5px solid var(--red);
+  background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--red) 45%, transparent) 0 6px, transparent 6px 12px);
+}
+.smc4-fbar { box-sizing: border-box; display: flex; align-items: center; padding: 0 10px; border-radius: 6px; }
+.smc4-fbar::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: var(--w, 100%); border-radius: 6px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 40%, var(--card)); border: 1.5px solid var(--c, var(--gray)); box-sizing: border-box;
+}
+.smc4-fbar span { position: relative; font: 600 12px/1.2 var(--sans); color: var(--text); white-space: normal; }

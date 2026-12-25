@@ -1,0 +1,97 @@
+{
+  "id": "research-methods",
+  "kind": "skill",
+  "n": 5,
+  "family": "skills",
+  "tracks": ["stats", "ai-evaluation", "datasci"],
+  "title": ["Research Methods and Statistics for Experiments", "実験のための研究手法と統計"],
+  "short": ["Research methods", "研究手法"],
+  "one": [
+    "Design experiments that can be trusted: strong baselines, clean ablations, several seeds, honest significance tests and a test set that never leaks into training.",
+    "信頼できる実験を設計します。強いベースライン、きれいなアブレーション、複数のシード、正直な有意性の検定、そして学習に決して漏れないテストセットです。"
+  ],
+  "sections": [
+    {
+      "h": ["Strong, fair baselines", "強く公平なベースライン"],
+      "p": [
+        ["A new method only looks good next to something. If the baseline is weak or poorly tuned, a large gain means little. Give baselines the same care and tuning budget as your own method.", "新しい手法は、何かと比べて初めて良く見えます。ベースラインが弱かったり調整不足だったりすれば、大きな改善もほとんど意味がありません。ベースラインにも自分の手法と同じ手間と調整の予算をかけます。"]
+      ],
+      "list": [
+        ["Include a simple baseline (a linear model, the majority class, a plain fine-tune).", "単純なベースラインを入れます（線形モデル、最多クラス、素直なファインチューニング）。"],
+        ["Include the strongest recent method you can run.", "実行できる範囲で最も強い最近の手法を入れます。"],
+        ["Use the same data, compute budget and number of tuning trials for all methods.", "すべての手法で同じデータ、計算予算、調整の試行回数を使います。"],
+        ["Report numbers you ran yourself separately from numbers copied from papers.", "自分で実行した数値と、論文から引いた数値は分けて報告します。"]
+      ]
+    },
+    {
+      "h": ["Ablations: which part matters?", "アブレーション：どの部分が効いているか"],
+      "p": [
+        ["An ablation removes or replaces one part of your method at a time. It tells you which parts cause the gain and which are just along for the ride.", "アブレーションでは、手法の部分を 1 つずつ取り除いたり置き換えたりします。どの部分が改善を生み、どの部分がただ付いているだけなのかがわかります。"]
+      ],
+      "list": [
+        ["Change one thing per run; keep everything else fixed.", "1 回の実行で変えるのは 1 つだけにし、他はすべて固定します。"],
+        ["Plan the ablation table before running the main experiments.", "主な実験の前に、アブレーションの表を計画しておきます。"],
+        ["Include the \"nothing new\" setting so the size of each part's effect is clear.", "「新しい要素なし」の設定も入れ、各部分の効果の大きさがはっきりわかるようにします。"],
+        ["Run ablations with several seeds too; small effects disappear in the noise.", "アブレーションも複数のシードで実行します。小さな効果はばらつきに埋もれてしまいます。"]
+      ]
+    },
+    {
+      "h": ["Seeds and variance", "シードとばらつき"],
+      "p": [
+        ["Training a neural network involves randomness: the starting weights, the data order, dropout. Two runs that differ only in seed can give noticeably different scores, especially on small datasets or during fine-tuning.", "ニューラルネットワークの学習には乱数が関わります。初期の重み、データの順番、ドロップアウトなどです。シードだけが違う 2 回の実行でも、特に小さなデータセットやファインチューニングでは、スコアがはっきり違うことがあります。"]
+      ],
+      "list": [
+        ["Run each setting with several seeds (at least 3, more if results are close).", "各設定を複数のシードで実行します（最低 3 つ、結果が近いならもっと）。"],
+        ["Report the mean and the standard deviation or a confidence interval.", "平均と、標準偏差または信頼区間を報告します。"],
+        ["Never pick the best seed and report it as the result.", "最も良かったシードを選んで、それを結果として報告してはいけません。"],
+        ["Plot all runs, not only the average, when there are few of them.", "実行回数が少ないときは、平均だけでなくすべての実行をプロットします。"]
+      ]
+    },
+    {
+      "h": ["Is the difference real?", "差は本物か"],
+      "p": [
+        ["A significance test asks how likely a gap at least this large would be if the two methods were really equal. A small **p-value** suggests the gap is not just noise; it does not say the gap is large or important.", "有意性の検定は、2 つの手法が本当は同じだとしたら、少なくともこれだけの差が出る確率はどれくらいかを問います。小さな **p 値**は差がただのばらつきではないことを示唆しますが、差が大きい、あるいは重要だとは言っていません。"]
+      ],
+      "list": [
+        ["Use a paired test when both methods are scored on the same examples (for example a paired bootstrap).", "両方の手法を同じ例で評価する場合は、対応のある検定を使います（例：対応のあるブートストラップ）。"],
+        ["Report effect size and confidence intervals, not only \"significant / not significant\".", "「有意／有意でない」だけでなく、効果量と信頼区間を報告します。"],
+        ["Many comparisons raise the chance of a lucky win; correct for it or say how many you ran.", "比較を多くするほど偶然の勝ちが出やすくなります。補正するか、何回比べたかを書きます。"],
+        ["Small test sets give wide intervals; a gain of a fraction of a point may mean nothing.", "テストセットが小さいと区間は広くなります。1 ポイント未満の改善は意味がないかもしれません。"]
+      ]
+    },
+    {
+      "h": ["Data leakage", "データリーク"],
+      "p": [
+        ["Leakage happens when information from the test set reaches the model during training or tuning. Scores then look better than they will be on truly new data. With large models trained on web text, the test set may even be inside the pre-training data, which is called **contamination**.", "リークとは、テストセットの情報が学習や調整の段階でモデルに届いてしまうことです。その結果、本当に新しいデータでの性能より良いスコアが出ます。Web のテキストで学習した大規模モデルでは、テストセットが事前学習データに含まれていることさえあり、これを**汚染（contamination）**と呼びます。"]
+      ],
+      "list": [
+        ["Split train, validation and test before any preprocessing or feature choice.", "前処理や特徴量の選択の前に、学習・検証・テストに分割します。"],
+        ["Tune only on the validation set; touch the test set once, at the end.", "調整は検証セットだけで行い、テストセットは最後に一度だけ使います。"],
+        ["Split by group (user, patient, document) or by time when examples are related.", "例どうしに関係があるときは、グループ（ユーザー、患者、文書）や時間で分割します。"],
+        ["Check for duplicates and near-duplicates across splits.", "分割をまたいだ重複やほぼ重複がないかを確かめます。"],
+        ["For large language models, check overlap between benchmarks and training data, and prefer benchmarks made after the training cut-off.", "大規模言語モデルでは、ベンチマークと学習データの重なりを確かめ、学習データの締め切り後に作られたベンチマークを優先します。"]
+      ]
+    }
+  ],
+  "terms": [
+    {"t": ["Ablation", "アブレーション"], "d": ["An experiment that removes one part of a method to measure that part's effect.", "手法の一部を取り除き、その部分の効果を測る実験。"]},
+    {"t": ["Variance", "分散（ばらつき）"], "d": ["How much a result changes from run to run.", "結果が実行ごとにどれだけ変わるか。"]},
+    {"t": ["p-value", "p 値"], "d": ["The probability of seeing a difference at least this large if there were really no difference.", "本当は差がないとしたときに、少なくともこれだけの差が観測される確率。"]},
+    {"t": ["Data leakage", "データリーク"], "d": ["Test information reaching the model during training or tuning, which inflates scores.", "テストの情報が学習や調整中にモデルに届き、スコアが実際より良くなること。"]},
+    {"t": ["Contamination", "汚染（contamination）"], "d": ["Benchmark questions or answers appearing in a model's training data.", "ベンチマークの問題や答えが、モデルの学習データに含まれていること。"]}
+  ],
+  "quiz": [
+    {"q": ["Your method beats a baseline by 0.3 points with one seed each. What should you do?", "シード 1 つずつの実行で、自分の手法がベースラインを 0.3 ポイント上回りました。どうすべきですか？"],
+     "o": [["Publish the win", "勝ったとして発表する"], ["Run several seeds for both and compare means and spread", "両方を複数のシードで実行し、平均とばらつきを比べる"], ["Change the test set until the gap grows", "差が広がるまでテストセットを変える"], ["Remove the baseline", "ベースラインを外す"]],
+     "a": 1,
+     "e": ["A small gap from one run each may be inside the run-to-run noise.", "1 回ずつの実行による小さな差は、実行ごとのばらつきの範囲内かもしれません。"]},
+    {"q": ["What does an ablation tell you?", "アブレーションで何がわかりますか？"],
+     "o": [["How fast the model trains", "モデルの学習速度"], ["Which part of the method causes the gain", "手法のどの部分が改善を生んでいるか"], ["Whether the data is licensed", "データにライセンスがあるか"], ["The best learning rate", "最適な学習率"]],
+     "a": 1,
+     "e": ["Removing one part at a time shows how much each part contributes.", "部分を 1 つずつ取り除くと、各部分の貢献の大きさがわかります。"]},
+    {"q": ["Which is an example of data leakage?", "データリークの例はどれですか？"],
+     "o": [["Tuning hyperparameters on the test set", "テストセットでハイパーパラメータを調整する"], ["Using a validation set for tuning", "調整に検証セットを使う"], ["Running several seeds", "複数のシードで実行する"], ["Reporting confidence intervals", "信頼区間を報告する"]],
+     "a": 0,
+     "e": ["Tuning on the test set lets test information shape the model, so the score is too optimistic.", "テストセットで調整すると、テストの情報がモデルを形作るため、スコアが楽観的になりすぎます。"]}
+  ]
+}

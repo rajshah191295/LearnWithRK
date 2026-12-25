@@ -1,0 +1,78 @@
+{
+  "id": "vit",
+  "kind": "paper",
+  "year": 2020,
+  "authors": "Dosovitskiy et al.",
+  "org": "Google Research, Brain Team",
+  "venue": "ICLR 2021",
+  "url": "https://arxiv.org/abs/2010.11929",
+  "family": "vision",
+  "builds": ["attention"],
+  "tracks": ["cv", "neural", "multimodal-ai"],
+  "title": ["An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale", "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale（Vision Transformer）"],
+  "short": ["ViT", "ViT"],
+  "one": [
+    "A plain Transformer that reads an image as a sequence of small patches matches or beats the best convolutional networks at image classification, as long as it is pre-trained on enough data.",
+    "画像を小さな区画（パッチ）の並びとして読む素の Transformer が、十分なデータで事前学習すれば、画像分類で最良の畳み込みネットワークに並ぶか上回ることを示しました。"
+  ],
+  "problem": [
+    "Transformers had taken over language, but vision still relied on convolutional neural networks (CNNs). Attempts to use attention in vision either mixed it with convolutions or used special attention patterns that were hard to run efficiently on hardware. Applying full self-attention to every pixel was far too costly.",
+    "言語の分野は Transformer が主流になっていましたが、視覚の分野はまだ畳み込みニューラルネットワーク（CNN）に頼っていました。視覚で注意を使う試みは、畳み込みと組み合わせるか、ハードウェアで効率よく動かしにくい特殊な注意のパターンを使うものでした。すべてのピクセルに完全な自己注意をかけるのは、費用がかかりすぎました。"
+  ],
+  "idea": [
+    "Treat an image like a sentence. Cut it into fixed-size **patches** (for example 16 × 16 pixels), turn each patch into a vector, and feed the sequence to a standard Transformer encoder with almost no changes. Let large-scale pre-training make up for the image-specific assumptions a CNN has built in.",
+    "画像を文のように扱います。画像を決まった大きさの**パッチ**（たとえば 16 × 16 ピクセル）に切り分け、各パッチをベクトルにして、その並びをほぼ手を加えない標準の Transformer エンコーダに入れます。CNN が最初から持っている画像向けの仮定は、大規模な事前学習で補います。"
+  ],
+  "how": [
+    ["Split the image into non-overlapping patches and flatten each patch's pixels into one long vector.", "画像を重ならないパッチに分け、各パッチのピクセルを 1 本の長いベクトルに並べます。"],
+    ["Project each patch vector with a learned linear layer to get **patch embeddings**, and add learned position embeddings.", "各パッチのベクトルを学習する線形層で射影して**パッチ埋め込み**を作り、学習する位置埋め込みを加えます。"],
+    ["Add an extra learnable **[class] token** at the start, as in BERT; its final vector represents the whole image.", "BERT と同じように、先頭に学習可能な **[class] トークン**を 1 つ加えます。その最終的なベクトルが画像全体を表します。"],
+    ["Run a standard Transformer encoder, then a small classification head on the [class] token.", "標準の Transformer エンコーダを通し、[class] トークンの上に小さな分類用のヘッドを置きます。"],
+    ["Pre-train on a large labelled dataset (ImageNet-21k or Google's internal JFT-300M), then fine-tune on smaller target datasets, often at a higher resolution.", "大きなラベル付きデータセット（ImageNet-21k や Google 社内の JFT-300M）で事前学習し、その後、より小さな目的のデータセットで、多くの場合より高い解像度でファインチューニングします。"]
+  ],
+  "results": [
+    ["Pre-trained on JFT-300M, the largest ViT reached about 88.5% top-1 accuracy on ImageNet, matching or beating the best CNNs of the time.", "JFT-300M で事前学習した最大の ViT は ImageNet で約 88.5% の top-1 精度に達し、当時最良の CNN に並ぶか上回りました。"],
+    ["It needed noticeably less pre-training compute than those CNNs for similar accuracy.", "同程度の精度に必要な事前学習の計算量は、それらの CNN より目立って少なくて済みました。"],
+    ["Trained on ImageNet alone, ViT did worse than comparable ResNets; it pulled ahead only as the pre-training data grew.", "ImageNet だけで学習すると、ViT は同程度の ResNet より劣りました。事前学習のデータが増えて初めて上回りました。"]
+  ],
+  "why": [
+    "ViT made the Transformer the shared building block of vision and language. CLIP, image generators and today's multimodal models all use ViT-style image encoders, which lets one kind of architecture handle text, images and video.",
+    "ViT は Transformer を視覚と言語に共通の部品にしました。CLIP、画像生成モデル、今日のマルチモーダルなモデルはどれも ViT 型の画像エンコーダを使っており、1 種類の構造でテキスト・画像・動画を扱えるようになりました。"
+  ],
+  "limits": [
+    ["It is data-hungry: without very large pre-training data it falls behind CNNs, because it lacks their built-in sense of locality.", "データを大量に必要とします。CNN が持つ「近くのものは関係が深い」という組み込みの感覚がないため、非常に大きな事前学習データがないと CNN に負けます。"],
+    ["Attention cost grows with the square of the number of patches, which limits resolution.", "注意の計算量はパッチ数の 2 乗で増え、解像度が制限されます。"],
+    ["The paper focused on classification; detection and segmentation were left for later work.", "論文は分類に集中しており、物体検出や領域分割は後の研究に残されました。"]
+  ],
+  "next": [
+    ["DeiT (2020) showed ViTs can be trained well on ImageNet alone with strong augmentation and distillation.", "DeiT（2020）は、強いデータ拡張と蒸留を使えば ImageNet だけでも ViT をうまく学習できることを示しました。"],
+    ["Swin Transformer brought back local windows and a hierarchy, which helped detection and segmentation.", "Swin Transformer は局所的な窓と階層構造を取り戻し、物体検出や領域分割に役立ちました。"],
+    ["MAE (2021) pre-trained ViTs without labels by hiding most patches and reconstructing them.", "MAE（2021）は、パッチの大半を隠してそれを復元させることで、ラベルなしで ViT を事前学習しました。"]
+  ],
+  "read": [
+    ["Start with the model overview figure; it is the clearest picture of how patches become tokens.", "モデルの概要図から始めましょう。パッチがトークンになる様子が最もわかりやすく描かれています。"],
+    ["Read the method section; it is short because the Transformer part is unchanged.", "手法の節を読みましょう。Transformer の部分は変わらないので短く済んでいます。"],
+    ["Look at the plot of accuracy versus pre-training dataset size, comparing ViT with ResNets.", "事前学習データの大きさに対する精度を、ViT と ResNet で比べたグラフを見てください。"],
+    ["Then look at the attention-distance and position-embedding visualisations to see what the model learned.", "次に、注意の距離と位置埋め込みの可視化を見て、モデルが何を学んだかを確かめます。"]
+  ],
+  "terms": [
+    {"t": ["Patch", "パッチ"], "d": ["A small square piece of an image, such as 16 × 16 pixels, treated like one word.", "16 × 16 ピクセルなどの、画像の小さな正方形の区画。1 つの単語のように扱います。"]},
+    {"t": ["CNN", "CNN（畳み込みニューラルネットワーク）"], "d": ["A network that slides small filters over an image, building in the idea that nearby pixels are related.", "小さなフィルタを画像の上で滑らせるネットワーク。近くのピクセルどうしは関係があるという考えが組み込まれています。"]},
+    {"t": ["Inductive bias", "帰納バイアス"], "d": ["Assumptions built into a model's design, such as locality in a CNN, that help it learn from less data.", "CNN の局所性のように、モデルの設計に組み込まれた仮定。少ないデータからの学習を助けます。"]},
+    {"t": ["[class] token", "[class] トークン"], "d": ["An extra learned token added to the sequence whose final vector is used to classify the whole input.", "系列に加える学習可能な追加のトークン。その最終的なベクトルで入力全体を分類します。"]}
+  ],
+  "quiz": [
+    {"q": ["How does ViT turn an image into a sequence for the Transformer?", "ViT は画像をどうやって Transformer 用の系列にしますか？"],
+     "o": [["One token per pixel", "ピクセルごとに 1 トークン"], ["It cuts the image into fixed-size patches and embeds each one", "画像を決まった大きさのパッチに切り、それぞれを埋め込む"], ["It writes a caption first", "まずキャプションを書く"], ["It uses a CNN to make words", "CNN で単語を作る"]],
+     "a": 1,
+     "e": ["Each 16 × 16 patch becomes one token, like a word in a sentence.", "16 × 16 の各パッチが、文の中の単語のように 1 つのトークンになります。"]},
+    {"q": ["When did ViT beat strong CNNs?", "ViT が強力な CNN に勝ったのはどんなときですか？"],
+     "o": [["Always, even with little data", "少ないデータでも常に"], ["Never", "一度もない"], ["When pre-trained on very large datasets", "非常に大きなデータセットで事前学習したとき"], ["Only on handwritten digits", "手書き数字だけ"]],
+     "a": 2,
+     "e": ["With ImageNet alone it lagged; with ImageNet-21k or JFT-300M it caught up and passed them.", "ImageNet だけでは劣りましたが、ImageNet-21k や JFT-300M では追いつき、追い越しました。"]},
+    {"q": ["Why does ViT need more data than a CNN?", "ViT が CNN より多くのデータを必要とするのはなぜですか？"],
+     "o": [["It has fewer built-in assumptions about images, such as locality", "局所性など、画像についての組み込みの仮定が少ないから"], ["It has no parameters", "パラメータがないから"], ["It cannot use GPUs", "GPU を使えないから"], ["It only reads text", "テキストしか読めないから"]],
+     "a": 0,
+     "e": ["It must learn from data what a CNN gets from its design.", "CNN が設計から得ているものを、データから学ばなければなりません。"]}
+  ]
+}

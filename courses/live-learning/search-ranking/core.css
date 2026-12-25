@@ -1,0 +1,123 @@
+/* Search & Ranking track. Every class and id starts with tsrk-.
+ * core.css holds the shared pieces (note, rows, cells, words, posting chips, bars, mini charts) that all
+ * four level files use; the other css files only add lesson-specific bits.
+ * Tone classes (gray/blue/...) set --c; these rules read it with a fallback. */
+
+.tsrk-note {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 9px;
+  font: 500 13px/1.45 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.tsrk-note b { color: var(--text); }
+.tsrk-note code, .tsrk-card code { font: 600 12.5px/1 var(--mono); }
+
+.tsrk-card {
+  box-sizing: border-box; padding: 9px 12px; border-radius: 12px; color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+  font: 500 13px/1.4 var(--sans); white-space: normal;
+}
+.tsrk-card .hd { white-space: normal; }
+.tsrk-kv { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 4px 0; border-top: 1px dashed var(--line); font: 500 12.5px/1.3 var(--sans); }
+.tsrk-kv:first-of-type { border-top: 0; }
+.tsrk-kv i { font-style: normal; color: var(--muted); }
+.tsrk-kv b { font: 700 13px/1.2 var(--mono); color: var(--text); white-space: nowrap; padding: 1px 4px; border-radius: 4px; }
+
+/* ---------- table rows ---------- */
+.tsrk-row {
+  display: flex; align-items: center; gap: 8px; box-sizing: border-box; padding: 0 10px; border-radius: 9px; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}
+.tsrk-row.tsrk-head {
+  border-color: transparent; background: none;
+  font: 600 11px/1.1 var(--sans); color: var(--muted); letter-spacing: .02em;
+}
+.tsrk-c { flex: none; box-sizing: border-box; min-width: 0; font: 500 13px/1.25 var(--sans); }
+.tsrk-head .tsrk-c { font: inherit; }
+.tsrk-c.r { text-align: right; }
+.tsrk-c.m { font: 500 13px/1.2 var(--mono); }
+.tsrk-c.b { font: 700 13px/1.2 var(--mono); }
+.tsrk-c.g { flex: 1; }
+.tsrk-id {
+  display: inline-block; font: 700 11.5px/1 var(--mono); padding: 4px 6px; border-radius: 6px;
+  background: var(--c, var(--gray)); color: var(--badge-ink); white-space: nowrap;
+}
+
+/* ---------- words and posting chips ---------- */
+.tsrk-w {
+  display: inline-block; position: relative; font: 600 13px/1 var(--mono); padding: 4px 6px; margin: 0 1px; border-radius: 6px;
+  border: 1.5px solid transparent; transition: background-color var(--t), border-color var(--t), color var(--t);
+}
+.tsrk-w.on { border-color: color-mix(in srgb, var(--c, var(--blue)) 55%, transparent); background: color-mix(in srgb, var(--c, var(--blue)) 12%, transparent); }
+.tsrk-w.hit { border-color: var(--green); background: color-mix(in srgb, var(--green) 18%, transparent); }
+.tsrk-w.miss { border-color: var(--red); background: color-mix(in srgb, var(--red) 14%, transparent); }
+.tsrk-w sub {
+  position: absolute; left: 50%; bottom: -15px; transform: translateX(-50%); font: 700 10px/1 var(--mono); color: var(--purple);
+  opacity: 0; transition: opacity var(--t);
+}
+.tsrk-pos .tsrk-w sub { opacity: 1; }
+.tsrk-pc {
+  display: inline-block; font: 700 12px/1 var(--mono); padding: 5px 8px; margin-right: 5px; border-radius: 7px;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--blue)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--blue)) 12%, var(--card)); color: var(--text);
+  transition: background-color var(--t), border-color var(--t), opacity var(--t), transform var(--t);
+}
+.tsrk-pc.off { opacity: 0; transform: scale(.6); }
+.tsrk-pc.hit { --c: var(--green); background: var(--green); color: var(--badge-ink); }
+.tsrk-pc.amb { --c: var(--amber); background: color-mix(in srgb, var(--amber) 30%, var(--card)); }
+.tsrk-pc.dimx { opacity: .35; }
+
+/* ---------- bars ---------- */
+.tsrk-bar { flex: 1; height: 10px; border-radius: 6px; background: var(--surface-2); overflow: hidden; display: flex; }
+.tsrk-bar i {
+  display: block; height: 100%; width: 0; border-radius: 6px; background: var(--c, var(--accent));
+  transition: width calc(.8s / var(--spd)) ease;
+}
+.tsrk-val { flex: none; min-width: 46px; text-align: right; font: 700 13px/1 var(--mono); color: var(--text); white-space: nowrap; }
+
+/* ---------- formula strip and mini chart ---------- */
+.tsrk-formula {
+  box-sizing: border-box; padding: 9px 14px; border-radius: 10px; text-align: center;
+  font: 600 14px/1.35 var(--mono); color: var(--text); white-space: normal;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--purple)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--purple)) 8%, var(--card));
+}
+.tsrk-formula .hl { padding: 1px 4px; border-radius: 5px; transition: background-color var(--t); }
+.tsrk-formula .hl.on { background: color-mix(in srgb, var(--amber) 35%, transparent); }
+.tsrk-chart svg { display: block; overflow: visible; }
+.tsrk-chart .ax { stroke: var(--line-strong); stroke-width: 1.5; fill: none; }
+.tsrk-chart .gl { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+.tsrk-chart .ln { fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: opacity var(--t); }
+.tsrk-chart .ln.a { stroke: var(--gray); stroke-dasharray: 6 5; }
+.tsrk-chart .ln.b { stroke: var(--blue); }
+.tsrk-chart .ln.c { stroke: var(--amber); }
+.tsrk-chart .dt { transition: opacity var(--t); }
+.tsrk-chart .dt.b { fill: var(--blue); }
+.tsrk-chart .dt.a { fill: var(--gray); }
+.tsrk-chart .dt.c { fill: var(--amber); }
+.tsrk-chart text { font: 600 11px var(--mono); fill: var(--muted); }
+.tsrk-chart text.k { font: 700 11.5px var(--sans); }
+.tsrk-chart text.k.b { fill: var(--blue); }
+.tsrk-chart text.k.a { fill: var(--gray); }
+.tsrk-chart text.k.c { fill: var(--amber); }
+.tsrk-chart .off { opacity: 0; }
+
+/* ---------- core: inverted index ---------- */
+.tsrk-doc { display: flex; align-items: center; gap: 8px; }
+.tsrk-doc .tsrk-id { flex: none; }
+.tsrk-ii-q { font: 600 13px/1.3 var(--sans); }
+
+/* ---------- core: Japanese text ---------- */
+.tsrk-ja { font: 700 26px/1 var(--sans); letter-spacing: .08em; text-align: center; }
+.tsrk-ja span { display: inline-block; padding: 2px 1px; border-radius: 5px; transition: background-color var(--t); }
+.tsrk-ja span.on { background: color-mix(in srgb, var(--amber) 35%, transparent); }
+.tsrk-tok-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.tsrk-tok-row .tsrk-w { font-size: 14px; }
+.tsrk-lane-l { font: 600 11px/1.2 var(--sans); color: var(--muted); margin-bottom: 6px; }
+.tsrk-verdict { font: 700 12.5px/1.2 var(--sans); padding: 4px 8px; border-radius: 6px; background: var(--c, var(--gray)); color: var(--badge-ink); white-space: nowrap; }
+.tsrk-verdict:empty { display: none; }
+.tsrk-tkrow { display: flex; align-items: center; gap: 10px; padding-top: 4px; padding-bottom: 4px; }
+.tsrk-tkrow .tsrk-lane-l { flex: none; width: 118px; margin: 0; white-space: normal; }
+.tsrk-tkrow .tsrk-tok-row { flex: 1; }

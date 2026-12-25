@@ -54,7 +54,7 @@
 
 /* ---------- rag-security ---------- */
 .rg4-doc {
-  display: flex; align-items: center; justify-content: space-between; gap: 6px; box-sizing: border-box; padding: 0 8px 0 10px;
+  display: flex; align-items: center; justify-content: space-between; gap: 5px; box-sizing: border-box; padding: 0 7px 0 10px;
   border-radius: 8px; color: var(--text);
   border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
   border-left: 5px solid var(--c, var(--gray));
@@ -63,10 +63,10 @@
 }
 .rg4-dn { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .rg4-dn b { font: 600 12.5px/1.15 var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.rg4-dn em { font: 700 11px/1 var(--mono); font-style: normal; color: var(--muted); margin-right: 6px; }
+.rg4-dn em { font: 700 11px/1 var(--mono); font-style: normal; color: var(--muted); margin-right: 4px; }
 .rg4-dn small { font: 500 11px/1.1 var(--mono); color: var(--muted); white-space: nowrap; }
 .rg4-sc { flex: none; font: 700 12px/1 var(--mono); color: var(--text); padding: 3px 6px; border-radius: 5px; background: var(--surface-2); }
-.rg4-lock { display: none; flex: none; font: 700 10.5px/1 var(--mono); padding: 3px 6px; border-radius: 999px; color: var(--red); background: color-mix(in srgb, var(--red) 15%, transparent); white-space: nowrap; }
+.rg4-lock { display: none; flex: none; font: 700 10.5px/1 var(--mono); padding: 3px 5px; border-radius: 999px; color: var(--red); background: color-mix(in srgb, var(--red) 15%, transparent); white-space: nowrap; }
 .rg4-doc.rg4-off .rg4-lock { display: inline-block; }
 .stage .rg4-doc.rg4-off:not(.hidden) { opacity: .5; border-style: dashed; }
 .rg4-doc.rg4-off .rg4-dn b { text-decoration: line-through; }

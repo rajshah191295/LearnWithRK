@@ -1,0 +1,24 @@
+/* Chemicals & Materials track — Real world visuals (chm4-*). */
+
+/* ---------- shared: charts ---------- */
+.chm4-plot { height: 178px; }
+.wire.chm4-thick { stroke-width: 3; }
+.chm4-dot { border-radius: 50%; background: var(--blue); border: 2px solid var(--card); box-shadow: 0 0 0 2px var(--blue); }
+.chm4-dot.chm4-bad { background: var(--red); box-shadow: 0 0 0 2px var(--red); }
+
+/* ---------- 10. soft sensor case ---------- */
+.chm4-ph { display: flex; gap: 8px; justify-content: space-between; }
+.chm4-ph .chip { flex: 1; justify-content: center; transition: background-color var(--t), border-color var(--t); }
+
+/* ---------- 11. Japan market ---------- */
+.chm4-kb { display: flex; align-items: center; gap: 4px; margin: 4px 0 6px; }
+.chm4-kb .chip { padding: 5px 7px; font-size: 12px; }
+.chm4-kb .chm1-pipe { min-width: 6px; }
+.chm4-mix { display: grid; grid-template-columns: 52px 1fr 44px; align-items: center; gap: 8px; font: 500 12px/1.2 var(--sans); }
+.chm4-mix .chm1-stack { margin: 4px 0; }
+.chm4-mix b { font: 700 12.5px/1 var(--mono); text-align: right; }
+
+/* ---------- 12. incident review ---------- */
+.chm4-why { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 4px 0 4px; }
+.chm4-why > i { font-style: normal; color: var(--muted); font-weight: 700; }
+.chm-brow.chm-off { opacity: .35; }

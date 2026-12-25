@@ -1,0 +1,4 @@
+/* Aerospace & Defence Basics track: Real-world lessons (ids and classes aer-). Shared kit classes (aes-) live in core.css. */
+[id^="aer-ec-l"].aes-blab { font-size: 12px; }
+[id^="aer-ag-o"].aes-box b { font-size: 13px; }
+[id^="aer-ag-l"].aes-blab { font: 800 15px/1 var(--mono); justify-content: center; }

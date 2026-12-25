@@ -1,0 +1,110 @@
+/* UX Design Basics track: shared stage visuals (used by all four level files) + Foundations extras.
+ * Every class and id starts with uxb. Tone classes (gray/blue/...) set --c; rules read var(--c, fallback). */
+
+.uxb-off { display: none !important; }
+
+/* ---------- a person: simple SVG figure + name ---------- */
+.uxb-fig { text-align: center; z-index: 3; }
+.uxb-fig svg { display: block; width: 56px; height: 56px; margin: 0 auto; overflow: visible; }
+.uxb-fig .uxb-fb { fill: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; transition: fill var(--t), stroke var(--t); }
+.uxb-fig .uxb-fh { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; transition: fill var(--t), stroke var(--t); }
+.uxb-fig .uxb-fe { fill: var(--text); }
+.uxb-fig .uxb-fm { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.uxb-fig:not(.uxb-hap):not(.uxb-sad) .uxb-fm0, .uxb-fig.uxb-hap .uxb-fm1, .uxb-fig.uxb-sad .uxb-fm2 { opacity: 1; }
+.uxb-fig b, .uxb-fig small { display: block; width: 130px; margin-left: -33px; text-align: center; white-space: nowrap; }
+.uxb-fig b { font: 700 13px/1.2 var(--sans); color: var(--text); margin-top: 2px; }
+.uxb-fig small { font: 500 11.5px/1.2 var(--mono); color: var(--muted); }
+
+/* ---------- speech bubble ---------- */
+.uxb-bub {
+  box-sizing: border-box; padding: 7px 11px; border-radius: 12px; z-index: 4;
+  font: 500 13px/1.35 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .5);
+}
+.uxb-bub::after {
+  content: ''; position: absolute; left: -7px; top: 16px; width: 11px; height: 11px; transform: rotate(45deg);
+  background: inherit; border: 0 solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  border-left-width: 2px; border-bottom-width: 2px;
+}
+
+/* ---------- flow node, decision, sticky note, tag, pin ---------- */
+.uxb-node {
+  box-sizing: border-box; text-align: center; padding: 8px 6px; border-radius: 10px; z-index: 2;
+  font: 600 12.5px/1.25 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, var(--card));
+}
+.uxb-node small { display: block; font: 500 11px/1.2 var(--mono); color: var(--muted); margin-top: 2px; }
+.uxb-node.uxb-cut { opacity: .35; text-decoration: line-through; text-decoration-color: var(--red); }
+.uxb-node.uxb-end { border-radius: 999px; }
+.uxb-dec {
+  box-sizing: border-box; text-align: center; z-index: 2; display: flex; align-items: center; justify-content: center;
+  font: 600 12px/1.2 var(--sans); color: var(--text);
+}
+.uxb-dec::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; transform: rotate(45deg) scale(.72);
+  border: 2px solid color-mix(in srgb, var(--c, var(--amber)) 70%, transparent); border-radius: 6px;
+  background: color-mix(in srgb, var(--c, var(--amber)) 14%, var(--card));
+}
+.uxb-sticky {
+  box-sizing: border-box; padding: 7px 9px; z-index: 2; transform: rotate(-1.5deg);
+  font: 500 12px/1.3 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--amber)) 26%, var(--card));
+  border-bottom: 3px solid color-mix(in srgb, var(--c, var(--amber)) 55%, transparent);
+  box-shadow: 0 6px 12px -8px rgba(15, 20, 40, .5);
+}
+.uxb-sticky:nth-child(2n) { transform: rotate(1.5deg); }
+.uxb-tag {
+  box-sizing: border-box; text-align: center; padding: 5px 8px; border-radius: 8px; z-index: 4;
+  font: 600 11.5px/1.25 var(--sans); color: var(--badge-ink); background: var(--c, var(--gray));
+  box-shadow: 0 6px 14px -8px var(--c, var(--gray));
+}
+.uxb-pin {
+  width: 24px; height: 24px; border-radius: 50%; z-index: 6; text-align: center;
+  font: 700 12px/24px var(--mono); color: var(--badge-ink); background: var(--c, var(--red));
+  box-shadow: 0 0 0 3px var(--card), 0 6px 12px -6px var(--c, var(--red));
+}
+.uxb-zone { box-sizing: border-box; border: 2px dashed color-mix(in srgb, var(--c, var(--purple)) 60%, transparent); border-radius: 16px; background: color-mix(in srgb, var(--c, var(--purple)) 5%, transparent); }
+.uxb-zl { position: absolute; left: 10px; top: 6px; font: 700 11.5px/1.2 var(--mono); color: var(--c, var(--purple)); white-space: nowrap; }
+.uxb-cap { margin-top: 6px; font: 500 11.5px/1.3 var(--mono); color: var(--muted); }
+
+/* ---------- rows inside cards ---------- */
+.uxb-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 4px; padding: 4px 8px; border-radius: 7px;
+  font: 500 12.5px/1.25 var(--sans); background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); transition: background-color var(--t), opacity var(--t); }
+.uxb-row b { font: 700 12.5px/1.2 var(--mono); white-space: nowrap; }
+.uxb-row.uxb-on { background: color-mix(in srgb, var(--green) 22%, var(--card)); box-shadow: inset 3px 0 0 var(--green); }
+.uxb-row.uxb-bad { background: color-mix(in srgb, var(--red) 18%, var(--card)); box-shadow: inset 3px 0 0 var(--red); }
+.uxb-row.uxb-dim { opacity: .4; }
+
+/* bar rows: label | track | value */
+.uxb-brow { display: grid; grid-template-columns: 128px 1fr 44px; align-items: center; gap: 8px; margin-top: 7px; }
+.uxb-brow span { font: 500 12px/1.2 var(--sans); color: var(--text); }
+.uxb-brow b { font: 700 12.5px/1 var(--mono); color: var(--text); text-align: right; }
+.uxb-track { position: relative; height: 14px; border-radius: 7px; background: var(--surface-2); }
+.uxb-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 7px; background: var(--c, var(--blue)); transition: width calc(.9s / var(--spd)) ease; }
+.uxb-brow.uxb-top span { font-weight: 700; }
+
+/* ---------- a phone frame with simple UI rows ---------- */
+.uxb-phone { box-sizing: border-box; border: 3px solid var(--line-strong); border-radius: 22px; background: var(--card); padding: 18px 10px 12px; z-index: 2; }
+.uxb-phone::before { content: ''; position: absolute; left: 50%; top: 7px; width: 40px; height: 4px; margin-left: -20px; border-radius: 2px; background: var(--line-strong); }
+.uxb-ph-t { font: 700 13px/1.25 var(--sans); color: var(--text); margin-bottom: 6px; }
+.uxb-ph-l { font: 500 11px/1.2 var(--sans); color: var(--muted); margin-top: 6px; }
+.uxb-ph-in { box-sizing: border-box; margin-top: 3px; padding: 5px 7px; border-radius: 6px; border: 1.5px solid var(--line-strong);
+  font: 500 11.5px/1.2 var(--mono); color: var(--text); background: var(--surface-2); transition: border-color var(--t), background-color var(--t); }
+.uxb-ph-in.uxb-err { border-color: var(--red); background: color-mix(in srgb, var(--red) 10%, var(--card)); }
+.uxb-ph-in.uxb-ok { border-color: var(--green); }
+.uxb-ph-msg { margin-top: 3px; font: 600 11px/1.25 var(--sans); color: var(--red); }
+.uxb-ph-msg.uxb-good { color: var(--green); }
+.uxb-ph-btn { margin-top: 8px; padding: 7px; border-radius: 8px; text-align: center; font: 700 12px/1.2 var(--sans);
+  color: var(--badge-ink); background: var(--c, var(--blue)); transition: background-color var(--t); }
+.uxb-ph-btn.uxb-ghost { color: var(--c, var(--blue)); background: transparent; border: 1.5px solid color-mix(in srgb, var(--c, var(--blue)) 60%, transparent); }
+
+/* ---------- Foundations: five planes ---------- */
+.uxb1-pl .uxb-row { display: block; }
+.uxb1-pl .uxb-row span { display: block; font-weight: 700; }
+.uxb1-pl .uxb-row small { display: block; font: 500 11px/1.2 var(--mono); color: var(--muted); }
+.uxb1-pl .uxb-row.uxb1-ui { box-shadow: inset 3px 0 0 var(--purple); background: color-mix(in srgb, var(--purple) 18%, var(--card)); }
+.uxb1-big { font-size: 15px; padding: 10px; }
+.uxb1-home .uxb-ph-btn { padding: 9px 7px; }

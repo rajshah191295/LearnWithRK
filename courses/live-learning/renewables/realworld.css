@@ -1,0 +1,33 @@
+/* Renewable Energy track: Real world visuals (three client cases). Every class and id starts with rnw-.
+ * Shared pieces (bars, lines, chips, rows, lists) live in core.css, intermediate.css and advanced.css. */
+
+/* ---------- 12. solar park case ---------- */
+.rnw-wxb { fill: color-mix(in srgb, var(--gray) 70%, var(--card)); }
+.rnw-tab6 { display: grid; grid-template-columns: 1.7fr .8fr 1fr 1fr 1fr .9fr; gap: 4px; margin-top: 4px; transition: opacity var(--t); }
+.rnw-tab6 span { font: 500 12px/1.25 var(--sans); color: var(--text); padding: 5px 6px; border-radius: 6px; white-space: nowrap;
+  background: color-mix(in srgb, var(--c) 9%, transparent); transition: background-color var(--t); }
+.rnw-tab6.rnw-th span { font: 700 11.5px var(--mono); background: transparent; color: var(--muted); }
+.rnw-tab6.rnw-best span { background: color-mix(in srgb, var(--green) 22%, var(--card)); }
+.rnw-c6 { font-style: normal; opacity: 0; transition: opacity var(--t); }
+.rnw-showc .rnw-c6 { opacity: 1; }
+.rnw-tab6.hidden { opacity: 0; }
+
+/* ---------- 13. FIP case ---------- */
+.rnw-half { opacity: .45; }
+.field.rnw-warnc, .rnw-warnc #rnw-p2-p3 { background: color-mix(in srgb, var(--amber) 24%, var(--card)); box-shadow: inset 3px 0 0 var(--amber); }
+
+/* ---------- 14. PPA case ---------- */
+.rnw-load { position: relative; height: 34px; margin-top: 4px; border-radius: 8px; background: color-mix(in srgb, var(--gray) 22%, var(--card)); overflow: visible; }
+.rnw-seg { position: absolute; top: 0; bottom: 0; left: 0; transition: opacity var(--t); }
+.rnw-seg-on { background: var(--amber); border-radius: 8px 0 0 8px; }
+.rnw-seg-ppa { background: var(--green); }
+.rnw-seg.hidden { opacity: 0; transform: none; }
+.rnw-goal { position: absolute; top: -6px; bottom: -6px; width: 0; border-left: 3px dashed var(--text); }
+.rnw-goal::after { content: '50%'; position: absolute; top: -16px; left: -12px; font: 700 11px var(--mono); color: var(--text); }
+.rnw-loadl { display: flex; gap: 16px; margin-top: 8px; font: 500 12.5px var(--sans); color: var(--text); white-space: nowrap; }
+.rnw-loadl span { transition: opacity var(--t); }
+.rnw-loadl span.hidden { opacity: 0; transform: none; }
+.rnw-loadl #rnw-p3-lon::before { content: '■ '; color: var(--amber); }
+.rnw-loadl #rnw-p3-lppa::before { content: '■ '; color: var(--green); }
+.rnw-flow { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 2px 0 6px; font: 700 14px var(--sans); color: var(--muted); }
+.rnw-flow span { font: 600 12px var(--sans); color: var(--text); padding: 5px 8px; border-radius: 7px; background: color-mix(in srgb, var(--c) 14%, transparent); }

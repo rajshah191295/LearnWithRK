@@ -1,0 +1,6 @@
+/* mid lessons: every class and id starts with tregex- */
+.tregex-bds { pointer-events: none; }
+.tregex-bds .tregex-bar { top: 0; }
+.field.tregex-gf1 { --c: var(--blue); }
+.field.tregex-gf2 { --c: var(--green); }
+.field.tregex-gf3 { --c: var(--purple); }

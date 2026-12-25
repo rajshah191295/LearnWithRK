@@ -1,0 +1,19 @@
+/* Data Visualization track: Intermediate lessons. Every class and id starts with tdataviz-.
+ * Shared chart pieces (axes, bars, lines, notes) live in core.css. */
+
+/* ---------- colour-with-purpose ---------- */
+.tdataviz-sws { display: flex; gap: 4px; margin: 2px 0 6px; }
+.tdataviz-sws i { display: block; width: 24px; height: 22px; border-radius: 4px; border: 1px solid var(--line); }
+.tdataviz-sml { font: 500 12px/1.4 var(--sans); color: var(--text); }
+.tdataviz-dv-up { fill: #b2182b; }
+.tdataviz-dv-dn { fill: #2166ac; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tdataviz-dv-up { fill: #e0605a; } :root:not([data-theme="light"]) .tdataviz-dv-dn { fill: #5b9bd5; } }
+:root[data-theme="dark"] .tdataviz-dv-up { fill: #e0605a; }
+:root[data-theme="dark"] .tdataviz-dv-dn { fill: #5b9bd5; }
+
+/* ---------- declutter-and-label ---------- */
+.tdataviz-m-mk { --c: #0072B2; }
+.tdataviz-m-mk2 { --c: #E69F00; }
+.tdataviz-m-ring { fill: none; stroke: var(--text); stroke-width: 1.6; }
+#tdataviz-m3-list li { color: var(--muted); }
+#tdataviz-m3-list li.on { color: var(--green); font-weight: 700; }

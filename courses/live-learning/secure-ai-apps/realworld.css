@@ -1,0 +1,12 @@
+/* pro lessons: every class and id starts with tsecureaiap- (shared pieces are in core.css) */
+.tsecureaiap-cv { position: absolute; left: -6px; right: -6px; top: -17px; text-align: center; font: 600 10.5px/1.2 var(--mono); color: var(--text); }
+.tsecureaiap-axis { position: absolute; left: 5px; top: 164px; right: 0; height: 16px; font: 500 10.5px/1.4 var(--mono); color: var(--muted); }
+.tsecureaiap-line { box-sizing: border-box; height: 0; border-top: 2px dashed var(--c, var(--gray)); }
+.tsecureaiap-line span { position: absolute; right: 0; top: -19px; padding: 1px 6px; border-radius: 5px; font: 600 10.5px/1.4 var(--mono); color: var(--c, var(--muted)); background: var(--card); }
+.tsecureaiap-row.tsecureaiap-tl { align-items: flex-start; font-size: 11.5px; }
+.tsecureaiap-row.tsecureaiap-tl > b { order: -1; width: 72px; text-align: left; font-size: 11px; }
+.tsecureaiap-cz { margin-top: 7px; }
+.tsecureaiap-cz span { display: block; font: 600 12.5px/1.35 var(--sans); }
+.tsecureaiap-cz b { display: block; font: 600 12px/1.35 var(--sans); color: var(--green); transition: opacity var(--t); }
+.tsecureaiap-bar.tsecureaiap-thin { height: 7px; margin-top: 4px; }
+.tsecureaiap-box:has(.tsecureaiap-thin) { padding-top: 6px; padding-bottom: 7px; }

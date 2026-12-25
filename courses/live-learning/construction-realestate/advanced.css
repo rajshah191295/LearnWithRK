@@ -1,0 +1,8 @@
+/* Construction & Real Estate: Advanced (adv) lessons. Shared styles live in core.css; every class and id starts with crx-. */
+.crx-a-pn b { font-size: 12px; line-height: 1.2; }
+.crx-a-dot {
+  display: flex; align-items: center; justify-content: center;
+  font: 700 12px/1 var(--mono); color: var(--card);
+  transition: left var(--t), top var(--t), background var(--t);
+}
+.crx-zone .crx-zl { text-transform: none; }

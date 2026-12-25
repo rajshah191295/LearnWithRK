@@ -1,0 +1,12 @@
+/* Analytics Engineering track: Advanced lessons. Every selector starts with aen-. Shared pieces are in core.css. */
+
+/* ---------- adv: incremental ---------- */
+.aen-n-day { display: flex; flex-direction: column; justify-content: center; gap: 6px; transition: opacity var(--t), background-color var(--t); }
+.aen-n-day b { font: 700 14px/1.2 var(--mono); }
+.aen-node.aen-n-day small { white-space: nowrap; }
+
+/* ---------- adv: semantic layer ---------- */
+.aen-m-wrow { display: grid; grid-template-columns: 40px 1fr 54px; align-items: center; gap: 8px; margin-top: 8px; font: 500 12px/1.2 var(--mono); }
+.aen-m-wrow span:last-child { text-align: right; }
+.aen-m-wrow .aen-bar i { background: var(--amber); }
+.aen-m-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; }

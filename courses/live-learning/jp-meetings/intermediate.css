@@ -1,0 +1,34 @@
+/* Intermediate lessons: every class and id starts with jpmt-. Shared kit styles are in core.css. */
+
+/* m1: PREP cards, progress chart */
+.jpmt-m-prep { display: flex; gap: 10px; align-items: center; padding: 8px 10px; }
+.jpmt-m-prep .jpmt-m-let { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  font: 800 18px/1 var(--sans); color: var(--card); background: var(--c, var(--gray)); transition: background var(--t); }
+.jpmt-m-prep.jpmt-on { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 45%, transparent); transform: translateY(-3px); }
+.jpmt-m-bar { position: relative; height: 26px; border-radius: 8px; background: var(--surface-2); margin: 6px 0 4px; }
+.jpmt-m-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 8px; background: var(--blue); transition: width calc(.9s / var(--spd)) ease; }
+.jpmt-m-bar em { position: absolute; top: -6px; bottom: -6px; width: 0; border-left: 3px dashed var(--amber); opacity: 0; transition: opacity var(--t); }
+.jpmt-m-bar em.jpmt-m-show { opacity: 1; }
+.jpmt-m-axis { display: flex; justify-content: space-between; font: 600 12px/1.2 var(--mono); color: var(--muted); }
+.jpmt-m-axis span:nth-child(2) { color: var(--text); }
+
+/* m2: the request, fuzzy words, politeness ladder */
+.jpmt-m-req { font: 700 17px/1.5 var(--sans); }
+.jpmt-m-fz { padding: 0 3px; border-radius: 5px; background: color-mix(in srgb, var(--red) 22%, transparent); box-shadow: inset 0 -2px 0 var(--red); transition: background var(--t), box-shadow var(--t); }
+.jpmt-m-fz.jpmt-m-ok { background: color-mix(in srgb, var(--green) 22%, transparent); box-shadow: inset 0 -2px 0 var(--green); }
+.jpmt-m-rung { position: relative; padding: 8px 10px; margin-top: 7px; border-radius: 9px; background: var(--surface-2); }
+.jpmt-m-rung i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; max-width: 0; border-radius: 9px; background: color-mix(in srgb, var(--purple) 26%, transparent); transition: max-width calc(.8s / var(--spd)) ease; }
+.jpmt-m-rung.jpmt-on i { max-width: 100%; }
+.jpmt-m-rung span { position: relative; display: block; }
+
+/* m3: sticky notes, action grid */
+.jpmt-m-note { box-sizing: border-box; padding: 8px 10px; border-radius: 6px; font: 600 12.5px/1.3 var(--sans); z-index: 4;
+  background: color-mix(in srgb, var(--c, var(--gray)) 22%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  box-shadow: 0 6px 14px -10px rgba(0, 0, 0, .6); transform-origin: 0 0; }
+.stage .jpmt-m-note.jpmt-m-small { transform: scale(.55); }
+.stage .jpmt-m-note.jpmt-m-small.hidden { transform: scale(.4); }
+.jpmt-m-grid { display: grid; grid-template-columns: 90px 1fr 70px; gap: 4px 8px; align-items: center; font-size: 12.5px; }
+.jpmt-m-grid > b { font: 700 11px/1.2 var(--mono); color: var(--muted); }
+.jpmt-m-grid > span { padding: 4px 0; border-top: 1px solid var(--line); }
+.jpmt-m-grid .jpmt-jp { font-size: 13.5px; }
+.jpmt-m-due { font: 700 13px/1.2 var(--mono); color: var(--c, var(--text)); }

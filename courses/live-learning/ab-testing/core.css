@@ -1,0 +1,68 @@
+/* Experimentation & A/B Testing track: Foundations (core.js) plus the shared pieces every level uses.
+ * Every class and id starts with abx-. Tone classes (gray/blue/...) set --c; these rules only read it. */
+
+/* ---------- shared: notes, rows, chips, small text ---------- */
+.abx-note {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 9px;
+  font: 500 13px/1.4 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.abx-small { font: 500 12.5px/1.4 var(--sans); color: var(--text); margin-top: 6px; white-space: normal; }
+.abx-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.abx-note .abx-chips { margin-top: 6px; }
+.abx-arw { font: 700 16px/1 var(--mono); color: var(--muted); }
+.abx-row {
+  display: flex; align-items: center; gap: 10px; box-sizing: border-box; padding: 0 12px; border-radius: 9px; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+  font: 500 13px/1.25 var(--sans); min-height: 36px;
+}
+.abx-hk {
+  flex: none; font: 700 10.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .05em;
+  padding: 4px 7px; border-radius: 6px; background: var(--c, var(--gray)); color: var(--badge-ink); white-space: nowrap;
+}
+.abx-hl { flex: 1; min-width: 0; font: 500 12.5px/1.25 var(--sans); }
+.abx-hv { flex: none; font: 700 14px/1 var(--mono); white-space: nowrap; }
+.abx-mono { font-family: var(--mono); }
+
+/* ---------- shared: vertical bars ---------- */
+.abx-vbs { display: flex; align-items: flex-end; justify-content: space-around; gap: 18px; box-sizing: border-box; padding-top: 10px; }
+.abx-vb { display: flex; flex-direction: column; align-items: center; gap: 5px; flex: 1; height: 100%; justify-content: flex-end; }
+.abx-vv { font: 700 15px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.abx-vt {
+  display: flex; align-items: flex-end; width: 64px; flex: 1; max-height: 150px; border-radius: 7px 7px 0 0;
+  background: color-mix(in srgb, var(--surface-2) 70%, transparent);
+}
+.abx-vt i {
+  display: block; width: 100%; height: 0; border-radius: 7px 7px 0 0; background: var(--c, var(--blue));
+  transition: height calc(.8s / var(--spd)) ease;
+}
+.abx-vc { font: 600 12px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+
+/* ---------- why-experiment ---------- */
+.abx-wf { display: flex; gap: 4px; align-items: stretch; font: 700 12px/1 var(--mono); }
+.abx-wf span { padding: 6px 7px; border-radius: 6px; color: var(--badge-ink); white-space: nowrap; }
+.abx-wf0 { background: var(--gray); }
+.abx-wf1 { background: var(--amber); }
+.abx-wf2 { background: var(--green); }
+.abx-grid { display: flex; flex-wrap: wrap; gap: 12px 14px; align-content: flex-start; }
+.abx-dot {
+  display: block; width: 22px; height: 22px; border-radius: 50%; box-sizing: border-box;
+  background: var(--c, var(--gray)); transition: background-color var(--t), opacity var(--t);
+}
+.abx-dot.abx-loyal { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+/* ---------- hypothesis-metrics ---------- */
+.abx-hyp { display: flex; gap: 8px; align-items: baseline; font: 500 13px/1.35 var(--sans); padding: 6px 8px; margin-top: 5px; border-radius: 7px; background: color-mix(in srgb, var(--c) 10%, transparent); transition: opacity var(--t); }
+.abx-hyp i { flex: none; width: 92px; font: 600 11.5px/1 var(--mono); font-style: normal; color: var(--c); }
+
+/* ---------- randomisation-units ---------- */
+.abx-ucard {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box;
+  border-radius: 10px; border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.abx-ru { font: 700 13px/1 var(--mono); }
+.abx-rb { font: 500 11.5px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.abx-chips .chip { font-size: 12px; padding: 5px 8px; }

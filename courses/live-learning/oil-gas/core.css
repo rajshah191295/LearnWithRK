@@ -1,0 +1,100 @@
+/* Oil & Gas: shared stage classes for all four levels (every class and id starts with toilgas-).
+ * Tone classes (gray/blue/...) set --c; these rules read it as var(--c, fallback). */
+.toilgas-box { box-sizing: border-box; white-space: normal; z-index: 3; }
+.toilgas-box .hd { white-space: normal; }
+.toilgas-li {
+  font: 500 12.5px/1.35 var(--sans); color: var(--text); padding: 5px 8px; margin-top: 4px; border-radius: 7px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); white-space: normal;
+}
+.toilgas-li b { font-weight: 700; }
+.toilgas-big { font: 800 24px/1.15 var(--sans); color: var(--c, var(--text)); margin: 2px 0; white-space: nowrap; }
+.toilgas-cap { font: 600 13px/1.3 var(--mono); color: var(--muted); white-space: normal; z-index: 3; }
+.toilgas-cap b { color: var(--text); }
+.toilgas-axl { font: 500 11px/1.25 var(--mono); color: var(--muted); text-align: center; white-space: normal; z-index: 3; }
+.toilgas-axl b { color: var(--text); }
+.toilgas-node {
+  box-sizing: border-box; border-radius: 12px; z-index: 3; text-align: center; padding: 4px 6px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  font: 700 13px/1.2 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  transition: background-color var(--t), border-color var(--t);
+}
+.toilgas-node small { font: 500 11px/1.2 var(--mono); color: var(--muted); }
+.toilgas-tag {
+  box-sizing: border-box; text-align: center; font: 600 12px/1.3 var(--mono); padding: 5px 10px; border-radius: 999px; z-index: 4;
+  color: var(--text); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card)); white-space: normal;
+}
+.toilgas-row { box-sizing: border-box; padding: 6px 10px; z-index: 3; white-space: normal; }
+.toilgas-row .hd { margin-bottom: 2px; white-space: normal; }
+.toilgas-row small, .toilgas-sm { font: 500 11.5px/1.3 var(--mono); color: var(--muted); }
+.toilgas-bar {
+  box-sizing: border-box; border-radius: 6px; z-index: 2; display: flex; align-items: center; padding: 0 8px;
+  font: 600 12px/1 var(--mono); color: var(--text); white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 45%, var(--card));
+  border: 1.5px solid var(--c, var(--gray));
+  transition: width var(--t), height var(--t), top var(--t), left var(--t), background-color var(--t);
+}
+.toilgas-col {
+  box-sizing: border-box; border-radius: 4px 4px 0 0; z-index: 2;
+  background: color-mix(in srgb, var(--c, var(--gray)) 50%, var(--card)); border: 1.5px solid var(--c, var(--gray));
+  transition: height var(--t), top var(--t), background-color var(--t);
+}
+.toilgas-axis { background: var(--line-strong); border-radius: 2px; }
+.toilgas-vline { border-left: 3px dashed var(--c, var(--red)); z-index: 5; transition: left var(--t); }
+.toilgas-vline span {
+  position: absolute; top: -22px; left: -80px; width: 160px; text-align: center;
+  font: 700 12px/1.2 var(--mono); color: var(--c, var(--red)); white-space: nowrap;
+}
+.toilgas-hline { border-top: 2px dashed var(--c, var(--red)); z-index: 5; transition: top var(--t); }
+.toilgas-hline span { position: absolute; right: 0; top: -18px; font: 700 11px/1.2 var(--mono); color: var(--c, var(--red)); white-space: nowrap; }
+.toilgas-dot {
+  box-sizing: border-box; width: 14px; height: 14px; border-radius: 50%; z-index: 6;
+  background: var(--c, var(--accent)); border: 2px solid var(--card); box-shadow: 0 0 0 2px var(--c, var(--accent));
+  transition: left var(--t), top var(--t), background-color var(--t);
+}
+.toilgas-moral span { font-size: 15px; }
+.toilgas-region { box-sizing: border-box; border: 1.5px dashed var(--line-strong); border-radius: 14px; z-index: 1;
+  background: color-mix(in srgb, var(--c, var(--gray)) 6%, transparent); transition: background-color var(--t), border-color var(--t); }
+.toilgas-region.green, .toilgas-region.blue, .toilgas-region.purple, .toilgas-region.amber, .toilgas-region.red { border-color: color-mix(in srgb, var(--c) 60%, transparent); }
+.toilgas-region span { position: absolute; top: 5px; left: 10px; font: 700 11px/1.2 var(--mono); color: var(--c, var(--muted)); letter-spacing: .04em; white-space: nowrap; }
+.toilgas-cell {
+  box-sizing: border-box; border-radius: 6px; z-index: 1; display: flex; align-items: center; justify-content: center;
+  font: 600 11px/1.2 var(--mono); color: var(--text); text-align: center;
+  background: color-mix(in srgb, var(--c, var(--gray)) 22%, var(--card)); border: 1px solid color-mix(in srgb, var(--c, var(--gray)) 40%, transparent);
+  transition: background-color var(--t);
+}
+.toilgas-pipe { box-sizing: border-box; border-radius: 9px; z-index: 1; background: color-mix(in srgb, var(--c, var(--blue)) 30%, var(--card)); border: 1.5px solid var(--c, var(--blue)); }
+.toilgas-shape { box-sizing: border-box; z-index: 1; transition: width var(--t), height var(--t), left var(--t), top var(--t), background-color var(--t); }
+/* storage tank: --lvl (0..1) sets the liquid height */
+.toilgas-tank {
+  box-sizing: border-box; border: 3px solid var(--line-strong); border-radius: 10px 10px 6px 6px; z-index: 2; overflow: visible;
+  background: linear-gradient(to top, color-mix(in srgb, var(--c, var(--amber)) 55%, var(--card)) calc(var(--lvl, 0) * 100%), var(--card) calc(var(--lvl, 0) * 100%));
+}
+.toilgas-tank span { position: absolute; left: 0; right: 0; bottom: -20px; text-align: center; font: 600 11px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+/* distillation column */
+.toilgas-column {
+  box-sizing: border-box; border-radius: 40px 40px 14px 14px; z-index: 2; border: 3px solid var(--line-strong);
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--amber) 12%, var(--card)), color-mix(in srgb, var(--red) 30%, var(--card)));
+}
+/* rock layers and traps (upstream) */
+.toilgas-layer { box-sizing: border-box; z-index: 1; border-top: 1px solid var(--line-strong);
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); }
+.toilgas-layer span { position: absolute; right: 8px; top: 4px; font: 600 10.5px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.toilgas-trap { box-sizing: border-box; z-index: 2; border-radius: 50% 50% 8px 8px / 100% 100% 8px 8px;
+  border: 2px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 35%, var(--card)); transition: background-color var(--t); }
+.toilgas-rig { box-sizing: border-box; z-index: 4; text-align: center; font: 700 12px/1.1 var(--mono); color: var(--text); }
+.toilgas-rig i { display: block; margin: 0 auto 2px; width: 0; height: 0; border-left: 16px solid transparent; border-right: 16px solid transparent;
+  border-bottom: 34px solid var(--c, var(--text)); opacity: .75; }
+
+/* wires */
+.wire.toilgas-oil { stroke: var(--amber); }
+.wire.toilgas-gas { stroke: var(--blue); }
+.wire.toilgas-hot { stroke: var(--red); }
+.wire.toilgas-ok { stroke: var(--green); }
+.wire.toilgas-prod { stroke: var(--purple); }
+.wire.toilgas-thin { stroke-width: 1.4; }
+.wire.toilgas-well { stroke: var(--text); stroke-width: 3; }
+.wire.toilgas-curve { stroke: var(--purple); stroke-width: 2.5; }
+.toilgas-left { text-align: left; }

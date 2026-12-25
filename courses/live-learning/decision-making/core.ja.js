@@ -120,8 +120,8 @@
       I('dm1-cb-tg', 20, 182, 'たいてい正しい · ときに予測どおりに間違える', { cls: 'dm1-tag amber hidden' }) +
       /* anchoring */
       I('dm1-cb-an', 20, 46, '<div class="hd">同じタスク、違う最初の数字</div>' +
-        bar('dm1-cb-a0', 'チーム A · 最初に見た数字「' + ANCHOR.lowSeen + ' 日」', 'blue') +
-        bar('dm1-cb-a1', 'チーム B · 最初に見た数字「' + ANCHOR.highSeen + ' 日」', 'amber') +
+        bar('dm1-cb-a0', 'チーム A · 最初の数字「' + ANCHOR.lowSeen + ' 日」', 'blue') +
+        bar('dm1-cb-a1', 'チーム B · 最初の数字「' + ANCHOR.highSeen + ' 日」', 'amber') +
         bar('dm1-cb-a2', '実際にかかった時間', 'green') +
         '<div class="dm1-note" id="dm1-cb-an-n">平均見積もり · 説明用の数値</div>',
         { w: 440, cls: 'card blue hidden' }) +

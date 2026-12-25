@@ -1,0 +1,44 @@
+/* AI Literacy for Non-engineers — Intermediate stage visuals (intermediate.js). Every class and id starts with tailiteracy-m-.
+ * Shared kit classes (tailiteracy-k-*) live in core.css. */
+
+/* ---------- training-data ---------- */
+.tailiteracy-m-src { font: 600 13px/1.3 var(--sans); }
+.tailiteracy-m-src small { display: block; font: 500 11.5px/1.3 var(--mono); color: var(--muted); }
+.tailiteracy-m-stack { display: flex; height: 22px; border-radius: 7px; overflow: hidden; margin-top: 6px; background: var(--surface-2); }
+.tailiteracy-m-stack i { display: block; height: 100%; width: 0; transition: width calc(.8s / var(--spd)) cubic-bezier(.2, .8, .2, 1); }
+.tailiteracy-m-stack .tailiteracy-m-s0 { background: var(--blue); }
+.tailiteracy-m-stack .tailiteracy-m-s1 { background: var(--purple); }
+.tailiteracy-m-stack .tailiteracy-m-s2 { background: var(--amber); }
+.tailiteracy-m-stack .tailiteracy-m-s3 { background: var(--green); }
+.tailiteracy-m-leg { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 6px; font: 500 11.5px/1.3 var(--mono); color: var(--muted); }
+.tailiteracy-m-leg i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+.tailiteracy-m-tl { position: relative; height: 54px; margin: 4px 16px 0; }
+.tailiteracy-m-tl .tailiteracy-m-axis { position: absolute; left: 0; right: 0; top: 22px; height: 4px; border-radius: 2px; background: var(--line-strong); }
+.tailiteracy-m-tl .tailiteracy-m-known { position: absolute; left: 0; top: 22px; height: 4px; border-radius: 2px; background: var(--green); width: 0; transition: width calc(.8s / var(--spd)) ease; }
+.tailiteracy-m-tl .tailiteracy-m-yr { position: absolute; top: 32px; font: 600 11px/1 var(--mono); color: var(--muted); transform: translateX(-50%); }
+.tailiteracy-m-tl .tailiteracy-m-cut { position: absolute; top: 4px; height: 26px; border-left: 3px dashed var(--red); }
+.tailiteracy-m-tl .tailiteracy-m-cutl { position: absolute; top: 0; font: 700 11px/1 var(--mono); color: var(--red); white-space: nowrap; }
+
+/* ---------- why-hallucinate ---------- */
+.tailiteracy-m-cite { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.tailiteracy-m-cite span:first-child { font-size: 12.5px; }
+
+/* ---------- images-voice-deepfakes ---------- */
+.tailiteracy-m-pic { position: relative; height: 128px; border-radius: 10px; overflow: hidden; background: color-mix(in srgb, var(--blue) 12%, var(--card)); }
+.tailiteracy-m-pic svg { position: absolute; inset: 0; width: 100%; height: 100%; transition: filter calc(.8s / var(--spd)) ease; }
+.tailiteracy-m-noise {
+  position: absolute; inset: 0; transition: opacity calc(.8s / var(--spd)) ease;
+  background:
+    repeating-conic-gradient(from 13deg at 37% 41%, rgba(255, 255, 255, .55) 0 3deg, rgba(0, 0, 0, .55) 3deg 7deg, rgba(128, 128, 128, .45) 7deg 11deg),
+    repeating-linear-gradient(67deg, rgba(0, 0, 0, .35) 0 2px, rgba(255, 255, 255, .25) 2px 5px);
+}
+.tailiteracy-m-steps { display: flex; gap: 4px; margin-top: 7px; }
+.tailiteracy-m-steps span { flex: 1; text-align: center; font: 600 11px/1.2 var(--mono); padding: 3px 0; border-radius: 6px; background: var(--surface-2); color: var(--muted); transition: background-color var(--t), color var(--t); }
+.tailiteracy-m-steps span.tailiteracy-m-on { background: var(--blue); color: var(--badge-ink); }
+.tailiteracy-m-wave { display: flex; align-items: center; gap: 3px; height: 46px; margin-top: 6px; }
+.tailiteracy-m-wave i { display: block; width: 6px; border-radius: 3px; background: var(--c, var(--purple)); transition: height calc(.6s / var(--spd)) ease, background-color var(--t); }
+.tailiteracy-m-flag { margin-top: 6px; }
+
+/* ---------- bias-in-data ---------- */
+.tailiteracy-m-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6px; }
+.tailiteracy-m-grid2 .tailiteracy-k-line { font-size: 12px; }

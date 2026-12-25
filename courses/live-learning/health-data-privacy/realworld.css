@@ -1,0 +1,4 @@
+/* Healthcare Data & Privacy: Real-world lessons (hdp4-*). The shared kit (hdp-*) is in core.css. */
+.hdp4-fld { font-family: var(--sans); }
+.hdp-tag.hdp4-drop { text-decoration: line-through; color: var(--muted); }
+.hdp4-btns { margin-top: 8px; gap: 6px; flex-wrap: wrap; }

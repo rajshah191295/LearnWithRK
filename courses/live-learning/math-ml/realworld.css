@@ -1,0 +1,9 @@
+/* pro lessons: every class and id starts with tmathml- */
+.tmathml-big { font: 700 22px/1.1 var(--mono); color: var(--text); white-space: nowrap; }
+.tmathml-small { font: 500 12px/1.35 var(--sans); color: var(--muted); }
+.tmathml-whisk { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; }
+/* horizontal bar rows: label, bar, value */
+.tmathml-hrow { --c: var(--gray); display: flex; align-items: center; gap: 8px; height: 26px; }
+.tmathml-blab { flex: none; width: 102px; font: 600 12.5px/1.2 var(--sans); color: var(--text); }
+.tmathml-hbar { flex: none; height: 26px; border-radius: 0 7px 7px 0; background: color-mix(in srgb, var(--c) 55%, transparent); border: 2px solid var(--c); border-left: 0; }
+.tmathml-bnum { flex: none; margin-left: 34px; font: 700 14px/1 var(--mono); color: var(--text); }

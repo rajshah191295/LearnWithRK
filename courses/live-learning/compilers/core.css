@@ -1,0 +1,99 @@
+/* Compilers & How Code Runs track: shared stage pieces (used by every level file). Every class and id starts with tcompilers-.
+ * Tone classes (gray/blue/green/red/amber/purple) set --c; these rules read it with a fallback. */
+
+/* ---------- small text pieces ---------- */
+.tcompilers-cap { font: 600 11px/1.2 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .07em; white-space: nowrap; }
+.tcompilers-mono { font: 600 15px/1.3 var(--mono); color: var(--text); white-space: pre; }
+.tcompilers-note {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 9px;
+  font: 500 13px/1.4 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.tcompilers-note code, .tcompilers-box code { font: 600 12.5px/1.2 var(--mono); }
+.tcompilers-box {
+  box-sizing: border-box; padding: 8px 10px; border-radius: 11px; color: var(--text);
+  font: 500 13px/1.35 var(--sans); white-space: normal;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.tcompilers-box .hd { margin-bottom: 4px; white-space: normal; }
+.tcompilers-big { font: 800 22px/1.1 var(--mono); color: var(--c, var(--text)); }
+
+/* ---------- pipeline stages ---------- */
+.tcompilers-stg {
+  box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  border-radius: 12px; text-align: center; color: var(--text); font: 700 13px/1.15 var(--sans);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.tcompilers-stg small { font: 500 10.5px/1.15 var(--mono); color: var(--muted); }
+
+/* ---------- source characters ---------- */
+.tcompilers-ch {
+  box-sizing: border-box; width: 28px; height: 38px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border-radius: 6px; font: 700 17px/1 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}
+.tcompilers-ch small { font: 500 9px/1 var(--mono); color: var(--muted); margin-top: 3px; }
+.tcompilers-ch.tcompilers-used { opacity: .45; }
+.tcompilers-ch.tcompilers-sp { border-style: dashed; }
+.tcompilers-cursor {
+  width: 28px; height: 6px; border-radius: 3px; background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+}
+
+/* ---------- tokens ---------- */
+.tcompilers-tok {
+  box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  border-radius: 9px; padding: 4px 6px; text-align: center;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.tcompilers-tok i { font: 700 9.5px/1 var(--mono); font-style: normal; color: var(--c, var(--muted)); letter-spacing: .04em; }
+.tcompilers-tok b { font: 700 15px/1 var(--mono); color: var(--text); white-space: pre; }
+.tcompilers-tok small { font: 500 9px/1 var(--mono); color: var(--muted); }
+
+/* ---------- tree nodes ---------- */
+.tcompilers-node {
+  box-sizing: border-box; width: 46px; height: 46px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font: 700 14px/1 var(--mono); color: var(--text);
+  border: 2.5px solid color-mix(in srgb, var(--c, var(--gray)) 70%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+}
+.tcompilers-node.tcompilers-wide { width: 70px; border-radius: 23px; font-size: 13px; }
+.tcompilers-val {
+  font: 700 12px/1 var(--mono); padding: 4px 7px; border-radius: 6px; white-space: nowrap;
+  background: var(--c, var(--green)); color: var(--badge-ink);
+}
+.tcompilers-ord {
+  width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font: 700 11px/1 var(--mono); background: var(--c, var(--purple)); color: var(--badge-ink);
+}
+.wire.tcompilers-edge { stroke-width: 2.4; }
+
+/* ---------- instruction lists and stacks ---------- */
+.tcompilers-ins {
+  box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 8px; border-radius: 6px;
+  font: 600 12.5px/1 var(--mono); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 40%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}
+.tcompilers-ins i { font-style: normal; color: var(--muted); min-width: 18px; text-align: right; font-weight: 500; }
+.tcompilers-ins em { font-style: normal; color: var(--c, var(--accent)); }
+.tcompilers-ins.tcompilers-on { outline: 2.5px solid var(--accent); outline-offset: 0; background: color-mix(in srgb, var(--accent) 16%, var(--card)); }
+.tcompilers-ins.tcompilers-gone { opacity: .28; text-decoration: line-through; }
+.tcompilers-cell {
+  box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 7px;
+  font: 700 15px/1 var(--mono); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--blue)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--blue)) 14%, var(--card));
+}
+.tcompilers-kv { display: flex; justify-content: space-between; gap: 10px; font: 600 13px/1.2 var(--mono); padding: 5px 8px; border-radius: 7px; margin-top: 5px; background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent); white-space: nowrap; }
+.tcompilers-kv i { font-style: normal; color: var(--muted); }
+
+/* ---------- bars ---------- */
+.tcompilers-bar { height: 14px; border-radius: 7px; background: var(--surface-2); display: flex; }
+.tcompilers-bar i { display: block; height: 100%; width: 0; border-radius: 7px; background: var(--c, var(--accent)); transition: width calc(.8s / var(--spd)) ease; }

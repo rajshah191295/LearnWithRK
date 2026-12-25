@@ -1,0 +1,51 @@
+/* History of Computing & AI track: Intermediate lessons extras (intermediate.js). Every class and id starts with hcx. */
+
+/* ---------- knife switch + lamp (lesson 4) ---------- */
+.hcx-sw { z-index: 3; }
+.hcx-sw .hcx-ct { position: absolute; top: 12px; width: 8px; height: 8px; border-radius: 50%; background: var(--text); }
+.hcx-sw .hcx-ct0 { left: 2px; }
+.hcx-sw .hcx-ct1 { right: 2px; }
+.hcx-sw .hcx-lever {
+  position: absolute; left: 6px; top: 14px; width: 48px; height: 4px; border-radius: 2px; background: var(--red);
+  transform-origin: 0 50%; transform: rotate(-32deg); transition: transform calc(.5s / var(--spd)) ease, background var(--t);
+}
+.hcx-sw.hcx-closed .hcx-lever { transform: rotate(0deg); background: var(--green); }
+.hcx-sw b { position: absolute; left: 0; right: 0; top: 24px; text-align: center; font: 700 13px/1.2 var(--mono); color: var(--text); }
+.hcx-lamp {
+  box-sizing: border-box; border-radius: 50%; z-index: 3;
+  border: 3px solid color-mix(in srgb, var(--amber) 60%, var(--line-strong));
+  background: color-mix(in srgb, var(--surface-2) 80%, var(--card));
+  transition: background var(--t), box-shadow var(--t), opacity var(--t), transform var(--t);
+}
+.hcx-lamp.hcx-lit { background: var(--amber); box-shadow: 0 0 0 8px color-mix(in srgb, var(--amber) 25%, transparent), 0 0 34px 6px color-mix(in srgb, var(--amber) 60%, transparent); }
+.hcx-box b i { font-style: normal; }
+
+/* ---------- log bars (lesson 4) ---------- */
+.hcx-bars { display: flex; flex-direction: column; gap: 4px; z-index: 3; }
+.hcx-bars .hcx-hbar { display: block; }
+
+/* ---------- plugboard (lesson 5) ---------- */
+.hcx-plugsvg { display: block; width: 100%; height: auto; }
+.hcx-plugsvg circle { fill: var(--surface-2); stroke: var(--line-strong); stroke-width: 2; }
+.hcx-plugsvg .hcx-cable { fill: none; stroke-width: 4; stroke-linecap: round; }
+.hcx-cb0 { stroke: var(--red); } .hcx-cb1 { stroke: var(--blue); } .hcx-cb2 { stroke: var(--amber); } .hcx-cb3 { stroke: var(--green); }
+
+/* ---------- log chart (lesson 6) ---------- */
+.hcx-gl { position: absolute; right: calc(100% + 6px); top: -8px; font: 500 10.5px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.hcx-r { text-align: right; }
+.hcx-band {
+  box-sizing: border-box; border-radius: 6px; z-index: 2;
+  background: color-mix(in srgb, var(--green) 25%, transparent); border: 1.5px dashed var(--green);
+}
+.hcx-band span { position: absolute; top: -16px; left: 0; font: 600 11px/1.2 var(--mono); color: var(--green); white-space: nowrap; }
+.hcx-db span { position: absolute; bottom: calc(100% + 3px); left: -6px; right: -6px; text-align: center; font: 600 11px/1.2 var(--mono); color: var(--text); }
+.hcx-cores { display: flex; gap: 16px; align-items: flex-end; margin-top: 6px; }
+.hcx-chip {
+  display: grid; grid-template-columns: repeat(4, 16px); gap: 4px; padding: 8px; border-radius: 8px; position: relative;
+  border: 2px solid var(--green); background: color-mix(in srgb, var(--green) 10%, var(--card));
+}
+.hcx-chip i { width: 16px; height: 16px; border-radius: 3px; background: var(--green); }
+.hcx-chip b { position: absolute; right: -14px; bottom: -4px; font: 700 12px/1 var(--mono); color: var(--text); }
+.hcx-band span { top: auto; bottom: -16px; }
+.hcx-cfr span { position: absolute; top: calc(100% + 3px); font: 500 10.5px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.hcx-cfr .hcx-cl0 { left: -4px; } .hcx-cfr .hcx-cl1 { left: 108px; } .hcx-cfr .hcx-cl2 { right: 0; }

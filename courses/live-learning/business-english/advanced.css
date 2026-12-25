@@ -1,0 +1,29 @@
+/* English for Japanese Speakers track: Advanced (advanced.js) stage visuals. Every class and id starts with ben-. */
+
+/* ---------- adv 1 · code review ---------- */
+.ben-a1-ln { display: flex; gap: 10px; padding: 3px 6px; border-radius: 6px; font: 500 13px/1.45 var(--mono); transition: background-color var(--t); }
+.ben-a1-ln i { font-style: normal; color: var(--muted); width: 14px; text-align: right; }
+.ben-a1-ln code { font: inherit; white-space: nowrap; }
+.ben-a1-ln.ben-on { background: color-mix(in srgb, var(--amber) 22%, transparent); }
+.ben-note code { font: 600 13px/1.3 var(--mono); padding: 0 4px; border-radius: 4px; background: color-mix(in srgb, var(--c, var(--gray)) 14%, transparent); }
+#ben-a1-ab .ben-row > i { min-width: 48px; color: var(--c); }
+
+/* ---------- adv 2 · saying no ---------- */
+#ben-a2-bc, #ben-a2-by { font-size: 15px; }
+.ben-a2-cv { margin-top: 6px; font: 700 18px/1.2 var(--mono); color: var(--c); }
+.ben-a2-sr { display: flex; gap: 10px; margin-top: 6px; }
+.ben-a2-s { flex: 1; text-align: center; padding: 10px 6px; border-radius: 10px; font: 600 15px/1.2 var(--sans); border: 2px dashed var(--line-strong); color: var(--muted); transition: all var(--t); }
+.ben-a2-s.ben-on { border-style: solid; border-color: var(--green); color: var(--text); background: color-mix(in srgb, var(--green) 14%, var(--card)); }
+#ben-a2-tr .ben-bar > i { background: var(--red); }
+
+/* ---------- adv 3 · dates, zones, numbers ---------- */
+.ben-a3-big { font: 700 26px/1.2 var(--mono); color: var(--text); text-align: center; }
+.ben-a3-zd { text-align: center; font: 600 14px/1.3 var(--sans); color: var(--c, var(--muted)); min-height: 18px; }
+.ben-a3-gr { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.ben-a3-gr i { font-style: normal; width: 120px; font: 600 13px/1.2 var(--sans); color: var(--muted); }
+.ben-a3-gr span { font: 700 24px/1 var(--mono); padding: 8px 10px; border-radius: 8px; border: 2px solid color-mix(in srgb, var(--c) 55%, transparent); background: color-mix(in srgb, var(--c) 10%, var(--card)); }
+.ben-a3-g3 span { border-color: color-mix(in srgb, var(--green) 60%, transparent); }
+.ben-a3-gr b { margin-left: 12px; font: 700 18px/1.2 var(--sans); }
+.ben-a3-nr { display: flex; gap: 12px; align-items: baseline; margin-top: 5px; font: 500 15px/1.3 var(--sans); }
+.ben-a3-nr span { width: 60px; font-weight: 700; }
+.ben-a3-nr code { width: 130px; font: 600 14px/1.3 var(--mono); text-align: right; }

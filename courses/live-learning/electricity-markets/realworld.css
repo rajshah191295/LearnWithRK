@@ -1,0 +1,9 @@
+/* Electricity Markets & Retail: Real-world lessons. Every class and id starts with telectricit-. Kit in core.css. */
+
+/* ---------- r1 spike ---------- */
+.telectricit-r1-v { font-weight: 700; color: var(--text); }
+#telectricit-r1-opt .telectricit-row b, #telectricit-r2-cz .telectricit-row b, #telectricit-r3-chk .telectricit-row b { white-space: normal; }
+
+/* ---------- r3 japan map ---------- */
+.telectricit-r3-area { display: flex; justify-content: center; gap: 4px; }
+.telectricit-r3-area span { color: var(--text); }

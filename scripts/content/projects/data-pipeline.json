@@ -1,0 +1,82 @@
+{
+  "id": "data-pipeline",
+  "group": "intermediate",
+  "level": "intermediate",
+  "school": "ai-data",
+  "hours": 35,
+  "stack": ["Python", "pandas", "DuckDB", "pandera", "Streamlit", "GitHub Actions"],
+  "skills": [
+    ["ETL design", "ETL の設計"],
+    ["Data cleaning", "データクレンジング"],
+    ["Data quality checks", "データ品質チェック"],
+    ["Analytical databases", "分析用データベース"],
+    ["Dashboards", "ダッシュボード"]
+  ],
+  "title": ["Data pipeline: ingest, clean, store, dashboard", "データパイプライン：取り込み・整形・保存・ダッシュボード"],
+  "summary": [
+    "A small but real pipeline that pulls open data on a schedule, cleans and checks it, stores it in DuckDB and shows it on a Streamlit dashboard.",
+    "公開データを定期的に取り込み、整形と検査を行い、DuckDB に保存して Streamlit のダッシュボードに表示する、小さくても本格的なパイプラインを作ります。"
+  ],
+  "learn": [
+    ["Split a pipeline into ingest, clean, load and serve stages that can each run alone", "パイプラインを、それぞれ単独で動かせる取り込み・整形・格納・提供の段階に分ける"],
+    ["Keep raw data untouched and make every later step repeatable from it", "生データには手を加えず、以降の段階をすべてそこから再現できるようにする"],
+    ["Write data-quality checks with `pandera` that stop bad data from loading", "`pandera` でデータ品質チェックを書き、悪いデータが格納されないようにする"],
+    ["Make loads idempotent, so running twice does not create duplicates", "格納を冪等にし、2 回実行しても重複が出ないようにする"],
+    ["Build a dashboard that answers specific questions, not just shows every column", "列をすべて並べるのではなく、具体的な問いに答えるダッシュボードを作る"]
+  ],
+  "build": [
+    ["An ingest script that downloads one open dataset (for example daily weather history from Open-Meteo or a city’s open data portal) into a dated raw folder", "1 つの公開データ（例：Open-Meteo の過去の日次気象や、自治体のオープンデータ）を日付付きの raw フォルダにダウンロードする取り込みスクリプト"],
+    ["A cleaning step that fixes types, units, missing values and duplicates, and writes Parquet", "型・単位・欠損値・重複を整え、Parquet で書き出す整形の段階"],
+    ["Schema and range checks that fail the run with a clear report", "失敗時に分かりやすい報告を出してその回を止める、スキーマと値の範囲のチェック"],
+    ["A DuckDB database with a fact table and summary views", "ファクトテーブルと集計ビューを持つ DuckDB のデータベース"],
+    ["A Streamlit dashboard with filters, 3 to 4 charts and a “data last updated” time", "絞り込み、3〜4 個のグラフ、「最終更新日時」のある Streamlit ダッシュボード"],
+    ["One command, or a scheduled GitHub Actions job, that runs the whole pipeline", "パイプライン全体を動かす 1 つのコマンド、または定期実行の GitHub Actions"]
+  ],
+  "before": ["data-engineering", "sql", "datasci"],
+  "steps": [
+    {"t": ["Choose data and questions", "データと問いを決める"],
+     "d": ["Pick one open dataset that updates at least daily and has a clear licence. Write 3 to 5 questions the dashboard must answer. Note the licence and credit line in the README.",
+           "少なくとも毎日更新され、ライセンスが明確な公開データを 1 つ選びます。ダッシュボードが答えるべき問いを 3〜5 個書きます。ライセンスとクレジット表記を README に記録します。"]},
+    {"t": ["Ingest raw data", "生データを取り込む"],
+     "d": ["Write `ingest.py` that downloads the data with `requests` and saves it unchanged under `data/raw/<date>/`. Add retries and a timeout. Running it twice on the same day must not break anything.",
+           "`requests` でデータを取得し、`data/raw/<日付>/` にそのまま保存する `ingest.py` を書きます。再試行とタイムアウトを付けます。同じ日に 2 回実行しても壊れないようにします。"]},
+    {"t": ["Clean and check", "整形して検査する"],
+     "d": ["Write `clean.py` with pandas: set types, parse dates, rename columns, convert units and drop duplicates. Define a `pandera` schema with types and allowed ranges, and fail loudly when it does not match. Save the result as Parquet.",
+           "pandas で `clean.py` を書きます。型の設定、日付の解析、列名の変更、単位の変換、重複の除去です。型と許容範囲を持つ `pandera` のスキーマを定義し、合わなければはっきり失敗させます。結果は Parquet で保存します。"]},
+    {"t": ["Load into DuckDB", "DuckDB に格納する"],
+     "d": ["Write `load.py` that upserts the clean data into a DuckDB table using a natural key such as date plus location, then builds SQL views for the dashboard. Run the whole pipeline twice and confirm the row count does not change.",
+           "日付と地点など自然なキーを使い、整形済みデータを DuckDB の表にアップサートし、ダッシュボード用の SQL ビューを作る `load.py` を書きます。パイプライン全体を 2 回実行し、行数が変わらないことを確認します。"]},
+    {"t": ["Build the dashboard", "ダッシュボードを作る"],
+     "d": ["Build a Streamlit app that reads only from the views. One chart per question, with a date filter and a note showing when data was last loaded. Cache queries with `st.cache_data`.",
+           "ビューだけを読む Streamlit アプリを作ります。問いごとにグラフを 1 つにし、日付の絞り込みと、データの最終格納日時の表示を付けます。クエリは `st.cache_data` でキャッシュします。"]},
+    {"t": ["Orchestrate and schedule", "まとめて定期実行する"],
+     "d": ["Add a `run_pipeline.py` (or a `Makefile`) that runs the stages in order and stops on the first failure, with logs for each stage. Schedule it daily with a GitHub Actions `schedule` trigger or cron.",
+           "各段階を順番に実行し、最初の失敗で止まり、段階ごとにログを出す `run_pipeline.py`（または `Makefile`）を加えます。GitHub Actions の `schedule` トリガーか cron で毎日実行します。"]},
+    {"t": ["Test the pipeline", "パイプラインをテストする"],
+     "d": ["Write `pytest` tests for the cleaning functions with small hand-made DataFrames, including bad rows. Feed a broken file on purpose and check the run fails before loading.",
+           "不正な行を含む、手作りの小さな DataFrame を使って、整形の関数に `pytest` のテストを書きます。わざと壊れたファイルを入れ、格納の前に止まることを確認します。"]}
+  ],
+  "done": [
+    ["Deleting everything except `data/raw` and rerunning rebuilds the same tables", "`data/raw` 以外をすべて消して再実行すると、同じ表が作り直される"],
+    ["Running the pipeline twice in a row leaves the row count unchanged", "パイプラインを続けて 2 回実行しても行数が変わらない"],
+    ["A file with an impossible value (such as 300 °C) fails the check and nothing is loaded", "あり得ない値（300 °C など）を含むファイルはチェックで止まり、何も格納されない"],
+    ["The dashboard shows the last update time and answers each written question", "ダッシュボードに最終更新日時が表示され、書き出した問いにそれぞれ答えている"],
+    ["The scheduled run has succeeded on at least 3 separate days", "定期実行が別々の 3 日以上で成功している"]
+  ],
+  "pitfalls": [
+    ["Cleaning the raw files in place. When a cleaning bug is found, the original data is gone. Keep raw data read-only.", "生ファイルをその場で整形すること。整形のバグが見つかったとき、元のデータが残っていません。生データは読み取り専用にします。"],
+    ["Appending on every run, so duplicates pile up. Upsert on a key, or replace the partition for that date.", "実行のたびに追記し、重複がたまること。キーでアップサートするか、その日付の区切りを置き換えます。"],
+    ["Mixing time zones, so daily totals shift by a day. Store UTC and convert only for display.", "タイムゾーンが混ざり、日次の合計が 1 日ずれること。UTC で保存し、表示のときだけ変換します。"],
+    ["Letting the dashboard run heavy queries on raw data. Prepare summary views in the load step.", "ダッシュボードで生データに重いクエリを投げること。格納の段階で集計ビューを用意します。"]
+  ],
+  "stretch": [
+    ["Rebuild the transform layer with dbt and its tests", "変換の層を dbt とそのテストで作り直す"],
+    ["Orchestrate with Prefect or Dagster and view runs in its UI", "Prefect や Dagster でオーケストレーションし、UI で実行履歴を見る"],
+    ["Add a second source and join them", "2 つ目のデータソースを加えて結合する"],
+    ["Send an alert when a run fails", "実行が失敗したら通知を送る"]
+  ],
+  "show": [
+    "Draw the pipeline as a diagram (raw → clean → load → dashboard) in the README, link the deployed dashboard (Streamlit Community Cloud has a free tier), credit the data source, and show one example of a check catching bad data.",
+    "README にパイプラインの図（raw → 整形 → 格納 → ダッシュボード）を載せ、公開したダッシュボード（Streamlit Community Cloud に無料枠があります）へリンクし、データの出典を明記し、チェックが悪いデータを捕まえた例を 1 つ示します。"
+  ]
+}

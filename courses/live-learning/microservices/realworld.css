@@ -1,0 +1,12 @@
+/* pro lessons: shared pieces live in core.css; every class and id starts with msv- */
+
+/* decision driver row: name · bar · score */
+.msv-dr { display: flex; align-items: center; gap: 10px; box-sizing: border-box; padding: 0 10px; border-radius: 8px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent); }
+.msv-dn { flex: none; width: 170px; font: 600 12.5px/1.2 var(--mono); color: var(--text); white-space: nowrap; }
+.msv-dr .msv-bar { flex: 1; }
+.msv-dv { flex: none; width: 18px; text-align: right; font: 700 14px/1 var(--mono); color: var(--c, var(--text)); }
+
+/* upkeep blocks: one per deployable */
+.msv-blk { display: inline-block; width: 13px; height: 22px; margin: 0 3px 3px 0; border-radius: 3px; background: var(--c, var(--gray)); }

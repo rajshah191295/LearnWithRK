@@ -1,0 +1,86 @@
+/* AI Use Cases by Industry — Advanced stage visuals (advanced.js). Every class is prefixed taibyindust-a-. */
+
+/* ---------- 1. scoring table + 2x2 ---------- */
+.taibyindust-a-trow { display: grid; grid-template-columns: 20px 1fr 26px 26px 66px 40px; gap: 6px; align-items: center;
+  font: 500 12.5px/1.25 var(--sans); padding: 5px 4px; border-radius: 7px; transition: background var(--t); }
+.taibyindust-a-trow + .taibyindust-a-trow { border-top: 1px solid var(--line); }
+.taibyindust-a-thead { font: 600 11px/1 var(--mono); color: var(--muted); }
+.taibyindust-a-thead b { font-weight: 600; text-align: center; }
+.taibyindust-a-let { font: 700 12px/20px var(--mono); text-align: center; border-radius: 50%; background: var(--surface-2); }
+.taibyindust-a-c { text-align: center; font: 700 13px var(--mono); opacity: 0; transition: opacity var(--t); }
+.taibyindust-a-c.taibyindust-on { opacity: 1; }
+.taibyindust-a-risk { font: 600 11px/1 var(--sans); padding: 4px 2px; border-radius: 999px; color: var(--c);
+  background: color-mix(in srgb, var(--c) 16%, var(--card)); }
+.taibyindust-a-trow.taibyindust-a-top { background: color-mix(in srgb, var(--green) 16%, transparent); }
+.taibyindust-a-plot { border-left: 2px solid var(--line-strong); border-bottom: 2px solid var(--line-strong); }
+.taibyindust-a-mid { position: absolute; background: var(--line-strong); opacity: .7; }
+.taibyindust-a-mv { left: 40%; top: 0; bottom: 0; width: 1.5px; }
+.taibyindust-a-mh { bottom: 40%; left: 0; right: 0; height: 1.5px; }
+.taibyindust-a-ax { position: absolute; font: 600 11px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.taibyindust-a-axx { right: 0; bottom: -18px; }
+.taibyindust-a-axy { left: -6px; top: -4px; transform: rotate(-90deg) translateX(-100%); transform-origin: 0 0; }
+.taibyindust-a-ql { position: absolute; font: 600 11px/1.2 var(--sans); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.taibyindust-a-bub { border-radius: 50%; display: flex; align-items: center; justify-content: center; font: 700 14px var(--mono); color: var(--text);
+  background: color-mix(in srgb, var(--c) 30%, var(--card)); border: 2px solid var(--c); box-sizing: border-box; }
+.taibyindust-a-bub.taibyindust-a-gate { outline: 2px dashed var(--red); outline-offset: 4px; }
+.taibyindust-a-pick { font: 500 13px/1.35 var(--sans); padding: 7px 10px; border-radius: 9px; background: color-mix(in srgb, var(--green) 14%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--green) 55%, transparent); }
+
+/* ---------- 2. data readiness ---------- */
+.taibyindust-a-chk { display: grid; grid-template-columns: 104px 1fr 44px; grid-template-rows: auto auto; column-gap: 8px; align-items: center;
+  padding: 5px 6px; border-radius: 8px; margin-bottom: 3px; transition: background var(--t); }
+.taibyindust-a-chk .taibyindust-bar { --c: inherit; }
+.taibyindust-a-chk .taibyindust-bar > i { background: var(--c, var(--gray)); }
+.taibyindust-a-cn { font: 600 12.5px/1.2 var(--sans); }
+.taibyindust-a-chk b { font: 700 12px var(--mono); color: var(--c, var(--muted)); text-align: right; }
+.taibyindust-a-chk small { grid-column: 2 / 4; font: 500 11px/1.3 var(--sans); color: var(--muted); min-height: 14px; }
+.taibyindust-a-chk.taibyindust-a-weak { background: color-mix(in srgb, var(--red) 14%, transparent); }
+.taibyindust-a-gauge { height: 14px; border-radius: 7px; background: var(--surface-2); overflow: hidden; margin-top: 4px; }
+.taibyindust-a-gauge i { display: block; height: 100%; width: 0; background: var(--c); transition: width var(--t); }
+.taibyindust-a-rv { display: block; font: 700 30px/1.2 var(--mono); color: var(--c); margin-top: 6px; min-height: 36px; }
+.taibyindust-a-chain { display: flex; gap: 4px; }
+.taibyindust-a-chain i { flex: 1; height: 16px; border-radius: 8px; border: 3px solid var(--green); box-sizing: border-box; transition: border-color var(--t), transform var(--t); }
+.taibyindust-a-chain i.taibyindust-a-broken { border-color: var(--red); border-style: dashed; transform: translateY(4px) rotate(12deg); }
+
+/* ---------- 3. build vs buy ---------- */
+.taibyindust-a-tco { display: flex; justify-content: space-around; align-items: flex-end; height: 140px; margin-top: 4px; }
+.taibyindust-a-tcol { display: flex; flex-direction: column-reverse; align-items: center; width: 90px; }
+.taibyindust-a-tcol i { display: block; width: 46px; height: 0; background: color-mix(in srgb, var(--c) calc(40% + var(--y) * 20%), var(--card));
+  border-top: 1px solid var(--card); transition: height calc(.6s / var(--spd)) ease; transition-delay: calc(var(--y) * .3s / var(--spd)); }
+.taibyindust-a-tcol b { font: 700 14px var(--mono); margin-bottom: 3px; opacity: 0; transition: opacity var(--t); transition-delay: calc(.9s / var(--spd)); }
+.taibyindust-a-tcol b.taibyindust-on { opacity: 1; }
+.taibyindust-a-tcol span { order: -1; font: 600 11.5px/1.2 var(--sans); margin-top: 5px; text-align: center; color: var(--muted); }
+.taibyindust-a-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.taibyindust-a-chips .chip { font-size: 11.5px; padding: 5px 9px; }
+.taibyindust-a-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 5px 6px; align-items: center; font: 500 12px/1.2 var(--sans); }
+.taibyindust-a-grid > b { font: 600 11px/1.2 var(--mono); color: var(--c); text-align: center; }
+.taibyindust-a-grid > i { font-style: normal; text-align: center; color: var(--accent); letter-spacing: 2px; font-size: 13px; }
+.taibyindust-a-grid > i u { text-decoration: none; color: var(--line-strong); }
+.taibyindust-a-dec { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: center; margin-top: 6px; font: 600 12.5px/1.25 var(--sans); }
+.taibyindust-a-dec .chip { font-size: 11.5px; padding: 3px 9px; }
+.taibyindust-a-dec small { grid-column: 1 / 3; font: 500 11.5px/1.25 var(--sans); color: var(--muted); }
+
+/* ---------- 4. measuring ROI ---------- */
+.taibyindust-a-bars2 { display: flex; justify-content: space-around; height: 186px; align-items: flex-end; }
+.taibyindust-a-grp { display: flex; flex-direction: column; align-items: center; gap: 6px; transition: opacity var(--t); }
+.taibyindust-a-grp.taibyindust-a-dim { opacity: .2; }
+.taibyindust-a-grp > span { font: 600 12px/1.2 var(--sans); color: var(--muted); text-align: center; }
+.taibyindust-a-pair { display: flex; align-items: flex-end; gap: 8px; height: 160px; border-bottom: 1.5px solid var(--line-strong); padding: 0 4px; }
+.taibyindust-a-pair i { position: relative; display: block; width: 40px; height: 0; border-radius: 5px 5px 0 0; background: color-mix(in srgb, var(--c) 60%, var(--card));
+  transition: height calc(.7s / var(--spd)) ease; }
+.taibyindust-a-pair i.taibyindust-on { height: var(--v); }
+.taibyindust-a-pair i b { position: absolute; top: -17px; left: 50%; transform: translateX(-50%); font: 700 11.5px var(--mono); color: var(--text); white-space: nowrap; }
+.taibyindust-a-leg { display: flex; gap: 6px; justify-content: center; margin-top: 8px; }
+.taibyindust-a-leg .chip { font-size: 11px; padding: 3px 8px; }
+.taibyindust-a-eq { display: flex; flex-direction: column; gap: 4px; font: 600 13px/1.3 var(--mono); }
+.taibyindust-a-eq span, .taibyindust-a-eq b { opacity: 0; transition: opacity var(--t); }
+.taibyindust-a-eq span:nth-child(2) { transition-delay: calc(.3s / var(--spd)); }
+.taibyindust-a-eq b { color: var(--c); font-size: 15px; transition-delay: calc(.6s / var(--spd)); }
+.taibyindust-a-eq .taibyindust-on { opacity: 1; }
+.taibyindust-a-time { display: flex; gap: 3px; margin-bottom: 5px; }
+.taibyindust-a-time i { flex: 1; height: 18px; border-radius: 4px; background: var(--surface-2); transition: background var(--t); transition-delay: calc(var(--k) * .06s / var(--spd)); }
+.taibyindust-a-go .taibyindust-a-time i.taibyindust-a-neg { background: color-mix(in srgb, var(--red) 55%, var(--card)); }
+.taibyindust-a-go .taibyindust-a-time i.taibyindust-a-pos { background: var(--green); }
+.taibyindust-a-time + .taibyindust-s b { color: var(--text); }
+.taibyindust-a-pick.taibyindust-a-amb { background: color-mix(in srgb, var(--amber) 14%, var(--card)); border-color: color-mix(in srgb, var(--amber) 60%, transparent); }
+.taibyindust-a-chain { margin-bottom: 10px; }

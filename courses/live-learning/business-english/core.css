@@ -1,0 +1,83 @@
+/* English for Japanese Speakers track: shared stage styles (all levels) + Foundations (core.js) visuals.
+ * Every class and id starts with ben-. Tone classes (gray/blue/...) set --c; these rules only read it. */
+
+/* ---------- people: a simple SVG figure + name ---------- */
+.ben-fig { text-align: center; z-index: 3; }
+.ben-svg { display: block; width: 56px; height: 56px; margin: 0 auto; overflow: visible; }
+.ben-svg .ben-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 65%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.ben-svg .ben-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.ben-svg .ben-eye { fill: var(--text); }
+.ben-svg .ben-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.ben-fig:not(.ben-hap):not(.ben-sad) .ben-mo-ok, .ben-fig.ben-hap .ben-mo-hap, .ben-fig.ben-sad .ben-mo-sad { opacity: 1; }
+.ben-fig b, .ben-fig small { display: block; width: 150px; margin-left: -47px; text-align: center; white-space: nowrap; }
+.ben-fig b { font: 700 13px/1.2 var(--sans); color: var(--text); margin-top: 2px; }
+.ben-fig small { font: 500 11px/1.2 var(--mono); color: var(--muted); }
+
+/* ---------- speech bubbles ---------- */
+.ben-bub {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 12px; z-index: 4;
+  font: 500 14px/1.35 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .5);
+}
+.ben-bub::after {
+  content: ''; position: absolute; width: 11px; height: 11px; transform: rotate(45deg); bottom: -7.5px;
+  background: inherit; border: 0 solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  border-right-width: 2px; border-bottom-width: 2px;
+}
+.ben-bub.ben-bl::after { left: 26px; }
+.ben-bub.ben-br::after { right: 26px; }
+.ben-bub.ben-bc::after { left: calc(50% - 6px); }
+
+/* ---------- an English phrase with a Japanese gloss ---------- */
+.ben-en { display: block; font: 600 15px/1.3 var(--sans); color: var(--text); }
+.ben-ja { display: block; font: 500 13px/1.35 var(--sans); color: var(--muted); margin-top: 2px; }
+.ben-lb { display: inline-block; font: 600 12px/1.2 var(--mono); color: var(--c, var(--muted)); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 3px; }
+.ben-no { color: var(--red); text-decoration: line-through; text-decoration-thickness: 2px; }
+.ben-yes { color: var(--green); }
+.ben-note { font: 500 15px/1.4 var(--sans); color: var(--text); }
+.ben-note b { color: var(--c, var(--text)); }
+.ben-small { font: 500 13px/1.35 var(--sans); color: var(--muted); }
+.ben-row { display: flex; gap: 8px; align-items: baseline; margin-top: 5px; }
+.ben-row > i { font-style: normal; flex: 0 0 auto; min-width: 26px; color: var(--muted); font: 600 12px/1.3 var(--mono); }
+.ben-row > span { flex: 1 1 auto; }
+
+/* ---------- meters ---------- */
+.ben-bar { position: relative; height: 14px; border-radius: 999px; background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--surface-2, transparent)); overflow: hidden; }
+.ben-bar > i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 999px; background: var(--c, var(--gray)); transition: width var(--t), background-color var(--t); }
+.ben-count { font: 700 22px/1.1 var(--mono); color: var(--c, var(--text)); }
+
+/* ===================== core 1 · katakana traps ===================== */
+.ben-k1-tile { box-sizing: border-box; text-align: center; padding: 8px 8px; }
+.ben-k1-tile .ben-kk { font: 700 22px/1.3 var(--sans); color: var(--text); }
+.ben-k1-tile .ben-k1-lit, .ben-k1-tile .ben-k1-fix { margin-top: 6px; opacity: 0; transition: opacity var(--t); font: 500 15px/1.3 var(--sans); }
+.ben-k1-tile .ben-k1-lit em, .ben-k1-tile .ben-k1-fix em { display: block; font: 500 12px/1.3 var(--mono); font-style: normal; color: var(--muted); }
+.ben-k1-tile.ben-lit .ben-k1-lit, .ben-k1-tile.ben-fix .ben-k1-lit, .ben-k1-tile.ben-fix .ben-k1-fix { opacity: 1; }
+.ben-k1-tile .ben-k1-fix b { color: var(--green); font-size: 17px; }
+.ben-k1-tile .ben-k1-lit b { color: var(--red); }
+.ben-k1-tile.ben-fix .ben-k1-lit b { text-decoration: line-through; }
+
+/* ===================== core 2 · extra vowels ===================== */
+.ben-s-row { display: flex; align-items: center; gap: 10px; }
+.ben-s-w { width: 96px; font: 700 18px/1.2 var(--sans); }
+.ben-s-k { width: 104px; font: 600 17px/1.2 var(--sans); color: var(--muted); }
+.ben-s-m, .ben-s-e { display: flex; gap: 4px; }
+.ben-s-m { width: 300px; }
+.ben-mb, .ben-eb { box-sizing: border-box; height: 34px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; font: 600 14px/1 var(--sans); opacity: 0; transform: translateY(6px); transition: opacity var(--t), transform var(--t); }
+.ben-mb { width: 44px; border: 2px solid color-mix(in srgb, var(--blue) 55%, transparent); background: color-mix(in srgb, var(--blue) 10%, var(--card)); }
+.ben-mb.ben-add { border-color: color-mix(in srgb, var(--amber) 70%, transparent); background: color-mix(in srgb, var(--amber) 16%, var(--card)); }
+.ben-eb { min-width: 70px; padding: 0 10px; border: 2px solid color-mix(in srgb, var(--green) 60%, transparent); background: color-mix(in srgb, var(--green) 12%, var(--card)); }
+.ben-m .ben-mb, .ben-e .ben-eb { opacity: 1; transform: none; }
+.item:not(.ben-mk) .ben-mb.ben-add { border-color: color-mix(in srgb, var(--blue) 55%, transparent); background: color-mix(in srgb, var(--blue) 10%, var(--card)); }
+.ben-s-st { display: inline-flex; gap: 5px; margin: 4px 0 8px; }
+.ben-s-st span { padding: 6px 10px; border-radius: 8px; font: 500 15px/1 var(--sans); border: 1.5px solid var(--line-strong); }
+.ben-s-st span.ben-on { font-weight: 800; font-size: 18px; border-color: var(--purple); background: color-mix(in srgb, var(--purple) 14%, var(--card)); }
+
+/* ===================== core 3 · polite ladder ===================== */
+.ben-p-rung { box-sizing: border-box; padding: 6px 12px; }
+.ben-p-rung .ben-en { font-size: 16px; }
+.ben-p-rung .ben-ja { font-size: 13px; }
+.ben-p-rung .ben-lb { float: right; margin: 2px 0 0 8px; }
+.ben-p-meter { box-sizing: border-box; border-radius: 12px; border: 2px solid var(--line-strong); overflow: hidden; }
+.ben-p-meter > i { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: linear-gradient(to top, var(--amber), var(--green)); transition: height var(--t); }

@@ -1,0 +1,62 @@
+/* CRM track — Foundations stage visuals (core.js). Every class and id starts with tcrm-c-.
+ * Tone classes (gray/blue/...) set --c; these rules read it as var(--c, fallback). */
+.tcrm-c-off { display: none !important; }
+.tcrm-c-sub { font-size: 12.5px; color: var(--muted); line-height: 1.3; margin-top: 2px; }
+.tcrm-c-dim { opacity: .45; }
+
+/* what-is-crm */
+.tcrm-c-src { font: 500 13px/1.3 var(--mono); padding: 8px 12px; }
+.tcrm-c-bar { height: 12px; border-radius: 6px; background: var(--surface-2); overflow: hidden; margin: 4px 0 6px; }
+.tcrm-c-bar i { display: block; height: 100%; width: 0; border-radius: 6px; background: var(--c, var(--gray)); transition: width var(--t); }
+.tcrm-c-hist { margin-top: 8px; font: 12px/1.45 var(--mono); color: var(--muted); border-top: 1px dashed var(--line-strong); padding-top: 6px; }
+
+/* crm-records */
+.tcrm-c-chk { font-size: 13px; padding: 2px 0 2px 22px; position: relative; color: var(--muted); }
+.tcrm-c-chk::before { content: '○'; position: absolute; left: 4px; }
+.tcrm-c-chk.tcrm-c-ok { color: var(--text); }
+.tcrm-c-chk.tcrm-c-ok::before { content: '✓'; color: var(--green); font-weight: 700; }
+.tcrm-c-acts div { font-size: 13px; padding: 3px 0; }
+.wire.tcrm-c-link { stroke-dasharray: .03 .02; }
+.wire.tcrm-c-link.drawn { stroke-dashoffset: 0; }
+
+/* sales-pipeline */
+.tcrm-c-col {
+  box-sizing: border-box; padding: 8px; border-radius: 12px;
+  border: 1.5px dashed color-mix(in srgb, var(--c) 55%, transparent);
+  background: color-mix(in srgb, var(--c) 6%, transparent);
+}
+.tcrm-c-col .hd { margin-bottom: 0; }
+.tcrm-c-prob { font: 600 12px var(--mono); color: var(--muted); }
+.tcrm-c-deal {
+  box-sizing: border-box; padding: 5px 8px; border-radius: 9px; z-index: 2;
+  background: color-mix(in srgb, var(--c) 12%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--c) 60%, transparent);
+}
+.tcrm-c-deal b { display: block; font-size: 12.5px; line-height: 1.25; }
+.tcrm-c-deal span { font: 600 12px var(--mono); color: var(--c); }
+.tcrm-c-big { font: 700 22px/1.2 var(--mono); color: var(--c); }
+.tcrm-c-flag {
+  font: 600 11.5px/1.3 var(--sans); color: var(--red); text-align: center; padding: 3px 4px; border-radius: 7px;
+  background: color-mix(in srgb, var(--red) 12%, var(--card)); border: 1px solid color-mix(in srgb, var(--red) 50%, transparent);
+}
+
+/* customer-journey */
+.tcrm-c-stg { text-align: center; padding: 8px 6px; box-sizing: border-box; }
+.tcrm-c-stg b { font-size: 13.5px; }
+.tcrm-c-tp { text-align: center; }
+.tcrm-c-tp .chip { margin-top: 5px; font-size: 12px; padding: 4px 9px; }
+.tcrm-c-rec {
+  box-sizing: border-box; font-size: 12px; line-height: 1.3; text-align: center; padding: 5px 6px; border-radius: 8px;
+  background: color-mix(in srgb, var(--blue) 9%, var(--card)); border: 1px solid color-mix(in srgb, var(--blue) 40%, transparent);
+}
+.tcrm-c-rec span { font: 700 10.5px var(--mono); color: var(--blue); }
+.tcrm-c-num { text-align: center; }
+.tcrm-c-num b { font: 700 15px var(--mono); }
+.tcrm-c-fun { height: 10px; border-radius: 5px; background: var(--surface-2); margin: 0 6px 4px; }
+.tcrm-c-fun i { display: block; height: 100%; margin: 0 auto; border-radius: 5px; background: var(--purple); width: 0; transition: width var(--t); }
+.tcrm-c-conv { text-align: center; z-index: 2; }
+.tcrm-c-conv span {
+  display: inline-block; font: 700 12.5px var(--mono); padding: 3px 9px; border-radius: 999px;
+  background: color-mix(in srgb, var(--c) 16%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c) 60%, transparent);
+}
+.tcrm-c-dot { color: var(--accent); font-size: 18px; line-height: 1; text-align: center; z-index: 3; }

@@ -293,11 +293,11 @@
       SE_D.map(function (d, i) {
         return I('rg4-s-d' + i, 20, 38 + i * 44, '<span class="rg4-dn"><b><em>d' + i + '</em>' + d.t + '</b><small>group: ' + SE_GL[d.g] +
           (d.open ? ' · anyone can edit' : '') + '</small></span><span class="rg4-lock">no access</span><span class="rg4-sc">' + f2(d.s) + '</span>',
-          { w: 268, h: 38, cls: 'rg4-doc gray hidden' });
+          { w: 280, h: 38, cls: 'rg4-doc gray hidden' });
       }).join('') +
       I('rg4-s-pii', 20, 310, '<div class="hd">ingest · redact PII first</div>' +
         '<div class="rg4-pii rg4-was">before: ' + SE_RAW + '</div><div class="rg4-pii">after: <b>' + SE_RED + '</b></div>',
-        { w: 268, cls: 'card amber hidden' }) +
+        { w: 280, cls: 'card amber hidden' }) +
       I('rg4-s-u', 306, 38, '<div class="hd">asked by · sales rep</div><div class="field"><i>groups</i><b>' + SE_USER.map(function (g) { return SE_GL[g]; }).join(', ') + '</b></div>' +
         '<div class="rg4-uq">“What is the sales bonus plan?”</div>', { w: 230, cls: 'card blue hidden' }) +
       I('rg4-s-cx', 306, 146, '<div class="hd">model context · top ' + SE_K + '</div>' +

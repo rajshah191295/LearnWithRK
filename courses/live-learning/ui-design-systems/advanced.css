@@ -1,0 +1,94 @@
+/* UI Design & Design Systems: Advanced lessons (advanced.js). Every class and id starts with uds3-. */
+
+/* ---------- shared ---------- */
+.uds3-side .hd { white-space: normal; }
+.uds3-li { font: 500 13px/1.4 var(--sans); color: var(--text); padding: 6px 9px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); }
+.uds3-li b { font-weight: 700; }
+.uds3-li code { font: 600 11.5px/1.3 var(--mono); }
+.uds3-li.uds3-ok { background: color-mix(in srgb, var(--green) 16%, transparent); }
+.uds3-li.uds3-warn { background: color-mix(in srgb, var(--red) 13%, transparent); }
+.uds3-cap { font: 600 13px/1.3 var(--mono); color: var(--muted); }
+.uds3-formula { box-sizing: border-box; font: 600 15px/1.35 var(--mono); color: var(--text); padding: 8px 12px; border-radius: 10px; background: var(--surface-2); }
+.uds3-formula b { color: var(--accent); }
+.uds3-node {
+  box-sizing: border-box; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; padding: 4px 8px;
+  border: 2px solid var(--c); background: color-mix(in srgb, var(--c) 14%, var(--card));
+}
+.uds3-node b { font: 700 15px/1.2 var(--sans); color: var(--text); }
+.uds3-node small { font: 500 11.5px/1.25 var(--mono); color: var(--muted); }
+
+/* ---------- 7. accessibility dialog ---------- */
+.uds3-page { box-sizing: border-box; border-radius: 12px; border: 1.5px solid var(--line-strong); background: color-mix(in srgb, var(--surface-2) 70%, transparent); padding: 8px 10px; }
+.uds3-page i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; background: var(--line-strong); }
+.uds3-dlg { box-sizing: border-box; border-radius: 14px; background: var(--card); border: 1.5px solid var(--line-strong); box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .6); padding: 18px 22px; z-index: 2; }
+.uds3-dlg b { display: block; font: 700 18px/1.2 var(--sans); color: var(--text); }
+.uds3-dlg p { font: 400 13px/1.45 var(--sans); color: var(--muted); margin: 10px 40px 0 0; }
+.uds3-dlg label { display: block; position: absolute; left: 24px; top: 128px; font: 600 13px/1 var(--sans); color: var(--text); }
+.uds3-x { box-sizing: border-box; z-index: 3; border-radius: 8px; display: flex; align-items: center; justify-content: center; font: 400 22px/1 var(--sans); color: var(--muted); border: 1px solid var(--line); }
+.uds3-in { box-sizing: border-box; z-index: 3; border-radius: 8px; border: 1.5px solid var(--line-strong); background: var(--card); font: 500 13.5px/35px var(--mono); color: var(--text); padding: 0 10px; }
+.uds3-in.uds3-bad { border-color: var(--red); border-width: 2px; }
+.uds3-btn { box-sizing: border-box; z-index: 3; border-radius: 8px; display: flex; align-items: center; justify-content: center; font: 600 13.5px/1 var(--sans); white-space: nowrap; }
+.uds3-sec { border: 1.5px solid var(--line-strong); color: var(--text); background: var(--card); }
+.uds3-dan { background: #B91C1C; color: #fff; }
+.uds3-err { z-index: 3; font: 600 12.5px/1.3 var(--sans); color: var(--red); }
+.uds3-badge { z-index: 6; box-sizing: border-box; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font: 700 12px/22px var(--mono); text-align: center; }
+.uds3-ring {
+  box-sizing: border-box; z-index: 5; border-radius: 11px; border: 3px solid var(--amber); pointer-events: none;
+  transition: left var(--t), top var(--t), width var(--t), height var(--t), opacity var(--t), transform var(--t);
+}
+.uds3-use { display: flex; justify-content: space-between; gap: 10px; font: 500 13px/1.2 var(--mono); padding: 7px 9px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--c) 10%, transparent); }
+.uds3-use b { color: var(--text); }
+.uds3-use.uds3-tot { background: color-mix(in srgb, var(--c) 24%, transparent); font-weight: 700; }
+.uds3-cmp code { display: block; font: 600 12px/1.4 var(--mono); padding: 8px; border-radius: 8px; background: var(--surface-2); color: var(--text); white-space: normal; word-break: break-all; }
+.uds3-cmp ul { margin: 10px 0 0; padding-left: 20px; font: 500 13px/1.6 var(--sans); color: var(--text); }
+
+/* ---------- 8. theming ---------- */
+.uds3-prev {
+  --s: #FFFFFF; --x: #111827; --a: #2563EB; --o: #FFFFFF;
+  box-sizing: border-box; border-radius: 16px; overflow: hidden; background: var(--s); border: 1.5px solid var(--line-strong);
+  transition: background-color var(--t), opacity var(--t), transform var(--t);
+}
+.uds3-bar { padding: 12px 16px; background: color-mix(in srgb, var(--a) 14%, var(--s)); }
+.uds3-bar b { font: 700 15px/1.2 var(--sans); color: var(--x); }
+.uds3-body { padding: 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.uds3-body h4 { margin: 0; font: 600 14px/1.2 var(--sans); color: var(--x); opacity: .85; }
+.uds3-body p { margin: 0; font: 800 26px/1.2 var(--sans); color: var(--x); }
+.uds3-link { font: 600 14px/1.2 var(--sans); color: var(--a); text-decoration: underline; }
+.uds3-pbtn { margin-top: 10px; font: 600 14px/1 var(--sans); padding: 12px 20px; border-radius: 8px; background: var(--a); color: var(--o); }
+.uds3-tab .hd { white-space: normal; }
+.uds3-trow { display: flex; align-items: center; gap: 8px; font: 500 12.5px/1.2 var(--mono); padding: 5px 4px; border-bottom: 1px solid var(--line); }
+.uds3-trow i { width: 16px; height: 16px; border-radius: 4px; border: 1px solid var(--line-strong); flex: none; }
+.uds3-trow code { flex: 1; color: var(--text); }
+.uds3-trow span { color: var(--muted); }
+.uds3-checks { display: flex; flex-direction: column; gap: 5px; margin-top: 10px; }
+.uds3-checks span { font: 600 12.5px/1.2 var(--mono); padding: 6px 9px; border-radius: 8px; color: var(--text); display: flex; justify-content: space-between; gap: 8px; }
+.uds3-pass { background: color-mix(in srgb, var(--green) 18%, transparent); }
+.uds3-pass b::after { content: ' ✓'; color: var(--green); }
+.uds3-fail { background: color-mix(in srgb, var(--red) 20%, transparent); }
+.uds3-fail b::after { content: ' ✗'; color: var(--red); }
+.uds3-elev { box-sizing: border-box; border-radius: 14px; padding: 12px 14px; border: 1px solid #4B5563; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .6); display: flex; flex-direction: column; gap: 4px; }
+.uds3-elev span { font: 700 14px/1.2 var(--sans); color: #F9FAFB; }
+.uds3-elev small { font: 500 12px/1.2 var(--mono); color: #D1D5DB; }
+.uds3-gh { display: flex; }
+.uds3-gh span { width: 160px; font: 600 12.5px/1.2 var(--mono); color: var(--muted); text-align: center; }
+.uds3-gh span:first-child { width: 200px; }
+.uds3-cell { box-sizing: border-box; border-radius: 10px; display: flex; align-items: center; justify-content: center; font: 700 14px/1 var(--mono); color: var(--text); background: color-mix(in srgb, var(--green) 18%, var(--card)); border: 1.5px solid var(--green); }
+.uds3-cell::after { content: ' ✓'; color: var(--green); margin-left: 4px; }
+.uds3-rl { box-sizing: border-box; display: flex; align-items: center; font: 600 13px/1.25 var(--sans); color: var(--text); }
+
+/* ---------- 9. governance ---------- */
+.uds3-blab { display: flex; align-items: center; font: 600 13.5px/1.2 var(--sans); color: var(--text); }
+.uds3-gbar {
+  box-sizing: border-box; border-radius: 8px; display: flex; align-items: center; gap: 8px; padding: 0 10px; white-space: nowrap;
+  background: color-mix(in srgb, var(--c) 40%, var(--card)); border: 1.5px solid var(--c);
+}
+.uds3-gbar span { font: 800 14px/1 var(--mono); color: var(--text); }
+.uds3-gbar small { font: 500 11px/1 var(--mono); color: var(--text); opacity: .8; }
+.uds3-tgt { border-left: 2px dashed var(--text); box-sizing: border-box; z-index: 4; }
+.uds3-tgt span { position: absolute; top: -18px; left: -40px; width: 80px; text-align: center; font: 700 11.5px/1 var(--mono); color: var(--text); }
+.uds3-mod p { font: 500 13px/1.45 var(--sans); color: var(--text); margin: 4px 0 0; white-space: normal; }
+.uds3-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.uds3-tabs span { font: 600 12px/1 var(--mono); padding: 6px 9px; border-radius: 999px; background: var(--surface-2); color: var(--text); }
+.uds3-tabs span:first-child { background: var(--accent); color: var(--accent-ink); }
+.uds3-dd { font: 500 13px/1.4 var(--sans); color: var(--text); padding: 8px 10px; margin-top: 6px; border-radius: 8px; border-left: 4px solid var(--green); background: color-mix(in srgb, var(--green) 10%, transparent); }
+.uds3-dd.uds3-dn { border-left-color: var(--red); background: color-mix(in srgb, var(--red) 10%, transparent); }

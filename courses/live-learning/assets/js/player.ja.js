@@ -15,6 +15,23 @@
   'use strict';
   var W = 800, H = 450;
   var LL = (window.LL = window.LL || {});
+  /* this script's own address: shared files beside it (changes.js, tutor.js) are found from here */
+  var SELF = (document.currentScript && document.currentScript.src) || '';
+  var near = function (rel) { try { return new URL(rel, SELF || location.href).href; } catch (e) { return rel; } };
+  var isJa = function () { return String(document.documentElement.lang || '').slice(0, 2) === 'ja'; };
+  /* load a script once after the page has loaded (document.write would wipe the page by then) */
+  var scriptState = {};
+  function loadScript(src, done, fail) {
+    var st = scriptState[src];
+    if (st === true) { if (done) done(); return; }
+    if (st) { st.push([done, fail]); return; }
+    st = scriptState[src] = [[done, fail]];
+    var tag = document.createElement('script');
+    tag.src = src;
+    tag.onload = function () { scriptState[src] = true; st.forEach(function (c) { if (c[0]) c[0](); }); };
+    tag.onerror = function () { delete scriptState[src]; tag.remove(); st.forEach(function (c) { if (c[1]) c[1](); }); };
+    document.head.appendChild(tag);
+  }
 
   /* ---------------- template helpers for scenes ---------------- */
   LL.item = function (id, x, y, html, o) {
@@ -45,6 +62,12 @@
     java: {
       label: 'Java',
       re: /(\/\/.*$|\/\*.*?\*\/)|("[^"]*"|'[^']*')|\b(class|interface|extends|implements|abstract|new|void|int|double|boolean|char|long|String|private|public|protected|return|if|else|for|while|static|final|this|super|null|true|false)\b|\b(\d+(?:\.\d+)?)\b|\b([A-Z][A-Za-z0-9]*)\b/g,
+      cls: ['tc', 'ts', 'tk', 'tn', 'tt']
+    },
+    /* JavaScript / TypeScript (also JSX and MongoDB shell): comments, strings and template literals, keywords, numbers, Types */
+    javascript: {
+      label: 'JavaScript',
+      re: /(\/\/.*$|\/\*.*?\*\/)|("[^"]*"|'[^']*'|`[^`]*`)|\b(const|let|var|function|return|if|else|for|while|of|in|new|class|extends|import|export|from|default|async|await|try|catch|finally|throw|typeof|instanceof|null|undefined|true|false|this|switch|case|break|continue|interface|type|enum|implements|readonly|public|private|protected|as|keyof|never|unknown|any|string|number|boolean|void)\b|\b(\d+(?:\.\d+)?)\b|\b([A-Z][A-Za-z0-9_]*)\b/g,
       cls: ['tc', 'ts', 'tk', 'tn', 'tt']
     },
     sql: {
@@ -90,6 +113,7 @@
       cls: ['tc', 'ts', 'tk', 'tn', 'tt']
     }
   };
+  LANGS.typescript = { label: 'TypeScript', re: LANGS.javascript.re, cls: LANGS.javascript.cls };
   LL.langs = LANGS;
   LL.hl = function (line, lang) {
     var L = LANGS[lang] || LANGS.java, re = L.re, out = '', last = 0, m;
@@ -168,6 +192,7 @@
     },
     /* record a review answer and reschedule the question */
     answer: function (track, id, q, correct) {
+      if (window.RK && RK.log) RK.log('r');
       var all = store.get('ll-quiz', {}), e = quizEntry(all, track + '/' + id);
       reschedule(e, +q, !!correct, true);
       e.last = Date.now();
@@ -186,6 +211,7 @@
     },
     /* a finished quiz: best score and number of tries */
     quizDone: function (key, right, total) {
+      if (window.RK && RK.log) RK.log('q');
       var all = store.get('ll-quiz', {}), e = quizEntry(all, key);
       e.best = Math.max(e.best || 0, right);
       e.total = total;
@@ -607,7 +633,16 @@
   /* ---------------- practice: quiz + try it ----------------
    * window.LL_PRACTICE = { sceneId: {
    *   quiz:  [{ q: 'question html', o: ['option', ...], a: indexOfRightOption, why: 'explanation html' }],
-   *   tryit: { task: 'html', hint: 'html', solution: 'code', lang: 'python' } } } */
+   *   tryit: { task: 'html', hint: 'html', solution: 'code', lang: 'python',
+   *     // optional, both or either (8.3: feedback with no AI call):
+   *     hints: ['nudge html', 'more specific html', 'almost the answer html'],   staged: hint 1, 2, 3, then the solution
+   *     checks: [{ has: /regex/ | 'text', msg: 'what to add' },                  the answer must contain it
+   *              { not: /regex/ | 'text', msg: 'what to remove' },               the answer must not contain it
+   *              { has: /…/, raw: true, msg }],     raw: also look inside comments (comments are ignored by default)
+   *     starter: 'code the answer box starts with' } } }
+   * With `checks` the card gets an answer box and a "Check my answer" button; the checks look for the key
+   * parts of a good answer (they never run the code). ?llcheck fails a lesson whose solution misses a check.
+   * Use regex literals for code patterns: the i18n extractor leaves them alone, while a `msg` is translated. */
   /* quiz feedback text, kept outside the click handlers so the i18n extractor finds it */
   var QT = {
     ok: '<b class="pq-ok">✓ 正解です。</b> ',
@@ -619,6 +654,124 @@
     rvSome: '間違えた問題は明日また出題されます。',
     back: 'レッスンに戻る'
   };
+  /* Try-it answer checks and staged hints (no AI call) */
+  var TT = {
+    answer: 'あなたの答え',
+    check: '答えをチェック',
+    hintN: 'ヒント {n} / {m} を見る',
+    hintOne: 'ヒントを見る',
+    hintLabel: 'ヒント {n}',
+    showSol: '解答を表示',
+    pass: '✓ {n} 項目のチェックをすべて通過しました。',
+    passMore: '下の解答例と見比べてみましょう。',
+    fail: '✗ {n} 項目中 {k} 項目を通過しました。',
+    failMore: 'まだ足りない点:',
+    srOk: 'できています:',
+    srNo: '要対応:',
+    empty: 'まず欄に答えを書いてから、チェックしてください。',
+    note: 'チェックは良い答えに必要な要素があるかを確認するだけで、コードを実行はしません。',
+    kbd: 'Ctrl + Enter でもチェックできます。'
+  };
+  /* comments are ignored by the checks (unless a check says raw: true), so a commented-out line never counts */
+  var COMMENT_RE = {
+    java: /\/\*[\s\S]*?\*\/|(^|[^:\\])\/\/[^\n]*/g,
+    python: /(^|\s)#[^\n]*/g,
+    sql: /--[^\n]*/g
+  };
+  ['javascript', 'typescript'].forEach(function (k) { COMMENT_RE[k] = COMMENT_RE.java; });
+  ['shell', 'yaml', 'git', 'dockerfile', 'hcl'].forEach(function (k) { COMMENT_RE[k] = COMMENT_RE.python; });
+  function runChecks(checks, lang, text) {
+    var re = COMMENT_RE[lang], code = re ? text.replace(re, function (m, pre) { return typeof pre === 'string' ? pre : ''; }) : text;
+    return (checks || []).map(function (c) {
+      var src = c.raw ? text : code;
+      var hit = function (p) {
+        if (p instanceof RegExp) { p.lastIndex = 0; return p.test(src); }
+        return src.indexOf(String(p)) !== -1;
+      };
+      var ok = (c.has === undefined || hit(c.has)) && (c.not === undefined || !hit(c.not));
+      return { ok: ok, msg: c.msg || '' };
+    });
+  }
+  LL.runChecks = runChecks;
+  function codeBlock(src, lang) {
+    return '<pre class="pt-code" data-lang="' + lang + '">' +
+      src.split('\n').map(function (l) { return '<span class="ln">' + (LL.hl(l, lang) || ' ') + '</span>'; }).join('') + '</pre>';
+  }
+  function tryBody(t, lang, uid) {
+    var hasChecks = !!(t.checks && t.checks.length);
+    var h = '';
+    if (hasChecks) {
+      h += '<label class="pt-lbl" for="pt-in-' + uid + '">' + TT.answer + '</label>' +
+        '<textarea class="pt-in" id="pt-in-' + uid + '" rows="9" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="pt-note-' + uid + '"></textarea>' +
+        '<p class="pt-note" id="pt-note-' + uid + '">' + TT.note + ' <span class="pt-kbd">' + TT.kbd + '</span></p>';
+    }
+    h += '<div class="pt-acts">' + (hasChecks ? '<button type="button" class="pt-check">' + TT.check + '</button>' : '') +
+      '<button type="button" class="pt-next"></button></div>' +
+      (hasChecks ? '<div class="pt-res" role="status" aria-live="polite"></div>' : '') +
+      '<ol class="pt-hints" hidden></ol>' +
+      (t.solution ? '<details class="pt-d pt-sol" hidden><summary>' + TT.showSol + '</summary>' + codeBlock(t.solution, lang) + '</details>' : '');
+    return h;
+  }
+  function wireTry(card, t, key) {
+    if (!card) return;
+    var lang = t.lang || 'python';
+    var hints = t.hints && t.hints.length ? t.hints : (t.hint ? [t.hint] : []);
+    var shown = 0, box = card.querySelector('.pt-in'), res = card.querySelector('.pt-res');
+    var next = card.querySelector('.pt-next'), list = card.querySelector('.pt-hints'), sol = card.querySelector('.pt-sol');
+    var paintNext = function () {
+      if (shown < hints.length) {
+        next.textContent = hints.length > 1 ? TT.hintN.replace('{n}', shown + 1).replace('{m}', hints.length) : TT.hintOne;
+        next.hidden = false;
+      } else if (sol && sol.hidden) { next.textContent = TT.showSol; next.hidden = false; }
+      else next.hidden = true;
+    };
+    var showSol = function (open) {
+      if (!sol) return;
+      sol.hidden = false;
+      if (open) sol.open = true;
+      paintNext();
+    };
+    next.addEventListener('click', function () {
+      if (shown < hints.length) {
+        var li = document.createElement('li');
+        li.tabIndex = -1;
+        li.innerHTML = '<b>' + TT.hintLabel.replace('{n}', shown + 1) + '</b> ' + hints[shown];
+        list.appendChild(li);
+        list.hidden = false;
+        shown++;
+        paintNext();
+        li.focus();
+      } else if (sol) {
+        showSol(true);
+        sol.querySelector('summary').focus();
+      }
+    });
+    paintNext();
+    if (!box) return;
+    var drafts = store.get('ll-tryit', {});
+    box.value = drafts && typeof drafts[key] === 'string' ? drafts[key] : (t.starter || '');
+    box.addEventListener('input', function () {
+      var d = store.get('ll-tryit', {});
+      if (box.value.trim() && box.value !== (t.starter || '')) d[key] = box.value; else delete d[key];
+      store.set('ll-tryit', d);
+    });
+    var check = function () {
+      if (!box.value.trim() || box.value === (t.starter || '')) { res.innerHTML = '<p class="pt-sum">' + TT.empty + '</p>'; return; }
+      var r = runChecks(t.checks, lang, box.value), n = r.length;
+      var k = r.filter(function (x) { return x.ok; }).length, all = k === n;
+      res.innerHTML = '<p class="pt-sum ' + (all ? 'ok' : 'no') + '"><b class="' + (all ? 'pq-ok' : 'pq-no') + '">' +
+        (all ? TT.pass.replace('{n}', n) : TT.fail.replace('{k}', k).replace('{n}', n)) + '</b> ' + (all ? TT.passMore : TT.failMore) + '</p>' +
+        '<ul class="pt-checks">' + r.map(function (x) {
+          return '<li class="' + (x.ok ? 'ok' : 'no') + '"><span class="pt-ic" aria-hidden="true">' + (x.ok ? '✓' : '✗') + '</span>' +
+            '<span class="pt-m"><span class="ll-sr">' + (x.ok ? TT.srOk : TT.srNo) + ' </span>' + x.msg + '</span></li>';
+        }).join('') + '</ul>';
+      if (all) showSol(false);
+    };
+    card.querySelector('.pt-check').addEventListener('click', check);
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); check(); }
+    });
+  }
   /* Quiz options are drawn in a fixed shuffled order (seeded by lesson id + question number, so the
    * order is the same on every visit and in both languages). Each button keeps its original index in
    * data-o, so scoring and the spaced-review store are unchanged. This stops the right answer
@@ -671,8 +824,9 @@
     if (pr.tryit) {
       var t = pr.tryit, lang = t.lang || 'python';
       html += '<div class="pr-card pr-try"><div class="pr-h"><span class="pr-ic">✎</span><b>やってみよう</b><small>ハンズオン</small></div>' +
-        '<div class="pt-task">' + t.task + '</div>' +
-        (t.hint ? '<details class="pt-d"><summary>ヒント</summary><div>' + t.hint + '</div></details>' : '') +
+        '<div class="pt-task">' + t.task + '</div>';
+      if (t.checks || t.hints) html += tryBody(t, lang, lid || 'x') + '</div>';
+      else html += (t.hint ?'<details class="pt-d"><summary>ヒント</summary><div>' + t.hint + '</div></details>' : '') +
         (t.solution ? '<details class="pt-d"><summary>解答を表示</summary><pre class="pt-code" data-lang="' + lang + '">' +
           t.solution.split('\n').map(function (l) { return '<span class="ln">' + (LL.hl(l, lang) || ' ') + '</span>'; }).join('') +
           '</pre></details>' : '') + '</div>';
@@ -680,6 +834,7 @@
     el.innerHTML = html + '</div>';
     el.hidden = false;
     a11yCards(el);
+    if (pr.tryit && (pr.tryit.checks || pr.tryit.hints)) wireTry(el.querySelector('.pr-try'), pr.tryit, qkey || lid);
     if (!pr.quiz) return;
     var right = 0, answered = 0, n = pr.quiz.length;
     var score = el.querySelector('.pq-score'), live = el.querySelector('.pq-live');
@@ -734,6 +889,7 @@
         '<div class="pj-card"><h3>手順</h3><ol>' + p.steps.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol></div>' +
         (p.starter ? '<div class="pj-card"><h3>スターターコード</h3><pre class="pt-code" data-lang="' + lang + '">' +
           p.starter.split('\n').map(function (l) { return '<span class="ln">' + (LL.hl(l, lang) || ' ') + '</span>'; }).join('') + '</pre></div>' : '') +
+        (p.done && p.done.length ? '<div class="pj-card"><h3>完了の条件</h3><ul class="pj-done">' + p.done.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' : '') +
         (p.stretch && p.stretch.length ? '<div class="pj-card"><h3>発展課題</h3><ul>' + p.stretch.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' : '') +
         '</div>';
     }
@@ -1113,6 +1269,120 @@
   }
   LL.renderLab = renderLab;
 
+  /* ---------------- lesson extras ----------------
+   * "Last updated" date: assets/data/lesson-dates.json ("<track>/<lessonId>": "YYYY-MM-DD"; read over http only,
+   *   so file:// shows the date of a change note, if any).
+   * "What changed" notes: window.LL_CHANGES from assets/js/changes.js (loaded on demand, shared by all tracks):
+   *   { "<track>/<lessonId>": { date: "YYYY-MM-DD", en: ["html", ...], ja: ["html", ...] } }
+   * "Explain it again, simpler": window.LL_SIMPLER from an optional <track>/simpler.js (a plain script tag in the
+   *   track page, after practice.js): { lessonId: { en: ["html", ...], ja: ["html", ...] } }
+   * Both data files carry their own Japanese, so they are not run through the i18n extractor (build.py JS_SKIP).
+   * AI tutor (8.7, optional): a button that loads assets/js/tutor.js on first click and calls
+   *   window.LLTutor.open(ctx); every lesson change calls window.LLTutor.update(ctx) if it is loaded.
+   *   ctx = { track, sceneId, title, lang: 'en'|'ja', text: plain text of the lesson }. */
+  var XT = {
+    updated: '最終更新',
+    changed: '{y}年の変更点',
+    changedSmall: '変化の速いテーマについてのメモ',
+    simpler: 'もっとやさしく説明して',
+    simplerHead: 'やさしく言うと',
+    tutor: 'AI チューター（自分のキーで）',
+    tutorTitle: '任意: 自分の API キーを使うチューターを開きます。キーはこのブラウザーの中だけに保存されます',
+    tutorFail: 'チューターを読み込めませんでした。接続を確認して、もう一度お試しください。'
+  };
+  var pickLang = function (o) { return o ? (isJa() && o.ja && o.ja.length ? o.ja : o.en) || [] : []; };
+  var niceDate = function (d) {
+    try { return new Date(d + 'T00:00:00').toLocaleDateString(isJa() ? 'ja-JP' : 'en-GB', { year: 'numeric', month: 'long', day: 'numeric' }); } catch (e) { return d; }
+  };
+  var plain = function (html) {
+    try { return (new DOMParser().parseFromString('<p>' + String(html || '') + '</p>', 'text/html').body.textContent || '').replace(/\s+/g, ' ').trim(); } catch (e) { return String(html || '').replace(/<[^>]*>/g, ''); }
+  };
+  /* the lesson as plain text, for the tutor: tag line, every caption, the code / notes panel, Go deeper facts */
+  function lessonText(s, deeper) {
+    var out = [plain(s.tag)];
+    s.steps.forEach(function (st, k) { out.push((k + 1) + '. ' + plain(st.say)); });
+    if (s.code) out.push(s.code);
+    if (deeper && deeper.facts) deeper.facts.forEach(function (f) { out.push(plain(f[0]) + ': ' + plain(f[1])); });
+    return out.join('\n');
+  }
+  /* mounts the extras around the player; returns paint(scene | null) */
+  function lessonExtras(host, trackKey, deeper, check) {
+    var dates = null, metaRow = document.querySelector('.scene-head .meta'), tagEl = document.getElementById('scene-tag');
+    var cur = null;
+    var upd = document.createElement('small');
+    upd.className = 'll-upd';
+    upd.hidden = true;
+    if (metaRow) metaRow.insertBefore(upd, metaRow.querySelector('.ll-report'));
+    var chg = document.createElement('details');
+    chg.className = 'll-chg';
+    chg.hidden = true;
+    if (tagEl) tagEl.parentNode.insertBefore(chg, tagEl.nextSibling);
+    var bar = document.createElement('section');
+    bar.className = 'll-xbar';
+    bar.hidden = true;
+    bar.innerHTML = '<div class="ll-xtools">' +
+      '<button type="button" class="ll-simp-btn" aria-expanded="false" aria-controls="ll-simple" hidden><span aria-hidden="true">☺</span> ' + XT.simpler + '<i class="ll-chev" aria-hidden="true"></i></button>' +
+      (check ? '' : '<button type="button" class="ll-tutor-btn" title="' + XT.tutorTitle + '"><span aria-hidden="true">✦</span> ' + XT.tutor + '</button>') +
+      '</div><div class="ll-simple" id="ll-simple" hidden></div><p class="ll-xmsg" role="status" hidden></p>';
+    host.parentNode.insertBefore(bar, host.nextSibling);
+    var simpBtn = bar.querySelector('.ll-simp-btn'), simpBox = bar.querySelector('.ll-simple');
+    var tutorBtn = bar.querySelector('.ll-tutor-btn'), msg = bar.querySelector('.ll-xmsg');
+    var setSimple = function (open) {
+      simpBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      simpBox.hidden = !open;
+    };
+    simpBtn.addEventListener('click', function () {
+      var open = simpBtn.getAttribute('aria-expanded') !== 'true';
+      setSimple(open);
+      store.set('ll-simpler-open', open ? 1 : 0);
+    });
+    chg.addEventListener('toggle', function () { store.set('ll-changes-open', chg.open ? 1 : 0); });
+    var ctx = function () {
+      return cur ? { track: trackKey, sceneId: cur.id, title: plain(cur.title), lang: isJa() ? 'ja' : 'en', text: lessonText(cur, deeper[cur.id]) } : null;
+    };
+    if (tutorBtn) tutorBtn.addEventListener('click', function () {
+      msg.hidden = true;
+      var go = function () { if (window.LLTutor && LLTutor.open && cur) LLTutor.open(ctx()); };
+      if (window.LLTutor) { go(); return; }
+      tutorBtn.disabled = true;
+      loadScript(near('tutor.js'), function () { tutorBtn.disabled = false; go(); }, function () {
+        tutorBtn.disabled = false;
+        msg.textContent = XT.tutorFail;
+        msg.hidden = false;
+      });
+    });
+    function paint(s) {
+      cur = s;
+      msg.hidden = true;
+      if (!s) { upd.hidden = true; chg.hidden = true; bar.hidden = true; return; }
+      var key = trackKey + '/' + s.id, note = (window.LL_CHANGES || {})[key];
+      var d = dates && dates[key] ? dates[key] : '';
+      if (note && note.date && note.date > d) d = note.date;
+      upd.hidden = !d;
+      upd.innerHTML = d ? XT.updated + ' <time datetime="' + d + '">' + niceDate(d) + '</time>' : '';
+      var lines = pickLang(note);
+      chg.hidden = !lines.length;
+      if (lines.length) {
+        var y = String(note.date || '').slice(0, 4) || String(new Date().getFullYear());
+        chg.innerHTML = '<summary><span class="ll-chg-t">' + XT.changed.replace('{y}', y) + '</span><small>' + XT.changedSmall + '</small><i class="ll-chev" aria-hidden="true"></i></summary>' +
+          '<ul>' + lines.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+        chg.open = !!store.get('ll-changes-open', 0);
+      } else chg.innerHTML = '';
+      var simple = pickLang((window.LL_SIMPLER || {})[s.id]);
+      simpBtn.hidden = !simple.length;
+      simpBox.innerHTML = simple.length ? '<p class="ll-simple-h">' + XT.simplerHead + '</p>' + simple.map(function (x) { return '<p>' + x + '</p>'; }).join('') : '';
+      setSimple(!!simple.length && !!store.get('ll-simpler-open', 0));
+      bar.hidden = !simple.length && !tutorBtn;
+      if (window.LLTutor && LLTutor.update) { try { LLTutor.update(ctx()); } catch (e) { /* the tutor's own problem */ } }
+    }
+    if (!window.LL_CHANGES) loadScript(near('changes.js'), function () { if (cur) paint(cur); });
+    if (!check && location.protocol !== 'file:' && window.fetch) {
+      fetch(near('../../../../assets/data/lesson-dates.json')).then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { if (j) { dates = j; if (cur) paint(cur); } }).catch(function () { /* no date */ });
+    }
+    return paint;
+  }
+
   LL.mountTrack = function (cfg) {
     var core = cfg.scenes.map(function (s) { s.level = lvKey(s.level); return s; });
     var adv = (window.LL_ADVANCED || []).map(function (s) { s.level = lvKey(s.level || 'adv'); return s; });
@@ -1180,7 +1450,10 @@
     var player = null, speed = 1;
 
     var side = document.querySelector('.side-h small');
-    if (side) side.textContent = side.textContent.replace(/\d+/, scenes.length);
+    if (side) {
+      side.textContent = side.textContent.replace(/\d+/, scenes.length);
+      if (cfg.lang && LANGS[cfg.lang]) side.textContent = side.textContent.replace(/·\s*[^·]*$/, '· ' + LANGS[cfg.lang].label);
+    }
 
     /* progress: which lessons this viewer has watched to the end, and which quizzes they passed */
     var parts0 = location.pathname.replace(/\\/g, '/').split('/');
@@ -1191,6 +1464,7 @@
     var totals = store.get('ll-total', {});
     totals[trackKey] = scenes.length;
     store.set('ll-total', totals);
+    var extras = lessonExtras(host, trackKey, deeper, /[?&]llcheck\b/.test(location.search));
     var sideH = document.querySelector('.side-h');
     var meter = document.createElement('div');
     meter.className = 'side-prog';
@@ -1211,6 +1485,7 @@
       watchedAll = store.get('ll-watched', {});
       watchedAll[trackKey] = watched;
       store.set('ll-watched', watchedAll);
+      if (window.RK && RK.log) RK.log('l');
       paintProgress();
     }
     function markMastered(id) {
@@ -1265,6 +1540,7 @@
       resEl.hidden = false;
       paintReview(true);
       cur = { id: 'review', title: '間隔をあけた復習' };
+      extras(null);
       document.getElementById('scene-title').textContent = '間隔をあけた復習';
       document.getElementById('scene-tag').innerHTML = cfg.title + ' · ' + '間違えた問題は 1 日後、3 日後、7 日後に再び出題されます';
       document.getElementById('scene-pillar').textContent = '見直し';
@@ -1336,6 +1612,7 @@
       renderResource(resEl, id, track);
       paintReview(false);
       cur = { id: id, title: r.title };
+      extras(null);
       document.documentElement.classList.toggle('ll-cs', id === 'cheatsheet');
       if (id === 'cheatsheet') {
         var canon = SITE + 'courses/live-learning/' + trackKey + '/index.html#cheatsheet';
@@ -1391,6 +1668,7 @@
       renderLab(labEl, hasLab(s.id) ? labs[s.id] : null);
       paintReview(false);
       cur = { id: s.id, title: s.title };
+      extras(s);
       document.getElementById('scene-count').textContent = (idx + 1) + ' / ' + scenes.length;
       document.title = s.title + ' · ' + cfg.title + ' · Live Learning';
       list.querySelectorAll('a').forEach(function (a) { a.classList.toggle('on', a.dataset.id === s.id); });
@@ -1452,6 +1730,29 @@
 
   /* ?llcheck — play every step of every lesson off-screen and report errors / missing ids
      into <pre id="llcheck"> (used by headless Chrome: --dump-dom). */
+  /* Visible stage text cut off by its box (overflow hidden, text wider than the box): the usual
+     symptom of a label that fits in English but not in Japanese. */
+  /* true when some text inside el runs past its inner (padding-box) edge, i.e. is really cut off */
+  function textOut(el, cs) {
+    var r = el.getBoundingClientRect(), k = r.width / (el.offsetWidth || 1) || 1;
+    var left = r.left + parseFloat(cs.borderLeftWidth) * k, right = r.right - parseFloat(cs.borderRightWidth) * k;
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), rg = document.createRange(), n;
+    while ((n = w.nextNode())) {
+      if (!n.nodeValue.trim()) continue;
+      rg.selectNodeContents(n);
+      var t = rg.getBoundingClientRect();
+      if (t.width && (t.right > right + 1.5 * k || t.left < left - 1.5 * k)) return true;
+    }
+    return false;
+  }
+  function clipped(root, seen) {
+    [].forEach.call(root.querySelectorAll('.stage *'), function (el) {
+      if (el.closest('.hidden') || !el.textContent.trim()) return;
+      var cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.opacity === '0' || !el.clientWidth || (cs.overflowX !== 'hidden' && cs.overflowX !== 'clip')) return;
+      if (el.scrollWidth > el.clientWidth + 2 && textOut(el, cs)) seen[el.id || ((el.parentNode.closest('[id]') || {}).id || '') + '>' + ((el.className + '').split(' ')[0] || el.tagName.toLowerCase())] = 1;
+    });
+  }
   function selfCheck(scenes) {
     var out = [], box = document.createElement('div');
     box.style.cssText = 'position:absolute;left:-9999px;top:0;width:900px';
@@ -1465,17 +1766,24 @@
       try {
         var h = document.createElement('div'); box.appendChild(h);
         var pl = new Player(h, s, { autoplay: false });
-        for (var k = 0; k < s.steps.length; k++) { pl.next(); pl.flushTimers(); pl.flushTimers(); }
+        var clip = Object.create(null);
+        for (var k = 0; k < s.steps.length; k++) { pl.next(); pl.flushTimers(); pl.flushTimers(); clipped(h, clip); }
         pl.jump(s.steps.length - 1);
         s.steps.forEach(function (st, k) {
           [].concat(st.line === undefined ? [] : st.line).forEach(function (l) { if (l >= s.code.split('\n').length) errs.push('step ' + (k + 1) + ' line ' + l + ' out of range'); });
         });
         pl.destroy();
       } catch (e) { errs.push('ERROR ' + e.message); }
+      var cl = Object.keys(clip || {});
+      if (cl.length) warns.push('clipped text: ' + cl.slice(0, 6).join(' ') + (cl.length > 6 ? ' +' + (cl.length - 6) : ''));
       var miss = LL.missing.filter(function (v, i, a) { return a.indexOf(v) === i; });
       if (miss.length) warns.push('missing ids: ' + miss.join(' '));
       var pr = practice[s.id];
       if (pr && pr.quiz) pr.quiz.forEach(function (q, i) { if (!(q.a >= 0 && q.a < q.o.length)) errs.push('quiz ' + (i + 1) + ' bad answer index'); });
+      if (pr && pr.tryit && pr.tryit.checks) {
+        if (!pr.tryit.solution) errs.push('tryit checks without solution');
+        else runChecks(pr.tryit.checks, pr.tryit.lang || 'python', pr.tryit.solution).forEach(function (r, i) { if (!r.ok) errs.push('tryit solution fails check ' + (i + 1)); });
+      }
       out.push((errs.length ? 'FAIL ' : warns.length ? 'warn ' : 'ok   ') + s.level + ' ' + s.id + ' steps=' + s.steps.length +
         ' deeper=' + (deeper[s.id] ? 'y' : 'n') + ' quiz=' + (pr && pr.quiz ? pr.quiz.length : 0) + ' try=' + (pr && pr.tryit ? 'y' : 'n') +
         (errs.concat(warns).length ? '  <<' + errs.concat(warns).join('; ') + '>>' : ''));

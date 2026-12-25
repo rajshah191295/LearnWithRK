@@ -1,0 +1,39 @@
+/* E-commerce — Foundations lessons (core.js). Every class and id is prefixed ecm1-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+.ecm1-li { font: 500 12.5px/1.35 var(--sans); color: var(--text); padding: 5px 8px; margin-top: 5px; border-radius: 7px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); }
+.ecm1-li b { color: var(--c, var(--text)); }
+.ecm1-model .hd, .ecm1-kpi .hd { white-space: normal; }
+.ecm1-model .ecm1-li:last-child { font-family: var(--mono); font-size: 12px; background: color-mix(in srgb, var(--c) 20%, transparent); }
+.ecm1-moral span { font-size: 15px; }
+.ecm1-title { font: 600 17px/1.3 var(--sans); color: var(--text); }
+.ecm1-title b { color: var(--accent); }
+.ecm1-read { font: 500 13.5px/1.35 var(--sans); padding: 8px 12px; text-align: center; }
+.ecm1-read b { font-family: var(--mono); color: var(--c); }
+.ecm1-base { background: var(--line-strong); border-radius: 2px; }
+.ecm1-bar { box-sizing: border-box; border-radius: 5px; background: color-mix(in srgb, var(--c, var(--blue)) 62%, var(--card)); border: 1.5px solid var(--c, var(--blue));
+  transition: opacity var(--t), transform var(--t), width var(--t); }
+.ecm1-val { text-align: center; font: 600 12.5px/1.3 var(--mono); color: var(--text); }
+.ecm1-lab { text-align: center; font: 500 11.5px/1.2 var(--sans); color: var(--muted); }
+/* value chain */
+.ecm1-node { box-sizing: border-box; border-radius: 12px; padding: 8px 10px 6px 34px; display: flex; flex-direction: column; gap: 3px; align-items: flex-start;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card)); }
+.ecm1-node b { font: 700 14px/1.2 var(--sans); color: var(--text); }
+.ecm1-node small { font: 500 11.5px/1.25 var(--sans); color: var(--muted); }
+.ecm1-node .chip { font-size: 11px; padding: 3px 7px; white-space: normal; }
+.ecm1-nk { position: absolute; left: 8px; top: 8px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
+  font: 700 11px/1 var(--mono); color: var(--badge-ink); background: var(--c, var(--gray)); }
+.ecm1-node.ecm1-on { border-color: var(--c); background: color-mix(in srgb, var(--c) 17%, var(--card));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 18%, transparent); }
+.ecm1-ord { font: 600 12.5px/1 var(--mono); padding: 7px 11px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); white-space: nowrap; z-index: 6;
+  box-shadow: 0 8px 18px -8px rgba(0, 0, 0, .45); }
+.ecm1-tag { text-align: center; font: 600 12px/1.25 var(--sans); padding: 5px 8px; border-radius: 999px; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card)); }
+/* funnel */
+.ecm1-flab { text-align: right; font: 600 13px/1.2 var(--sans); color: var(--text); }
+.ecm1-fnum { font: 700 14px/1.2 var(--mono); color: var(--text); }
+.ecm1-step { font: 600 12px/1.2 var(--mono); color: var(--muted); }
+.ecm1-cap { font: 500 11.5px/1.3 var(--mono); color: var(--muted); }
+.ecm1-gap { border: 2px dashed var(--red); border-radius: 12px; background: color-mix(in srgb, var(--red) 7%, transparent); }
+.ecm1-kpi { padding: 8px 12px; }
+.ecm1-kv { font: 500 12.5px/1.35 var(--mono); color: var(--text); }
+.ecm1-kv b { color: var(--c); }

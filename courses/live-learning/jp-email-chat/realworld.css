@@ -1,0 +1,40 @@
+/* Japanese Email & Chat Writing: Real world lessons (realworld.js). Every class and id starts with tjpemailcha-. */
+
+/* incident timeline */
+.tjpemailcha-tl { box-sizing: border-box; }
+.tjpemailcha-tlb { position: absolute; left: 30px; right: 8px; top: 8px; height: 8px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); }
+.tjpemailcha-tlb i { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--red); transition: width var(--t); }
+.tjpemailcha-ev { position: absolute; top: 20px; width: 80px; text-align: center; white-space: nowrap; transition: opacity var(--t), transform var(--t); }
+.tjpemailcha-ev b { display: block; font: 700 12px/1.2 var(--mono); color: var(--text); }
+.tjpemailcha-ev span { display: inline-block; margin-top: 2px; font: 600 11.5px/1.3 var(--sans); padding: 1px 6px; border-radius: 6px; color: var(--text); background: var(--surface-2); }
+.tjpemailcha-ev.tjpemailcha-on span { background: var(--accent); color: var(--accent-ink); }
+.tjpemailcha-ev::before { content: ''; position: absolute; left: var(--dx, 36px); top: -16px; width: 8px; height: 8px; border-radius: 50%; background: var(--text); border: 2px solid var(--stage); }
+.tjpemailcha-wds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.tjpemailcha-wd { padding: 12px; border-radius: 10px; background: color-mix(in srgb, var(--red) 8%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--red) 35%, transparent); }
+.tjpemailcha-wd b { display: block; font: 700 20px/1.3 var(--sans); color: var(--text); }
+.tjpemailcha-wd .tjpemailcha-ro { margin: 0; display: block; }
+.tjpemailcha-wd small { font: 500 12.5px/1.3 var(--sans); color: var(--muted); }
+
+/* time zones */
+.tjpemailcha-hrs { position: relative; height: 18px; }
+.tjpemailcha-hrs span { position: absolute; top: 0; transform: translateX(-50%); font: 600 11px/1.2 var(--mono); color: var(--muted); }
+.tjpemailcha-bar { position: relative; height: 34px; margin-top: 8px; }
+.tjpemailcha-bar span { position: absolute; left: 0; top: 8px; width: 92px; font: 600 11.5px/1.2 var(--sans); color: var(--text); }
+.tjpemailcha-bar i { position: absolute; top: 4px; height: 26px; border-radius: 8px; background: color-mix(in srgb, var(--c) 40%, var(--card)); border: 2px solid var(--c); }
+.tjpemailcha-ov { position: absolute; top: 24px; height: 108px; border-radius: 8px; border: 2px dashed var(--green); background: color-mix(in srgb, var(--green) 14%, transparent); opacity: 0; transition: opacity var(--t); }
+.tjpemailcha-ov b { position: absolute; left: 0; right: 0; bottom: 3px; text-align: center; font: 700 11.5px/1.2 var(--mono); color: var(--green); white-space: nowrap; }
+.tjpemailcha-sl { position: absolute; top: 34px; height: 64px; display: grid; place-items: center; border-radius: 6px; font: 700 13px/1 var(--sans); color: #fff; background: var(--purple); opacity: 0; transition: opacity var(--t); }
+.tjpemailcha-cd { display: flex; align-items: baseline; gap: 14px; padding: 9px 12px; margin-top: 7px; border-radius: 10px; background: color-mix(in srgb, var(--gray) 9%, transparent); transition: background-color var(--t); }
+.tjpemailcha-cd b { font: 700 16px/1.3 var(--sans); color: var(--text); }
+.tjpemailcha-cd small { font: 500 12.5px/1.3 var(--mono); color: var(--muted); }
+.tjpemailcha-cd.tjpemailcha-bad { background: color-mix(in srgb, var(--red) 16%, transparent); }
+.tjpemailcha-cd.tjpemailcha-bad b { text-decoration: line-through; text-decoration-color: var(--red); }
+.tjpemailcha-cd.tjpemailcha-good { background: color-mix(in srgb, var(--green) 14%, transparent); }
+
+/* ai draft */
+.tjpemailcha-src { font: 500 13.5px/1.45 var(--sans); color: var(--text); font-style: italic; }
+.tjpemailcha-cnt { box-sizing: border-box; text-align: center; padding: 8px; border-radius: 12px; border: 2px solid var(--green); background: color-mix(in srgb, var(--green) 10%, var(--card)); font: 600 14px/1.3 var(--sans); color: var(--text); }
+.tjpemailcha-cnt b { font-size: 20px; color: var(--green); }
+#tjpemailcha-in-mail .tjpemailcha-mr { padding: 1px 4px; }
+#tjpemailcha-in-mail .tjpemailcha-mj { font-size: 12.5px; line-height: 1.38; }
+#tjpemailcha-in-mail .tjpemailcha-mj small { font-size: 10.5px; line-height: 1.15; }

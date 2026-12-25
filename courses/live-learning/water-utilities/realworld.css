@@ -1,0 +1,39 @@
+/* Water & Utilities: Real-world lessons. Every class and id starts with twaterutili- (shared kit in core.css). */
+
+/* ---------- r1 NRW case ---------- */
+.twaterutili-r1-tbl { width: 100%; border-collapse: collapse; font: 500 12px/1.25 var(--mono); color: var(--text); }
+.twaterutili-r1-tbl th { text-align: right; font: 600 11px/1.2 var(--mono); color: var(--muted); padding: 2px 5px; border-bottom: 1px solid var(--line-strong); }
+.twaterutili-r1-tbl td { padding: 3px 5px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.twaterutili-r1-tbl td:first-child { text-align: left; font-family: var(--sans); white-space: normal; }
+.twaterutili-r1-tbl td:last-child { font-weight: 700; color: var(--green); }
+.twaterutili-r1-tbl tr.twaterutili-r1-nrw td { font-weight: 700; }
+.twaterutili-r1-r { display: grid; grid-template-columns: 150px 1fr 48px; align-items: center; gap: 8px; font: 500 12px/1.3 var(--sans); margin-top: 3px; opacity: .45; transition: opacity var(--t); }
+.twaterutili-r1-r.twaterutili-on { opacity: 1; }
+.twaterutili-r1-r .twaterutili-hbar { margin-top: 0; }
+.twaterutili-r1-r b { font-weight: 600; }
+.twaterutili-r1-r em { font: 700 12px/1.2 var(--mono); font-style: normal; text-align: right; white-space: nowrap; }
+
+/* ---------- r2 Japan market ---------- */
+.twaterutili-r2-fc { stroke-dasharray: 6 5; }
+.twaterutili-r2-v { font-weight: 700; fill: var(--text); }
+.twaterutili-r2-bar { box-sizing: border-box; }
+.twaterutili-r2-bar > i { position: absolute; left: 12px; right: 12px; bottom: 30px; height: calc(84px * var(--v, 0) / 100); background: color-mix(in srgb, var(--c) 70%, transparent); border-radius: 5px 5px 0 0; }
+.twaterutili-r2-bar > em { position: absolute; left: -6px; right: -6px; bottom: calc(32px + 84px * var(--v, 0) / 100); text-align: center; font: 700 12px/1.2 var(--mono); font-style: normal; color: var(--text); }
+.twaterutili-r2-bar > span { position: absolute; left: -8px; right: -8px; bottom: 0; height: 28px; text-align: center; font: 500 11px/1.25 var(--sans); color: var(--muted); }
+.twaterutili-r2-line { height: 0; border-top: 2px dashed var(--green); z-index: 3; transition: transform var(--t), left var(--t), top var(--t); }
+.twaterutili-r2-k { display: flex; flex-direction: column; font: 500 11.5px/1.25 var(--sans); padding: 3px 6px; margin-top: 3px; border-radius: 6px; border-left: 3px solid var(--line-strong); opacity: .4; transition: opacity var(--t), background-color var(--t); }
+.twaterutili-r2-k b { font-weight: 700; }
+.twaterutili-r2-k span { color: var(--muted); font-size: 11px; }
+.twaterutili-r2-k.twaterutili-on { opacity: 1; border-left-color: var(--purple); }
+.twaterutili-r2-k.twaterutili-hl { background: color-mix(in srgb, var(--purple) 16%, transparent); box-shadow: none; }
+
+/* ---------- r3 burst incident ---------- */
+.twaterutili-r3-v { box-sizing: border-box; height: 22px; text-align: center; font: 700 10.5px/18px var(--mono); border-radius: 5px; background: var(--card); border: 2px solid var(--blue); color: var(--text); z-index: 5; transition: background-color var(--t), border-color var(--t), color var(--t); }
+.twaterutili-r3-v.twaterutili-r3-shut { background: var(--red); border-color: var(--red); color: #fff; }
+.twaterutili-r3-v.twaterutili-r3-open { background: var(--green); border-color: var(--green); color: #fff; }
+.twaterutili-r3-burst { width: 16px; height: 16px; border-radius: 50%; background: var(--red); z-index: 6; box-shadow: 0 0 0 5px color-mix(in srgb, var(--red) 30%, transparent); }
+.wire.twaterutili-dry.drawn { stroke: var(--red); stroke-dasharray: 6 5; opacity: .7; }
+.twaterutili-r3-t { display: grid; grid-template-columns: 44px 1fr; gap: 6px; font: 500 11.5px/1.3 var(--sans); padding: 3px 4px; margin-top: 2px; border-radius: 6px; opacity: .25; transition: opacity var(--t), background-color var(--t); }
+.twaterutili-r3-t b { font: 700 11.5px/1.3 var(--mono); }
+.twaterutili-r3-t.twaterutili-on { opacity: 1; }
+.twaterutili-r3-t.twaterutili-r3-now { background: color-mix(in srgb, var(--amber) 18%, transparent); }

@@ -1,0 +1,48 @@
+/* pro lessons: every class and id starts with tcodinginte- (shared pieces live in core.css) */
+
+/* pattern spotting: prompt cards and pattern bins */
+.tcodinginte-prompt, .tcodinginte-bin {
+  box-sizing: border-box; display: flex; align-items: center; padding: 5px 11px; border-radius: 10px;
+  font: 500 12.5px/1.3 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.tcodinginte-bin { font: 700 13.5px/1.2 var(--mono); justify-content: center; text-align: center; }
+.tcodinginte-prompt.tcodinginte-hot, .tcodinginte-bin.tcodinginte-hot { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--gray)) 30%, transparent); }
+.wire.tcodinginte-sp-wire { stroke: var(--c, var(--line-strong)); stroke-width: 2.6; }
+
+/* interview timeline */
+.tcodinginte-seg {
+  box-sizing: border-box; padding: 4px 6px; border-radius: 8px; display: flex; flex-direction: column; justify-content: center;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--blue)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--blue)) 16%, var(--card));
+}
+.tcodinginte-seg b { font: 700 11.5px/1.15 var(--sans); color: var(--text); }
+.tcodinginte-seg i { font: 500 10.5px/1.2 var(--mono); font-style: normal; color: var(--muted); }
+.tcodinginte-bar {
+  box-sizing: border-box; border-radius: 6px; padding: 0 6px; display: flex; align-items: center;
+  font: 600 11px/1 var(--mono); color: var(--text); white-space: nowrap;
+  border: 1.5px solid var(--c, var(--blue)); background: color-mix(in srgb, var(--c, var(--blue)) 25%, var(--card));
+}
+.tcodinginte-bar.tcodinginte-ghost { border-style: dashed; background: transparent; }
+.tcodinginte-lab2 { font: 600 12px/1.2 var(--sans); color: var(--muted); text-align: right; }
+.tcodinginte-axis3 { height: 2px; background: var(--line-strong); }
+.tcodinginte-axis3 span { position: absolute; top: 6px; transform: translateX(-50%); font: 500 11px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.tcodinginte-bubble {
+  box-sizing: border-box; padding: 9px 12px; border-radius: 12px 12px 12px 3px;
+  font: 500 13px/1.45 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.tcodinginte-bubble.tcodinginte-me { border-radius: 12px 12px 3px 12px; }
+
+/* rate limiter timeline */
+.tcodinginte-dot {
+  box-sizing: border-box; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font: 700 12px/1 var(--mono); color: var(--text);
+  border: 2px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 22%, var(--card));
+}
+.tcodinginte-dot.dim { opacity: .35; }
+.tcodinginte-dot.tcodinginte-hot { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--gray)) 35%, transparent); }
+#tcodinginte-rl-win { height: 52px; }
+#tcodinginte-rl-log .row { gap: 6px; }

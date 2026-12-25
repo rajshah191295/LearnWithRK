@@ -1,0 +1,42 @@
+/* Regular Expressions track: shared stage pieces (all levels use them) + core lessons.
+ * Every class and id starts with tregex- */
+.tregex-row { display: flex; font: 600 15px/1 var(--mono); border-radius: 8px; }
+.tregex-row.sm { font-size: 13px; }
+.tregex-row.jp { font-family: var(--sans); font-size: 16px; }
+.tregex-ch {
+  display: inline-block; flex: none; text-align: center; padding: 8px 0; color: var(--text);
+  background: color-mix(in srgb, var(--line) 45%, var(--card));
+  border-top: 2px solid transparent; border-bottom: 2px solid transparent;
+  transition: background-color var(--t), color var(--t), border-color var(--t);
+}
+.tregex-row.sm .tregex-ch { padding: 5px 0; }
+.tregex-ch:first-child { border-radius: 8px 0 0 8px; }
+.tregex-ch:last-child { border-radius: 0 8px 8px 0; }
+.tregex-ch.tregex-sp { color: color-mix(in srgb, var(--muted) 55%, transparent); }
+.tregex-ch.tregex-m { background: color-mix(in srgb, var(--amber) 38%, var(--card)); border-color: color-mix(in srgb, var(--amber) 80%, transparent); }
+.tregex-ch.tregex-g1 { background: color-mix(in srgb, var(--blue) 34%, var(--card)); border-color: var(--blue); }
+.tregex-ch.tregex-g2 { background: color-mix(in srgb, var(--green) 34%, var(--card)); border-color: var(--green); }
+.tregex-ch.tregex-g3 { background: color-mix(in srgb, var(--purple) 34%, var(--card)); border-color: var(--purple); }
+.tregex-ch.tregex-x { background: color-mix(in srgb, var(--red) 30%, var(--card)); border-color: color-mix(in srgb, var(--red) 70%, transparent); }
+.tregex-ch.tregex-look { background: color-mix(in srgb, var(--purple) 14%, var(--card)); border-bottom: 2px dashed var(--purple); border-top-color: transparent; }
+.tregex-ch.tregex-hot { color: var(--red); text-decoration: underline 2px; text-underline-offset: 3px; }
+.tregex-ch.tregex-s { border-top-left-radius: 7px; border-bottom-left-radius: 7px; box-shadow: inset 2px 0 0 var(--stage); }
+.tregex-ch.tregex-e { border-top-right-radius: 7px; border-bottom-right-radius: 7px; box-shadow: inset -2px 0 0 var(--stage); }
+.tregex-ch.tregex-s.tregex-e { box-shadow: inset 2px 0 0 var(--stage), inset -2px 0 0 var(--stage); }
+.tregex-caret { text-align: center; color: var(--red); font-size: 16px; line-height: 1; }
+.tregex-pat { font-size: 17px; letter-spacing: .01em; }
+.tregex-code { font: 500 14px/1.5 var(--mono); word-break: break-all; }
+.tregex-small { font-size: 13.5px; color: var(--muted); margin-top: 8px; line-height: 1.4; }
+.tregex-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.tregex-chips .chip { padding: 5px 9px; }
+[id^="tregex-"] .field b { white-space: normal; text-align: right; }
+.tregex-bar { position: absolute; width: 2px; height: 40px; background: var(--red); border-radius: 2px; }
+/* table of checks: name + cells */
+.tregex-tab { font: 13px/1.2 var(--mono); }
+.tregex-tab .tr { display: flex; align-items: center; border-top: 1px solid var(--line); min-height: 30px; }
+.tregex-tab .tr.th { font: 600 12px var(--sans); color: var(--muted); border-top: 0; }
+.tregex-tab .td { flex: none; padding: 4px 6px; }
+.tregex-tab .ok { color: var(--green); font-weight: 700; }
+.tregex-tab .no { color: var(--red); font-weight: 700; }
+.tregex-tab .tr.hot { background: color-mix(in srgb, var(--red) 12%, transparent); }
+.field.tregex-tight { padding: 4px 8px; margin-top: 4px; }

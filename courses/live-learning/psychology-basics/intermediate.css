@@ -1,0 +1,69 @@
+/* Psychology Basics track: Intermediate stage visuals (intermediate.js). Every class and id starts with psy2-. */
+.psy2-sm { font: 500 12.5px/1.4 var(--sans); color: var(--muted); white-space: normal; }
+
+/* people */
+.psy2-fig { text-align: center; z-index: 3; }
+.psy2-svg { display: block; width: 64px; height: 64px; overflow: visible; }
+.psy2-svg .psy2-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.psy2-svg .psy2-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.psy2-svg .psy2-eye { fill: var(--text); }
+.psy2-svg .psy2-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.psy2-fig:not(.psy2-hap):not(.psy2-sad) .psy2-mo-ok, .psy2-fig.psy2-hap .psy2-mo-hap, .psy2-fig.psy2-sad .psy2-mo-sad { opacity: 1; }
+.psy2-fig b, .psy2-fig small { display: block; width: 140px; margin-left: -38px; text-align: center; white-space: nowrap; }
+.psy2-fig b { font: 700 13px/1.2 var(--sans); color: var(--text); margin-top: 3px; }
+.psy2-fig small { font: 500 12px/1.2 var(--mono); color: var(--muted); }
+.psy2-bub { box-sizing: border-box; padding: 8px 12px; border-radius: 12px; font: 500 13.5px/1.35 var(--sans); color: var(--text); border: 2px solid color-mix(in srgb, var(--c) 60%, transparent); background: color-mix(in srgb, var(--c) 10%, var(--card)); z-index: 4; }
+.psy2-bub::after { content: ''; position: absolute; left: -7px; top: 18px; width: 11px; height: 11px; transform: rotate(45deg); background: inherit; border: 0 solid color-mix(in srgb, var(--c) 60%, transparent); border-left-width: 2px; border-bottom-width: 2px; }
+
+/* motivation */
+.psy2-scale { position: relative; height: 12px; margin: 10px 4px 6px; border-radius: 6px; background: linear-gradient(90deg, var(--amber), var(--green)); }
+.psy2-pt { position: absolute; top: -5px; left: 50%; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; background: var(--card); border: 3px solid var(--text); transition: left var(--t); }
+.psy2-ends { display: flex; justify-content: space-between; font: 500 12px/1.2 var(--sans); color: var(--muted); }
+.psy2-need { display: grid; grid-template-columns: 96px 1fr 30px; align-items: center; gap: 8px; margin-top: 8px; }
+.psy2-need span { font: 600 12.5px/1.2 var(--sans); color: var(--text); white-space: nowrap; }
+.psy2-need b { font: 700 13px/1 var(--mono); color: var(--text); text-align: right; }
+.psy2-trk { height: 14px; border-radius: 7px; background: var(--surface-2); }
+.psy2-trk i { display: block; height: 100%; border-radius: 7px; background: var(--c); transition: width var(--t), background-color var(--t); }
+.psy2-act { margin: 3px 0 0 104px; font: 500 11.5px/1.2 var(--mono); color: var(--green); }
+.psy2-avg { margin-top: 10px; font: 700 13px/1.2 var(--mono); color: var(--text); text-align: right; }
+.psy2-u { display: block; width: 336px; height: 112px; overflow: visible; }
+.psy2-u text, .psy2-hrs text { font: 500 11px var(--mono); fill: var(--muted); }
+.psy2-ax { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+.psy2-uc { fill: none; stroke: var(--purple); stroke-width: 3; }
+.psy2-upt { fill: var(--accent); stroke: var(--card); stroke-width: 2; transition: cx var(--t), cy var(--t); }
+
+/* habits */
+.psy2-flow { display: flex; align-items: center; gap: 6px; margin-top: 4px; flex-wrap: wrap; }
+.psy2-ic { font: 600 12.5px/1 var(--sans); padding: 6px 8px; border-radius: 8px; background: var(--surface-2); color: var(--text); white-space: nowrap; transition: opacity var(--t); }
+.psy2-plus, .psy2-arr { font: 700 15px/1 var(--mono); color: var(--muted); transition: opacity var(--t); }
+.psy2-bars { display: flex; align-items: flex-end; gap: 14px; height: 92px; margin: 10px 0 4px 8px; }
+.psy2-col { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.psy2-col i { display: block; width: 30px; border-radius: 5px 5px 0 0; background: var(--blue); }
+.psy2-col span { font: 600 11px/1 var(--mono); color: var(--muted); }
+.psy2-op { margin-top: 10px; padding: 8px 10px; border-radius: 10px; background: var(--surface-2); display: grid; gap: 4px; }
+.psy2-op span { font: 600 13px/1.3 var(--sans); color: var(--text); }
+.psy2-op em { font: 500 12.5px/1.3 var(--sans); font-style: normal; color: var(--muted); }
+.psy2-op b { font: 700 12.5px/1 var(--mono); color: var(--c); }
+.psy2-srow { display: flex; align-items: center; gap: 5px; margin-top: 8px; }
+.psy2-srow span { width: 110px; font: 600 12.5px/1.2 var(--sans); color: var(--text); white-space: nowrap; }
+.psy2-sq { display: inline-block; width: 24px; height: 24px; border-radius: 6px; text-align: center; font: 700 13px/24px var(--mono); font-style: normal; color: var(--muted); background: var(--surface-2); }
+.psy2-sq.on { color: var(--badge-ink); background: var(--amber); }
+.psy2-loop { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+.psy2-ln { --c: var(--gray); font: 600 12.5px/1.2 var(--sans); padding: 7px 9px; border-radius: 9px; color: var(--text); background: color-mix(in srgb, var(--c) 16%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c) 60%, transparent); white-space: nowrap; }
+.psy2-back { margin-top: 10px; font: 500 12px/1.2 var(--mono); color: var(--muted); }
+
+/* emotion and stress */
+.psy2-step { font: 600 13px/1.3 var(--sans); color: var(--text); padding: 8px 10px; }
+.psy2-hrs { display: block; width: 356px; height: 122px; }
+.psy2-hrs .wire { stroke-width: 3; }
+.psy2-hg { stroke: var(--green) !important; }
+.psy2-hr { stroke: var(--red) !important; }
+.psy2-rg { display: grid; grid-template-columns: 96px 1fr; gap: 8px; align-items: start; margin-top: 8px; }
+.psy2-rg b { font: 700 12.5px/1.3 var(--sans); color: var(--c); }
+.psy2-rg span { font: 500 12.5px/1.3 var(--sans); color: var(--text); }
+.psy2-note { margin-top: 10px; font: 600 12px/1.3 var(--mono); color: var(--amber); }
+.psy2-hrs text.psy2-tho { fill: var(--amber); font-weight: 700; font-size: 12px; }
+.psy2-hrs text.psy2-tg { fill: var(--green); font-weight: 700; font-size: 12px; }
+.psy2-hrs text.psy2-tr { fill: var(--red); font-weight: 700; font-size: 12px; }
+.psy2-hrs text { transition: opacity var(--t); }
+.stage .psy2-hrs text.hidden { transform: none; }

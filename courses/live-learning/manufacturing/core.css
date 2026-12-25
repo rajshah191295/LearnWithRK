@@ -1,0 +1,71 @@
+/* Manufacturing track — shared stage pieces (mfg-*) used by every level, plus Foundations visuals (mfg1-*). */
+
+/* ---------- shared: bar rows ---------- */
+.mfg-brow { display: grid; grid-template-columns: var(--lw, 110px) 1fr auto; align-items: center; gap: 8px; margin-top: 7px; }
+.mfg-brow > span { font: 500 12px/1.25 var(--mono); color: var(--text); }
+.mfg-btr { position: relative; height: 14px; border-radius: 7px; background: var(--surface-2); }
+.mfg-bf { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 7px; background: var(--c, var(--gray)); transition: width var(--t); }
+.mfg-brow > b { font: 700 12.5px/1 var(--mono); color: var(--text); min-width: 52px; text-align: right; white-space: nowrap; }
+.mfg-brow.mfg-hot > span, .mfg-brow.mfg-hot > b { color: var(--red); }
+
+/* ---------- shared: tables ---------- */
+.mfg-tbl { display: grid; gap: 3px; font: 12px/1.2 var(--mono); }
+.mfg-tbl > div { padding: 5px 5px; border-radius: 6px; text-align: center; min-height: 15px; color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, transparent); transition: background-color var(--t), color var(--t); }
+.mfg-tbl > .mfg-th { font-weight: 700; color: var(--muted); background: transparent; }
+.mfg-tbl > .mfg-rh { text-align: left; font-weight: 600; background: transparent; }
+.mfg-tbl > .mfg-hot { background: color-mix(in srgb, var(--amber) 32%, var(--card)); font-weight: 700; }
+.mfg-tbl > .mfg-bad { background: color-mix(in srgb, var(--red) 26%, var(--card)); font-weight: 700; }
+.mfg-tbl > .mfg-good { background: color-mix(in srgb, var(--green) 26%, var(--card)); font-weight: 700; }
+
+/* ---------- shared: nodes, chips, notes, wires ---------- */
+.mfg-node { text-align: center; font: 600 13px/1.25 var(--sans); padding: 8px 8px; }
+.mfg-node small { display: block; font: 500 11.5px/1.3 var(--sans); color: var(--muted); margin-top: 3px; }
+.mfg-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.mfg-chips .chip { white-space: normal; line-height: 1.25; }
+.mfg-txt { font: 500 12.5px/1.4 var(--sans); color: var(--text); }
+.mfg-txt b { font-weight: 700; }
+.mfg-big { font: 800 26px/1.1 var(--mono); color: var(--c, var(--text)); text-align: center; }
+.mfg-cap { font: 500 11.5px/1.3 var(--mono); color: var(--muted); margin-top: 6px; }
+.mfg-tag { font: 700 12px/1 var(--mono); text-align: center; padding: 5px 9px; border-radius: 999px; white-space: nowrap;
+  color: var(--badge-ink); background: var(--c, var(--gray)); box-shadow: 0 6px 14px -8px var(--c, var(--gray)); }
+.wire.mfg-blue { stroke: var(--blue); }
+.wire.mfg-green { stroke: var(--green); }
+.wire.mfg-red { stroke: var(--red); }
+.wire.mfg-amber { stroke: var(--amber); }
+.wire.mfg-purple { stroke: var(--purple); }
+.card .hd { white-space: normal; }
+
+/* ---------- 1. value chain ---------- */
+.mfg1-stack { display: flex; height: 26px; border-radius: 8px; overflow: hidden; background: var(--surface-2); margin: 4px 0 8px; }
+.mfg1-stack i { display: block; height: 100%; width: 0; transition: width var(--t); }
+.mfg1-stack .mfg1-sm { background: var(--blue); }
+.mfg1-stack .mfg1-sl { background: var(--purple); }
+.mfg1-stack .mfg1-so { background: var(--amber); }
+.mfg1-stack .mfg1-sg { background: var(--green); }
+.mfg1-key { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.mfg1-key.mfg1-km { background: var(--blue); }
+.mfg1-key.mfg1-kl { background: var(--purple); }
+.mfg1-key.mfg1-ko { background: var(--amber); }
+.mfg1-key.mfg1-kg { background: var(--green); }
+.mfg1-cost .field { margin-top: 4px; padding: 4px 8px; }
+
+/* ---------- 2. production types ---------- */
+.mfg1-plot { position: relative; height: 262px; border-left: 2px solid var(--line-strong); border-bottom: 2px solid var(--line-strong); margin: 4px 4px 0 8px; }
+.mfg1-ax { position: absolute; font: 500 11.5px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.mfg1-ax.mfg1-axy { left: 6px; top: 2px; }
+.mfg1-ax.mfg1-axx { right: 2px; bottom: 4px; }
+.mfg1-rows .field { margin-top: 6px; padding: 6px 8px; position: relative; }
+.mfg1-rows .field i { flex: 1; }
+.mfg1-ord { display: none; font: 700 11.5px/1 var(--mono); font-style: normal; color: var(--red); white-space: nowrap; }
+.mfg1-rows .field.mfg1-cut { box-shadow: 0 -3px 0 0 var(--red); }
+.mfg1-rows .field.mfg1-cut .mfg1-ord { display: inline; }
+.mfg1-str .chip.mfg1-on { box-shadow: 0 0 0 2px var(--c); font-weight: 700; }
+
+/* ---------- 3. BOM and routing ---------- */
+.mfg1-q { font: 700 13px/1 var(--mono); padding: 4px 8px; }
+.mfg1-n { font: 700 13px/1 var(--mono); text-align: center; color: var(--blue); }
+.mfg1-lt { display: flex; height: 26px; border-radius: 8px; overflow: hidden; background: var(--surface-2); margin: 6px 0 8px; }
+.mfg1-lt i { display: block; height: 100%; width: 0; transition: width var(--t); }
+.mfg1-lt .mfg1-lr { background: var(--green); }
+.mfg1-lt .mfg1-lq { background: var(--red); opacity: .75; }

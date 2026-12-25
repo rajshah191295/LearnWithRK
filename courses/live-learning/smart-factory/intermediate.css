@@ -1,0 +1,52 @@
+/* Industrial IoT & Smart Factory track: Intermediate visuals (smf5- … smf8-). Shared smf-* pieces are in core.css. */
+
+/* ---------- 5. protocols ---------- */
+.smf5-pair { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.smf5-pair .chip { font-size: 12px; padding: 5px 9px; }
+.smf5-regs { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 4px; margin-top: 6px; }
+.smf5-regs span { font: 500 10.5px/1.2 var(--mono); color: var(--muted); text-align: center; grid-row: 1; }
+.smf5-regs b { font: 700 13px/1.2 var(--mono); text-align: center; grid-row: 2; padding: 4px 0; border-radius: 6px;
+  background: color-mix(in srgb, var(--gray) 16%, transparent); }
+.smf5-tree { font: 500 12px/1.4 var(--sans); margin-top: 4px; }
+.smf5-tree > div:first-child { font: 700 12.5px/1.4 var(--mono); }
+.smf5-tree .smf5-t1 { padding-left: 12px; border-left: 2px solid color-mix(in srgb, var(--blue) 50%, transparent); }
+.smf5-tree .smf5-t2 { padding-left: 26px; font-size: 11.5px; color: var(--muted); border-left: 2px solid color-mix(in srgb, var(--blue) 50%, transparent); }
+.smf5-tree + .smf-chips, .smf5-regs + .field { margin-top: 6px; }
+#smf5-mbs, #smf5-uasec, #smf5-mqc { margin-top: 6px; }
+.smf5-subs { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.smf5-subs .chip { font-size: 11.5px; padding: 4px 8px; }
+.smf5-topic { font: 600 11px/1.35 var(--mono); color: var(--amber); margin-top: 6px; word-break: break-all; }
+
+/* ---------- 6. edge and cloud ---------- */
+#smf6-num .field i { font-size: 12px; }
+
+/* ---------- 7. historian ---------- */
+.smf7-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.smf7-row span { font: 700 14px/1.3 var(--mono); }
+.smf7-row i { display: block; font: 600 10.5px/1.2 var(--mono); font-style: normal; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 2px; }
+.smf7-trend { fill: none; stroke: var(--amber); stroke-width: 2.4; stroke-linejoin: round; transition: opacity var(--t); }
+.smf7-pt { fill: var(--blue); }
+.smf7-pt.smf7-k { fill: var(--amber); r: 4; }
+.smf7-pt.smf7-dim { opacity: .22; }
+.smf7-pt.smf7-badpt { fill: var(--red); }
+.smf7-pt.smf-off { opacity: 0; }
+.smf7-redv { background: var(--red); color: var(--badge-ink); }
+
+/* ---------- 8. OEE from signals ---------- */
+.smf8-bar { position: relative; width: 450px; height: 30px; margin: 8px 0 6px; border-radius: 6px; overflow: hidden;
+  background: color-mix(in srgb, var(--green) 45%, var(--card)); }
+.smf8-down { position: absolute; top: 0; bottom: 0; background: var(--red); opacity: 0; transition: opacity var(--t); }
+.smf8-bar.smf8-show-down .smf8-down { opacity: 1; }
+.smf8-ticks i { position: absolute; top: 6px; bottom: 6px; width: 2px; margin-left: -1px; background: var(--amber); opacity: 0; transition: opacity var(--t); }
+.smf8-bar.smf8-show-ticks .smf8-ticks i { opacity: 1; }
+.smf8-key { display: flex; gap: 14px; font: 500 11.5px/1.2 var(--mono); color: var(--muted); }
+.smf8-key span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.smf8-kr::before { background: color-mix(in srgb, var(--green) 45%, var(--card)); }
+.smf8-kd::before { background: var(--red); }
+.smf8-km::before { background: var(--amber); width: 3px !important; }
+#smf8-paper .smf-txt { margin-top: 6px; }
+/* right column of the historian lesson: label above value, so long labels (also in Japanese) fit */
+#smf7-vol .field, #smf7-cmp .field, #smf7-agg .field { display: block; padding: 4px 8px; margin-top: 4px; }
+#smf7-vol .field i, #smf7-cmp .field i, #smf7-agg .field i { display: block; font-size: 11px; }
+#smf7-vol .field b, #smf7-cmp .field b, #smf7-agg .field b { padding: 0; font-size: 13px; }
+#smf7-agg .field b.smf7-redv { padding: 1px 5px; }

@@ -1,0 +1,33 @@
+/* English Writing for Engineers: Advanced lessons (ADRs, kinds of docs, tone).
+ * Shared pieces are in core.css. Every class and id starts with ewr-. */
+
+/* ---------- 7. ADR ---------- */
+.ewr-adt { font: 700 14.5px/1.35 var(--sans); padding: 3px 7px 6px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+.ewr-pill {
+  --c: var(--gray); display: inline-block; padding: 1px 9px; border-radius: 999px; font: 700 12px/1.5 var(--mono);
+  border: 1.5px solid color-mix(in srgb, var(--c) 60%, transparent); background: color-mix(in srgb, var(--c) 16%, var(--card)); color: var(--c);
+  transition: background-color var(--t), color var(--t), border-color var(--t);
+}
+.ewr-stl { font: 600 12.5px/1.6 var(--mono); }
+.ewr-grid { display: grid; grid-template-columns: 1fr 44px 44px 44px 40px; gap: 4px 4px; align-items: center; font: 500 12px/1.25 var(--sans); }
+.ewr-grid i { font: 600 10.5px/1.2 var(--mono); font-style: normal; color: var(--muted); text-align: center; }
+.ewr-grid b { font-weight: 600; padding: 3px 5px; border-radius: 6px; transition: background-color var(--t); }
+.ewr-grid span { text-align: center; font-family: var(--mono); }
+.ewr-grid .ewr-tot { font-weight: 800; color: var(--purple); border-radius: 6px; padding: 3px 0; transition: background-color var(--t); }
+.ewr-grid .ewr-win1 { background: color-mix(in srgb, var(--green) 22%, transparent); color: var(--text); }
+
+/* ---------- 8. docs map + README ---------- */
+.ewr-dim2 { color: var(--muted); }
+.ewr-gone { opacity: .35; }
+.ewr-rm-h { font: 700 14px/1.4 var(--mono); color: var(--green); margin-top: 6px; }
+.ewr-rm-p { font-size: 13.5px; }
+.ewr-rm-c { font: 500 12.5px/1.4 var(--mono); background: var(--surface-2); }
+
+/* ---------- 9. tone: certainty ladder ---------- */
+.ewr-lad { display: grid; grid-template-columns: 58px 90px 1fr; gap: 8px; align-items: center; padding: 3px 5px; margin-top: 3px; border-radius: 7px; transition: background-color var(--t); }
+.ewr-lad b { font: 700 14px/1.2 var(--mono); color: var(--purple); }
+.ewr-lad small { font: 500 12px/1.25 var(--sans); color: var(--muted); }
+.ewr-lad .ewr-track { margin-top: 0; }
+.ewr-lad .ewr-fill { background: var(--purple); }
+.ewr-lad.ewr-on { background: color-mix(in srgb, var(--purple) 16%, transparent); }
+#ewr-a3-rec { text-align: left; border-radius: 12px; font-size: 13.5px; }

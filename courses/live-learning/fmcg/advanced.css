@@ -1,0 +1,8 @@
+/* adv lessons: every class and id starts with tfmcg- (shared kit styles live in core.css) */
+.tfmcg-pack .tfmcg-row small { flex: 0 0 86px; }
+.tfmcg-pack .tfmcg-row b { white-space: normal; text-align: right; font-weight: 600; font-size: 12px; }
+.tfmcg-row b .tfmcg-ng { color: var(--red); }
+.tfmcg-row b .tfmcg-ok { color: var(--green); }
+.tfmcg-pline { border-top: 2px dashed var(--accent); z-index: 4; }
+.tfmcg-seg.tfmcg-wide b { font-size: 12px; }
+.tfmcg-col .tfmcg-bin.tfmcg-low { top: auto; bottom: 5px; }

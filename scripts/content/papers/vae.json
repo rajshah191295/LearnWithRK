@@ -1,0 +1,80 @@
+{
+  "id": "vae",
+  "kind": "paper",
+  "year": 2013,
+  "authors": "Kingma & Welling",
+  "org": "University of Amsterdam",
+  "venue": "ICLR 2014",
+  "url": "https://arxiv.org/abs/1312.6114",
+  "family": "generative",
+  "builds": ["backprop"],
+  "tracks": ["generative-media", "neural", "stats"],
+  "title": ["Auto-Encoding Variational Bayes", "Auto-Encoding Variational Bayes（変分オートエンコーダ）"],
+  "short": ["VAE", "VAE"],
+  "one": [
+    "You can train a model with hidden random variables by ordinary gradient descent if you rewrite the random sampling step so that gradients pass through it, which gives the variational autoencoder.",
+    "ランダムなサンプリングの手順を勾配が通り抜けられる形に書き換えれば、隠れた確率変数を持つモデルを普通の勾配降下法で学習できることを示し、変分オートエンコーダを生み出しました。"
+  ],
+  "problem": [
+    "Many useful models explain data through hidden causes, called **latent variables**. Learning them needs the posterior: which hidden values probably produced a given example. For neural network models this posterior cannot be computed exactly, and the usual approximations were slow or did not scale to large datasets.",
+    "役に立つモデルの多くは、**潜在変数**と呼ばれる隠れた原因を通してデータを説明します。それを学習するには事後分布、つまりある例をどの隠れた値が生み出した可能性が高いかが必要です。ニューラルネットワークのモデルではこの事後分布を正確には計算できず、従来の近似は遅いか、大きなデータセットに対応できませんでした。"
+  ],
+  "idea": [
+    "Train two networks together. An **encoder** guesses a simple distribution over the hidden code for each example, and a **decoder** rebuilds the example from a code. To sample a code and still backpropagate, draw plain noise and then shift and scale it with the encoder's outputs. This **reparameterisation trick** makes the sample a smooth function of the network weights.",
+    "2 つのネットワークを一緒に学習します。**エンコーダ**は各例について隠れた符号の単純な分布を推定し、**デコーダ**は符号から例を復元します。符号をサンプリングしつつ誤差逆伝播も行えるよう、普通のノイズを引いてから、エンコーダの出力でずらし、伸び縮みさせます。この**再パラメータ化トリック**によって、サンプルがネットワークの重みのなめらかな関数になります。"
+  ],
+  "how": [
+    ["Give the encoder an example; it outputs a mean and a spread for each dimension of the hidden code.", "エンコーダに例を与えると、隠れた符号の各次元について平均と広がりを出力します。"],
+    ["Draw standard random noise and compute the code as mean plus spread times noise, so the randomness sits outside the network.", "標準的なランダムノイズを引き、符号を「平均 + 広がり × ノイズ」として計算します。こうすると乱数はネットワークの外側に置かれます。"],
+    ["Pass the code to the decoder and measure how well it rebuilds the original example.", "符号をデコーダに渡し、元の例をどれだけうまく復元できるかを測ります。"],
+    ["Add a penalty for how far the encoder's distribution is from a simple standard normal prior; for Gaussians this term has a closed-form formula.", "エンコーダの分布が単純な標準正規分布の事前分布からどれだけ離れているかに罰則を加えます。正規分布どうしなら、この項は閉じた式で計算できます。"],
+    ["The rebuild score minus the penalty is a lower bound on the data's likelihood, called the ELBO. Maximise it with stochastic gradient descent on mini-batches.", "復元のスコアから罰則を引いたものは、データの尤度の下界で、ELBO と呼ばれます。これをミニバッチの確率的勾配降下法で最大化します。"],
+    ["To create new data, sample a code from the prior and run only the decoder.", "新しいデータを作るには、事前分布から符号をサンプリングし、デコーダだけを動かします。"]
+  ],
+  "results": [
+    ["On MNIST digits and the Frey Face dataset, the method reached a better lower bound faster than the wake-sleep algorithm.", "MNIST の数字と Frey Face データセットで、この手法は wake-sleep アルゴリズムよりも速く、より良い下界に到達しました。"],
+    ["It also scaled to the full dataset where a sampling-based method (Monte Carlo EM) became too slow.", "また、サンプリングに基づく手法（モンテカルロ EM）では遅くなりすぎる全データセットにも対応できました。"],
+    ["With a two-dimensional hidden code, the decoder produced a smooth map in which digits and face expressions changed gradually from one region to the next.", "隠れた符号を 2 次元にすると、デコーダは数字や顔の表情が領域ごとに少しずつ変わっていくなめらかな地図を描きました。"]
+  ],
+  "why": [
+    "VAEs gave a principled, trainable way to learn a compact hidden space for data. The reparameterisation trick is now a standard tool across machine learning, and the autoencoder that compresses images in latent diffusion systems such as Stable Diffusion comes from this line of work.",
+    "VAE は、データのコンパクトな隠れ空間を学ぶための、理論に裏付けられた学習可能な方法を与えました。再パラメータ化トリックは今や機械学習全体で標準の道具であり、Stable Diffusion のような潜在拡散のシステムで画像を圧縮するオートエンコーダもこの流れから来ています。"
+  ],
+  "limits": [
+    ["Samples from a plain VAE tend to be blurry compared with GANs or diffusion models.", "素の VAE のサンプルは、GAN や拡散モデルに比べてぼやけがちです。"],
+    ["The simple Gaussian shape assumed for the encoder's distribution can be a poor fit for the true posterior.", "エンコーダの分布に仮定する単純な正規分布の形は、本当の事後分布にうまく合わないことがあります。"],
+    ["With a very strong decoder, the model can learn to ignore the hidden code, a problem later called posterior collapse.", "デコーダが非常に強力だと、モデルが隠れた符号を無視するようになることがあり、後に事後崩壊と呼ばれる問題になりました。"]
+  ],
+  "next": [
+    ["Rezende, Mohamed and Wierstra published a closely related method at about the same time, and the two are often cited together.", "Rezende、Mohamed、Wierstra はほぼ同時期に非常によく似た手法を発表しており、2 つはよく一緒に引用されます。"],
+    ["Beta-VAE (2017) weighted the penalty to find more separate, interpretable factors, and VQ-VAE (2017) used a discrete codebook for sharper results.", "Beta-VAE（2017）は罰則に重みを付けて、より分かれた解釈しやすい要因を探し、VQ-VAE（2017）は離散的なコードブックを使ってよりくっきりした結果を得ました。"],
+    ["Latent diffusion models (2022) run diffusion inside the compact space of a trained autoencoder.", "潜在拡散モデル（2022）は、学習済みオートエンコーダのコンパクトな空間の中で拡散を行います。"]
+  ],
+  "read": [
+    ["Read the problem setup first and draw the small graphical model with the hidden code and the observed data.", "まず問題設定を読み、隠れた符号と観測データからなる小さなグラフィカルモデルを描いてみましょう。"],
+    ["Spend the most time on the section about the reparameterisation trick; try it on a single Gaussian by hand.", "再パラメータ化トリックの節に一番時間をかけましょう。1 つの正規分布で手を動かして試してみます。"],
+    ["Then read the worked example of the variational autoencoder, which turns the general method into encoder and decoder networks.", "次に、一般的な手法をエンコーダとデコーダのネットワークに落とし込んだ変分オートエンコーダの例を読みます。"],
+    ["Finish with the learned two-dimensional manifold figures, which show what the hidden space has learned.", "最後に、学習された 2 次元の多様体の図を見て、隠れ空間が何を学んだかを確かめます。"]
+  ],
+  "terms": [
+    {"t": ["Latent variable", "潜在変数"], "d": ["A hidden quantity that is not observed directly but helps explain the data.", "直接は観測されないが、データの説明に役立つ隠れた量。"]},
+    {"t": ["Encoder and decoder", "エンコーダとデコーダ"], "d": ["The encoder maps an example to a distribution over hidden codes; the decoder maps a code back to an example.", "エンコーダは例を隠れた符号の分布へ写し、デコーダは符号を例へ戻します。"]},
+    {"t": ["Reparameterisation trick", "再パラメータ化トリック"], "d": ["Writing a random sample as a fixed function of plain noise and model outputs, so gradients can flow through it.", "ランダムなサンプルを、普通のノイズとモデルの出力の決まった関数として書き、勾配が通れるようにする工夫。"]},
+    {"t": ["ELBO (evidence lower bound)", "ELBO（エビデンス下界）"], "d": ["A quantity that is always at or below the log-likelihood of the data; raising it trains the model.", "常にデータの対数尤度以下になる量。これを高めることでモデルを学習します。"]},
+    {"t": ["KL divergence", "KL ダイバージェンス"], "d": ["A measure of how different one probability distribution is from another.", "ある確率分布が別の確率分布とどれだけ異なるかを測る尺度。"]}
+  ],
+  "quiz": [
+    {"q": ["What problem does the reparameterisation trick solve?", "再パラメータ化トリックはどんな問題を解決しますか？"],
+     "o": [["It makes the model smaller", "モデルを小さくする"], ["It lets gradients pass through a random sampling step", "ランダムなサンプリングの手順を勾配が通れるようにする"], ["It removes the need for a decoder", "デコーダを不要にする"], ["It labels the data", "データにラベルを付ける"]],
+     "a": 1,
+     "e": ["By moving the randomness into plain noise, the sample becomes a smooth function of the weights.", "乱数を普通のノイズに移すことで、サンプルが重みのなめらかな関数になります。"]},
+    {"q": ["Which two parts make up the VAE training objective?", "VAE の学習の目的は、どの 2 つの部分からなりますか？"],
+     "o": [["A rebuild score and a penalty for straying from the prior", "復元のスコアと、事前分布から離れることへの罰則"], ["Accuracy and speed", "正確さと速さ"], ["A generator loss and a discriminator loss", "生成器の損失と識別器の損失"], ["Two classification losses", "2 つの分類の損失"]],
+     "a": 0,
+     "e": ["Together they form the ELBO, a lower bound on the data's likelihood.", "この 2 つが合わさって、データの尤度の下界である ELBO になります。"]},
+    {"q": ["How do you create a new example with a trained VAE?", "学習済みの VAE で新しい例を作るにはどうしますか？"],
+     "o": [["Run the encoder on random noise", "ランダムなノイズにエンコーダを通す"], ["Average all training examples", "すべての学習例を平均する"], ["Sample a code from the prior and run the decoder", "事前分布から符号をサンプリングしてデコーダを通す"], ["Ask a discriminator", "識別器に尋ねる"]],
+     "a": 2,
+     "e": ["The encoder is only needed during training; generation uses the decoder alone.", "エンコーダが必要なのは学習中だけで、生成ではデコーダだけを使います。"]}
+  ]
+}

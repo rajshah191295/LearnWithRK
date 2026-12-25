@@ -1,0 +1,25 @@
+/* Hospitality & Hotels track: Real world lessons (realworld.js). Every class and id starts with thospitalit-. */
+/* project plan (Gantt) */
+.thospitalit-gl { font: 600 12px/20px var(--sans); color: var(--text); text-align: right; white-space: nowrap; }
+.thospitalit-gbar {
+  box-sizing: border-box; border-radius: 6px; font: 700 11px/17px var(--mono); color: var(--text); text-align: center; white-space: nowrap; overflow: visible;
+  border: 1.5px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 30%, var(--card));
+  transition: opacity var(--t), box-shadow var(--t);
+}
+.thospitalit-gbar.thospitalit-on { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c, var(--gray)) 35%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 55%, var(--card)); }
+.thospitalit-gbar.thospitalit-dim { opacity: .35; }
+.thospitalit-det .thospitalit-li { margin-top: 4px; padding: 4px 9px; }
+.thospitalit-det .hd { margin-bottom: 2px; }
+/* incident timeline */
+.thospitalit-dot {
+  box-sizing: border-box; border-radius: 50%; z-index: 3;
+  border: 2.5px solid var(--accent); background: var(--card); transition: background var(--t), box-shadow var(--t);
+}
+.thospitalit-dot.thospitalit-on { background: var(--accent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 25%, transparent); }
+.thospitalit-tl { text-align: center; white-space: normal; }
+.thospitalit-tl b { display: block; font: 700 13px/1.2 var(--mono); color: var(--text); }
+.thospitalit-tl small { display: block; font: 500 11.5px/1.25 var(--sans); color: var(--muted); }
+/* market: guest-night split */
+.thospitalit-split.thospitalit-big { height: 22px; margin: 6px 0 4px; }
+.thospitalit-split .thospitalit-dom { background: color-mix(in srgb, var(--blue) 55%, var(--card)); }
+.thospitalit-split .thospitalit-for { background: color-mix(in srgb, var(--amber) 60%, var(--card)); }

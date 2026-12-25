@@ -1,0 +1,32 @@
+/* AI Infrastructure track: Intermediate styles. Shared pieces live in core.css. */
+
+/* ---------- continuous batching grid ---------- */
+.taiinfra-cb-row { display: flex; align-items: center; gap: 3px; margin-bottom: 3px; }
+.taiinfra-cb-sl { flex: none; width: 34px; font: 600 11px/1 var(--mono); color: var(--muted); }
+.taiinfra-cbx {
+  display: block; flex: none; width: 26px; height: 18px; border-radius: 4px; box-sizing: border-box;
+  border: 1px dashed var(--line); background: transparent;
+  transition: background-color var(--t), border-color var(--t);
+}
+.taiinfra-cbx.q0, .taiinfra-cbx-t.q0 { --c: var(--blue); }
+.taiinfra-cbx.q1, .taiinfra-cbx-t.q1 { --c: var(--green); }
+.taiinfra-cbx.q2, .taiinfra-cbx-t.q2 { --c: var(--amber); }
+.taiinfra-cbx.q3, .taiinfra-cbx-t.q3 { --c: var(--purple); }
+.taiinfra-cbx.q4, .taiinfra-cbx-t.q4 { --c: var(--red); }
+.taiinfra-cbx.q5, .taiinfra-cbx-t.q5 { --c: var(--accent); }
+.taiinfra-cbx[class*=" q"] { background: var(--c); border: 1px solid var(--c); }
+.taiinfra-cbx.idle { border: 1px dashed color-mix(in srgb, var(--red) 45%, transparent); background: color-mix(in srgb, var(--red) 6%, transparent); }
+.taiinfra-cbx.idle.warn { border-style: solid; background: color-mix(in srgb, var(--red) 22%, transparent); }
+.taiinfra-cbx-t { margin: 0 6px 4px 0; padding: 5px 7px; font-size: 12px; }
+
+/* ---------- quantization ---------- */
+.taiinfra-qz-xl { text-align: center; font-family: var(--mono); }
+
+/* ---------- latency percentiles ---------- */
+.taiinfra-sl-bars { display: flex; align-items: flex-end; gap: 6px; box-sizing: border-box; padding: 0 4px; border-bottom: 1.5px solid var(--line-strong); }
+.taiinfra-sl-bars i {
+  display: block; flex: none; width: 18px; height: 0; border-radius: 3px 3px 0 0; background: var(--c, var(--blue));
+  transition: height calc(.7s / var(--spd)) ease, background-color var(--t);
+}
+.taiinfra-sl-line { border-top: 2px dashed var(--red); }
+.taiinfra-sl-red { color: var(--red); }

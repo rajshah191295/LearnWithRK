@@ -1,0 +1,9 @@
+/* Go track: Advanced lesson styles. Every class and id starts with tgolang-. */
+.tgolang-prog { position: relative; height: 12px; border-radius: 6px; margin-top: 8px; background: color-mix(in srgb, var(--c, var(--amber)) 16%, transparent); overflow: hidden; }
+.tgolang-prog i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 6px; background: var(--c, var(--amber)); transition: width calc(1.6s / var(--spd)) linear; }
+.tgolang-vline { border-left: 2px dashed var(--amber); }
+.tgolang-pipe { box-sizing: border-box; border-radius: 12px; border: 2px solid color-mix(in srgb, var(--blue) 55%, transparent); background: color-mix(in srgb, var(--blue) 5%, transparent); }
+.tgolang-pipe.tgolang-closed { border-style: dashed; border-color: color-mix(in srgb, var(--gray) 60%, transparent); }
+.tgolang-gs { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.tgolang-gs span { font: 600 11px/1 var(--mono); padding: 5px 7px; border-radius: 6px; background: color-mix(in srgb, var(--c, var(--blue)) 18%, transparent); }
+.tgolang-gs.tgolang-thr span { background: color-mix(in srgb, var(--purple) 22%, transparent); padding: 7px 12px; }

@@ -1,0 +1,15 @@
+/* Government & Public Services: Intermediate lessons (My Number card, form rows, architecture).
+ * Every class and id starts with tgov-. Shared box / bar classes live in core.css. */
+.tgov-digits { font: 800 30px/1.1 var(--mono); letter-spacing: .06em; color: var(--text); }
+.tgov-idc { display: flex; align-items: center; gap: 16px; width: 100%; padding: 0 10px; box-sizing: border-box; }
+.tgov-idc > div { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; flex: 1; text-align: left; }
+.tgov-photo { flex: none; width: 54px; height: 66px; border-radius: 8px; background: color-mix(in srgb, var(--blue) 25%, var(--card)); border: 2px solid color-mix(in srgb, var(--blue) 55%, transparent); }
+.tgov-chipic { flex: none; width: 40px; height: 32px; border-radius: 6px; background: linear-gradient(135deg, #d4a93a, #f3d47a); border: 1.5px solid #a77d1c; }
+.tgov-row {
+  box-sizing: border-box; border-radius: 8px; display: flex; align-items: center; padding: 0 10px; overflow: hidden; white-space: nowrap;
+  font: 600 13px/1 var(--sans); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+  transition: background-color var(--t), border-color var(--t), opacity var(--t), transform var(--t);
+}
+.packet.tgov-pk-bad { background: var(--red); color: #fff; }

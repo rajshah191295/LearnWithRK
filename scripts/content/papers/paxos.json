@@ -1,0 +1,79 @@
+{
+  "id": "paxos",
+  "kind": "paper",
+  "year": 1998,
+  "authors": "Leslie Lamport",
+  "org": "Digital Equipment Corporation (Systems Research Center); Microsoft Research",
+  "venue": "ACM Transactions on Computer Systems 1998; ACM SIGACT News 2001",
+  "url": "https://doi.org/10.1145/279227.279229",
+  "family": "systems",
+  "builds": ["lamport-clocks"],
+  "tracks": ["distributed-systems", "system-design", "db-internals", "history-computing"],
+  "title": ["The Part-Time Parliament and Paxos Made Simple", "The Part-Time Parliament と Paxos Made Simple（Paxos）"],
+  "short": ["Paxos", "Paxos"],
+  "one": [
+    "A group of machines can safely agree on one value, and then on a whole log of commands, even when some machines crash and messages are lost or delayed, as long as a majority keeps working.",
+    "一部のマシンがクラッシュし、メッセージが失われたり遅れたりしても、過半数が動いている限り、マシンの集まりが 1 つの値に、さらにはコマンドのログ全体に安全に合意できることを示しました。"
+  ],
+  "problem": [
+    "To keep copies of a service in step, every copy must apply the same commands in the same order. That means the machines must agree, but any machine can crash, and the network can drop, delay or reorder messages. Clocks cannot be trusted to tell a slow machine from a dead one, so a naive vote can end with two groups deciding different things.",
+    "サービスの複製をそろえておくには、すべての複製が同じコマンドを同じ順序で適用しなければなりません。そのためにはマシン同士の合意が必要ですが、どのマシンもクラッシュしうるし、ネットワークはメッセージを落としたり、遅らせたり、順序を入れ替えたりします。時計では遅いマシンと止まったマシンを見分けられないので、素朴な投票では 2 つのグループが別々のことを決めてしまうおそれがあります。"
+  ],
+  "idea": [
+    "Number every proposal and let a value be chosen only when a **majority** of acceptors accept it. Any two majorities share at least one machine, so knowledge of an earlier choice always survives. Before proposing, a proposer asks a majority what they have already accepted and must reuse the value from the highest-numbered proposal it hears about.",
+    "すべての提案に番号を付け、アクセプタの**過半数**が受け入れたときだけ値が選ばれたことにします。どの 2 つの過半数も少なくとも 1 台のマシンを共有するので、以前に選ばれた値の情報は必ず残ります。提案者は提案する前に過半数のアクセプタに何をすでに受け入れたかを尋ね、聞いた中で最も番号の大きい提案の値を使い直さなければなりません。"
+  ],
+  "how": [
+    ["There are three roles: **proposers** suggest values, **acceptors** vote on them, and **learners** find out what was chosen. One machine often plays all three.", "役割は 3 つです。**提案者**が値を提案し、**アクセプタ**が投票し、**学習者**が選ばれた値を知ります。1 台のマシンが 3 つすべてを担うこともよくあります。"],
+    ["Phase 1 (prepare): a proposer picks a number n larger than any it has used and asks acceptors to promise to ignore proposals numbered below n. Each acceptor that promises also reports the highest-numbered proposal it has already accepted, if any.", "フェーズ 1（prepare）：提案者はこれまで使ったどれよりも大きい番号 n を選び、n より小さい番号の提案を無視すると約束するようアクセプタに求めます。約束する各アクセプタは、すでに受け入れた提案があれば、その中で最も番号の大きいものも報告します。"],
+    ["Phase 2 (accept): once a majority has promised, the proposer sends an accept request with number n and a value: the value from the highest-numbered reported proposal, or its own value if none was reported.", "フェーズ 2（accept）：過半数が約束したら、提案者は番号 n と値を付けて受け入れ要求を送ります。値は、報告された中で最も番号の大きい提案の値で、報告がなければ自分の値です。"],
+    ["An acceptor accepts the request unless it has already promised a higher number. When a majority has accepted the same proposal, its value is chosen and learners can be told.", "アクセプタは、より大きい番号をすでに約束していない限り、その要求を受け入れます。過半数が同じ提案を受け入れたら、その値が選ばれたことになり、学習者に知らせることができます。"],
+    ["To agree on a log, run a separate instance of this protocol for each slot. With a stable leader, phase 1 can be done once for many slots, so each new command needs only one round trip. This pattern is usually called **Multi-Paxos**.", "ログに合意するには、スロットごとにこのプロトコルを別々に動かします。リーダーが安定していれば、フェーズ 1 を多くのスロットについて一度に済ませられるので、新しいコマンドごとに必要なのは 1 往復だけです。この形は一般に **Multi-Paxos** と呼ばれます。"]
+  ],
+  "results": [
+    ["The papers give an argument that at most one value is ever chosen, under any pattern of crashes, lost messages and delays. This safety does not depend on timing.", "論文は、クラッシュ、メッセージの消失、遅延がどのように起きても、選ばれる値は高々 1 つであることを論証しています。この安全性はタイミングに依存しません。"],
+    ["With 2f + 1 acceptors, the system keeps making progress while up to f of them have crashed, provided one proposer acts as leader long enough.", "アクセプタが 2f + 1 台あれば、1 つの提案者が十分長くリーダーとして振る舞う限り、f 台までクラッシュしていても処理は進み続けます。"],
+    ["The papers are design and proof, not benchmarks. Their result is a protocol, not a measured speed-up.", "これらの論文は設計と証明であり、ベンチマークではありません。成果は計測された高速化ではなく、プロトコルそのものです。"]
+  ],
+  "why": [
+    "Paxos, or something close to it, sits under many systems that must not lose data: lock services, configuration stores, and replicated databases. Learning it explains why such systems need a majority, why they pause when too many nodes fail, and why splitting a cluster in two never gives two leaders that both commit.",
+    "Paxos やそれに近い仕組みは、データを失ってはならない多くのシステムの土台にあります。ロックサービス、設定ストア、複製されたデータベースなどです。Paxos を学ぶと、そうしたシステムがなぜ過半数を必要とするのか、ノードが多く止まるとなぜ停止するのか、クラスタが 2 つに分かれても両方がコミットするリーダーが 2 つ生まれないのはなぜかがわかります。"
+  ],
+  "limits": [
+    ["\"The Part-Time Parliament\" tells the algorithm as a story about the parliament of an imaginary Greek island, and many readers found it hard to follow. That is why Lamport later wrote the plain restatement.", "「The Part-Time Parliament」はアルゴリズムを架空のギリシャの島の議会の物語として語っており、多くの読者が理解に苦しみました。そのため Lamport は後に平易に書き直した論文を書きました。"],
+    ["The core protocol decides a single value. Leader election, membership changes and log compaction are only sketched, so real systems had to fill large gaps themselves.", "中心のプロトコルが決めるのは 1 つの値だけです。リーダー選出、メンバー変更、ログの圧縮は概略しか書かれておらず、実際のシステムは大きな空白を自分で埋める必要がありました。"],
+    ["Two proposers can keep pre-empting each other with higher numbers and never finish. Progress needs a single leader, which in turn needs timeouts.", "2 つの提案者がより大きな番号で互いを追い越し続け、いつまでも終わらないことがあります。処理を進めるには単一のリーダーが必要で、そのためにはタイムアウトが必要です。"]
+  ],
+  "next": [
+    ["Google's Chubby lock service used Paxos, and the follow-up paper \"Paxos Made Live\" described how much extra engineering a production version needed.", "Google の Chubby ロックサービスは Paxos を使い、続く論文「Paxos Made Live」は本番用の実装にどれほど多くの追加の工学的作業が必要だったかを述べました。"],
+    ["Raft (2014) was designed to reach the same guarantees in a form that is easier to understand and to build.", "Raft（2014）は、同じ保証をより理解しやすく作りやすい形で実現するために設計されました。"],
+    ["Later work such as Flexible Paxos showed that the quorums of the two phases only need to overlap each other, not each be a majority.", "Flexible Paxos などの後の研究は、2 つのフェーズのクォーラムは互いに重なっていればよく、それぞれが過半数である必要はないことを示しました。"]
+  ],
+  "read": [
+    ["Read \"Paxos Made Simple\" first. It is short and states the algorithm directly; Lamport's official copy is on his own publications page.", "まず「Paxos Made Simple」を読みましょう。短く、アルゴリズムを直接述べています。Lamport の公式のコピーは彼自身の論文一覧のページにあります。"],
+    ["Follow how it derives the protocol step by step from the single requirement that only one value is chosen.", "選ばれる値は 1 つだけという 1 つの要件から、プロトコルを一歩ずつ導いていく流れを追いましょう。"],
+    ["Draw a timeline with three acceptors and two competing proposers, and check by hand that the second proposer is forced to reuse the first value.", "アクセプタ 3 台と競合する提案者 2 台のタイムラインを描き、2 番目の提案者が最初の値を使い直さざるを得ないことを手で確かめましょう。"],
+    ["Then skim \"The Part-Time Parliament\" for the story and for the parts on running many instances as a state machine.", "その後で「The Part-Time Parliament」に目を通し、物語と、多数のインスタンスを状態機械として動かす部分を読みます。"]
+  ],
+  "terms": [
+    {"t": ["Consensus", "合意（コンセンサス）"], "d": ["Getting several machines to decide the same value, even when some fail.", "一部が故障しても、複数のマシンに同じ値を決めさせること。"]},
+    {"t": ["Quorum", "クォーラム"], "d": ["A set of machines large enough to decide; with majorities, any two quorums overlap.", "決定を下すのに十分な数のマシンの集合。過半数を使えば、どの 2 つのクォーラムも重なります。"]},
+    {"t": ["Proposal number", "提案番号"], "d": ["A unique, ordered number on each proposal, used to decide which proposal wins.", "各提案に付く一意で順序のある番号。どの提案が勝つかを決めるのに使います。"]},
+    {"t": ["State machine replication", "状態機械レプリケーション"], "d": ["Keeping copies of a service identical by having each copy apply the same commands in the same order.", "各複製が同じコマンドを同じ順序で適用することで、サービスの複製を同一に保つ方法。"]},
+    {"t": ["Safety and liveness", "安全性と活性"], "d": ["Safety means nothing bad happens, such as two different values being chosen; liveness means something good eventually happens, such as a value being chosen.", "安全性は、2 つの異なる値が選ばれるといった悪いことが起きないこと。活性は、値が選ばれるといった良いことがいずれ起きること。"]}
+  ],
+  "quiz": [
+    {"q": ["Why does Paxos require a majority of acceptors?", "Paxos がアクセプタの過半数を必要とするのはなぜですか？"],
+     "o": [["Majorities are faster to contact", "過半数のほうが速く連絡できるから"], ["Any two majorities share a machine, so an earlier choice cannot be missed", "どの 2 つの過半数も 1 台を共有するので、以前の決定を見落とせないから"], ["It saves disk space", "ディスク容量を節約できるから"], ["Only a majority has accurate clocks", "正確な時計を持つのは過半数だけだから"]],
+     "a": 1,
+     "e": ["The overlap carries information about any value already accepted into every later quorum.", "重なりがあるので、すでに受け入れられた値の情報は後のどのクォーラムにも伝わります。"]},
+    {"q": ["In phase 2, which value must a proposer send?", "フェーズ 2 で、提案者はどの値を送らなければなりませんか？"],
+     "o": [["Always its own value", "常に自分の値"], ["The most common value it has seen", "見た中で最も多い値"], ["The value from the highest-numbered proposal reported in phase 1, or its own if none", "フェーズ 1 で報告された最も番号の大きい提案の値。なければ自分の値"], ["A random value", "ランダムな値"]],
+     "a": 2,
+     "e": ["This rule is what stops a later proposer from overwriting a value that may already be chosen.", "この規則によって、後の提案者がすでに選ばれたかもしれない値を上書きできなくなります。"]},
+    {"q": ["What can go wrong with two active proposers and no leader?", "リーダーがなく 2 つの提案者が動いていると、何が起こりえますか？"],
+     "o": [["They can keep pre-empting each other so no value is chosen", "互いに追い越し続け、値が選ばれないことがある"], ["Two different values can be chosen", "2 つの異なる値が選ばれる"], ["Acceptors lose their data", "アクセプタがデータを失う"], ["Messages become encrypted", "メッセージが暗号化される"]],
+     "a": 0,
+     "e": ["Safety still holds, but progress can stall; that is why practical systems elect a leader.", "安全性は保たれますが、処理が止まることがあります。そのため実用的なシステムはリーダーを選びます。"]}
+  ]
+}

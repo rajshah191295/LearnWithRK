@@ -1,0 +1,82 @@
+{
+  "id": "mcp-server",
+  "group": "ai",
+  "level": "advanced",
+  "school": "ai-data",
+  "hours": 30,
+  "stack": ["Python", "MCP Python SDK", "SQLite", "pydantic", "MCP Inspector", "pytest"],
+  "skills": [
+    ["Model Context Protocol (MCP)", "Model Context Protocol（MCP）"],
+    ["Tool and resource design", "ツールとリソースの設計"],
+    ["Input validation", "入力の検証"],
+    ["Least-privilege access", "最小権限のアクセス"],
+    ["Protocol testing", "プロトコルのテスト"]
+  ],
+  "title": ["MCP server for your own data", "自分のデータ用の MCP サーバー"],
+  "summary": [
+    "A server that lets an AI assistant read a SQLite database or a folder of notes through the Model Context Protocol, with read-only tools, strict input checks and clear limits.",
+    "Model Context Protocol を通して、AI アシスタントが SQLite データベースやメモのフォルダを読めるようにするサーバーです。読み取り専用のツール、厳密な入力チェック、明確な上限を備えます。"
+  ],
+  "learn": [
+    ["Explain what **MCP** is: an open protocol that lets AI apps connect to tools and data in one standard way", "**MCP** とは何かを説明する：AI アプリがツールやデータに標準的な方法で接続するためのオープンなプロトコル"],
+    ["Expose **tools** (actions the model can call) and **resources** (data it can read) with clear descriptions", "わかりやすい説明付きで、**ツール**（モデルが呼べる操作）と**リソース**（読めるデータ）を公開する"],
+    ["Validate every input and keep the server read-only until there is a reason not to", "すべての入力を検証し、理由ができるまでサーバーを読み取り専用に保つ"],
+    ["Test a server with the `MCP Inspector` and automated tests", "`MCP Inspector` と自動テストでサーバーを確かめる"],
+    ["Think through who can reach the server and what it can see", "誰がサーバーに接続でき、サーバーが何を見られるかを考える"]
+  ],
+  "build": [
+    ["An MCP server that runs locally over standard input/output (stdio)", "標準入出力（stdio）でローカルに動く MCP サーバー"],
+    ["Tools such as `list_tables`, `describe_table` and `search_notes`", "`list_tables`、`describe_table`、`search_notes` などのツール"],
+    ["A query tool that only allows a single read-only `SELECT`, with a row limit", "行数の上限付きで、読み取り専用の `SELECT` 1 文だけを許すクエリツール"],
+    ["Note files exposed as resources, limited to one folder", "1 つのフォルダに限定して、メモのファイルをリソースとして公開"],
+    ["Clear error messages the model can understand and act on", "モデルが理解して対応できる、わかりやすいエラーメッセージ"],
+    ["A log of every tool call with its arguments and result size", "すべてのツール呼び出しの引数と結果のサイズを記録するログ"]
+  ],
+  "before": ["llm", "agents", "sql", "security"],
+  "steps": [
+    {"t": ["Prepare the data", "データを準備する"],
+     "d": ["Create a small `SQLite` database with made-up data (for example a fictional bookshop: books, customers, orders) or a folder of 20 Markdown notes. Never point a first project at real customer data.",
+           "架空のデータで小さな `SQLite` データベースを作るか（例：架空の書店の本・顧客・注文）、Markdown のメモを 20 個入れたフォルダを用意します。初めてのプロジェクトで本物の顧客データを使ってはいけません。"]},
+    {"t": ["Start a minimal server", "最小のサーバーを作る"],
+     "d": ["Read the official MCP documentation and install the official Python SDK. Write a server with one tool, `list_tables`, that runs over stdio. Open it in the `MCP Inspector` and check you can call the tool and see the result.",
+           "MCP の公式ドキュメントを読み、公式の Python SDK をインストールします。stdio で動き、ツールが `list_tables` 1 つだけのサーバーを書きます。`MCP Inspector` で開き、ツールを呼んで結果が見られることを確認します。"]},
+    {"t": ["Add read-only tools", "読み取り専用のツールを加える"],
+     "d": ["Add `describe_table`, `search_notes` and a `run_query` tool. Open the database in read-only mode (a `file:` URI with `mode=ro`), allow only one `SELECT` statement, and cap the rows returned. Write the description of each tool as if for a new colleague.",
+           "`describe_table`、`search_notes`、`run_query` ツールを加えます。データベースは読み取り専用モード（`mode=ro` を付けた `file:` URI）で開き、`SELECT` 文 1 つだけを許し、返す行数に上限を設けます。各ツールの説明は、新しい同僚に向けて書くつもりで書きます。"]},
+    {"t": ["Validate inputs", "入力を検証する"],
+     "d": ["Check every argument with `pydantic`: table names must be in the real table list, file paths must stay inside the notes folder after resolving `..`, and text has a length limit. Write `pytest` tests that try path traversal (`../../`) and a `DROP TABLE` and expect a clean error.",
+           "すべての引数を `pydantic` で確認します。テーブル名は実在するテーブルの一覧にあること、ファイルパスは `..` を解決した後もメモのフォルダ内にあること、テキストには長さの上限を設けます。パストラバーサル（`../../`）や `DROP TABLE` を試してきちんとエラーになることを、`pytest` のテストで確認します。"]},
+    {"t": ["Connect a real assistant", "実際のアシスタントにつなぐ"],
+     "d": ["Add the server to an MCP-capable client: a desktop AI assistant or code editor that supports MCP, or a free local client. Ask questions in plain language such as \"Which customer ordered the most books?\" and check the assistant uses your tools correctly. If the client uses a paid model, watch your usage.",
+           "MCP に対応したクライアント（MCP 対応のデスクトップ AI アシスタントやコードエディター、または無料のローカルクライアント）にサーバーを追加します。「一番多く本を注文した顧客は？」のように普通の言葉で質問し、アシスタントがツールを正しく使うか確認します。クライアントが有料のモデルを使う場合は、利用量に注意します。"]},
+    {"t": ["Think about access and secrets", "アクセスと秘密情報を考える"],
+     "d": ["Write a short threat note: who can start the server, what data it can see, and what a malicious prompt could make it do. Keep connection settings and any secrets in environment variables or `.env`, never in the repository. If you later expose it over HTTP, it must require authentication; note this as a separate step, not part of this project.",
+           "短い脅威メモを書きます。誰がサーバーを起動でき、どのデータが見え、悪意のあるプロンプトで何をさせられる可能性があるかです。接続設定や秘密情報は環境変数か `.env` に置き、リポジトリには入れません。後で HTTP で公開する場合は認証が必須です。これは本プロジェクトとは別の段階としてメモしておきます。"]},
+    {"t": ["Log and document", "記録して文書にする"],
+     "d": ["Log each tool call (name, arguments, row count, time) to a file, never to stdout, which carries the protocol messages. Write a README with setup steps, the tool list, and the limits.",
+           "各ツール呼び出し（名前、引数、行数、時間）をファイルに記録します。stdout はプロトコルのメッセージが流れるので、ログを出してはいけません。セットアップ手順、ツール一覧、上限を書いた README を作ります。"]}
+  ],
+  "done": [
+    ["The `MCP Inspector` lists every tool and each one returns a result", "`MCP Inspector` にすべてのツールが表示され、それぞれ結果を返す"],
+    ["`run_query` with `DELETE`, `UPDATE` or two statements returns an error and changes nothing", "`DELETE`、`UPDATE`、または 2 つの文を `run_query` に渡すとエラーになり、何も変わらない"],
+    ["Asking for a file outside the notes folder returns an error", "メモのフォルダ外のファイルを求めるとエラーになる"],
+    ["A query that would return 100,000 rows returns only the row limit and says so", "10 万行を返すクエリでも上限の行数だけを返し、そのことを伝える"],
+    ["An MCP client answers a plain-language question using the server's tools", "MCP クライアントが、サーバーのツールを使って普通の言葉の質問に答える"],
+    ["The `pytest` suite passes, including the attack tests", "攻撃を想定したテストを含め、`pytest` のテストがすべて通る"]
+  ],
+  "pitfalls": [
+    ["Printing debug messages to stdout in a stdio server. It corrupts the protocol stream; log to stderr or a file.", "stdio のサーバーでデバッグ表示を stdout に出すこと。プロトコルの通信が壊れます。stderr かファイルに記録しましょう。"],
+    ["Checking SQL with a simple \"starts with SELECT\" test. Use a read-only connection as the real guard, and treat text checks as extra.", "SQL を「SELECT で始まるか」だけで確認すること。本当の防御は読み取り専用の接続にし、文字列のチェックは補助として扱います。"],
+    ["Giving the server write access \"for later\". Start read-only; add write tools only with confirmation and a clear reason.", "「後で使うから」とサーバーに書き込み権限を与えること。読み取り専用から始め、書き込みツールは確認の仕組みと明確な理由がある場合だけ加えます。"],
+    ["Returning huge results. They fill the model's context and raise cost; always cap rows and text length.", "巨大な結果を返すこと。モデルの文脈を埋め、費用も増えます。行数と文字数には必ず上限を設けます。"]
+  ],
+  "stretch": [
+    ["Add a write tool (such as adding a note) that needs the user's confirmation", "ユーザーの確認が必要な書き込みツール（メモの追加など）を加える"],
+    ["Offer the server over HTTP with a token check, running only on localhost", "トークン確認付きで HTTP でも提供し、localhost だけで動かす"],
+    ["Add prompt templates (MCP prompts) for common questions", "よくある質問用のプロンプトテンプレート（MCP のプロンプト）を加える"]
+  ],
+  "show": [
+    "Publish the server with the fictional database or notes, a README with setup for one MCP client, the tool list and limits, and your threat note. Add a short recording of an assistant answering a question with your tools.",
+    "架空のデータベースまたはメモ、1 つの MCP クライアント向けのセットアップを書いた README、ツール一覧と上限、脅威メモを付けてサーバーを公開します。アシスタントがツールを使って質問に答える短い録画も加えます。"
+  ]
+}

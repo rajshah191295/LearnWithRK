@@ -1,0 +1,105 @@
+/* UI Design & Design Systems: Foundations lessons (core.js). Every class and id starts with uds1-.
+ * Tone classes (gray/blue/...) set --c; rules here read it as var(--c, fallback). */
+
+/* ---------- shared ---------- */
+.uds1-side .hd { white-space: normal; }
+.uds1-li { font: 500 13px/1.4 var(--sans); color: var(--text); padding: 6px 9px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); }
+.uds1-li b { font-weight: 700; }
+.uds1-li.uds1-ok { background: color-mix(in srgb, var(--green) 16%, transparent); }
+.uds1-li.uds1-warn { background: color-mix(in srgb, var(--red) 13%, transparent); }
+.uds1-cap { font: 600 13px/1.3 var(--mono); color: var(--muted); }
+.uds1-c { text-align: center; }
+.uds1-r { text-align: right; }
+
+/* ---------- 1. hierarchy card mock ---------- */
+.uds1-mock {
+  box-sizing: border-box; padding: 14px 16px 16px; border-radius: 14px; background: var(--card);
+  border: 1.5px solid var(--line-strong); box-shadow: 0 10px 26px -16px rgba(15, 20, 40, .5);
+  transition: filter var(--t), left var(--t), top var(--t), opacity var(--t), transform var(--t);
+}
+.uds1-img { height: 84px; border-radius: 10px; background: linear-gradient(135deg, color-mix(in srgb, var(--amber) 45%, var(--card)), color-mix(in srgb, var(--red) 30%, var(--card))); }
+.uds1-mock > div { transition: all var(--t); }
+.uds1-t, .uds1-p, .uds1-d { font: 400 14px/1.35 var(--sans); color: var(--muted); margin-top: 8px; }
+.uds1-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.uds1-b1, .uds1-b2 {
+  font: 400 14px/1 var(--sans); color: var(--muted); padding: 9px 12px; border-radius: 8px;
+  border: 1px solid var(--line-strong); transition: all var(--t);
+}
+.uds1-n {
+  display: none; font: 700 11px/18px var(--mono); font-style: normal; width: 18px; height: 18px; border-radius: 50%; text-align: center;
+  background: var(--accent); color: var(--accent-ink); margin-right: 6px; vertical-align: 2px;
+}
+.uds1-mock.uds1-ord .uds1-n { display: inline-block; }
+.uds1-mock.uds1-sz .uds1-t { font-size: 24px; line-height: 1.2; }
+.uds1-mock.uds1-sz .uds1-p { font-size: 20px; }
+.uds1-mock.uds1-wt .uds1-t { font-weight: 700; color: var(--text); }
+.uds1-mock.uds1-wt .uds1-p { font-weight: 600; color: var(--text); }
+.uds1-mock.uds1-wt .uds1-b1 { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.uds1-mock.uds1-wt .uds1-b2 { border-color: transparent; color: var(--accent); text-decoration: underline; }
+.uds1-mock.uds1-two .uds1-b2 { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; text-decoration: none; }
+.uds1-mock.uds1-sp .uds1-t { margin-top: 16px; }
+.uds1-mock.uds1-sp .uds1-p { margin-top: 2px; }
+.uds1-mock.uds1-sp .uds1-d { margin-top: 14px; }
+.uds1-mock.uds1-sp .uds1-acts { margin-top: 22px; }
+.uds1-mock.uds1-blur { filter: blur(3.5px); }
+
+/* ---------- 2. spacing form, scale and grid ---------- */
+.uds1-frame { box-sizing: border-box; border-radius: 14px; border: 1.5px dashed var(--line-strong); background: color-mix(in srgb, var(--surface-2) 45%, transparent); }
+.uds1-row { --g: 8px; }
+.uds1-lab { font: 600 13px/18px var(--sans); color: var(--text); height: 18px; }
+.uds1-in {
+  box-sizing: border-box; height: 34px; margin-top: var(--g); border-radius: 7px; background: var(--card);
+  border: 1.5px solid var(--line-strong); transition: margin-top var(--t), border-color var(--t);
+}
+.uds1-btn {
+  box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 8px;
+  background: var(--accent); color: var(--accent-ink); font: 600 13px/1 var(--sans);
+}
+.uds1-gap {
+  box-sizing: border-box; text-align: center; font: 700 11.5px/20px var(--mono); height: 22px; border-radius: 999px; z-index: 4;
+  color: var(--text); border: 1.5px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 18%, var(--card));
+}
+.uds1-sbar { display: flex; align-items: center; gap: 10px; }
+.uds1-sbar b { font: 700 13px/1 var(--mono); width: 26px; text-align: right; color: var(--text); }
+.uds1-sbar i { display: block; height: 18px; border-radius: 4px; background: color-mix(in srgb, var(--accent) 55%, var(--card)); border: 1.5px solid var(--accent); box-sizing: border-box; }
+.uds1-col { box-sizing: border-box; background: color-mix(in srgb, var(--red) 12%, transparent); border-left: 1px solid color-mix(in srgb, var(--red) 35%, transparent); border-right: 1px solid color-mix(in srgb, var(--red) 35%, transparent); }
+.uds1-span {
+  box-sizing: border-box; z-index: 3; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center;
+  border: 2px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 22%, var(--card));
+}
+.uds1-span b { font: 700 13px/1.2 var(--sans); color: var(--text); }
+.uds1-span small { font: 600 12px/1.2 var(--mono); color: var(--muted); }
+.uds1-formula { text-align: center; font: 600 15px/1.3 var(--mono); color: var(--text); padding: 8px 12px; border-radius: 10px; background: var(--surface-2); box-sizing: border-box; }
+.uds1-formula b { color: var(--accent); }
+
+/* ---------- 3. type scale, contrast ---------- */
+.uds1-tl { display: flex; align-items: baseline; gap: 14px; }
+.uds1-tl b { font-family: var(--sans); font-weight: 700; color: var(--text); line-height: 1; width: 80px; }
+.uds1-tl span { font: 600 13px/1.2 var(--mono); color: var(--muted); }
+.uds1-para { box-sizing: border-box; padding: 10px 14px; border-radius: 12px; border: 2px solid var(--c, var(--gray)); background: var(--card); }
+.uds1-para small { display: block; font: 700 12px/1.3 var(--mono); color: var(--c, var(--muted)); margin-bottom: 4px; }
+.uds1-para p { margin: 0; font: 400 14px/1.5 var(--sans); color: var(--text); }
+.uds1-para.uds1-bad { --c: var(--red); }
+.uds1-para.uds1-bad p { line-height: 1.25; }
+.uds1-para.uds1-good { --c: var(--green); }
+.uds1-pal { display: flex; flex-wrap: wrap; gap: 10px; }
+.uds1-sw { display: inline-flex; align-items: center; gap: 7px; font: 600 13px/1 var(--mono); color: var(--text); padding: 6px 12px 6px 6px; border-radius: 999px; background: var(--surface-2); }
+.uds1-sw i { width: 22px; height: 22px; border-radius: 50%; background: var(--c); }
+.uds1-tile {
+  box-sizing: border-box; padding: 10px; border-radius: 12px; background: var(--card); text-align: center;
+  border: 2px solid var(--line-strong); transition: border-color var(--t), box-shadow var(--t), opacity var(--t), transform var(--t);
+}
+.uds1-sam { font: 600 15px/1 var(--sans); padding: 14px 6px; border-radius: 8px; border: 1px solid var(--line); }
+.uds1-tile small { display: block; font: 500 12px/1.3 var(--mono); color: var(--muted); margin-top: 7px; min-height: 32px; }
+.uds1-tile > b { display: block; font: 800 18px/1.2 var(--mono); color: var(--text); margin-top: 2px; }
+.uds1-tile.uds1-pass { border-color: var(--green); box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 18%, transparent); }
+.uds1-tile.uds1-pass > b::after { content: ' ✓'; color: var(--green); }
+.uds1-tile.uds1-fail { border-color: var(--red); box-shadow: 0 0 0 4px color-mix(in srgb, var(--red) 16%, transparent); }
+.uds1-tile.uds1-fail > b::after { content: ' ✗'; color: var(--red); }
+.uds1-mbar { border-radius: 999px; background: linear-gradient(90deg, var(--red) 0%, var(--red) 10%, var(--amber) 10%, var(--amber) 17.5%, var(--green) 17.5%, var(--green) 100%); opacity: .85; }
+.uds1-th { font: 600 11.5px/1.25 var(--mono); color: var(--muted); }
+.uds1-mk { box-sizing: border-box; border-radius: 50%; background: var(--text); color: var(--card); display: flex; align-items: center; justify-content: center; z-index: 4; }
+.uds1-mk b { font: 700 11px/1 var(--mono); }
+.uds1-in.uds1-err { border-color: var(--red); border-width: 2px; }
+.uds1-emsg { font: 600 12.5px/1.3 var(--sans); color: var(--red); margin-top: 6px; }
+.uds1-tn { display: inline-block; font: 700 10px/15px var(--mono); font-style: normal; width: 15px; height: 15px; border-radius: 50%; background: var(--text); color: var(--card); text-align: center; }

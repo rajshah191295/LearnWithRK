@@ -1,0 +1,92 @@
+/* Time & Energy Management, Foundations stage visuals (core.js). Every class and id starts with tem1-.
+ * Tone classes (gray/blue/...) set --c; these rules read it as var(--c). */
+
+/* shared bits */
+[id^="tem1-"].card .hd { white-space: normal; }
+.tem1-note { font: 500 13.5px/1.4 var(--sans); }
+.tem1-small { font: 500 13px/1.5 var(--sans); color: var(--text); }
+.tem1-big { display: block; font: 800 30px/1.1 var(--mono); color: var(--c); }
+.tem1-tag {
+  font: 700 12px/1 var(--mono); padding: 5px 9px; border-radius: 999px; white-space: nowrap; z-index: 4;
+  color: var(--badge-ink); background: var(--c, var(--gray));
+}
+.tem1-bub {
+  box-sizing: border-box; padding: 10px 14px; border-radius: 14px; z-index: 5; text-align: center;
+  font: 600 15px/1.4 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c) 65%, transparent);
+  background: color-mix(in srgb, var(--c) 12%, var(--card));
+  box-shadow: 0 10px 24px -14px rgba(15, 20, 40, .5);
+}
+.tem1-tr { position: relative; height: 14px; border-radius: 7px; background: var(--surface-2); }
+
+/* category colours (time audit) */
+.tem1-kD { --k: var(--purple); }
+.tem1-kM { --k: var(--amber); }
+.tem1-kE { --k: var(--blue); }
+.tem1-kA { --k: var(--gray); }
+.tem1-kL { --k: var(--green); }
+
+/* ---------- 1. time audit ---------- */
+.tem1-grid { font: 500 11px/1 var(--mono); color: var(--muted); }
+.tem1-gh, .tem1-gr { display: grid; grid-template-columns: 40px repeat(5, 1fr); gap: 4px; align-items: center; }
+.tem1-gh { margin-bottom: 4px; text-align: center; }
+.tem1-gr { height: 30px; margin-bottom: 0; }
+.tem1-gr + .tem1-gr { margin-top: 0; }
+.tem1-gr span { text-align: right; padding-right: 4px; }
+.tem1-c {
+  display: block; height: 25px; border-radius: 5px; background: var(--surface-2);
+  transition: background-color var(--t), opacity var(--t); transition-delay: calc(var(--i) * 18ms);
+}
+.tem1-grid.tem1-on .tem1-c { background: color-mix(in srgb, var(--k) 70%, var(--card)); }
+.tem1-grid.tem1-fme .tem1-c:not(.tem1-kM):not(.tem1-kE),
+.tem1-grid.tem1-fd .tem1-c:not(.tem1-kD) { opacity: .18; transition-delay: 0s; }
+.tem1-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font: 500 12px/1.2 var(--sans); color: var(--text); }
+.tem1-lg { display: inline-flex; align-items: center; gap: 5px; }
+.tem1-lg i { width: 12px; height: 12px; border-radius: 3px; background: color-mix(in srgb, var(--k) 70%, var(--card)); }
+.tem1-key { font: 500 11px var(--mono); color: var(--muted); margin-left: 6px; }
+.tem1-br { display: grid; grid-template-columns: 112px 1fr 44px; align-items: center; gap: 8px; margin-top: 9px; padding: 2px 4px; border-radius: 8px; }
+.tem1-br.red { background: color-mix(in srgb, var(--red) 12%, transparent); }
+.tem1-br.green { background: color-mix(in srgb, var(--green) 12%, transparent); }
+.tem1-br span { font: 500 12.5px/1.2 var(--sans); color: var(--text); }
+.tem1-br b { font: 700 12.5px/1 var(--mono); color: var(--text); text-align: right; }
+.tem1-ac, .tem1-pl { position: absolute; left: 0; top: 0; height: 100%; border-radius: 7px; transition: width var(--t); }
+.tem1-ac { background: color-mix(in srgb, var(--k) 80%, var(--card)); }
+.tem1-pl { border: 2px dashed var(--text); box-sizing: border-box; z-index: 2; background: transparent; opacity: .55; }
+
+/* ---------- 2. energy curve ---------- */
+.tem1-svg { display: block; overflow: visible; }
+.tem1-svg .hidden { transform: none; }
+.tem1-ax { font: 500 11px var(--mono); fill: var(--muted); text-anchor: middle; }
+.tem1-base { stroke: var(--line-strong); stroke-width: 1.5; }
+.tem1-line, .tem1-owl {
+  fill: none; stroke: var(--purple); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset calc(1.4s / var(--spd)) ease, opacity var(--t);
+}
+.tem1-owl { stroke: var(--amber); stroke-width: 2.5; }
+.tem1-line.tem1-drawn { stroke-dashoffset: 0; }
+.tem1-owl.tem1-drawn { stroke-dashoffset: 0; stroke-dasharray: .02 .015; }
+.tem1-zone { transition: opacity var(--t); rx: 8px; }
+.tem1-zg { fill: color-mix(in srgb, var(--green) 16%, transparent); }
+.tem1-zr { fill: color-mix(in srgb, var(--red) 14%, transparent); }
+.tem1-task {
+  box-sizing: border-box; padding: 6px 8px; border-radius: 9px; z-index: 6; text-align: center;
+  font: 600 12px/1.25 var(--sans); color: var(--badge-ink); background: var(--c);
+  box-shadow: 0 8px 16px -10px var(--c);
+}
+.tem1-brk { font-size: 20px; z-index: 5; }
+.tem1-two { display: flex; gap: 8px; margin: 4px 0 8px; }
+.tem1-two span { flex: 1; text-align: center; font: 700 13px/1 var(--mono); padding: 9px 4px; border-radius: 8px; background: color-mix(in srgb, var(--c) 14%, transparent); }
+.tem1-src { display: grid; grid-template-columns: 84px 1fr; gap: 8px; align-items: center; margin-top: 8px; font: 500 12.5px/1.2 var(--sans); }
+.tem1-sf { position: absolute; left: 0; top: 0; height: 100%; border-radius: 7px; background: var(--c); }
+
+/* ---------- 3. urgent vs important ---------- */
+.tem1-chip {
+  box-sizing: border-box; padding: 6px 9px; border-radius: 9px; z-index: 6;
+  font: 600 12.5px/1.25 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+}
+.tem1-chip em { font: 700 11px var(--mono); font-style: normal; color: var(--muted); margin-left: 4px; white-space: nowrap; }
+.tem1-quad .tem1-qs { font: 500 11.5px/1.2 var(--mono); color: var(--muted); }
+.tem1-qh { position: absolute; right: 12px; top: 10px; font: 800 18px/1 var(--mono); color: var(--c); }
+.tem1-quad .hd { padding-right: 44px; }

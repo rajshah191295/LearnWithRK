@@ -88,7 +88,7 @@
   var BUGS = 42, CUT = 0.5, FIX_H = 3, FEWER = BUGS * CUT, SAVED = FEWER * FIX_H;
   if (BUY[4] !== 90 || FAKE >= BUY[1] || FEWER !== 21 || SAVED !== 63) throw new Error('persuasion: data');
   /* Cialdini's seven principles: [name, short meaning] */
-  var CIAL = [['返報性', '先に与える'], ['コミットメント', 'まず小さな「イエス」'], ['社会的証明', '自分たちのような人もやっている'],
+  var CIAL = [['返報性', '先に与える'], ['コミットメント', 'まず小さな「イエス」'], ['社会的証明', '似た人たちもやっている'],
     ['権威', '本物の専門性'], ['好意', '好きな人の言うこと'], ['希少性', '希少・まもなく終了'], ['一体性', '共通の「私たち」']];
   if (CIAL.length !== 7) throw new Error('persuasion: principles');
   var NODES = [['ethos', 'Ethos', '信頼性', 175, 44, 'blue'], ['logos', 'Logos', '根拠', 40, 112, 'green'], ['pathos', 'Pathos', '感情', 310, 112, 'purple']];

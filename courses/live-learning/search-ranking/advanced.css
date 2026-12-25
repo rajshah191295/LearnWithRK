@@ -1,0 +1,7 @@
+/* Search & Ranking track, advanced lessons. Shared pieces live in core.css; every selector starts with tsrk-. */
+[id^="tsrk-hy-"].tsrk-row { gap: 6px; padding: 0 8px; }
+[id^="tsrk-hy-"] .tsrk-c.g { font-size: 12px; line-height: 1.15; }
+[id^="tsrk-lt-"] .tsrk-c.g { font-size: 12.5px; line-height: 1.15; }
+.tsrk-card.tsrk-lt-fun { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 0 12px; }
+.tsrk-lt-fun .tsrk-lt-n { font: 800 18px/1 var(--mono); color: var(--c, var(--text)); }
+.tsrk-lt-fun span { font: 600 13px/1.2 var(--sans); color: var(--muted); }

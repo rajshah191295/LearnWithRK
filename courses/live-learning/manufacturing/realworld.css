@@ -1,0 +1,24 @@
+/* Manufacturing track — Real-world stage visuals (realworld.js). Every class and id starts with mfg4-.
+ * Shared pieces (mfg-brow, mfg-tbl, mfg-node ...) live in core.css. */
+
+/* ---------- OEE kaizen case ---------- */
+.mfg4-res { grid-template-columns: 1.3fr 1fr 1fr; }
+.mfg4-res > div { padding: 4px 5px; }
+.mfg4-pdca { display: flex; gap: 6px; margin-top: 8px; }
+.mfg4-pdca span { flex: 1; text-align: center; font: 700 13px/1 var(--mono); padding: 7px 0; border-radius: 8px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, transparent); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent); }
+.mfg4-pdca span.mfg4-on { background: var(--c); color: var(--badge-ink); }
+
+/* ---------- monozukuri ---------- */
+.mfg4-term { text-align: center; padding: 7px 6px; }
+.mfg4-term b { display: block; font: 700 17px/1.2 var(--sans); color: var(--c); }
+.mfg4-term small { display: block; font: 500 11.5px/1.3 var(--sans); color: var(--text); margin-top: 3px; }
+.mfg4-stamp { width: 30px; height: 30px; border-radius: 50%; border: 2.5px solid var(--red); color: var(--red);
+  font: 700 14px/25px var(--sans); text-align: center; transform: rotate(-12deg); background: var(--card); }
+.mfg4-rg { padding: 6px 10px; font: 600 12.5px/1.25 var(--sans); }
+
+/* ---------- MES rollout ---------- */
+.mfg4-ph { text-align: center; font: 600 12px/1.25 var(--sans); padding: 7px 4px; }
+.mfg4-ph.mfg4-now { box-shadow: 0 0 0 3px var(--c); }
+.mfg4-clk { display: grid; grid-template-columns: 50px 1fr; gap: 6px; align-items: start; margin-top: 5px; font: 500 12px/1.35 var(--sans); }
+.mfg4-clk b { font: 700 12px/1.35 var(--mono); color: var(--c, var(--text)); }

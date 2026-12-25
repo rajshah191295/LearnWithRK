@@ -1,0 +1,18 @@
+/* intermediate lessons: every class and id starts with tcompilers- (shared pieces are in core.css) */
+.tcompilers-slots { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.tcompilers-slot {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 10px; border-radius: 9px;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 13%, var(--card));
+  transition: box-shadow var(--t);
+}
+.tcompilers-slot b { font: 700 13px/1 var(--mono); color: var(--text); }
+.tcompilers-slot i { font: 500 10px/1 var(--mono); font-style: normal; color: var(--muted); white-space: nowrap; }
+.tcompilers-frame { display: flex; gap: 4px; margin-top: 6px; }
+.tcompilers-frame span {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; border-radius: 7px;
+  font: 700 12px/1.1 var(--mono); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--amber) 55%, transparent); background: color-mix(in srgb, var(--amber) 10%, var(--card));
+}
+.tcompilers-frame i { font: 500 10px/1 var(--mono); font-style: normal; color: var(--muted); }
+.tcompilers-envrow.hidden { transform: none; }

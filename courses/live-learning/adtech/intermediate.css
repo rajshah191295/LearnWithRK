@@ -1,0 +1,20 @@
+/* Intermediate lessons: every class and id starts with tadtech- (shared styles are in core.css) */
+/* rtb-flow */
+.tadtech-tl { position: relative; height: 14px; border-radius: 7px; background: var(--surface-2, var(--line)); }
+.tadtech-tl i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 7px; background: var(--accent); transition: width var(--t); }
+.tadtech-tl span {
+  position: absolute; left: 50%; top: -3px; height: 20px; border-left: 2px dashed var(--red);
+  padding-left: 6px; font: 600 11px/20px var(--mono); color: var(--red); white-space: nowrap;
+}
+#tadtech-m-r-tt { font-family: var(--mono); }
+/* campaign-pacing */
+.tadtech-proc { text-align: center; padding: 9px 4px; font-size: 13px; box-sizing: border-box; white-space: nowrap; }
+.tadtech-code { font: 12px/1.45 var(--mono); background: var(--surface-2, var(--line)); border-radius: 7px; padding: 6px 8px; word-break: break-all; }
+/* attribution */
+.tadtech-path { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; font-size: 13px; }
+.tadtech-path .chip { font-size: 12px; padding: 4px 8px; opacity: .55; }
+.tadtech-path .chip.tadtech-hit { opacity: 1; box-shadow: 0 0 0 2px var(--c); }
+.tadtech-arr { color: var(--muted); }
+tr.tadtech-flag td { background: color-mix(in srgb, var(--amber) 18%, transparent); }
+.tadtech-bid span { white-space: nowrap; }
+.tadtech-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }

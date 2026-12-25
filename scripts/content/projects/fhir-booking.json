@@ -1,0 +1,78 @@
+{
+  "id": "fhir-booking",
+  "group": "intermediate",
+  "level": "intermediate",
+  "school": "industries",
+  "hours": 40,
+  "stack": ["TypeScript", "Node.js", "Express", "PostgreSQL", "React", "HAPI FHIR"],
+  "skills": [
+    ["Healthcare data standards", "医療データの標準"],
+    ["REST API design", "REST API の設計"],
+    ["Booking without double-booking", "二重予約のない予約処理"],
+    ["Access control", "アクセス制御"]
+  ],
+  "title": ["Clinic appointment booking with FHIR-style data", "FHIR 形式のデータを使うクリニック予約システム"],
+  "summary": [
+    "A booking system where patients pick a free slot with a doctor, stored as FHIR-style resources so it could talk to other health systems.",
+    "患者が医師の空き枠を選んで予約できるシステムです。データを FHIR 形式のリソースで持つので、他の医療システムとつながる形になっています。"
+  ],
+  "learn": [
+    ["Model patients, practitioners, schedules, slots and appointments the way FHIR does", "患者、医療者、スケジュール、枠、予約を FHIR と同じ形でモデル化する"],
+    ["Build a REST API that returns valid FHIR JSON for each resource", "各リソースについて正しい FHIR の JSON を返す REST API を作る"],
+    ["Prevent two people from booking the same slot at the same moment", "2 人が同じ瞬間に同じ枠を予約できないようにする"],
+    ["Keep health data private with roles and an audit log", "役割と操作記録で医療データの秘密を守る"]
+  ],
+  "build": [
+    ["`Patient`, `Practitioner`, `Schedule`, `Slot` and `Appointment` resources in a database", "データベースに保存した `Patient`、`Practitioner`、`Schedule`、`Slot`、`Appointment` のリソース"],
+    ["A search for free slots by doctor, specialty and date", "医師、診療科、日付で空き枠を探す検索"],
+    ["Booking, cancelling and rescheduling, each changing the slot status", "予約、キャンセル、変更。それぞれが枠の状態を変える"],
+    ["Patient, receptionist and doctor roles with different permissions", "権限の異なる患者、受付、医師の役割"],
+    ["An audit log of who read or changed each appointment", "誰がどの予約を見たり変更したりしたかの操作記録"],
+    ["A simple `React` front end for patients and a day view for doctors", "患者向けのシンプルな `React` の画面と、医師向けの 1 日の表示"]
+  ],
+  "before": ["healthcare", "sql"],
+  "steps": [
+    {"t": ["Read the resources", "リソースを読む"],
+     "d": ["Read the official HL7 FHIR pages for Patient, Practitioner, Schedule, Slot and Appointment. Draw how they link: a Schedule belongs to a Practitioner, Slots belong to a Schedule, an Appointment uses a Slot.",
+           "HL7 FHIR の公式ページで Patient、Practitioner、Schedule、Slot、Appointment を読みます。つながりを図にしましょう。Schedule は Practitioner に属し、Slot は Schedule に属し、Appointment は Slot を使います。"]},
+    {"t": ["Synthetic data only", "合成データだけを使う"],
+     "d": ["Generate fake patients with Synthea (an open-source synthetic patient generator that outputs FHIR), or write your own small generator. Never use real patient data.",
+           "FHIR 形式で出力できるオープンソースの合成患者生成ツール Synthea で架空の患者を作るか、自分で小さな生成器を書きます。実在の患者データは決して使いません。"]},
+    {"t": ["Database and API", "データベースと API"],
+     "d": ["Store resources in `PostgreSQL` (a JSONB column per resource is fine). Build `GET`, `POST` and `PUT` endpoints that return FHIR JSON, and check your output against the HAPI FHIR validator or a local HAPI FHIR server.",
+           "リソースを `PostgreSQL` に保存します（リソースごとに JSONB の列で構いません）。FHIR の JSON を返す `GET`、`POST`、`PUT` のエンドポイントを作り、HAPI FHIR の検証ツールまたはローカルの HAPI FHIR サーバーで出力を確認します。"]},
+    {"t": ["Safe booking", "安全な予約処理"],
+     "d": ["Book inside one database transaction that changes the slot from free to busy only if it is still free. Write a test that sends 20 booking requests for one slot at once: exactly one must win.",
+           "1 つのトランザクションの中で、枠がまだ空いている場合だけ空きから予約済みに変えて予約します。1 つの枠に同時に 20 件の予約を送るテストを書き、ちょうど 1 件だけが成功することを確かめます。"]},
+    {"t": ["Roles and audit", "役割と操作記録"],
+     "d": ["Add login with JWT and three roles. Patients see only their own appointments. Write an audit row for every read and change of an appointment.",
+           "JWT によるログインと 3 つの役割を加えます。患者は自分の予約だけを見られます。予約を見たり変更したりするたびに、操作記録を 1 行書きます。"]},
+    {"t": ["Front end", "画面"],
+     "d": ["Build a patient page to search and book slots and a doctor page that shows the day’s appointments. Show clear messages when a slot was just taken.",
+           "枠を探して予約する患者用ページと、その日の予約を表示する医師用ページを作ります。枠が直前に取られたときは、わかりやすいメッセージを出します。"]},
+    {"t": ["Test and document", "テストして文書にする"],
+     "d": ["Write API tests for each role, run the double-booking test, and document every endpoint with an OpenAPI file.",
+           "役割ごとの API テストを書き、二重予約のテストを実行し、すべてのエンドポイントを OpenAPI ファイルで文書化します。"]}
+  ],
+  "done": [
+    ["20 parallel requests for one slot produce exactly one appointment", "1 つの枠への 20 件の同時リクエストで、予約はちょうど 1 件だけできる"],
+    ["Resources returned by the API pass FHIR validation", "API が返すリソースが FHIR の検証に通る"],
+    ["A patient cannot read another patient’s appointment", "患者は他の患者の予約を見られない"],
+    ["Cancelling an appointment frees its slot again", "予約をキャンセルすると、その枠が再び空きになる"],
+    ["Every read and change of an appointment appears in the audit log", "予約の閲覧と変更がすべて操作記録に残る"]
+  ],
+  "pitfalls": [
+    ["Checking if a slot is free and booking it in two separate steps. Another request can slip in between; do both in one transaction.", "枠の空き確認と予約を別々の段階で行うこと。間に別のリクエストが入り込めるので、両方を 1 つのトランザクションで行います。"],
+    ["Storing times without a time zone. Store everything in UTC with an offset and show local time in the UI.", "タイムゾーンなしで時刻を保存すること。すべて UTC とオフセットで保存し、画面では現地時刻を表示します。"],
+    ["Using real patient data for testing. Use synthetic patients only, even in a private repo.", "テストに実在の患者データを使うこと。非公開のリポジトリでも、合成の患者だけを使います。"]
+  ],
+  "stretch": [
+    ["Send reminder emails a day before each appointment", "予約の前日にリマインドメールを送る"],
+    ["Add a waiting list that offers freed slots automatically", "空いた枠を自動で案内するキャンセル待ちを加える"],
+    ["Support the FHIR search parameters for Slot, such as date and status", "日付や状態など、Slot の FHIR 検索パラメータに対応する"]
+  ],
+  "show": [
+    "Write a README with a diagram of the resources and how they link, the API docs link, a short screen recording of booking, and the double-booking test result.",
+    "README に、リソースとそのつながりの図、API 文書へのリンク、予約操作の短い画面録画、二重予約テストの結果を載せます。"
+  ]
+}

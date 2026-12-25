@@ -1,0 +1,78 @@
+{
+  "id": "japanese-tutor-bot",
+  "group": "ai",
+  "level": "intermediate",
+  "school": "ai-data",
+  "hours": 28,
+  "stack": ["Python", "Ollama", "fugashi", "UniDic", "pydantic", "Streamlit", "python-dotenv"],
+  "skills": [
+    ["Prompt design for teaching", "学習支援のためのプロンプト設計"],
+    ["Japanese text processing", "日本語のテキスト処理"],
+    ["Structured output", "構造化出力"],
+    ["Evaluating with a test set", "テストセットによる評価"]
+  ],
+  "title": ["Japanese tutor bot", "日本語チューターボット"],
+  "summary": [
+    "A bot that checks a learner's Japanese sentence, corrects the grammar, and explains the fix in words that match their JLPT level.",
+    "学習者の日本語の文をチェックして文法を直し、その人の JLPT レベルに合った言葉で直した理由を説明するボットです。"
+  ],
+  "learn": [
+    ["Write a prompt that adapts explanations to a chosen JLPT level (N5–N1)", "選んだ JLPT レベル（N5〜N1）に合わせて説明を変えるプロンプトを書く"],
+    ["Split Japanese text into words with `fugashi` and the `UniDic` dictionary", "`fugashi` と `UniDic` 辞書で日本語を単語に分ける"],
+    ["Get corrections as structured JSON: original, corrected, each change and its reason", "訂正を構造化された JSON（原文・訂正文・各変更とその理由）で受け取る"],
+    ["Build a test set of wrong sentences and measure how often the bot fixes them correctly", "誤った文のテストセットを作り、ボットが正しく直せる割合を測る"]
+  ],
+  "build": [
+    ["Pick your level (N5–N1) and type a sentence", "レベル（N5〜N1）を選んで文を入力する"],
+    ["The corrected sentence with each change highlighted", "各変更箇所を強調した訂正文"],
+    ["A short reason for each change, written at the learner's level", "変更ごとの短い理由を、学習者のレベルに合わせて表示"],
+    ["Furigana for kanji above the chosen level", "選んだレベルより上の漢字にふりがなを付ける"],
+    ["A clear \"looks correct\" result when there is nothing to fix", "直す点がないときは、はっきり「正しいです」と表示"],
+    ["A history of past corrections saved locally", "過去の訂正履歴をローカルに保存"]
+  ],
+  "before": ["llm", "nlp", "jlpt-n3"],
+  "steps": [
+    {"t": ["Build the test set first", "まずテストセットを作る"],
+     "d": ["Write 30 sentences with typical learner mistakes (particles は/が and に/で, verb forms, counters, keigo) and 10 correct sentences. For each, write the correct version and the level it belongs to. Write them yourself; do not copy textbook examples.",
+           "学習者によくある誤り（助詞の は/が や に/で、動詞の活用、助数詞、敬語）を含む文を 30 個と、正しい文を 10 個書きます。それぞれに正しい形と、どのレベルの内容かを書きます。教科書の例文は写さず、自分で作ります。"]},
+    {"t": ["Set up the model", "モデルを準備する"],
+     "d": ["Use an LLM API (any provider) or a local model via `Ollama`. Japanese quality varies a lot between models, so try two or three on 5 test sentences before you choose. Keep any API key in `.env`, listed in `.gitignore`, and set a spending limit.",
+           "LLM の API（どのプロバイダーでも可）か、`Ollama` のローカルモデルを使います。日本語の質はモデルによって大きく違うので、テスト文 5 個で 2〜3 個のモデルを試してから選びます。API キーは `.gitignore` に入れた `.env` に置き、利用上限も設定します。"]},
+    {"t": ["Ask for a structured correction", "構造化された訂正を求める"],
+     "d": ["Define a `pydantic` model: the original, the corrected sentence, and a list of changes, each with the wrong part, the right part and a reason. Tell the model to change only what is wrong and keep the learner's own words where possible. Validate the JSON.",
+           "`pydantic` モデルを定義します。原文、訂正文、変更のリストで、各変更には誤った部分・正しい部分・理由を持たせます。誤っている所だけを直し、できるだけ学習者自身の言葉を残すようモデルに指示します。JSON は検証します。"]},
+    {"t": ["Match the level", "レベルに合わせる"],
+     "d": ["Pass the learner's level into the prompt and ask for explanations that use only grammar and words at or below it. For N5–N4, explain mostly in English; for N2–N1, explain in simple Japanese. Read 10 explanations yourself and check the level feels right.",
+           "学習者のレベルをプロンプトに渡し、そのレベル以下の文法と語彙だけで説明するよう求めます。N5〜N4 では主に英語で、N2〜N1 では易しい日本語で説明します。説明を 10 個自分で読み、レベルが合っているか確かめます。"]},
+    {"t": ["Add furigana with a tokenizer", "トークナイザーでふりがなを付ける"],
+     "d": ["Use `fugashi` with `UniDic` to get the reading of each word, and add furigana to kanji words. Do this in code, not with the model, so readings are reliable. Check it on words with tricky readings such as 今日 and 一日.",
+           "`fugashi` と `UniDic` で各単語の読みを取得し、漢字の語にふりがなを付けます。読みを確実にするため、モデルではなくコードで行います。今日 や 一日 のように読みが紛らわしい語で確認します。"]},
+    {"t": ["Build the page", "画面を作る"],
+     "d": ["Make a `Streamlit` page with a level picker, a text box, and the result: corrected sentence with changes highlighted, then the reasons. Save each check to a local JSON or `SQLite` file for the history view.",
+           "`Streamlit` で、レベル選択、入力欄、結果（変更を強調した訂正文と理由）のある画面を作ります。チェックするたびにローカルの JSON か `SQLite` ファイルに保存し、履歴画面に使います。"]},
+    {"t": ["Measure and improve", "測って改善する"],
+     "d": ["Run all 40 test sentences. Count: mistakes fixed correctly, mistakes missed, and correct sentences wrongly \"fixed\". Improve the prompt and re-run. Keep the numbers in the README.",
+           "40 個のテスト文をすべて実行し、正しく直せた誤り、見逃した誤り、正しい文を誤って「直した」数を数えます。プロンプトを改善して再実行し、数字を README に残します。"]}
+  ],
+  "done": [
+    ["\"私は学校を行きます\" is corrected to use に or へ, with a reason", "「私は学校を行きます」が に または へ を使う形に直り、理由が付く"],
+    ["At least 8 of the 10 correct test sentences are left unchanged", "正しいテスト文 10 個のうち 8 個以上がそのまま残る"],
+    ["An N5 explanation uses no grammar above N4", "N5 向けの説明に、N4 より上の文法が使われていない"],
+    ["Furigana readings come from the tokenizer and match the dictionary", "ふりがなの読みはトークナイザーから取り、辞書と一致している"],
+    ["The test script prints fixed, missed and wrongly-changed counts", "テストスクリプトが、直せた数・見逃した数・誤って変えた数を表示する"]
+  ],
+  "pitfalls": [
+    ["Over-correcting: the model rewrites a fine sentence into its own style. Tell it to keep correct parts unchanged and test with correct sentences.", "直しすぎ：モデルが問題のない文を自分の好みで書き換えること。正しい部分は変えないよう指示し、正しい文でもテストします。"],
+    ["Trusting the model for readings. It sometimes gives wrong furigana; use the dictionary instead.", "読みをモデルに任せること。ふりがなを間違えることがあるので、辞書を使いましょう。"],
+    ["Explaining an N5 mistake with N1 grammar terms. Check explanations against the level, not just the correction.", "N5 の誤りを N1 の文法用語で説明すること。訂正だけでなく、説明がレベルに合っているかも確認します。"]
+  ],
+  "stretch": [
+    ["Track each learner's frequent mistakes and suggest a short review", "学習者ごとによくある誤りを記録し、短い復習を提案する"],
+    ["Generate 3 new practice sentences on the grammar point that was wrong", "間違えた文法項目について、新しい練習文を 3 つ作る"],
+    ["Add speech input so learners can check spoken sentences", "音声入力を加え、話した文もチェックできるようにする"]
+  ],
+  "show": [
+    "Record a short demo with three sentences at different levels. In the README, show the JSON shape, explain how furigana is made, and give the test results table (fixed, missed, wrongly changed) for each prompt version.",
+    "異なるレベルの 3 つの文を使った短いデモを録画します。README では JSON の形を示し、ふりがなの作り方を説明し、プロンプトの版ごとのテスト結果表（直せた・見逃した・誤って変えた）を載せます。"
+  ]
+}

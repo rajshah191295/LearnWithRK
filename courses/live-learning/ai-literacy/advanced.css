@@ -1,0 +1,34 @@
+/* AI Literacy for Non-engineers — Advanced stage visuals (advanced.js). Every class and id starts with tailiteracy-v-.
+ * Shared kit classes (tailiteracy-k-*) live in core.css. */
+
+/* ---------- privacy-and-copyright ---------- */
+.tailiteracy-v-pii { border-radius: 4px; padding: 0 2px; transition: background-color var(--t), color var(--t); }
+.tailiteracy-v-hot .tailiteracy-v-pii { background: color-mix(in srgb, var(--red) 30%, transparent); box-shadow: inset 0 -2px 0 var(--red); }
+.tailiteracy-v-light { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; }
+.tailiteracy-v-light i { display: block; width: 16px; height: 16px; border-radius: 50%; margin-top: 2px; background: var(--c); box-shadow: 0 0 10px -2px var(--c); }
+.tailiteracy-v-note { font: 600 11.5px/1.3 var(--mono); color: var(--muted); text-align: center; }
+
+/* ---------- ai-rules-eu-japan ---------- */
+.tailiteracy-v-tier { box-sizing: border-box; text-align: center; padding: 6px 10px; }
+.tailiteracy-v-tier .hd { margin-bottom: 0; white-space: normal; }
+.tailiteracy-v-tier .tailiteracy-k-sub { color: var(--text); }
+.tailiteracy-v-tl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 4px; }
+.tailiteracy-v-tl div { border-radius: 8px; padding: 5px 7px; font: 500 12px/1.3 var(--sans); background: color-mix(in srgb, var(--c, var(--blue)) 12%, var(--card)); border-top: 3px solid var(--c, var(--blue)); }
+.tailiteracy-v-tl b { display: block; font: 700 12px/1.2 var(--mono); }
+
+/* ---------- vendor-claims ---------- */
+.tailiteracy-v-node { box-sizing: border-box; text-align: center; font: 500 12.5px/1.25 var(--sans); }
+.tailiteracy-v-node b { display: block; font: 700 17px/1.2 var(--mono); color: var(--c); }
+.tailiteracy-v-big { font: 800 30px/1.1 var(--sans); color: var(--c); text-align: center; margin: 4px 0; }
+
+/* ---------- jobs-and-skills ---------- */
+.tailiteracy-v-row { display: grid; grid-template-columns: 168px 1fr 78px; gap: 8px; align-items: center; margin-top: 6px; }
+.tailiteracy-v-row span { font: 500 12.5px/1.2 var(--sans); }
+.tailiteracy-v-row em { font: 700 12px/1 var(--mono); font-style: normal; text-align: right; }
+.tailiteracy-v-trk { position: relative; height: 14px; border-radius: 7px; background: var(--surface-2); overflow: hidden; }
+.tailiteracy-v-trk i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 7px; transition: width calc(.8s / var(--spd)) cubic-bezier(.2, .8, .2, 1), background-color var(--t); }
+.tailiteracy-v-trk .tailiteracy-v-was { background: color-mix(in srgb, var(--gray) 45%, transparent); }
+.tailiteracy-v-trk .tailiteracy-v-now { background: var(--c, var(--blue)); }
+.tailiteracy-v-leg { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 8px; }
+.tailiteracy-v-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 6px; }
+.tailiteracy-v-grid3 .tailiteracy-k-line { --c: var(--purple); }

@@ -1,0 +1,76 @@
+/* Automotive track: shared stage pieces (aut-*) used by every level, plus Foundations visuals (aut1-*). */
+
+/* ---------- shared: cards, nodes, rows ---------- */
+.aut-c { overflow-x: clip; }
+.aut-c .hd { white-space: normal; }
+.aut-node { text-align: center; font: 600 13px/1.25 var(--sans); padding: 7px 6px; }
+.aut-node small { display: block; font: 500 11px/1.3 var(--sans); color: var(--muted); margin-top: 2px; }
+.aut-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font: 12.5px/1.25 var(--mono);
+  padding: 4px 8px; border-radius: 6px; margin-top: 4px; background: color-mix(in srgb, var(--c) 10%, transparent);
+  transition: opacity var(--t), transform var(--t), background-color var(--t); }
+.aut-row i { font-style: normal; color: var(--muted); }
+.aut-row b { font-weight: 700; white-space: nowrap; }
+.aut-row.aut-key i, .aut-row.aut-key b { color: var(--text); font-weight: 700; }
+.aut-row.aut-bad { background: color-mix(in srgb, var(--red) 16%, transparent); }
+.aut-row.aut-bad b, .aut-row.aut-bad i { color: var(--red); }
+.aut-row.aut-good { background: color-mix(in srgb, var(--green) 16%, transparent); }
+.aut-row.aut-good b { color: var(--green); }
+.aut-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.aut-chips .chip { white-space: normal; line-height: 1.25; font-size: 12px; padding: 5px 9px; }
+.aut-txt { font: 500 12.5px/1.4 var(--sans); color: var(--text); }
+.aut-txt b { font-weight: 700; }
+.aut-cap { font: 500 11.5px/1.3 var(--mono); color: var(--muted); margin-top: 4px; }
+.aut-big { font: 800 24px/1.1 var(--mono); color: var(--c, var(--text)); text-align: center; }
+.aut-tag { font: 700 12px/1 var(--mono); text-align: center; padding: 5px 9px; border-radius: 999px; white-space: nowrap;
+  color: var(--badge-ink); background: var(--c, var(--gray)); box-shadow: 0 6px 14px -8px var(--c, var(--gray)); }
+.aut-tag.blue { --c: var(--blue); } .aut-tag.green { --c: var(--green); } .aut-tag.red { --c: var(--red); }
+.aut-tag.amber { --c: var(--amber); } .aut-tag.purple { --c: var(--purple); } .aut-tag.gray { --c: var(--gray); }
+
+/* stacked bar */
+.aut-stack { display: flex; height: 22px; border-radius: 7px; overflow: hidden; background: var(--surface-2); margin: 2px 0 6px; }
+.aut-stack i { display: block; height: 100%; width: 0; transition: width var(--t); }
+
+/* bar rows: label, track with a fill (#id-f), value (#id-v) */
+.aut-brow { display: grid; grid-template-columns: var(--lw, 110px) 1fr var(--vw, 92px); align-items: center; gap: 8px; margin-top: 6px; }
+.aut-brow > span { font: 500 12px/1.25 var(--sans); color: var(--text); }
+.aut-btr { position: relative; height: 13px; border-radius: 7px; background: var(--surface-2); }
+.aut-bf { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 7px; background: var(--c, var(--gray)); transition: width var(--t), background-color var(--t); }
+.aut-brow > b { font: 700 12px/1 var(--mono); color: var(--text); text-align: right; white-space: nowrap; }
+.aut-brow.aut-hot > span, .aut-brow.aut-hot > b { color: var(--red); }
+.aut-bf.blue, .aut-stack i.blue { --c: var(--blue); background: var(--blue); }
+.aut-bf.green, .aut-stack i.green { --c: var(--green); background: var(--green); }
+.aut-bf.red, .aut-stack i.red { --c: var(--red); background: var(--red); }
+.aut-bf.amber, .aut-stack i.amber { --c: var(--amber); background: var(--amber); }
+.aut-bf.purple, .aut-stack i.purple { --c: var(--purple); background: var(--purple); }
+.aut-bf.gray, .aut-stack i.gray { --c: var(--gray); background: var(--gray); }
+.aut-sq { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; background: var(--c, var(--gray)); }
+
+.wire.aut-blue { stroke: var(--blue); }
+.wire.aut-green { stroke: var(--green); }
+.wire.aut-red { stroke: var(--red); }
+.wire.aut-amber { stroke: var(--amber); }
+.wire.aut-purple { stroke: var(--purple); }
+.wire.aut-thick { stroke-width: 4; }
+
+/* ---------- 1. value chain ---------- */
+.aut1-legend { display: flex; flex-wrap: wrap; gap: 4px 10px; font: 500 11px/1.2 var(--sans); color: var(--muted); }
+
+/* ---------- 2. supplier pyramid ---------- */
+.aut2-layer { display: flex; flex-direction: column; justify-content: center; }
+
+/* ---------- 3. dealers ---------- */
+.aut3-grp { display: grid; grid-template-columns: 112px 1fr; gap: 8px; align-items: center; margin-top: 7px; }
+.aut3-grp > span { font: 600 12.5px/1.25 var(--sans); }
+.aut3-bars { display: grid; grid-template-columns: 1fr 108px; gap: 3px 8px; align-items: center; }
+.aut3-bars b { font: 700 11.5px/1 var(--mono); white-space: nowrap; }
+.aut3-bars .aut-btr { height: 10px; }
+.aut3-loop { text-align: center; font: 600 12px/1.25 var(--sans); padding: 7px 4px; }
+
+/* ---------- 4. programmes ---------- */
+.aut4-blk { text-align: center; font: 600 12.5px/1.25 var(--sans); padding: 7px 5px; min-height: 52px; }
+.aut4-blk small { display: block; font: 600 11px/1.2 var(--mono); color: var(--muted); margin-top: 4px; }
+.aut4-hat { display: flex; gap: 6px; justify-content: center; margin: 4px 0 0; }
+.aut4-hat span { flex: 1; text-align: center; font: 600 12px/1.2 var(--sans); padding: 6px 4px; border-radius: 8px 8px 3px 3px;
+  background: color-mix(in srgb, var(--blue) 16%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--blue) 55%, transparent); }
+.aut4-base { margin-top: 4px; text-align: center; font: 600 12px/1.2 var(--sans); padding: 6px; border-radius: 6px;
+  background: color-mix(in srgb, var(--purple) 18%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--purple) 55%, transparent); }

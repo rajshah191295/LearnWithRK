@@ -1,0 +1,80 @@
+/* Building with AI APIs track — Foundations (core.js). Every class and id starts with taiapis-c-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+.taiapis-c-sub { display: block; font: 500 12px/1.35 var(--sans); color: var(--muted); white-space: normal; }
+.taiapis-c-mono { font: 600 17px/1.3 var(--mono); color: var(--text); }
+.taiapis-c-note {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 8px;
+  font: 500 13px/1.4 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.taiapis-c-note b { color: var(--text); }
+
+/* message rows: role badge + text */
+.taiapis-c-row {
+  display: flex; align-items: center; gap: 9px; box-sizing: border-box; padding: 6px 10px; border-radius: 9px;
+  color: var(--text); font: 500 13px/1.35 var(--sans); white-space: normal;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+  transition: opacity var(--t), box-shadow var(--t), border-color var(--t), background-color var(--t), left var(--t), top var(--t);
+}
+.taiapis-c-row.taiapis-c-col { flex-direction: column; align-items: flex-start; gap: 4px; }
+.taiapis-c-role, .taiapis-c-tag {
+  flex: none; display: inline-block; font: 700 11px/1 var(--mono); padding: 4px 7px; border-radius: 6px; white-space: nowrap;
+  background: var(--c, var(--gray)); color: var(--badge-ink);
+}
+.taiapis-c-txt { min-width: 0; }
+.taiapis-c-k { font: 600 11px/1 var(--mono); font-style: normal; color: var(--muted); }
+.taiapis-c-kv { display: inline-flex; align-items: baseline; gap: 7px; white-space: nowrap; margin-right: 14px; }
+.taiapis-c-kv i { font: 500 12px/1 var(--mono); font-style: normal; color: var(--muted); }
+.taiapis-c-kv b { font: 700 14px/1 var(--mono); color: var(--text); padding: 2px 6px; border-radius: 5px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 18%, transparent); }
+.taiapis-c-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.taiapis-c-wire { stroke-width: 2.6; }
+.taiapis-c-bad { stroke: var(--red); stroke-dasharray: .03 .02; }
+.taiapis-c-bad.drawn { stroke-dashoffset: 0; }
+.taiapis-c-good { stroke: var(--green); stroke-width: 2.8; }
+
+/* tokens */
+.taiapis-c-tok {
+  display: inline-block; font: 600 15px/1 var(--mono); padding: 7px 8px; border-radius: 7px; white-space: pre;
+  border: 1.5px solid color-mix(in srgb, var(--c) 60%, transparent);
+  background: color-mix(in srgb, var(--c) 16%, var(--card)); color: var(--text);
+  transition: opacity var(--t), transform var(--t);
+}
+.taiapis-c-seg {
+  box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 4px;
+  border: 1.5px solid var(--card); background: color-mix(in srgb, var(--c) 55%, var(--card));
+  font: 600 11px/1 var(--mono); color: var(--text);
+}
+.taiapis-c-lim { background: var(--c); border-radius: 2px; }
+.taiapis-c-lim small { position: absolute; top: -16px; left: -18px; font: 700 11px/1 var(--mono); color: var(--c); }
+.taiapis-c-capl { font: 500 12.5px/1.4 var(--sans); color: var(--text); white-space: normal; }
+.taiapis-c-capbar { display: flex; height: 20px; margin: 6px 0; position: relative; }
+.taiapis-c-capok { display: block; height: 100%; background: var(--green); border-radius: 4px 0 0 4px; }
+.taiapis-c-capcut { display: block; height: 100%; border-radius: 0 4px 4px 0;
+  background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--red) 45%, transparent) 0 5px, transparent 5px 10px);
+  border: 1.5px dashed var(--red); box-sizing: border-box; }
+
+/* temperature bars */
+.taiapis-c-brow {
+  display: flex; align-items: center; gap: 10px; box-sizing: border-box; padding: 0 10px; border-radius: 9px;
+  border: 1.5px solid color-mix(in srgb, var(--c) 45%, transparent); background: color-mix(in srgb, var(--c) 6%, var(--card));
+}
+.taiapis-c-w { flex: none; width: 64px; font: 700 13px/1 var(--mono); color: var(--text); }
+.taiapis-c-track { flex: 1; display: block; height: 14px; border-radius: 7px; background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--surface-2, transparent)); overflow: hidden; }
+.taiapis-c-track i { display: block; height: 100%; width: 0; border-radius: 7px; background: var(--c, var(--gray)); transition: width calc(.9s / var(--spd)) ease; }
+.taiapis-c-pv { flex: none; width: 52px; text-align: right; font: 700 13px/1 var(--mono); color: var(--text); }
+.taiapis-c-dot {
+  display: inline-flex; align-items: center; justify-content: center; width: 25px; height: 25px; border-radius: 50%;
+  font: 700 12px/1 var(--mono); background: var(--c); color: var(--badge-ink); transition: opacity var(--t), transform var(--t);
+}
+.taiapis-c-flow .taiapis-c-dot { margin-right: -2px; }
+.taiapis-c-small { font: 500 12.5px/1.35 var(--sans); white-space: normal; padding: 8px 10px; }
+.taiapis-c-small .hd { font-size: 13px; }
+
+/* keys */
+.taiapis-c-big { display: block; font: 800 24px/1.1 var(--mono); color: var(--c); margin-bottom: 6px; }
+#taiapis-c-ky-bill .taiapis-c-track { display: block; flex: none; height: 10px; margin-bottom: 6px; }
+#taiapis-c-ky-be .field { margin-top: 4px; padding: 4px 7px; font-size: 12px; }
+.taiapis-c-subi { font: 500 12px/1.35 var(--sans); color: var(--muted); margin-left: 6px; }

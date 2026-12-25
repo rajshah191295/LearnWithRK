@@ -1,0 +1,24 @@
+/* Semiconductors track — Intermediate visuals (smc2-*). Shared pieces (smc-*) live in core.css. */
+
+/* ---------- fab KPIs: the line of WIP blocks ---------- */
+.smc2-line-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; font: 600 12px/1.2 var(--mono); color: var(--muted); }
+.smc2-blocks { display: flex; gap: 6px; margin-top: 10px; }
+.smc2-blk { flex: 1; height: 34px; border-radius: 6px; background: color-mix(in srgb, var(--amber) 16%, var(--card));
+  border: 1.5px dashed color-mix(in srgb, var(--amber) 45%, transparent); transition: background var(--t), opacity var(--t), border-color var(--t); }
+.smc2-full .smc2-blk { background: color-mix(in srgb, var(--amber) 55%, var(--card)); border-style: solid; }
+.smc2-full .smc2-blk.smc2-off, .smc2-blk.smc2-off { opacity: .15; }
+#smc2-k-th .smc-big, #smc2-k-wip .smc-big, #smc2-k-ct .smc-big { margin-top: 6px; font-size: 22px; }
+
+/* ---------- SPC chart ---------- */
+.smc2-chart { display: block; overflow: visible; }
+.smc2-cl { stroke: var(--line-strong); stroke-width: 1.5; }
+.smc2-lim { stroke: var(--red); stroke-width: 1.5; stroke-dasharray: 6 4; transition: opacity var(--t); }
+.smc2-chart .hidden { opacity: 0; transform: none; }
+.smc2-ax { font: 600 11px var(--mono); fill: var(--muted); }
+.smc2-pl { fill: none; stroke: color-mix(in srgb, var(--blue) 45%, transparent); stroke-width: 1.5; transition: opacity var(--t); }
+.smc2-pt { fill: var(--blue); stroke: var(--card); stroke-width: 1.5; opacity: 0; transition: opacity var(--t), fill var(--t); }
+.smc2-pt.smc-show { opacity: 1; }
+.smc2-pt.smc2-run { fill: var(--amber); }
+.smc2-pt.smc2-bad { fill: var(--red); }
+.smc2-band { fill: color-mix(in srgb, var(--amber) 18%, transparent); stroke: color-mix(in srgb, var(--amber) 55%, transparent); stroke-width: 1; transition: opacity var(--t); }
+.smc-on .smc-wafer .smc-wc { stroke: var(--red); stroke-width: 3; }

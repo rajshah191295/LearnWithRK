@@ -1,0 +1,13 @@
+/* Telecommunications: Intermediate lessons. Every class and id starts with tcm-. Shared kit classes are in core.css. */
+.tcm-strip { display: flex; gap: 8px; align-items: stretch; padding: 8px 10px; }
+.tcm-strip .hd { flex: 0 0 132px; margin: 0; align-self: center; white-space: normal; }
+.tcm-strip .tcm-li { flex: 1 1 0; margin: 0; display: flex; align-items: center; }
+.tcm-circle { box-sizing: border-box; border-radius: 50%; border: 2.5px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 9%, transparent); z-index: 1; }
+.tcm-circle > span { position: absolute; left: 50%; top: 6px; transform: translateX(-50%); font: 700 12px/1.2 var(--mono); color: var(--text); white-space: nowrap; background: color-mix(in srgb, var(--c, var(--gray)) 22%, var(--card)); padding: 2px 7px; border-radius: 999px; }
+.tcm-site { box-sizing: border-box; text-align: center; font: 800 20px/1 var(--sans); z-index: 4; }
+.tcm-tbl td.tcm-ok { color: var(--green); font-weight: 700; }
+.tcm-tbl td.tcm-drop { color: var(--red); font-weight: 700; }
+.tcm-bill .field b { font-family: var(--mono); }
+.tcm-bill .tcm-total { font-weight: 800; background: color-mix(in srgb, var(--green) 18%, transparent); }
+.tcm-bill .field { padding: 4px 8px; margin-top: 4px; font-size: 12px; }
+.tcm-bill .field i { white-space: normal; }

@@ -1,0 +1,12 @@
+/* Asset & Wealth Management track: Intermediate lessons (ids and classes awi-). The shared kit (awm-) is in core.css. */
+.awi-ob-row {
+  box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 4px 10px; border-radius: 8px;
+  border: 1.5px solid var(--line); background: var(--card); font: 500 12.5px/1.2 var(--sans); color: var(--text);
+}
+.awi-ob-ql { flex: 1 1 auto; }
+.awi-ob-qa { flex: 0 0 auto; font: 600 12px/1.2 var(--mono); color: var(--blue); }
+.awi-ob-row b { flex: 0 0 22px; text-align: center; font: 800 15px/1 var(--mono); color: var(--purple); }
+.awi-pa-col { padding: 0; }
+.awi-pa-lab { text-align: center; }
+.awi-pa-lab b { display: block; font: 800 14px/1.15 var(--mono); color: var(--text); }
+.awi-pa-lab small { display: block; font: 500 11.5px/1.2 var(--sans); color: var(--muted); }

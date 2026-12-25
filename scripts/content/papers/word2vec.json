@@ -1,0 +1,79 @@
+{
+  "id": "word2vec",
+  "kind": "paper",
+  "year": 2013,
+  "authors": "Mikolov et al.",
+  "org": "Google",
+  "venue": "ICLR 2013 Workshop",
+  "url": "https://arxiv.org/abs/1301.3781",
+  "family": "deep-learning",
+  "builds": ["backprop"],
+  "tracks": ["nlp", "neural", "llm", "vector-db"],
+  "title": ["Efficient Estimation of Word Representations in Vector Space", "Efficient Estimation of Word Representations in Vector Space（word2vec）"],
+  "short": ["word2vec", "word2vec"],
+  "one": [
+    "Two very simple models, trained to predict a word from its neighbours or the neighbours from a word, learned useful word vectors from huge text collections cheaply, and the vectors captured meaning well enough to solve analogies with plain arithmetic.",
+    "単語を周りの単語から予測する、あるいは周りの単語を単語から予測するという 2 つのとても単純なモデルで、巨大なテキストから有用な単語ベクトルを安く学習でき、そのベクトルは単純な足し算・引き算で類推問題を解けるほど意味をよくとらえていました。"
+  ],
+  "problem": [
+    "Many language systems treated each word as a separate symbol, so they could not tell that \"hotel\" and \"motel\" are close. Neural language models could learn dense word vectors, but their hidden layers made training slow, so they could only use limited data and small vocabularies.",
+    "多くの言語処理システムは単語を互いに無関係な記号として扱っていたので、「hotel」と「motel」が近いことが分かりませんでした。ニューラル言語モデルは密な単語ベクトルを学習できましたが、隠れ層のせいで学習が遅く、限られたデータと小さな語彙しか使えませんでした。"
+  ],
+  "idea": [
+    "Drop the expensive hidden layer and keep only what is needed to learn the vectors. Train a shallow model on a simple prediction game over a sliding window of text. Because it is so cheap, it can read billions of words, and the sheer amount of data makes the vectors good.",
+    "コストの高い隠れ層を取り除き、ベクトルを学ぶのに必要な部分だけを残します。テキスト上をずらしていく窓の中で、単純な予測ゲームを浅いモデルに学習させます。とても安く計算できるので数十億語を読むことができ、その大量のデータがベクトルの質を高めます。"
+  ],
+  "how": [
+    ["Give every word in the vocabulary a vector of a few hundred numbers, starting with random values.", "語彙のすべての単語に、数百個の数からなるベクトルを与え、乱数で初期化します。"],
+    ["**CBOW** (continuous bag of words): average the vectors of the words around a position and use the result to predict the word in the middle.", "**CBOW**（連続 Bag-of-Words）: ある位置の周りの単語のベクトルを平均し、その結果で真ん中の単語を予測します。"],
+    ["**Skip-gram**: do the reverse and use the middle word's vector to predict each word near it.", "**Skip-gram**: 逆に、真ん中の単語のベクトルを使って、その近くの各単語を予測します。"],
+    ["Make the output step cheap with a hierarchical softmax, which arranges the vocabulary as a binary tree so each prediction touches only a few nodes.", "出力の計算は階層的ソフトマックスで安くします。語彙を二分木に並べるので、1 回の予測で触れるのは少数のノードだけです。"],
+    ["After training, throw away the prediction part and keep the word vectors; words used in similar contexts end up close together.", "学習が終わったら予測の部分は捨てて単語ベクトルだけを残します。似た文脈で使われる単語は互いに近くに集まります。"]
+  ],
+  "results": [
+    ["The authors built a test of word analogies, such as country and capital pairs or verb tenses, answered by adding and subtracting vectors and finding the nearest word.", "著者らは、国と首都の組や動詞の時制などの単語の類推テストを作り、ベクトルの足し算・引き算をして最も近い単語を探すことで答えさせました。"],
+    ["Skip-gram did best on meaning-based analogies, and CBOW was strong on grammar-based ones; both beat earlier neural language models on this test.", "Skip-gram は意味に基づく類推で最も良く、CBOW は文法に基づく類推で強く、どちらもこのテストでそれまでのニューラル言語モデルを上回りました。"],
+    ["Training on a corpus of over a billion words took less than a day, far faster than earlier neural approaches.", "10 億語を超えるコーパスでの学習は 1 日もかからず、それまでのニューラルな手法よりはるかに速いものでした。"]
+  ],
+  "why": [
+    "word2vec made the idea of **embeddings** popular: turn things into vectors so that similar things are close. The same idea now powers semantic search, vector databases, recommenders and the input layer of every large language model.",
+    "word2vec は、似たものが近くに来るように物事をベクトルに変える**埋め込み**という考え方を広めました。同じ考え方が、今ではセマンティック検索、ベクトルデータベース、推薦システム、そしてあらゆる大規模言語モデルの入力層を支えています。"
+  ],
+  "limits": [
+    ["Each word gets exactly one vector, so a word with several meanings, such as \"bank\", mixes them all together.", "各単語にはベクトルが 1 つしかないので、「bank」のように意味が複数ある単語では、それらがすべて混ざってしまいます。"],
+    ["Words never seen in training get no vector, and the model ignores the letters inside a word.", "学習中に一度も出てこなかった単語にはベクトルがなく、モデルは単語の中の文字も考慮しません。"],
+    ["The vectors copy the biases in the text they learn from, such as gender stereotypes.", "ベクトルは、学習したテキストに含まれる偏り、たとえば性別の固定観念をそのまま写し取ります。"]
+  ],
+  "next": [
+    ["A second paper the same year added negative sampling and phrase vectors, which became the usual way to train word2vec.", "同じ年の 2 本目の論文は、ネガティブサンプリングとフレーズのベクトルを加え、これが word2vec の普通の学習方法になりました。"],
+    ["GloVe (2014) learned similar vectors from global word co-occurrence counts, and fastText added pieces of words to handle rare words.", "GloVe（2014）は単語の共起回数全体から似たベクトルを学び、fastText は単語の一部を加えて珍しい単語にも対応しました。"],
+    ["ELMo and BERT (2018) gave each word a vector that depends on its sentence, solving the one-meaning-per-word limit.", "ELMo と BERT（2018）は文によって変わるベクトルを各単語に与え、1 単語 1 意味という制約を解決しました。"]
+  ],
+  "read": [
+    ["Start with the diagram that shows CBOW and skip-gram side by side; it explains both models at a glance.", "CBOW と Skip-gram を並べた図から始めましょう。2 つのモデルが一目で分かります。"],
+    ["Read the short section on why earlier models were slow; it explains the design choices.", "以前のモデルがなぜ遅かったかを説明した短い節を読みましょう。設計の理由が分かります。"],
+    ["Look at the table of example analogy questions to see what the test measures.", "類推問題の例をまとめた表を見て、テストが何を測っているかを確かめます。"],
+    ["Then try it yourself: train small vectors with a library such as Gensim and test a few analogies.", "そのあと、Gensim などのライブラリで小さなベクトルを学習し、いくつかの類推を自分で試してみましょう。"]
+  ],
+  "terms": [
+    {"t": ["Word vector (embedding)", "単語ベクトル（埋め込み）"], "d": ["A list of numbers that stands for a word, placed so that words with similar uses are close.", "単語を表す数の並び。使われ方が似た単語ほど近くに来るように配置されます。"]},
+    {"t": ["CBOW", "CBOW"], "d": ["A model that predicts the middle word from the average of the surrounding word vectors.", "周りの単語ベクトルの平均から、真ん中の単語を予測するモデル。"]},
+    {"t": ["Skip-gram", "Skip-gram"], "d": ["A model that predicts the surrounding words from the middle word.", "真ん中の単語から、周りの単語を予測するモデル。"]},
+    {"t": ["Context window", "文脈窓"], "d": ["The few words on each side of a position that count as its neighbours.", "ある位置の両側にある、近くの単語として数える少数の単語。"]},
+    {"t": ["Hierarchical softmax", "階層的ソフトマックス"], "d": ["A faster way to compute word probabilities by walking a binary tree instead of scoring every word.", "すべての単語に点数をつける代わりに二分木をたどって、単語の確率を速く計算する方法。"]}
+  ],
+  "quiz": [
+    {"q": ["What does skip-gram predict?", "Skip-gram は何を予測しますか？"],
+     "o": [["The next sentence", "次の文"], ["The surrounding words from the middle word", "真ん中の単語から周りの単語"], ["The middle word from the surrounding words", "周りの単語から真ん中の単語"], ["The topic of a document", "文書の話題"]],
+     "a": 1,
+     "e": ["Skip-gram goes from one word to its neighbours; CBOW goes the other way.", "Skip-gram は 1 つの単語からその近くの単語へ、CBOW はその逆です。"]},
+    {"q": ["Why could word2vec use so much more data than earlier neural language models?", "word2vec が以前のニューラル言語モデルよりずっと多くのデータを使えたのはなぜですか？"],
+     "o": [["It used a bigger computer", "より大きなコンピュータを使ったから"], ["It skipped half the text", "テキストの半分を飛ばしたから"], ["It removed the costly hidden layer, so training was very cheap", "コストの高い隠れ層を取り除き、学習がとても安くなったから"], ["It used labelled data", "ラベル付きデータを使ったから"]],
+     "a": 2,
+     "e": ["A shallow model is fast, and more data made the vectors better.", "浅いモデルは速く、データが多いほどベクトルの質が上がりました。"]},
+    {"q": ["What is a main limit of word2vec vectors?", "word2vec のベクトルの主な限界は何ですか？"],
+     "o": [["One vector per word mixes different meanings", "1 単語に 1 ベクトルなので異なる意味が混ざる"], ["They cannot be compared", "比べることができない"], ["They need labelled data", "ラベル付きデータが必要"], ["They only work for numbers", "数字にしか使えない"]],
+     "a": 0,
+     "e": ["Later models such as BERT give a word a different vector in each sentence.", "BERT などの後のモデルは、文ごとに異なるベクトルを単語に与えます。"]}
+  ]
+}

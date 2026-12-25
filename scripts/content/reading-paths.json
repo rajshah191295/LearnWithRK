@@ -1,0 +1,56 @@
+[
+  {
+    "id": "to-transformers",
+    "title": ["Path to Transformers", "Transformer への道"],
+    "why": [
+      "From the first Transformer to the models that read text and images. Read them in this order; each one builds on the one before.",
+      "最初の Transformer から、文章と画像を読むモデルまで。この順に読むと、それぞれが前の論文の上に成り立っていることがわかります。"
+    ],
+    "steps": [
+      {"p": "read-a-paper", "note": ["Learn the three-pass method first; use it on every paper below.", "まず 3 回読みの方法を身につけ、以下のすべての論文で使いましょう。"]},
+      {"p": "attention", "note": ["The architecture everything else on this path is built from.", "このパスのすべての土台になる構造です。"]},
+      {"p": "bert", "note": ["Only the encoder half, pre-trained on plain text, then fine-tuned.", "エンコーダ側だけを普通のテキストで事前学習し、その後ファインチューニングします。"]},
+      {"p": "gpt2", "note": ["Only the decoder half: one model, many tasks, no task-specific training.", "デコーダ側だけを使い、タスク別の学習なしに 1 つのモデルで多くのタスクをこなします。"]},
+      {"p": "vit", "note": ["The same blocks applied to images cut into patches.", "同じブロックを、小片に分けた画像に使います。"]},
+      {"p": "clip", "note": ["Text and images in one shared space: the bridge to multimodal models.", "文章と画像を 1 つの共通空間に置きます。マルチモーダルモデルへの橋渡しです。"]}
+    ]
+  },
+  {
+    "id": "to-modern-llms",
+    "title": ["Path to modern LLMs", "現代の LLM への道"],
+    "why": [
+      "How language models went from big text predictors to helpful assistants that reason, use tools and look things up.",
+      "言語モデルが「大きな次単語予測器」から、推論し、ツールを使い、調べものもできる役立つアシスタントになるまで。"
+    ],
+    "steps": [
+      {"p": "gpt3", "note": ["Scale alone makes few-shot learning from a prompt possible.", "規模を大きくするだけで、プロンプトからの少数例学習が可能になります。"]},
+      {"p": "scaling-laws", "note": ["Why bigger models kept getting better, in predictable curves.", "大きなモデルほど予測できる曲線に沿って良くなり続けた理由です。"]},
+      {"p": "chinchilla", "note": ["The correction: train on more data, not only with more parameters.", "修正点：パラメータを増やすだけでなく、より多くのデータで学習します。"]},
+      {"p": "instructgpt", "note": ["Human feedback turns a text predictor into an assistant.", "人間のフィードバックで、テキスト予測器がアシスタントになります。"]},
+      {"p": "constitutional-ai", "note": ["Written principles and AI feedback take over part of the human labelling.", "書かれた原則と AI のフィードバックが、人間のラベル付けの一部を担います。"]},
+      {"p": "dpo", "note": ["The same goal as RLHF with a much simpler training recipe.", "RLHF と同じ目的を、ずっと簡単な学習方法で実現します。"]},
+      {"p": "chain-of-thought", "note": ["Asking for steps makes models better at reasoning.", "手順を書かせると、モデルの推論が良くなります。"]},
+      {"p": "react", "note": ["Reasoning plus actions: the pattern behind today’s agents.", "推論と行動の組み合わせ。今日のエージェントの基本パターンです。"]},
+      {"p": "rag", "note": ["Look things up before answering, so answers can cite sources.", "答える前に調べることで、出典を示せる回答になります。"]},
+      {"p": "lora", "note": ["Adapt a big model cheaply by training a small add-on.", "小さな追加部分だけを学習して、大きなモデルを安く適応させます。"]}
+    ]
+  },
+  {
+    "id": "distributed-classics",
+    "title": ["Distributed Systems Classics", "分散システムの古典"],
+    "why": [
+      "How many machines agree on time, order and data when networks fail. Read them in this order: each paper answers a problem the one before left open.",
+      "ネットワークが壊れても、多くのマシンが時刻・順序・データについてどう合意するか。この順に読むと、各論文が前の論文の残した問題に答えていることがわかります。"
+    ],
+    "steps": [
+      {"p": "read-a-paper", "note": ["Learn the three-pass method first; these papers are dense.", "まず 3 回読みの方法を身につけましょう。これらの論文は内容が詰まっています。"]},
+      {"p": "lamport-clocks", "note": ["No shared clock: order events with logical time instead.", "共有の時計はない。代わりに論理時刻で出来事に順序を付けます。"]},
+      {"p": "paxos", "note": ["Agree on one value even when some machines fail.", "一部のマシンが故障しても、1 つの値に合意します。"]},
+      {"p": "gfs", "note": ["A file system built on cheap machines that fail all the time.", "いつも故障する安いマシンの上に作ったファイルシステムです。"]},
+      {"p": "mapreduce", "note": ["Split one big job across thousands of machines and survive failures.", "1 つの大きな処理を数千台に分け、故障しても続けます。"]},
+      {"p": "bigtable", "note": ["A sorted, distributed table on top of that file system.", "そのファイルシステムの上に作った、ソート済みの分散テーブルです。"]},
+      {"p": "dynamo", "note": ["Trade strict consistency for a store that is always writable.", "厳密な一貫性を手放し、いつでも書き込めるストアを選びます。"]},
+      {"p": "raft", "note": ["Consensus again, designed to be understood and built.", "もう一度合意。今度は理解しやすく、実装しやすく設計されています。"]}
+    ]
+  }
+]

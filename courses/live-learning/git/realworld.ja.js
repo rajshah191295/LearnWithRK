@@ -138,7 +138,7 @@
       bsRows() +
       I('bs-sc', 548, 34, '<div class="hd">スコアカード · 平均</div>' +
         '<div class="dgt-p-sr dgt-p-srh"><i></i><b>GitFlow</b><b>トランク</b></div>' +
-        bsRow(0, 'ブランチの寿命') + bsRow(1, 'main からの遅れ') + bsRow(2, '競合') + bsRow(3, 'リードタイム'),
+        bsRow(0, 'ブランチの寿命') + bsRow(1, 'main との差') + bsRow(2, '競合') + bsRow(3, 'リードタイム'),
         { w: 232, cls: 'card blue hidden' }) +
       I('bs-flag', 548, 240, '<div class="hd">フィーチャーフラグ</div><div class="dgt-p-code">flags.cart_v2 = off</div>' +
         '<p class="dgt-p-p">作りかけのカートのコードも毎日 main にマージされますが、フラグがオンになるまでは隠れたままです。</p>',

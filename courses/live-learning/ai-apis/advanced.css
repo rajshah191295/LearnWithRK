@@ -1,0 +1,115 @@
+/* Building with AI APIs — Advanced lessons (advanced.js). Every class and id starts with taiapis-a-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+.taiapis-a-note {
+  box-sizing: border-box; padding: 7px 12px; border-radius: 8px;
+  font: 500 12.5px/1.4 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.taiapis-a-note b { color: var(--c, var(--text)); }
+.taiapis-a-mono { font: 500 12px/1.3 var(--mono); color: var(--muted); white-space: nowrap; }
+.taiapis-a-code { font: 700 12px/1 var(--mono); color: var(--c, var(--text)); white-space: nowrap; }
+.taiapis-a-small { font: 500 11.5px/1.3 var(--sans); color: var(--muted); text-align: center; white-space: nowrap; }
+.wire.taiapis-a-axis { stroke: var(--line-strong); stroke-width: 1.5; }
+
+/* ---------- retries: timeline ---------- */
+.taiapis-a-mk {
+  box-sizing: border-box; text-align: center; padding: 5px 4px; border-radius: 999px;
+  font: 500 12px/1.2 var(--mono); white-space: nowrap; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+}
+.taiapis-a-mk b { color: var(--c, var(--text)); }
+.taiapis-a-wait {
+  box-sizing: border-box; border-radius: 5px;
+  background: color-mix(in srgb, var(--c, var(--blue)) 55%, var(--card));
+  transition: width calc(.9s / var(--spd)) ease, opacity var(--t) !important;
+}
+.taiapis-a-wl { text-align: center; font: 500 11px/1.3 var(--mono); color: var(--muted); }
+.taiapis-a-wl b { color: var(--text); font-size: 12px; }
+.taiapis-a-wl.taiapis-a-ok b { color: var(--green); }
+.taiapis-a-rule {
+  display: flex; align-items: center; gap: 10px; box-sizing: border-box; padding: 0 10px; border-radius: 8px;
+  font: 500 12.5px/1.2 var(--sans); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+  transition: opacity var(--t), box-shadow var(--t) !important;
+}
+.taiapis-a-rule .taiapis-a-code { flex: none; width: 118px; }
+.taiapis-a-lim { display: flex; align-items: center; gap: 8px; margin-top: 6px; font: 500 12px/1 var(--mono); white-space: nowrap; }
+.taiapis-a-lim > i { flex: none; width: 108px; font-style: normal; color: var(--muted); }
+.taiapis-a-lim > b { flex: none; min-width: 104px; text-align: right; color: var(--text); }
+.taiapis-a-track { position: relative; flex: 1; height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.taiapis-a-track > i { position: absolute; left: 0; top: 0; height: 100%; width: 0; background: var(--amber); transition: width calc(.8s / var(--spd)) ease; }
+.taiapis-a-dots { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 8px; }
+.taiapis-a-dots i { width: 8px; height: 8px; border-radius: 2px; background: var(--c, var(--gray)); transition: background-color var(--t); }
+
+/* ---------- caching: request rows ---------- */
+.taiapis-a-reqrow { display: flex; align-items: center; gap: 4px; }
+.taiapis-a-rl { flex: none; width: 34px; font: 700 12px/1 var(--mono); color: var(--muted); }
+.taiapis-a-seg {
+  flex: none; box-sizing: border-box; height: 30px; padding: 0 6px; border-radius: 6px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  font: 500 11px/1 var(--mono); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+  transition: background-color var(--t), border-color var(--t);
+}
+.taiapis-a-seg b { font-weight: 700; }
+.taiapis-a-tag {
+  flex: none; min-width: 44px; margin-left: 4px; text-align: center; padding: 4px 6px; border-radius: 6px;
+  font: 700 11px/1 var(--mono); white-space: nowrap; color: var(--badge-ink); background: var(--c, var(--gray));
+}
+.taiapis-a-tag:empty { visibility: hidden; }
+
+/* ---------- bar rows ---------- */
+.taiapis-a-barrow { display: flex; align-items: center; gap: 10px; }
+.taiapis-a-bl { flex: none; width: 110px; font: 600 12.5px/1 var(--sans); font-style: normal; color: var(--text); white-space: nowrap; }
+.taiapis-a-stack { display: flex; flex: 1; height: 16px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.taiapis-a-stack > i { display: block; height: 100%; width: 0; background: var(--c, var(--blue)); transition: width calc(.8s / var(--spd)) ease; }
+.taiapis-a-bv { flex: none; min-width: 92px; text-align: right; font: 700 12.5px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.taiapis-a-sum {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; box-sizing: border-box; padding: 0 12px; border-radius: 9px;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}
+.taiapis-a-kv { display: inline-flex; align-items: baseline; gap: 7px; white-space: nowrap; }
+.taiapis-a-kv i { font: 500 12px/1 var(--mono); font-style: normal; color: var(--muted); }
+.taiapis-a-kv b { font: 700 14px/1 var(--mono); color: var(--text); }
+.taiapis-a-kv b.taiapis-a-hl { padding: 3px 7px; border-radius: 6px; background: var(--c, var(--green)); color: var(--badge-ink); }
+
+/* ---------- batch ---------- */
+.taiapis-a-tk {
+  display: flex; align-items: center; gap: 6px; box-sizing: border-box; padding: 0 8px; border-radius: 8px;
+  font: 500 12px/1 var(--sans); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.taiapis-a-tk em { margin-left: auto; font: 700 10.5px/1 var(--mono); font-style: normal; color: var(--c, var(--muted)); }
+.taiapis-a-line {
+  display: flex; align-items: center; box-sizing: border-box; padding: 0 8px; border-radius: 6px;
+  font: 500 10.5px/1 var(--mono); color: var(--text); white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+  border-left: 3px solid var(--c, var(--gray));
+}
+
+/* ---------- model table ---------- */
+.taiapis-a-row {
+  display: flex; align-items: center; gap: 8px; box-sizing: border-box; padding: 0 10px; border-radius: 9px; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+  transition: opacity var(--t), border-color var(--t), background-color var(--t), box-shadow var(--t) !important;
+}
+.taiapis-a-row.taiapis-a-head {
+  border-color: transparent; background: none;
+  font: 600 10.5px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em;
+}
+.taiapis-a-c { flex: none; box-sizing: border-box; white-space: nowrap; font: 500 13px/1.2 var(--sans); }
+.taiapis-a-head .taiapis-a-c { font: inherit; }
+.taiapis-a-c.r { text-align: right; }
+.taiapis-a-c.m { font: 600 12.5px/1.2 var(--mono); }
+.taiapis-a-formula {
+  display: flex; align-items: center; box-sizing: border-box; padding: 0 12px; border-radius: 8px;
+  font: 500 12.5px/1 var(--mono); color: var(--text); white-space: nowrap; background: var(--surface-2);
+}

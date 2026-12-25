@@ -1,0 +1,78 @@
+{
+  "id": "matrix-factorization",
+  "kind": "paper",
+  "year": 2009,
+  "authors": "Koren et al.",
+  "org": "Yahoo! Research, AT&T Labs – Research",
+  "venue": "IEEE Computer, 2009",
+  "url": "https://doi.org/10.1109/MC.2009.263",
+  "family": "applied",
+  "builds": [],
+  "tracks": ["recsys", "ecommerce", "retail"],
+  "title": ["Matrix Factorization Techniques for Recommender Systems", "Matrix Factorization Techniques for Recommender Systems（推薦のための行列分解）"],
+  "short": ["Matrix factorisation", "行列分解"],
+  "one": [
+    "A short survey from members of the team that won the Netflix Prize, showing how describing users and items with a few hidden factors gives accurate, flexible recommendations.",
+    "Netflix Prize を制したチームのメンバーによる短い解説論文で、ユーザーと商品を少数の隠れた因子で表すと、正確で柔軟な推薦ができることを示しました。"
+  ],
+  "problem": [
+    "Recommenders had to predict how much a user would like an item from a huge table of ratings where almost every cell is empty. Neighbour-based methods (users or items that look alike) were simple but did not use all the signal in the data.",
+    "推薦システムは、ほとんどのマスが空の巨大な評価の表から、ユーザーが商品をどれだけ好むかを予測する必要がありました。似たユーザーや商品を使う近傍法は単純ですが、データの情報を十分に使えていませんでした。"
+  ],
+  "idea": [
+    "Give every user and every item a short vector of **latent factors**, learned from the ratings. The predicted rating is the dot product of the two vectors, plus bias terms for the user and the item. Only the known ratings are used to fit the vectors.",
+    "すべてのユーザーと商品に、評価から学習する短い**潜在因子**のベクトルを持たせます。予測評価は 2 つのベクトルの内積に、ユーザーと商品のバイアス項を足したものです。ベクトルの学習には、わかっている評価だけを使います。"
+  ],
+  "how": [
+    ["Fit the user and item vectors so their dot products match the known ratings, with a penalty on large values (regularisation) to avoid overfitting.", "既知の評価と内積が合うようにユーザーと商品のベクトルを学習し、大きな値に罰則を付けて（正則化）過学習を防ぎます。"],
+    ["Learn with stochastic gradient descent, or with **alternating least squares**, which fixes one side and solves for the other in turn.", "確率的勾配降下法、または片方を固定してもう片方を解くことを交互に繰り返す**交互最小二乗法**で学習します。"],
+    ["Add biases: some users rate everything high and some items are liked by everyone, so model these apart from the factors.", "バイアスを加えます。何でも高く評価するユーザーや誰にでも好まれる商品があるため、因子とは別に表します。"],
+    ["Add **implicit feedback** such as which items a user rated or browsed, not only the rating values.", "評価の値だけでなく、ユーザーがどの商品を評価・閲覧したかといった**暗黙的フィードバック**も加えます。"],
+    ["Let biases and factors change over time, and attach a confidence to each observation.", "バイアスと因子が時間とともに変わるようにし、各観測に確からしさの重みを付けます。"]
+  ],
+  "results": [
+    ["On the Netflix Prize data, each added part (biases, implicit feedback, time effects) lowered the prediction error step by step.", "Netflix Prize のデータで、部品（バイアス、暗黙的フィードバック、時間の効果）を加えるたびに予測誤差が段階的に下がりました。"],
+    ["Factor models beat classic neighbour methods on accuracy while staying compact in memory.", "因子モデルは古典的な近傍法より精度が高く、しかもメモリ上はコンパクトでした。"],
+    ["The learned factors often lined up with understandable traits, such as serious versus light-hearted films.", "学習された因子は、まじめな映画か軽い映画かなど、理解しやすい性質と対応することがよくありました。"]
+  ],
+  "why": [
+    "The ideas in this paper, latent factors, biases, implicit feedback and ALS, are still the base of many recommenders in e-commerce and streaming, and the embeddings in modern neural recommenders follow the same logic.",
+    "潜在因子、バイアス、暗黙的フィードバック、ALS というこの論文の考え方は、今も EC や動画配信の多くの推薦システムの土台です。現代のニューラル推薦の埋め込みも同じ考え方に沿っています。"
+  ],
+  "limits": [
+    ["New users and new items have no ratings, so they get no useful vectors (the cold-start problem).", "新しいユーザーや商品には評価がないため、役に立つベクトルが得られません（コールドスタート問題）。"],
+    ["Lower rating error does not always mean better top-10 lists, which is what users actually see.", "評価の誤差が小さくても、ユーザーが実際に目にする上位 10 件のリストが良くなるとは限りません。"],
+    ["A dot product of linear factors can miss more complex patterns between users and items.", "線形の因子の内積では、ユーザーと商品の間のより複雑な関係を取りこぼすことがあります。"]
+  ],
+  "next": [
+    ["Factorization machines (Rendle, 2010) generalised the same idea so any extra features, such as time or context, get their own factors.", "Factorization Machines（Rendle、2010）は同じ考え方を一般化し、時刻や状況などの追加の特徴量にもそれぞれ因子を持たせました。"],
+    ["ALS for implicit feedback, as in the `implicit` library and Spark MLlib, became a common choice for purchase and click data.", "`implicit` ライブラリや Spark MLlib にある暗黙的フィードバック向けの ALS は、購入やクリックのデータでよく使われる選択肢になりました。"],
+    ["Neural recommenders and two-tower models learn the user and item vectors with deep networks.", "ニューラル推薦や two-tower モデルは、ユーザーと商品のベクトルを深層ネットワークで学習します。"]
+  ],
+  "read": [
+    ["Start with the figure that places users and films in a two-factor space; it explains the whole idea.", "ユーザーと映画を 2 つの因子の空間に置いた図から始めましょう。考え方の全体がわかります。"],
+    ["Read the basic model and the learning section, and write the prediction formula out once.", "基本モデルと学習の節を読み、予測式を一度書き出してみましょう。"],
+    ["Then read how biases, implicit feedback and time are added, one at a time.", "次に、バイアス、暗黙的フィードバック、時間がどのように 1 つずつ加えられるかを読みます。"],
+    ["Finish with the results chart that shows error falling as parts are added.", "最後に、部品を加えるごとに誤差が下がる結果のグラフを読みます。"]
+  ],
+  "terms": [
+    {"t": ["Latent factor", "潜在因子"], "d": ["A hidden trait learned from the data, such as how much a film is a comedy; users and items each get a score on it.", "データから学習される隠れた性質（例：映画がどれだけコメディ寄りか）。ユーザーと商品のそれぞれにその点数が付きます。"]},
+    {"t": ["Collaborative filtering", "協調フィルタリング"], "d": ["Recommending from the behaviour of many users, with no need to know what the items are about.", "多くのユーザーの行動から推薦する方法。商品の中身を知る必要はありません。"]},
+    {"t": ["Implicit feedback", "暗黙的フィードバック"], "d": ["Signals like views, clicks or purchases that show interest without an explicit rating.", "閲覧、クリック、購入など、明示的な評価なしに関心を示す信号。"]},
+    {"t": ["Alternating least squares", "交互最小二乗法"], "d": ["A way to fit the factors by fixing the item vectors and solving for user vectors, then the other way round, again and again.", "商品ベクトルを固定してユーザーベクトルを解き、次に逆を行うことを繰り返して因子を学習する方法。"]}
+  ],
+  "quiz": [
+    {"q": ["How does the basic model predict a rating?", "基本モデルは評価をどのように予測しますか？"],
+     "o": [["By averaging the ratings of similar users", "似たユーザーの評価を平均する"], ["By the dot product of a user vector and an item vector, plus biases", "ユーザーベクトルと商品ベクトルの内積にバイアスを足す"], ["By reading the item’s description", "商品の説明文を読む"], ["By counting purchases", "購入数を数える"]],
+     "a": 1,
+     "e": ["Each side gets a factor vector; their dot product plus user and item biases is the prediction.", "両者に因子のベクトルがあり、その内積にユーザーと商品のバイアスを足したものが予測です。"]},
+    {"q": ["Why is regularisation needed?", "正則化が必要なのはなぜですか？"],
+     "o": [["To make training use the GPU", "学習で GPU を使うため"], ["To fill the empty cells with zeros", "空のマスを 0 で埋めるため"], ["Most cells are empty, so the vectors could overfit the few known ratings", "ほとんどのマスが空なので、ベクトルが少ない既知の評価に過学習しうるため"], ["To add time effects", "時間の効果を加えるため"]],
+     "a": 2,
+     "e": ["With so few known ratings, a penalty on large values keeps the factors general.", "既知の評価がとても少ないため、大きな値への罰則で因子を一般的に保ちます。"]},
+    {"q": ["Which problem does matrix factorisation alone not solve?", "行列分解だけでは解けない問題はどれですか？"],
+     "o": [["Cold start for brand-new users and items", "まったく新しいユーザーや商品のコールドスタート"], ["Sparse ratings", "まばらな評価"], ["Users who rate everything high", "何でも高く評価するユーザー"], ["Memory use", "メモリの使用量"]],
+     "a": 0,
+     "e": ["A user or item with no history has nothing to learn its vector from.", "履歴のないユーザーや商品には、ベクトルを学習する材料がありません。"]}
+  ]
+}

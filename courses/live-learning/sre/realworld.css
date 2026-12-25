@@ -1,0 +1,6 @@
+/* Site Reliability Engineering track: Real-world lessons. Every class and id starts with tsre-. */
+.tsre-steps { display: grid; grid-template-columns: repeat(15, 1fr); gap: 4px; margin: 6px 0; }
+.tsre-steps i { display: block; height: 16px; border-radius: 3px; background: color-mix(in srgb, var(--gray) 30%, var(--card)); border: 1px solid color-mix(in srgb, var(--gray) 55%, transparent); }
+.tsre-steps i.tsre-auto { background: color-mix(in srgb, var(--green) 40%, var(--card)); border-color: var(--green); }
+.tsre-cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+#tsre-o-a0, #tsre-o-a1, #tsre-o-a2, #tsre-o-a3, #tsre-o-a4, #tsre-o-a5, #tsre-o-a6, #tsre-o-a7, #tsre-o-a8 { padding: 4px 8px; }

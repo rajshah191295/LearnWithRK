@@ -1,0 +1,79 @@
+{
+  "id": "alphago",
+  "kind": "paper",
+  "year": 2016,
+  "authors": "Silver et al.",
+  "org": "Google DeepMind",
+  "venue": "Nature 2016",
+  "url": "https://doi.org/10.1038/nature16961",
+  "family": "deep-learning",
+  "builds": ["dqn", "alexnet"],
+  "tracks": ["rl", "neural", "ai", "algorithms"],
+  "title": ["Mastering the game of Go with deep neural networks and tree search", "Mastering the game of Go with deep neural networks and tree search（AlphaGo）"],
+  "short": ["AlphaGo", "AlphaGo"],
+  "one": [
+    "Combining deep neural networks with tree search, AlphaGo became the first program to beat a professional Go player on a full-size board without a handicap.",
+    "深いニューラルネットワークと木探索を組み合わせた AlphaGo は、ハンディキャップなしの正式な大きさの盤で、プロの囲碁棋士に勝った初めてのプログラムになりました。"
+  ],
+  "problem": [
+    "Go has far too many possible games to search them all, and it is very hard to judge who is winning from a board position. Chess programs relied on deep search with a hand-written scoring function, but that approach did not work for Go. The best Go programs used random playouts and still played only at a strong amateur level.",
+    "囲碁は可能な対局の数が多すぎてすべてを探索できず、盤面からどちらが優勢かを判断するのもとても難しいゲームです。チェスのプログラムは手書きの評価関数を使った深い探索に頼っていましたが、その方法は囲碁ではうまくいきませんでした。最も強い囲碁プログラムは無作為なプレイアウトを使っていましたが、それでも強いアマチュア程度の実力でした。"
+  ],
+  "idea": [
+    "Teach neural networks the two things search needs. A **policy network** suggests which moves are worth looking at, so the search stays narrow. A **value network** estimates who will win from a position, so the search does not need to play every game to the end. Plug both into **Monte Carlo tree search**.",
+    "探索に必要な 2 つのことをニューラルネットワークに教えます。**方策ネットワーク**は検討する価値のある手を示し、探索の幅を絞ります。**価値ネットワーク**は局面からどちらが勝つかを推定し、すべての対局を最後まで打たなくて済むようにします。この 2 つを**モンテカルロ木探索**に組み込みます。"
+  ],
+  "how": [
+    ["Train a convolutional policy network with supervised learning to predict the moves strong human players made in a large set of online games.", "大量のオンライン対局をもとに、強い人間が打った手を予測するよう、畳み込みの方策ネットワークを教師あり学習で訓練します。"],
+    ["Improve that network with reinforcement learning by letting it play many games against earlier versions of itself and rewarding wins.", "その方策ネットワークを過去の自分自身と何度も対局させ、勝ちに報酬を与える強化学習でさらに強くします。"],
+    ["Generate positions from these self-play games and train a value network to predict the final winner from each position.", "自己対局から局面を作り、各局面から最終的な勝者を予測するよう価値ネットワークを訓練します。"],
+    ["During a game, run Monte Carlo tree search: the policy network guides which branches to try, and each leaf is scored by mixing the value network with a fast rollout.", "対局中はモンテカルロ木探索を行います。方策ネットワークがどの枝を試すかを導き、末端の局面は価値ネットワークと高速なロールアウトの結果を混ぜて評価します。"],
+    ["After the search, play the move that was visited most often.", "探索が終わったら、最も多く訪問された手を打ちます。"]
+  ],
+  "results": [
+    ["AlphaGo won almost every game against the strongest other Go programs of the time.", "AlphaGo は当時の最強クラスの他の囲碁プログラムに対して、ほぼすべての対局で勝ちました。"],
+    ["It beat the European champion Fan Hui 5 games to 0 in formal matches.", "正式な対局で、ヨーロッパ王者の樊麾（Fan Hui）に 5 勝 0 敗で勝ちました。"],
+    ["Tests showed that the value network and the rollouts worked best together, and that each network added strength on its own.", "検証では、価値ネットワークとロールアウトを組み合わせたときが最も強く、それぞれのネットワークが単独でも強さを加えていることがわかりました。"]
+  ],
+  "why": [
+    "AlphaGo reached a milestone many experts expected to be a decade away. It showed that learned intuition plus search can solve problems too big for brute force, an idea that now appears in game AI, planning, and search over model outputs in language model reasoning.",
+    "AlphaGo は、多くの専門家が 10 年は先だと考えていた節目に到達しました。学習した直感と探索を組み合わせれば、総当たりでは大きすぎる問題も解けることを示し、その考えは今ではゲーム AI、計画、そして言語モデルの推論で出力を探索する手法にも見られます。"
+  ],
+  "limits": [
+    ["It relied on a large set of human expert games to get started.", "学習の出発点として、人間の上級者の大量の棋譜に頼っていました。"],
+    ["Training and play needed a lot of computing power, including many CPUs and GPUs during matches.", "学習と対局には、対局中に多数の CPU と GPU を使うなど、大きな計算資源が必要でした。"],
+    ["The system was designed around Go's rules and a perfect-information, two-player board game.", "システムは囲碁のルールと、情報がすべて見える 2 人用のボードゲームを前提に設計されていました。"]
+  ],
+  "next": [
+    ["In 2016 AlphaGo beat Lee Sedol, one of the strongest players in the world, in a widely watched match.", "2016 年、AlphaGo は世界最強クラスの棋士の李世乭（Lee Sedol）に、大きな注目を集めた対局で勝ちました。"],
+    ["AlphaGo Zero (2017) learned from self-play alone, with no human games, and became stronger with a single network.", "AlphaGo Zero（2017）は人間の棋譜を使わず自己対局だけで学び、1 つのネットワークでさらに強くなりました。"],
+    ["AlphaZero and MuZero extended the method to chess, shogi and Atari, and MuZero even learned its own model of the rules.", "AlphaZero と MuZero はこの手法をチェス、将棋、アタリに広げ、MuZero はルールのモデルまで自ら学びました。"]
+  ],
+  "read": [
+    ["Start with the figure showing the training pipeline: supervised policy, reinforcement learning policy, then value network.", "教師あり学習の方策、強化学習の方策、価値ネットワークという学習の流れを示した図から始めましょう。"],
+    ["Read the figure that shows the four stages of the tree search: selection, expansion, evaluation and backup.", "木探索の 4 つの段階（選択、展開、評価、逆伝播）を示した図を読みます。"],
+    ["Look at the results comparing different mixes of value network and rollouts.", "価値ネットワークとロールアウトの組み合わせ方を比べた結果を見ます。"],
+    ["Skim the match records against Fan Hui at the end if you play Go.", "囲碁を打つ人は、最後にある樊麾との対局の記録にも目を通しましょう。"]
+  ],
+  "terms": [
+    {"t": ["Policy network", "方策ネットワーク"], "d": ["A network that gives a probability for each possible move, pointing search toward good options.", "可能な手ごとに確率を出し、探索を良い選択肢へ導くネットワーク。"]},
+    {"t": ["Value network", "価値ネットワーク"], "d": ["A network that estimates the chance of winning from a given board position.", "ある盤面から勝つ確率を推定するネットワーク。"]},
+    {"t": ["Monte Carlo tree search (MCTS)", "モンテカルロ木探索（MCTS）"], "d": ["A search method that builds a tree of moves step by step, focusing on branches that look promising from simulated results.", "シミュレーションの結果から有望に見える枝に集中しながら、手の木を少しずつ広げていく探索方法。"]},
+    {"t": ["Rollout", "ロールアウト"], "d": ["Quickly playing a game to the end with a simple, fast policy to estimate who wins.", "単純で速い方策で対局を最後まで素早く打ち、どちらが勝つかを見積もること。"]},
+    {"t": ["Self-play", "自己対局"], "d": ["Training a program by having it play games against copies of itself.", "プログラムを自分自身のコピーと対局させて訓練すること。"]}
+  ],
+  "quiz": [
+    {"q": ["What job does the policy network do in AlphaGo's search?", "AlphaGo の探索で方策ネットワークはどんな役割を果たしますか？"],
+     "o": [["It counts the final score", "最終的な点数を数える"], ["It suggests promising moves so the search stays narrow", "有望な手を示して探索の幅を絞る"], ["It replaces the search completely", "探索を完全に置き換える"], ["It chooses the board size", "盤の大きさを決める"]],
+     "a": 1,
+     "e": ["By favouring likely good moves, the policy network keeps the tree from growing too wide.", "良さそうな手を優先することで、方策ネットワークは木が広がりすぎないようにします。"]},
+    {"q": ["How was the first policy network trained?", "最初の方策ネットワークはどのように訓練されましたか？"],
+     "o": [["Only by self-play", "自己対局だけで"], ["From hand-written rules", "手書きのルールから"], ["By supervised learning on moves from human games", "人間の対局の手を使った教師あり学習で"], ["By copying a chess program", "チェスのプログラムをまねて"]],
+     "a": 2,
+     "e": ["It first learned to predict human expert moves, then improved through self-play.", "まず人間の上級者の手を予測するように学び、その後に自己対局で強くなりました。"]},
+    {"q": ["What did AlphaGo Zero change later?", "後の AlphaGo Zero は何を変えましたか？"],
+     "o": [["It learned from self-play alone, without human games", "人間の棋譜を使わず自己対局だけで学んだ"], ["It stopped using neural networks", "ニューラルネットワークを使わなくなった"], ["It played only on small boards", "小さな盤でしか打たなかった"], ["It used more hand-written rules", "手書きのルールを増やした"]],
+     "a": 0,
+     "e": ["AlphaGo Zero started from random play and needed no human expert data.", "AlphaGo Zero は無作為な打ち方から始め、人間の上級者のデータを必要としませんでした。"]}
+  ]
+}

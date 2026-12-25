@@ -1,0 +1,70 @@
+/* OWASP Top 10 Hands-on: Foundations (core.js) plus the shared pieces every level uses.
+ * Every class and id starts with owt-. Tone classes (gray/blue/...) set --c; these rules only read it. */
+
+/* ---------- shared: boxes, notes, rows ---------- */
+.owt-box {
+  box-sizing: border-box; padding: 8px 11px; border-radius: 11px; color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+  font: 500 12.5px/1.35 var(--sans); white-space: normal;
+  box-shadow: 0 8px 20px -14px rgba(15, 20, 40, .45);
+}
+.owt-k {
+  display: block; font: 700 10.5px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .06em;
+  color: var(--c, var(--muted)); margin-bottom: 4px;
+}
+.owt-note {
+  box-sizing: border-box; padding: 7px 11px; border-radius: 9px;
+  font: 500 12.5px/1.4 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.owt-mono { font: 500 12px/1.45 var(--mono); white-space: normal; overflow-wrap: anywhere; }
+.owt-q {
+  display: block; font: 500 12px/1.5 var(--mono); padding: 6px 8px; border-radius: 7px; margin-top: 4px;
+  background: color-mix(in srgb, var(--surface-2) 80%, transparent); overflow-wrap: anywhere; white-space: normal;
+}
+.owt-in { font-weight: 700; padding: 0 3px; border-radius: 4px; color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--amber)) 28%, transparent); }
+.owt-in.red { --c: var(--red); } .owt-in.green { --c: var(--green); } .owt-in.blue { --c: var(--blue); }
+.owt-row {
+  display: flex; align-items: center; gap: 8px; box-sizing: border-box; padding: 0 10px; border-radius: 8px;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+  font: 500 12.5px/1.2 var(--sans); color: var(--text);
+}
+.owt-row .owt-l { flex: 1; min-width: 0; }
+.owt-row .owt-v { flex: none; font: 700 12px/1 var(--mono); }
+.owt-tag {
+  flex: none; display: inline-block; font: 700 10.5px/1 var(--mono); padding: 4px 6px; border-radius: 5px;
+  background: var(--c, var(--gray)); color: var(--badge-ink); white-space: nowrap;
+}
+.owt-big { font: 700 22px/1.1 var(--mono); color: var(--c, var(--text)); }
+.owt-url {
+  display: flex; align-items: center; gap: 6px; font: 500 12.5px/1 var(--mono); padding: 7px 10px; border-radius: 999px;
+  background: color-mix(in srgb, var(--surface-2) 85%, transparent); border: 1.5px solid var(--line-strong);
+}
+.owt-url::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--green)); flex: none; }
+.owt-line { display: block; padding: 3px 0; border-top: 1px dashed color-mix(in srgb, var(--c, var(--gray)) 35%, transparent); }
+.owt-line:first-of-type { border-top: 0; }
+.owt-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.owt-chips .chip { font-size: 12px; padding: 5px 9px; }
+
+/* ---------- top10-map ---------- */
+.owt-tile { box-sizing: border-box; padding: 6px 9px; border-radius: 9px; font: 600 11.5px/1.25 var(--sans); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card)); white-space: normal; }
+.owt-tile b { display: block; font: 700 12px/1.2 var(--mono); color: var(--c, var(--muted)); margin-bottom: 2px; }
+
+/* ---------- shared: bars ---------- */
+.owt-hb { display: flex; align-items: center; gap: 8px; font: 500 12px/1.2 var(--sans); color: var(--text); }
+.owt-hb > span:first-child { flex: none; width: 92px; }
+.owt-hbt { flex: 1; height: 14px; border-radius: 7px; background: color-mix(in srgb, var(--surface-2) 80%, transparent); overflow: hidden; }
+.owt-hbt i { display: block; height: 100%; width: 0; border-radius: 7px; background: var(--c, var(--blue)); transition: width calc(.8s / var(--spd)) ease; }
+.owt-hb b { flex: none; min-width: 64px; text-align: right; font: 700 12px/1 var(--mono); }
+.owt-cols { display: flex; align-items: flex-end; gap: 6px; height: 100%; box-sizing: border-box; }
+.owt-col { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: 3px; }
+.owt-col i { display: block; width: 100%; height: 0; border-radius: 5px 5px 0 0; background: var(--c, var(--blue)); transition: height calc(.7s / var(--spd)) ease, background-color var(--t); }
+.owt-col small { font: 600 10px/1 var(--mono); color: var(--muted); }
+.owt-col b { font: 700 11px/1 var(--mono); color: var(--text); }
+.owt-small { font: 500 12px/1.4 var(--sans); color: var(--text); white-space: normal; }

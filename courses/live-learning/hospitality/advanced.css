@@ -1,0 +1,23 @@
+/* Hospitality & Hotels track: Advanced lessons (advanced.js). Every class and id starts with thospitalit-. */
+/* overbooking: best bar */
+.thospitalit-col.thospitalit-best { box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 55%, transparent); border-color: var(--blue); background: color-mix(in srgb, var(--blue) 50%, var(--card)); }
+/* rules: rule cards and audit rows */
+.thospitalit-rule small { font-size: 11.5px; line-height: 1.3; padding-left: 9px; position: relative; }
+.thospitalit-rule small::before { content: ''; position: absolute; left: 0; top: 6px; width: 4px; height: 4px; border-radius: 2px; background: var(--c, var(--gray)); }
+.thospitalit-audit .thospitalit-row { padding: 3px 6px; border-radius: 6px; margin-top: 5px; }
+.thospitalit-audit .thospitalit-row small { font-size: 12.5px; color: var(--text); }
+.thospitalit-row.thospitalit-pass b { color: var(--green); }
+.thospitalit-row.thospitalit-fail { background: color-mix(in srgb, var(--red) 13%, transparent); }
+.thospitalit-row.thospitalit-fail b { color: var(--red); }
+/* AI: value / effort matrix */
+.thospitalit-matrix {
+  box-sizing: border-box; border-radius: 12px; border: 1.5px solid var(--line-strong);
+  background:
+    linear-gradient(var(--line-strong), var(--line-strong)) 50% 0 / 1.5px 100% no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) 0 50% / 100% 1.5px no-repeat,
+    var(--card);
+}
+.thospitalit-ql { font: 700 11.5px/1.2 var(--mono); color: var(--c, var(--muted)); text-transform: uppercase; letter-spacing: .04em; white-space: normal; }
+.thospitalit-vert { transform: rotate(-90deg); }
+.thospitalit-chip.thospitalit-dim { opacity: .3; }
+.thospitalit-low .thospitalit-li { font-size: 12.5px; }

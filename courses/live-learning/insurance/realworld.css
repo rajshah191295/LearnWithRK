@@ -1,0 +1,55 @@
+/* Insurance track: Real-world lessons (realworld.js). Every class and id starts with isr4-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* side panel and its list items */
+.isr4-side { box-sizing: border-box; z-index: 5; }
+.isr4-side .hd { white-space: normal; }
+.isr4-li { font: 500 13px/1.35 var(--sans); color: var(--text); padding: 5px 8px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); white-space: normal; }
+.isr4-li b { font-weight: 700; }
+.isr4-cap { font: 600 12.5px/1.3 var(--mono); color: var(--muted); white-space: normal; }
+.isr4-ax { font: 500 11px/1.2 var(--mono); color: var(--muted); text-align: center; white-space: nowrap; }
+.isr4-moral span { font-size: 15px; }
+
+/* boxes in a flow or a diagram */
+.isr4-node {
+  box-sizing: border-box; border-radius: 12px; z-index: 3; padding: 5px 7px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.isr4-node b { font: 700 13px/1.2 var(--sans); color: var(--text); }
+.isr4-node small { font: 500 11px/1.25 var(--mono); color: var(--muted); }
+.isr4-node.isr4-on { border-color: var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 18%, var(--card)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--gray)) 16%, transparent); }
+.isr4-node.isr4-off { opacity: .35; }
+
+/* numbers and tags */
+.isr4-big { font: 800 24px/1.1 var(--sans); color: var(--text); letter-spacing: -.02em; }
+.isr4-tag {
+  box-sizing: border-box; text-align: center; font: 600 12.5px/1.3 var(--mono); padding: 5px 10px; border-radius: 12px; z-index: 4; white-space: normal;
+  color: var(--text); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card));
+}
+.isr4-tag b { color: var(--c, var(--text)); }
+
+/* bars (width or height set inline from data) */
+.isr4-bar {
+  box-sizing: border-box; border-radius: 5px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 45%, var(--card)); border: 1.5px solid var(--c, var(--gray));
+  transition: width var(--t), height var(--t), left var(--t), top var(--t), opacity var(--t), transform var(--t);
+}
+.isr4-bl { font: 600 12px/1.2 var(--mono); color: var(--text); white-space: nowrap; }
+.isr4-bl.isr4-r { text-align: right; }
+.isr4-bl.isr4-c { text-align: center; }
+
+/* small table */
+.isr4-tbl { width: 100%; border-collapse: collapse; font: 500 12.5px/1.3 var(--sans); }
+.isr4-tbl td, .isr4-tbl th { padding: 4px 6px; border-bottom: 1px solid color-mix(in srgb, var(--c, var(--gray)) 25%, transparent); text-align: left; }
+.isr4-tbl th { font: 600 11.5px/1.2 var(--mono); color: var(--muted); }
+.isr4-tbl td.isr4-n, .isr4-tbl th.isr4-n { text-align: right; font-family: var(--mono); }
+.isr4-tbl tr.isr4-sum td { font-weight: 700; border-bottom: none; }
+.isr4-tbl tr.isr4-hl td { background: color-mix(in srgb, var(--c, var(--gray)) 14%, transparent); }
+
+
+/* ---------- roadmap rows (claims project) ---------- */
+.isr4-phl { position: absolute; left: 0; top: 7px; width: 230px; text-align: right; white-space: normal; }
+.isr4-phb { position: absolute; top: 0; height: 32px; padding: 7px 6px; font: 600 12px/1.2 var(--mono); color: var(--text); text-align: center; }

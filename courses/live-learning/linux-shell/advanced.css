@@ -1,0 +1,97 @@
+/* Linux & Shell track: Advanced lessons. Every class and id starts with lxc-. */
+/* shared pieces: terminal, note, node, chip row, bar. Tone classes (gray/blue/...) set --c. */
+.lxc-term {
+  box-sizing: border-box; border-radius: 12px; overflow: hidden;
+  background: #141922; border: 1.5px solid #2a3240; box-shadow: 0 12px 28px -16px rgba(0, 0, 0, .6);
+}
+.lxc-th { display: flex; align-items: center; gap: 6px; padding: 7px 10px; border-bottom: 1px solid #2a3240; font: 600 11.5px/1 var(--mono); color: #9aa6b8; }
+.lxc-th i { width: 9px; height: 9px; border-radius: 50%; background: #e2574c; flex: none; }
+.lxc-th i + i { background: #e8b54a; }
+.lxc-th i + i + i { background: #4fb062; margin-right: 6px; }
+.lxc-tb { padding: 8px 11px; font: 500 12px/1.5 var(--mono); color: #c9d1de; white-space: pre-wrap; word-break: break-all; }
+.lxc-tb > div { border-radius: 4px; padding: 0 3px; margin: 0 -3px; transition: background-color var(--t); }
+.lxc-tb .lxc-c { color: #f0f4fa; }
+.lxc-tb .lxc-c::before { content: '$ '; color: #5fd07a; font-weight: 700; }
+.lxc-tb .lxc-cm { color: #7f8a9c; }
+.lxc-tb .lxc-er { color: #ff8a80; }
+.lxc-tb .lxc-hl { background: rgba(232, 181, 74, .22); }
+.lxc-tb .lxc-ok { background: rgba(79, 176, 98, .22); }
+.lxc-note {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 9px;
+  font: 500 13px/1.45 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.lxc-note b, .lxc-note code { color: var(--text); }
+.lxc-note code, .lxc-mono { font: 600 12.5px/1.3 var(--mono); }
+.lxc-node {
+  box-sizing: border-box; text-align: center; padding: 5px 6px; border-radius: 8px; white-space: nowrap;
+  font: 600 12.5px/1.25 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.lxc-node small { display: block; font: 500 10.5px/1.2 var(--sans); color: var(--muted); }
+.lxc-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.lxc-chips .chip { font-size: 12px; padding: 5px 8px; }
+.lxc-arrow { font: 700 14px/1 var(--mono); color: var(--muted); }
+.lxc-bar { position: relative; height: 16px; border-radius: 8px; background: color-mix(in srgb, var(--line-strong) 35%, transparent); }
+.lxc-bar > i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 8px; background: var(--c, var(--blue)); transition: width var(--t), background-color var(--t); }
+.lxc-lbl { font: 600 11px/1.2 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+.wire.lxc-on { stroke: var(--green); stroke-width: 3.2; }
+.wire.lxc-warm { stroke: var(--amber); stroke-width: 3.2; }
+.lxc-mono { font: 600 12px/1.4 var(--mono); color: var(--text); }
+/* rows of a file with a badge */
+.lxc-line {
+  box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 10px; border-radius: 7px;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+  transition: opacity var(--t), border-color var(--t), background-color var(--t);
+}
+.lxc-line code { font: 500 11.5px/1.2 var(--mono); color: var(--text); white-space: pre; }
+.lxc-badge { font: 700 11px/1 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; }
+.lxc-vars { font: 500 12px/1.4 var(--mono); color: var(--text); padding: 6px 10px; border-radius: 8px; background: color-mix(in srgb, var(--blue) 10%, var(--card)); }
+.lxc-vars b { color: var(--blue); }
+.lxc-split { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+/* systemd states and flags */
+.lxc-state {
+  box-sizing: border-box; text-align: center; padding: 7px 4px; border-radius: 999px; white-space: nowrap;
+  font: 700 11.5px/1 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.lxc-flag { font: 600 12px/1.3 var(--sans); color: var(--c, var(--muted)); white-space: nowrap; }
+/* cron */
+.lxc-fields { display: flex; justify-content: space-between; gap: 6px; }
+.lxc-fields span { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 6px 2px; border-radius: 9px; border: 1.5px solid transparent; transition: border-color var(--t), background-color var(--t); }
+.lxc-fields code { font: 700 18px/1 var(--mono); color: var(--text); }
+.lxc-fields i { font: 500 11px/1.2 var(--sans); font-style: normal; color: var(--muted); text-align: center; }
+.lxc-fields span.lxc-hot { border-color: var(--green); background: color-mix(in srgb, var(--green) 12%, var(--card)); }
+.lxc-week { display: flex; gap: 5px; }
+.lxc-week span {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0; border-radius: 8px;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.lxc-week i { font: 600 11px/1 var(--sans); font-style: normal; color: var(--muted); }
+.lxc-week b { font: 700 11px/1 var(--mono); color: var(--text); }
+.lxc-hourbar { position: relative; height: 30px; margin: 8px 6px 22px; border-radius: 8px; background: color-mix(in srgb, var(--line-strong) 30%, transparent); }
+.lxc-hourbar i { position: absolute; top: -4px; bottom: -4px; width: 4px; margin-left: -2px; border-radius: 2px; background: var(--green); }
+.lxc-hourbar b { position: absolute; top: 40px; left: -8px; font: 600 11px/1 var(--mono); color: var(--muted); }
+.lxc-env {
+  box-sizing: border-box; padding: 8px 10px; border-radius: 10px; display: flex; flex-direction: column; gap: 6px;
+  border: 1.5px solid var(--line-strong); background: var(--card);
+}
+.lxc-path { display: flex; flex-direction: column; gap: 2px; }
+.lxc-path span { font: 600 11.5px/1.3 var(--mono); color: var(--text); padding: 1px 6px; border-radius: 4px; background: color-mix(in srgb, var(--blue) 10%, transparent); }
+.lxc-miss { color: var(--red); }
+/* packages */
+.lxc-box, .lxc-pkg {
+  box-sizing: border-box; padding: 6px 9px; border-radius: 10px;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  font: 600 12px/1.3 var(--sans); color: var(--text);
+}
+.lxc-box b, .lxc-pkg b { display: block; font: 700 12px/1.25 var(--mono); }
+.lxc-pkg { text-align: center; }
+.lxc-pkg b { font-size: 11px; white-space: nowrap; }
+.lxc-box small, .lxc-pkg small { display: block; font: 500 10.5px/1.25 var(--sans); color: var(--muted); }

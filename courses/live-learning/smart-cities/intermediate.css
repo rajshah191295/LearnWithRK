@@ -1,0 +1,10 @@
+/* Intermediate lessons: ids smc2-. The shared kit (smc-) is in core.css. */
+.smc-vbar { align-items: flex-start; justify-content: center; padding: 6px 0 0; }
+.smc-exp {
+  box-sizing: border-box; height: 0; border-top: 2px dashed var(--red); z-index: 4;
+  font: 600 11px/1 var(--mono); color: var(--red); text-align: center; padding-top: 3px; white-space: nowrap;
+}
+#smc2-mo-exp { padding-top: 0; }
+#smc2-mo-exp::after { content: ''; }
+#smc2-wr-map, #smc2-dp-hub { z-index: 0; }
+.smc-dot.smc-dim { opacity: .35; }

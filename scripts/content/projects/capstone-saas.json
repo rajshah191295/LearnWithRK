@@ -1,0 +1,87 @@
+{
+  "id": "capstone-saas",
+  "group": "capstone",
+  "level": "advanced",
+  "school": "software",
+  "hours": 100,
+  "stack": ["TypeScript", "React", "Vite", "Node.js", "Express", "PostgreSQL", "Prisma", "Docker", "GitHub Actions", "Playwright", "Prometheus", "Grafana", "Sentry"],
+  "skills": [
+    ["Multi-tenant data design", "マルチテナントのデータ設計"],
+    ["Authentication and role-based access", "認証とロールに基づくアクセス制御"],
+    ["Subscription and billing logic", "サブスクリプションと課金のロジック"],
+    ["CI/CD pipelines", "CI/CD パイプライン"],
+    ["Monitoring and alerting", "監視とアラート"],
+    ["Shipping and operating a product", "プロダクトの公開と運用"]
+  ],
+  "title": ["End-to-end SaaS app: auth, billing stub, admin, CI/CD and monitoring", "エンドツーエンドの SaaS アプリ：認証、課金スタブ、管理画面、CI/CD、監視"],
+  "summary": [
+    "Build a small but complete software-as-a-service product where teams sign up, pick a plan, use the app and get watched over by an admin panel, an automated pipeline and live monitoring.",
+    "チームが登録してプランを選び、アプリを使い、それを管理画面、自動化されたパイプライン、リアルタイムの監視が支える、小さくても完全な SaaS（Software as a Service）プロダクトを作ります。"
+  ],
+  "learn": [
+    ["Design a multi-tenant database, where many customer teams share one app but each sees only its own data", "多くの顧客チームが 1 つのアプリを共有しつつ、各チームが自分のデータだけを見られるマルチテナントのデータベースを設計する"],
+    ["Build sign-up, login, team invites and roles, and enforce them on every API route", "登録、ログイン、チームへの招待、ロールを作り、すべての API ルートでそれを強制する"],
+    ["Model plans, subscriptions and usage limits with a fake payment provider, so the billing logic is real but no money moves", "偽の決済プロバイダーを使ってプラン、サブスクリプション、利用上限をモデル化し、課金のロジックは本物でもお金は動かないようにする"],
+    ["Set up a pipeline that tests, builds and deploys every change automatically, with a safe way to roll back", "変更のたびに自動でテスト・ビルド・デプロイし、安全に元に戻せるパイプラインを作る"],
+    ["Add logs, metrics, error tracking and alerts, and use them to find and fix a real problem", "ログ、メトリクス、エラー追跡、アラートを加え、それを使って実際の問題を見つけて直す"]
+  ],
+  "build": [
+    ["Sign-up, login, password reset by email and team invites with owner, admin and member roles", "登録、ログイン、メールでのパスワード再設定、オーナー・管理者・メンバーのロール付きのチーム招待"],
+    ["A core feature worth paying for, such as a shared task board or a link tracker, scoped to each team", "お金を払う価値のある中心機能（共有タスクボードやリンクトラッカーなど）を、チームごとに分けて提供"],
+    ["Free and paid plans with limits, a fake checkout, webhook events and an invoice history page", "上限付きの無料プランと有料プラン、偽のチェックアウト、Webhook イベント、請求履歴のページ"],
+    ["An admin panel for staff to search teams, change plans, suspend accounts and read an audit log", "スタッフがチームを検索し、プランを変え、アカウントを停止し、監査ログを読める管理画面"],
+    ["A CI/CD pipeline with tests, a staging environment and a one-click rollback", "テスト、ステージング環境、ワンクリックのロールバックを備えた CI/CD パイプライン"],
+    ["A monitoring dashboard with request rate, error rate and response time, plus alerts", "リクエスト数、エラー率、応答時間を表示する監視ダッシュボードとアラート"]
+  ],
+  "before": ["system-design", "node-express", "react", "devops"],
+  "steps": [
+    {"t": ["Week 1: Scope, design and a running skeleton", "第 1 週：範囲を決め、設計し、動く骨組みを作る"],
+     "d": ["Pick one core feature and write a one-page product brief: who the customer is, the two plans and their limits, and what the admin must be able to do. Draw the architecture and the database tables, with a `team_id` on every tenant-owned table. Set up a monorepo with the React front end, the Express API and PostgreSQL in Docker Compose. Demo: `docker compose up` starts everything and a `GET /health` route returns 200.",
+           "中心機能を 1 つ選び、1 ページのプロダクト概要を書きます。顧客は誰か、2 つのプランとその上限、管理者ができるべきことを決めます。構成図とデータベースのテーブルを描き、テナントが持つテーブルにはすべて `team_id` を付けます。React のフロントエンド、Express の API、PostgreSQL を Docker Compose でまとめたモノレポを作ります。デモ：`docker compose up` ですべてが起動し、`GET /health` が 200 を返します。"]},
+    {"t": ["Week 2: Accounts, teams and roles", "第 2 週：アカウント、チーム、ロール"],
+     "d": ["Add sign-up, login and logout with hashed passwords and a session cookie marked `httpOnly`, or use a free library such as Auth.js or Lucia. Add password reset by email, using Mailpit locally to catch the emails. Let an owner invite people by link and give them a role. Write middleware that loads the user and team on every request and checks the role. Demo: an integration test shows a member of team B gets 404 for team A's data and 403 for an admin-only route.",
+           "ハッシュ化したパスワードと `httpOnly` を付けたセッションクッキーで、登録・ログイン・ログアウトを作ります。Auth.js や Lucia などの無料ライブラリを使っても構いません。メールでのパスワード再設定を加え、ローカルでは Mailpit でメールを受け取ります。オーナーがリンクで人を招待し、ロールを与えられるようにします。リクエストごとにユーザーとチームを読み込み、ロールを確認するミドルウェアを書きます。デモ：統合テストで、チーム B のメンバーがチーム A のデータには 404、管理者専用のルートには 403 を受け取ることを示します。"]},
+    {"t": ["Week 3: The core feature", "第 3 週：中心機能"],
+     "d": ["Build the feature customers pay for, end to end: API routes with input validation using `zod`, React screens with loading and error states, and pagination for long lists. Every database query must filter by the current team. Demo: two teams use the app side by side in two browsers and never see each other's data.",
+           "顧客がお金を払う機能を端から端まで作ります。`zod` で入力をチェックする API ルート、読み込み中とエラーを表示する React の画面、長い一覧のページ分割です。データベースの検索は必ず現在のチームで絞り込みます。デモ：2 つのブラウザで 2 つのチームが同時にアプリを使い、互いのデータが一切見えないことを示します。"]},
+    {"t": ["Week 4: Plans and a billing stub", "第 4 週：プランと課金スタブ"],
+     "d": ["Write a small fake payment service that has a checkout page and sends signed webhook events such as payment succeeded, payment failed and subscription cancelled. Your API verifies the signature, ignores repeated events and updates the subscription. Enforce plan limits on the server, and show an invoice history. Stripe's test mode is a free alternative, but the stub keeps you in control and moves no money. Demo: upgrading lifts a limit at once, and a failed payment moves the team into a grace period.",
+           "チェックアウト画面を持ち、支払い成功・支払い失敗・サブスクリプション解約などの署名付き Webhook イベントを送る、小さな偽の決済サービスを書きます。API は署名を検証し、重複したイベントは無視し、サブスクリプションを更新します。プランの上限はサーバー側で強制し、請求履歴を表示します。無料の代わりとして Stripe のテストモードもありますが、スタブなら自分で制御でき、お金は一切動きません。デモ：アップグレードするとすぐに上限が上がり、支払いが失敗するとチームが猶予期間に入ります。"]},
+    {"t": ["Week 5: The admin panel", "第 5 週：管理画面"],
+     "d": ["Add a separate staff role and an admin area to search teams, view their plan and usage, change a plan, suspend or restore an account and impersonate a user in read-only mode. Write every admin action to an audit log with who, what and when. Demo: suspend a team and show that its members are blocked, then find that action in the audit log.",
+           "別のスタッフ用ロールと管理エリアを加え、チームの検索、プランと利用状況の確認、プランの変更、アカウントの停止と復帰、読み取り専用でのユーザーなりすましができるようにします。管理者の操作はすべて、誰が・何を・いつしたかを監査ログに書きます。デモ：チームを停止してメンバーがブロックされることを示し、その操作を監査ログで見つけます。"]},
+    {"t": ["Week 6: CI/CD and deployment", "第 6 週：CI/CD とデプロイ"],
+     "d": ["In GitHub Actions, run lint, type checks, unit tests and a few Playwright end-to-end tests on every pull request. On merge to `main`, build a Docker image, run database migrations and deploy to a staging app on a free tier such as Render, Fly.io or a free cloud VM, then promote to production by hand. Keep secrets in the platform's secret store. Demo: a pull request with a failing test is blocked, and rolling back to the previous image takes one action.",
+           "GitHub Actions で、プルリクエストのたびに lint、型チェック、単体テスト、いくつかの Playwright の E2E テストを走らせます。`main` へのマージ時には Docker イメージを作り、データベースのマイグレーションを実行し、Render、Fly.io、無料のクラウド VM などの無料枠にあるステージングへデプロイし、本番へは手動で昇格させます。秘密の値はプラットフォームのシークレット保管庫に置きます。デモ：テストが失敗するプルリクエストはマージできず、前のイメージへのロールバックが 1 つの操作で済みます。"]},
+    {"t": ["Week 7: Monitoring and alerts", "第 7 週：監視とアラート"],
+     "d": ["Log in JSON with a request id on every line, using a library such as `pino`. Expose metrics with `prom-client` and chart request rate, error rate and response time in Grafana, run in Docker or on the Grafana Cloud free tier. Send front-end and back-end errors to Sentry's free plan or the self-hosted GlitchTip. Add an uptime check and an alert when the error rate stays high. Demo: break one route on purpose, get the alert, trace it through the logs by request id and ship the fix.",
+           "`pino` などのライブラリで JSON 形式のログを出し、各行にリクエスト ID を付けます。`prom-client` でメトリクスを公開し、Docker か Grafana Cloud の無料枠で動かす Grafana に、リクエスト数、エラー率、応答時間をグラフ化します。フロントエンドとバックエンドのエラーは Sentry の無料プランか、自分でホストする GlitchTip に送ります。死活監視と、エラー率が高い状態が続いたときのアラートを加えます。デモ：わざと 1 つのルートを壊し、アラートを受け取り、リクエスト ID でログを追い、修正をリリースします。"]},
+    {"t": ["Week 8: Harden, load test and launch", "第 8 週：堅牢にし、負荷試験をして公開する"],
+     "d": ["Add rate limits on login and sign-up, security headers with `helmet` and a daily database backup that you restore once to prove it works. Run a load test with k6 and fix the slowest query, for example with an index. Write the README, a short runbook for the alerts and a list of known limits. Demo: a five-minute walkthrough from sign-up to upgrade to an admin action to the monitoring dashboard.",
+           "ログインと登録に回数制限を、`helmet` でセキュリティヘッダーを加え、毎日のデータベースのバックアップを取り、一度は復元して動くことを確かめます。k6 で負荷試験を行い、最も遅いクエリをインデックスなどで改善します。README、アラート用の短い運用手順書、既知の制限の一覧を書きます。デモ：登録からアップグレード、管理者の操作、監視ダッシュボードまでを 5 分で見せます。"]}
+  ],
+  "done": [
+    ["An automated test proves a user of one team gets no data from another team on every tenant-owned route", "テナントが持つすべてのルートで、あるチームのユーザーが別のチームのデータを取得できないことを自動テストで証明している"],
+    ["Sending the same webhook event twice changes the subscription only once, and an event with a bad signature is rejected", "同じ Webhook イベントを 2 回送ってもサブスクリプションは 1 回しか変わらず、署名が正しくないイベントは拒否される"],
+    ["A team on the free plan that passes its limit is blocked by the API, even when the request skips the front end", "無料プランの上限を超えたチームは、フロントエンドを通さないリクエストでも API でブロックされる"],
+    ["Every admin action appears in the audit log, and a non-staff user gets 403 on all admin routes", "管理者の操作はすべて監査ログに残り、スタッフ以外のユーザーはすべての管理用ルートで 403 になる"],
+    ["A failing test blocks the merge, and a rollback restores the previous version in a few minutes", "テストが失敗するとマージできず、ロールバックで数分のうちに前のバージョンに戻せる"],
+    ["Breaking a route on purpose triggers an alert, and the error can be found in the logs by its request id", "わざとルートを壊すとアラートが届き、そのエラーをリクエスト ID でログから見つけられる"]
+  ],
+  "pitfalls": [
+    ["Forgetting the team filter in one query, which leaks data between customers. Put the filter in one shared data-access layer and test it, instead of repeating it in every route.", "1 つのクエリでチームの絞り込みを忘れ、顧客の間でデータが漏れること。絞り込みはルートごとに繰り返さず、共通のデータアクセス層に置いてテストします。"],
+    ["Trusting the success page of the checkout to activate a plan. Change the subscription only when a verified webhook arrives.", "チェックアウトの成功画面を信じてプランを有効にすること。サブスクリプションは、検証済みの Webhook が届いたときだけ変更します。"],
+    ["Trying to build everything at once and finishing nothing. Keep the core feature small and make each weekly milestone demonstrable before moving on.", "すべてを一度に作ろうとして何も終わらないこと。中心機能は小さく保ち、毎週のマイルストーンをデモできる状態にしてから次へ進みます。"],
+    ["Adding monitoring that nobody looks at. Set two or three alerts that need action, and write what to do for each one.", "誰も見ない監視を加えること。対応が必要なアラートを 2〜3 個に絞り、それぞれの対応方法を書いておきます。"]
+  ],
+  "stretch": [
+    ["Single sign-on with Google or GitHub through OAuth", "OAuth による Google や GitHub でのシングルサインオン"],
+    ["Usage-based billing that counts events and bills by tier at the end of each period", "イベントを数え、期間の終わりに段階料金で請求する従量課金"],
+    ["Feature flags to release a feature to some teams first", "一部のチームに先に機能を公開するフィーチャーフラグ"],
+    ["A data export and account deletion flow that removes all of a team's data", "チームのデータをすべて消すデータのエクスポートとアカウント削除の流れ"]
+  ],
+  "show": [
+    "Give the live staging link and demo accounts for a customer and a staff user in the README. Add the architecture diagram, the database tables, a screenshot of the monitoring dashboard, a link to a green pipeline run and a short write-up of one incident you caused, caught and fixed. Record a five-minute demo video.",
+    "README に公開中のステージングのリンクと、顧客用・スタッフ用のデモアカウントを載せます。構成図、データベースのテーブル、監視ダッシュボードのスクリーンショット、成功したパイプライン実行へのリンク、自分で起こして検知し直した障害の短い振り返りを加えます。5 分のデモ動画も録りましょう。"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "id": "shannon-1948",
+  "kind": "paper",
+  "year": 1948,
+  "authors": "Claude E. Shannon",
+  "org": "Bell Telephone Laboratories",
+  "venue": "Bell System Technical Journal, 1948",
+  "url": "https://doi.org/10.1002/j.1538-7305.1948.tb01338.x",
+  "family": "cs-classics",
+  "builds": [],
+  "tracks": ["networking", "history-computing", "math-ml", "stats"],
+  "title": ["A Mathematical Theory of Communication", "A Mathematical Theory of Communication（通信の数学的理論）"],
+  "short": ["Information theory", "情報理論"],
+  "one": [
+    "Shannon showed how to measure information in bits, how far any message can be compressed, and that a noisy channel can carry data almost without errors at any rate below a fixed limit called its capacity.",
+    "シャノンは、情報をビットで測る方法、メッセージをどこまで圧縮できるか、そして雑音のある通信路でも容量と呼ばれる一定の限界より低い速度なら、ほぼ誤りなくデータを送れることを示しました。"
+  ],
+  "problem": [
+    "Engineers built telegraph, telephone and radio systems, but each one was designed by rules of thumb. There was no general way to say how much information a message holds, how much a line can carry, or how to fight noise except by sending more power or repeating the message.",
+    "技術者は電信、電話、無線の仕組みを作っていましたが、どれも経験則で設計されていました。メッセージにどれだけの情報が含まれるか、回線がどれだけ運べるかを一般的に述べる方法はなく、雑音への対策も電力を上げるかメッセージを繰り返すことくらいしかありませんでした。"
+  ],
+  "idea": [
+    "Ignore what a message means and treat it as a choice among possible messages, made with certain probabilities. The more uncertain the choice, the more information it carries. This uncertainty, called **entropy**, can be measured in **bits** and gives hard limits for compression and for sending data over noisy channels.",
+    "メッセージの意味は考えず、ある確率で起こる、可能なメッセージの中からの選択として扱います。選択が不確かであるほど、多くの情報を運びます。この不確かさを**エントロピー**と呼び、**ビット**で測ることができます。これにより、圧縮と雑音のある通信路での送信に厳密な限界が決まります。"
+  ],
+  "how": [
+    ["Draw every communication system the same way: a source, a transmitter that encodes, a channel with noise, a receiver that decodes, and a destination.", "すべての通信システムを同じ形で描きます。情報源、符号化する送信機、雑音のある通信路、復号する受信機、そして受信者です。"],
+    ["Model the source as a random process. English text, for example, can be approximated by letter or word statistics, and Shannon shows samples that look more like English as more context is used.", "情報源を確率過程としてモデル化します。たとえば英語の文は文字や単語の統計で近似でき、シャノンは使う文脈を増やすほど英語らしく見える例を示しています。"],
+    ["Define entropy from the probabilities of the symbols. A fair coin flip carries one bit; a very predictable source carries much less per symbol.", "記号の確率からエントロピーを定義します。公平なコイン投げは 1 ビットを運び、とても予測しやすい情報源は記号あたりずっと少ない情報しか運びません。"],
+    ["Prove that a source can be encoded with about as many bits per symbol as its entropy, and no fewer on average. This is the limit for lossless compression.", "情報源は平均して記号あたりそのエントロピーとほぼ同じビット数で符号化でき、それより少なくはできないことを証明します。これが可逆圧縮の限界です。"],
+    ["Define the **capacity** of a noisy channel and prove that, with clever enough codes, data can be sent at any rate below capacity with an error rate as small as you like, but not above it.", "雑音のある通信路の**容量**を定義し、十分に工夫した符号を使えば、容量より低い任意の速度で、誤り率をいくらでも小さくしてデータを送れること、そして容量を超えるとそれができないことを証明します。"],
+    ["Extend the ideas to continuous signals, giving the capacity of a channel with limited bandwidth, signal power and random noise.", "これらの考えを連続信号に広げ、帯域幅、信号電力、ランダムな雑音が限られた通信路の容量を求めます。"]
+  ],
+  "results": [
+    ["A single measure of information, the bit, that works for text, sound, pictures and any other data.", "文章、音声、画像など、どんなデータにも使える情報の単一の尺度であるビットを示しました。"],
+    ["The source coding theorem: entropy is the lower limit on the average number of bits needed to store a message without loss.", "情報源符号化定理：エントロピーは、メッセージを失わずに保存するのに必要な平均ビット数の下限です。"],
+    ["The noisy channel coding theorem: reliable communication is possible right up to the channel capacity, which surprised engineers who thought noise always forced errors or slow speeds.", "通信路符号化定理：通信路容量までなら信頼できる通信が可能です。雑音があれば必ず誤りが出るか速度が落ちると考えていた技術者にとって、これは驚きでした。"]
+  ],
+  "why": [
+    "Every ZIP file, video stream, mobile network and Wi-Fi link is designed against Shannon's limits. In machine learning, cross-entropy loss, perplexity and the idea of a language model that predicts the next symbol all come straight from this paper.",
+    "ZIP ファイル、動画配信、携帯電話網、Wi-Fi はどれもシャノンの限界を目安に設計されています。機械学習でも、交差エントロピー損失、パープレキシティ、次の記号を予測する言語モデルという考えは、この論文から直接生まれています。"
+  ],
+  "limits": [
+    ["The theorems prove that good codes exist but do not show how to build practical ones; engineers needed decades to get close to capacity.", "定理は良い符号が存在することを証明しますが、実用的な符号の作り方は示していません。技術者が容量に近づくまでには何十年もかかりました。"],
+    ["The theory deliberately ignores meaning, so it cannot say whether a message is true, useful or important.", "この理論は意図的に意味を無視しているので、メッセージが正しいか、役に立つか、重要かは何も言えません。"],
+    ["The results assume long messages and known probabilities, which real systems only approximate.", "結果は長いメッセージと既知の確率を前提にしており、実際のシステムはそれを近似しているにすぎません。"]
+  ],
+  "next": [
+    ["Huffman coding (1952) gave a simple way to build the shortest prefix code for known symbol probabilities.", "ハフマン符号（1952）は、記号の確率がわかっているときに最短の接頭符号を作る簡単な方法を示しました。"],
+    ["Error-correcting codes such as Hamming codes, and later turbo codes and LDPC codes, brought real systems close to Shannon's capacity.", "ハミング符号などの誤り訂正符号、さらに後のターボ符号や LDPC 符号によって、実際のシステムはシャノンの容量に近づきました。"],
+    ["Shannon's 1949 paper on secrecy systems applied the same thinking to cryptography.", "シャノンの 1949 年の秘匿システムに関する論文は、同じ考え方を暗号に応用しました。"]
+  ],
+  "read": [
+    ["Start with the introduction and the diagram of a general communication system; it is short and clear.", "まず序論と一般的な通信システムの図を読みましょう。短くてわかりやすい部分です。"],
+    ["Read the part with the series of approximations to English, then the definition of entropy and its properties.", "英語への近似を順に示した部分を読み、そのあとエントロピーの定義と性質を読みます。"],
+    ["For the noisy channel, read the statement of the main theorem first and skip the proof on a first pass.", "雑音のある通信路については、まず主定理の内容を読み、初回は証明を飛ばしましょう。"],
+    ["Leave the continuous-signal part for later unless you work on radio or signal processing.", "無線や信号処理の仕事をしていなければ、連続信号の部分は後回しで構いません。"]
+  ],
+  "terms": [
+    {"t": ["Bit", "ビット"], "d": ["The unit of information: the amount gained by learning the result of one fair yes-or-no choice.", "情報の単位。五分五分の「はい・いいえ」の選択 1 回の結果を知ることで得られる量です。"]},
+    {"t": ["Entropy", "エントロピー"], "d": ["The average uncertainty of a source, measured in bits per symbol; the lower limit for lossless compression.", "情報源の平均的な不確かさで、記号あたりのビット数で測ります。可逆圧縮の下限になります。"]},
+    {"t": ["Channel capacity", "通信路容量"], "d": ["The highest rate at which data can be sent over a noisy channel with errors kept as small as you like.", "雑音のある通信路で、誤りをいくらでも小さく保ったままデータを送れる最大の速度。"]},
+    {"t": ["Redundancy", "冗長性"], "d": ["The part of a message that is predictable and could be removed; English has a lot, which is why compression works.", "メッセージのうち予測でき、取り除くことのできる部分。英語には多く含まれるので、圧縮がうまく働きます。"]},
+    {"t": ["Noise", "雑音"], "d": ["Random disturbance in the channel that can change the symbols on their way to the receiver.", "通信路の中のランダムな乱れで、受信機に届くまでに記号を変えてしまうことがあります。"]}
+  ],
+  "quiz": [
+    {"q": ["How does Shannon's theory treat the meaning of a message?", "シャノンの理論はメッセージの意味をどう扱いますか？"],
+     "o": [["It ignores meaning and looks only at probabilities of possible messages", "意味は無視し、可能なメッセージの確率だけを見る"], ["It measures how true the message is", "メッセージがどれだけ正しいかを測る"], ["It counts the words in the message", "メッセージの単語数を数える"], ["It ranks messages by importance", "メッセージを重要度で順位づけする"]],
+     "a": 0,
+     "e": ["Information is about how uncertain the choice was, not what the message says.", "情報とは、選択がどれだけ不確かだったかであり、メッセージが何を言っているかではありません。"]},
+    {"q": ["What does the noisy channel coding theorem say?", "通信路符号化定理は何を述べていますか？"],
+     "o": [["Noise always causes some errors", "雑音は必ず誤りを生む"], ["Below capacity, good codes can make errors as rare as you like", "容量より低い速度なら、良い符号で誤りをいくらでも少なくできる"], ["More power removes all noise", "電力を上げればすべての雑音が消える"], ["Repeating each message is the best code", "メッセージを繰り返すのが最良の符号である"]],
+     "a": 1,
+     "e": ["Shannon proved that reliable communication is possible at any rate below the channel capacity.", "シャノンは、通信路容量より低い任意の速度で信頼できる通信が可能であることを証明しました。"]},
+    {"q": ["Which idea in modern machine learning comes directly from this paper?", "現代の機械学習のどの考えが、この論文から直接来ていますか？"],
+     "o": [["Convolutional layers", "畳み込み層"], ["Dropout", "ドロップアウト"], ["Cross-entropy loss", "交差エントロピー損失"], ["Batch normalisation", "バッチ正規化"]],
+     "a": 2,
+     "e": ["Cross-entropy measures, in bits or nats, how well predicted probabilities match the data, built on Shannon's entropy.", "交差エントロピーは、予測した確率がデータにどれだけ合っているかをビットやナットで測るもので、シャノンのエントロピーにもとづいています。"]}
+  ]
+}

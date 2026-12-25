@@ -1,0 +1,56 @@
+/* Strategy & Business Models — Intermediate stage visuals (intermediate.js). Every class and id starts with stm2-. */
+.stm2-off { display: none !important; }
+.stm2-cap { font: 600 12.5px/1.2 var(--mono); color: var(--muted); }
+
+/* ---------- five forces ---------- */
+.stm2-ff { box-sizing: border-box; padding: 8px 11px; }
+.stm2-ff .hd { margin-bottom: 4px; }
+.stm2-ind { font: 700 13px/1.3 var(--sans); color: var(--text); margin-bottom: 4px; }
+.stm2-meter { position: relative; height: 10px; border-radius: 5px; background: color-mix(in srgb, var(--line) 80%, transparent); overflow: hidden; }
+.stm2-meter i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--c, var(--gray)); transition: width var(--t), background-color var(--t); }
+.stm2-meter::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(20% - 2px), var(--card) calc(20% - 2px) 20%); }
+.stm2-why { font: 500 12px/1.3 var(--sans); color: var(--text); margin-top: 5px; }
+.stm2-big { font: 500 13px/1.2 var(--mono); color: var(--muted); margin-bottom: 5px; }
+.stm2-big b { font-size: 22px; color: var(--c); }
+
+/* ---------- generic strategies ---------- */
+.stm2-map { border-radius: 14px; background: color-mix(in srgb, var(--surface-2, #eef0f6) 55%, transparent); }
+.wire.stm2-axis { stroke: var(--muted); stroke-width: 1.6; }
+.wire.stm2-fv { stroke: var(--muted); stroke-width: 1.6; }
+.wire.stm2-esc { stroke: var(--purple); stroke-width: 2.4; }
+.stm2-axl { font: 600 12px/1 var(--mono); color: var(--muted); }
+.stm2-r { text-align: right; }
+.stm2-fvl { font: 500 11.5px/1 var(--mono); color: var(--muted); font-style: italic; }
+.stm2-dot { box-sizing: border-box; border-radius: 50%; background: var(--c); border: 2px solid var(--card); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 30%, transparent); z-index: 3; }
+.stm2-dl { font: 700 12px/1.2 var(--sans); color: var(--c); }
+.stm2-ring { box-sizing: border-box; border-radius: 50%; border: 2px dashed var(--green); }
+.stm2-tag { font: 700 11.5px/1 var(--mono); color: var(--badge-ink); background: var(--c); padding: 5px 8px; border-radius: 999px; text-align: center; }
+.stm2-brow .stm2-bl { display: flex; justify-content: space-between; font: 600 12px/1.2 var(--sans); color: var(--text); }
+.stm2-brow .stm2-bl b { color: var(--c); }
+.stm2-brow .stm2-bl span { font: 600 12px/1.2 var(--mono); color: var(--muted); }
+.stm2-mb { position: relative; display: flex; height: 16px; margin-top: 4px; }
+.stm2-mb i { display: block; height: 100%; }
+.stm2-cost { background: color-mix(in srgb, var(--gray) 45%, var(--card)); border-radius: 4px 0 0 4px; }
+.stm2-marg { background: var(--c); border-radius: 0 4px 4px 0; }
+.stm2-mb em { margin-left: 6px; font: 700 11.5px/16px var(--mono); font-style: normal; color: var(--c); white-space: nowrap; }
+.stm2-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 5px; box-sizing: border-box; padding: 0 0 0 0; }
+.stm2-g { --c: var(--gray); box-sizing: border-box; padding: 6px 8px; border-radius: 10px; border: 1.5px solid color-mix(in srgb, var(--c) 55%, transparent); background: color-mix(in srgb, var(--c) 9%, var(--card)); }
+.stm2-g b { display: block; font: 700 12px/1.25 var(--sans); color: var(--text); }
+.stm2-g span { display: block; margin-top: 4px; font: 600 11.5px/1.2 var(--mono); color: var(--c); }
+.stm2-g0 { --c: var(--blue); }
+.stm2-g1 { --c: var(--purple); }
+.stm2-g3 { --c: var(--green); }
+.stm2-note { font: 600 12px/1.3 var(--sans); color: var(--purple); }
+
+/* ---------- SWOT / TOWS ---------- */
+.stm2-sw { box-sizing: border-box; padding: 8px 10px; }
+.stm2-sw .hd { margin-bottom: 0; }
+.stm2-swsub { font: 500 11px/1.2 var(--mono); color: var(--muted); margin-bottom: 6px; }
+.stm2-it { font: 500 12px/1.3 var(--sans); color: var(--text); padding: 5px 7px; margin-top: 5px; border-radius: 7px; background: color-mix(in srgb, var(--c) 10%, transparent); transition: box-shadow var(--t), background-color var(--t), opacity var(--t); }
+.stm2-it.stm2-hi { background: color-mix(in srgb, var(--purple) 26%, var(--card)); box-shadow: inset 3px 0 0 var(--purple); font-weight: 700; }
+.stm2-tw { box-sizing: border-box; padding: 7px 11px; }
+.stm2-tw .hd { font-size: 12.5px; margin-bottom: 2px; }
+.stm2-act { font: 600 13px/1.3 var(--sans); color: var(--text); }
+.stm2-score { font: 500 12px/1.3 var(--mono); color: var(--muted); margin-top: 2px; }
+.stm2-score b { color: var(--c); }
+.stm2-first { position: absolute; right: 10px; top: 8px; font: 700 11px/1 var(--mono); color: var(--badge-ink); background: var(--green); padding: 4px 8px; border-radius: 999px; }

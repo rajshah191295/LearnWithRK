@@ -1,0 +1,18 @@
+/* Real world lessons: every class and id starts with titlaw- */
+
+/* SaaS review: score badges */
+.titlaw-score {
+  display: inline-grid; place-items: center; min-width: 22px; height: 22px; border-radius: 50%;
+  font: 800 12px/1 var(--mono); color: var(--badge-ink); background: var(--c, var(--line-strong)); transition: background-color var(--t);
+}
+#titlaw-sr-doc .titlaw-row { font-size: 12px; }
+#titlaw-sr-ask .titlaw-row { font-size: 12px; padding: 4px 8px; }
+#titlaw-sr-tot .titlaw-trk { margin: 4px 0; }
+
+/* breach timeline */
+#titlaw-br-line .titlaw-tl { margin-top: 0; }
+#titlaw-br-con .titlaw-row, #titlaw-br-cost .titlaw-row { font-size: 12px; }
+
+/* offshore */
+#titlaw-od-f0 .chip, #titlaw-od-f1 .chip { font-size: 12px; padding: 5px 8px; }
+#titlaw-od-cost .titlaw-row { font-size: 12px; }

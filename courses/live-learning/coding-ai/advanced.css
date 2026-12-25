@@ -114,7 +114,7 @@
   transition: background-color var(--t), box-shadow var(--t);
 }
 .ca3-rule.ca3-on { background: color-mix(in srgb, var(--c, var(--gray)) 24%, transparent); box-shadow: inset 0 0 0 1.2px var(--c, var(--gray)); }
-.card.ca3-hk { padding: 6px 12px; }
+.card.ca3-hk { padding: 6px 8px; }
 .ca3-hk .hd { margin-bottom: 2px; }
 .ca3-hk .ca3-ln { font-size: 12px; line-height: 1.45; border-radius: 4px; transition: background-color var(--t); }
 .ca3-ln.ca3-hit { background: color-mix(in srgb, var(--red) 20%, transparent); }

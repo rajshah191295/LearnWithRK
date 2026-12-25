@@ -1,0 +1,78 @@
+{
+  "id": "fraud-detection",
+  "group": "ai",
+  "level": "intermediate",
+  "school": "industries",
+  "hours": 30,
+  "stack": ["Python", "pandas", "scikit-learn", "XGBoost", "SHAP", "FastAPI"],
+  "skills": [
+    ["Imbalanced classification", "不均衡データの分類"],
+    ["Precision–recall trade-offs", "適合率と再現率のトレードオフ"],
+    ["Model explanations", "モデルの説明"],
+    ["Real-time scoring", "リアルタイムのスコアリング"]
+  ],
+  "title": ["Transaction fraud detection", "取引の不正検知"],
+  "summary": [
+    "Score card transactions for fraud risk, pick an alert threshold from the cost of mistakes, and explain each decision to an analyst.",
+    "カード取引に不正リスクの点数を付け、誤りのコストからアラートのしきい値を決め、それぞれの判断を担当者に説明します。"
+  ],
+  "learn": [
+    ["Train and judge a classifier when fraud is far less than 1% of the data", "不正がデータの 1% よりはるかに少ない状況で分類器を学習・評価する"],
+    ["Use precision–recall curves instead of accuracy", "正解率ではなく適合率・再現率曲線を使う"],
+    ["Choose a threshold from the cost of missed fraud versus false alarms", "見逃しと誤報のコストからしきい値を決める"],
+    ["Explain single predictions with SHAP values", "SHAP 値で個々の予測を説明する"]
+  ],
+  "build": [
+    ["A data step with time-ordered train, validation and test sets", "時間順に分けた学習・検証・テストのデータを作る処理"],
+    ["A logistic regression baseline and an `XGBoost` model", "ロジスティック回帰の基準モデルと `XGBoost` モデル"],
+    ["Precision–recall curves and the area under them for both models", "両モデルの適合率・再現率曲線とその下の面積"],
+    ["A cost-based threshold and a table of expected alerts per day", "コストに基づくしきい値と、1 日あたりの予想アラート数の表"],
+    ["Top reasons for each flagged transaction from SHAP", "SHAP による、印を付けた各取引の主な理由"],
+    ["A scoring API that returns a risk score and reasons", "リスクの点数と理由を返すスコアリング API"]
+  ],
+  "before": ["banking", "anomaly", "datasci"],
+  "steps": [
+    {"t": ["Get the data", "データを用意する"],
+     "d": ["Use the public Credit Card Fraud Detection dataset from ULB on Kaggle (European card transactions with anonymised features), or PaySim, a public synthetic mobile-money dataset. Count how rare fraud is.",
+           "Kaggle にある ULB の公開データ Credit Card Fraud Detection（特徴量が匿名化された欧州のカード取引）か、公開の合成モバイル送金データ PaySim を使います。不正がどれだけまれかを数えます。"]},
+    {"t": ["Split by time", "時間で分ける"],
+     "d": ["Sort by time and split into train, validation and test, in that order. Fraud patterns change, so a time split tells you how the model would do next week.",
+           "時刻で並べ、学習、検証、テストの順に分けます。不正の手口は変わるので、時間で分けると翌週にどれだけ通用するかがわかります。"]},
+    {"t": ["Baseline", "基準モデル"],
+     "d": ["Train logistic regression with class weights. Plot the precision–recall curve and note the average precision. Ignore accuracy: predicting no fraud ever is already above 99%.",
+           "クラスの重みを付けたロジスティック回帰を学習します。適合率・再現率曲線を描き、平均適合率を記録します。正解率は無視します。常に不正なしと予測するだけで 99% を超えるからです。"]},
+    {"t": ["Stronger model", "より強いモデル"],
+     "d": ["Train `XGBoost`, using the validation set for early stopping. If you use PaySim, add behaviour features such as amount compared with the account’s usual amount. Compare the curves.",
+           "検証データで早期終了を使いながら `XGBoost` を学習します。PaySim を使う場合は、口座のいつもの金額と比べた金額などの行動の特徴量を加えます。曲線を比べます。"]},
+    {"t": ["Pick a threshold from costs", "コストからしきい値を決める"],
+     "d": ["Set example costs, for example a missed fraud costs its amount and a false alarm costs a fixed review fee. Choose the threshold on the validation set that lowers the total cost, then report it on the test set.",
+           "例としてコストを決めます。見逃した不正はその金額、誤報は一定の確認費用とします。検証データで総コストを下げるしきい値を選び、テストデータで結果を報告します。"]},
+    {"t": ["Explain and serve", "説明して提供する"],
+     "d": ["Use `SHAP` to list the top three reasons for each flagged transaction. Wrap the model in a `FastAPI` endpoint that returns the score, the decision and the reasons.",
+           "`SHAP` で、印を付けた各取引の主な理由を 3 つ挙げます。モデルを `FastAPI` のエンドポイントに包み、点数、判断、理由を返します。"]},
+    {"t": ["Write a model card", "モデルカードを書く"],
+     "d": ["Document the data, the split, the metrics, the chosen threshold and its cost, and the known limits, such as how the model could treat some customer groups unfairly.",
+           "データ、分割方法、指標、選んだしきい値とそのコスト、既知の限界（一部の顧客層を不公平に扱う可能性など）を文書にします。"]}
+  ],
+  "done": [
+    ["All data used for training comes before the test period", "学習に使うデータはすべてテスト期間より前のもの"],
+    ["Results are reported as precision, recall and average precision, not accuracy", "結果を正解率ではなく、適合率、再現率、平均適合率で報告している"],
+    ["The threshold is chosen on validation data and only checked on test data", "しきい値は検証データで決め、テストデータでは確認だけしている"],
+    ["Every flagged transaction comes with its top reasons", "印を付けたすべての取引に主な理由が付いている"],
+    ["The API returns a score for a new transaction in well under a second", "API が新しい取引の点数を 1 秒を大きく下回る時間で返す"]
+  ],
+  "pitfalls": [
+    ["Oversampling before splitting. Copies of the same fraud end up in both train and test, and scores look too good.", "分割の前にオーバーサンプリングすること。同じ不正の複製が学習とテストの両方に入り、スコアが良すぎる結果になります。"],
+    ["Reporting accuracy. With rare fraud it says almost nothing.", "正解率を報告すること。不正がまれな場合、ほとんど何も表しません。"],
+    ["Using features that are only known later, such as a chargeback flag. Check that each feature exists at the moment of payment.", "チャージバックの印など、後からしかわからない特徴量を使うこと。各特徴量が支払いの時点で存在するか確認します。"]
+  ],
+  "stretch": [
+    ["Add an unsupervised score from Isolation Forest and combine it with the classifier", "Isolation Forest による教師なしの点数を加え、分類器と組み合わせる"],
+    ["Simulate concept drift and retrain the model on a schedule", "傾向の変化をシミュレーションし、定期的にモデルを学習し直す"],
+    ["Build a small review screen where an analyst marks alerts as fraud or not", "担当者がアラートを不正かどうか判定できる小さな確認画面を作る"]
+  ],
+  "show": [
+    "Lead the README with the precision–recall chart and the cost table, then a sample API call with reasons. Link the model card.",
+    "README の先頭に適合率・再現率のグラフとコストの表を置き、続けて理由付きの API 呼び出し例を載せます。モデルカードへのリンクも置きましょう。"
+  ]
+}

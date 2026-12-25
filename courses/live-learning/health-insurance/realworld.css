@@ -1,0 +1,5 @@
+/* Health Insurance & Claims track: Real-world lessons (realworld.js). Shared look comes from core.css (hic1-);
+ * classes of this level start with hic4-. */
+.hic4-after { z-index: 3; }
+.hic4-col { align-items: flex-start; padding-top: 4px; }
+#hic4c-r0.hic1-hl, #hic4c-r1.hic1-hl, #hic4c-r2.hic1-hl, #hic4c-r3.hic1-hl { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--gray)) 30%, transparent); }

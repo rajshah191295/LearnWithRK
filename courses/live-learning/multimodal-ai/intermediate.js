@@ -96,9 +96,9 @@
         '<span class="mma-a-sign">WASH CUPS</span>' +
         '<span class="mma-a-em" style="left:22px;top:118px">☕</span><span class="mma-a-em" style="left:62px;top:118px">☕</span>' +
         '<span class="mma-a-em" style="left:102px;top:118px">☕</span><span class="mma-a-em mma-a-half" style="left:136px;top:122px">☕</span>' +
-        '<span class="mma-a-em mma-a-lg" style="left:144px;top:86px">🫖</span><span class="mma-a-em mma-a-lg" style="left:222px;top:84px">🪴</span>' +
+        '<span class="mma-a-em mma-a-lg" style="left:144px;top:86px">🫖</span><span class="mma-a-em mma-a-lg" style="left:212px;top:84px">🪴</span>' +
         '<span class="mma-a-ring hidden" id="mma-a-v-k1" style="left:128px;top:112px;width:48px;height:48px"></span>' +
-        '<span class="mma-a-ring hidden" id="mma-a-v-k3" style="left:214px;top:76px;width:64px;height:66px"></span>' +
+        '<span class="mma-a-ring hidden" id="mma-a-v-k3" style="left:204px;top:76px;width:64px;height:66px"></span>' +
         '<div class="mma-a-shelf"></div></div>', { w: 300, h: 226, cls: 'mma-a-frame hidden' }) +
       I('mma-a-v-pipe', 20, 256, '<span class="chip purple">🖼 photo</span><b>+</b><span class="chip blue">❓ question</span><b>→</b>' +
         '<span class="chip gray">🧠</span><b>→</b><span class="chip green">answer</span>', { w: 300, cls: 'mma-a-pipe hidden' }) +

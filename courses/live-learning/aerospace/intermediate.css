@@ -1,0 +1,6 @@
+/* Aerospace & Defence Basics track: Intermediate lessons (ids and classes aem-). Shared kit classes (aes-) live in core.css. */
+.aem-add td { background: color-mix(in srgb, var(--amber) 16%, transparent); }
+#aem-dt-tbl { padding: 6px 8px; border-radius: 10px; background: var(--card); border: 1.5px solid var(--line); }
+[id^="aem-dt-m"].aes-tag { padding: 4px 0; font-size: 11.5px; }
+[id^="aem-fl-a"].aes-tag { z-index: 6; }
+[id^="aem-fl-s"].aes-box { justify-content: flex-start; padding-top: 14px; }

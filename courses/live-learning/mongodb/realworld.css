@@ -1,0 +1,23 @@
+/* MongoDB track: Real-world lessons. Shared pieces live in core.css; these start with tmongodb-rw-. */
+.tmongodb-rw-chart { position: relative; display: flex; align-items: flex-end; gap: 6px; border-bottom: 1.5px solid var(--line-strong); }
+.tmongodb-rw-chart i { flex: 1; display: block; border-radius: 4px 4px 0 0; background: color-mix(in srgb, var(--gray) 25%, transparent); opacity: .35; transition: background-color var(--t), opacity var(--t); }
+.tmongodb-rw-chart i.on { opacity: 1; }
+.tmongodb-rw-chart i.on.red { background: var(--red); }
+.tmongodb-rw-chart i.on.green { background: var(--green); }
+.tmongodb-rw-thr { position: absolute; left: 0; right: 0; height: 0; border-top: 2px dashed var(--red); }
+.tmongodb-rw-axis { display: flex; justify-content: space-between; font: 500 11.5px/1.2 var(--mono); color: var(--muted); margin-top: 5px; white-space: nowrap; }
+.tmongodb-rw-prog { height: 12px; border-radius: 6px; background: var(--surface-2); overflow: hidden; margin: 6px 0; }
+.tmongodb-rw-prog i { display: block; height: 100%; width: 0; background: var(--blue); transition: width calc(1.4s / var(--spd)) ease; }
+.tmongodb-rw-size { margin-top: 8px; }
+.tmongodb-rw-size span { font: 800 24px/1.2 var(--mono); }
+.tmongodb-rw-size small { display: block; font: 500 12px/1.2 var(--sans); color: var(--muted); margin-top: 4px; }
+.tmongodb-rw-li { font: 500 13.5px/1.35 var(--sans); padding: 5px 0 5px 12px; border-left: 3px solid var(--amber); margin-top: 6px; white-space: normal; }
+.tmongodb-rw-err { font: 700 13px/1.4 var(--mono); color: var(--red); margin: 6px 0; white-space: normal; }
+.tmongodb-rw-axisline { position: absolute; left: 24px; right: 24px; top: 0; border-top: 3px solid var(--line-strong); }
+.tmongodb-rw-tick { position: absolute; top: 10px; font: 600 12px/1 var(--mono); color: var(--muted); }
+.tmongodb-rw-pin { display: flex; flex-direction: column; align-items: center; gap: 2px; transform-origin: 6px 6px; }
+.tmongodb-rw-pin i { display: block; width: 14px; height: 14px; border-radius: 50%; background: var(--c); border: 2px solid var(--card); }
+.tmongodb-rw-pin span { font: 700 11px/1 var(--mono); color: var(--c); margin-left: -12px; margin-top: -40px; }
+.tmongodb-rw-loss { box-sizing: border-box; padding: 6px 12px; border-radius: 8px; font: 500 13.5px/1.2 var(--sans); white-space: nowrap; border-left: 5px solid var(--c); background: color-mix(in srgb, var(--c) 12%, var(--card)); }
+.tmongodb-rw-loss b { font-family: var(--mono); }
+.tmongodb-rw-cd { font: 500 13px/1.4 var(--sans); white-space: normal; }

@@ -1,0 +1,26 @@
+/* adv lessons: every class and id starts with tcodinginte- (shared pieces live in core.css) */
+
+.tcodinginte-ex.tcodinginte-small { font-size: 16px; white-space: normal; }
+
+/* coins */
+.tcodinginte-coin {
+  box-sizing: border-box; width: 38px; height: 38px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  font: 700 15px/1 var(--mono); color: var(--text);
+  border: 2.5px solid var(--c, var(--amber));
+  background: color-mix(in srgb, var(--c, var(--amber)) 22%, var(--card));
+}
+.tcodinginte-cn-line { align-items: center; gap: 6px; }
+.tcodinginte-lab { font: 600 13px/1 var(--sans); color: var(--muted); width: 64px; white-space: nowrap; }
+.tcodinginte-cnt { font: 700 18px/1 var(--mono); color: var(--text); margin-left: 8px; white-space: nowrap; }
+.wire.tcodinginte-good { stroke: var(--green); stroke-width: 3; }
+
+/* number line for binary search on the answer */
+.tcodinginte-axis { height: 4px; border-radius: 2px; background: var(--line-strong); }
+.tcodinginte-band {
+  box-sizing: border-box; height: 32px; border-radius: 10px;
+  border: 2px solid color-mix(in srgb, var(--blue) 60%, transparent); background: color-mix(in srgb, var(--blue) 12%, transparent);
+  transition: left var(--t) cubic-bezier(.2, .8, .2, 1), width var(--t) cubic-bezier(.2, .8, .2, 1), opacity var(--t);
+}
+.tcodinginte-tick { font: 600 13px/1 var(--mono); color: var(--muted); text-align: center; }
+.tcodinginte-ptr.tcodinginte-down::before { top: auto; bottom: -6px; border-bottom: 0; border-top: 6px solid var(--c); }
+.tcodinginte-exl { display: block; font: 500 12px/1.3 var(--sans); color: var(--muted); margin-bottom: 4px; }

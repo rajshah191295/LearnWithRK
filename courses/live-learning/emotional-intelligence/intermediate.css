@@ -94,3 +94,6 @@
 .eq2-row.eq2-wide { grid-template-columns: 104px 1fr; }
 .eq2-row.eq2-narrow { grid-template-columns: 50px 1fr; }
 .eq2-row.eq2-mid { grid-template-columns: 62px 1fr; }
+/* stress-coping: early signs need a wider text column ("racing thoughts, short temper") */
+#eq2-sc-signs .eq2-row { grid-template-columns: 74px 1fr; gap: 6px; padding: 6px 7px; }
+#eq2-sc-signs .eq2-row span { font-size: 12.5px; }

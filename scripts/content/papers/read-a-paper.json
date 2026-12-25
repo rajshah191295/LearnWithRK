@@ -1,0 +1,111 @@
+{
+  "id": "read-a-paper",
+  "kind": "skill",
+  "n": 1,
+  "family": "skills",
+  "tracks": ["learning-to-learn", "ai", "llm"],
+  "title": ["How to Read a Research Paper", "研究論文の読み方"],
+  "short": ["Read a paper", "論文を読む"],
+  "one": [
+    "Read a paper in three passes, each deeper than the last, so you can decide early whether it deserves your time and understand it properly when it does.",
+    "論文を 3 回に分けて、回ごとに深く読みます。こうすると、時間をかける価値があるかを早めに判断でき、価値があるときはしっかり理解できます。"
+  ],
+  "sections": [
+    {
+      "h": ["Know why you are reading", "読む目的をはっきりさせる"],
+      "p": [
+        ["Before you open the PDF, write one line about what you want from it. Checking a single result, learning a new method and surveying a field each need a different depth of reading.", "PDF を開く前に、何を得たいのかを 1 行で書きます。1 つの結果を確かめたいのか、新しい手法を学びたいのか、分野を見渡したいのかで、必要な読みの深さは変わります。"],
+        ["Most papers you meet only need the first pass. Only a few deserve all three.", "出会う論文のほとんどは 1 回目の読みで十分です。3 回すべてに値する論文はごく一部です。"],
+        ["The three-pass approach is widely taught; a well-known short description is S. Keshav's note \"How to Read a Paper\".", "この 3 段階の読み方は広く教えられており、よく知られた短い解説に S. Keshav の小論「How to Read a Paper」があります。"]
+      ],
+      "list": [
+        ["Decide: am I surveying, learning a method, or checking a claim?", "決める：分野を見渡すのか、手法を学ぶのか、主張を確かめるのか。"],
+        ["Set a time limit for the first pass (about 10–15 minutes).", "1 回目の読みに時間制限を設けます（10〜15 分程度）。"],
+        ["Keep a notes file per paper with the full reference at the top.", "論文ごとにメモファイルを作り、先頭に完全な書誌情報を書きます。"]
+      ]
+    },
+    {
+      "h": ["Pass 1: the bird's-eye view", "1 回目：全体を見渡す"],
+      "p": [
+        ["Read the title, the abstract, the introduction and the conclusion. Look at the section headings, the figures and the main results table. Skip the maths and the details.", "タイトル、要旨（abstract）、序論、結論を読みます。章の見出し、図、主な結果の表に目を通します。数式と細部は飛ばします。"]
+      ],
+      "list": [
+        ["What problem does it tackle, and why was it hard?", "どんな問題に取り組み、なぜそれが難しかったのか。"],
+        ["What is the one main claim?", "一番の主張は何か。"],
+        ["What evidence is offered: experiments, proofs, or both?", "どんな証拠を示しているか：実験か、証明か、その両方か。"],
+        ["Which earlier papers does it compare against?", "どの先行論文と比べているか。"],
+        ["Decision: stop here, or go on to pass 2?", "判断：ここでやめるか、2 回目に進むか。"]
+      ]
+    },
+    {
+      "h": ["Pass 2: the content", "2 回目：中身をつかむ"],
+      "p": [
+        ["Now read the whole paper, but do not get stuck. Study each figure and table: what is on the axes, what is compared, and which number is the headline. Mark the references you do not know.", "今度は全体を読みますが、つまずいても止まりません。各図・表について、軸は何か、何を比べているか、どの数値が要点かを確かめます。知らない参考文献には印を付けます。"],
+        ["At the end, try to explain the method to a friend in five sentences without looking. Where you get stuck is where you read next.", "最後に、何も見ずに 5 文で手法を友人に説明してみます。説明に詰まったところが、次に読むべき箇所です。"]
+      ],
+      "list": [
+        ["Write a short summary in your own words.", "自分の言葉で短い要約を書きます。"],
+        ["Redraw the main diagram by hand.", "主な図を手で描き直します。"],
+        ["List the datasets, baselines and metrics used.", "使われたデータセット、ベースライン、評価指標を書き出します。"]
+      ]
+    },
+    {
+      "h": ["Reading the maths", "数式の読み方"],
+      "p": [
+        ["Equations are dense sentences. Read them slowly, one symbol at a time, and keep a small table of what each symbol means and its shape (a number, a vector, a matrix).", "数式は情報の詰まった文です。記号を 1 つずつゆっくり読み、各記号の意味と形（数・ベクトル・行列）を小さな表にまとめておきます。"]
+      ],
+      "list": [
+        ["Find where each symbol is first defined; papers often define it once and never again.", "各記号が最初に定義された場所を探します。論文では一度しか定義しないことがよくあります。"],
+        ["Check the shapes: if a matrix multiplies a vector, do the sizes fit?", "形を確かめます：行列とベクトルを掛けるなら、サイズは合っているか。"],
+        ["Try a tiny example with real numbers, by hand or in a few lines of `numpy`.", "実際の数値で小さな例を、手計算か数行の `numpy` で試します。"],
+        ["Ask what happens at the extremes: a value of 0, a very large value, a single item.", "極端な場合を考えます：値が 0 のとき、とても大きいとき、要素が 1 つのとき。"],
+        ["If a step is skipped with \"it follows that\", try to fill it in; if you cannot, note it as a question.", "「したがって」で飛ばされた手順は自分で埋めてみます。埋められなければ疑問としてメモします。"]
+      ]
+    },
+    {
+      "h": ["Pass 3: check the claims", "3 回目：主張を確かめる"],
+      "p": [
+        ["In the third pass you rebuild the paper in your head, as if you had to write it yourself. Question every assumption and ask whether the evidence really supports each claim.", "3 回目は、自分で書くつもりで論文を頭の中で組み立て直します。すべての前提を疑い、証拠が本当に各主張を支えているかを問います。"]
+      ],
+      "list": [
+        ["Are the baselines strong and tuned as carefully as the new method?", "ベースラインは強く、新手法と同じくらい丁寧に調整されているか。"],
+        ["Is the gain larger than the run-to-run noise? Are several seeds reported?", "改善幅は実行ごとのばらつきより大きいか。複数のシードで報告されているか。"],
+        ["Do the ablations show which part of the method causes the gain?", "アブレーションで、手法のどの部分が改善を生んでいるかがわかるか。"],
+        ["Could test data have leaked into training?", "テストデータが学習に漏れた可能性はないか。"],
+        ["Does the conclusion claim more than the experiments show?", "結論は、実験が示す以上のことを主張していないか。"]
+      ]
+    },
+    {
+      "h": ["Keep what you read", "読んだ内容を残す"],
+      "p": [
+        ["A paper you cannot recall a month later was mostly wasted time. Write a short card for each paper you finish and link it to the papers it builds on.", "1 か月後に思い出せない論文は、ほとんど時間の無駄になります。読み終えた論文ごとに短いカードを書き、土台になった論文とつなげておきます。"]
+      ],
+      "list": [
+        ["One sentence: what the paper showed.", "1 文で：その論文が示したこと。"],
+        ["The key idea, the main result and one limit.", "鍵となる考え、主な結果、限界を 1 つ。"],
+        ["Open questions and ideas it gave you.", "残った疑問と、その論文から得たアイデア。"],
+        ["Use a reference manager such as `Zotero` so the citation is always at hand.", "`Zotero` などの文献管理ツールを使い、引用情報をいつでも取り出せるようにします。"]
+      ]
+    }
+  ],
+  "terms": [
+    {"t": ["Abstract", "要旨（abstract）"], "d": ["The short summary at the top of a paper: the problem, the method and the main result.", "論文の冒頭にある短い要約。問題、手法、主な結果が書かれています。"]},
+    {"t": ["Baseline", "ベースライン"], "d": ["An existing method that a new method is compared against.", "新しい手法と比べるための既存の手法。"]},
+    {"t": ["Ablation", "アブレーション"], "d": ["An experiment that removes one part of a method to see how much that part matters.", "手法の一部を取り除き、その部分がどれだけ重要かを調べる実験。"]},
+    {"t": ["Three-pass reading", "3 段階の読み方"], "d": ["Reading a paper three times, from a quick overview to a full critical rebuild.", "論文を 3 回読む方法。ざっと全体を見る読みから、批判的に組み立て直す読みまで深めていきます。"]}
+  ],
+  "quiz": [
+    {"q": ["What do you read in the first pass?", "1 回目の読みでは何を読みますか？"],
+     "o": [["Every proof, line by line", "すべての証明を 1 行ずつ"], ["Title, abstract, introduction, conclusion, headings and figures", "タイトル、要旨、序論、結論、見出し、図"], ["Only the references", "参考文献だけ"], ["The appendix", "付録"]],
+     "a": 1,
+     "e": ["The first pass is a quick overview to decide whether the paper deserves more time.", "1 回目は、論文にさらに時間をかける価値があるかを決めるための、ざっとした全体把握です。"]},
+    {"q": ["You meet an equation you do not follow. What is a good first step?", "理解できない数式に出会いました。最初にするとよいことは何ですか？"],
+     "o": [["Skip the paper", "論文を読むのをやめる"], ["Assume it is correct and move on forever", "正しいと決めつけて二度と見ない"], ["List each symbol with its meaning and shape, then try a tiny numeric example", "各記号の意味と形を書き出し、小さな数値例で試す"], ["Email the authors at once", "すぐに著者にメールする"]],
+     "a": 2,
+     "e": ["Knowing what each symbol is and testing it on small numbers makes most equations readable.", "各記号が何かを知り、小さな数値で試すと、ほとんどの数式は読めるようになります。"]},
+    {"q": ["Which question belongs to checking a paper's claims?", "論文の主張を確かめるための問いはどれですか？"],
+     "o": [["Is the font easy to read?", "フォントは読みやすいか"], ["How many authors are there?", "著者は何人か"], ["Is the gain bigger than the run-to-run noise?", "改善幅は実行ごとのばらつきより大きいか"], ["Is the paper longer than ten pages?", "論文は 10 ページより長いか"]],
+     "a": 2,
+     "e": ["A gain smaller than the variation between runs may be luck, not a real improvement.", "実行ごとのばらつきより小さい改善は、本当の改善ではなく偶然かもしれません。"]}
+  ]
+}

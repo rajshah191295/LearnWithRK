@@ -1,0 +1,77 @@
+{
+  "id": "dpo",
+  "kind": "paper",
+  "year": 2023,
+  "authors": "Rafailov et al.",
+  "org": "Stanford University",
+  "venue": "NeurIPS 2023",
+  "url": "https://arxiv.org/abs/2305.18290",
+  "family": "alignment",
+  "builds": ["instructgpt"],
+  "tracks": ["fine-tuning", "llm", "ai-safety", "rl"],
+  "title": ["Direct Preference Optimization: Your Language Model is Secretly a Reward Model", "Direct Preference Optimization: Your Language Model is Secretly a Reward Model"],
+  "short": ["DPO", "DPO"],
+  "one": [
+    "A language model can be tuned on human preference pairs with one simple classification-style loss, with no separate reward model and no reinforcement learning, and it works about as well as RLHF.",
+    "人の好みのペアを使い、分類に似た単純な損失関数 1 つで言語モデルを調整できます。別の報酬モデルも強化学習も不要で、RLHF とほぼ同等にうまくいきます。"
+  ],
+  "problem": [
+    "RLHF works, but it is heavy. You must train a reward model, then run a reinforcement-learning loop such as PPO that samples from the model during training, keeps several models in memory and is sensitive to hyperparameters. Many teams found it hard to get stable results.",
+    "RLHF はうまくいきますが、重い手法です。報酬モデルを学習し、その後 PPO などの強化学習のループを回す必要があります。このループは学習中にモデルから出力をサンプリングし、複数のモデルをメモリに置き、ハイパーパラメータにも敏感です。多くのチームが安定した結果を出すのに苦労しました。"
+  ],
+  "idea": [
+    "The RLHF objective (maximise reward while staying close to a reference model) has a known best solution, which links the optimal policy to the reward. Turning this around, the reward can be written in terms of the policy itself. Plugging that into the usual preference model gives a loss on the policy directly, so the language model acts as its own reward model.",
+    "RLHF の目的（参照モデルから離れすぎずに報酬を最大化する）には既知の最適解があり、それが最適な方策と報酬を結び付けています。これを逆向きに使うと、報酬を方策そのもので表せます。それを通常の好みのモデルに代入すると方策に直接かかる損失が得られ、言語モデルが自分自身の報酬モデルとして働きます。"
+  ],
+  "how": [
+    ["Start from a supervised fine-tuned model and keep a frozen copy of it as the **reference model**.", "教師ありファインチューニング済みのモデルから始め、その固定したコピーを**参照モデル**として残します。"],
+    ["Collect preference data: for each prompt, a preferred answer and a rejected answer.", "好みのデータを集めます。各プロンプトについて、好まれた回答と退けられた回答です。"],
+    ["For each answer, compute how much more likely the model makes it than the reference model does (a log-probability ratio).", "各回答について、モデルがそれを参照モデルよりどれだけ出しやすいか（対数確率の比）を計算します。"],
+    ["The loss pushes the ratio for the preferred answer above the ratio for the rejected one, using a sigmoid as in logistic regression; a setting `β` controls how far the model may move from the reference.", "損失は、ロジスティック回帰と同じようにシグモイドを使い、好まれた回答の比が退けられた回答の比を上回るように押し上げます。設定値 `β` が、モデルが参照モデルからどこまで離れてよいかを決めます。"],
+    ["Train with ordinary gradient descent on the fixed dataset; no sampling and no reward model are needed during training.", "決まったデータセットで通常の勾配降下法により学習します。学習中にサンプリングも報酬モデルも必要ありません。"]
+  ],
+  "results": [
+    ["On a controlled sentiment task, DPO reached a better balance of reward and closeness to the reference model than PPO.", "感情を制御して文章を生成するタスクでは、DPO は報酬と参照モデルへの近さのバランスで PPO を上回りました。"],
+    ["On summarisation and single-turn dialogue, DPO matched or beat PPO-based RLHF in win rates judged by GPT-4, and a human study supported the GPT-4 judgements.", "要約と 1 往復の対話では、GPT-4 が判定した勝率で DPO は PPO による RLHF と同等か上回りました。人による評価でも GPT-4 の判定が裏付けられました。"],
+    ["It was simpler to implement and less sensitive to settings such as sampling temperature.", "実装がより簡単で、サンプリングの温度などの設定にも影響されにくいものでした。"]
+  ],
+  "why": [
+    "DPO made preference tuning cheap and easy enough for small teams and open-source projects. It is now one of the most common ways to align open models, and it started a family of related direct-preference methods.",
+    "DPO によって、好みに基づく調整が小さなチームやオープンソースのプロジェクトでも手軽にできるほど安く簡単になりました。今ではオープンなモデルのアラインメントで最もよく使われる方法の 1 つで、関連する直接的な好みの学習手法の系統を生み出しました。"
+  ],
+  "limits": [
+    ["It learns only from a fixed dataset, so it cannot explore new answers during training the way online RL can.", "決まったデータセットからしか学ばないため、オンラインの強化学習のように学習中に新しい回答を探ることができません。"],
+    ["It can overfit the preference data, for example by driving the probability of both answers down, and results depend on data quality.", "好みのデータに過学習することがあり（例えば両方の回答の確率を下げてしまうなど）、結果はデータの質に左右されます。"],
+    ["The experiments used models much smaller than today's frontier models.", "実験に使われたモデルは、今日の最先端モデルよりずっと小さなものでした。"]
+  ],
+  "next": [
+    ["Variants such as IPO and KTO changed the loss to fix overfitting or to use simpler good/bad labels.", "IPO や KTO などの派生手法は、過学習を防いだり、より単純な良い・悪いのラベルを使えるようにしたりするために損失を変えました。"],
+    ["Online and iterative versions generate fresh answers and preferences during training to close the gap with RL.", "オンライン版や反復版は、学習中に新しい回答と好みを作り、強化学習との差を縮めます。"]
+  ],
+  "read": [
+    ["Start with the figure that contrasts the RLHF pipeline with DPO's single step.", "まず、RLHF の流れと DPO の 1 段階を対比した図を見ます。"],
+    ["Work through the derivation of the DPO objective with pen and paper; it is short.", "DPO の目的関数の導出を紙とペンでたどります。短いものです。"],
+    ["Read the part on what the DPO update does: it shows how examples are weighted by how wrong the implicit reward is.", "DPO の更新が何をしているかを説明した部分を読みます。暗黙の報酬がどれだけ間違っているかによって、例に重みが付くことがわかります。"],
+    ["Look at the reward-versus-closeness plot for the sentiment task.", "感情タスクでの、報酬と参照モデルへの近さのグラフを見ます。"]
+  ],
+  "terms": [
+    {"t": ["Preference pair", "好みのペア"], "d": ["Two answers to the same prompt, with a label saying which one people preferred.", "同じプロンプトへの 2 つの回答と、人がどちらを好んだかを示すラベル。"]},
+    {"t": ["Reference model", "参照モデル"], "d": ["A frozen copy of the starting model that the tuned model should not drift too far from.", "調整するモデルが離れすぎないようにするための、出発点のモデルの固定したコピー。"]},
+    {"t": ["Policy", "方策"], "d": ["In this setting, the language model itself, seen as a rule for choosing outputs.", "ここでは、出力を選ぶ規則とみなした言語モデルそのもの。"]},
+    {"t": ["Implicit reward", "暗黙の報酬"], "d": ["The reward defined by the model's log-probability ratio to the reference model, never trained separately.", "参照モデルに対するモデルの対数確率の比で定義される報酬。別に学習することはありません。"]}
+  ],
+  "quiz": [
+    {"q": ["What does DPO remove from the RLHF pipeline?", "DPO は RLHF の流れから何を取り除きますか？"],
+     "o": [["The preference data", "好みのデータ"], ["The separate reward model and the RL loop", "別の報酬モデルと強化学習のループ"], ["The pre-trained model", "事前学習済みモデル"], ["The tokenizer", "トークナイザ"]],
+     "a": 1,
+     "e": ["DPO trains directly on preference pairs with a simple loss.", "DPO は単純な損失で、好みのペアから直接学習します。"]},
+    {"q": ["What does the parameter β control?", "パラメータ β は何を制御しますか？"],
+     "o": [["The learning rate", "学習率"], ["How far the model may move from the reference model", "モデルが参照モデルからどこまで離れてよいか"], ["The number of layers", "層の数"], ["The size of the vocabulary", "語彙の大きさ"]],
+     "a": 1,
+     "e": ["It plays the role of the KL penalty strength in RLHF.", "RLHF における KL 罰則の強さの役割を果たします。"]},
+    {"q": ["Why is the paper subtitled \"Your Language Model is Secretly a Reward Model\"?", "論文の副題が「Your Language Model is Secretly a Reward Model」なのはなぜですか？"],
+     "o": [["The model was trained as a classifier first", "モデルを最初に分類器として学習したから"], ["The reward can be written using the model's own probabilities", "報酬をモデル自身の確率で表せるから"], ["Reward models are language models of a different size", "報酬モデルは大きさの違う言語モデルだから"], ["It uses GPT-4 as the reward", "GPT-4 を報酬として使うから"]],
+     "a": 1,
+     "e": ["The log-probability ratio to the reference model acts as an implicit reward.", "参照モデルに対する対数確率の比が、暗黙の報酬として働きます。"]}
+  ]
+}

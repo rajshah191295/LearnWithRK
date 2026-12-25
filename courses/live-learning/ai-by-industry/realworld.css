@@ -1,0 +1,79 @@
+/* AI Use Cases by Industry — Real world stage visuals (realworld.js). Every class is prefixed taibyindust-p-. */
+
+/* people */
+.taibyindust-p-person { text-align: center; }
+.taibyindust-p-person .taibyindust-p-av { display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; margin: 0 auto 3px; border-radius: 50%;
+  font: 700 14px var(--mono); font-style: normal; color: var(--c); background: color-mix(in srgb, var(--c) 16%, var(--card)); border: 2px solid var(--c); }
+.taibyindust-p-person b { display: block; font: 700 12.5px/1.2 var(--sans); }
+.taibyindust-p-person small { display: block; font: 500 11px/1.2 var(--sans); color: var(--muted); }
+.taibyindust-p-person.glow { border-radius: 12px; }
+
+/* 1. workshop */
+.taibyindust-p-agenda { display: flex; gap: 4px; align-items: stretch; }
+.taibyindust-p-agenda span { box-sizing: border-box; padding: 6px 6px; border-radius: 8px; font: 600 12px/1.2 var(--sans); text-align: center;
+  background: var(--surface-2); border: 1.5px solid var(--line-strong); transition: background var(--t), border-color var(--t), color var(--t); min-width: 0; }
+.taibyindust-p-agenda span small { display: block; font: 500 10.5px/1.2 var(--mono); color: var(--muted); margin-top: 2px; }
+.taibyindust-p-agenda span.taibyindust-p-done { background: color-mix(in srgb, var(--green) 14%, var(--card)); border-color: color-mix(in srgb, var(--green) 50%, transparent); }
+.taibyindust-p-agenda span.taibyindust-p-now { background: color-mix(in srgb, var(--accent) 20%, var(--card)); border-color: var(--accent); }
+.taibyindust-p-agenda em { font: 700 12px/1.2 var(--mono); font-style: normal; color: var(--muted); align-self: center; margin-left: 4px; white-space: nowrap; }
+.taibyindust-p-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.taibyindust-p-chips .chip { font-size: 11.5px; padding: 5px 9px; }
+.taibyindust-p-wall { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; padding: 4px; }
+.taibyindust-p-wall i { height: 34px; border-radius: 3px; background: color-mix(in srgb, var(--c, var(--amber)) 45%, var(--card));
+  box-shadow: 0 3px 6px -4px rgba(0, 0, 0, .5); opacity: 0; transform: rotate(-4deg) scale(.6);
+  transition: opacity var(--t), transform var(--t), background var(--t); transition-delay: calc(var(--k) * .03s / var(--spd)); }
+.taibyindust-p-wall i:nth-child(odd) { transform: rotate(3deg) scale(.6); }
+.taibyindust-p-wall i.taibyindust-on { opacity: 1; transform: rotate(-2deg); }
+.taibyindust-p-wall i.taibyindust-on:nth-child(odd) { transform: rotate(2deg); }
+.taibyindust-p-wall i.taibyindust-p-gone { opacity: .08; }
+.taibyindust-p-wall i.taibyindust-p-low { opacity: .35; }
+.taibyindust-p-wall i.taibyindust-p-star { outline: 3px solid var(--accent); outline-offset: 2px; transform: scale(1.08); }
+.taibyindust-p-fun { display: grid; grid-template-columns: 1fr 30px; grid-template-rows: auto auto; column-gap: 6px; align-items: center; margin-top: 6px;
+  opacity: .15; transition: opacity var(--t); }
+.taibyindust-p-fun.taibyindust-on { opacity: 1; }
+.taibyindust-p-fun i { display: block; height: 14px; border-radius: 7px; background: var(--c); justify-self: center; }
+.taibyindust-p-fun b { font: 700 14px var(--mono); text-align: right; }
+.taibyindust-p-fun span { grid-column: 1 / 3; text-align: center; font: 500 11.5px/1.2 var(--sans); color: var(--muted); }
+.taibyindust-p-pilot { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; padding: 5px 10px; margin-bottom: 4px; border-radius: 8px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--accent) 55%, transparent); }
+.taibyindust-p-pilot b { font: 700 13px/1.2 var(--sans); }
+.taibyindust-p-pilot span { font: 500 11.5px/1.2 var(--sans); color: var(--muted); }
+
+/* 2. failed pilot */
+.taibyindust-p-cm { display: grid; grid-template-columns: 70px 1fr 1fr; gap: 5px; align-items: center; }
+.taibyindust-p-cm > b { font: 600 11px/1.2 var(--mono); color: var(--muted); text-align: center; }
+.taibyindust-p-cm > i { font: 700 17px/1.1 var(--mono); font-style: normal; text-align: center; padding: 6px 4px; border-radius: 8px; color: var(--c);
+  background: color-mix(in srgb, var(--c) 14%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c) 45%, transparent); opacity: .12; transition: opacity var(--t); }
+.taibyindust-p-cm > i small { display: block; font: 500 10.5px/1.2 var(--sans); color: var(--muted); }
+.taibyindust-p-cm > i.taibyindust-on { opacity: 1; }
+.taibyindust-p-dots { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin: 2px 0 6px; }
+.taibyindust-p-dots i { height: 14px; border-radius: 50%; background: color-mix(in srgb, var(--red) 30%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--red) 55%, transparent); }
+.taibyindust-p-dots i.taibyindust-p-real { background: var(--green); border-color: var(--green); }
+.taibyindust-p-weeks { display: flex; gap: 8px; align-items: flex-end; height: 120px; border-bottom: 1.5px solid var(--line-strong); }
+.taibyindust-p-weeks div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; position: relative; }
+.taibyindust-p-weeks i { display: block; width: 100%; height: 0; border-radius: 4px 4px 0 0; background: var(--c); transition: height calc(.7s / var(--spd)) ease; }
+.taibyindust-p-weeks i.taibyindust-on { height: var(--v); }
+.taibyindust-p-weeks span { position: absolute; bottom: -17px; font: 500 10.5px var(--mono); color: var(--muted); white-space: nowrap; }
+.taibyindust-p-cause { display: flex; gap: 6px; align-items: baseline; font: 500 12.5px/1.3 var(--sans); padding: 3px 0; opacity: .12; transition: opacity var(--t); }
+.taibyindust-p-cause i { font-style: normal; color: var(--red); font-weight: 700; }
+.taibyindust-p-cause.taibyindust-on { opacity: 1; }
+
+/* 3. Japan PoC fatigue */
+.taibyindust-p-tl { display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px; position: relative; padding-top: 4px; }
+.taibyindust-p-poc { box-sizing: border-box; padding: 6px 5px; min-height: 62px; border-radius: 8px; text-align: center;
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  transition: background var(--t), border-color var(--t); }
+.taibyindust-p-poc b { display: block; font: 600 11.5px/1.2 var(--sans); }
+.taibyindust-p-poc small { display: block; margin-top: 4px; font: 500 10.5px/1.2 var(--sans); color: var(--c, var(--muted)); opacity: 0; transition: opacity var(--t); }
+.taibyindust-p-poc small.taibyindust-on { opacity: 1; }
+.taibyindust-p-ty { display: grid; grid-template-columns: 1fr auto 18px; gap: 6px; align-items: center; font: 500 12px/1.25 var(--sans); margin-top: 5px; }
+.taibyindust-p-ty i { display: block; height: 12px; border-radius: 6px; background: var(--c); }
+.taibyindust-p-ty b { font: 700 13px var(--mono); text-align: right; }
+.taibyindust-p-pat { font: 500 12.5px/1.3 var(--sans); padding: 4px 8px; margin-top: 4px; border-radius: 7px; background: color-mix(in srgb, var(--c) 10%, transparent);
+  opacity: .12; transition: opacity var(--t); }
+.taibyindust-p-pat.taibyindust-on { opacity: 1; }
+.taibyindust-p-fix { font: 600 12.5px/1.3 var(--sans); padding: 3px 0; color: var(--text); }
+.taibyindust-p-next { display: flex; gap: 12px; align-items: center; }
+.taibyindust-p-next span { font: 500 12.5px/1.3 var(--sans); }
+.taibyindust-p-weeks { margin-bottom: 18px; height: 104px; }
+.taibyindust-p-next .taibyindust-big { white-space: nowrap; }

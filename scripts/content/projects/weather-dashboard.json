@@ -1,0 +1,81 @@
+{
+  "id": "weather-dashboard",
+  "group": "beginner",
+  "level": "beginner",
+  "school": "software",
+  "hours": 12,
+  "stack": ["HTML", "CSS", "JavaScript", "Fetch API", "Open-Meteo", "Chart.js"],
+  "skills": [
+    ["Calling web APIs", "Web API の呼び出し"],
+    ["async/await", "async/await"],
+    ["Loading and error states", "読み込み中とエラーの状態"],
+    ["Data charts", "データのグラフ"],
+    ["Reading API docs", "API ドキュメントの読み方"]
+  ],
+  "title": ["Weather dashboard with a free API", "無料 API を使う天気ダッシュボード"],
+  "summary": [
+    "A page that looks up any city and shows the current weather and a 7-day forecast chart, using the free Open-Meteo API with no key.",
+    "都市名で検索し、現在の天気と 7 日間の予報グラフを表示するページを、キー不要の無料 API「Open-Meteo」で作ります。"
+  ],
+  "learn": [
+    ["Read an API’s documentation and build the right request URL from it", "API のドキュメントを読み、正しいリクエスト URL を組み立てる"],
+    ["Request data with `fetch` and `async`/`await`, and check `response.ok`", "`fetch` と `async`/`await` でデータを取得し、`response.ok` を確認する"],
+    ["Show loading, empty and error states so the user always knows what is happening", "読み込み中・結果なし・エラーの状態を表示し、今何が起きているかを常に伝える"],
+    ["Turn JSON arrays into a line chart with Chart.js", "JSON の配列を Chart.js で折れ線グラフにする"]
+  ],
+  "build": [
+    ["A search box that finds a city by name with the Open-Meteo geocoding API", "Open-Meteo のジオコーディング API で都市名から場所を探す検索欄"],
+    ["Current temperature, wind and a weather description from the weather code", "現在の気温、風、天気コードから作る天気の説明"],
+    ["A 7-day forecast as a line chart of daily highs and lows", "日ごとの最高・最低気温を示す 7 日間の折れ線グラフ"],
+    ["A °C / °F switch", "摂氏・華氏の切り替え"],
+    ["Clear messages for loading, “city not found” and network errors", "読み込み中、「都市が見つかりません」、通信エラーの分かりやすい表示"],
+    ["The last searched city is remembered on reload", "再読み込みしても最後に検索した都市を覚えている"]
+  ],
+  "before": ["networking", "git"],
+  "steps": [
+    {"t": ["Explore the API", "API を調べる"],
+     "d": ["Read the Open-Meteo forecast and geocoding docs. Build one request URL by hand for your own city and open it in the browser. Note which fields you need, such as `current` and `daily`.",
+           "Open-Meteo の予報とジオコーディングのドキュメントを読みます。自分の街のリクエスト URL を手で 1 本作り、ブラウザで開いてみます。`current` や `daily` など、必要な項目をメモします。"]},
+    {"t": ["Build the layout", "画面を作る"],
+     "d": ["Write the HTML: a search form, a current-weather card, a chart area and a status line. Use placeholder numbers first so you can style it before any data arrives.",
+           "HTML を書きます。検索フォーム、現在の天気のカード、グラフの場所、状態を表示する行です。まず仮の数字を入れて、データが来る前に見た目を整えます。"]},
+    {"t": ["Search for a city", "都市を検索する"],
+     "d": ["On submit, call the geocoding API with `fetch` and `await`. Take the first result’s latitude and longitude. If there are no results, show “city not found” instead of failing silently.",
+           "送信時に `fetch` と `await` でジオコーディング API を呼び、最初の結果の緯度と経度を取り出します。結果が 0 件なら、黙って止まらずに「都市が見つかりません」と表示します。"]},
+    {"t": ["Show the current weather", "現在の天気を表示する"],
+     "d": ["Call the forecast API with the coordinates and fill the card. Map the numeric weather code to words with a small lookup table. Check `response.ok` and wrap the call in `try`/`catch`.",
+           "座標を使って予報 API を呼び、カードを埋めます。数値の天気コードは小さな対応表で言葉に変えます。`response.ok` を確認し、呼び出しを `try`/`catch` で囲みます。"]},
+    {"t": ["Draw the forecast chart", "予報グラフを描く"],
+     "d": ["Load Chart.js from a CDN and draw a line chart with two lines, highs and lows, with the dates as labels. On a new search, destroy the old chart before drawing the new one.",
+           "Chart.js を CDN から読み込み、日付をラベルにして最高・最低の 2 本の線を描きます。新しく検索したら、古いグラフを破棄してから描き直します。"]},
+    {"t": ["Handle every state", "すべての状態に対応する"],
+     "d": ["Disable the button and show “Loading…” while waiting. Test errors on purpose: turn off the network in DevTools, search for nonsense text, and search twice quickly.",
+           "待っている間はボタンを無効にし、「読み込み中…」と表示します。わざとエラーを起こして確認します。DevTools でネットワークを切る、でたらめな文字で検索する、素早く 2 回検索する、などです。"]},
+    {"t": ["Finish and publish", "仕上げて公開する"],
+     "d": ["Add the °C / °F switch using the API’s unit parameter, save the last city in `localStorage`, credit Open-Meteo in the footer, and publish on GitHub Pages.",
+           "API の単位パラメータで摂氏・華氏の切り替えを加え、最後の都市を `localStorage` に保存し、フッターに Open-Meteo のクレジットを書いて、GitHub Pages で公開します。"]}
+  ],
+  "done": [
+    ["Searching for “Osaka” shows its current weather and a 7-day chart", "「Osaka」で検索すると、現在の天気と 7 日間のグラフが表示される"],
+    ["A made-up city name shows “city not found”, not a blank page", "存在しない都市名では、空白ではなく「都市が見つかりません」と表示される"],
+    ["With the network turned off, a clear error message appears", "ネットワークを切ると、分かりやすいエラーが表示される"],
+    ["Searching several cities in a row never leaves an old chart behind", "続けて何都市か検索しても、古いグラフが残らない"],
+    ["The °C / °F switch changes every number on the page", "摂氏・華氏の切り替えでページ上のすべての数字が変わる"]
+  ],
+  "pitfalls": [
+    ["Assuming `fetch` throws on a 404 or 500. It does not; check `response.ok` yourself.", "`fetch` が 404 や 500 で例外を投げると思い込むこと。投げないので、`response.ok` を自分で確認します。"],
+    ["Forgetting `await`, so you get a Promise instead of data. If you see `[object Promise]`, look for a missing `await`.", "`await` を忘れ、データではなく Promise を受け取ること。`[object Promise]` と出たら `await` の抜けを探します。"],
+    ["Drawing a new Chart.js chart on the same canvas without destroying the old one, which causes flicker and errors.", "古いグラフを破棄せずに同じ canvas に新しい Chart.js のグラフを描き、ちらつきやエラーが出ること。"],
+    ["Ignoring the time zone, so “today” is the wrong day. Ask the API for the location’s own time zone.", "タイムゾーンを無視して「今日」がずれること。API にその場所のタイムゾーンを指定させます。"]
+  ],
+  "stretch": [
+    ["Use the browser’s location with the Geolocation API (ask permission first)", "Geolocation API でブラウザの位置情報を使う（先に許可を求める）"],
+    ["Hourly forecast for the next 24 hours", "今後 24 時間の 1 時間ごとの予報"],
+    ["Save favourite cities and switch between them", "お気に入りの都市を保存して切り替える"],
+    ["Cache responses for 10 minutes to avoid repeat requests", "応答を 10 分間キャッシュして同じリクエストを減らす"]
+  ],
+  "show": [
+    "Publish on GitHub Pages and write a README with a screenshot, the API you used with its credit line, and a short list of the error cases you tested. Link the live demo at the top.",
+    "GitHub Pages で公開し、README にスクリーンショット、使った API とそのクレジット、確認したエラーケースの短い一覧を書きます。先頭にデモへのリンクを置きましょう。"
+  ]
+}

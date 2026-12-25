@@ -1,0 +1,30 @@
+/* Chemicals & Materials track — Advanced visuals (chm3-*). */
+
+/* ---------- 7. regulation ---------- */
+.chm3-row { transition: opacity var(--t); }
+.chm3-row i { color: var(--text); white-space: normal; line-height: 1.3; }
+.chm3-row.chm-off { opacity: .2; }
+.chm3-sds { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin: 2px 0 6px; }
+.chm3-sds i { display: block; font: 700 10.5px/22px var(--mono); font-style: normal; text-align: center; border-radius: 5px;
+  color: var(--badge-ink); background: var(--amber); transition: opacity var(--t); }
+.chm3-sds i.chm-off { opacity: .15; }
+.chm3-lab { display: flex; align-items: center; gap: 12px; margin: 2px 0 6px; }
+.chm3-lab b { font: 700 15px/1.2 var(--sans); }
+.chm3-dia { flex: 0 0 auto; width: 34px; height: 34px; margin: 6px; transform: rotate(45deg); border: 3px solid var(--red); border-radius: 3px;
+  display: flex; align-items: center; justify-content: center; font: 800 18px/1 var(--sans); color: var(--text); background: var(--card); }
+
+/* ---------- 8. process safety ---------- */
+.chm3-mx { grid-template-columns: 22px repeat(5, 1fr); }
+.chm3-mx > div { min-height: 20px; padding: 3px; font-size: 13px; line-height: 16px; }
+.chm3-mx > .chm-th { font-size: 11px; }
+.chm3-ln { min-height: 96px; }
+.chm3-dia > span { display: inline-block; transform: rotate(-45deg); }
+.chm3-fq { font: 700 12px/1.2 var(--mono); color: var(--text); margin-top: 6px; min-height: 15px; }
+
+/* ---------- 9. digital and AI ---------- */
+.chm3-mxa { height: 216px; margin-top: 2px; border-left: 2px solid var(--line-strong); border-bottom: 2px solid var(--line-strong);
+  background:
+    linear-gradient(var(--line) 0 0) 50% 0 / 1px 100% no-repeat,
+    linear-gradient(var(--line) 0 0) 0 50% / 100% 1px no-repeat,
+    linear-gradient(color-mix(in srgb, var(--green) 10%, transparent) 0 0) 100% 0 / 50% 50% no-repeat; }
+.chip.chm-off { opacity: .3; }

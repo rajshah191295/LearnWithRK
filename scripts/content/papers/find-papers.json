@@ -1,0 +1,96 @@
+{
+  "id": "find-papers",
+  "kind": "skill",
+  "n": 2,
+  "family": "skills",
+  "tracks": ["learning-to-learn", "ai", "llm"],
+  "title": ["How to Find Papers", "論文の探し方"],
+  "short": ["Find papers", "論文を探す"],
+  "one": [
+    "Find the right papers by combining a few search tools with citation trails, and stay current with a small, steady reading habit instead of trying to read everything.",
+    "いくつかの検索ツールと引用のたどり方を組み合わせて、必要な論文を見つけます。すべてを読もうとせず、小さく続けられる読書習慣で最新の動きを追います。"
+  ],
+  "sections": [
+    {
+      "h": ["Where papers live", "論文がある場所"],
+      "p": [
+        ["In machine learning, most papers appear first on **arXiv**, a free preprint server. A preprint is posted before or alongside peer review, so it may later change or never be accepted at a conference.", "機械学習では、ほとんどの論文がまず無料のプレプリントサーバー **arXiv** に載ります。プレプリントは査読の前や査読と並行して公開されるため、後で内容が変わったり、学会に採択されなかったりすることがあります。"],
+        ["Conference proceedings (NeurIPS, ICML, ICLR, ACL and others) hold the peer-reviewed versions. Many are free on OpenReview or the ACL Anthology.", "学会の論文集（NeurIPS、ICML、ICLR、ACL など）には査読済みの版が載ります。多くは OpenReview や ACL Anthology で無料で読めます。"]
+      ],
+      "list": [
+        ["On arXiv, check the version number (v1, v2…) and read the latest one.", "arXiv ではバージョン番号（v1、v2…）を確かめ、最新版を読みます。"],
+        ["Check whether a preprint was later published at a venue, and cite that version.", "プレプリントが後に学会などで発表されたかを確かめ、その版を引用します。"],
+        ["Use the arXiv category lists (for example `cs.CL` for language, `cs.LG` for machine learning) to browse a field.", "arXiv の分野リスト（例：言語は `cs.CL`、機械学習は `cs.LG`）で分野を眺めます。"]
+      ]
+    },
+    {
+      "h": ["Search engines for papers", "論文の検索エンジン"],
+      "p": [
+        ["**Google Scholar** covers almost everything and shows who cites a paper. **Semantic Scholar** adds short summaries, influential citations and an open API. Use both: they find different things.", "**Google Scholar** はほぼすべてを網羅し、どの論文が引用しているかを表示します。**Semantic Scholar** は短い要約、影響の大きい引用、公開 API を備えています。見つかるものが違うので、両方を使います。"]
+      ],
+      "list": [
+        ["Search the exact name of a method in quotes, then add a task word (\"low-rank adaptation\" fine-tuning).", "手法の正確な名前を引用符で囲んで検索し、タスクの語を加えます（\"low-rank adaptation\" fine-tuning など）。"],
+        ["Look for a recent **survey** paper first; it maps the field and lists the key works.", "まず最近の**サーベイ論文**を探します。分野の全体像と主要な論文がわかります。"],
+        ["Set alerts for key authors or search terms so new papers come to you.", "重要な著者や検索語にアラートを設定し、新しい論文が届くようにします。"],
+        ["Citation counts favour old and famous work; do not use them alone to judge quality.", "引用数は古く有名な論文に有利です。それだけで質を判断しないようにします。"]
+      ]
+    },
+    {
+      "h": ["Follow citation trails", "引用をたどる"],
+      "p": [
+        ["Once you have one good paper, it leads to the rest. Go **backward** through its references to find the foundations, and **forward** through the papers that cite it to find what came next.", "良い論文が 1 本見つかれば、そこから残りにたどり着けます。参考文献を**さかのぼって**土台となる研究を見つけ、その論文を引用している論文を**たどって**その後の展開を見つけます。"]
+      ],
+      "list": [
+        ["Backward: read the related-work section and pick the 3–5 papers it leans on most.", "さかのぼる：関連研究の章を読み、最も頼っている 3〜5 本を選びます。"],
+        ["Forward: use \"Cited by\" on Google Scholar or Semantic Scholar, sorted by relevance or date.", "たどる：Google Scholar や Semantic Scholar の「引用元（Cited by）」を、関連度順か日付順で見ます。"],
+        ["Citation-graph tools such as Connected Papers or Litmaps draw these links as a map.", "Connected Papers や Litmaps などの引用グラフツールは、こうしたつながりを地図として描いてくれます。"],
+        ["Stop when new papers keep pointing back to ones you already have.", "新しく見つけた論文が、すでに持っている論文ばかりを指すようになったら止めます。"]
+      ]
+    },
+    {
+      "h": ["Find code and benchmarks", "コードとベンチマークを探す"],
+      "p": [
+        ["**Papers with Code** used to link papers to code and leaderboards. It was closed in 2025, and its address now points to the Hugging Face papers pages. Leaderboards you find in old links may be out of date.", "**Papers with Code** はかつて論文とコード、リーダーボードを結び付けていました。2025 年に閉鎖され、そのアドレスは現在 Hugging Face の論文ページにつながっています。古いリンクから見つかるリーダーボードは情報が古い場合があります。"]
+      ],
+      "list": [
+        ["Check the paper itself and the arXiv page for a code link first.", "まず論文本体と arXiv のページにコードへのリンクがあるかを確かめます。"],
+        ["Hugging Face Papers links many new papers to models, datasets and demos.", "Hugging Face Papers では、多くの新しい論文がモデル、データセット、デモと結び付けられています。"],
+        ["Search GitHub for the paper title or method name, and prefer the authors' own repository.", "GitHub で論文タイトルや手法名を検索し、著者自身のリポジトリを優先します。"],
+        ["For results, prefer the benchmark's own maintained leaderboard over a copy elsewhere.", "結果については、他所の写しよりもベンチマーク自身が管理しているリーダーボードを優先します。"]
+      ]
+    },
+    {
+      "h": ["Stay current without drowning", "情報に溺れずに最新を追う"],
+      "p": [
+        ["Hundreds of machine-learning papers appear every week. You cannot read them all, and you do not need to. Pick a narrow focus, a few trusted filters and a fixed weekly time.", "機械学習の論文は毎週何百本も出ます。すべては読めませんし、読む必要もありません。狭い関心分野と、信頼できる少数の情報源、毎週決まった時間を決めます。"]
+      ],
+      "list": [
+        ["Choose 2–3 filters: an arXiv category feed, a curated newsletter, and a few researchers you trust.", "情報源を 2〜3 個選びます：arXiv の分野フィード、厳選されたニュースレター、信頼できる研究者数人。"],
+        ["Skim titles once a week and save only what touches your focus.", "週に一度タイトルを流し読みし、関心に関わるものだけを保存します。"],
+        ["Give each saved paper a first pass only; go deeper on at most one or two.", "保存した論文は 1 回目の読みだけにし、深く読むのは多くても 1〜2 本にします。"],
+        ["Wait a few weeks before chasing a hyped result; replications and critiques often follow.", "話題の結果にすぐ飛びつかず、数週間待ちます。再現や批判が後から出てくることがよくあります。"],
+        ["Clear your reading list regularly; an old unread list is a cost, not an asset.", "読書リストは定期的に整理します。古い未読リストは資産ではなく負担です。"]
+      ]
+    }
+  ],
+  "terms": [
+    {"t": ["Preprint", "プレプリント"], "d": ["A paper shared publicly before, or alongside, peer review.", "査読の前、または査読と並行して公開される論文。"]},
+    {"t": ["Peer review", "査読"], "d": ["Checking of a paper by other researchers before a conference or journal accepts it.", "学会や論文誌が採択する前に、他の研究者が論文を審査すること。"]},
+    {"t": ["Survey paper", "サーベイ論文"], "d": ["A paper that summarises and organises the work in one area.", "ある分野の研究をまとめ、整理した論文。"]},
+    {"t": ["Forward citation", "被引用（前向きの引用）"], "d": ["A later paper that cites the one you are reading; it shows what came next.", "読んでいる論文を引用している後の論文。その後の展開がわかります。"]}
+  ],
+  "quiz": [
+    {"q": ["You found one key paper. How do you find what came after it?", "重要な論文を 1 本見つけました。その後の研究はどう探しますか？"],
+     "o": [["Read its reference list", "参考文献リストを読む"], ["Look at the papers that cite it", "その論文を引用している論文を見る"], ["Search for the first author's university", "筆頭著者の大学を検索する"], ["Read the appendix", "付録を読む"]],
+     "a": 1,
+     "e": ["References point backward to older work; citing papers point forward to newer work.", "参考文献は過去の研究を指し、引用している論文はその後の研究を指します。"]},
+    {"q": ["What is a preprint on arXiv?", "arXiv のプレプリントとは何ですか？"],
+     "o": [["A paper that has always passed peer review", "必ず査読を通った論文"], ["A printed book chapter", "印刷された本の章"], ["A paper shared before or alongside peer review", "査読の前、または査読と並行して公開された論文"], ["A blog post", "ブログ記事"]],
+     "a": 2,
+     "e": ["Preprints may change or never be accepted, so check for later versions.", "プレプリントは内容が変わったり採択されなかったりするので、後の版を確かめます。"]},
+    {"q": ["Which habit helps you stay current without drowning?", "情報に溺れずに最新を追うのに役立つ習慣はどれですか？"],
+     "o": [["Read every new paper in full", "新しい論文をすべて最後まで読む"], ["Follow every feed you can find", "見つけたフィードをすべて追う"], ["Skim titles weekly from a few filters and go deep on one or two", "少数の情報源のタイトルを週に一度眺め、1〜2 本だけ深く読む"], ["Only read papers with the most citations", "引用数が最も多い論文だけを読む"]],
+     "a": 2,
+     "e": ["A narrow focus and a fixed routine keep reading useful and sustainable.", "関心を絞り、決まった習慣にすると、読書が役に立ち、続けられます。"]}
+  ]
+}

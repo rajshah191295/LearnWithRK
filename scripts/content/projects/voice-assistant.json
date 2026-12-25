@@ -1,0 +1,80 @@
+{
+  "id": "voice-assistant",
+  "group": "ai",
+  "level": "advanced",
+  "school": "ai-data",
+  "hours": 40,
+  "stack": ["Python", "faster-whisper", "Ollama", "Piper", "sounddevice", "Silero VAD", "python-dotenv"],
+  "skills": [
+    ["Speech-to-text", "音声認識（STT）"],
+    ["Text-to-speech", "音声合成（TTS）"],
+    ["Streaming", "ストリーミング処理"],
+    ["Latency measurement", "遅延の測定"],
+    ["Audio handling", "音声データの扱い"]
+  ],
+  "title": ["Voice assistant with a latency budget", "遅延予算を決めた音声アシスタント"],
+  "summary": [
+    "A spoken assistant that listens, thinks and talks back, built from speech-to-text, an LLM and text-to-speech, and tuned to reply in under about two seconds.",
+    "音声認識、LLM、音声合成を組み合わせ、聞いて考えて話し返すアシスタントです。約 2 秒以内に返答し始めるよう調整します。"
+  ],
+  "learn": [
+    ["Connect three stages: **speech-to-text (STT)**, an LLM, and **text-to-speech (TTS)**", "3 つの段階をつなぐ：**音声認識（STT）**、LLM、**音声合成（TTS）**"],
+    ["Set a **latency budget**: a time limit for each stage that adds up to the target", "**遅延予算**を決める：各段階の時間の上限を決め、その合計を目標に収める"],
+    ["Stream the LLM's answer and start speaking before it has finished", "LLM の回答をストリーミングし、回答が終わる前に話し始める"],
+    ["Detect when the user starts and stops talking with **voice activity detection (VAD)**", "**音声区間検出（VAD）**で、ユーザーが話し始めた時と話し終えた時を判定する"]
+  ],
+  "build": [
+    ["Press a key (or just start talking) and ask a question out loud", "キーを押して（または話し始めるだけで）声で質問する"],
+    ["The assistant transcribes the speech and shows the text", "アシスタントが音声を文字にして表示する"],
+    ["The reply is spoken aloud, starting with the first sentence while the rest is still generated", "返答を音声で読み上げ、残りを生成している間に最初の文から話し始める"],
+    ["A timing log for each turn: STT, first LLM token, first audio, total", "ターンごとの時間記録：STT、LLM の最初のトークン、最初の音声、合計"],
+    ["The user can interrupt the assistant by speaking", "ユーザーが話すと、アシスタントの発話を止められる"],
+    ["Works in English, with Japanese as an option", "英語で動作し、日本語も選べる"]
+  ],
+  "before": ["llm", "voice-ai", "system-design"],
+  "steps": [
+    {"t": ["Set the budget", "予算を決める"],
+     "d": ["Write down the target: the reply should start within about 2 seconds after the user stops talking. Split it into a budget per stage, for example STT 0.5 s, LLM first sentence 0.8 s, TTS first audio 0.4 s, and leave a little spare.",
+           "目標を書き出します。ユーザーが話し終えてから約 2 秒以内に返答が始まるようにします。これを段階ごとの予算に分けます。例えば STT 0.5 秒、LLM の最初の文 0.8 秒、TTS の最初の音声 0.4 秒とし、少し余裕を残します。"]},
+    {"t": ["Speech-to-text", "音声認識"],
+     "d": ["Record from the microphone with `sounddevice` and transcribe with `faster-whisper`, which runs locally for free. Try a small and a medium model and time each on 10 recorded questions. Pick the smallest one that is accurate enough.",
+           "`sounddevice` でマイクから録音し、ローカルで無料で動く `faster-whisper` で文字にします。小さいモデルと中くらいのモデルを試し、録音した 10 個の質問でそれぞれの時間を測ります。十分正確な中で最も小さいモデルを選びます。"]},
+    {"t": ["Detect speech", "発話を検出する"],
+     "d": ["Use `Silero VAD` to find when the user starts and stops talking, so you do not need a fixed recording length. Check it ignores short noises and does not cut the user off during a short pause.",
+           "`Silero VAD` でユーザーが話し始めた時と話し終えた時を判定し、録音の長さを固定しなくて済むようにします。短い雑音を無視し、少し間をあけただけで話を切らないことを確認します。"]},
+    {"t": ["Connect the LLM with streaming", "LLM をストリーミングでつなぐ"],
+     "d": ["Send the text to an LLM API (any provider) or a local model via `Ollama`, with streaming turned on. Tell the model to answer in short spoken sentences, without lists or Markdown. Keep any API key in `.env`, out of git, and cap the reply length to control cost.",
+           "テキストをストリーミングを有効にして LLM の API（どのプロバイダーでも可）か `Ollama` のローカルモデルに送ります。箇条書きや Markdown を使わず、短い話し言葉の文で答えるよう指示します。API キーは git に入れず `.env` に置き、費用を抑えるため返答の長さに上限を設けます。"]},
+    {"t": ["Text-to-speech by sentence", "文ごとの音声合成"],
+     "d": ["As the stream arrives, cut it at the end of each sentence and send that sentence to `Piper`, a free local TTS. Play each audio clip as soon as it is ready while the next is being made. Check there are no long gaps between sentences.",
+           "ストリームが届くたびに文の終わりで区切り、その文を無料のローカル TTS である `Piper` に送ります。各音声ができたらすぐ再生し、その間に次の文を作ります。文と文の間に長い空白がないか確認します。"]},
+    {"t": ["Measure every turn", "毎ターン測る"],
+     "d": ["Log timestamps for: user stopped talking, transcript ready, first LLM token, first sentence ready, first audio played. Run 20 questions and report the median and the slowest. Find the stage that breaks its budget and fix that first.",
+           "次の時刻を記録します。ユーザーが話し終えた時、文字起こし完了、LLM の最初のトークン、最初の文の完成、最初の音声の再生です。20 個の質問を実行し、中央値と最も遅い値を報告します。予算を超えた段階を見つけ、そこから直します。"]},
+    {"t": ["Handle interruptions", "割り込みに対応する"],
+     "d": ["Keep listening while the assistant speaks. If the user starts talking, stop playback and cancel the LLM stream. Test with headphones first, then with speakers, where the assistant may hear itself.",
+           "アシスタントが話している間も聞き続けます。ユーザーが話し始めたら再生を止め、LLM のストリームを取り消します。まずヘッドホンで試し、次にアシスタントが自分の声を拾うことがあるスピーカーで試します。"]}
+  ],
+  "done": [
+    ["Over 20 questions, the median time from end of speech to first audio is under the target", "20 個の質問で、話し終えてから最初の音声までの時間の中央値が目標以下である"],
+    ["The timing log shows each stage's time for every turn", "時間記録に、毎ターンの各段階の時間が出ている"],
+    ["Speaking during a reply stops the reply within about half a second", "返答中に話すと、約 0.5 秒以内に返答が止まる"],
+    ["A 2-second pause in the middle of a question does not cut the question off", "質問の途中で 2 秒止まっても、質問が途切れない"],
+    ["The whole pipeline can run offline with local models", "パイプライン全体がローカルモデルでオフラインでも動く"]
+  ],
+  "pitfalls": [
+    ["Waiting for the whole LLM answer before starting TTS. This adds seconds; speak sentence by sentence.", "LLM の回答全体を待ってから TTS を始めること。数秒遅くなります。文ごとに話しましょう。"],
+    ["Measuring only the average. One slow turn in five feels broken to a user; report the slowest too.", "平均だけを測ること。5 回に 1 回遅いだけでも、ユーザーには壊れているように感じます。最も遅い値も報告しましょう。"],
+    ["The assistant hearing its own voice through the speakers and replying to itself. Use headphones or echo cancellation, and pause listening logic carefully.", "スピーカーから出た自分の声をアシスタントが拾い、自分に返事をすること。ヘッドホンかエコーキャンセルを使い、聞き取りの制御を慎重に作ります。"],
+    ["Letting the model answer with lists, tables or code. They sound bad when spoken; ask for short plain sentences.", "モデルに箇条書き、表、コードで答えさせること。読み上げると聞きづらいので、短く平易な文を求めます。"]
+  ],
+  "stretch": [
+    ["A wake word so it only listens after a name is said", "名前を呼んだときだけ聞き始めるウェイクワード"],
+    ["Let it use one tool, such as reading today's calendar", "今日の予定を読むなど、ツールを 1 つ使えるようにする"],
+    ["Compare a local pipeline with a cloud one on latency and cost", "ローカル構成とクラウド構成を、遅延と費用で比べる"]
+  ],
+  "show": [
+    "Record a short video of a real conversation, including one interruption. In the README, show the latency budget next to the measured median and slowest times for each stage, and explain which change saved the most time.",
+    "割り込みを 1 回含む実際の会話の短い動画を撮ります。README には、段階ごとの遅延予算と、実測の中央値・最も遅い値を並べて示し、どの変更が最も時間を短くしたかを説明します。"
+  ]
+}

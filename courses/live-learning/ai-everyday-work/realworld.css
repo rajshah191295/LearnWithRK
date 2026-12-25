@@ -1,0 +1,84 @@
+/* AI for Everyday Work: Real world lessons (realworld.js). Every class and id starts with taieveryday-pro-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it. */
+[id^="taieveryday-pro-"] .hd { white-space: normal; }
+
+/* proposal pipeline stages */
+.taieveryday-pro-stage {
+  box-sizing: border-box; height: 58px; padding: 7px 6px; border-radius: 12px; text-align: center;
+  border: 2px solid var(--line-strong); background: var(--card); color: var(--muted);
+}
+.taieveryday-pro-stage b { display: block; font: 700 13px/1.25 var(--sans); color: var(--text); }
+.taieveryday-pro-stage small { display: block; margin-top: 4px; font: 500 11.5px/1.2 var(--mono); }
+.taieveryday-pro-stage.taieveryday-pro-done { border-color: color-mix(in srgb, var(--green) 60%, transparent); background: color-mix(in srgb, var(--green) 10%, var(--card)); }
+.taieveryday-pro-stage.taieveryday-pro-now {
+  border-color: var(--blue); background: color-mix(in srgb, var(--blue) 14%, var(--card));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--blue) 22%, transparent);
+}
+
+/* section rows with a status badge */
+.taieveryday-pro-sec {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 6px 8px; margin-top: 5px; border-radius: 8px;
+  font: 500 13px/1.3 var(--sans); background: color-mix(in srgb, var(--c, var(--gray)) 8%, transparent);
+}
+.taieveryday-pro-bdg {
+  flex: none; font: 700 11.5px/1 var(--mono); padding: 5px 8px; border-radius: 999px; white-space: nowrap;
+  color: var(--badge-ink); background: var(--c, var(--gray)); transition: background-color var(--t);
+}
+
+/* side cards: list lines, quotes, notes */
+.taieveryday-pro-side .field { font-size: 12.5px; }
+.taieveryday-pro-li {
+  padding: 5px 8px; margin-top: 5px; border-radius: 8px; font: 500 13px/1.35 var(--sans);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, transparent);
+}
+.taieveryday-pro-li.taieveryday-pro-ok { box-shadow: inset 3px 0 0 var(--green); }
+.taieveryday-pro-li.taieveryday-pro-no { box-shadow: inset 3px 0 0 var(--red); color: var(--muted); }
+.taieveryday-pro-quote {
+  margin: 6px 0 0; padding: 8px 10px; border-radius: 8px; font: italic 500 13px/1.4 var(--sans);
+  background: var(--card); border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+}
+.taieveryday-pro-quote mark { font-style: normal; font: 700 12px/1.4 var(--mono); padding: 1px 4px; border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 30%, var(--card)); color: var(--text); }
+.taieveryday-pro-note { margin: 7px 0 0; font: 500 12px/1.35 var(--sans); color: var(--muted); }
+.taieveryday-pro-tot { font-weight: 700; background: color-mix(in srgb, var(--c, var(--gray)) 20%, transparent) !important; }
+
+/* hours bars */
+.taieveryday-pro-hrow { display: flex; align-items: center; gap: 8px; margin-top: 4px; font: 500 12px/1.2 var(--sans); }
+.taieveryday-pro-hrow > span { width: 112px; flex: none; }
+.taieveryday-pro-hbars { flex: 1; line-height: 0; }
+.taieveryday-pro-hbars i { display: inline-block; height: 9px; border-radius: 4px; vertical-align: middle; }
+.taieveryday-pro-hbars em { display: inline-block; margin-left: 5px; font: 500 10.5px/12px var(--mono); font-style: normal; color: var(--muted); vertical-align: middle; }
+.taieveryday-pro-h0 { background: color-mix(in srgb, var(--gray) 55%, transparent); }
+.taieveryday-pro-h1 { background: var(--green); }
+
+/* report lines */
+.taieveryday-pro-rl {
+  padding: 7px 9px; margin-top: 6px; border-radius: 8px; font: 500 13.5px/1.35 var(--sans);
+  background: color-mix(in srgb, var(--blue) 7%, transparent); border: 1.5px solid transparent;
+  transition: background-color var(--t), border-color var(--t), color var(--t);
+}
+.taieveryday-pro-rl.taieveryday-pro-bad { border-color: var(--red); background: color-mix(in srgb, var(--red) 13%, var(--card)); }
+.taieveryday-pro-rl.taieveryday-pro-good { border-color: var(--green); background: color-mix(in srgb, var(--green) 12%, var(--card)); }
+.taieveryday-pro-rl.taieveryday-pro-gone { color: var(--muted); text-decoration: line-through; background: transparent; border-style: dashed; border-color: var(--line-strong); }
+.field.taieveryday-pro-bad { background: color-mix(in srgb, var(--red) 22%, transparent); box-shadow: inset 3px 0 0 var(--red); }
+.taieveryday-pro-flag {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 10px; font: 500 13px/1.35 var(--sans);
+  border: 2px solid var(--c); background: color-mix(in srgb, var(--c) 12%, var(--card));
+}
+
+/* team guidelines */
+.taieveryday-pro-srow { display: flex; align-items: center; gap: 6px; margin-top: 6px; font: 500 12px/1.25 var(--sans); }
+.taieveryday-pro-srow > span { width: 104px; flex: none; white-space: nowrap; }
+.taieveryday-pro-strack { flex: 1; height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.taieveryday-pro-strack i { display: block; height: 100%; background: var(--c); transition: width var(--t), background-color var(--t); }
+.taieveryday-pro-srow b { width: 20px; text-align: right; font: 700 12px/1 var(--mono); }
+.taieveryday-pro-dcls { box-sizing: border-box; min-height: 118px; }
+.taieveryday-pro-dcls small { display: block; font: 500 12px/1.35 var(--sans); color: var(--muted); }
+.taieveryday-pro-col { box-sizing: border-box; min-height: 172px; }
+.taieveryday-pro-col .taieveryday-pro-li { font-size: 12.5px; padding: 4px 8px; }
+.taieveryday-pro-rule {
+  box-sizing: border-box; height: 56px; display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: 6px 8px; border-radius: 12px; font: 600 12.5px/1.3 var(--sans);
+  border: 2px solid color-mix(in srgb, var(--c) 60%, transparent); background: color-mix(in srgb, var(--c) 12%, var(--card));
+}

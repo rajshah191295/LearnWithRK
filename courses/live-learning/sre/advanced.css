@@ -1,0 +1,19 @@
+/* Site Reliability Engineering track: Advanced lessons. Every class and id starts with tsre-. */
+.tsre-dot i { position: absolute; inset: 0; border-radius: 50%; background: var(--c, var(--gray)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c, var(--gray)) 25%, transparent); }
+.tsre-dot span { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; font: 600 10.5px/1.15 var(--sans); color: var(--text); white-space: nowrap; }
+.tsre-dot span b { font: 500 10px/1.15 var(--mono); color: var(--muted); }
+.tsre-dot.tsre-dn span { bottom: auto; top: 20px; }
+.tsre-span { box-sizing: border-box; text-align: center; font: 700 12px/1.2 var(--mono); color: var(--c, var(--text)); padding: 2px 4px 4px; border: 2px solid var(--c, var(--gray)); border-top: 0; border-radius: 0 0 6px 6px; white-space: nowrap; }
+.tsre-msg { font: 500 12.5px/1.35 var(--sans); color: var(--text); padding: 5px 8px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--gray) 12%, transparent); white-space: normal; }
+.tsre-msg b { color: var(--blue); margin-right: 6px; }
+.tsre-paper { box-sizing: border-box; border-radius: 10px; background: var(--card); border: 1.5px solid var(--line-strong); box-shadow: 0 10px 24px -16px rgba(15, 20, 40, .55); }
+.tsre-sec { box-sizing: border-box; display: flex; align-items: center; padding: 0 10px; border-radius: 7px; font: 600 12.5px/1.2 var(--sans); color: var(--muted); background: color-mix(in srgb, var(--gray) 12%, transparent); border-left: 4px solid var(--line-strong); }
+.tsre-sec.tsre-on { color: var(--text); background: color-mix(in srgb, var(--blue) 16%, transparent); border-left-color: var(--blue); }
+.tsre-px { box-sizing: border-box; border-radius: 4px; background: color-mix(in srgb, var(--c, var(--gray)) 35%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 70%, transparent); }
+.tsre-stages { display: flex; align-items: center; gap: 6px; }
+.tsre-stages span { display: flex; flex-direction: column; align-items: center; font: 700 15px/1.2 var(--mono); padding: 6px 12px; border-radius: 10px; background: color-mix(in srgb, var(--green) 14%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--green) 60%, transparent); color: var(--text); }
+.tsre-stages small { font: 500 10.5px/1.2 var(--mono); color: var(--muted); }
+.tsre-stages i, .tsre-arr { font-style: normal; color: var(--muted); font: 600 13px/26px var(--mono); }
+.tsre-arr { padding: 0 2px; }
+.tsre-span { position: absolute; height: 12px; padding: 0; overflow: visible; }
+.tsre-span span { position: absolute; left: calc(100% + 6px); top: -2px; }

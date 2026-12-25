@@ -1,0 +1,5 @@
+/* Sports & Fitness Business track: Intermediate lessons. Every selector starts with tsportsbusi-. */
+.tsportsbusi-col.tsportsbusi-ghost { background: transparent; border-style: dashed; }
+.tsportsbusi-price { font-weight: 700; }
+.tsportsbusi-price.tsportsbusi-up { color: var(--red); }
+.tsportsbusi-price.tsportsbusi-down { color: var(--green); }

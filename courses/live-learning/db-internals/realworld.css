@@ -1,0 +1,5 @@
+/* Database Internals track: Real world lessons. Shared pieces live in core.css; every class and id starts with dbi-. */
+.dbi-sq-bar { box-sizing: border-box; border-radius: 5px 5px 0 0; background: color-mix(in srgb, var(--c, var(--gray)) 75%, transparent); }
+.dbi-sq-bar .dbi-sq-v { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); margin-bottom: 2px; font: 600 9.5px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.dbi-sq-bar .dbi-sq-t { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: 6px; font: 500 9.5px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.dbi-cell.dbi-free.green, .dbi-cell.green { border-style: solid; }

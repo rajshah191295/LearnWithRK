@@ -1,0 +1,78 @@
+{
+  "id": "lenet",
+  "kind": "paper",
+  "year": 1998,
+  "authors": "LeCun et al.",
+  "org": "AT&T Labs-Research",
+  "venue": "Proceedings of the IEEE, 1998",
+  "url": "https://doi.org/10.1109/5.726791",
+  "family": "deep-learning",
+  "builds": ["backprop"],
+  "tracks": ["cv", "neural", "ai"],
+  "title": ["Gradient-based learning applied to document recognition", "Gradient-based learning applied to document recognition（LeNet-5）"],
+  "short": ["LeNet-5", "LeNet-5"],
+  "one": [
+    "A convolutional network trained end to end with gradients read handwritten digits better than hand-built feature pipelines, and the same approach ran in real systems that read bank checks.",
+    "勾配を使って端から端まで学習させた畳み込みネットワークが、人が作った特徴を使う方式より手書き数字を正確に読み取れることを示し、同じ方式が銀行の小切手を読む実際のシステムでも動きました。"
+  ],
+  "problem": [
+    "Most pattern recognition systems of the 1990s had two parts: a feature extractor designed by hand, and a trainable classifier on top. Designing good features took a lot of expert work and had to be redone for every new task. Feeding raw pixels into a fully connected network needed far too many weights and ignored the fact that nearby pixels belong together.",
+    "1990 年代のパターン認識システムの多くは 2 つの部分でできていました。人が手で設計した特徴抽出器と、その上で学習する分類器です。良い特徴を作るには専門家の多くの作業が必要で、新しい課題のたびにやり直しが必要でした。生のピクセルを全結合ネットワークに入れると重みが多くなりすぎ、近いピクセルどうしがまとまりを持つことも無視してしまいます。"
+  ],
+  "idea": [
+    "Let the network learn its own features straight from pixels, but build in what we know about images. **Convolution** layers use small filters that slide across the image and share the same weights everywhere, so a pattern is found wherever it appears. **Subsampling** layers shrink the maps so small shifts and distortions matter less. Train the whole thing with backpropagation. The paper also argues that a full document system with several modules can be trained as one by passing gradients through all of them.",
+    "ネットワークにピクセルから直接特徴を学ばせつつ、画像についての知識を構造に組み込みます。**畳み込み**層は画像の上を動く小さなフィルターを使い、どこでも同じ重みを共有するので、模様がどこに現れても見つけられます。**サブサンプリング**層は特徴マップを縮め、小さなずれやゆがみの影響を減らします。全体は誤差逆伝播法で学習させます。さらに論文は、複数のモジュールからなる文書認識システム全体も、すべてに勾配を通すことで 1 つとして学習できると主張しています。"
+  ],
+  "how": [
+    ["The input is a small grayscale image of one character, a little larger than the digit itself.", "入力は 1 文字分の小さなグレースケール画像で、数字そのものより少し大きく取ります。"],
+    ["Convolution layers apply many small filters, each producing a **feature map** that marks where its pattern shows up.", "畳み込み層は多数の小さなフィルターをかけ、それぞれが模様の現れる場所を示す**特徴マップ**を作ります。"],
+    ["Subsampling layers average nearby values to halve the map size; convolution and subsampling alternate, so later layers see larger and more abstract shapes.", "サブサンプリング層は近くの値を平均してマップを半分の大きさにします。畳み込みとサブサンプリングを交互に重ねるので、後ろの層ほど大きく抽象的な形をとらえます。"],
+    ["Fully connected layers at the end turn the final features into a score for each of the ten digits.", "最後の全結合層が、最終的な特徴を 10 個の数字それぞれのスコアに変えます。"],
+    ["For whole words or check amounts, a **graph transformer network** links segmentation and recognition so the full pipeline is trained together.", "単語や小切手の金額全体には、**グラフ変換ネットワーク**で文字の切り出しと認識をつなぎ、パイプライン全体をまとめて学習させます。"]
+  ],
+  "results": [
+    ["The paper introduced the MNIST dataset of handwritten digits, built from older US government data, which became a standard benchmark for many years.", "論文は手書き数字のデータセット MNIST を紹介しました。米国政府の既存データから作られ、長年にわたって標準的なベンチマークになりました。"],
+    ["LeNet-5 reached an error rate of about 1% on the MNIST test set, and lower when trained with artificially distorted images, beating the other methods compared in the paper's large table.", "LeNet-5 は MNIST のテストで約 1% の誤り率に達し、人工的にゆがめた画像で学習させるとさらに下がりました。論文の大きな比較表の他の方式を上回りました。"],
+    ["A check-reading system built on these ideas was used commercially and read a large share of the checks written in the United States at the time.", "これらの考え方に基づく小切手読み取りシステムが商用で使われ、当時米国で書かれた小切手のかなりの割合を読み取りました。"]
+  ],
+  "why": [
+    "The layout of LeNet-5, with convolution, pooling and then fully connected layers trained by backpropagation, is the template that AlexNet, VGG and ResNet scaled up. The broader message, learn features end to end instead of designing them, now drives most of AI.",
+    "畳み込み、プーリング、全結合層を重ねて誤差逆伝播法で学習させる LeNet-5 の構成は、AlexNet、VGG、ResNet が規模を大きくした型そのものです。特徴を設計せず端から端まで学習させるというより大きな考え方は、今の AI のほとんどを動かしています。"
+  ],
+  "limits": [
+    ["The images were tiny and simple; the computers of the time could not train such networks on large color photos.", "画像は小さく単純でした。当時のコンピュータでは、大きなカラー写真でこうしたネットワークを学習させることはできませんでした。"],
+    ["The paper is very long and mixes the network with complex graph machinery that later work mostly left behind.", "論文はとても長く、ネットワークと複雑なグラフの仕組みが混ざっています。後の研究ではこの仕組みの多くは使われなくなりました。"],
+    ["For more than a decade other methods such as support vector machines stayed popular, because convolutional networks were slow to train and hard to tune.", "畳み込みネットワークは学習が遅く調整も難しかったため、その後 10 年以上はサポートベクターマシンなど他の方式が人気を保ちました。"]
+  ],
+  "next": [
+    ["AlexNet (2012) trained a much bigger convolutional network on GPUs and won the ImageNet challenge by a wide margin.", "AlexNet（2012）は GPU でずっと大きな畳み込みネットワークを学習させ、ImageNet のコンテストで大差で優勝しました。"],
+    ["VGG and ResNet pushed the same design much deeper.", "VGG と ResNet は同じ構成をさらに深くしました。"],
+    ["Sequence models trained end to end, and later the Transformer, carried the learn-everything idea from images to language.", "端から端まで学習する系列モデル、さらに後の Transformer が、すべてを学習するという考え方を画像から言語へ広げました。"]
+  ],
+  "read": [
+    ["Read the introduction and the section on convolutional networks first; that is the part most people cite.", "まず序論と畳み込みネットワークの章を読みましょう。多くの人が引用するのはこの部分です。"],
+    ["Study the LeNet-5 architecture figure and count the size of each layer's maps yourself.", "LeNet-5 の構成図をよく見て、各層のマップの大きさを自分で数えてみましょう。"],
+    ["Look at the results table comparing many classifiers on MNIST, then skim the graph transformer sections unless you need them.", "MNIST で多くの分類器を比べた結果の表を見て、必要がなければグラフ変換の章は流し読みで構いません。"]
+  ],
+  "terms": [
+    {"t": ["Convolution", "畳み込み"], "d": ["Sliding a small filter over an image and computing a weighted sum at every position, with the same weights each time.", "小さなフィルターを画像の上で動かし、毎回同じ重みで各位置の重み付き和を計算する操作。"]},
+    {"t": ["Weight sharing", "重み共有"], "d": ["Using the same filter weights at every position, which cuts the number of weights and finds a pattern anywhere.", "すべての位置で同じフィルターの重みを使うこと。重みの数が減り、模様をどこでも見つけられます。"]},
+    {"t": ["Subsampling (pooling)", "サブサンプリング（プーリング）"], "d": ["Shrinking a feature map by summarising small neighbourhoods, so small shifts change the result less.", "小さな近傍をまとめて特徴マップを縮めること。小さなずれで結果が変わりにくくなります。"]},
+    {"t": ["End-to-end learning", "エンドツーエンド学習"], "d": ["Training every part of a system together from raw input to final output, instead of designing parts by hand.", "部品を手で設計する代わりに、生の入力から最終出力までシステムのすべての部分をまとめて学習させること。"]},
+    {"t": ["MNIST", "MNIST"], "d": ["A dataset of small grayscale images of handwritten digits, long used as a first benchmark for image models.", "手書き数字の小さなグレースケール画像のデータセット。画像モデルの最初のベンチマークとして長く使われてきました。"]}
+  ],
+  "quiz": [
+    {"q": ["Why does weight sharing help a convolutional network?", "重み共有が畳み込みネットワークの役に立つのはなぜですか？"],
+     "o": [["It makes images larger", "画像が大きくなるから"], ["It removes the need for training", "学習が不要になるから"], ["It adds color to the input", "入力に色が付くから"], ["It cuts the number of weights and finds a pattern anywhere", "重みの数が減り、模様をどこでも見つけられるから"]],
+     "a": 3,
+     "e": ["One filter is reused at every position, so it needs few weights and works wherever the pattern appears.", "1 つのフィルターをすべての位置で使い回すので、重みが少なく済み、模様がどこにあっても働きます。"]},
+    {"q": ["What did most recognition systems rely on before this approach?", "この方式の前、多くの認識システムは何に頼っていましたか？"],
+     "o": [["Hand-designed feature extractors", "手で設計した特徴抽出器"], ["Large language models", "大規模言語モデル"], ["GPU clusters", "GPU クラスター"], ["Random guessing", "ランダムな推測"]],
+     "a": 0,
+     "e": ["Experts built features by hand and only the classifier was trained; LeNet learned the features too.", "専門家が特徴を手で作り、学習するのは分類器だけでした。LeNet は特徴も学習しました。"]},
+    {"q": ["What is the job of the subsampling layers?", "サブサンプリング層の役割は何ですか？"],
+     "o": [["Add more digits to the dataset", "データセットに数字を追加する"], ["Shrink feature maps so small shifts matter less", "特徴マップを縮め、小さなずれの影響を減らす"], ["Translate text", "テキストを翻訳する"], ["Store the final answer", "最終的な答えを保存する"]],
+     "a": 1,
+     "e": ["Summarising neighbourhoods makes the network less sensitive to exactly where a stroke is.", "近傍をまとめることで、線がどこにあるかに敏感すぎないネットワークになります。"]}
+  ]
+}

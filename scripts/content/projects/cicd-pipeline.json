@@ -1,0 +1,83 @@
+{
+  "id": "cicd-pipeline",
+  "group": "intermediate",
+  "level": "intermediate",
+  "school": "cloud-security",
+  "hours": 22,
+  "stack": ["GitHub Actions", "Node.js", "ESLint", "Vitest", "Docker", "Render"],
+  "skills": [
+    ["Continuous integration", "継続的インテグレーション"],
+    ["Continuous delivery", "継続的デリバリー"],
+    ["Pipeline security", "パイプラインのセキュリティ"],
+    ["Secrets management", "シークレットの管理"],
+    ["Release and rollback", "リリースとロールバック"]
+  ],
+  "title": ["CI/CD pipeline for a small app", "小さなアプリの CI/CD パイプライン"],
+  "summary": [
+    "Take a small web app and give it a GitHub Actions pipeline that lints, tests, builds and deploys it to a free host on every merge to main.",
+    "小さな Web アプリに、main へのマージのたびに Lint・テスト・ビルド・無料ホストへのデプロイを行う GitHub Actions のパイプラインを作ります。"
+  ],
+  "learn": [
+    ["Write GitHub Actions workflows with jobs, steps, triggers and job dependencies (`needs`)", "ジョブ、ステップ、トリガー、ジョブの依存関係（`needs`）を使って GitHub Actions のワークフローを書く"],
+    ["Protect the main branch so nothing merges without passing checks", "main ブランチを保護し、チェックに通らないものはマージできないようにする"],
+    ["Speed up runs with dependency caching and a test matrix", "依存パッケージのキャッシュとテストのマトリクスで実行を速くする"],
+    ["Store deploy credentials as secrets and give workflows the least permission they need", "デプロイ用の認証情報をシークレットに置き、ワークフローに必要最小限の権限だけを与える"],
+    ["Deploy automatically, check the deploy worked, and roll back when it did not", "自動でデプロイし、成功を確認し、失敗したらロールバックする"]
+  ],
+  "build": [
+    ["A pull-request workflow: install, lint, type-check and test, on 2 Node.js versions", "プルリクエスト用のワークフロー：インストール、Lint、型チェック、テストを 2 つの Node.js バージョンで実行"],
+    ["Branch protection on `main` that requires the checks to pass", "チェックの成功を必須にする `main` のブランチ保護"],
+    ["A build job that produces a Docker image or a static build as an artifact", "Docker イメージまたは静的ビルドを成果物として作るビルドジョブ"],
+    ["A deploy job that runs only on `main` and only after all checks pass", "`main` でのみ、すべてのチェックが通った後にだけ動くデプロイジョブ"],
+    ["A smoke test that calls the live app’s health endpoint after each deploy", "デプロイのたびに公開アプリのヘルスチェック用エンドポイントを呼ぶスモークテスト"],
+    ["Dependabot updates and a dependency audit step", "Dependabot による更新と、依存パッケージの監査ステップ"]
+  ],
+  "before": ["devops", "git", "security"],
+  "steps": [
+    {"t": ["Prepare the app", "アプリを用意する"],
+     "d": ["Use a small app you already have, or a tiny Express API with 2 routes and a `/health` route. Make sure `npm run lint`, `npm test` and `npm run build` work locally, because the pipeline only runs these.",
+           "手持ちの小さなアプリか、2 つのルートと `/health` を持つ小さな Express の API を使います。パイプラインはこれらを呼ぶだけなので、ローカルで `npm run lint`、`npm test`、`npm run build` が動くことを確認します。"]},
+    {"t": ["First CI workflow", "最初の CI ワークフロー"],
+     "d": ["Add `.github/workflows/ci.yml` triggered on `pull_request` and `push`. Use `actions/checkout` and `actions/setup-node` with npm caching, then run `npm ci`, lint and test. Open a pull request and watch it run.",
+           "`pull_request` と `push` で動く `.github/workflows/ci.yml` を加えます。`actions/checkout` と、npm のキャッシュを有効にした `actions/setup-node` を使い、`npm ci`、Lint、テストを実行します。プルリクエストを作って実行を見守ります。"]},
+    {"t": ["Make it fail on purpose", "わざと失敗させる"],
+     "d": ["Push a branch with a lint error, then one with a failing test, and check each one turns the pull request red. Turn on branch protection so the red check blocks the merge.",
+           "Lint エラーのあるブランチ、次にテストが失敗するブランチを push し、それぞれでプルリクエストが赤くなることを確認します。ブランチ保護を有効にし、赤いチェックでマージできないようにします。"]},
+    {"t": ["Add a matrix and build", "マトリクスとビルドを加える"],
+     "d": ["Run tests on 2 Node.js LTS versions with `strategy.matrix`. Add a build job with `needs: test` that builds the app or a Docker image and uploads it with `actions/upload-artifact`.",
+           "`strategy.matrix` で 2 つの Node.js LTS バージョンでテストします。`needs: test` を持つビルドジョブを加え、アプリか Docker イメージをビルドして `actions/upload-artifact` でアップロードします。"]},
+    {"t": ["Deploy to a free host", "無料ホストにデプロイする"],
+     "d": ["Create a service on Render’s free tier (or on Netlify for a static site) and store its deploy hook or token as a repository secret. Free tiers change, so check the current limits first. Add a deploy job that runs only on `main`, uses a GitHub `environment`, and calls the hook.",
+           "Render の無料枠（静的サイトなら Netlify）にサービスを作り、デプロイフックやトークンをリポジトリのシークレットに保存します。無料枠の条件は変わるので、先に最新の制限を確認しましょう。`main` でのみ動き、GitHub の `environment` を使い、フックを呼ぶデプロイジョブを加えます。"]},
+    {"t": ["Verify and roll back", "確認してロールバックする"],
+     "d": ["After deploy, wait and call `/health` with `curl` in a retry loop; fail the job if it never returns 200. Write a short rollback runbook: redeploy the last good commit, or use the host’s rollback button. Try it once.",
+           "デプロイ後、少し待ってから `curl` で `/health` を繰り返し呼び、200 が返らなければジョブを失敗させます。短いロールバック手順書を書きます。直前の正常なコミットを再デプロイするか、ホストのロールバック機能を使います。一度実際に試します。"]},
+    {"t": ["Secure the pipeline", "パイプラインを守る"],
+     "d": ["Set `permissions: contents: read` at the top of each workflow and widen it only where needed. Pin third-party actions to a full commit SHA. Turn on Dependabot and add `npm audit --audit-level=high`.",
+           "各ワークフローの先頭に `permissions: contents: read` を設定し、必要な所だけ広げます。外部のアクションはコミットの完全な SHA で固定します。Dependabot を有効にし、`npm audit --audit-level=high` を加えます。"]}
+  ],
+  "done": [
+    ["A pull request with a lint error or a failing test cannot be merged", "Lint エラーや失敗するテストのあるプルリクエストはマージできない"],
+    ["A merge to `main` reaches the live site with no manual steps", "`main` へのマージが、手作業なしで公開サイトに反映される"],
+    ["Deploys never run from pull requests or other branches", "プルリクエストや他のブランチからはデプロイが動かない"],
+    ["A deploy that breaks `/health` makes the workflow fail", "`/health` を壊すデプロイではワークフローが失敗する"],
+    ["No secret value appears in any workflow file or log", "どのワークフローファイルやログにもシークレットの値が出ていない"],
+    ["A second run with a warm cache is clearly faster than the first", "キャッシュが効いた 2 回目の実行が、1 回目より明らかに速い"]
+  ],
+  "pitfalls": [
+    ["Using `npm install` instead of `npm ci`, so CI can install different versions from your lock file.", "`npm ci` ではなく `npm install` を使い、CI がロックファイルと違うバージョンを入れてしまうこと。"],
+    ["Printing secrets while debugging, or passing them to workflows run from forks. Never echo secrets, and keep deploy jobs off `pull_request`.", "デバッグ中にシークレットを表示したり、フォークからのワークフローに渡したりすること。シークレットは決して echo せず、デプロイジョブは `pull_request` で動かさないようにします。"],
+    ["Using `@main` for third-party actions, so their code can change under you. Pin to a commit SHA.", "外部のアクションに `@main` を使い、知らないうちに中身が変わること。コミットの SHA で固定します。"],
+    ["Treating a green deploy step as success when the app crashes on start. Always run a smoke test against the live address.", "アプリが起動時に落ちていても、デプロイのステップが緑なら成功と見なすこと。公開アドレスに対して必ずスモークテストを行います。"]
+  ],
+  "stretch": [
+    ["A preview deploy for each pull request", "プルリクエストごとのプレビューデプロイ"],
+    ["Code scanning with CodeQL (free for public repositories)", "CodeQL によるコードスキャン（公開リポジトリは無料）"],
+    ["Build the Docker image once and push it to GitHub Container Registry, then deploy that exact image", "Docker イメージを 1 回だけビルドして GitHub Container Registry に push し、そのイメージをそのままデプロイする"],
+    ["A release workflow that tags versions and writes release notes", "バージョンのタグ付けとリリースノート作成を行うリリース用ワークフロー"]
+  ],
+  "show": [
+    "Add the CI status badge and the live link to the README. Include a diagram of the jobs and their order, a screenshot of a blocked pull request, and the rollback runbook.",
+    "README に CI の状態バッジと公開リンクを加えます。ジョブとその順番の図、マージがブロックされたプルリクエストのスクリーンショット、ロールバック手順書も載せましょう。"
+  ]
+}

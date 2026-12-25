@@ -169,11 +169,26 @@
     return st.lessons.map(function (id) { return m[id]; }).filter(Boolean);
   }
   function pathsPage() {
-    Promise.all([RK.catalog(), json('assets/data/paths.json')]).then(function (r) {
+    Promise.all([RK.catalog(), json('assets/data/paths.json'), json('assets/data/schools.json').catch(function () { return { schools: [] }; })]).then(function (r) {
       var c = r[0], P = r[1].paths || [], tracks = trackMap(c), lessonsBy = byTrack(c), watched = get('ll-watched', {});
+      /* paths in school order (assets/data/schools.json), each school under its own heading */
+      var SC = r[2].schools || [], rank = {};
+      SC.forEach(function (sc, i) { rank[sc.id] = i; });
+      P = P.map(function (p, i) { return { p: p, i: i }; }).sort(function (a, b) {
+        var x = rank[a.p.school], y = rank[b.p.school];
+        return (x == null ? 99 : x) - (y == null ? 99 : y) || a.i - b.i;
+      }).map(function (x) { return x.p; });
       var seen = function (k, id) { return (watched[k] || []).indexOf(id) >= 0; };
       $('pt-nav').innerHTML = P.map(function (p) { return '<a class="ft-chip" href="#' + esc(p.id) + '"><span aria-hidden="true">' + esc(p.icon || '') + '</span> ' + esc(pick(p.t, p.tj)) + '</a>'; }).join('');
+      var lastSchool = null;
       $('pt-list').innerHTML = P.map(function (p) {
+        var head = '';
+        if (p.school !== lastSchool) {
+          lastSchool = p.school;
+          var sc = SC[rank[p.school]];
+          if (sc) head = '<h2 class="pt-sh s-' + esc(sc.id) + '"><a href="' + ROOT + 'schools/' + esc(sc.id) + '.html"><span class="sc-ic" aria-hidden="true">' +
+            esc(sc.icon) + '</span>' + esc(pick(sc.t, sc.tj)) + '</a></h2>';
+        }
         var total = 0, got = 0, next = null, nextAny = null;
         var steps = p.steps.map(function (st, i) {
           var ls = stepLessons(st, lessonsBy), have = 0;
@@ -198,7 +213,7 @@
         var pct = total ? got / total * 100 : 0;
         var go = next || nextAny;
         var btn = go ? '<a class="rk-btn-p" href="' + lessonUrl(go.k, go.id) + '">' + esc(!got ? t('start') : next ? t('cont') : t('review')) + ' →</a>' : '';
-        return '<section class="rk-card pt-card" id="' + esc(p.id) + '" aria-labelledby="h-' + esc(p.id) + '">' +
+        return head + '<section class="rk-card pt-card" id="' + esc(p.id) + '" aria-labelledby="h-' + esc(p.id) + '">' +
           '<div class="pt-top"><span class="pt-ic" aria-hidden="true">' + esc(p.icon || '') + '</span><div><h2 id="h-' + esc(p.id) + '">' + esc(pick(p.t, p.tj)) + '</h2><p>' + esc(pick(p.d, p.dj)) + '</p></div>' + btn + '</div>' +
           '<div class="pt-prog">' + bar(pct) + '<span>' + (got && got === total ? esc(t('done')) : esc(t('ofLessons', { a: got, b: total }))) + '</span></div>' +
           '<ol class="pt-steps">' + steps + '</ol></section>';
@@ -208,7 +223,13 @@
   }
 
   /* ================================================================ progress */
-  var PREFIXES = ['ll-', 'rk-', 'aib-c01-', 'ljwr-'];
+  /* Every storage prefix of the site: export, import and reset only touch these keys.
+   * Each exam-prep course keeps its own (its USERS_KEY in courses/<course>/app.js minus "users");
+   * scripts/check_site.py fails when a course's prefix is missing here. */
+  var PREFIXES = ['ll-', 'rk-', 'ljwr-',
+    'aib-c01-', 'aws-clf-c02-', 'aws-dva-c02-', 'aws-mla-c01-', 'aws-saa-c03-', 'azure-ai-900-', 'bjt-',
+    'ckad-', 'fe-exam-', 'gcp-genai-leader-', 'it-passport-', 'pmp-', 'psm-1-',
+    'jlpt-original-n5-', 'jlpt-original-n4-', 'jlpt-original-n3-', 'jlpt-original-n2-', 'jlpt-original-n1-'];
   var KEEP_ON_RESET = ['rk-lang', 'rk-theme', 'll-theme', 'ljwr-theme', 'rk-sw'];
   function ourKeys() {
     var out = [];

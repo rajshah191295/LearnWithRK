@@ -1,0 +1,39 @@
+/* C# & .NET track: shared stage styles (every level uses them). Every class and id starts with tcsharpdotn-. */
+.tcsharpdotn-code { font: 500 12px/1.45 var(--mono); white-space: pre-wrap; word-break: break-word; color: var(--text); }
+.tcsharpdotn-code.tcsharpdotn-dim { color: var(--muted); }
+.tcsharpdotn-hd { font: 600 13px/1.3 var(--sans); color: var(--c, var(--muted)); margin-bottom: 5px; }
+.tcsharpdotn-sub { font: 500 12px/1.35 var(--sans); color: var(--muted); margin-top: 3px; }
+.tcsharpdotn-big { font: 700 22px/1.2 var(--mono); color: var(--text); }
+.tcsharpdotn-note {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 9px;
+  font: 500 13px/1.4 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.tcsharpdotn-bar {
+  box-sizing: border-box; display: flex; align-items: center; padding: 0 8px; border-radius: 7px;
+  font: 600 11.5px/1.1 var(--mono); color: var(--text); white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 30%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 70%, transparent);
+}
+.tcsharpdotn-row { box-sizing: border-box; padding: 6px 10px; border-radius: 9px; font: 500 12px/1.25 var(--mono); }
+.tcsharpdotn-region { box-sizing: border-box; border: 1.5px dashed var(--line-strong); border-radius: 14px; background: color-mix(in srgb, var(--surface-2) 45%, transparent); }
+.tcsharpdotn-rl { font: 600 11px/1.2 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.stage .tcsharpdotn-hot { box-shadow: 0 0 0 4px color-mix(in srgb, var(--amber) 45%, transparent), 0 10px 26px -12px var(--amber) !important; }
+.stage .tcsharpdotn-off { opacity: .32; }
+.stage .tcsharpdotn-strike { opacity: .45; text-decoration: line-through; }
+.stage .field.tcsharpdotn-fhot { background: color-mix(in srgb, var(--amber) 24%, transparent); box-shadow: inset 0 0 0 1.5px var(--amber); }
+.stage .field.tcsharpdotn-fbad { background: color-mix(in srgb, var(--red) 16%, transparent); box-shadow: inset 0 0 0 1.5px var(--red); }
+.stage .field.tcsharpdotn-fok { background: color-mix(in srgb, var(--green) 18%, transparent); }
+.stage .wire.tcsharpdotn-ok { stroke: var(--green); }
+.stage .wire.tcsharpdotn-bad { stroke: var(--red); }
+.stage .wire.tcsharpdotn-blue { stroke: var(--blue); }
+.tcsharpdotn-cell {
+  box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border-radius: 8px; font: 600 12px/1.2 var(--mono); text-align: center;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.tcsharpdotn-cell small { font: 500 10px/1.2 var(--mono); color: var(--muted); }
+.tcsharpdotn-tick { box-sizing: border-box; border-left: 1.5px dashed var(--line-strong); font: 500 10.5px/1 var(--mono); color: var(--muted); padding-left: 3px; }
+.tcsharpdotn-sm .field { font-size: 11.5px; padding: 5px 6px; gap: 6px; }

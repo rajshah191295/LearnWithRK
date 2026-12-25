@@ -1,0 +1,80 @@
+/* Consumer Goods & FMCG track: shared stage styles (used by all four level files) + Foundations lessons.
+ * Every class and id starts with tfmcg-. Tone classes (gray/blue/...) set --c; rules read var(--c, fallback). */
+
+/* ---------- shared text ---------- */
+.tfmcg-li { font: 500 13px/1.35 var(--sans); color: var(--text); padding: 5px 9px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); white-space: normal; }
+.tfmcg-li b { font-weight: 700; }
+.tfmcg-li.tfmcg-good { background: color-mix(in srgb, var(--green) 16%, transparent); }
+.tfmcg-li.tfmcg-bad { background: color-mix(in srgb, var(--red) 13%, transparent); }
+.tfmcg-side .hd, .tfmcg-card .hd { white-space: normal; }
+.tfmcg-cap { font: 600 13px/1.3 var(--mono); color: var(--muted); white-space: normal; }
+.tfmcg-moral span { font-size: 15px; }
+.tfmcg-tag {
+  box-sizing: border-box; text-align: center; font: 600 12px/1.3 var(--mono); padding: 5px 8px; border-radius: 12px; z-index: 4;
+  color: var(--text); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card)); white-space: normal;
+}
+.tfmcg-tag b { color: var(--c, var(--text)); }
+
+/* ---------- flow nodes ---------- */
+.tfmcg-node {
+  box-sizing: border-box; border-radius: 12px; z-index: 3; text-align: center; padding: 7px 6px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.tfmcg-node b { font: 700 13px/1.2 var(--sans); color: var(--text); }
+.tfmcg-node small { font: 500 11.5px/1.25 var(--mono); color: var(--muted); }
+.tfmcg-node.tfmcg-on {
+  border-color: var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 18%, var(--card));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--gray)) 16%, transparent);
+}
+.tfmcg-dim { opacity: .3; }
+
+/* ---------- metric tiles ---------- */
+.tfmcg-tile {
+  box-sizing: border-box; border-radius: 12px; padding: 7px 9px; text-align: center; z-index: 3;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.tfmcg-tile small { display: block; font: 600 11.5px/1.25 var(--mono); color: var(--muted); }
+.tfmcg-tile b { display: block; font: 800 19px/1.2 var(--sans); color: var(--text); letter-spacing: -.01em; }
+.tfmcg-tile i { display: block; font: 500 11.5px/1.25 var(--sans); font-style: normal; color: var(--c, var(--muted)); }
+
+/* ---------- columns and bars ---------- */
+.tfmcg-col {
+  box-sizing: border-box; border-radius: 6px; z-index: 2;
+  background: color-mix(in srgb, var(--c, var(--gray)) 42%, var(--card)); border: 1.5px solid var(--c, var(--gray));
+}
+.tfmcg-val { font: 700 12px/1.2 var(--mono); color: var(--text); text-align: center; }
+.tfmcg-xl { font: 600 11px/1.15 var(--sans); color: var(--muted); text-align: center; white-space: normal; }
+.tfmcg-axis { border-top: 1.5px solid var(--line-strong); }
+.tfmcg-vaxis { border-left: 1.5px solid var(--line-strong); }
+.tfmcg-grid { border-top: 1px dashed var(--line); }
+.tfmcg-seg {
+  box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  background: color-mix(in srgb, var(--c, var(--gray)) 32%, var(--card)); border: 1.5px solid var(--c, var(--gray)); border-radius: 6px;
+}
+.tfmcg-seg b { font: 700 12.5px/1.15 var(--mono); color: var(--text); }
+.tfmcg-seg small { font: 500 11px/1.15 var(--sans); color: var(--muted); }
+.tfmcg-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: left; margin-top: 4px; }
+.tfmcg-row small { font: 600 12px/1.2 var(--sans); color: var(--muted); }
+.tfmcg-row b { font: 700 12.5px/1.2 var(--mono); color: var(--text); white-space: nowrap; }
+.tfmcg-row.tfmcg-sum { border-top: 1.5px solid var(--line-strong); padding-top: 4px; }
+.tfmcg-dot { border-radius: 50%; box-sizing: border-box; border: 2px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 30%, var(--card)); z-index: 3; }
+.tfmcg-bub {
+  box-sizing: border-box; border-radius: 50%; z-index: 3; display: flex; align-items: center; justify-content: center;
+  border: 2px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 28%, var(--card));
+}
+.tfmcg-blab { font: 700 11.5px/1.15 var(--sans); color: var(--text); text-align: center; white-space: normal; z-index: 4; }
+.tfmcg-blab small { display: block; font: 500 10.5px/1.15 var(--mono); color: var(--muted); }
+.tfmcg-quad { box-sizing: border-box; border-radius: 10px; border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 55%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 7%, transparent); }
+.tfmcg-quad span { position: absolute; left: 8px; top: 6px; right: 8px; font: 700 11.5px/1.2 var(--mono); color: var(--c, var(--muted)); }
+.tfmcg-ql { font: 600 11px/1.2 var(--mono); color: var(--muted); white-space: normal; }
+.tfmcg-wire { stroke: var(--line-strong); stroke-width: 1.4; }
+.tfmcg-wire.tfmcg-hot { stroke: var(--accent); stroke-width: 2.4; }
+.packet.tfmcg-pk { background: var(--green); }
+.packet.tfmcg-pk2 { background: var(--purple); }
+.tfmcg-col .tfmcg-bv { position: absolute; left: -8px; right: -8px; top: -16px; text-align: center; font: 700 10.5px/1 var(--mono); color: var(--text); }
+.tfmcg-quad.tfmcg-qr span { left: auto; right: 8px; text-align: right; }
+.tfmcg-tag.tfmcg-on { border-color: var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 38%, var(--card)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c, var(--gray)) 22%, transparent); }

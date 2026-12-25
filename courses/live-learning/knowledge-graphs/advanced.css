@@ -1,0 +1,23 @@
+/* Graph ML & Knowledge Graphs track: Advanced lessons. Every class and id starts with tknowledgeg-.
+ * Shared pieces (nodes, edges, boxes, tables) live in core.css. */
+
+/* random walks: one row of small node chips per walk */
+.tknowledgeg-wk { display: flex; gap: 5px; margin-top: 5px; align-items: center; }
+.tknowledgeg-wk i {
+  font: 600 11.5px/1 var(--mono); font-style: normal; padding: 4px 7px; border-radius: 999px; white-space: nowrap; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c) 60%, transparent); background: color-mix(in srgb, var(--c) 15%, var(--card));
+}
+.tknowledgeg-wk i + i::before { content: '→ '; color: var(--muted); }
+#tknowledgeg-ne-wk > div { transition: opacity var(--t); }
+#tknowledgeg-ne-wk > div.dim { opacity: .3; }
+
+/* embedding plot: a dot with its name */
+.tknowledgeg-pt { display: flex; align-items: center; gap: 5px; z-index: 3; }
+.tknowledgeg-pt i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 25%, transparent); }
+.tknowledgeg-pt span { font: 700 11.5px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.tknowledgeg-pt.hot i { box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 35%, transparent); }
+
+/* receptive-field rings around the source node */
+.tknowledgeg-ring { box-sizing: border-box; border-radius: 50%; border: 2px dashed color-mix(in srgb, var(--amber) 55%, transparent); z-index: 1; pointer-events: none; }
+.tknowledgeg-ring i { position: absolute; left: 100%; top: 50%; transform: translate(6px, -50%); font: 600 10.5px/1 var(--mono); font-style: normal; color: var(--amber); white-space: nowrap; }
+#tknowledgeg-mp-tb th { text-transform: none; }

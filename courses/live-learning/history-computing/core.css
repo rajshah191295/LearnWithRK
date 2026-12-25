@@ -1,0 +1,85 @@
+/* History of Computing & AI track: shared stage visuals (used by all four level files) + Foundations extras.
+ * Every class and id starts with hcx. Tone classes (gray/blue/...) set --c; rules read var(--c, fallback).
+ * No rule hides overflow: labels wrap instead, so longer Japanese text stays readable. */
+
+/* ---------- generic boxes and rows ---------- */
+.hcx-box {
+  box-sizing: border-box; padding: 8px 10px; border-radius: 12px; z-index: 3;
+  font: 500 13px/1.35 var(--sans); color: var(--text); white-space: normal;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .45);
+  transition: opacity var(--t), transform var(--t), background var(--t), border-color var(--t), box-shadow var(--t);
+}
+.hcx-box .hd { white-space: normal; margin-bottom: 4px; }
+.hcx-box b { color: var(--text); }
+.hcx-box small { display: block; font: 500 11.5px/1.3 var(--mono); color: var(--muted); }
+.hcx-c { text-align: center; }
+.hcx-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  font: 500 12.5px/1.3 var(--mono); color: var(--text); padding: 4px 7px; margin-top: 4px; border-radius: 6px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent);
+  transition: background var(--t), opacity var(--t), box-shadow var(--t);
+}
+.hcx-row span { color: var(--muted); }
+.hcx-row b { font-weight: 700; color: var(--text); text-align: right; }
+.hcx-row.hcx-on { background: color-mix(in srgb, var(--c, var(--accent)) 30%, transparent); box-shadow: inset 3px 0 0 var(--c, var(--accent)); }
+.hcx-row.hcx-off { opacity: .3; }
+.hcx-row.hcx-new { background: color-mix(in srgb, var(--green) 24%, transparent); }
+.hcx-row.hcx-bad { background: color-mix(in srgb, var(--red) 22%, transparent); }
+.hcx-tag {
+  box-sizing: border-box; text-align: center; font: 600 12.5px/1.25 var(--mono); padding: 5px 10px; border-radius: 999px; z-index: 4;
+  color: var(--text); white-space: normal;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card));
+}
+.hcx-cap { font: 500 12px/1.3 var(--mono); color: var(--muted); white-space: normal; }
+.hcx-big { font: 800 26px/1.1 var(--mono); color: var(--c, var(--text)); }
+.hcx-on { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--accent)) 30%, transparent), 0 10px 26px -12px color-mix(in srgb, var(--c, var(--accent)) 70%, transparent); }
+.hcx-dim { opacity: .35; }
+.hcx-moral span { font-size: 15px; }
+
+/* ---------- cells: tape squares, memory words, wheels ---------- */
+.hcx-cell {
+  box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 8px; z-index: 3;
+  font: 700 20px/1 var(--mono); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+  transition: background var(--t), border-color var(--t), box-shadow var(--t), opacity var(--t), transform var(--t);
+}
+.hcx-cell.hcx-on { background: color-mix(in srgb, var(--c, var(--accent)) 26%, var(--card)); }
+.hcx-lab { font: 600 11px/1.2 var(--mono); color: var(--muted); text-align: center; white-space: normal; }
+
+/* ---------- timeline ---------- */
+.hcx-axis { height: 3px; border-radius: 2px; background: var(--line-strong); }
+.hcx-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--c, var(--accent)); border: 3px solid var(--card); box-shadow: 0 0 0 2px var(--c, var(--accent)); z-index: 4; }
+.hcx-ev { box-sizing: border-box; text-align: center; font: 500 12px/1.3 var(--sans); color: var(--text); white-space: normal; }
+.hcx-ev b { display: block; font: 700 13px/1.2 var(--mono); color: var(--c, var(--accent)); }
+
+/* ---------- bars (height or width from --v) ---------- */
+.hcx-vbar { box-sizing: border-box; border-radius: 6px 6px 0 0; background: color-mix(in srgb, var(--c, var(--blue)) 70%, var(--card)); transition: height var(--t), top var(--t), opacity var(--t), transform var(--t); z-index: 3; }
+.hcx-hbar { box-sizing: border-box; height: 22px; border-radius: 0 6px 6px 0; background: color-mix(in srgb, var(--c, var(--blue)) 70%, var(--card)); transition: width var(--t), opacity var(--t), transform var(--t); z-index: 3; }
+.hcx-num { font: 700 12.5px/1.2 var(--mono); color: var(--text); white-space: nowrap; z-index: 4; }
+.hcx-lbl { font: 500 12px/1.25 var(--sans); color: var(--text); white-space: normal; z-index: 4; }
+
+/* ---------- plot frame ---------- */
+.hcx-frame { box-sizing: border-box; border-left: 2px solid var(--line-strong); border-bottom: 2px solid var(--line-strong); z-index: 1; }
+.hcx-grid { box-sizing: border-box; border-top: 1px dashed color-mix(in srgb, var(--line-strong) 60%, transparent); z-index: 1; }
+.wire.hcx-thick { stroke-width: 3.2; }
+.wire.hcx-blue { stroke: var(--blue); }
+.wire.hcx-red { stroke: var(--red); }
+.wire.hcx-green { stroke: var(--green); }
+.wire.hcx-amber { stroke: var(--amber); }
+.wire.hcx-purple { stroke: var(--purple); }
+
+/* ---------- lesson 1: soroban beads and number wheels ---------- */
+.hcx-frm { box-sizing: border-box; border: 6px solid color-mix(in srgb, var(--amber) 55%, var(--card)); border-radius: 10px; background: color-mix(in srgb, var(--amber) 6%, var(--card)); z-index: 1; }
+.hcx-rod { width: 4px; background: color-mix(in srgb, var(--amber) 45%, var(--line-strong)); z-index: 2; }
+.hcx-beam { height: 6px; background: color-mix(in srgb, var(--amber) 60%, var(--text)); border-radius: 3px; z-index: 2; }
+.hcx-bead {
+  box-sizing: border-box; height: 20px; border-radius: 50%; z-index: 3;
+  background: color-mix(in srgb, var(--amber) 35%, var(--card)); border: 2px solid color-mix(in srgb, var(--amber) 70%, var(--text));
+  transition: left calc(.7s / var(--spd)) ease, top calc(.7s / var(--spd)) ease, background var(--t), opacity var(--t), transform var(--t);
+}
+.hcx-bead.hcx-act { background: color-mix(in srgb, var(--amber) 80%, var(--card)); }
+.hcx-wheel { font-size: 30px; border-radius: 50%; }

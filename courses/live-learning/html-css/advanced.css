@@ -1,0 +1,46 @@
+/* advanced lessons: every class and id starts with hcx-. */
+
+/* 7. accessibility: the form is drawn as a real white web page so the contrast numbers are true */
+.hcx-a7-form { box-sizing: border-box; background: #ffffff; color: #222222; border-radius: 12px; padding: 14px 18px;
+  box-shadow: 0 10px 26px -14px rgba(0, 0, 0, .55); border: 1px solid #d0d5de; font: 500 13px/1.3 var(--sans); }
+.hcx-a7-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 15px; }
+.hcx-a7-logo { width: 34px; height: 34px; border-radius: 50%; background: #c8792a; color: #fff; font: 700 15px/34px var(--sans); text-align: center;
+  transition: box-shadow var(--t); }
+.hcx-a7-logo.on { box-shadow: 0 0 0 3px #1a7f37; }
+.hcx-a7-lab { font-weight: 700; margin: 8px 0 3px; transition: opacity var(--t); }
+.hcx-a7-in { position: relative; height: 30px; border: 1.5px solid #8a93a3; border-radius: 6px; padding: 0 10px; font: 500 13px/28px var(--sans); color: #8a93a3;
+  transition: border-color var(--t); }
+.hcx-a7-in.bad { border-color: #c62828; border-width: 2px; }
+.hcx-a7-err { color: #b3261e; font-weight: 600; margin-top: 4px; min-height: 17px; transition: opacity var(--t); }
+.hcx-a7-hint { margin: 6px 0 10px; color: #999999; transition: color var(--t); }
+.hcx-a7-btn { display: inline-block; position: relative; padding: 9px 20px; border-radius: 8px; background: #1d4ed8; color: #fff; font-weight: 700;
+  transition: box-shadow var(--t); }
+.hcx-a7-btn.focus { box-shadow: 0 0 0 3px #ffffff, 0 0 0 6px #1d4ed8; }
+.hcx-a7-tab { position: absolute; right: 6px; top: 5px; width: 18px; height: 18px; border-radius: 50%; background: #7c3aed; color: #fff;
+  font: 700 11px/18px var(--mono); text-align: center; transition: opacity var(--t); }
+.hcx-a7-btn .hcx-a7-tab { right: -26px; top: 8px; }
+.stage .hcx-a7-form .hidden { opacity: 0; transform: none; }
+.hcx-a7-sr { font: 600 13px/1.4 var(--mono); }
+
+/* 8. positioning */
+.hcx-p8-blk { box-sizing: border-box; height: 32px; padding: 6px 12px; font: 700 13px/1.4 var(--mono); }
+.hcx-p8-ghost { box-sizing: border-box; height: 32px; border: 2px dashed var(--line-strong); border-radius: 12px; }
+.hcx-p8-bar { height: 10px; border-radius: 5px; background: color-mix(in srgb, var(--text) 22%, transparent); }
+.hcx-p8-sx { position: relative; width: 280px; height: 150px; font: 600 11.5px/1.3 var(--mono); color: #fff; }
+.hcx-p8-sx > div, .hcx-p8-kid { box-sizing: border-box; padding: 6px 8px; border-radius: 8px; }
+.hcx-p8-par { position: relative; left: 0; top: 0; width: 170px; height: 110px; background: #2f5bd3; }
+.hcx-p8-kid { position: absolute; left: 80px; top: 58px; width: 130px; height: 46px; background: #c62828; z-index: 9999; }
+.hcx-p8-sib { position: absolute; left: 120px; top: 22px; width: 150px; height: 120px; background: #1a7f37; z-index: 2; padding-top: 70px !important; text-align: right; }
+
+/* 9. custom properties: a real preview driven by CSS variables */
+#hcx-c9-pv { --hb: #1f6feb; --hbg: #ffffff; --htx: #1d2433; --hsp: 8px;
+  box-sizing: border-box; width: 400px; background: var(--hbg); color: var(--htx); border-radius: 12px; border: 1px solid #c9ced8;
+  padding: calc(var(--hsp) * 2); display: flex; flex-direction: column; gap: calc(var(--hsp) * 1.5);
+  font: 500 13.5px/1.4 var(--sans); transition: background-color var(--t), color var(--t), padding var(--t), gap var(--t); }
+.hcx-c9-row { display: flex; align-items: center; gap: calc(var(--hsp) * 1.5); flex-wrap: wrap; }
+.hcx-c9-btn { background: var(--hb); color: #fff; border-radius: 8px; padding: var(--hsp) calc(var(--hsp) * 2); font-weight: 700; transition: background-color var(--t); }
+.hcx-c9-link { color: var(--hb); text-decoration: underline; font-weight: 600; transition: color var(--t); }
+.hcx-c9-badge { color: var(--hb); border: 2px solid var(--hb); border-radius: 999px; padding: 2px 10px; font-weight: 700; transition: color var(--t), border-color var(--t); }
+.hcx-c9-promo { border: 1.5px dashed #b0b6c3; border-radius: 10px; padding: 8px 10px; }
+.hcx-c9-sw { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 6px; border: 1px solid rgba(127, 127, 127, .6); }
+#hcx-a7-ck .field { font: 500 12px/1.3 var(--sans); padding: 5px 8px; }

@@ -1,0 +1,10 @@
+/* Automotive track: Intermediate visuals (aum*-). Shared aut-* pieces live in core.css. */
+
+/* ---------- 2. order to delivery: a day-by-day bar per phase ---------- */
+.aum2-row { display: grid; grid-template-columns: 132px 1fr 72px; align-items: center; gap: 8px; margin-top: 6px; }
+.aum2-row > span { font: 600 12px/1.25 var(--sans); }
+.aum2-row > b { font: 700 12px/1 var(--mono); text-align: right; white-space: nowrap; }
+.aum2-tr { position: relative; height: 14px; border-radius: 7px; background: var(--surface-2); }
+.aum2-seg { position: absolute; top: 0; bottom: 0; border-radius: 7px; background: var(--c, var(--gray)); }
+.aum2-seg.gray { --c: var(--gray); } .aum2-seg.amber { --c: var(--amber); } .aum2-seg.blue { --c: var(--blue); }
+.aum2-seg.purple { --c: var(--purple); } .aum2-seg.green { --c: var(--green); }

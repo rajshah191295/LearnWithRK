@@ -1,0 +1,51 @@
+/* Industrial IoT & Smart Factory track: Advanced visuals (smf9- … smf12-). Shared smf-* pieces are in core.css. */
+
+/* ---------- 9. OT security ---------- */
+.smf9-grid { display: grid; grid-auto-flow: row; grid-template-columns: repeat(auto-fill, 16px); gap: 5px; }
+.smf9-grid i { display: block; width: 16px; height: 16px; border-radius: 4px; background: color-mix(in srgb, var(--blue) 22%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--blue) 70%, transparent); transition: background-color var(--t), border-color var(--t); }
+.smf9-grid.smf9-inf i, .smf9-grid i.smf9-hot { background: var(--red); border-color: var(--red); }
+.smf9-cap { font: 500 11.5px/1.3 var(--sans); color: var(--muted); text-align: center; }
+.smf9-sl { display: grid; grid-template-columns: 40px 1fr; gap: 8px; align-items: center; margin-top: 4px; padding: 3px 7px; border-radius: 7px;
+  transition: background-color var(--t); }
+.smf9-sl b { font: 700 11.5px/1.2 var(--mono); color: var(--purple); }
+.smf9-sl span { font: 500 11.5px/1.25 var(--sans); }
+.smf9-sl.smf9-on { background: color-mix(in srgb, var(--purple) 22%, transparent); }
+#smf9-reach .smf-cap { text-align: center; }
+#smf9-basics .chip { font-size: 12px; }
+
+/* ---------- 10. predictive maintenance ---------- */
+.smf10-pt { fill: var(--blue); }
+.smf10-tr { fill: none; stroke: var(--red); stroke-width: 2; stroke-dasharray: 6 5; transition: opacity var(--t); }
+.smf10-mk { fill: none; stroke: var(--amber); stroke-width: 2.2; }
+.smf10-mk.smf10-f { stroke: var(--red); }
+.smf-chart .smf10-mt { font: 700 13px var(--mono); fill: var(--text); }
+#smf10-pm, #smf10-fm { transition: opacity var(--t); }
+.smf-chart text.smf-off { opacity: 0; }
+.smf-chart text { transition: opacity var(--t); }
+[id^="smf10-s"] .hd { margin-bottom: 2px; }
+
+/* ---------- 11. AI visual inspection ---------- */
+.smf11-good { fill: color-mix(in srgb, var(--green) 30%, transparent); stroke: var(--green); stroke-width: 1.6; }
+.smf11-crack { fill: color-mix(in srgb, var(--red) 30%, transparent); stroke: var(--red); stroke-width: 1.6; }
+.smf11-zone { fill: color-mix(in srgb, var(--red) 10%, transparent); transition: opacity var(--t); }
+.smf11-th { transition: transform var(--t), opacity var(--t); }
+.smf11-th line { stroke: var(--text); stroke-width: 2; stroke-dasharray: 4 3; }
+.smf-chart .smf11-th text { fill: var(--text); font-weight: 700; }
+.smf-chart .smf11-lg { fill: var(--green); }
+.smf-chart .smf11-lc { fill: var(--red); }
+.smf11-mx { display: grid; grid-template-columns: 62px 1fr 1fr; gap: 5px; align-items: center; }
+.smf11-mx > i { font: 600 11px/1.2 var(--mono); font-style: normal; color: var(--muted); text-align: center; }
+.smf11-c { --c: var(--gray); text-align: center; padding: 5px 4px; border-radius: 8px; background: color-mix(in srgb, var(--c) 16%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--c) 55%, transparent); }
+.smf11-c.green { --c: var(--green); } .smf11-c.red { --c: var(--red); } .smf11-c.amber { --c: var(--amber); }
+.smf11-c b { display: block; font: 800 17px/1.1 var(--mono); }
+.smf11-c small { display: block; font: 500 10.5px/1.2 var(--sans); color: var(--muted); margin-top: 2px; }
+
+/* ---------- 12. digital twin ---------- */
+.smf12-ct { font: 800 20px/1.1 var(--mono); text-align: center; margin: 2px 0 6px; color: var(--c); }
+[id^="smf12-s"] .hd { text-align: center; margin-bottom: 0; }
+[id^="smf12-s"] .smf-cap { text-align: center; }
+.smf12-pace { font: 700 13px/1.2 var(--mono); text-align: center; color: var(--red); }
+#smf9-basics .smf-chips { gap: 5px; }
+#smf9-basics .chip { font-size: 11px; padding: 4px 7px; }

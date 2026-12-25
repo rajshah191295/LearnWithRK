@@ -1,0 +1,28 @@
+/* History of Computing & AI track: Advanced lessons extras (advanced.js). Every class and id starts with hcx. */
+.hcx-row.hcx-done b { color: var(--green); }
+.hcx-winter { box-sizing: border-box; z-index: 1; background: color-mix(in srgb, var(--blue) 14%, transparent); border-left: 1.5px dashed var(--blue); border-right: 1.5px dashed var(--blue); }
+.hcx-winter span { position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; font: 600 11px/1.2 var(--mono); color: var(--blue); white-space: normal; }
+.hcx-plot { z-index: 1; }
+.hcx-plot span { position: absolute; font: 500 11px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.hcx-plot .hcx-ax0 { right: 0; top: calc(100% + 4px); }
+.hcx-plot .hcx-ax1 { left: 6px; top: -2px; }
+.hcx-pt {
+  box-sizing: border-box; border-radius: 50%; z-index: 4; display: flex; align-items: center; justify-content: center;
+  font: 600 9px/1 var(--mono); color: var(--text); border: 3px solid var(--amber); background: var(--card);
+  transition: background var(--t), color var(--t), opacity var(--t), transform var(--t);
+}
+.hcx-pt.hcx-p1 { background: var(--amber); color: var(--badge-ink); }
+.hcx-node {
+  box-sizing: border-box; border-radius: 50%; z-index: 4; display: flex; align-items: center; justify-content: center;
+  font: 700 13px/1 var(--mono); color: var(--text);
+  border: 2.5px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+}
+.hcx-bars2 { display: flex; align-items: center; gap: 8px; z-index: 3; }
+.hcx-bars2 .hcx-hbar { display: block; flex: none; }
+.hcx-tok {
+  box-sizing: border-box; text-align: center; font: 600 13px/1 var(--mono); padding: 7px 4px; border-radius: 8px; z-index: 4; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+  transition: opacity var(--t), transform var(--t), box-shadow var(--t);
+}
+.wire.hcx-att { stroke: var(--purple); stroke-linecap: round; }
+.hcx-evb { padding: 8px 6px; border-radius: 10px; border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card)); }

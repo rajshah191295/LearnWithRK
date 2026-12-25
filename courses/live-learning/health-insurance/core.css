@@ -1,0 +1,59 @@
+/* Health Insurance & Claims track: core lessons (core.js). Every class and id starts with hic1-. */
+/* shared look (same rules in every level file, own prefix) */
+.hic1-side { box-sizing: border-box; z-index: 5; }
+.hic1-side .hd, .hic1-c .hd { white-space: normal; }
+.hic1-li { font: 500 13px/1.35 var(--sans); color: var(--text); padding: 5px 8px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); white-space: normal; }
+.hic1-li b { font-weight: 700; }
+.hic1-c { box-sizing: border-box; z-index: 3; }
+.hic1-c .field { white-space: normal; }
+.hic1-c .field b { white-space: nowrap; }
+.hic1-cap { font: 600 12.5px/1.3 var(--mono); color: var(--muted); white-space: normal; }
+.hic1-moral span { font-size: 15px; }
+.hic1-node {
+  box-sizing: border-box; border-radius: 12px; z-index: 3; padding: 6px 8px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 3px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.hic1-node b { font: 700 13px/1.2 var(--sans); color: var(--text); }
+.hic1-node small { font: 500 11px/1.25 var(--mono); color: var(--muted); }
+.hic1-node i { font: 500 11.5px/1.25 var(--sans); font-style: normal; color: var(--text); }
+.hic1-node.hic1-hl { border-color: var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 20%, var(--card)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--gray)) 18%, transparent); }
+.hic1-dim { opacity: .35; }
+.hic1-big { font: 800 22px/1.1 var(--sans); color: var(--text); letter-spacing: -.02em; }
+.hic1-tag {
+  box-sizing: border-box; text-align: center; font: 600 12px/1.3 var(--mono); padding: 5px 9px; border-radius: 12px; z-index: 4; white-space: normal;
+  color: var(--text); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card));
+}
+.hic1-tag b { color: var(--c, var(--text)); }
+.hic1-bar {
+  box-sizing: border-box; border-radius: 5px; z-index: 2;
+  background: color-mix(in srgb, var(--c, var(--gray)) 45%, var(--card)); border: 1.5px solid var(--c, var(--gray));
+  font: 600 11.5px/1.2 var(--mono); color: var(--text); display: flex; align-items: center; justify-content: center; white-space: nowrap;
+  transition: width var(--t), height var(--t), left var(--t), top var(--t), opacity var(--t), transform var(--t);
+}
+.hic1-bl { font: 600 11.5px/1.25 var(--mono); color: var(--text); white-space: normal; }
+.hic1-bl.hic1-ctr { text-align: center; }
+.hic1-tbl { width: 100%; border-collapse: collapse; font: 500 12px/1.3 var(--sans); }
+.hic1-tbl td, .hic1-tbl th { padding: 3px 5px; border-bottom: 1px solid color-mix(in srgb, var(--c, var(--gray)) 25%, transparent); text-align: left; }
+.hic1-tbl th { font: 600 11px/1.2 var(--mono); color: var(--muted); }
+.hic1-tbl td.hic1-n, .hic1-tbl th.hic1-n { text-align: right; font-family: var(--mono); white-space: nowrap; }
+.hic1-tbl tr.hic1-sum td { font-weight: 700; border-bottom: none; }
+.hic1-tbl tr.hic1-hl td { background: color-mix(in srgb, var(--c, var(--gray)) 16%, transparent); }
+.hic1-who { font-size: 30px; line-height: 1; text-align: center; }
+/* lesson: universal coverage */
+.hic1-grp { box-sizing: border-box; text-align: center; font: 600 12px/1.2 var(--mono); color: var(--blue); padding: 4px 6px; border-radius: 8px 8px 0 0; border: 1.5px dashed color-mix(in srgb, var(--blue) 60%, transparent); border-bottom: none; white-space: normal; }
+.hic1-col { justify-content: flex-start; padding-top: 12px; }
+.hic1-col b { font-size: 14px; }
+.hic1-me { box-sizing: border-box; z-index: 6; text-align: center; padding: 5px 4px; border-radius: 12px; background: var(--card); border: 2px solid var(--accent); box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .5); display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.hic1-me b { font: 700 13px/1.2 var(--sans); }
+.hic1-me small { font: 500 11px/1.25 var(--mono); color: var(--muted); }
+.hic1-step { box-sizing: border-box; text-align: center; font: 600 12px/1.2 var(--mono); padding: 6px 4px; border-radius: 999px; border: 1.5px solid var(--line-strong); background: var(--card); color: var(--muted); }
+.hic1-step.hic1-hl { border-color: var(--accent); color: var(--text); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+/* lesson: money flow */
+.hic1-stack { display: flex; height: 44px; border-radius: 10px; }
+.hic1-stack span { box-sizing: border-box; display: flex; align-items: center; justify-content: center; font: 700 13px/1 var(--mono); color: var(--text); border: 1.5px solid var(--c); background: color-mix(in srgb, var(--c) 40%, var(--card)); }
+.hic1-stack span:first-child { border-radius: 10px 0 0 10px; }
+.hic1-stack span:last-child { border-radius: 0 10px 10px 0; }
+.hic1-stack .blue { --c: var(--blue); } .hic1-stack .amber { --c: var(--amber); } .hic1-stack .green { --c: var(--green); }

@@ -1,0 +1,25 @@
+/* Semiconductors track — Advanced visuals (smc3-*). Shared pieces (smc-*) live in core.css. */
+
+/* ---------- supply risk: order bars ---------- */
+.smc3-vbar { position: absolute; left: 0; right: 0; bottom: 0; height: 0; border-radius: 6px 6px 2px 2px;
+  background: color-mix(in srgb, var(--red) 55%, var(--card)); transition: height var(--t); }
+#smc3-sr-v0 { background: color-mix(in srgb, var(--gray) 60%, var(--card)); }
+#smc3-sr-v1 { background: color-mix(in srgb, var(--blue) 55%, var(--card)); }
+#smc3-sr-v2 { background: color-mix(in srgb, var(--purple) 55%, var(--card)); }
+
+/* ---------- rules: screening lane and order tokens ---------- */
+.smc3-lane { border: 1.5px dashed var(--line-strong); border-radius: 14px; background: color-mix(in srgb, var(--surface-2) 45%, transparent); }
+.smc3-tok { font: 700 12px/1.2 var(--mono); text-align: center; padding: 7px 6px; border-radius: 10px; color: var(--text);
+  background: color-mix(in srgb, var(--blue) 18%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--blue) 60%, transparent); z-index: 3; }
+.smc3-tok.smc3-stop { background: color-mix(in srgb, var(--red) 22%, var(--card)); border-color: var(--red); }
+.smc3-tok.smc3-wait { background: color-mix(in srgb, var(--amber) 22%, var(--card)); border-color: var(--amber); }
+
+/* ---------- AI: confusion matrix ---------- */
+.smc3-cmh, .smc3-cmr { display: grid; grid-template-columns: 92px 1fr 1fr; gap: 6px; align-items: center; margin-top: 6px; }
+.smc3-cmh span { font: 600 11.5px/1.2 var(--mono); color: var(--muted); text-align: center; }
+.smc3-cmr > span { font: 600 11.5px/1.2 var(--mono); color: var(--muted); }
+.smc3-cell { --c: var(--gray); text-align: center; padding: 6px 4px; border-radius: 8px; background: color-mix(in srgb, var(--c) 16%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--c) 55%, transparent); }
+.smc3-cell.green { --c: var(--green); } .smc3-cell.amber { --c: var(--amber); } .smc3-cell.red { --c: var(--red); } .smc3-cell.gray { --c: var(--gray); }
+.smc3-cell small { display: block; font: 500 11px/1.2 var(--sans); color: var(--muted); }
+.smc3-cell b { display: block; font: 800 18px/1.2 var(--mono); color: var(--text); margin-top: 2px; }

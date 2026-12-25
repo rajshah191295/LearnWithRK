@@ -1,0 +1,41 @@
+/* Payments & Cards: shared styles for all four levels (core.css is loaded on every level), plus the
+ * Foundations lessons. Every class and id starts with pay-. Tone classes (gray/blue/...) set --c. */
+.pay-box { box-sizing: border-box; border-radius: 12px; padding: 8px 11px; display: flex; flex-direction: column; justify-content: center; gap: 3px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+  transition: opacity var(--t), transform var(--t), box-shadow var(--t), left var(--t), top var(--t); }
+.pay-box b { font: 700 14px/1.2 var(--sans); color: var(--text); }
+.pay-box small { font: 500 11.5px/1.3 var(--sans); color: var(--muted); }
+.pay-box.pay-on { border-color: var(--c); background: color-mix(in srgb, var(--c) 18%, var(--card)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 18%, transparent); }
+.pay-box.pay-dim { opacity: .45; }
+.pay-li { font: 500 12.5px/1.35 var(--sans); color: var(--text); padding: 4px 8px; margin-top: 4px; border-radius: 7px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); }
+.pay-li b { color: var(--c, var(--text)); }
+.pay-li.pay-mono { font-family: var(--mono); font-size: 12px; }
+.pay-card .hd { white-space: normal; }
+.pay-tag { text-align: center; font: 600 12px/1.3 var(--sans); padding: 5px 9px; border-radius: 999px; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card)); }
+.pay-wl { text-align: center; font: 500 11.5px/1.3 var(--sans); color: var(--muted); }
+.pay-title { font: 600 17px/1.3 var(--sans); color: var(--text); }
+.pay-title b { color: var(--accent); font-family: var(--mono); }
+.pay-read { font: 500 13px/1.4 var(--sans); padding: 8px 12px; }
+.pay-read b { font-family: var(--mono); color: var(--c, var(--text)); }
+.pay-bar { box-sizing: border-box; border-radius: 6px; background: color-mix(in srgb, var(--c, var(--blue)) 55%, var(--card)); border: 1.5px solid var(--c, var(--blue));
+  display: flex; align-items: center; justify-content: center; font: 600 12.5px/1.2 var(--mono); color: var(--text); white-space: nowrap;
+  transition: opacity var(--t), width var(--t), left var(--t), top var(--t), height var(--t); }
+.pay-val { text-align: center; font: 600 12.5px/1.3 var(--mono); color: var(--text); }
+.pay-lab { text-align: center; font: 500 11.5px/1.25 var(--sans); color: var(--muted); }
+.pay-frame { box-sizing: border-box; border: 2px dashed var(--line-strong); border-radius: 8px; }
+.pay-moral span { font-size: 15px; }
+.pay-meter { height: 14px; border-radius: 7px; margin-top: 6px; background: color-mix(in srgb, var(--gray) 22%, transparent); display: flex; overflow: hidden; }
+.pay-meter i { display: block; height: 100%; background: var(--c, var(--blue)); }
+.pay-meter i.pay-hold { background: repeating-linear-gradient(45deg, var(--amber) 0 6px, color-mix(in srgb, var(--amber) 45%, var(--card)) 6px 12px); }
+.pay-meter i.pay-used { background: var(--red); }
+.pay-row { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 6px; font: 500 12px/1.3 var(--sans); color: var(--text); padding: 4px 8px; border-radius: 6px; }
+.pay-row span:not(:first-child) { text-align: right; font-family: var(--mono); }
+.pay-kpi { box-sizing: border-box; border-radius: 12px; padding: 8px 12px; border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card)); }
+.pay-kpi .pay-kn { font: 600 12px/1.3 var(--sans); color: var(--muted); }
+.pay-kpi .pay-kv { font: 700 22px/1.2 var(--mono); color: var(--c, var(--text)); }
+.pay-kpi .pay-kf { font: 500 11px/1.3 var(--mono); color: var(--muted); }
+.pay-dot { border-radius: 50%; }
+/* Foundations: four-party diagram */
+#pay-fp-ask, #pay-fp-ok { z-index: 5; }

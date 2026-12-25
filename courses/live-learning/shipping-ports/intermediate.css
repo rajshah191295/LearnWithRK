@@ -1,0 +1,10 @@
+/* Shipping & Ports track: Intermediate lessons (shp2-). Shared classes are in core.css. */
+.shp2-stat .field, .shp2-info .shp-li { white-space: normal; }
+.shp2-stat .field { display: inline-flex; gap: 6px; margin-right: 16px; }
+.shp2-blk { box-sizing: border-box; border-radius: 8px; border: 1.5px solid var(--line-strong); background: var(--card); overflow: hidden;
+  display: flex; align-items: center; justify-content: center; font: 600 12px/1.2 var(--mono); color: var(--text); }
+.shp2-blk span { position: relative; z-index: 2; }
+.shp2-fill { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: color-mix(in srgb, var(--red) 34%, var(--card)); transition: height var(--t); }
+.shp2-blk.shp2-full .shp2-fill { height: 100%; }
+.shp2-goal { background: var(--amber); border-radius: 2px; z-index: 1; opacity: .8; }
+.shp2-stat .shp-li { display: inline-block; margin-right: 8px; }

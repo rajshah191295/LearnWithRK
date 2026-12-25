@@ -1,0 +1,37 @@
+/* Serverless on AWS track: shared lesson styles (used by every level). Every class and id starts with svl-. */
+.svl-n { box-sizing: border-box; padding: 8px 11px; }
+.svl-n .hd { margin-bottom: 3px; font-size: 13.5px; }
+.svl-b { font: 13.5px/1.4 var(--sans); color: var(--text); }
+.svl-b code, .svl-m { font: 12px/1.35 var(--mono); }
+.svl-b .field { margin-top: 3px; padding: 4px 7px; font-size: 12px; }
+.svl-l { font-size: 13px; white-space: normal; line-height: 1.3; }
+.svl-l.svl-r { text-align: right; }
+.svl-rg { box-sizing: border-box; }
+.svl-dim { opacity: .45; }
+.svl-bar { display: flex; align-items: center; gap: 8px; font: 12.5px/1.2 var(--sans); color: var(--text); }
+.svl-bl { flex: none; width: 34%; color: var(--muted); }
+.svl-bt { flex: 1; height: 12px; border-radius: 6px; background: var(--surface-2); }
+.svl-bt i { display: block; height: 100%; width: 0; border-radius: 6px; background: var(--c, var(--blue)); transition: width calc(.8s / var(--spd)) ease; }
+.svl-bv { flex: none; min-width: 64px; text-align: right; font: 600 12.5px/1 var(--mono); color: var(--c, var(--text)); }
+.svl-row { display: flex; align-items: center; box-sizing: border-box; height: 28px; padding: 0 6px; border-radius: 8px;
+  font: 12px/1 var(--mono); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card)); }
+.svl-row.svl-head { border: 0; background: none; color: var(--muted); font-weight: 600; font-size: 11.5px; }
+.svl-c { flex: none; box-sizing: border-box; padding: 0 4px; }
+.svl-c.r { text-align: right; }
+.svl-c b { color: var(--c, var(--text)); }
+.svl-cell { box-sizing: border-box; width: 30px; height: 30px; border-radius: 6px;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 22%, var(--card)); }
+.svl-msg { box-sizing: border-box; width: 34px; height: 30px; border-radius: 6px; text-align: center;
+  font: 600 11px/27px var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 18%, var(--card)); }
+.svl-big { font: 700 22px/1.1 var(--mono); color: var(--c, var(--text)); }
+.svl-split { display: flex; height: 22px; border-radius: 7px; overflow: hidden; background: var(--surface-2); }
+.svl-split i { display: block; height: 100%; transition: width calc(.8s / var(--spd)) ease; }
+.svl-split i:first-child { background: var(--green); }
+.svl-split i:last-child { background: var(--amber); }
+#svl-sb-q, #svl-sb-fn { min-height: 110px; }
+#svl-sb-dlq { min-height: 96px; }

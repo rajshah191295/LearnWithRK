@@ -1,0 +1,94 @@
+/* Fashion & Apparel track: shared stage styles (used by all four level files) + Foundations lessons.
+ * Every class and id starts with tfashion-. Tone classes (gray/blue/...) set --c; rules read var(--c, fallback). */
+
+/* ---------- shared text ---------- */
+.tfashion-li { font: 500 13px/1.35 var(--sans); color: var(--text); padding: 5px 9px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); white-space: normal; }
+.tfashion-li b { font-weight: 700; }
+.tfashion-li.tfashion-good { background: color-mix(in srgb, var(--green) 16%, transparent); }
+.tfashion-li.tfashion-bad { background: color-mix(in srgb, var(--red) 13%, transparent); }
+.tfashion-side .hd, .tfashion-card .hd { white-space: normal; }
+.tfashion-card .tfashion-li:first-child { margin-top: 0; }
+.tfashion-cap { font: 600 13px/1.3 var(--mono); color: var(--muted); white-space: normal; }
+.tfashion-jp { font: 700 14px/1.3 var(--sans); color: var(--text); }
+.tfashion-ro { font: 500 12px/1.3 var(--mono); color: var(--c, var(--accent)); }
+.tfashion-en { font: 500 12px/1.3 var(--sans); color: var(--muted); }
+.tfashion-moral span { font-size: 15px; }
+.tfashion-tag {
+  box-sizing: border-box; text-align: center; font: 600 12px/1.3 var(--mono); padding: 4px 8px; border-radius: 12px; z-index: 4;
+  color: var(--text); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card)); white-space: normal;
+}
+.tfashion-tag b { color: var(--c, var(--text)); }
+.tfashion-flag { font: 700 11.5px/1.2 var(--mono); color: var(--c, var(--text)); white-space: nowrap; z-index: 5; }
+
+/* ---------- flow nodes ---------- */
+.tfashion-node {
+  box-sizing: border-box; border-radius: 12px; z-index: 3; text-align: center; padding: 6px 6px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.tfashion-node b { font: 700 13px/1.2 var(--sans); color: var(--text); }
+.tfashion-node small { font: 500 11px/1.25 var(--mono); color: var(--muted); }
+.tfashion-node.tfashion-on {
+  border-color: var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 18%, var(--card));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--gray)) 16%, transparent);
+}
+.tfashion-dim { opacity: .3; }
+
+/* ---------- metric tiles ---------- */
+.tfashion-tile {
+  box-sizing: border-box; border-radius: 12px; padding: 7px 10px; text-align: center; z-index: 3;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.tfashion-tile small { display: block; font: 600 11.5px/1.25 var(--mono); color: var(--muted); }
+.tfashion-tile b { display: block; font: 800 19px/1.2 var(--sans); color: var(--text); letter-spacing: -.01em; }
+.tfashion-tile i { display: block; font: 500 11.5px/1.25 var(--sans); font-style: normal; color: var(--c, var(--muted)); }
+
+/* ---------- columns, bars, axes ---------- */
+.tfashion-col {
+  box-sizing: border-box; border-radius: 6px; z-index: 2;
+  background: color-mix(in srgb, var(--c, var(--gray)) 42%, var(--card)); border: 1.5px solid var(--c, var(--gray));
+  transition: height var(--t), top var(--t), opacity var(--t), transform var(--t);
+}
+.tfashion-val { font: 700 12.5px/1.2 var(--mono); color: var(--text); text-align: center; }
+.tfashion-xl { font: 600 11.5px/1.2 var(--sans); color: var(--muted); text-align: center; white-space: normal; }
+.tfashion-axis { border-top: 1.5px solid var(--line-strong); }
+.tfashion-axisv { border-left: 1.5px solid var(--line-strong); }
+.tfashion-tick { font: 600 11px/1.2 var(--mono); color: var(--muted); text-align: center; }
+.tfashion-tick.tfashion-r { text-align: right; }
+.tfashion-seg {
+  box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 6px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 32%, var(--card)); border: 1.5px solid var(--c, var(--gray)); border-radius: 6px;
+}
+.tfashion-seg span { font: 700 12.5px/1.2 var(--mono); color: var(--text); }
+.tfashion-bar {
+  box-sizing: border-box; border-radius: 6px; display: flex; align-items: center; justify-content: flex-end; padding: 0 6px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 40%, var(--card)); border: 1.5px solid var(--c, var(--gray));
+  transition: width var(--t), left var(--t), top var(--t), height var(--t), opacity var(--t), transform var(--t);
+}
+.tfashion-bar span { font: 700 11.5px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.tfashion-vbar span { position: absolute; left: -10px; right: -10px; top: -17px; text-align: center; font: 700 11.5px/1 var(--mono); color: var(--text); }
+.tfashion-blab { font: 600 12.5px/1.2 var(--sans); color: var(--text); }
+.tfashion-blab b { display: block; color: var(--c, var(--text)); }
+.tfashion-blab small { display: block; font: 500 11px/1.2 var(--mono); color: var(--muted); }
+
+/* ---------- Gantt (season calendar) ---------- */
+.tfashion-yr { font: 700 12px/1 var(--mono); color: var(--text); border-left: 1.5px solid var(--line-strong); padding-left: 4px; }
+.tfashion-mon { font: 600 11px/1 var(--mono); color: var(--muted); text-align: center; }
+.tfashion-mon.tfashion-jan { color: var(--text); }
+.tfashion-plab { font: 600 11.5px/20px var(--sans); color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tfashion-gbar { box-sizing: border-box; border-radius: 5px; background: color-mix(in srgb, var(--c, var(--gray)) 45%, var(--card)); border: 1.5px solid var(--c, var(--gray)); }
+.tfashion-glab { display: flex; align-items: center; padding: 0 6px; }
+.tfashion-glab span { font: 600 11px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.tfashion-vline { background: var(--c, var(--red)); z-index: 4; border-radius: 1px; }
+
+/* ---------- business-model map ---------- */
+.tfashion-dot { box-sizing: border-box; border-radius: 50%; background: color-mix(in srgb, var(--c, var(--gray)) 35%, transparent); border: 2px solid var(--c, var(--gray)); z-index: 3; }
+.tfashion-tbl { width: 100%; border-collapse: collapse; font: 500 12.5px/1.3 var(--sans); color: var(--text); }
+.tfashion-tbl th { font: 700 12.5px/1.25 var(--sans); color: var(--c, var(--text)); text-align: center; padding: 4px 4px 6px; }
+.tfashion-tbl td { text-align: center; padding: 6px 4px; border-top: 1px solid var(--line); font-family: var(--mono); }
+.tfashion-tbl td:first-child { text-align: left; font: 600 12px/1.3 var(--sans); color: var(--muted); }
+.tfashion-tbl tr:last-child td { font: 500 11.5px/1.25 var(--sans); }
+.tfashion-chase { z-index: 5; }

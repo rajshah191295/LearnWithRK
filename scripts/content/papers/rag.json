@@ -1,0 +1,76 @@
+{
+  "id": "rag",
+  "kind": "paper",
+  "year": 2020,
+  "authors": "Lewis et al.",
+  "org": "Facebook AI Research, University College London, New York University",
+  "venue": "NeurIPS 2020",
+  "url": "https://arxiv.org/abs/2005.11401",
+  "family": "retrieval",
+  "builds": ["dpr", "bert"],
+  "tracks": ["rag", "llm", "nlp"],
+  "title": ["Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks", "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks（検索拡張生成）"],
+  "short": ["RAG", "RAG"],
+  "one": [
+    "A text generator that first retrieves relevant Wikipedia passages and then writes its answer from them gave more accurate, more specific answers than a generator that relied only on what it had memorised.",
+    "まず関連する Wikipedia の文章を検索し、それをもとに答えを書く生成モデルは、記憶した知識だけに頼る生成モデルより、正確で具体的な答えを出せることを示しました。"
+  ],
+  "problem": [
+    "Pre-trained language models store facts in their weights, but that memory is hard to inspect, hard to update and prone to made-up answers. Retrieval-based systems could look up facts, but mostly extracted spans of text rather than writing free answers, and were often built as separate parts trained apart.",
+    "事前学習済みの言語モデルは事実を重みの中に蓄えますが、その記憶は中身を確かめにくく、更新もしにくく、でっち上げの答えを出しがちです。検索を使うシステムは事実を調べられましたが、多くは文章の一部を抜き出すだけで自由に答えを書けず、別々に学習した部品の組み合わせであることが多くありました。"
+  ],
+  "idea": [
+    "Join two kinds of memory. **Parametric memory** is a sequence-to-sequence generator (BART) whose knowledge is in its weights. **Non-parametric memory** is a dense vector index of Wikipedia, searched with a DPR retriever. The generator writes its output while conditioning on the retrieved passages, and retriever and generator are fine-tuned together.",
+    "2 種類の記憶を組み合わせます。**パラメトリック記憶**は、知識を重みに持つ系列変換の生成モデル（BART）です。**ノンパラメトリック記憶**は Wikipedia の密ベクトル索引で、DPR の検索器で検索します。生成モデルは検索した文章を条件として出力を書き、検索器と生成モデルを一緒にファインチューニングします。"
+  ],
+  "how": [
+    ["Split Wikipedia into short passages of about 100 words and encode each one into a vector with the DPR passage encoder; build an index of these vectors.", "Wikipedia を約 100 語の短い文章に分け、DPR の文章エンコーダでそれぞれをベクトルにし、そのベクトルの索引を作ります。"],
+    ["Encode the input question with the DPR query encoder and fetch the top few passages by inner product.", "入力された質問を DPR の質問エンコーダでベクトルにし、内積の大きい上位数件の文章を取り出します。"],
+    ["Give each retrieved passage together with the input to BART, which generates the output text.", "取り出した各文章を入力と一緒に BART に渡し、BART が出力の文章を生成します。"],
+    ["Combine the passages by treating the chosen document as a hidden variable: **RAG-Sequence** uses one passage for the whole answer, **RAG-Token** can switch passages for each word.", "選ばれる文書を隠れ変数とみなして、文章どうしを組み合わせます。**RAG-Sequence** は答え全体で 1 つの文章を使い、**RAG-Token** は単語ごとに別の文章を使えます。"],
+    ["Fine-tune the query encoder and the generator end to end on each task; the passage index stays fixed, so it never has to be rebuilt during training.", "各タスクで質問エンコーダと生成モデルを一体でファインチューニングします。文章の索引は固定のままなので、学習中に作り直す必要はありません。"]
+  ],
+  "results": [
+    ["RAG set new best results on several open-domain question-answering tests, including Natural Questions, WebQuestions and CuratedTrec.", "RAG は Natural Questions、WebQuestions、CuratedTrec など、いくつかのオープンドメイン質問応答のテストで当時の最高結果を出しました。"],
+    ["In question generation, human judges found RAG's text more factual and more specific than BART without retrieval.", "質問文の生成では、人の評価者が、検索なしの BART より RAG の文章のほうが事実に忠実で具体的だと判断しました。"],
+    ["Swapping in an index built from a newer Wikipedia snapshot updated the model's answers about world events with no retraining.", "より新しい Wikipedia から作った索引に入れ替えるだけで、再学習なしに世の中の出来事についてのモデルの答えが更新されました。"]
+  ],
+  "why": [
+    "The name and the basic recipe, retrieve then generate, became the standard way to connect language models to private documents and fresh information. Most chat assistants that cite sources or answer from company documents use some form of RAG.",
+    "この名前と、検索してから生成するという基本の手順は、言語モデルを社内文書や新しい情報につなぐ標準的な方法になりました。出典を示したり社内文書から答えたりするチャットアシスタントの多くは、何らかの形の RAG を使っています。"
+  ],
+  "limits": [
+    ["If the retriever brings back the wrong passages, the generator may still answer confidently from them or from its own memory.", "検索器が間違った文章を取ってくると、生成モデルはそれや自分の記憶をもとに、自信ありげに答えてしまうことがあります。"],
+    ["The passage index was frozen, so the document encoder did not learn from the task, and the index itself takes a lot of memory.", "文章の索引は固定されていたため、文書エンコーダはタスクから学ばず、索引そのものも多くのメモリを使います。"]
+  ],
+  "next": [
+    ["REALM and later Atlas and RETRO explored training retrieval into the model itself, including during pre-training.", "REALM、その後の Atlas や RETRO は、事前学習を含め、検索をモデル自体の学習に組み込む方法を探りました。"],
+    ["Practical RAG systems now pair large chat models with vector databases, hybrid keyword and dense search, and rerankers.", "実用的な RAG システムは今では、大きなチャットモデルにベクトルデータベース、キーワードと密ベクトルを合わせたハイブリッド検索、再順位付けを組み合わせています。"],
+    ["Agents use retrieval as one tool among many, deciding when and what to search, as in ReAct.", "エージェントは ReAct のように、検索を多くのツールの 1 つとして使い、いつ何を検索するかを自分で決めます。"]
+  ],
+  "read": [
+    ["Start with the overview figure that shows the retriever, the index and the generator in one picture.", "検索器・索引・生成モデルを 1 枚にまとめた概要図から始めましょう。"],
+    ["Read the methods part that defines RAG-Sequence and RAG-Token, and compare the two formulas.", "RAG-Sequence と RAG-Token を定義した手法の部分を読み、2 つの式を比べてください。"],
+    ["Then read the open-domain QA results and the experiment where the index is swapped.", "次に、オープンドメイン質問応答の結果と、索引を入れ替える実験を読みます。"]
+  ],
+  "terms": [
+    {"t": ["Parametric memory", "パラメトリック記憶"], "d": ["Knowledge stored inside a model's weights during training.", "学習の間にモデルの重みの中に蓄えられた知識。"]},
+    {"t": ["Non-parametric memory", "ノンパラメトリック記憶"], "d": ["Knowledge kept outside the model, such as a document index, that can be searched and replaced.", "文書の索引のように、モデルの外に置かれ、検索したり入れ替えたりできる知識。"]},
+    {"t": ["Retriever", "検索器（リトリーバー）"], "d": ["The part that finds the passages most relevant to an input.", "入力に最も関係のある文章を見つける部分。"]},
+    {"t": ["Open-domain QA", "オープンドメイン質問応答"], "d": ["Answering factual questions on any topic without being given the passage that contains the answer.", "答えを含む文章を与えられずに、どんな話題の事実の質問にも答えるタスク。"]}
+  ],
+  "quiz": [
+    {"q": ["What are the two kinds of memory in RAG?", "RAG の 2 種類の記憶は何ですか？"],
+     "o": [["Short-term and long-term", "短期と長期"], ["Model weights and a searchable document index", "モデルの重みと検索できる文書の索引"], ["CPU and GPU memory", "CPU と GPU のメモリ"], ["Encoder and decoder", "エンコーダとデコーダ"]],
+     "a": 1,
+     "e": ["Parametric memory lives in BART's weights; non-parametric memory is the Wikipedia index.", "パラメトリック記憶は BART の重みにあり、ノンパラメトリック記憶は Wikipedia の索引です。"]},
+    {"q": ["How did RAG update its knowledge of world events?", "RAG は世の中の出来事についての知識をどう更新しましたか？"],
+     "o": [["By retraining from scratch", "ゼロから再学習して"], ["By fine-tuning on news", "ニュースでファインチューニングして"], ["By swapping in a newer document index", "新しい文書の索引に入れ替えて"], ["It could not update", "更新できなかった"]],
+     "a": 2,
+     "e": ["Replacing the index changed what it retrieved, and so its answers, with no training.", "索引を入れ替えると検索される内容が変わり、学習なしに答えも変わりました。"]},
+    {"q": ["What is the difference between RAG-Sequence and RAG-Token?", "RAG-Sequence と RAG-Token の違いは何ですか？"],
+     "o": [["RAG-Token can use a different passage for each word", "RAG-Token は単語ごとに別の文章を使える"], ["RAG-Token does not retrieve", "RAG-Token は検索しない"], ["RAG-Sequence uses no generator", "RAG-Sequence は生成モデルを使わない"], ["They use different encyclopedias", "使う百科事典が違う"]],
+     "a": 0,
+     "e": ["RAG-Sequence keeps one passage for the whole output; RAG-Token mixes passages word by word.", "RAG-Sequence は出力全体で 1 つの文章を使い、RAG-Token は単語ごとに文章を混ぜます。"]}
+  ]
+}

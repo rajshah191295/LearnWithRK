@@ -1,0 +1,25 @@
+/* Food & Beverage track: Intermediate lessons. Every class and id starts with tfoodbevera-.
+ * Shared kit styles (node, tile, tag, bar, seg, tbl) live in core.css. */
+
+/* menu engineering chart */
+.tfoodbevera-dot {
+  box-sizing: border-box; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 4;
+  font: 700 12px/1 var(--mono); color: var(--text);
+  border: 2px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 35%, var(--card));
+  transition: background var(--t), border-color var(--t), opacity var(--t);
+}
+.tfoodbevera-hline { border-top: 2px dashed color-mix(in srgb, var(--accent) 70%, transparent); z-index: 2; }
+.tfoodbevera-vline { border-left: 2px dashed color-mix(in srgb, var(--accent) 70%, transparent); z-index: 2; }
+.tfoodbevera-r { text-align: right; }
+#tfoodbevera-m1-tbl .tfoodbevera-tbl { font-size: 12px; }
+#tfoodbevera-m1-tbl .tfoodbevera-tbl td, #tfoodbevera-m1-tbl .tfoodbevera-tbl th { padding: 2px 5px; }
+
+/* order to kitchen */
+.tfoodbevera-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.tfoodbevera-chips .chip { padding: 2px 7px; font-size: 12px; }
+.tfoodbevera-chips .chip.tfoodbevera-late { --c: var(--red); border-color: var(--red); color: var(--red); font-weight: 800; }
+
+/* food cost gap */
+.tfoodbevera-op { font: 800 24px/1 var(--sans); color: var(--muted); text-align: center; }
+#tfoodbevera-m1-tbl .tfoodbevera-tbl th:nth-child(2), #tfoodbevera-m1-tbl .tfoodbevera-tbl td:nth-child(2) { text-align: left; }
+#tfoodbevera-m2-tt .tfoodbevera-chips .chip { padding: 1px 6px; font-size: 11.5px; }

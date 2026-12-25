@@ -1,0 +1,6 @@
+/* Aerospace & Defence Basics track: Advanced lessons (ids and classes aea-). Shared kit classes (aes-) live in core.css. */
+.aea-dot { box-sizing: border-box; border-radius: 50%; z-index: 4; border: 2px solid var(--c, var(--blue)); background: color-mix(in srgb, var(--c, var(--blue)) 45%, var(--card)); }
+.aea-limit { background: var(--red); border-radius: 2px; z-index: 2; }
+#aea-ce-tbl, #aea-qr-tbl { padding: 6px 8px; border-radius: 10px; background: var(--card); border: 1.5px solid var(--line); }
+#aea-ce-tbl sup { font-size: 9px; }
+#aea-ce-fleet sup { font-size: 9px; }

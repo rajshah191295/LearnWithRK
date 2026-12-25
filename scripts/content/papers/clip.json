@@ -1,0 +1,78 @@
+{
+  "id": "clip",
+  "kind": "paper",
+  "year": 2021,
+  "authors": "Radford et al.",
+  "org": "OpenAI",
+  "venue": "ICML 2021",
+  "url": "https://arxiv.org/abs/2103.00020",
+  "family": "vision",
+  "builds": ["vit", "attention"],
+  "tracks": ["multimodal-ai", "cv", "generative-media"],
+  "title": ["Learning Transferable Visual Models From Natural Language Supervision", "Learning Transferable Visual Models From Natural Language Supervision（CLIP）"],
+  "short": ["CLIP", "CLIP"],
+  "one": [
+    "Training an image encoder and a text encoder to match hundreds of millions of images with their captions gives a model that can classify images into almost any categories you name in words, with no task-specific training.",
+    "数億組の画像とキャプションを対応付けるように画像エンコーダとテキストエンコーダを学習すると、タスク専用の学習なしに、言葉で挙げたほぼどんなカテゴリにも画像を分類できるモデルができることを示しました。"
+  ],
+  "problem": [
+    "Computer vision models were trained on fixed label sets, such as the 1,000 ImageNet classes. Adding a new category meant collecting and labelling new data and retraining. Models also tended to break when images looked different from their training set, for example sketches instead of photos.",
+    "コンピュータビジョンのモデルは、ImageNet の 1,000 クラスのような固定のラベルの集合で学習されていました。新しいカテゴリを加えるには、データを集めてラベルを付け、学習し直す必要がありました。また、写真ではなくスケッチのように、学習データと見た目が違う画像ではうまく動かなくなりがちでした。"
+  ],
+  "idea": [
+    "Learn from natural language instead of fixed labels. Collect a huge set of image and text pairs from the internet and train with a **contrastive** goal: in each batch, the model must tell which caption belongs to which image. Because the label is free text, any category can later be described in words.",
+    "固定のラベルではなく自然言語から学びます。インターネットから画像とテキストの組を大量に集め、**対照学習**の目標で学習します。各バッチで、どのキャプションがどの画像のものかをモデルが見分けなければなりません。ラベルが自由なテキストなので、後からどんなカテゴリでも言葉で表せます。"
+  ],
+  "how": [
+    ["Gather about 400 million image and text pairs from the web.", "Web から約 4 億組の画像とテキストの組を集めます。"],
+    ["Encode images with a ResNet or a Vision Transformer, and text with a Transformer; project both into the same vector space.", "画像を ResNet か Vision Transformer で、テキストを Transformer でエンコードし、両方を同じベクトル空間に射影します。"],
+    ["For a batch of N pairs, compute all N × N image-text similarities; train so the N true pairs score high and all other pairs score low, in both directions.", "N 組のバッチで N × N 通りすべての画像とテキストの類似度を計算し、本当の N 組のスコアが高く、他のすべての組のスコアが低くなるよう、画像側とテキスト側の両方向から学習します。"],
+    ["For **zero-shot classification**, turn each class name into a sentence such as 'a photo of a dog', encode them all, and pick the class whose text vector is closest to the image vector.", "**ゼロショット分類**では、各クラス名を「a photo of a dog（犬の写真）」のような文にしてすべてエンコードし、画像のベクトルに最も近いテキストのベクトルのクラスを選びます。"],
+    ["Test on many datasets without using their training data, and compare with models trained directly on them.", "多くのデータセットで、その学習データを使わずにテストし、それらで直接学習したモデルと比べます。"]
+  ],
+  "results": [
+    ["Zero-shot CLIP matched the accuracy of the original ResNet-50 on ImageNet (about 76%) without using any of ImageNet's labelled training images.", "ゼロショットの CLIP は、ImageNet のラベル付き学習画像を 1 枚も使わずに、元の ResNet-50 と同じ精度（約 76%）を ImageNet で達成しました。"],
+    ["It was much more robust when the image style changed, for example on sketches and other ImageNet variants, than models trained only on ImageNet.", "スケッチや ImageNet の変種のように画像のスタイルが変わったとき、ImageNet だけで学習したモデルよりずっと頑健でした。"],
+    ["The contrastive goal was clearly more efficient than training the model to generate the exact caption words.", "対照学習の目標は、キャプションの単語をそのまま生成するように学習するより、明らかに効率的でした。"]
+  ],
+  "why": [
+    "CLIP's shared image-text space is used everywhere: as the text encoder in Stable Diffusion, for image search, for filtering datasets, and as the vision part of many multimodal chat models. It showed that web-scale text can replace hand-made labels for vision.",
+    "CLIP の画像とテキストの共通空間はあらゆる所で使われています。Stable Diffusion のテキストエンコーダ、画像検索、データセットの選別、そして多くのマルチモーダルなチャットモデルの視覚部分です。Web 規模のテキストが、視覚の分野で手作りのラベルの代わりになることを示しました。"
+  ],
+  "limits": [
+    ["It was weak at counting objects, fine-grained categories (such as car models) and abstract tasks, and did poorly on simple handwritten digits.", "物の数を数えること、車種のような細かなカテゴリ、抽象的なタスクが苦手で、単純な手書き数字でも成績が良くありませんでした。"],
+    ["Zero-shot accuracy depends on how the prompt sentence is worded.", "ゼロショットの精度は、プロンプトの文の書き方に左右されます。"],
+    ["Learning from unfiltered web data brought social biases, which the authors examined and reported.", "選別していない Web のデータから学ぶため社会的な偏りが入り込み、著者たちはそれを調べて報告しました。"]
+  ],
+  "next": [
+    ["ALIGN and open reproductions such as OpenCLIP trained similar models on even larger data.", "ALIGN や OpenCLIP などのオープンな再現は、さらに大きなデータで同様のモデルを学習しました。"],
+    ["DALL·E 2 and Stable Diffusion used CLIP's embeddings to guide image generation.", "DALL·E 2 や Stable Diffusion は CLIP の埋め込みを使って画像生成を導きました。"],
+    ["Vision-language models such as LLaVA connected a CLIP image encoder to a large language model.", "LLaVA などの視覚言語モデルは、CLIP の画像エンコーダを大規模言語モデルにつなぎました。"]
+  ],
+  "read": [
+    ["Start with the overview figure showing contrastive pre-training and zero-shot classification.", "対照学習による事前学習とゼロショット分類を示した概要図から始めましょう。"],
+    ["Read the short pseudocode for the training loss; it fits in a few lines.", "学習の損失を示した短い疑似コードを読みます。数行に収まっています。"],
+    ["Read the zero-shot results and the robustness analysis on shifted datasets.", "ゼロショットの結果と、分布がずれたデータセットでの頑健性の分析を読みます。"],
+    ["Do not skip the limitations and broader impacts parts; they are unusually detailed.", "限界と社会的影響の部分は飛ばさないでください。珍しく詳しく書かれています。"]
+  ],
+  "terms": [
+    {"t": ["Contrastive learning", "対照学習"], "d": ["Training that pulls matching pairs together in vector space and pushes non-matching pairs apart.", "対応する組をベクトル空間で近づけ、対応しない組を遠ざける学習。"]},
+    {"t": ["Zero-shot classification", "ゼロショット分類"], "d": ["Classifying into categories the model was never explicitly trained on, here by comparing with text descriptions.", "モデルが明示的に学習していないカテゴリに分類すること。ここではテキストの説明と比べて行います。"]},
+    {"t": ["Embedding space", "埋め込み空間"], "d": ["A vector space where similar items, here images and texts, end up close together.", "似たもの（ここでは画像とテキスト）が近くに来るようなベクトル空間。"]},
+    {"t": ["Distribution shift", "分布のずれ"], "d": ["When test data looks different from training data, such as sketches instead of photos.", "写真ではなくスケッチのように、テストデータが学習データと違って見えること。"]}
+  ],
+  "quiz": [
+    {"q": ["What is CLIP trained to do?", "CLIP は何をするように学習されますか？"],
+     "o": [["Generate captions word by word", "キャプションを 1 語ずつ生成する"], ["Match each image with its own caption within a batch", "バッチ内で各画像を自分のキャプションと対応付ける"], ["Predict 1,000 ImageNet labels", "ImageNet の 1,000 ラベルを予測する"], ["Draw images from text", "テキストから画像を描く"]],
+     "a": 1,
+     "e": ["The contrastive goal scores true image-text pairs higher than all mismatched pairs.", "対照学習の目標では、本当の画像とテキストの組を、対応しないすべての組より高く採点します。"]},
+    {"q": ["How does CLIP classify an image into new categories?", "CLIP はどうやって画像を新しいカテゴリに分類しますか？"],
+     "o": [["It retrains on each category", "カテゴリごとに学習し直す"], ["It asks a human", "人に聞く"], ["It compares the image vector with vectors of text prompts for each class", "画像のベクトルを、各クラスのテキストプロンプトのベクトルと比べる"], ["It counts pixels", "ピクセルを数える"]],
+     "a": 2,
+     "e": ["Each class becomes a sentence; the closest sentence wins.", "各クラスを文にし、最も近い文のクラスを選びます。"]},
+    {"q": ["Which task was CLIP notably weak at?", "CLIP が特に苦手だったタスクはどれですか？"],
+     "o": [["Counting objects in an image", "画像内の物の数を数えること"], ["Recognising common objects in photos", "写真の中のよくある物を認識すること"], ["Matching images with captions", "画像とキャプションを対応付けること"], ["Handling sketches of common objects", "よくある物のスケッチを扱うこと"]],
+     "a": 0,
+     "e": ["Counting, fine-grained categories and abstract tasks were weak spots.", "数を数えること、細かなカテゴリ、抽象的なタスクが弱点でした。"]}
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "cli-expense-tracker",
+  "group": "beginner",
+  "level": "beginner",
+  "school": "software",
+  "hours": 10,
+  "stack": ["Python", "argparse", "sqlite3", "csv", "pytest"],
+  "skills": [
+    ["Command-line interfaces", "コマンドラインインターフェース"],
+    ["File and database storage", "ファイルとデータベースへの保存"],
+    ["Input validation", "入力の検証"],
+    ["Python testing", "Python のテスト"],
+    ["Dates and money in code", "コードで扱う日付と金額"]
+  ],
+  "title": ["Command-line expense tracker", "コマンドラインの家計簿ツール"],
+  "summary": [
+    "A Python tool you run in the terminal to record spending and see a summary for each month.",
+    "ターミナルで動かして支出を記録し、月ごとの集計を見られる Python ツールを作ります。"
+  ],
+  "learn": [
+    ["Design subcommands and options with `argparse`", "`argparse` でサブコマンドとオプションを設計する"],
+    ["Store records in SQLite with the built-in `sqlite3` module and parameterised queries", "標準の `sqlite3` モジュールとパラメータ付きクエリで SQLite にデータを保存する"],
+    ["Check user input and show clear error messages instead of stack traces", "ユーザーの入力を検証し、スタックトレースではなく分かりやすいエラーを表示する"],
+    ["Handle money with `Decimal` or whole cents so totals are exact", "金額を `Decimal` か整数の「銭・セント」で扱い、合計を正確にする"],
+    ["Write `pytest` tests for the logic, separate from the command line", "コマンドラインとは分けたロジックに `pytest` のテストを書く"]
+  ],
+  "build": [
+    ["`add`: record an amount, a category, an optional note and a date (today by default)", "`add`：金額、カテゴリ、任意のメモ、日付（既定は今日）を記録"],
+    ["`list`: show expenses, filtered by month or category", "`list`：月やカテゴリで絞り込んで支出を表示"],
+    ["`delete`: remove one expense by its id", "`delete`：ID を指定して支出を 1 件削除"],
+    ["`summary`: totals per category for a month, with the month’s grand total", "`summary`：ある月のカテゴリ別合計と、その月の総額"],
+    ["`export`: write all expenses to a CSV file", "`export`：すべての支出を CSV ファイルに書き出す"],
+    ["A `--help` text for every command", "すべてのコマンドに `--help` の説明"]
+  ],
+  "before": ["sql", "git"],
+  "steps": [
+    {"t": ["Design the commands", "コマンドを設計する"],
+     "d": ["Write in your README how each command will be typed, for example `expense add 12.50 food --note lunch`. Decide what one record holds: id, date, amount, category, note.",
+           "README に各コマンドの打ち方を書きます（例：`expense add 12.50 food --note lunch`）。1 件の記録に何を持たせるか（ID、日付、金額、カテゴリ、メモ）を決めます。"]},
+    {"t": ["Set up the project", "プロジェクトを準備する"],
+     "d": ["Create a virtual environment with `python -m venv`, a package folder, and an entry point you can run with `python -m expense`. Running it with no arguments should print the help.",
+           "`python -m venv` で仮想環境を作り、パッケージ用のフォルダと、`python -m expense` で動かせる入り口を用意します。引数なしで実行するとヘルプが出れば OK です。"]},
+    {"t": ["Store the data", "データを保存する"],
+     "d": ["Write a small storage module that creates the SQLite table if it does not exist, and has functions to add, list, delete and sum. Always pass values with `?` placeholders. Store amounts as integer cents.",
+           "テーブルがなければ作成し、追加・一覧・削除・合計の関数を持つ小さな保存用モジュールを作ります。値は必ず `?` のプレースホルダーで渡します。金額は整数（最小単位）で保存します。"]},
+    {"t": ["Wire up argparse", "argparse をつなぐ"],
+     "d": ["Add one subparser per command. Use `type=` and `choices=` so argparse rejects bad input for you. Check that `add` with a negative amount or a bad date gives a short, friendly error.",
+           "コマンドごとにサブパーサーを作ります。`type=` と `choices=` を使えば、不正な入力は argparse が弾いてくれます。`add` に負の金額や不正な日付を渡したとき、短く分かりやすいエラーが出るか確認します。"]},
+    {"t": ["Build the monthly summary", "月次集計を作る"],
+     "d": ["Use SQL `GROUP BY` on category for one month, and print a neat table with aligned columns and a total line. Add a few test expenses by hand and check the numbers with a calculator.",
+           "1 か月分を SQL の `GROUP BY` でカテゴリ別に集計し、列のそろった表と合計行を表示します。手で数件の支出を入れ、電卓で数字を確かめます。"]},
+    {"t": ["Export to CSV", "CSV に書き出す"],
+     "d": ["Use the `csv` module to write a header row and one row per expense. Open the file in a spreadsheet program and check that dates, amounts and notes with commas look right.",
+           "`csv` モジュールで、見出し行と支出 1 件ごとの行を書き出します。表計算ソフトで開き、日付・金額・カンマを含むメモが正しく表示されるか確認します。"]},
+    {"t": ["Test it", "テストする"],
+     "d": ["Write `pytest` tests for the storage and summary functions using a temporary database file (the `tmp_path` fixture). Run them after every change.",
+           "一時的なデータベースファイル（`tmp_path` フィクスチャ）を使い、保存と集計の関数に `pytest` のテストを書きます。変更のたびに実行します。"]}
+  ],
+  "done": [
+    ["Data added in one run is still there in the next run", "ある実行で追加したデータが次の実行でも残っている"],
+    ["`summary` totals match a hand calculation to the last cent", "`summary` の合計が手計算と最後の 1 円（1 セント）まで一致する"],
+    ["Bad input (text as the amount, a date like 2026-13-40) prints an error, not a traceback", "不正な入力（金額に文字、2026-13-40 のような日付）でトレースバックではなくエラー文が出る"],
+    ["The exported CSV opens in a spreadsheet with correct columns", "書き出した CSV が表計算ソフトで正しい列のまま開ける"],
+    ["`pytest` passes with at least 6 tests", "`pytest` が 6 件以上のテストで成功する"]
+  ],
+  "pitfalls": [
+    ["Using `float` for money: 0.1 + 0.2 is not exactly 0.3. Use integer cents or `Decimal`.", "金額に `float` を使うこと。0.1 + 0.2 はぴったり 0.3 になりません。整数の最小単位か `Decimal` を使います。"],
+    ["Building SQL with f-strings. A note with a quote mark breaks it and opens the door to SQL injection. Use `?` placeholders.", "f 文字列で SQL を組み立てること。引用符を含むメモで壊れ、SQL インジェクションの危険もあります。`?` のプレースホルダーを使います。"],
+    ["Mixing printing and logic in one function, so nothing can be tested. Return values, and print only in the CLI layer.", "表示とロジックを 1 つの関数に混ぜ、テストできなくなること。関数は値を返し、表示は CLI の層だけで行います。"],
+    ["Saving the database next to the script, so it changes with the folder you run from. Use a fixed path in the user’s home folder.", "データベースをスクリプトの横に保存し、実行する場所によって保存先が変わること。ユーザーのホームフォルダ内の決まったパスを使います。"]
+  ],
+  "stretch": [
+    ["Monthly budgets per category, with a warning when one is passed", "カテゴリごとの月予算と、超えたときの警告"],
+    ["Import expenses from a bank’s CSV export", "銀行の CSV から支出を取り込む"],
+    ["Coloured, nicer tables with the `rich` library", "`rich` ライブラリで色付きの見やすい表にする"],
+    ["Install it as a real command with `pipx`", "`pipx` で本物のコマンドとしてインストールする"]
+  ],
+  "show": [
+    "Write a README with install steps, an example session copied from your terminal, and a short note on why money is stored as integers. Add a GitHub Actions badge that runs `pytest`.",
+    "README にインストール手順、ターミナルからコピーした実行例、金額を整数で保存する理由の短い説明を書きます。`pytest` を実行する GitHub Actions のバッジも付けましょう。"
+  ]
+}

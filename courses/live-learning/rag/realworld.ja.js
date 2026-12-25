@@ -215,7 +215,7 @@
     { t: '営業ボーナス制度 2026', g: 'sales', s: 0.91 },
     { t: '役員報酬とボーナス', g: 'exec', s: 0.88 },
     { t: '営業 FAQ（チーム Wiki）', g: 'all', s: 0.84, open: true },
-    { t: '給与データ出力（3 月）', g: 'hr', s: 0.79 },
+    { t: '3 月の給与データ', g: 'hr', s: 0.79 },
     { t: 'ボーナス申請の手順', g: 'all', s: 0.72 },
     { t: 'オフィス駐車場マップ', g: 'all', s: 0.31 }
   ];
@@ -292,12 +292,12 @@
       I('rg4-s-il', 20, 14, 'インデックス · 各チャンクはアクセスグループを保持', { cls: 'label hidden' }) +
       SE_D.map(function (d, i) {
         return I('rg4-s-d' + i, 20, 38 + i * 44, '<span class="rg4-dn"><b><em>d' + i + '</em>' + d.t + '</b><small>グループ: ' + SE_GL[d.g] +
-          (d.open ? ' · 誰でも編集可能' : '') + '</small></span><span class="rg4-lock">アクセス不可</span><span class="rg4-sc">' + f2(d.s) + '</span>',
-          { w: 268, h: 38, cls: 'rg4-doc gray hidden' });
+          (d.open ? ' · 誰でも編集可能' : '') + '</small></span><span class="rg4-lock">権限なし</span><span class="rg4-sc">' + f2(d.s) + '</span>',
+          { w: 280, h: 38, cls: 'rg4-doc gray hidden' });
       }).join('') +
       I('rg4-s-pii', 20, 310, '<div class="hd">取り込み · 先に PII を除去</div>' +
         '<div class="rg4-pii rg4-was">除去前: ' + SE_RAW + '</div><div class="rg4-pii">除去後: <b>' + SE_RED + '</b></div>',
-        { w: 268, cls: 'card amber hidden' }) +
+        { w: 280, cls: 'card amber hidden' }) +
       I('rg4-s-u', 306, 38, '<div class="hd">質問者 · 営業担当</div><div class="field"><i>グループ</i><b>' + SE_USER.map(function (g) { return SE_GL[g]; }).join(', ') + '</b></div>' +
         '<div class="rg4-uq">「営業ボーナス制度の内容は？」</div>', { w: 230, cls: 'card blue hidden' }) +
       I('rg4-s-cx', 306, 146, '<div class="hd">モデルのコンテキスト · 上位 ' + SE_K + '</div>' +

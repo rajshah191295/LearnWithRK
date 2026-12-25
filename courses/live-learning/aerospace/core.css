@@ -1,0 +1,88 @@
+/* Aerospace & Defence Basics track. This file holds the shared kit (classes aes-, used by every level) and the
+ * Foundations lessons (ids and classes aec-). Tone classes (gray/blue/...) set --c; these rules read it as var(--c, fallback).
+ * No box uses overflow: hidden, so long Japanese text wraps instead of being cut. */
+
+/* ---------- kit: text ---------- */
+.aes-li { font: 500 13px/1.35 var(--sans); color: var(--text); padding: 6px 9px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); white-space: normal; }
+.aes-li b { color: var(--text); font-weight: 700; }
+.aes-li.aes-ok { background: color-mix(in srgb, var(--green) 16%, transparent); }
+.aes-li.aes-bad { background: color-mix(in srgb, var(--red) 13%, transparent); }
+.aes-jp { font: 700 14px/1.3 var(--sans); color: var(--text); }
+.aes-ro { font: 500 12px/1.3 var(--mono); color: var(--c, var(--accent)); }
+.aes-en { font: 500 12px/1.3 var(--sans); color: var(--muted); }
+.aes-cap { font: 600 13px/1.3 var(--mono); color: var(--muted); white-space: normal; }
+.aes-c { text-align: center; }
+.aes-side .hd { white-space: normal; }
+.aes-side { z-index: 5; }
+.aes-moral { z-index: 9; }
+.aes-moral span { font-size: 15px; }
+.aes-tag {
+  box-sizing: border-box; text-align: center; font: 600 12.5px/1.25 var(--mono); padding: 5px 10px; border-radius: 999px; z-index: 4;
+  color: var(--text); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card)); white-space: normal;
+}
+.aes-tag b { color: var(--c, var(--text)); }
+.aes-alert {
+  box-sizing: border-box; z-index: 6; display: flex; align-items: center; justify-content: center; text-align: center;
+  font: 700 12.5px/1.3 var(--sans); color: var(--text); padding: 6px 10px; border-radius: 10px;
+  border: 2px dashed var(--red); background: color-mix(in srgb, var(--red) 22%, var(--card));
+}
+
+/* ---------- kit: boxes ---------- */
+.aes-box {
+  box-sizing: border-box; border-radius: 12px; z-index: 3; text-align: center; padding: 6px 8px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+  transition: opacity var(--t), box-shadow var(--t), border-color var(--t), background var(--t);
+}
+.aes-box b { font: 700 13.5px/1.2 var(--sans); color: var(--text); }
+.aes-box small { font: 500 11.5px/1.25 var(--mono); color: var(--muted); }
+.aes-box.aes-on {
+  border-color: var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 18%, var(--card));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--gray)) 16%, transparent), 0 10px 22px -14px rgba(15, 20, 40, .55);
+}
+.aes-box.aes-dim, .aes-seg.aes-dim, .aes-vbar.aes-dim { opacity: .3; }
+
+/* ---------- kit: bars, segments, charts, KPI tiles ---------- */
+.aes-seg {
+  box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; z-index: 2;
+  font: 600 11.5px/1.15 var(--sans); color: var(--text); border: 1.5px solid var(--c, var(--gray));
+  background: color-mix(in srgb, var(--c, var(--gray)) 30%, var(--card)); transition: opacity var(--t);
+}
+.aes-seg b { font: 700 13px/1.1 var(--mono); }
+.aes-vbar {
+  box-sizing: border-box; border-radius: 4px; z-index: 2; border: 1.5px solid var(--c, var(--gray));
+  background: color-mix(in srgb, var(--c, var(--gray)) 40%, var(--card));
+  transition: opacity var(--t), top var(--t), height var(--t), width var(--t);
+}
+.aes-hbar {
+  box-sizing: border-box; border-radius: 6px; display: flex; align-items: center; justify-content: flex-end; padding: 0 7px; z-index: 2;
+  background: color-mix(in srgb, var(--c, var(--gray)) 40%, var(--card)); border: 1.5px solid var(--c, var(--gray));
+  font: 700 12px/1 var(--mono); color: var(--text);
+  transition: width var(--t), left var(--t), top var(--t), opacity var(--t);
+}
+.aes-blab { display: flex; align-items: center; justify-content: flex-end; text-align: right; font: 600 12.5px/1.15 var(--sans); color: var(--text); }
+.aes-axis { background: var(--line-strong); border-radius: 2px; }
+.aes-tick { font: 600 11px/1.2 var(--mono); color: var(--muted); text-align: center; }
+.aes-tickv { color: var(--text); font-weight: 700; }
+.aes-kpi {
+  box-sizing: border-box; border-radius: 12px; padding: 8px 10px; text-align: center;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card)); transition: border-color var(--t), background var(--t);
+}
+.aes-kpi small { display: block; font: 600 11.5px/1.25 var(--sans); color: var(--muted); }
+.aes-kpi b { display: block; font: 800 24px/1.15 var(--sans); color: var(--c, var(--text)); letter-spacing: -.02em; }
+.aes-kpi i { display: block; font: 500 11px/1.25 var(--mono); font-style: normal; color: var(--muted); }
+
+/* ---------- kit: tables ---------- */
+.aes-tbl { font: 500 12px/1.25 var(--mono); color: var(--text); }
+.aes-tbl table { border-collapse: collapse; width: 100%; }
+.aes-tbl th { font: 700 11.5px/1.2 var(--sans); color: var(--muted); text-align: left; padding: 4px 6px; border-bottom: 1.5px solid var(--line-strong); }
+.aes-tbl td { padding: 4px 6px; border-bottom: 1px solid var(--line); }
+.aes-tbl td.n, .aes-tbl th.n { text-align: right; }
+.aes-tbl tr.aes-hl td { background: color-mix(in srgb, var(--c, var(--red)) 18%, transparent); font-weight: 700; }
+
+/* ---------- Foundations ---------- */
+#aec-pg-note .aes-li, #aec-pg-note { margin-top: 0; }
+#aec-pg-note { padding: 6px 10px; }

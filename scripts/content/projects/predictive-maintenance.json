@@ -1,0 +1,79 @@
+{
+  "id": "predictive-maintenance",
+  "group": "ai",
+  "level": "advanced",
+  "school": "industries",
+  "hours": 40,
+  "stack": ["Python", "pandas", "scikit-learn", "LightGBM", "MLflow", "Streamlit"],
+  "skills": [
+    ["Remaining useful life", "残存耐用期間（RUL）"],
+    ["Sensor feature engineering", "センサーの特徴量エンジニアリング"],
+    ["Time-aware validation", "時間を考慮した検証"],
+    ["Experiment tracking", "実験の管理"],
+    ["Maintenance decisions", "保守の判断"]
+  ],
+  "title": ["Predictive maintenance from machine sensor data", "機械のセンサーデータによる予知保全"],
+  "summary": [
+    "Predict how many cycles each engine has left before failure from its sensor history, and turn that into a maintenance schedule.",
+    "センサーの履歴からエンジンごとに故障までの残りサイクル数を予測し、それを保守の計画に変えます。"
+  ],
+  "learn": [
+    ["Frame maintenance as predicting remaining useful life (RUL)", "保守を残存耐用期間（RUL）の予測として定式化する"],
+    ["Build per-machine rolling features from many sensors", "多数のセンサーから機械ごとの移動窓の特徴量を作る"],
+    ["Split by machine so the model is tested on engines it has never seen", "機械単位で分割し、見たことのないエンジンでモデルをテストする"],
+    ["Track experiments and turn predictions into maintenance actions", "実験を管理し、予測を保守の行動に変える"]
+  ],
+  "build": [
+    ["A data step that labels every cycle with its remaining useful life", "各サイクルに残存耐用期間のラベルを付けるデータ処理"],
+    ["Rolling features: mean, slope and change for each useful sensor", "有用なセンサーごとの平均、傾き、変化量の移動窓の特徴量"],
+    ["A simple baseline and a `LightGBM` regressor, tracked in `MLflow`", "単純な基準モデルと `LightGBM` の回帰モデル（`MLflow` で管理）"],
+    ["An evaluation with RMSE and a score that punishes late predictions more", "RMSE と、遅すぎる予測をより重く罰する評価値による評価"],
+    ["A maintenance rule that schedules service when predicted RUL drops below a limit", "予測 RUL が一定値を下回ったら整備を予定する保守ルール"],
+    ["A fleet dashboard ranking engines by risk", "エンジンをリスク順に並べる全エンジンのダッシュボード"]
+  ],
+  "before": ["manufacturing", "time-series", "mlops"],
+  "steps": [
+    {"t": ["Get the data", "データを用意する"],
+     "d": ["Use NASA’s public C-MAPSS turbofan engine degradation dataset, which has run-to-failure sensor histories for many simulated engines. Start with the simplest subset (FD001).",
+           "NASA の公開データ C-MAPSS（ターボファンエンジンの劣化データ）を使います。多数の模擬エンジンについて、故障までのセンサー履歴が入っています。最も単純なサブセット（FD001）から始めます。"]},
+    {"t": ["Label and explore", "ラベルを付けて眺める"],
+     "d": ["For every cycle compute RUL as the last cycle of that engine minus the current cycle. Plot each sensor over the life of a few engines and drop sensors that never change.",
+           "各サイクルの RUL を、そのエンジンの最後のサイクルから現在のサイクルを引いて求めます。いくつかのエンジンについて各センサーを寿命全体でグラフにし、まったく変化しないセンサーは除きます。"]},
+    {"t": ["Split by engine", "エンジン単位で分ける"],
+     "d": ["Put whole engines into train, validation or test, never splitting one engine’s cycles across sets. Cap RUL at a value such as 125 cycles, since early in life the exact number cannot be known.",
+           "エンジン丸ごとを学習、検証、テストのどれかに入れ、1 台のサイクルを複数に分けません。寿命の初めは正確な数がわからないので、RUL に上限（例：125 サイクル）を設けます。"]},
+    {"t": ["Features and baseline", "特徴量と基準モデル"],
+     "d": ["Build rolling mean, slope and difference features over the last 10–30 cycles. Score a baseline that predicts the average RUL for the engine’s current age.",
+           "直近 10〜30 サイクルの移動平均、傾き、差分の特徴量を作ります。エンジンの現在の運転サイクル数に対する平均 RUL を予測する基準モデルを評価します。"]},
+    {"t": ["Train and track", "学習して記録する"],
+     "d": ["Train `LightGBM` and log every run’s settings, features and metrics in `MLflow`. Report RMSE and an asymmetric score that punishes predicting too late more than too early.",
+           "`LightGBM` を学習し、すべての実行の設定、特徴量、指標を `MLflow` に記録します。RMSE と、遅すぎる予測を早すぎる予測より重く罰する非対称の評価値を報告します。"]},
+    {"t": ["From prediction to action", "予測から行動へ"],
+     "d": ["Write a rule: schedule maintenance when predicted RUL falls below a limit. Replay the test engines through time and count failures caught in time, failures missed, and useful life wasted by early service.",
+           "予測 RUL が一定値を下回ったら整備を予定するルールを書きます。テスト用のエンジンを時間順に再生し、間に合った故障、見逃した故障、早すぎる整備で無駄にした寿命を数えます。"]},
+    {"t": ["Dashboard and report", "ダッシュボードとレポート"],
+     "d": ["Build a `Streamlit` page that ranks engines by predicted RUL and shows each engine’s sensor trends. Write a short report on the trade-off between missed failures and early service.",
+           "予測 RUL でエンジンを並べ、各エンジンのセンサーの傾向を表示する `Streamlit` のページを作ります。故障の見逃しと早すぎる整備のトレードオフについて短いレポートを書きます。"]}
+  ],
+  "done": [
+    ["No engine has cycles in both the training and the test set", "学習とテストの両方にサイクルがあるエンジンはない"],
+    ["The model beats the age-based baseline on RMSE", "RMSE でモデルが運転サイクル数に基づく基準モデルを上回る"],
+    ["Every run is logged in MLflow with its settings and metrics", "すべての実行が設定と指標とともに MLflow に記録されている"],
+    ["The replay reports failures caught, failures missed and life wasted", "再生の結果として、間に合った故障、見逃した故障、無駄にした寿命が報告されている"],
+    ["The dashboard ranks engines by risk", "ダッシュボードでエンジンがリスク順に並ぶ"]
+  ],
+  "pitfalls": [
+    ["Splitting rows at random. Cycles from the same engine leak between train and test and the error looks far too small.", "行をランダムに分割すること。同じエンジンのサイクルが学習とテストの間で漏れ、誤差が小さすぎる結果になります。"],
+    ["Treating late and early predictions as equally bad. A late prediction means a failure in service, so weight it more.", "遅い予測と早い予測を同じ悪さとして扱うこと。遅い予測は運用中の故障を意味するので、より重く扱います。"],
+    ["Stopping at a good RMSE. The point is a maintenance decision, so always replay the rule and count outcomes.", "良い RMSE で満足すること。目的は保守の判断なので、必ずルールを再生して結果を数えます。"]
+  ],
+  "stretch": [
+    ["Try an LSTM or 1D-CNN on sensor windows in PyTorch", "PyTorch で、センサーの窓に LSTM や 1 次元 CNN を試す"],
+    ["Move to the harder subsets with several operating conditions", "複数の運転条件を含む、より難しいサブセットに進む"],
+    ["Predict a range for RUL, not just a single number", "RUL を 1 つの数ではなく幅で予測する"]
+  ],
+  "show": [
+    "Lead the README with a chart of predicted versus true RUL for a few test engines, then the replay results table and a screenshot of the fleet dashboard.",
+    "README の先頭に、いくつかのテスト用エンジンについて予測 RUL と真の RUL を比べたグラフを置き、続けて再生の結果の表と全エンジンのダッシュボードのスクリーンショットを載せます。"
+  ]
+}

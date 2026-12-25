@@ -1,0 +1,28 @@
+/* Manufacturing track — Advanced stage visuals (advanced.js). Every class and id starts with mfg3-.
+ * Shared pieces (mfg-brow, mfg-tbl, mfg-node ...) live in core.css. */
+
+/* ---------- SPC chart ---------- */
+.mfg3-chart svg { display: block; overflow: visible; }
+.mfg3-cl { stroke: var(--green); stroke-width: 1.6; }
+.mfg3-lim { stroke: var(--red); stroke-width: 1.6; stroke-dasharray: 6 4; transition: opacity var(--t); }
+.mfg3-lbl { font: 600 11px var(--mono); fill: var(--muted); }
+.mfg3-lbl.mfg3-red { fill: var(--red); }
+.mfg3-pt { fill: var(--blue); stroke: var(--card); stroke-width: 1.5; transition: opacity var(--t), fill var(--t); transform-box: fill-box; transform-origin: center; }
+.mfg3-pt.mfg3-out { fill: var(--red); }
+.mfg3-chart .wire { stroke: var(--blue); stroke-width: 1.6; }
+.mfg3-why { font: 500 12.5px/1.35 var(--sans); padding: 6px 9px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--amber)) 12%, transparent); }
+.mfg3-why b { font: 700 12px/1 var(--mono); color: var(--amber); margin-right: 6px; }
+.mfg3-why.mfg3-fix { background: color-mix(in srgb, var(--green) 20%, transparent); }
+.mfg3-why.mfg3-fix b { color: var(--green); }
+
+/* ---------- maintenance ---------- */
+.mfg3-lad .field { padding: 6px 8px; }
+.mfg3-lad .field.mfg3-on { box-shadow: inset 3px 0 0 var(--c); font-weight: 700; }
+.mfg3-log { grid-template-columns: 1.2fr 1fr 1fr 1fr 1fr; }
+.mfg3-trend .wire { stroke: var(--amber); stroke-width: 2; }
+
+/* ---------- traceability ---------- */
+.mfg3-gn { text-align: center; font: 700 12.5px/1.2 var(--mono); padding: 6px 6px; }
+.mfg3-gn small { display: block; font: 500 11px/1.2 var(--sans); color: var(--muted); margin-top: 2px; }
+.mfg3-col { font: 600 11px/1 var(--mono); color: var(--muted); text-align: center; text-transform: uppercase; letter-spacing: .05em; }
+.mfg3-risk .mfg-txt { margin-top: 2px; }

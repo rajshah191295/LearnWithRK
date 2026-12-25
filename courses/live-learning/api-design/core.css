@@ -1,0 +1,68 @@
+/* API Design track: shared stage pieces (used by all four level files) + Foundations lessons.
+ * Every class and id starts with tapidesign-. Tone classes (gray/blue/...) set --c. */
+
+/* endpoint pill: <i>METHOD</i>/path */
+.tapidesign-ep {
+  box-sizing: border-box; padding: 8px 10px; border-radius: 9px; white-space: nowrap;
+  font: 600 13px/1.2 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.tapidesign-ep i { font-style: normal; color: var(--c, var(--gray)); margin-right: 7px; }
+.tapidesign-ep small { font: 500 11.5px var(--sans); color: var(--muted); margin-left: 6px; }
+.stage .tapidesign-ep.strike { text-decoration: line-through; opacity: .45; }
+
+/* note / explanation box: wraps freely, so longer Japanese only grows downward */
+.tapidesign-note {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 10px;
+  font: 500 13.5px/1.45 var(--sans); color: var(--text);
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.tapidesign-note b { color: var(--c, var(--text)); }
+.tapidesign-note code, .tapidesign-msg code { font-family: var(--mono); font-size: .95em; }
+
+/* an HTTP message or JSON body: monospace lines */
+.tapidesign-msg {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 10px;
+  font: 500 12.5px/1.55 var(--mono); color: var(--text); white-space: pre;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 6%, var(--card));
+  box-shadow: 0 8px 20px -14px rgba(15, 20, 40, .45);
+}
+.tapidesign-msg .h { display: block; font: 600 11px/1.6 var(--sans); color: var(--c, var(--muted)); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+.tapidesign-msg b { color: var(--c, var(--text)); }
+.tapidesign-msg .k { color: var(--muted); }
+.tapidesign-msg .hl { background: color-mix(in srgb, var(--c, var(--accent)) 18%, transparent); border-radius: 4px; }
+
+/* small key/value tag */
+.tapidesign-kv { display: inline-flex; gap: 6px; align-items: baseline; margin-right: 10px; font: 500 12.5px var(--mono); }
+.tapidesign-kv i { font-style: normal; color: var(--muted); }
+.tapidesign-kv b { color: var(--c, var(--text)); }
+
+/* actor box (client, server, database) */
+.tapidesign-actor { text-align: center; font: 600 13px/1.3 var(--sans); }
+.tapidesign-actor .ic { display: block; font-size: 26px; line-height: 1.1; margin-bottom: 2px; }
+.tapidesign-actor small { display: block; font: 500 11.5px/1.3 var(--mono); color: var(--muted); }
+
+/* simple table rows */
+.tapidesign-row { box-sizing: border-box; display: flex; align-items: center; gap: 0; padding: 0 8px; border-radius: 8px;
+  font: 500 12.5px/1.25 var(--mono); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 40%, transparent); }
+.tapidesign-row > span { flex: none; padding: 6px 4px; }
+.tapidesign-row.head { background: none; border-color: transparent; color: var(--muted); font: 600 11.5px var(--sans); text-transform: uppercase; letter-spacing: .05em; }
+
+/* horizontal meter bar */
+.tapidesign-bar { box-sizing: border-box; height: 14px; border-radius: 7px; background: var(--surface-2); overflow: hidden; }
+.tapidesign-bar > i { display: block; height: 100%; width: 0; background: var(--c, var(--accent)); border-radius: 7px;
+  transition: width calc(.7s / var(--spd, 1)) ease; }
+
+/* core lessons */
+#tapidesign-ru-t0 small, #tapidesign-ru-t1 small, #tapidesign-ru-t2 small { color: var(--muted); font-size: 12.5px; }
+.tapidesign-msg .off { opacity: .1; }
+.tapidesign-msg .bad { background: color-mix(in srgb, var(--red) 22%, transparent); border-radius: 4px; }
+.tapidesign-mi-r > span:nth-child(2) { width: 84px; }
+.tapidesign-sc-bin small { display: block; font-size: 12px; color: var(--muted); }
+.stage .tapidesign-sc-c { font-size: 11px; padding: 6px 8px; }
+.stage .tapidesign-sc-c i { margin-right: 5px; }

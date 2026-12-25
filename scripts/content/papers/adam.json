@@ -1,0 +1,80 @@
+{
+  "id": "adam",
+  "kind": "paper",
+  "year": 2014,
+  "authors": "Kingma & Ba",
+  "org": "University of Amsterdam, University of Toronto",
+  "venue": "ICLR 2015",
+  "url": "https://arxiv.org/abs/1412.6980",
+  "family": "deep-learning",
+  "builds": ["backprop"],
+  "tracks": ["neural", "llm", "fine-tuning"],
+  "title": ["Adam: A Method for Stochastic Optimization", "Adam: A Method for Stochastic Optimization（Adam 最適化手法）"],
+  "short": ["Adam", "Adam"],
+  "one": [
+    "An optimiser that gives every weight its own step size, using running averages of the gradient and of its square, trains a wide range of models well with little tuning.",
+    "勾配とその 2 乗の移動平均を使って重みごとに歩幅を決める最適化手法が、ほとんど調整せずに幅広いモデルをうまく学習できることを示しました。"
+  ],
+  "problem": [
+    "Plain stochastic gradient descent uses one learning rate for every weight. Gradients from mini-batches are noisy, and different weights can need very different step sizes, so finding a good learning rate and schedule took a lot of trial and error. Earlier adaptive methods helped, but each had weak spots: AdaGrad's steps shrink too much over time, and RMSProp has no momentum and no correction for its early estimates.",
+    "通常の確率的勾配降下法は、すべての重みに 1 つの学習率を使います。ミニバッチから得る勾配は揺らぎが大きく、重みによって必要な歩幅も大きく異なるため、よい学習率とその変え方を見つけるには多くの試行錯誤が必要でした。それまでの適応的な手法も役立ちましたが、AdaGrad は時間とともに歩幅が小さくなりすぎ、RMSProp には慣性も初期の推定の補正もないといった弱点がありました。"
+  ],
+  "idea": [
+    "Keep two running averages for each weight: one of the gradient (the direction, like momentum) and one of the squared gradient (how large and noisy it usually is). Step in the averaged direction, divided by the square root of the typical size. Weights with large or noisy gradients take smaller steps, and weights with small, steady gradients take larger ones.",
+    "重みごとに 2 つの移動平均を持ちます。1 つは勾配の平均（慣性のような方向）、もう 1 つは勾配の 2 乗の平均（勾配がふだんどれくらい大きく揺れるか）です。平均した方向に、典型的な大きさの平方根で割った分だけ進みます。勾配が大きい、または揺れる重みは小さく進み、勾配が小さく安定した重みは大きく進みます。"
+  ],
+  "how": [
+    ["Compute the gradient of the loss on the current mini-batch.", "現在のミニバッチで損失の勾配を計算します。"],
+    ["Update the first moment, an exponential moving average of the gradient, controlled by beta1 (usually 0.9).", "1 次モーメント、つまり勾配の指数移動平均を更新します。割合は beta1（通常 0.9）で決めます。"],
+    ["Update the second moment, an exponential moving average of the squared gradient, controlled by beta2 (usually 0.999).", "2 次モーメント、つまり勾配の 2 乗の指数移動平均を更新します。割合は beta2（通常 0.999）で決めます。"],
+    ["Correct both averages for bias: they start at zero, so in the first steps they are too small, and dividing by a factor fixes this.", "両方の平均のバイアスを補正します。平均はゼロから始まるので最初の数ステップでは小さすぎ、ある係数で割ってこれを直します。"],
+    ["Move each weight by the learning rate times the corrected first moment, divided by the square root of the corrected second moment plus a tiny constant epsilon.", "各重みを、学習率 × 補正した 1 次モーメント ÷（補正した 2 次モーメントの平方根 + ごく小さな定数 epsilon）だけ動かします。"]
+  ],
+  "results": [
+    ["On logistic regression, multilayer networks, convolutional networks and a variational autoencoder, Adam converged as fast as or faster than SGD with momentum, AdaGrad and RMSProp.", "ロジスティック回帰、多層ネットワーク、畳み込みネットワーク、変分オートエンコーダで、Adam はモーメンタム付き SGD、AdaGrad、RMSProp と同等かそれ以上の速さで収束しました。"],
+    ["The same default settings worked across these very different problems, which made Adam easy to adopt.", "大きく異なるこれらの問題で同じ既定値がうまく働いたため、Adam は導入しやすい手法になりました。"],
+    ["The paper showed that bias correction matters most when beta2 is close to 1, where training could otherwise become unstable early on.", "論文は、beta2 が 1 に近いときにバイアス補正が特に重要で、補正がないと学習の初期が不安定になりうることを示しました。"],
+    ["It also introduced AdaMax, a variant that uses the largest recent gradient size instead of the squared average.", "また、2 乗の平均の代わりに最近の勾配の最大の大きさを使う変種 AdaMax も紹介しました。"]
+  ],
+  "why": [
+    "Adam, and its variant AdamW, became the default optimiser in deep learning. Most Transformers and large language models are trained with it, and it is usually the first choice when you start a new project because its defaults are a reasonable starting point.",
+    "Adam とその変種 AdamW は、深層学習の標準の最適化手法になりました。Transformer や大規模言語モデルのほとんどがこれで学習されており、既定値が妥当な出発点になるため、新しいプロジェクトでもまず最初に選ばれます。"
+  ],
+  "limits": [
+    ["The paper's convergence proof was later shown to have a flaw, and simple examples exist where Adam does not converge.", "論文の収束の証明には後に誤りが見つかり、Adam が収束しない簡単な例も示されました。"],
+    ["On some image tasks, well-tuned SGD with momentum generalises slightly better than Adam.", "一部の画像タスクでは、よく調整したモーメンタム付き SGD のほうが Adam よりわずかに汎化が良いことがあります。"],
+    ["It stores two extra numbers per weight, which adds a lot of memory for very large models.", "重みごとに 2 つの数を追加で保存するので、非常に大きなモデルではメモリの負担が大きくなります。"]
+  ],
+  "next": [
+    ["AMSGrad (2018) fixed the convergence problem by never letting the second-moment estimate shrink.", "AMSGrad（2018）は、2 次モーメントの推定が小さくならないようにして、収束の問題を直しました。"],
+    ["AdamW (2017–2019) separated weight decay from the gradient update, and it became the standard for training Transformers.", "AdamW（2017〜2019）は重み減衰を勾配の更新から切り離し、Transformer の学習の標準になりました。"],
+    ["Memory-saving optimisers such as Adafactor and 8-bit Adam reduced the cost of the two stored moments.", "Adafactor や 8 ビット Adam のようなメモリを節約する手法が、保存する 2 つのモーメントの費用を減らしました。"]
+  ],
+  "read": [
+    ["Start with the short algorithm box; the whole method fits in a few lines.", "短いアルゴリズムの枠から始めましょう。手法全体が数行に収まっています。"],
+    ["Read the section on bias correction and work out by hand why a zero-started average is too small at step 1.", "バイアス補正の節を読み、ゼロから始めた平均が 1 ステップ目で小さすぎる理由を手で確かめましょう。"],
+    ["Look at the experiment plots that compare training loss across optimisers.", "最適化手法ごとの学習損失を比べた実験のグラフを見ます。"],
+    ["Skim the convergence analysis, knowing that a later paper found a gap in it.", "収束の解析は、後の論文で穴が見つかったことを知ったうえで、ざっと読みます。"]
+  ],
+  "terms": [
+    {"t": ["Stochastic gradient descent (SGD)", "確率的勾配降下法（SGD）"], "d": ["Updating weights a small step against the gradient computed on a random mini-batch.", "ランダムなミニバッチで計算した勾配と逆の向きに、重みを少しずつ更新する方法。"]},
+    {"t": ["Momentum", "モーメンタム（慣性）"], "d": ["Averaging recent gradients so updates keep moving in a steady direction and noise cancels out.", "最近の勾配を平均し、更新が安定した方向へ進み続け、揺らぎが打ち消されるようにすること。"]},
+    {"t": ["Exponential moving average", "指数移動平均"], "d": ["An average that gives recent values more weight and older values less.", "新しい値ほど重く、古い値ほど軽く扱う平均。"]},
+    {"t": ["Bias correction", "バイアス補正"], "d": ["Rescaling the moving averages in early steps, because they start at zero and would otherwise be too small.", "移動平均はゼロから始まり最初は小さすぎるため、初期のステップで尺度を直すこと。"]},
+    {"t": ["Adaptive learning rate", "適応的学習率"], "d": ["A step size that differs for each weight and changes based on that weight's gradient history.", "重みごとに異なり、その重みの勾配の履歴に応じて変わる歩幅。"]}
+  ],
+  "quiz": [
+    {"q": ["What two running averages does Adam keep for each weight?", "Adam は重みごとにどの 2 つの移動平均を持ちますか？"],
+     "o": [["The weight and its square", "重みとその 2 乗"], ["The loss and the accuracy", "損失と精度"], ["The gradient and the squared gradient", "勾配と勾配の 2 乗"], ["The learning rate and the batch size", "学習率とバッチサイズ"]],
+     "a": 2,
+     "e": ["The first moment gives the direction; the second moment sets the size of each weight's step.", "1 次モーメントが方向を、2 次モーメントが各重みの歩幅を決めます。"]},
+    {"q": ["Why does Adam apply bias correction?", "Adam がバイアス補正をするのはなぜですか？"],
+     "o": [["Because the averages start at zero and are too small in early steps", "平均がゼロから始まり、初期のステップでは小さすぎるから"], ["To make the model fairer", "モデルを公平にするため"], ["To remove outliers from the data", "データから外れ値を取り除くため"], ["Because the gradients are always too large", "勾配がいつも大きすぎるから"]],
+     "a": 0,
+     "e": ["Dividing by a factor that approaches 1 over time fixes the start-up underestimate.", "時間とともに 1 に近づく係数で割ることで、始めの過小評価を直します。"]},
+    {"q": ["A weight whose gradients are large and noisy will usually get…", "勾配が大きく揺れる重みは、通常どうなりますか？"],
+     "o": [["A larger step", "より大きな歩幅"], ["A smaller step", "より小さな歩幅"], ["No update at all", "まったく更新されない"], ["A random step", "ランダムな歩幅"]],
+     "a": 1,
+     "e": ["Its second-moment estimate is large, and dividing by its square root shrinks the step.", "2 次モーメントの推定が大きくなり、その平方根で割ることで歩幅が小さくなります。"]}
+  ]
+}

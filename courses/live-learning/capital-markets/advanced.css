@@ -1,0 +1,5 @@
+/* Capital Markets & Trading track: Advanced lessons. Ids and classes cmta-; kit classes cmtk- are in core.css. */
+.cmta-line { box-sizing: border-box; border-top: 2px dashed var(--c, var(--amber)); z-index: 4; pointer-events: none; transition: top var(--t), opacity var(--t); }
+#cmta-vr-k0, #cmta-vr-k1, #cmta-vr-k2 { min-height: 70px; }
+#cmta-ms-alert, #cmta-al-kill { font-size: 12.5px; }
+.cmtk-box.cmta-gate small { font-size: 10.5px; }

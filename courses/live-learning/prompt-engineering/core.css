@@ -1,0 +1,94 @@
+/* Prompt Engineering track: Foundations stage visuals (core.js). Every class and id starts with pe1-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+.pe1-off { display: none !important; }
+
+/* ---------- prompt card: one line per part, with a coloured part tag ---------- */
+.pe1-prompt { z-index: 2; }
+.pe1-ln {
+  --k: var(--gray);
+  display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: start;
+  margin-top: 6px; padding: 6px 8px; border-radius: 8px;
+  background: color-mix(in srgb, var(--k) 10%, var(--card));
+  box-shadow: inset 3px 0 0 var(--k);
+}
+.pe1-ln i {
+  font: 700 10.5px/1.5 var(--mono); font-style: normal; text-transform: uppercase; letter-spacing: .04em;
+  color: var(--k); white-space: nowrap; padding-top: 1px;
+}
+.pe1-ln span { font: 500 13px/1.38 var(--sans); color: var(--text); min-width: 0; }
+.pe1-k-vg { --k: var(--gray); }
+.pe1-k-ins { --k: var(--blue); }
+.pe1-k-ctx { --k: var(--purple); }
+.pe1-k-inp { --k: var(--amber); }
+.pe1-k-fmt { --k: var(--green); }
+.pe1-k-role { --k: var(--purple); }
+.pe1-k-bad { --k: var(--amber); }
+.pe1-k-bad span { text-decoration: underline wavy color-mix(in srgb, var(--amber) 70%, transparent); text-underline-offset: 3px; }
+
+/* ---------- the model ---------- */
+.pe1-model { text-align: center; z-index: 3; }
+.pe1-mdl {
+  width: 42px; height: 42px; margin: 2px auto 4px; border-radius: 50%; display: grid; place-items: center;
+  font: 700 20px/1 var(--sans); color: var(--badge-ink); background: var(--c, var(--blue));
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--c, var(--blue)) 18%, transparent);
+}
+.pe1-model b { display: block; font: 700 14px/1.2 var(--sans); color: var(--text); }
+.pe1-model small { display: block; font: 500 11px/1.3 var(--mono); color: var(--muted); margin-top: 3px; }
+
+/* ---------- facts in someone's head / documents ---------- */
+.pe1-head { border-style: dashed; }
+.pe1-fact { font: 500 12.5px/1.3 var(--mono); color: var(--text); padding: 4px 6px; margin-top: 4px; border-radius: 6px; background: color-mix(in srgb, var(--c, var(--amber)) 10%, transparent); }
+.pe1-docc { display: grid; grid-template-columns: 34px 1fr; column-gap: 8px; align-items: center; }
+.pe1-doc { grid-row: span 2; font: 400 30px/1 var(--sans); color: var(--c, var(--gray)); text-align: center; }
+.pe1-docc b { font: 700 13.5px/1.25 var(--sans); color: var(--text); }
+.pe1-docc small { font: 500 11.5px/1.25 var(--mono); color: var(--muted); }
+
+/* ---------- output ---------- */
+.pe1-out { z-index: 2; transition: opacity var(--t), transform var(--t), filter var(--t); }
+.pe1-out.pe1-old { filter: grayscale(1); opacity: .45; }
+.pe1-o { font: 500 13.5px/1.42 var(--sans); color: var(--text); margin-top: 4px; }
+.pe1-o.pe1-mark .pe1-bad { background: color-mix(in srgb, var(--red) 26%, transparent); }
+.pe1-bad { font-style: normal; border-bottom: 2px solid var(--red); }
+.pe1-para em { font-style: normal; font-weight: 700; border-radius: 4px; padding: 0 2px; transition: background-color var(--t); }
+.pe1-para.pe1-hunt em { background: color-mix(in srgb, var(--amber) 34%, transparent); }
+.pe1-rec { font-weight: 700; padding: 5px 8px; border-radius: 7px; background: color-mix(in srgb, var(--green) 16%, transparent); margin-top: 8px; }
+.pe1-chat { font-style: italic; color: var(--muted); padding: 4px 8px; border: 1.5px dashed var(--amber); border-radius: 7px; margin-top: 6px; }
+
+/* table */
+.pe1-tab { width: 100%; border-collapse: collapse; margin-top: 4px; font: 500 12.5px/1.25 var(--mono); color: var(--text); }
+.pe1-tab th { font: 700 11px/1.2 var(--mono); color: var(--muted); text-align: left; padding: 4px 6px; border-bottom: 1.5px solid var(--line-strong); }
+.pe1-tab td { padding: 6px 6px; border-bottom: 1px solid color-mix(in srgb, var(--line-strong) 50%, transparent); white-space: nowrap; }
+.pe1-tab tr { transition: background-color var(--t), opacity var(--t); }
+.pe1-tab tr.pe1-pick td { background: color-mix(in srgb, var(--green) 22%, transparent); font-weight: 700; }
+.pe1-tab tr.pe1-drop td { opacity: .5; text-decoration: line-through; text-decoration-color: var(--red); }
+.pe1-tpl { font: 500 11.5px/1.55 var(--mono); color: var(--text); overflow-wrap: anywhere; }
+
+/* ---------- check list ---------- */
+.pe1-chk .hd { display: flex; justify-content: space-between; gap: 8px; }
+.pe1-score { font: 700 13px/1.3 var(--mono); color: var(--c, var(--gray)); }
+.pe1-ck { display: grid; grid-template-columns: 20px 1fr; gap: 6px; align-items: center; margin-top: 4px; padding: 3px 6px; border-radius: 7px; font: 500 12.5px/1.3 var(--sans); color: var(--text); transition: background-color var(--t); }
+.pe1-ck b {
+  width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center;
+  font: 700 11px/1 var(--mono); color: var(--badge-ink); background: var(--gray); transition: background-color var(--t);
+}
+.pe1-ck.pe1-ok b { background: var(--green); }
+.pe1-ck.pe1-no b { background: var(--red); }
+.pe1-ck.pe1-cov b { background: var(--blue); }
+.pe1-ck.pe1-half b { background: var(--amber); }
+.pe1-ck.pe1-ok { background: color-mix(in srgb, var(--green) 10%, transparent); }
+
+/* ---------- meters ---------- */
+.pe1-big { font: 800 34px/1 var(--mono); color: var(--c, var(--gray)); text-align: center; margin: 4px 0 8px; }
+.pe1-track { position: relative; height: 12px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+.pe1-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 6px; background: var(--c, var(--gray)); transition: width calc(.7s / var(--spd, 1)) ease; }
+.pe1-mrow { display: grid; grid-template-columns: 46px 1fr; gap: 6px; align-items: center; margin-top: 8px; }
+.pe1-mrow span { font: 600 11.5px/1.2 var(--mono); color: var(--text); white-space: nowrap; }
+.pe1-cap { font: 500 11.5px/1.3 var(--mono); color: var(--muted); margin-top: 9px; }
+.pe1-cap b { color: var(--text); }
+
+/* small status tag */
+.pe1-tag {
+  font: 700 12px/1 var(--mono); text-align: center; padding: 6px 9px; border-radius: 999px; white-space: nowrap; z-index: 5;
+  color: var(--badge-ink); background: var(--c, var(--gray)); box-shadow: 0 6px 14px -8px var(--c, var(--gray));
+}

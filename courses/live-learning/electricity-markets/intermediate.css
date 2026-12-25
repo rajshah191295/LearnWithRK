@@ -1,0 +1,12 @@
+/* Electricity Markets & Retail: Intermediate lessons. Every class and id starts with telectricit-. Kit in core.css. */
+
+/* ---------- m1 forecast ---------- */
+.telectricit-m1-plan { background: transparent; border: 2px dashed var(--muted); }
+.telectricit-m1-dv { font-weight: 700; color: var(--text); }
+.telectricit-m1-ip { color: var(--red); font-weight: 600; }
+
+/* ---------- m2 system map ---------- */
+#telectricit-m2-frame .region-l { text-transform: none; letter-spacing: 0; font-size: 12px; }
+
+/* ---------- m3 kpis ---------- */
+.telectricit-m3-big { font: 700 22px/1.2 var(--mono); color: var(--text); margin: 2px 0 4px; white-space: nowrap; }

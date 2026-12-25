@@ -1,0 +1,35 @@
+/* History of Computing & AI track: Real-world lessons extras (realworld.js). Every class and id starts with hcx. */
+.hcx-mod {
+  box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: 8px; z-index: 4;
+  font: 600 12.5px/1.25 var(--mono); padding: 6px 10px; border-radius: 8px; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+  transition: left calc(1.2s / var(--spd)) ease-in-out, top calc(1.2s / var(--spd)) ease-in-out, background var(--t), border-color var(--t), opacity var(--t), transform var(--t), box-shadow var(--t);
+}
+.hcx-mod b { font-weight: 500; color: var(--muted); }
+.hcx-fac { display: flex; flex-direction: column; justify-content: center; }
+.hcx-ppl { display: flex; gap: 10px; flex-wrap: wrap; margin: 4px 0 6px; }
+.hcx-person { display: flex; flex-direction: column; align-items: center; width: 72px; text-align: center; }
+.hcx-person i { width: 26px; height: 26px; border-radius: 50%; background: color-mix(in srgb, var(--c) 30%, var(--card)); border: 2.5px solid var(--c); }
+.hcx-person b { font: 700 12px/1.3 var(--sans); color: var(--text); }
+.hcx-person small { font: 500 11px/1.2 var(--mono); color: var(--c); }
+.hcx-prog { display: flex; align-items: center; gap: 12px; z-index: 3; }
+.hcx-track { flex: none; width: 380px; height: 14px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); }
+.hcx-track i { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--green); transition: width calc(1s / var(--spd)) ease; }
+.hcx-prog span { font: 600 12.5px/1.3 var(--mono); color: var(--text); white-space: normal; }
+.hcx-bits { display: flex; gap: 2px; margin: 4px 0 6px; }
+.hcx-bits i { flex: 1; text-align: center; font: 700 12px/22px var(--mono); font-style: normal; border-radius: 4px; color: var(--text); background: color-mix(in srgb, var(--c, var(--blue)) 14%, var(--card)); transition: background var(--t); }
+.hcx-bits i.hcx-flip { background: var(--red); color: var(--badge-ink); }
+.hcx-era { display: flex; height: 44px; border-radius: 10px; }
+.hcx-era span { display: flex; align-items: center; justify-content: center; text-align: center; font: 600 12.5px/1.25 var(--sans); color: var(--text); padding: 0 8px; }
+.hcx-era0 { flex: 30; background: color-mix(in srgb, var(--gray) 22%, var(--card)); border-radius: 10px 0 0 10px; border: 1.5px solid var(--gray); }
+.hcx-era1 { flex: 25; background: color-mix(in srgb, var(--purple) 22%, var(--card)); border-radius: 0 10px 10px 0; border: 1.5px solid var(--purple); }
+.hcx-jp { display: block; font: 700 18px/1.4 var(--sans); color: var(--text); }
+.hcx-funnel { z-index: 3; }
+.hcx-funnel small { display: block; margin-top: 6px; font: 500 12px/1.3 var(--mono); color: var(--muted); }
+.hcx-stack { display: flex; height: 34px; }
+.hcx-stack i { display: flex; align-items: center; justify-content: center; flex: none; background: color-mix(in srgb, var(--c) 60%, var(--card)); }
+.hcx-stack i:first-child { border-radius: 8px 0 0 8px; }
+.hcx-stack i:last-child { border-radius: 0 8px 8px 0; }
+.hcx-stack b { font: 700 11.5px/1.15 var(--mono); color: var(--text); text-align: center; padding: 0 4px; }
+.hcx-bars3 { display: flex; align-items: center; gap: 8px; z-index: 3; }
+.hcx-bars3 .hcx-hbar { display: block; flex: none; }

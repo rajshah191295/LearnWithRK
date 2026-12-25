@@ -1,0 +1,57 @@
+/* JLPT N2 track — Advanced (advanced.js) stage visuals. Every class and id starts with tjlptn2-adv-. */
+
+/* 1. headlines: a newspaper strip, pattern list, article */
+.tjlptn2-adv-paper {
+  box-sizing: border-box; padding: 12px 18px; border-radius: 6px; background: var(--card);
+  border-top: 4px solid var(--text); border-bottom: 1px solid var(--line-strong); box-shadow: 0 10px 22px -16px rgba(15, 20, 40, .6);
+}
+.tjlptn2-adv-paper small { display: block; font: 600 11.5px/1.2 var(--mono); color: var(--muted); letter-spacing: .04em; }
+.tjlptn2-adv-paper b { display: block; font: 900 30px/1.35 var(--sans); color: var(--text); letter-spacing: .02em; }
+.tjlptn2-adv-hl { font: 600 13px/1.3 var(--sans); padding: 6px 8px; margin-top: 5px; border-radius: 7px; background: color-mix(in srgb, var(--c) 12%, transparent); transition: opacity var(--t), box-shadow var(--t); }
+.tjlptn2-adv-hl.tjlptn2-dim { opacity: .35; }
+.tjlptn2-adv-hl.tjlptn2-on { box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 60%, transparent); }
+.tjlptn2-adv-art .tjlptn2-adv-par { margin: 6px 0 0; font: 600 14.5px/1.65 var(--sans); color: var(--text); transition: opacity var(--t); }
+.tjlptn2-adv-art .tjlptn2-adv-par.tjlptn2-dim { opacity: .25; }
+.tjlptn2-adv-sen { border-radius: 4px; padding: 1px 0; transition: background-color var(--t); }
+.tjlptn2-adv-sen.tjlptn2-on { background: color-mix(in srgb, var(--c) 24%, transparent); }
+.tjlptn2-adv-lb { display: none; font: 700 10.5px/1 var(--sans); font-style: normal; padding: 2px 6px; margin: 0 4px; border-radius: 999px; vertical-align: 2px; color: var(--text); background: color-mix(in srgb, var(--c) 30%, var(--card)); }
+.tjlptn2-adv-art.tjlptn2-adv-labels .tjlptn2-adv-lb { display: inline-block; }
+.tjlptn2-adv-key { font: 500 12.5px/1.9 var(--sans); color: var(--muted); }
+.tjlptn2-adv-key i { font: 700 11px/1 var(--sans); font-style: normal; padding: 2px 7px; margin-right: 4px; border-radius: 999px; color: var(--text); background: color-mix(in srgb, var(--c) 30%, var(--card)); }
+
+/* 2. long sentences */
+.tjlptn2-adv-long { font-size: 20px; line-height: 2; }
+.tjlptn2-adv-long .tjlptn2-sg.tjlptn2-cut { text-decoration: none; opacity: .3; }
+.tjlptn2-adv-tr { font: 500 15px/1.5 var(--sans); color: var(--text); }
+.tjlptn2-adv-tr span { opacity: .15; transition: opacity var(--t); }
+.tjlptn2-adv-tr span.tjlptn2-on { opacity: 1; }
+
+/* 3. kanji tiles */
+.tjlptn2-adv-tile {
+  box-sizing: border-box; text-align: center; padding: 8px 4px; border-radius: 14px;
+  border: 2px solid color-mix(in srgb, var(--c) 60%, transparent); background: color-mix(in srgb, var(--c) 10%, var(--card));
+  box-shadow: 0 10px 20px -14px rgba(15, 20, 40, .6);
+}
+.tjlptn2-adv-tile b { display: block; font: 800 50px/1.1 var(--sans); color: var(--text); }
+.tjlptn2-adv-tile small { display: block; font: 700 15px/1.3 var(--sans); color: var(--c); }
+.tjlptn2-adv-tile i { display: block; font: 600 11px/1.3 var(--sans); font-style: normal; color: var(--muted); }
+.tjlptn2-adv-huge b { font-size: 96px; }
+.tjlptn2-adv-op { text-align: center; font: 800 34px/1 var(--sans); color: var(--muted); }
+.tjlptn2-adv-cmp { display: block; font: 800 34px/1.2 var(--sans); color: var(--text); }
+#tjlptn2-adv-k-res .tjlptn2-ka { font-size: 17px; font-weight: 700; color: var(--text); }
+#tjlptn2-adv-k-res mark, #tjlptn2-adv-k-kun mark { background: color-mix(in srgb, var(--red) 30%, transparent); color: var(--text); border-radius: 3px; padding: 0 1px; }
+.tjlptn2-adv-rule { margin-top: 6px; font: 700 12.5px/1.3 var(--sans); color: var(--c); }
+.tjlptn2-adv-on { color: var(--blue); }
+.tjlptn2-adv-kun { color: var(--green); }
+.tjlptn2-adv-mix { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 4px; }
+.tjlptn2-adv-mix > div { text-align: center; padding: 8px 4px; border-radius: 10px; background: color-mix(in srgb, var(--gray) 10%, transparent); }
+.tjlptn2-adv-mix b { display: block; font: 800 34px/1.25 var(--sans); }
+.tjlptn2-adv-mix i { display: block; font: 700 15px/1.3 var(--sans); font-style: normal; }
+.tjlptn2-adv-mix small { display: block; font: 500 11.5px/1.3 var(--sans); color: var(--muted); }
+.tjlptn2-adv-guess { display: flex; align-items: center; gap: 12px; margin-top: 10px; padding: 6px 10px; border-radius: 10px; background: color-mix(in srgb, var(--gray) 8%, transparent); }
+.tjlptn2-adv-guess span { min-width: 92px; text-align: center; }
+.tjlptn2-adv-guess b { display: block; font: 800 24px/1.2 var(--sans); color: var(--text); }
+.tjlptn2-adv-guess small { display: block; font: 500 11.5px/1.3 var(--sans); color: var(--muted); }
+.tjlptn2-adv-guess i { font: 800 20px/1 var(--sans); font-style: normal; color: var(--muted); }
+.tjlptn2-adv-ans { opacity: .1; padding: 4px 10px; border-radius: 9px; transition: opacity var(--t), background-color var(--t); }
+.tjlptn2-adv-ans.tjlptn2-on { opacity: 1; background: color-mix(in srgb, var(--green) 18%, transparent); }

@@ -1,0 +1,84 @@
+/* Food & Beverage track: shared stage styles (used by all four level files) + Foundations lessons.
+ * Every class and id starts with tfoodbevera-. Tone classes (gray/blue/...) set --c; rules read var(--c, fallback). */
+
+/* ---------- shared text ---------- */
+.tfoodbevera-li { font: 500 13px/1.35 var(--sans); color: var(--text); padding: 5px 9px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); white-space: normal; }
+.tfoodbevera-li b { font-weight: 700; }
+.tfoodbevera-li.tfoodbevera-good { background: color-mix(in srgb, var(--green) 16%, transparent); }
+.tfoodbevera-li.tfoodbevera-bad { background: color-mix(in srgb, var(--red) 13%, transparent); }
+.tfoodbevera-side .hd, .tfoodbevera-card .hd { white-space: normal; }
+.tfoodbevera-card .field i { white-space: normal; }
+.tfoodbevera-cap { font: 600 13px/1.3 var(--mono); color: var(--muted); white-space: normal; }
+.tfoodbevera-jp { font: 700 14px/1.3 var(--sans); color: var(--text); }
+.tfoodbevera-ro { font: 500 12px/1.3 var(--mono); color: var(--c, var(--accent)); }
+.tfoodbevera-en { font: 500 12px/1.3 var(--sans); color: var(--muted); }
+.tfoodbevera-moral span { font-size: 15px; }
+.tfoodbevera-tag {
+  box-sizing: border-box; text-align: center; font: 600 12.5px/1.3 var(--mono); padding: 5px 10px; border-radius: 12px; z-index: 4;
+  color: var(--text); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card)); white-space: normal;
+}
+.tfoodbevera-tag b { color: var(--c, var(--text)); }
+
+/* ---------- flow nodes ---------- */
+.tfoodbevera-node {
+  box-sizing: border-box; border-radius: 12px; z-index: 3; text-align: center; padding: 7px 6px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.tfoodbevera-node b { font: 700 13px/1.2 var(--sans); color: var(--text); }
+.tfoodbevera-node small { font: 500 11.5px/1.25 var(--mono); color: var(--muted); }
+.tfoodbevera-node.tfoodbevera-on {
+  border-color: var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 18%, var(--card));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--gray)) 16%, transparent);
+}
+.tfoodbevera-dim { opacity: .3; }
+
+/* ---------- metric tiles ---------- */
+.tfoodbevera-tile {
+  box-sizing: border-box; border-radius: 12px; padding: 8px 10px; text-align: center; z-index: 3;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.tfoodbevera-tile small { display: block; font: 600 11.5px/1.25 var(--mono); color: var(--muted); }
+.tfoodbevera-tile b { display: block; font: 800 19px/1.2 var(--sans); color: var(--text); letter-spacing: -.01em; }
+.tfoodbevera-tile i { display: block; font: 500 11.5px/1.25 var(--sans); font-style: normal; color: var(--c, var(--muted)); }
+
+/* ---------- columns, bars, segments ---------- */
+.tfoodbevera-col {
+  box-sizing: border-box; border-radius: 6px; z-index: 2;
+  background: color-mix(in srgb, var(--c, var(--gray)) 42%, var(--card)); border: 1.5px solid var(--c, var(--gray));
+}
+.tfoodbevera-val { font: 700 12.5px/1.2 var(--mono); color: var(--text); text-align: center; }
+.tfoodbevera-xl { font: 600 11.5px/1.2 var(--sans); color: var(--muted); text-align: center; white-space: normal; }
+.tfoodbevera-bar {
+  box-sizing: border-box; border-radius: 6px; display: flex; align-items: center; justify-content: flex-end; padding: 0 7px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 40%, var(--card)); border: 1.5px solid var(--c, var(--gray));
+  transition: width var(--t), left var(--t), top var(--t), height var(--t), opacity var(--t), transform var(--t);
+}
+.tfoodbevera-bar span { font: 700 12px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.tfoodbevera-blab { display: flex; align-items: center; gap: 6px; font: 600 12.5px/1.15 var(--sans); color: var(--text); white-space: normal; }
+.tfoodbevera-blab b { margin-left: auto; padding-right: 8px; font: 700 12.5px/1.15 var(--mono); white-space: nowrap; }
+.tfoodbevera-seg {
+  box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; overflow: hidden;
+  background: color-mix(in srgb, var(--c, var(--gray)) 32%, var(--card)); border: 1.5px solid var(--c, var(--gray)); border-radius: 6px;
+}
+.tfoodbevera-seg b { font: 700 12.5px/1.15 var(--mono); color: var(--text); }
+.tfoodbevera-seg small { font: 500 11px/1.15 var(--sans); color: var(--muted); }
+.tfoodbevera-axis { border-top: 1.5px solid var(--line-strong); }
+.tfoodbevera-tick { border-left: 1.5px dashed var(--line-strong); }
+
+/* ---------- small tables ---------- */
+.tfoodbevera-tbl { width: 100%; border-collapse: collapse; margin-top: 4px; font: 500 12.5px/1.3 var(--sans); color: var(--text); }
+.tfoodbevera-tbl th { font: 600 11.5px/1.2 var(--mono); color: var(--muted); text-align: right; padding: 3px 6px; border-bottom: 1.5px solid var(--line-strong); }
+.tfoodbevera-tbl th:first-child, .tfoodbevera-tbl td:first-child { text-align: left; }
+.tfoodbevera-tbl td { text-align: right; padding: 3px 6px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.tfoodbevera-tbl tr.tfoodbevera-hi td { background: color-mix(in srgb, var(--c, var(--accent)) 14%, transparent); font-weight: 700; }
+
+/* ---------- Foundations: seat grid ---------- */
+.tfoodbevera-seats { display: grid; grid-template-columns: repeat(8, 20px); gap: 4px; margin-top: 8px; }
+.tfoodbevera-seats span { width: 20px; height: 20px; border-radius: 5px; border: 1.5px solid var(--line-strong); background: var(--surface-2, transparent); transition: background var(--t), border-color var(--t); }
+.tfoodbevera-seats span.tfoodbevera-l { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 45%, var(--card)); }
+.tfoodbevera-seats span.tfoodbevera-d { border-color: var(--amber); background: color-mix(in srgb, var(--amber) 50%, var(--card)); }
+#tfoodbevera-c1-ptag, #tfoodbevera-c1-rtag { font-size: 12px; }

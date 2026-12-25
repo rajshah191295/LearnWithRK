@@ -566,7 +566,7 @@
       I('ag3-cu-cmp', 504, 172, '<div class="hd">同じ作業、2 つの方法</div>' +
         '<div class="ag3-kv ag3-ln"><span>Computer Use</span><b>' + CU_TURNS + ' 枚 · ' + CU_TIME + ' s · ' + kt(CU_TOK) + '</b></div>' +
         '<div class="ag3-kv">' + bar('ag3-cu-b0') + '</div>' +
-        '<div class="ag3-kv ag3-ln"><span>API ツール</span><b>1 回の呼び出し · ' + CU_API_S + ' s · ' + kt(CU_API_TOK) + '</b></div>' +
+        '<div class="ag3-kv ag3-ln"><span>API ツール</span><b>1 回 · ' + CU_API_S + ' s · ' + kt(CU_API_TOK) + '</b></div>' +
         '<div class="ag3-kv">' + bar('ag3-cu-b1') + '</div>' +
         '<div class="ag3-fact">• ボタンの位置が変わると誤クリックになる</div>' +
         '<div class="ag3-fact">• ページ上のテキストがモデルをだますことがある</div>',

@@ -1,0 +1,78 @@
+{
+  "id": "gpt3",
+  "kind": "paper",
+  "year": 2020,
+  "authors": "Brown et al.",
+  "org": "OpenAI",
+  "venue": "NeurIPS 2020",
+  "url": "https://arxiv.org/abs/2005.14165",
+  "family": "transformer",
+  "builds": ["gpt2", "scaling-laws"],
+  "tracks": ["llm", "nlp", "ai-evaluation"],
+  "title": ["Language Models are Few-Shot Learners", "Language Models are Few-Shot Learners"],
+  "short": ["GPT-3", "GPT-3"],
+  "one": [
+    "A language model with about 175 billion parameters could learn many new tasks from just a few examples written in the prompt, with no change to its weights.",
+    "約 1,750 億パラメータの言語モデルが、プロンプトに書いた数個の例だけで、重みを一切変えずに多くの新しいタスクをこなせることを示しました。"
+  ],
+  "problem": [
+    "Even with pre-training, models still needed thousands of labelled examples and a fine-tuning run for each new task. People, by contrast, can often pick up a new task from a short instruction and a couple of examples. GPT-2 had shown hints of this, but results were weak.",
+    "事前学習をしても、モデルは新しいタスクごとに何千ものラベル付きの例とファインチューニングを必要としていました。一方、人は短い指示と 2〜3 個の例だけで新しいタスクを覚えられることがよくあります。GPT-2 はその兆しを見せていましたが、結果は弱いものでした。"
+  ],
+  "idea": [
+    "Scale the GPT-2 design up by about a hundred times and test **in-context learning**: put a task description and a few solved examples in the prompt, then let the model continue. The model is never updated; it has to infer the task from the text it reads.",
+    "GPT-2 の設計を約 100 倍に拡大し、**文脈内学習（in-context learning）**を試します。プロンプトにタスクの説明と解いた例をいくつか書き、モデルに続きを書かせます。モデルは一切更新されず、読んだテキストからタスクを推し量る必要があります。"
+  ],
+  "how": [
+    ["Train eight decoder-only Transformers of increasing size, the largest with about 175 billion parameters, to see how ability changes with scale.", "大きさの異なる 8 つのデコーダだけの Transformer を学習し、規模に応じて能力がどう変わるかを調べます。最大のものは約 1,750 億パラメータです。"],
+    ["Train on a mix of filtered Common Crawl web text, an expanded WebText, books and Wikipedia, sampling higher-quality sources more often.", "フィルタをかけた Common Crawl の Web テキスト、拡張した WebText、書籍、Wikipedia を混ぜて学習し、質の高い情報源ほど多めにサンプリングします。"],
+    ["Test each task in three settings: **zero-shot** (instruction only), **one-shot** (one example) and **few-shot** (as many examples as fit in the context window).", "各タスクを 3 つの設定で試します。**ゼロショット**（指示だけ）、**ワンショット**（例 1 つ）、**フューショット**（コンテキストに収まるだけの例）です。"],
+    ["Compare against fine-tuned state-of-the-art systems on a wide range of benchmarks, from question answering to arithmetic.", "質問応答から算数まで、幅広いベンチマークで、ファインチューニングした最先端のシステムと比べます。"],
+    ["Check how much benchmark data had leaked into the training set and how that affected scores.", "ベンチマークのデータが学習データにどれだけ漏れていたか、それがスコアにどう影響したかを調べます。"]
+  ],
+  "results": [
+    ["Few-shot performance improved steadily with model size, and the gap between zero-, one- and few-shot widened as models grew.", "フューショットの性能はモデルが大きくなるほど着実に上がり、ゼロショット・ワンショット・フューショットの差もモデルが大きいほど広がりました。"],
+    ["On some tasks, such as certain closed-book question answering sets, few-shot GPT-3 came close to or beat fine-tuned systems; on others, such as some reading-comprehension and comparison tasks, it stayed well behind.", "クローズドブックの質問応答の一部など、いくつかのタスクではフューショットの GPT-3 がファインチューニングしたシステムに迫るか上回りましたが、一部の読解タスクや 2 文を比べるタスクなどでは大きく及びませんでした。"],
+    ["It could do simple arithmetic and word puzzles it was not trained for, and people had trouble telling its short news articles from human-written ones.", "学習していない簡単な算数や単語パズルを解くことができ、人はその短いニュース記事を人間が書いたものと見分けるのに苦労しました。"]
+  ],
+  "why": [
+    "GPT-3 turned prompting into a way of programming a model. It showed that a single large model can be a general tool, which led to API products, prompt engineering and, with alignment training added, to modern chat assistants.",
+    "GPT-3 によって、プロンプトはモデルをプログラムする方法になりました。1 つの大規模モデルが汎用の道具になれることを示し、API 製品やプロンプトエンジニアリング、そしてアラインメントの学習を加えた現代のチャットアシスタントにつながりました。"
+  ],
+  "limits": [
+    ["Training cost a very large amount of compute, putting such models out of reach of most labs.", "学習には非常に大きな計算量が必要で、多くの研究機関には手の届かないものになりました。"],
+    ["The model could repeat itself, contradict itself and state falsehoods; the paper also discusses bias in its outputs and possible misuse.", "モデルは同じことを繰り返したり、矛盾したことや誤ったことを述べたりしました。論文は出力の偏りや悪用の可能性についても論じています。"],
+    ["Some benchmark data was found in the training set because of a filtering bug, which made a few results harder to trust.", "フィルタのバグにより一部のベンチマークのデータが学習データに含まれていたため、いくつかの結果は信頼しにくくなりました。"]
+  ],
+  "next": [
+    ["InstructGPT (2022) fine-tuned GPT-3 with human feedback so it follows instructions.", "InstructGPT（2022）は人間のフィードバックで GPT-3 をファインチューニングし、指示に従うようにしました。"],
+    ["Chinchilla (2022) showed that GPT-3-era models used too little data for their size.", "Chinchilla（2022）は、GPT-3 時代のモデルが大きさに対してデータが少なすぎたことを示しました。"],
+    ["Chain-of-thought prompting (2022) improved reasoning by showing worked steps in the examples.", "思考の連鎖（chain-of-thought）プロンプト（2022）は、例の中に解き方の手順を示すことで推論を改善しました。"]
+  ],
+  "read": [
+    ["Start with the figure that explains zero-, one- and few-shot prompting next to fine-tuning.", "まず、ゼロショット・ワンショット・フューショットのプロンプトをファインチューニングと並べて説明した図を見ます。"],
+    ["Look at the plots of accuracy against model size; the scaling trend is the main story.", "精度をモデルの大きさに対して描いたグラフを見ます。規模による傾向が話の中心です。"],
+    ["Pick two or three task families that interest you rather than reading all results.", "すべての結果を読むのではなく、興味のあるタスク群を 2〜3 つ選びます。"],
+    ["Read the sections on data contamination, limitations and broader impacts.", "データ汚染、限界、社会的影響を扱う章を読みます。"]
+  ],
+  "terms": [
+    {"t": ["In-context learning", "文脈内学習"], "d": ["Learning a task from examples in the prompt, without changing the model's weights.", "モデルの重みを変えずに、プロンプト内の例からタスクを学ぶこと。"]},
+    {"t": ["Few-shot", "フューショット"], "d": ["Giving the model a handful of solved examples in the prompt before the real question.", "本当の質問の前に、プロンプトでいくつかの解いた例をモデルに見せること。"]},
+    {"t": ["Context window", "コンテキストウィンドウ"], "d": ["The maximum number of tokens the model can read at once.", "モデルが一度に読めるトークン数の上限。"]},
+    {"t": ["Data contamination", "データ汚染"], "d": ["Test examples appearing in the training data, which can inflate scores.", "テストの例が学習データに含まれていること。スコアが実際より良くなることがあります。"]}
+  ],
+  "quiz": [
+    {"q": ["In few-shot learning with GPT-3, what changes when it sees a new task?", "GPT-3 のフューショット学習では、新しいタスクを見たときに何が変わりますか？"],
+     "o": [["Its weights are updated", "重みが更新される"], ["Only the prompt, which now holds a few examples", "プロンプトだけ。そこにいくつかの例が入る"], ["Its architecture", "モデルの構造"], ["Its tokenizer", "トークナイザ"]],
+     "a": 1,
+     "e": ["The model is frozen; the examples in the prompt tell it what to do.", "モデルは固定されたままで、プロンプトの例が何をすべきかを伝えます。"]},
+    {"q": ["About how many parameters did the largest GPT-3 model have?", "最大の GPT-3 モデルのパラメータ数はおよそどれくらいですか？"],
+     "o": [["About 1.5 billion", "約 15 億"], ["About 175 billion", "約 1,750 億"], ["About 340 million", "約 3 億 4,000 万"], ["About 1 trillion", "約 1 兆"]],
+     "a": 1,
+     "e": ["About 1.5 billion was GPT-2; GPT-3 was about a hundred times larger.", "約 15 億は GPT-2 で、GPT-3 はその約 100 倍の大きさでした。"]},
+    {"q": ["What did the paper find as models grew larger?", "モデルが大きくなるにつれて、論文は何を見つけましたか？"],
+     "o": [["Few-shot ability improved steadily", "フューショットの能力が着実に上がった"], ["All tasks were solved perfectly", "すべてのタスクが完璧に解けた"], ["Prompts stopped mattering", "プロンプトが関係なくなった"], ["Training became cheaper", "学習が安くなった"]],
+     "a": 0,
+     "e": ["Larger models made better use of examples in the prompt.", "大きいモデルほど、プロンプトの例をうまく活用しました。"]}
+  ]
+}

@@ -1,0 +1,4 @@
+/* adv lessons: shared styles are in core.css. Every class and id starts with rs- */
+.rs-span { height: 14px; border-radius: 7px; background: color-mix(in srgb, var(--c, var(--gray)) 75%, transparent); }
+.region.rs-ovr { border-color: color-mix(in srgb, var(--c, var(--purple)) 70%, transparent); background: color-mix(in srgb, var(--c, var(--purple)) 7%, transparent); }
+.region.rs-ovr .region-l { top: -17px; left: auto; right: 10px; text-transform: none; }

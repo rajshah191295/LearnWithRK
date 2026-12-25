@@ -1,0 +1,5 @@
+/* Transportation & Railways: Advanced (adv) lessons. Shared stage classes live in core.css.
+ * Every class and id starts with trailways-. */
+.trailways-cell { box-sizing: border-box; border-radius: 6px; z-index: 1; background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); border: 1px solid color-mix(in srgb, var(--c, var(--gray)) 40%, transparent); }
+.trailways-rail { box-sizing: border-box; border-radius: 3px; background: var(--line-strong); z-index: 1; }
+.trailways-sig { background: var(--c, var(--gray)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--gray)) 25%, transparent); }

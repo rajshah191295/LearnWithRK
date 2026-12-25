@@ -1,0 +1,14 @@
+/* Graph ML & Knowledge Graphs track: Intermediate lessons. Every class and id starts with tknowledgeg-.
+ * Shared pieces (nodes, edges, boxes, tables) live in core.css. */
+
+/* query text: one line per span, highlighted while the engine works on it */
+.tknowledgeg-ql span { display: block; padding: 1px 4px; border-radius: 4px; transition: background-color var(--t); }
+.tknowledgeg-ql span.on { background: color-mix(in srgb, var(--amber) 26%, transparent); }
+.tknowledgeg-tb tr.bad td { text-decoration: line-through; }
+
+/* score bars: name · bar · value */
+.tknowledgeg-br { display: flex; align-items: center; gap: 8px; margin-top: 8px; font: 600 12px/1 var(--mono); color: var(--text); }
+.tknowledgeg-br b { flex: none; width: 46px; white-space: nowrap; }
+.tknowledgeg-br .t { flex: 1; height: 11px; border-radius: 6px; background: var(--surface-2); display: flex; }
+.tknowledgeg-br .t i { display: block; height: 100%; width: 0; border-radius: 6px; background: var(--c, var(--blue)); transition: width calc(.8s / var(--spd)) ease; }
+.tknowledgeg-br em { flex: none; width: 44px; text-align: right; font-style: normal; }

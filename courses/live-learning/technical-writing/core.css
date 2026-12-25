@@ -1,0 +1,95 @@
+/* Technical Writing track: shared stage toolkit (used by all four level files) + Foundations lessons.
+ * Every class is prefixed tw-. Tone classes (gray/blue/...) set --c; these rules read it as var(--c, fallback). */
+
+.tw-off { display: none !important; }
+
+/* ---------- people: round avatar + name + role, optional ok / unsure mark ---------- */
+.tw-who { text-align: center; z-index: 3; }
+.tw-av {
+  position: relative; display: block; width: 46px; height: 46px; margin: 0 auto; border-radius: 50%;
+  font: 700 19px/46px var(--sans); font-style: normal; color: var(--badge-ink);
+  background: var(--c, var(--gray)); box-shadow: 0 8px 18px -10px var(--c, var(--gray));
+}
+.tw-who b { display: block; font: 700 13px/1.2 var(--sans); color: var(--text); margin-top: 4px; white-space: nowrap; }
+.tw-who small { display: block; font: 500 11.5px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.tw-who .tw-av::after {
+  position: absolute; right: -6px; top: -5px; width: 20px; height: 20px; border-radius: 50%;
+  font: 800 13px/20px var(--sans); text-align: center; color: #fff; opacity: 0; transition: opacity var(--t);
+}
+.tw-who.tw-ok .tw-av::after { content: '\2713'; background: var(--green); opacity: 1; }
+.tw-who.tw-bad .tw-av::after { content: '?'; background: var(--red); opacity: 1; }
+
+/* ---------- speech bubble ---------- */
+.tw-bub {
+  box-sizing: border-box; padding: 7px 10px; border-radius: 12px; z-index: 4;
+  font: 500 12.5px/1.35 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+
+/* ---------- a document card made of rows ---------- */
+.tw-doc .hd { white-space: normal; }
+.tw-ln {
+  padding: 5px 8px; margin-top: 4px; border-radius: 7px; font: 500 12.5px/1.35 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, transparent);
+  transition: opacity var(--t), background-color var(--t), box-shadow var(--t);
+}
+.tw-ln code, .tw-bub code, .tw-txt code { font: 600 11.5px/1.2 var(--mono); padding: 0 3px; border-radius: 4px; background: var(--surface-2); }
+.tw-ln.tw-mono { font: 500 12px/1.35 var(--mono); }
+.tw-ln.tw-hi { background: color-mix(in srgb, var(--amber) 22%, var(--card)); box-shadow: inset 3px 0 0 var(--amber); }
+.tw-ln.tw-good { background: color-mix(in srgb, var(--green) 18%, var(--card)); box-shadow: inset 3px 0 0 var(--green); }
+.tw-ln.tw-bad { background: color-mix(in srgb, var(--red) 14%, var(--card)); box-shadow: inset 3px 0 0 var(--red); }
+.tw-ln.tw-strike { opacity: .5; text-decoration: line-through; text-decoration-color: var(--red); }
+.tw-ln.tw-dim { opacity: .35; }
+.tw-txt { font: 500 13px/1.5 var(--sans); color: var(--text); }
+.tw-sub { font: 500 11.5px/1.3 var(--mono); color: var(--muted); margin-top: 2px; }
+
+/* marks inside text */
+mark.tw-wd { background: color-mix(in srgb, var(--amber) 35%, transparent); color: inherit; border-radius: 3px; padding: 0 2px; }
+mark.tw-pv { background: color-mix(in srgb, var(--red) 25%, transparent); color: inherit; border-radius: 3px; padding: 0 2px; }
+mark.tw-ok { background: color-mix(in srgb, var(--green) 28%, transparent); color: inherit; border-radius: 3px; padding: 0 2px; }
+
+/* ---------- meter: label, bar, value ---------- */
+.tw-mrow { display: grid; grid-template-columns: 74px 1fr 52px; align-items: center; gap: 8px; margin-top: 7px; }
+.tw-mrow span { font: 500 11.5px/1.2 var(--mono); color: var(--text); white-space: nowrap; }
+.tw-mrow b { font: 700 12.5px/1 var(--mono); color: var(--text); text-align: right; white-space: nowrap; }
+.tw-bar { position: relative; height: 13px; border-radius: 7px; background: var(--surface-2); }
+.tw-fill {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 7px; background: var(--c, var(--blue));
+  transition: width calc(.9s / var(--spd)) ease;
+}
+
+/* ---------- chips row ---------- */
+.tw-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.tw-chips .chip { font-size: 12px; padding: 5px 9px; }
+.tw-tag {
+  font: 700 12px/1 var(--mono); text-align: center; padding: 6px 10px; border-radius: 999px; white-space: nowrap; z-index: 4;
+  color: var(--badge-ink); background: var(--c, var(--gray)); box-shadow: 0 6px 14px -8px var(--c, var(--gray));
+}
+
+/* ======================= know your reader ======================= */
+.tw-kr-need { min-height: 46px; }
+.tw-kr-f { padding: 7px 8px; }
+.tw-kr-f .field { display: block; font: 500 11.5px/1.25 var(--sans); padding: 3px 6px; margin-top: 3px; }
+.tw-kr-f .field i { display: block; font: 500 10px/1.2 var(--mono); }
+
+/* ======================= plain sentences ======================= */
+#tw-ps-b { font-size: 15px; line-height: 1.6; min-height: 120px; }
+.tw-ps-sw .field { font-size: 11.5px; padding: 4px 7px; margin-top: 4px; }
+.tw-ps-sw .field i { text-decoration: line-through; text-decoration-color: var(--red); }
+.tw-ps-col { display: grid; grid-template-columns: 30px 1fr 30px; align-items: center; gap: 6px; margin-top: 8px; }
+.tw-ps-col span, .tw-ps-col b { font: 600 12px/1 var(--mono); color: var(--text); }
+.tw-ps-col b { text-align: right; }
+
+/* ======================= doc types ======================= */
+.tw-dt-q { box-sizing: border-box; }
+.tw-dt-q .hd { font-size: 15px; margin-bottom: 0; }
+.tw-dt-q.tw-lit { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 25%, transparent); }
+.tw-dt-ax { font: 600 11px/1.2 var(--mono); color: var(--muted); text-align: center; text-transform: uppercase; letter-spacing: .06em; }
+.tw-dt-ask { box-sizing: border-box; z-index: 5; }
+.tw-dt-pc { box-sizing: border-box; z-index: 6; font: 600 11.5px/1.3 var(--mono); padding: 5px 8px; border-radius: 8px;
+  color: var(--text); background: color-mix(in srgb, var(--c) 22%, var(--card)); border: 1.5px solid var(--c); }
+
+/* ======================= readme anatomy ======================= */
+.tw-rm .tw-ln { font: 500 11.5px/1.35 var(--mono); }
+.tw-rm .tw-ln b { display: block; color: var(--c, var(--text)); font: 700 12px/1.3 var(--mono); }

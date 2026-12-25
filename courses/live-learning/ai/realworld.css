@@ -77,6 +77,7 @@
   transition: opacity var(--t), transform var(--t), box-shadow var(--t);
 }
 .dai-p-bl { flex: none; width: 92px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+[id^="dai-p-lk-b"] .dai-p-bl { width: 132px; }   /* leakage rows: "リークあり · テスト" */
 .dai-p-track { flex: 1; height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
 .dai-p-track i { display: block; height: 100%; width: 0; border-radius: 5px; background: var(--c, var(--blue)); transition: width calc(.8s / var(--spd)) ease; }
 .dai-p-bv { flex: none; min-width: 64px; text-align: right; white-space: nowrap; padding: 1px 3px; border-radius: 4px; }

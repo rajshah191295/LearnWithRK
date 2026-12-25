@@ -82,7 +82,10 @@ function makeSandbox(lang, runFile) {
     navigator: { userAgent: 'node', language: lang },
     addEventListener() {}, removeEventListener() {},
     getComputedStyle: () => ({ getPropertyValue: () => '' }),
-    CSS: { escape: (s) => s }
+    CSS: { escape: (s) => s },
+    btoa: (s) => Buffer.from(String(s), 'binary').toString('base64'),
+    atob: (s) => Buffer.from(String(s), 'base64').toString('binary'),
+    URL, URLSearchParams, TextEncoder, TextDecoder
   };
   sb.document = {
     readyState: 'loading', documentElement: stubEl(), body: stubEl(), head: stubEl(),
@@ -176,7 +179,7 @@ function homeTracks() {
   const ja = loadRkJa(path.join(LL_DIR, 'i18n.ja.js'));
   const out = {};
   const sections = [];
-  const re = /<h3\b([^>]*class="sec-h"[^>]*)>([\s\S]*?)<\/h3>|<a\b[^>]*class="track-card[^"]*"[^>]*href="([^"\/]+)\/index\.html"[^>]*>([\s\S]*?)<\/a>/g;
+  const re = /<h[23]\b([^>]*class="sec-h"[^>]*)>([\s\S]*?)<\/h[23]>|<a\b[^>]*class="track-card[^"]*"[^>]*href="([^"\/]+)\/index\.html"[^>]*>([\s\S]*?)<\/a>/g;
   let sec = -1;
   for (const m of html.matchAll(re)) {
     if (m[2] != null) {
@@ -187,7 +190,7 @@ function homeTracks() {
       continue;
     }
     const folder = m[3], card = m[4];
-    const h2 = card.match(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/);
+    const h2 = card.match(/<h[23]\b([^>]*)>([\s\S]*?)<\/h[23]>/);
     const ps = [...card.matchAll(/<p\b([^>]*)>([\s\S]*?)<\/p>/g)];
     const p = ps[0];
     const k = (a) => ((a || '').match(/data-i18n="([^"]+)"/) || [])[1];
@@ -221,6 +224,21 @@ function inHead(file, id) {
   if (!(file in headCache)) headCache[file] = git(['show', 'HEAD:' + file]);
   const src = headCache[file];
   return !!src && (src.includes(`'${id}'`) || src.includes(`"${id}"`));
+}
+
+/* ------------------------------------------------------------------ Projects + Research (scripts/library.py) */
+function libraryPages() {
+  const f = path.join(ROOT, 'assets', 'data', 'library.json');
+  if (!fs.existsSync(f)) return [];
+  const lib = JSON.parse(fs.readFileSync(f, 'utf8'));
+  const LV = { beginner: ['Beginner', '初級'], intermediate: ['Intermediate', '中級'], advanced: ['Advanced', '上級'] };
+  return [
+    ...lib.projects.map(x => ({ c: 'project', u: `projects/${x.id}.html`, t: x.t, tj: x.tj,
+      s: `Project · ${LV[x.lv][0]} · about ${x.h} h`, sj: `プロジェクト · ${LV[x.lv][1]} · 約 ${x.h} 時間`, d: x.d, dj: x.dj })),
+    ...lib.papers.map(x => ({ c: 'paper', u: `research/${x.id}.html`, t: x.k === 'paper' ? `${x.s}: ${x.t}` : x.t,
+      tj: x.k === 'paper' ? `${x.sj}：${x.tj}` : x.tj,
+      s: x.y ? `Research paper · ${x.y}` : 'Research skill', sj: x.y ? `研究論文 · ${x.y}` : '研究スキル', d: x.d, dj: x.dj }))
+  ];
 }
 
 /* ------------------------------------------------------------------ AWS + JLPT pages */
@@ -355,8 +373,11 @@ const pages = [
   { c: 'site', t: "What's new", tj: '新着レッスン', u: 'whats-new.html' },
   { c: 'site', t: 'About RK', tj: 'RKについて', u: 'about.html' },
   { c: 'live', t: 'Live Learning', tj: 'ライブラーニング', u: 'courses/live-learning/index.html' },
+  { c: 'site', t: 'Projects', tj: 'プロジェクト', u: 'projects/index.html' },
+  { c: 'site', t: 'Research papers', tj: '研究論文', u: 'research/index.html' },
   ...awsPages(),
-  ...jlptPages()
+  ...jlptPages(),
+  ...libraryPages()
 ];
 
 const catalog = { v: 1, built: TODAY, sections: home.sections, tracks, lessons, cheats, pages };

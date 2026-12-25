@@ -1,0 +1,80 @@
+{
+  "id": "resnet",
+  "kind": "paper",
+  "year": 2015,
+  "authors": "He et al.",
+  "org": "Microsoft Research",
+  "venue": "CVPR 2016",
+  "url": "https://arxiv.org/abs/1512.03385",
+  "family": "deep-learning",
+  "builds": ["vgg", "batchnorm"],
+  "tracks": ["cv", "neural", "ai"],
+  "title": ["Deep Residual Learning for Image Recognition", "Deep Residual Learning for Image Recognition（ResNet・残差学習）"],
+  "short": ["ResNet", "ResNet"],
+  "one": [
+    "Adding shortcut connections that let each block learn only a small correction to its input made it possible to train networks with more than 100 layers, and deeper networks finally became more accurate.",
+    "各ブロックが入力への小さな修正だけを学ぶようにするショートカット接続を加えることで、100 層を超えるネットワークを学習できるようになり、深いネットワークがようやくより高い精度を出せるようになりました。"
+  ],
+  "problem": [
+    "By 2015, deeper networks such as VGG were winning image contests, so people tried stacking even more layers. But past a certain depth, a plain network got worse: its error went up even on the training data. This was not overfitting. The optimiser simply could not find good weights for very deep stacks.",
+    "2015 年ごろには VGG のような深いネットワークが画像認識のコンテストで勝っていたので、さらに多くの層を積む試みが行われました。しかし、ある深さを超えると普通のネットワークは悪くなり、学習データに対してさえ誤差が増えました。これは過学習ではありません。とても深い層の積み重ねに対して、最適化手法が良い重みを見つけられなかったのです。"
+  ],
+  "idea": [
+    "Instead of asking a block of layers to learn the whole output, let it learn a **residual**: the difference between the output and the input. A shortcut carries the input past the block and adds it back at the end. If a block has nothing useful to add, it only needs to push its weights toward zero, which is easy.",
+    "層のブロックに出力全体を学ばせる代わりに、**残差**、つまり出力と入力の差を学ばせます。ショートカットが入力をブロックの外側に通し、最後に足し戻します。ブロックに加えるべきことがなければ、重みをゼロに近づけるだけで済み、これは簡単です。"
+  ],
+  "how": [
+    ["Group a few convolution layers into a block, with batch normalisation and ReLU between them.", "いくつかの畳み込み層を 1 つのブロックにまとめ、その間にバッチ正規化と ReLU を入れます。"],
+    ["Add an identity shortcut: the block's output is its layers' result plus the original input x.", "恒等ショートカットを加えます。ブロックの出力は、層の計算結果に元の入力 x を足したものです。"],
+    ["When the block changes the size or number of channels, use a simple projection, such as a 1 × 1 convolution, on the shortcut so the shapes match.", "ブロックで大きさやチャネル数が変わるときは、形がそろうように、ショートカットに 1 × 1 畳み込みなどの簡単な射影を使います。"],
+    ["For the deepest models, use a **bottleneck** block: shrink the channels with a 1 × 1 convolution, do the 3 × 3 work, then expand again, which keeps the cost low.", "最も深いモデルでは**ボトルネック**ブロックを使います。1 × 1 畳み込みでチャネルを減らし、3 × 3 の計算をして、再び広げることで計算量を抑えます。"],
+    ["Stack many blocks, end with global average pooling and one fully connected layer, and train the whole thing with ordinary SGD.", "多数のブロックを積み、最後にグローバル平均プーリングと 1 つの全結合層を置き、全体を普通の SGD で学習します。"]
+  ],
+  "results": [
+    ["With shortcuts, the deeper network beat the shallower one, while without them the deeper plain network had higher training error.", "ショートカットがあると深いネットワークが浅いものを上回りましたが、ショートカットがない普通のネットワークでは、深いほうが学習誤差が高くなりました。"],
+    ["A 152-layer ResNet was much deeper than VGG yet needed less computation, and an ensemble of ResNets won the ImageNet classification contest in 2015.", "152 層の ResNet は VGG よりずっと深いのに計算量は少なく、ResNet のアンサンブルは 2015 年の ImageNet 分類コンテストで優勝しました。"],
+    ["Using ResNet as the backbone also brought large gains in object detection and segmentation on COCO, winning several 2015 contest tracks.", "ResNet を土台として使うことで、COCO の物体検出やセグメンテーションでも大きく改善し、2015 年のコンテストの複数の部門で優勝しました。"],
+    ["On the small CIFAR-10 dataset, the authors trained a network with more than 1,000 layers, showing that optimisation was no longer the barrier.", "小さなデータセットの CIFAR-10 では、著者らは 1,000 層を超えるネットワークを学習し、最適化がもはや壁ではないことを示しました。"]
+  ],
+  "why": [
+    "The residual connection is now everywhere. Every Transformer layer adds its attention and feed-forward results back onto its input in the same way, and ResNets are still a common, reliable backbone for vision tasks and a standard baseline in papers.",
+    "残差接続は今やあらゆるところで使われています。Transformer のどの層も、注意機構とフィードフォワードの結果を同じように入力に足し戻していますし、ResNet は今でも画像タスクのよく使われる信頼できる土台であり、論文の標準的な比較対象です。"
+  ],
+  "limits": [
+    ["The paper showed that residual learning works well but gave only an intuitive explanation of why; the theory came later.", "論文は残差学習がうまくいくことを示しましたが、その理由は直感的な説明にとどまり、理論は後から出てきました。"],
+    ["Very deep models gave smaller and smaller gains; the 1,000-layer CIFAR model did slightly worse than a shallower one, which the authors put down to overfitting.", "非常に深いモデルでは改善がだんだん小さくなり、1,000 層の CIFAR モデルは浅いものよりわずかに悪くなりました。著者らはこれを過学習によるものと考えました。"],
+    ["Choices such as where to put normalisation and the activation in each block were refined in later work.", "各ブロックのどこに正規化や活性化関数を置くかといった選択は、後の研究で改良されました。"]
+  ],
+  "next": [
+    ["A follow-up by the same authors moved normalisation and ReLU before the convolutions (pre-activation), which trained very deep networks even more smoothly.", "同じ著者らの続編は、正規化と ReLU を畳み込みの前に移し（プレアクティベーション）、とても深いネットワークをさらに安定して学習できるようにしました。"],
+    ["DenseNet, ResNeXt and later EfficientNet and ConvNeXt built on the residual design.", "DenseNet、ResNeXt、さらに後の EfficientNet や ConvNeXt は、残差の設計を土台にしました。"],
+    ["The Transformer (2017) used residual connections around every sub-layer, which helps it stack many layers.", "Transformer（2017）はすべてのサブ層のまわりに残差接続を使い、それによって多くの層を積めるようになっています。"]
+  ],
+  "read": [
+    ["Start with the opening figure that compares training error of a shallow and a deep plain network; it states the problem in one picture.", "浅い普通のネットワークと深い普通のネットワークの学習誤差を比べた最初の図から始めましょう。問題が 1 枚の絵で分かります。"],
+    ["Then read the small diagram of one residual block and write out its output formula yourself.", "次に、1 つの残差ブロックの小さな図を読み、その出力の式を自分で書いてみましょう。"],
+    ["Look at the curves comparing plain networks and ResNets of the same depth on ImageNet.", "ImageNet で同じ深さの普通のネットワークと ResNet を比べた曲線を見ます。"],
+    ["Skim the CIFAR-10 section for the very deep experiments and the bottleneck design.", "非常に深い実験とボトルネックの設計については、CIFAR-10 の節を流し読みします。"]
+  ],
+  "terms": [
+    {"t": ["Residual", "残差"], "d": ["The difference between what a block should output and what came in; the block learns only this difference.", "ブロックが出力すべきものと入力との差。ブロックはこの差だけを学びます。"]},
+    {"t": ["Shortcut (skip) connection", "ショートカット（スキップ）接続"], "d": ["A path that carries a layer's input around one or more layers and adds it to their output.", "層の入力を 1 つ以上の層の外側に通して、その出力に足す経路。"]},
+    {"t": ["Degradation problem", "劣化問題"], "d": ["The finding that adding layers to a plain network can raise its training error, not only its test error.", "普通のネットワークに層を足すと、テスト誤差だけでなく学習誤差まで上がってしまうことがあるという現象。"]},
+    {"t": ["Bottleneck block", "ボトルネックブロック"], "d": ["A residual block that narrows the channels, does the main work, then widens them again to save computation.", "チャネルを狭めて主な計算をし、再び広げることで計算を節約する残差ブロック。"]},
+    {"t": ["Backbone", "バックボーン"], "d": ["A pre-trained network used as the feature extractor inside a larger system, such as an object detector.", "物体検出器など、より大きなシステムの中で特徴を取り出す部分として使う、事前学習済みのネットワーク。"]}
+  ],
+  "quiz": [
+    {"q": ["What problem did ResNet mainly address?", "ResNet が主に解決した問題は何ですか？"],
+     "o": [["Too little training data", "学習データが少なすぎること"], ["Deeper plain networks having higher training error", "深い普通のネットワークほど学習誤差が高くなること"], ["Slow image loading", "画像の読み込みが遅いこと"], ["Overfitting on small datasets", "小さなデータセットでの過学習"]],
+     "a": 1,
+     "e": ["The degradation problem appeared even on training data, so it was an optimisation problem, not overfitting.", "劣化問題は学習データでも起きたので、過学習ではなく最適化の問題でした。"]},
+    {"q": ["What does a residual block output?", "残差ブロックは何を出力しますか？"],
+     "o": [["Only its layers' result", "層の計算結果だけ"], ["Only its input", "入力だけ"], ["Its layers' result plus its input", "層の計算結果に入力を足したもの"], ["The average of all earlier layers", "それまでのすべての層の平均"]],
+     "a": 2,
+     "e": ["The shortcut adds the input back, so the layers only learn the correction.", "ショートカットが入力を足し戻すので、層は修正分だけを学べばよいのです。"]},
+    {"q": ["Why is it easy for a residual block to do nothing when nothing is needed?", "必要がないとき、残差ブロックが何もしないのが簡単なのはなぜですか？"],
+     "o": [["Its weights only need to go toward zero", "重みをゼロに近づけるだけでよいから"], ["It is removed during training", "学習中に取り除かれるから"], ["It has no weights", "重みがないから"], ["It copies the next block", "次のブロックをコピーするから"]],
+     "a": 0,
+     "e": ["If the residual is zero, the block passes its input through unchanged.", "残差がゼロなら、ブロックは入力をそのまま通します。"]}
+  ]
+}

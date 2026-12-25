@@ -1,0 +1,62 @@
+/* Public Speaking track: Advanced visuals (pbs3*-). Shared kit (pbs-) is in core.css. */
+
+/* ---------- 1. speaking off the cuff ---------- */
+.pbs3a-ring { display: block; width: 110px; height: 110px; margin: 2px auto 0; transform: rotate(-90deg); overflow: visible; }
+.pbs3a-bg { fill: none; stroke: var(--surface-2); stroke-width: 12; }
+.pbs3a-seg { fill: none; stroke: var(--c); stroke-width: 12; opacity: 0; transition: opacity var(--t); }
+.pbs3a-seg.pbs3a-on { opacity: 1; }
+.pbs3a-sec { text-align: center; font: 600 12px/1 var(--sans); color: var(--muted); margin-top: -70px; height: 70px; }
+.pbs3a-sec b { display: block; font: 800 24px/1 var(--sans); color: var(--text); }
+.pbs3a-zig { font: 500 13.5px/1.45 var(--sans); color: var(--text); font-style: italic; }
+.pbs3a-br { display: inline-block; font: 700 11px/1 var(--mono); padding: 4px 8px; border-radius: 999px; color: var(--badge-ink); background: var(--green); margin-left: 4px; font-style: normal; }
+[id^="pbs3a-b"] { font-size: 12.5px; line-height: 1.35; }
+
+/* ---------- 2. holding attention ---------- */
+.pbs3b-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.pbs3b-ax { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+.pbs3b-yl { font: 500 11px var(--mono); fill: var(--muted); text-anchor: end; }
+.pbs3b-xl { font: 500 11px var(--mono); fill: var(--muted); text-anchor: middle; }
+.pbs3b-mk { fill: none; stroke: var(--green); stroke-width: 2; stroke-dasharray: 4 4; opacity: 0; transition: opacity var(--t); }
+.pbs3b-mk.pbs3b-on { opacity: 1; }
+.pbs3b-low { fill: none; stroke: var(--red); stroke-width: 3; opacity: 0; transition: opacity var(--t); }
+.pbs3b-low.pbs3b-on { opacity: 1; }
+.pbs3b-ln { fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0;
+  transition: stroke-dashoffset calc(1.4s / var(--spd)) ease, opacity var(--t); }
+.pbs3b-ln.drawn { stroke-dashoffset: 0; opacity: 1; }
+.pbs3b-a { stroke: var(--red); }
+.pbs3b-b { stroke: var(--green); }
+[id^="pbs3b-b"].card { font-size: 13px; }
+
+/* ---------- 3. microphones, big rooms and online ---------- */
+.pbs3c-mp { position: relative; height: 84px; }
+.pbs3c-face { position: absolute; left: 14px; top: 8px; width: 52px; height: 52px; border-radius: 50%; box-sizing: border-box;
+  background: color-mix(in srgb, var(--blue) 18%, var(--card)); border: 2.5px solid var(--blue); transition: transform var(--t); }
+.pbs3c-face::after { content: ''; position: absolute; right: -7px; top: 22px; width: 9px; height: 8px; border-radius: 0 6px 6px 0; background: var(--blue); }
+.pbs3c-face.pbs3c-turn { transform: rotate(-35deg); }
+.pbs3c-mic { position: absolute; left: 104px; top: 24px; width: 56px; height: 12px; border-radius: 6px; background: var(--c, var(--gray));
+  transition: left var(--t), transform var(--t), background-color var(--t); transform-origin: -40px 6px; }
+.pbs3c-mic::before { content: ''; position: absolute; left: -10px; top: -5px; width: 20px; height: 20px; border-radius: 50%; background: inherit; filter: brightness(.85); }
+.pbs3c-mic.pbs3c-tilt { transform: rotate(-35deg); }
+.pbs3c-lv { position: absolute; left: 0; right: 0; bottom: 4px; height: 10px; border-radius: 5px; background: var(--surface-2); }
+.pbs3c-lv em { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 5px; background: var(--c, var(--green)); transition: width var(--t); }
+#pbs3c-mic.green .pbs3c-lv em { background: var(--green); }
+#pbs3c-mic.red .pbs3c-lv em { background: var(--red); }
+.pbs3c-hall { position: relative; height: 118px; border-radius: 10px; background: color-mix(in srgb, var(--surface-2) 60%, transparent); }
+.pbs3c-rows { position: absolute; left: 10px; right: 10px; bottom: 6px; height: 26px;
+  background: repeating-linear-gradient(90deg, var(--line-strong) 0 6px, transparent 6px 10px); opacity: .55; border-radius: 4px; }
+.pbs3c-spot { position: absolute; font: 700 11px/1 var(--mono); padding: 4px 6px; border-radius: 6px; color: var(--muted); border: 1.5px dashed var(--line-strong); white-space: nowrap; transition: color var(--t), border-color var(--t); }
+.pbs3c-spot.pbs3c-on { color: var(--green); border: 1.5px solid var(--green); }
+.pbs3c-me { position: absolute; left: 46px; top: 84px; width: 16px; height: 16px; border-radius: 50%; background: var(--purple); transition: left var(--t), top var(--t); }
+.pbs3c-cam { position: relative; height: 118px; border-radius: 10px; background: color-mix(in srgb, #0b1020 70%, var(--surface-2)); overflow: hidden; }
+.pbs3c-lamp { position: absolute; left: 150px; top: 8px; width: 44px; height: 44px; border-radius: 50%; background: #ffe28a; box-shadow: 0 0 34px 16px rgba(255, 226, 138, .55); transition: left var(--t), top var(--t); }
+.pbs3c-lamp.pbs3c-front { left: 14px; top: 66px; width: 18px; height: 18px; box-shadow: 0 0 20px 8px rgba(255, 226, 138, .5); }
+.pbs3c-head { position: absolute; left: 86px; top: 50px; width: 44px; height: 44px; border-radius: 50%; background: #1b2033; border: 2.5px solid #39405a; transition: top var(--t), background-color var(--t), border-color var(--t); }
+.pbs3c-head.pbs3c-eye { top: 28px; }
+.pbs3c-lit .pbs3c-head { background: color-mix(in srgb, var(--blue) 30%, #f4e6d8); border-color: var(--blue); }
+.pbs3c-lens { position: absolute; left: 102px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: #111; border: 2px solid #777; }
+.pbs3c-chat { position: absolute; left: 8px; bottom: 6px; font: 600 11px/1 var(--mono); color: #fff; background: rgba(60, 130, 246, .85); padding: 4px 7px; border-radius: 6px; white-space: nowrap; opacity: 0; transition: opacity var(--t); }
+.pbs3c-chat.pbs3c-on { opacity: 1; }
+.pbs3c-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.pbs3c-list span { font: 600 12.5px/1 var(--mono); padding: 7px 10px; border-radius: 999px; color: var(--muted); border: 1.5px dashed var(--line-strong); transition: color var(--t), border-color var(--t), background-color var(--t); }
+.pbs3c-list span.pbs3c-ok { color: var(--green); border: 1.5px solid var(--green); background: color-mix(in srgb, var(--green) 12%, var(--card)); }
+.pbs3c-list span.pbs3c-ok::before { content: '✓ '; }

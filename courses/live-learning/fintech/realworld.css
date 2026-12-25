@@ -1,0 +1,6 @@
+/* FinTech track, Real world lessons: ids and classes ftr- (the shared kit ftk- lives in core.css). */
+.ftr-goal { background: transparent; border-top: 2px dashed var(--amber); height: 0 !important; }
+.ftr-strong { font-weight: 700; }
+.ftr-strong > span { font-weight: 700; }
+.ftr-src b { font-size: 17px; }
+.ftr-in b, .ftr-in { color: var(--text); font-weight: 700; }

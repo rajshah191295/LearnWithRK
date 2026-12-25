@@ -1,0 +1,19 @@
+/* Computer Networks Deep Dive: shared stage pieces (every class and id starts with tnetworksde-) */
+.tnetworksde-box { border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent); border-radius: 12px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, transparent); }
+.tnetworksde-lbl { font: 600 12px/1.2 var(--mono); color: var(--c, var(--gray)); padding: 6px 10px; white-space: nowrap; }
+.tnetworksde-row { display: flex; align-items: stretch; gap: 4px; }
+.tnetworksde-bar { display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+  font: 600 12px/1.1 var(--mono); border-radius: 7px; padding: 0 6px; white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 22%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent); }
+.tnetworksde-cell { display: inline-block; width: 14px; text-align: center; font: 600 13px/22px var(--mono);
+  background: color-mix(in srgb, var(--c, var(--gray)) 20%, var(--card)); border-right: 1px solid color-mix(in srgb, var(--c, var(--gray)) 40%, transparent);
+  transition: background-color var(--t); }
+.tnetworksde-dec { text-align: center; font: 600 13px var(--mono); color: var(--muted); margin-top: 4px; }
+.tnetworksde-small { font-size: 12px; color: var(--muted); line-height: 1.3; }
+.tnetworksde-tag { font: 600 12px/1 var(--mono); padding: 5px 9px; border-radius: 7px; white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent); color: var(--text); }
+.tnetworksde-meter { height: 14px; border-radius: 7px; background: var(--surface-2); overflow: hidden; }
+.tnetworksde-meter i { display: block; height: 100%; width: var(--w, 0%); background: var(--c, var(--gray)); transition: width var(--t); }
+.tnetworksde-mono { font: 500 12px/1.45 var(--mono); }
+.stage .tnetworksde-off { opacity: .35; }

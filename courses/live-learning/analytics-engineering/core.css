@@ -1,0 +1,72 @@
+/* Analytics Engineering track: shared stage pieces (prefix aen-), used by all four level files,
+ * plus the Foundations lessons. Tone classes (gray/blue/...) set --c. */
+
+.aen-note {
+  box-sizing: border-box; padding: 9px 13px; border-radius: 9px;
+  font: 500 13px/1.45 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.aen-note b { color: var(--text); }
+
+/* cards with wrapping body text */
+.aen-box { box-sizing: border-box; }
+.aen-box .hd { white-space: normal; }
+.aen-b { font: 500 12.5px/1.45 var(--sans); white-space: normal; color: var(--text); }
+.aen-b + .aen-b { margin-top: 5px; }
+.aen-li { font: 500 12.5px/1.3 var(--mono); padding: 5px 8px; margin-top: 5px; border-radius: 7px; background: color-mix(in srgb, var(--c) 11%, transparent); white-space: nowrap; }
+.aen-f { display: flex; justify-content: space-between; gap: 8px; font: 500 12px/1.2 var(--mono); padding: 5px 7px; margin-top: 5px; border-radius: 7px; background: color-mix(in srgb, var(--c) 11%, transparent); white-space: nowrap; }
+.aen-f i { font-style: normal; color: var(--muted); }
+.aen-f b { font-weight: 700; }
+
+/* tables */
+.aen-tbl { box-sizing: border-box; padding: 8px 10px; }
+.aen-tbl .hd { font-size: 13px; margin-bottom: 4px; }
+.aen-tr {
+  display: flex; gap: 6px; align-items: center; padding: 3px 5px; border-radius: 6px;
+  transition: background-color var(--t), opacity var(--t), box-shadow var(--t);
+}
+.aen-th { font: 600 10px/1.2 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+.aen-c { flex: none; box-sizing: border-box; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font: 500 12px/1.35 var(--mono); }
+.aen-th .aen-c { font: inherit; }
+.aen-c.r { text-align: right; }
+.aen-tr.aen-hi { background: color-mix(in srgb, var(--amber) 24%, transparent); }
+.aen-tr.aen-bad { background: color-mix(in srgb, var(--red) 22%, transparent); box-shadow: inset 3px 0 0 var(--red); }
+.aen-tr.aen-ok { background: color-mix(in srgb, var(--green) 20%, transparent); }
+.aen-tr.aen-new { background: color-mix(in srgb, var(--blue) 18%, transparent); box-shadow: inset 3px 0 0 var(--blue); }
+.aen-tr.aen-dim { opacity: .32; }
+.aen-c.aen-x { color: var(--red); font-weight: 700; }
+
+/* nodes (models, sources, dashboards) */
+.aen-node {
+  box-sizing: border-box; padding: 7px 9px; border-radius: 9px; text-align: center;
+  font: 600 12px/1.25 var(--mono); white-space: nowrap; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.aen-node small { display: block; font: 500 10.5px/1.3 var(--sans); color: var(--muted); white-space: normal; }
+.aen-node.aen-dim, .aen-box.aen-dim { opacity: .3; }
+
+/* big numbers */
+.aen-kpi { box-sizing: border-box; text-align: center; }
+.aen-kpi i { display: block; font: 500 12px/1.3 var(--sans); font-style: normal; color: var(--muted); white-space: normal; }
+.aen-kpi b { display: block; margin-top: 4px; font: 700 20px/1.15 var(--mono); color: var(--c, var(--text)); white-space: nowrap; }
+
+/* bars */
+.aen-bar { position: relative; height: 14px; border-radius: 7px; background: var(--surface-2, rgba(127, 127, 127, .15)); overflow: hidden; }
+.aen-bar i { display: block; height: 100%; width: 0; border-radius: 7px; background: var(--c, var(--blue)); transition: width var(--t); }
+.aen-badge { display: inline-block; font: 700 11px/1 var(--mono); padding: 4px 7px; border-radius: 6px; background: var(--c, var(--gray)); color: var(--badge-ink); white-space: nowrap; }
+
+/* ---------- core: the role ---------- */
+.aen-r-dash .hd { font-size: 12.5px; margin-bottom: 4px; }
+.aen-r-dash b { display: block; font: 700 17px/1.2 var(--mono); color: var(--c); }
+.aen-r-kit { margin-top: 6px; font: 600 11.5px/1.4 var(--mono); color: var(--c); white-space: normal; }
+
+/* ---------- core: warehouse / lake / lakehouse ---------- */
+.aen-p { margin-top: 7px; padding: 5px 8px; border-radius: 7px; background: color-mix(in srgb, var(--c) 10%, transparent); }
+.aen-p i { display: block; font: 600 10px/1.3 var(--mono); font-style: normal; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.aen-p span { display: block; font: 500 12px/1.35 var(--sans); white-space: normal; }
+.aen-chip { box-sizing: border-box; text-align: center; font: 600 12px/1.3 var(--sans); padding: 7px 10px; border-radius: 999px; white-space: normal; border: 1.5px solid color-mix(in srgb, var(--c) 60%, transparent); background: color-mix(in srgb, var(--c) 14%, var(--card)); }
+
+/* ---------- core: ETL / ELT ---------- */
+.aen-e-lane { font: 700 13px/1 var(--mono); letter-spacing: .08em; color: var(--muted); }

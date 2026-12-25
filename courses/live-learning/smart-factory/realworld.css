@@ -1,0 +1,60 @@
+/* Industrial IoT & Smart Factory track: Real-world visuals (smf13- … smf15-). Shared smf-* pieces are in core.css. */
+
+/* ---------- 13. pilot case ---------- */
+[id^="smf13-p"].smf-node { padding: 7px 6px; }
+.smf13-ch { position: relative; display: flex; justify-content: space-around; align-items: flex-end; height: 126px; padding: 0 6px;
+  border-bottom: 1.5px solid var(--line-strong); }
+.smf13-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; width: 44px; height: 100%; position: relative; }
+.smf13-b { display: block; width: 34px; height: 0; border-radius: 6px 6px 0 0; background: var(--blue); transition: height var(--t); }
+#smf13-b0 { background: var(--gray); }
+.smf13-bv { font: 700 12px/1.2 var(--mono); margin-bottom: 3px; }
+.smf13-col small { position: absolute; bottom: -18px; font: 600 11px/1 var(--mono); color: var(--muted); }
+.smf13-tg { position: absolute; left: 0; right: 0; height: 0; border-top: 2px dashed var(--amber); z-index: 1; }
+.smf13-tg em { position: absolute; left: 2px; top: -16px; font: 700 11px/1 var(--mono); font-style: normal; color: var(--amber); }
+#smf13-oee .smf-cap { margin-top: 22px; }
+.smf13-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; }
+.smf13-grid .field i { font-size: 11.5px; }
+.smf13-pls { display: flex; justify-content: space-between; gap: 10px; }
+.smf13-pl { flex: 1; text-align: center; padding: 6px; border-radius: 9px; background: var(--surface-2); }
+.smf13-pl small { display: block; font: 600 11px/1.2 var(--mono); color: var(--muted); margin-bottom: 5px; }
+.smf13-pl span { display: flex; justify-content: center; gap: 5px; }
+.smf13-pl i { display: block; width: 15px; height: 15px; border-radius: 4px; border: 1.5px solid var(--line-strong); background: var(--card);
+  transition: background-color var(--t), border-color var(--t); }
+.smf13-pl i.smf13-on { background: var(--green); border-color: var(--green); }
+#smf13-work .chip, #smf13-stall .chip { font-size: 12px; }
+
+/* ---------- 14. data incident ---------- */
+.smf14-stamp { font: 800 22px/1 var(--mono); letter-spacing: .12em; color: var(--red); padding: 6px 12px; border: 3px solid var(--red); border-radius: 8px;
+  transform: rotate(-10deg); background: color-mix(in srgb, var(--card) 85%, transparent); }
+.stage .smf14-stamp.hidden { transform: rotate(-10deg) scale(.85); }
+.smf14-row { display: grid; grid-template-columns: 70px 1fr; align-items: center; gap: 8px; margin-top: 8px; }
+.smf14-row small { font: 600 11.5px/1.2 var(--mono); color: var(--muted); }
+.smf14-tk { display: flex; gap: 4px; height: 24px; align-items: stretch; }
+.smf14-tk i { flex: 1; border-radius: 3px; background: var(--blue); transition: opacity var(--t), background-color var(--t); }
+#smf14-st i { background: var(--gray); }
+#smf14-st i.smf14-x { opacity: 0; }
+#smf14-ct i.smf14-x { opacity: 0; }
+#smf14-ct.smf14-dbl i { background: var(--red); }
+#smf14-ct.smf14-dbl i.smf14-x { opacity: 1; }
+#smf14-why { margin-top: 10px; }
+#smf14-dash .smf-big { margin: 2px 0 4px; }
+.smf-bf.red { --c: var(--red); }
+#smf14-guard .field i { color: var(--text); font-family: var(--sans); font-size: 12.5px; }
+
+/* ---------- 15. Japan market ---------- */
+.smf15-it { margin-top: 6px; padding: 5px 8px; border-radius: 8px; background: color-mix(in srgb, var(--c) 12%, transparent); }
+.smf15-it b { display: block; font: 700 12.5px/1.25 var(--sans); }
+.smf15-it span { display: block; font: 500 11.5px/1.3 var(--sans); color: var(--muted); }
+#smf15-bc { margin-top: 2px; }
+.smf15-nm { margin-top: 6px; font: 600 12px/1.3 var(--sans); padding: 5px 8px; border-radius: 8px; border: 1.5px dashed var(--blue); }
+.smf15-rg { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 3px; padding: 2px 8px; border-radius: 7px;
+  background: var(--surface-2); font: 500 12px/1.3 var(--sans); }
+.smf15-rg b { font: 700 8px/1 var(--sans); width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%;
+  border: 2px solid var(--line-strong); color: transparent; transition: color var(--t), border-color var(--t), transform var(--t); }
+.smf15-rg b.smf15-ok { color: var(--red); border-color: var(--red); transform: rotate(-12deg); }
+.smf15-w { display: grid; grid-template-columns: 86px 92px 1fr; gap: 6px; align-items: baseline; margin-top: 3px; font: 500 12px/1.3 var(--sans); }
+.smf15-w b { font: 700 13px/1.3 var(--sans); }
+.smf15-w i { font: 500 11.5px/1.3 var(--mono); font-style: normal; color: var(--amber); }
+.smf15-via { font: 600 12px/1.3 var(--sans); color: var(--blue); }
+/* bar values sit inside the top of each bar, clear of the target line */
+.smf13-bv { margin-bottom: -18px; position: relative; z-index: 2; color: var(--badge-ink); }

@@ -1,0 +1,94 @@
+/* FinTech track. This file holds the shared kit (classes ftk-, used by every level) and the Foundations
+ * lessons (ids and classes ftc-). Tone classes (gray/blue/...) set --c; these rules read it as var(--c, fallback).
+ * No box uses overflow: hidden, so long Japanese text wraps instead of being cut. */
+
+/* ---------- kit: text ---------- */
+.ftk-li { font: 500 13px/1.35 var(--sans); color: var(--text); padding: 6px 9px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); white-space: normal; }
+.ftk-li b { color: var(--text); font-weight: 700; }
+.ftk-jp { font: 700 14px/1.3 var(--sans); color: var(--text); }
+.ftk-ro { font: 500 12px/1.3 var(--mono); color: var(--c, var(--accent)); }
+.ftk-en { font: 500 12px/1.3 var(--sans); color: var(--muted); }
+.ftk-cap { font: 600 13px/1.3 var(--mono); color: var(--muted); white-space: normal; }
+.ftk-c { text-align: center; }
+.ftk-side .hd { white-space: normal; }
+.ftk-side { z-index: 5; box-sizing: border-box; }
+.ftk-moral { z-index: 9; }
+.ftk-moral span { font-size: 15px; }
+.ftk-tag {
+  box-sizing: border-box; text-align: center; font: 600 12.5px/1.25 var(--mono); padding: 5px 10px; border-radius: 999px; z-index: 4;
+  color: var(--text); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card)); white-space: normal;
+}
+.ftk-tag b { color: var(--c, var(--text)); }
+.ftk-alert {
+  box-sizing: border-box; z-index: 6; display: flex; align-items: center; justify-content: center; text-align: center;
+  font: 700 12.5px/1.3 var(--sans); color: var(--text); padding: 6px 10px; border-radius: 10px;
+  border: 2px dashed var(--red); background: color-mix(in srgb, var(--red) 22%, var(--card));
+}
+.ftk-lab { font: 600 11.5px/1.25 var(--sans); color: var(--muted); text-align: center; white-space: normal; z-index: 4; }
+.ftk-lab b { color: var(--text); }
+
+/* ---------- kit: blocks, boxes, bars, KPI tiles ---------- */
+.ftk-blk {
+  box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 9px; z-index: 2;
+  font: 600 12px/1.05 var(--sans); color: var(--text); border-radius: 6px;
+  border: 1.5px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 26%, var(--card));
+  transition: height var(--t), top var(--t), opacity var(--t), transform var(--t), left var(--t);
+}
+.ftk-blk b { font: 700 12.5px/1 var(--mono); }
+.ftk-blk.ftk-dash { border-style: dashed; background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card)); }
+.ftk-box {
+  box-sizing: border-box; border-radius: 12px; z-index: 3; text-align: center; padding: 6px 8px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.ftk-box b { font: 700 13px/1.2 var(--sans); color: var(--text); white-space: normal; }
+.ftk-box small { font: 500 11px/1.25 var(--mono); color: var(--muted); white-space: normal; }
+.ftk-box.ftk-on {
+  border-color: var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 18%, var(--card));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--gray)) 16%, transparent), 0 10px 22px -14px rgba(15, 20, 40, .55);
+}
+.ftk-box.ftk-dim { opacity: .3; }
+.ftk-bar {
+  box-sizing: border-box; border-radius: 6px; display: flex; align-items: center; justify-content: center; padding: 0 4px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 42%, var(--card)); border: 1.5px solid var(--c, var(--gray));
+  font: 700 12px/1 var(--mono); color: var(--text);
+  transition: width var(--t), left var(--t), top var(--t), height var(--t), opacity var(--t), transform var(--t);
+}
+.ftk-kpi {
+  box-sizing: border-box; border-radius: 12px; padding: 7px 8px; text-align: center;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.ftk-kpi small { display: block; font: 600 11.5px/1.25 var(--sans); color: var(--muted); white-space: normal; }
+.ftk-kpi b { display: block; font: 800 22px/1.15 var(--sans); color: var(--c, var(--text)); letter-spacing: -.02em; }
+.ftk-kpi i { display: block; font: 500 11px/1.25 var(--mono); font-style: normal; color: var(--muted); white-space: normal; }
+.ftk-row {
+  box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 5px 10px; border-radius: 9px;
+  font: 500 12.5px/1.25 var(--sans); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.ftk-row > span { flex: 1; white-space: normal; }
+.ftk-row > b { font: 700 12.5px/1.2 var(--mono); white-space: nowrap; }
+.ftk-row > em { font: 600 11.5px/1.2 var(--mono); font-style: normal; color: var(--muted); white-space: nowrap; }
+.ftk-row > i { width: 10px; height: 10px; border-radius: 50%; background: var(--c, var(--gray)); flex: none; }
+.ftk-axis { background: var(--line-strong); border-radius: 2px; }
+
+/* ---------- Foundations: 1. business models ---------- */
+.ftc-mcard { box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; }
+.ftc-mcard b { font: 700 14px/1.2 var(--sans); color: var(--text); }
+.ftc-mcard small { font: 500 11.5px/1.3 var(--sans); color: var(--muted); white-space: normal; }
+.ftc-engs { display: none; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+.ftc-eon .ftc-engs { display: flex; }
+.ftc-e { font: 700 10.5px/1 var(--mono); font-style: normal; padding: 3px 6px; border-radius: 999px; color: var(--text); }
+.ftc-e-f { background: color-mix(in srgb, var(--purple) 30%, var(--card)); }
+.ftc-e-i { background: color-mix(in srgb, var(--blue) 30%, var(--card)); }
+.ftc-e-c { background: color-mix(in srgb, var(--amber) 34%, var(--card)); }
+
+/* ---------- Foundations: 3. payback chart ---------- */
+.ftc-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--c, var(--green)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--green)) 25%, transparent); z-index: 5; }
+.ftk-wire-g { stroke: var(--green); }
+.ftk-wire-r { stroke: var(--red); }
+.ftk-wire-b { stroke: var(--blue); }

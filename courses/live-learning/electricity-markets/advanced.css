@@ -1,0 +1,8 @@
+/* Electricity Markets & Retail: Advanced lessons. Every class and id starts with telectricit-. Kit in core.css. */
+
+/* ---------- a1 hedging ---------- */
+.telectricit-a1-v { font-weight: 700; color: var(--text); }
+
+/* ---------- a2 rules ---------- */
+.telectricit-a2-tline { background: var(--line-strong); z-index: 0; }
+#telectricit-a2-ret .telectricit-row b { white-space: normal; }

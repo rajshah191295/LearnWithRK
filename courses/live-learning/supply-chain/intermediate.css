@@ -1,0 +1,12 @@
+/* Supply Chain Management: Intermediate (mid) lessons. Shared look is in core.css (scmc-); these rules start with scmi-. */
+.scmi-fc { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--c, var(--amber)) 38%, var(--card)) 0 5px, color-mix(in srgb, var(--c, var(--amber)) 14%, var(--card)) 5px 10px); border-style: dashed; }
+.scmi-sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin: 0 6px 0 2px; border: 1.5px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 42%, var(--card)); }
+.scmi-hrow { display: flex; align-items: center; gap: 8px; margin-top: 6px; font: 500 12px/1.2 var(--sans); color: var(--text); }
+.scmi-hrow > span { flex: 0 0 118px; white-space: normal; }
+.scmi-hrow .scmc-hbar { position: relative; height: 20px; min-width: 34px; }
+.wire.scmi-dash { stroke-dasharray: 6 5; }
+.scmi-step { align-items: flex-start; text-align: left; padding: 6px 12px; }
+.scmi-step small { white-space: normal; }
+.scmi-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; }
+.scmi-det { min-height: 100px; }
+.scmi-red { color: var(--red); font-weight: 700; white-space: normal; }

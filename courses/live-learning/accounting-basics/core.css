@@ -1,0 +1,53 @@
+/* Accounting & Finance for Non-finance People: Foundations stage visuals (core.js), plus the shared
+ * pieces every level of this track uses (all four level CSS files load on the page).
+ * Every class and id starts with taccounting-. Tone classes (gray/blue/...) set --c. */
+
+/* ---------- shared: bars, values, labels, tags ---------- */
+.stage .item.taccounting-bar {
+  box-sizing: border-box; border-radius: 6px 6px 2px 2px;
+  border: 2px solid var(--c, var(--gray));
+  background: color-mix(in srgb, var(--c, var(--gray)) 55%, var(--card));
+  transition: left var(--t), top var(--t), height var(--t), width var(--t), opacity var(--t), transform var(--t),
+    background-color var(--t), border-color var(--t), box-shadow var(--t);
+}
+.stage .item.taccounting-bar.taccounting-ghost { border-style: dashed; background: color-mix(in srgb, var(--c, var(--gray)) 12%, transparent); }
+.stage .item.taccounting-hbar { border-radius: 2px 6px 6px 2px; }
+.taccounting-val { font: 700 13px/1.1 var(--mono); text-align: center; white-space: nowrap; color: var(--text); }
+.taccounting-lbl { font: 600 11.5px/1.2 var(--sans); text-align: center; color: var(--muted); }
+.taccounting-lbl.taccounting-left { text-align: right; }
+.taccounting-base { height: 2px; background: var(--line-strong); border-radius: 1px; }
+.taccounting-tag {
+  font: 700 12px/1.2 var(--mono); text-align: center; padding: 5px 9px; border-radius: 999px;
+  color: var(--badge-ink); background: var(--c, var(--gray)); box-shadow: 0 6px 14px -8px var(--c, var(--gray));
+}
+.taccounting-sec {
+  font: 600 11.5px/1.2 var(--mono); text-align: center; padding: 4px 0 0; color: var(--c, var(--gray));
+  border-top: 2px solid var(--c, var(--gray));
+}
+.taccounting-q { font: 500 12.5px/1.35 var(--sans); color: var(--muted); margin-bottom: 4px; }
+.taccounting-big { font: 800 20px/1.2 var(--mono); color: var(--text); }
+.taccounting-note { font: 500 12.5px/1.35 var(--sans); color: var(--text); }
+.taccounting-note b { color: var(--c, var(--text)); }
+.taccounting-h { font: 700 13px/1.25 var(--sans); color: var(--muted); text-align: center; }
+.taccounting-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.taccounting-chips .chip { white-space: normal; line-height: 1.2; }
+.card .field b.taccounting-pos { color: var(--green); }
+.card .field b.taccounting-neg { color: var(--red); }
+.taccounting-ln { display: flex; justify-content: space-between; gap: 8px; font: 500 12.5px/1.3 var(--sans); padding: 4px 2px; border-bottom: 1px dashed var(--line); }
+.taccounting-ln:last-child { border-bottom: 0; }
+.taccounting-ln b { font: 700 12.5px/1.3 var(--mono); white-space: nowrap; }
+
+/* ---------- c1: three statements ---------- */
+.taccounting-c1-card .field { font-size: 14px; padding: 7px 8px; margin-top: 6px; }
+.taccounting-c1-card .taccounting-q { font-size: 13.5px; }
+
+/* ---------- c3: balance sheet blocks ---------- */
+.stage .item.taccounting-blk {
+  display: flex; justify-content: space-between; align-items: center; padding: 0 10px; overflow: hidden;
+  font: 600 13px/1 var(--sans); color: var(--text); border-radius: 4px;
+}
+.taccounting-blk b { font: 700 13px/1 var(--mono); }
+.stage .item.taccounting-blk.taccounting-cur { box-shadow: inset 5px 0 0 var(--amber); }
+
+/* card headings in this track may wrap (Japanese labels are often wider) */
+.stage [id^="taccounting-"] .hd { white-space: normal; }

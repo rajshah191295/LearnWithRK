@@ -1,0 +1,176 @@
+/* Japanese Conversation Scenes track: shared stage styles for every level (the engine lives in core.js).
+ * Every class and id starts with tconversati-. Tone classes (gray/blue/...) set --c; these rules only read it.
+ * Entry animations use the --d delay; when the player jumps (.stage.instant) animations are off, so the
+ * resting style below is always the finished picture. */
+
+/* ---------- entry animations ---------- */
+.tconversati-pop { animation: tconversati-in calc(.5s / var(--spd, 1)) cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--d, 0ms) / var(--spd, 1)); }
+@keyframes tconversati-in { from { opacity: 0; transform: translateY(10px) scale(.96); } to { opacity: 1; transform: none; } }
+.tconversati-fill { display: inline-block; animation: tconversati-drop calc(.45s / var(--spd, 1)) ease-out both; animation-delay: calc(var(--d, 0ms) / var(--spd, 1)); }
+@keyframes tconversati-drop { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+.tconversati-fly { animation: tconversati-fly calc(1.2s / var(--spd, 1)) cubic-bezier(.4, 0, .2, 1) both; animation-delay: calc(var(--d, 300ms) / var(--spd, 1)); }
+@keyframes tconversati-fly { from { transform: translateX(var(--dx, 0px)); } to { transform: none; } }
+.stage.instant .tconversati-pop, .stage.instant .tconversati-fill, .stage.instant .tconversati-fly { animation: none; }
+@media (prefers-reduced-motion: reduce) { .tconversati-pop, .tconversati-fill, .tconversati-fly { animation: none; } }
+
+/* ---------- Japanese · romaji · English ---------- */
+.tconversati-jp { display: block; font: 700 16px/1.35 var(--sans); color: var(--text); }
+.tconversati-ro { display: block; font: 500 12px/1.3 var(--mono); color: var(--c, var(--accent)); margin-top: 1px; }
+.tconversati-en { display: block; font: 500 12.5px/1.3 var(--sans); color: var(--muted); margin-top: 1px; font-style: italic; }
+.tconversati-h { font: 700 12.5px/1.25 var(--mono); color: var(--c, var(--muted)); margin-bottom: 4px; }
+.tconversati-note { font: 500 14px/1.4 var(--sans); color: var(--muted); margin-top: 14px; text-align: center; }
+.tconversati-note b { color: var(--text); }
+.tconversati-left { text-align: left; justify-content: flex-start; }
+
+/* title strip */
+.tconversati-strip {
+  box-sizing: border-box; text-align: center; padding: 7px 14px; border-radius: 12px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--purple)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--purple)) 9%, var(--card));
+}
+.tconversati-strip .tconversati-jp { display: inline; font-size: 19px; }
+.tconversati-strip .tconversati-ro { display: inline; margin-left: 10px; font-size: 13px; }
+.tconversati-strip .tconversati-en { display: inline; margin-left: 10px; font-size: 13px; }
+
+/* ---------- cards ---------- */
+.tconversati-cards { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 14px; align-items: stretch; margin-top: 22px; }
+.tconversati-cd { box-sizing: border-box; padding: 12px 14px; transition: opacity var(--t), box-shadow var(--t), background-color var(--t); }
+.tconversati-cd .tconversati-jp { font-size: 16px; }
+.tconversati-cd .tconversati-h { font-size: 12.5px; margin-bottom: 4px; }
+.tconversati-cd.tconversati-on { background: color-mix(in srgb, var(--c) 17%, var(--card)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 26%, transparent); }
+.tconversati-cd.tconversati-dim { opacity: .4; }
+.tconversati-big { display: block; font: 800 28px/1.2 var(--sans); color: var(--text); margin: 2px 0 6px; }
+.tconversati-nt { font: 500 12.5px/1.35 var(--sans); color: var(--muted); margin-top: 6px; }
+.tconversati-nt b { color: var(--text); }
+
+/* ---------- flow: from → via → to ---------- */
+.tconversati-flow { display: grid; grid-template-columns: 1fr 170px 1fr; gap: 0 32px; align-items: center; margin-top: 40px; }
+.tconversati-fb { box-sizing: border-box; min-height: 108px; padding: 14px 16px; }
+.tconversati-fb .tconversati-jp { font-size: 23px; }
+.tconversati-fb .tconversati-ro, .tconversati-fb .tconversati-en { font-size: 13.5px; }
+.tconversati-to { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 22%, transparent); }
+.tconversati-via {
+  position: relative; box-sizing: border-box; text-align: center; padding: 8px 8px; border-radius: 999px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 70%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 18%, var(--card));
+}
+.tconversati-via b { display: block; font: 800 18px/1.2 var(--sans); color: var(--text); }
+.tconversati-via small { display: block; font: 600 12px/1.25 var(--mono); color: var(--c, var(--muted)); }
+.tconversati-via::before, .tconversati-via::after { content: ''; position: absolute; top: 50%; height: 2px; width: 24px; background: var(--line-strong); }
+.tconversati-via::before { left: -28px; }
+.tconversati-via::after { right: -28px; }
+.tconversati-chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 34px; }
+.tconversati-chips .chip { font: 600 15px/1.1 var(--sans); padding: 7px 12px; }
+.tconversati-bside .tconversati-chips { margin-top: 12px; gap: 8px; }
+.tconversati-bside .tconversati-chips .chip { font-size: 13.5px; }
+
+/* ---------- rows (tables) ---------- */
+.tconversati-grid { display: grid; gap: 6px 10px; align-items: center; margin-top: 8px; }
+.tconversati-grid > div { padding: 6px 11px; border-radius: 7px; transition: background-color var(--t), box-shadow var(--t); }
+.tconversati-grid .tconversati-th { font: 700 12.5px/1.2 var(--mono); color: var(--c, var(--muted)); text-transform: uppercase; letter-spacing: .04em; padding-bottom: 2px; }
+.tconversati-grid b { display: block; font: 700 16px/1.3 var(--sans); color: var(--text); }
+.tconversati-grid small { display: block; font: 500 12px/1.25 var(--mono); color: var(--muted); }
+.tconversati-grid .tconversati-c { background: color-mix(in srgb, var(--c, var(--gray)) 14%, transparent); }
+.tconversati-grid .tconversati-c small { color: var(--c, var(--muted)); }
+.tconversati-grid .tconversati-c.tconversati-on { background: color-mix(in srgb, var(--c, var(--amber)) 24%, transparent); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c, var(--amber)) 60%, transparent); }
+
+/* ---------- talk (dialogue) ---------- */
+.tconversati-talk { display: flex; flex-direction: column; gap: 7px; }
+.tconversati-tl { display: flex; align-items: flex-start; gap: 10px; }
+.tconversati-tl.tconversati-s1 { flex-direction: row-reverse; }
+.tconversati-who { flex: none; width: 74px; text-align: center; }
+.tconversati-who b { display: block; font: 700 12px/1.15 var(--sans); color: var(--text); margin-top: 1px; }
+.tconversati-who small { display: block; font: 500 10.5px/1.15 var(--mono); color: var(--muted); }
+.tconversati-bub {
+  position: relative; box-sizing: border-box; max-width: 640px; padding: 6px 12px; border-radius: 12px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.tconversati-bub .tconversati-jp { font-size: 16px; }
+.tconversati-bub .tconversati-ro { font-size: 12px; }
+.tconversati-bub .tconversati-en { font-size: 12px; }
+
+/* person (SVG) */
+.tconversati-svg { display: block; width: 38px; height: 38px; margin: 0 auto; overflow: visible; }
+.tconversati-svg .tconversati-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.tconversati-svg .tconversati-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.tconversati-svg .tconversati-eye { fill: var(--text); }
+.tconversati-svg .tconversati-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: 0; }
+.tconversati-svg .tconversati-tie { fill: var(--card); stroke: var(--c, var(--gray)); stroke-width: 1.4; opacity: 0; }
+.tconversati-mgr .tconversati-tie { opacity: 1; }
+.tconversati-who:not(.tconversati-hap):not(.tconversati-sad) .tconversati-mo-ok, .tconversati-hap .tconversati-mo-hap, .tconversati-sad .tconversati-mo-sad { opacity: 1; }
+
+/* ---------- pairs ✗ / ✓ ---------- */
+.tconversati-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; margin-bottom: 10px; }
+.tconversati-li { font: 500 13px/1.35 var(--sans); padding: 6px 10px; border-radius: 9px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); }
+.tconversati-li .tconversati-jp { display: inline; font-size: 15px; }
+.tconversati-li.tconversati-no { background: color-mix(in srgb, var(--red) 13%, transparent); }
+.tconversati-li.tconversati-yes { background: color-mix(in srgb, var(--green) 18%, transparent); }
+.tconversati-why { grid-column: 1 / -1; font: 500 12.5px/1.3 var(--sans); color: var(--muted); padding: 0 4px; }
+.tconversati-why b { color: var(--text); }
+
+/* ---------- gap (fill in) ---------- */
+.tconversati-q { margin-top: 10px; padding: 8px 12px; }
+.tconversati-q .tconversati-jp { display: block; font-size: 18px; }
+.tconversati-gap {
+  display: inline-block; min-width: 70px; text-align: center; font-style: normal; margin: 0 4px; padding: 0 6px; border-radius: 6px;
+  border-bottom: 2px solid var(--c, var(--line-strong)); background: color-mix(in srgb, var(--c, var(--gray)) 20%, transparent);
+}
+
+/* ---------- board (sign, menu, form) + callouts ---------- */
+.tconversati-bwrap { display: grid; grid-template-columns: 430px 1fr; margin-top: 6px; gap: 18px; align-items: start; }
+.tconversati-board {
+  box-sizing: border-box; padding: 12px 16px; border-radius: 6px; background: var(--card);
+  border: 1.5px solid var(--line-strong); box-shadow: 0 10px 22px -14px rgba(15, 20, 40, .55); position: relative;
+}
+.tconversati-board::before { content: ''; position: absolute; top: -7px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--red); }
+.tconversati-bt { font: 800 19px/1.35 var(--sans); text-align: center; color: var(--text); margin-bottom: 6px; }
+.tconversati-bl { font: 600 18.5px/1.65 var(--sans); color: var(--text); }
+.tconversati-bsm .tconversati-bl { font-size: 16px; line-height: 1.8; }
+.tconversati-mk { border-radius: 4px; padding: 0 2px; transition: background-color var(--t), box-shadow var(--t); }
+.tconversati-mk.tconversati-on { background: color-mix(in srgb, var(--c) 30%, transparent); box-shadow: 0 2px 0 var(--c); }
+.tconversati-calls { display: flex; flex-direction: column; gap: 10px; }
+.tconversati-call { box-sizing: border-box; padding: 7px 10px; border-radius: 10px; font: 500 13.5px/1.4 var(--sans); color: var(--text);
+  border-left: 5px solid var(--c); background: color-mix(in srgb, var(--c) 12%, var(--card)); }
+.tconversati-call b { display: block; font: 700 12.5px/1.25 var(--mono); color: var(--c); margin-bottom: 2px; }
+
+/* ---------- path: a procedure, a person walks along it ---------- */
+.tconversati-path { position: relative; height: 200px; margin-top: 6px; }
+.tconversati-pb {
+  position: absolute; top: 0; box-sizing: border-box; height: 112px; padding: 8px 8px; border-radius: 12px; text-align: center;
+  border: 2px solid color-mix(in srgb, var(--c) 35%, transparent); background: color-mix(in srgb, var(--c) 6%, var(--card));
+  opacity: .62; transition: opacity var(--t), box-shadow var(--t), background-color var(--t);
+}
+.tconversati-pb i { display: block; font: 700 11px/1.2 var(--mono); font-style: normal; color: var(--c); }
+.tconversati-pb b { display: block; font: 700 18px/1.35 var(--sans); color: var(--text); }
+.tconversati-pb small { display: block; font: 500 12px/1.3 var(--mono); color: var(--c); }
+.tconversati-pb span { display: block; font: 500 13px/1.3 var(--sans); color: var(--muted); margin-top: 2px; }
+.tconversati-pb.tconversati-done { opacity: .9; }
+.tconversati-pb.tconversati-done i::after { content: ' ✓'; }
+.tconversati-pb.tconversati-on { opacity: 1; border-color: var(--c); background: color-mix(in srgb, var(--c) 16%, var(--card)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 24%, transparent); }
+.tconversati-pa { position: absolute; top: 55px; height: 2px; background: var(--line-strong); }
+.tconversati-pa::after { content: ''; position: absolute; right: -1px; top: -4px; border: 5px solid transparent; border-left: 7px solid var(--line-strong); border-right: 0; }
+.tconversati-walk { position: absolute; top: 122px; width: 90px; margin-left: -45px; z-index: 2; }
+.tconversati-walk .tconversati-who { width: 90px; }
+.tconversati-ps { box-sizing: border-box; margin: 0 auto; width: 560px; padding: 8px 14px; text-align: center; }
+.tconversati-ps .tconversati-jp { font-size: 18px; }
+
+/* ---------- bill (receipt) ---------- */
+.tconversati-billw { display: grid; grid-template-columns: 340px 1fr; gap: 26px; align-items: start; margin-top: 4px; }
+.tconversati-bill {
+  box-sizing: border-box; padding: 12px 18px 14px; background: var(--card); border: 1.5px solid var(--line-strong); border-radius: 4px;
+  box-shadow: 0 10px 22px -14px rgba(15, 20, 40, .55);
+  -webkit-mask: linear-gradient(135deg, transparent 6px, #000 0) bottom left / 12px 12px repeat-x, linear-gradient(#000, #000) top / 100% calc(100% - 6px) no-repeat;
+          mask: linear-gradient(135deg, transparent 6px, #000 0) bottom left / 12px 12px repeat-x, linear-gradient(#000, #000) top / 100% calc(100% - 6px) no-repeat;
+}
+.tconversati-bill .tconversati-bt { font-size: 17px; border-bottom: 1.5px dashed var(--line-strong); padding-bottom: 6px; }
+.tconversati-br { display: flex; justify-content: space-between; gap: 10px; font: 500 16.5px/1.55 var(--sans); color: var(--text); padding: 1px 0; }
+.tconversati-br b { font: 600 16.5px/1.55 var(--mono); }
+.tconversati-br.gray { color: var(--muted); }
+.tconversati-br.red b, .tconversati-br.green b, .tconversati-br.blue b, .tconversati-br.amber b, .tconversati-br.purple b { color: var(--c); }
+.tconversati-bsum { display: flex; justify-content: space-between; gap: 10px; margin-top: 6px; padding-top: 6px; border-top: 2px solid var(--text); font: 800 16px/1.4 var(--sans); color: var(--text); }
+.tconversati-bsum b { font: 800 20px/1.4 var(--mono); }
+.tconversati-bs { box-sizing: border-box; padding: 10px 14px; }
+.tconversati-bs .tconversati-jp { font-size: 18px; }
+.tconversati-bside .tconversati-note { font-size: 13.5px; }
+.tconversati-walk .tconversati-svg { width: 48px; height: 48px; }

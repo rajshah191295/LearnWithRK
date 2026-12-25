@@ -1,0 +1,64 @@
+/* CRM track — Intermediate stage visuals (intermediate.js). Every class and id starts with tcrm-m-.
+ * Tone classes (gray/blue/...) set --c; these rules read it. */
+.tcrm-m-sub { font-size: 12.5px; color: var(--muted); line-height: 1.35; margin-top: 2px; }
+.tcrm-m-big { font: 700 22px/1.2 var(--mono); color: var(--c); }
+
+/* tickets */
+.tcrm-m-st {
+  box-sizing: border-box; text-align: center; font: 600 13px/1.2 var(--mono); padding: 9px 6px; border-radius: 999px;
+  border: 1.5px solid color-mix(in srgb, var(--c) 60%, transparent); background: color-mix(in srgb, var(--c) 12%, var(--card));
+}
+.tcrm-m-mx { border-collapse: collapse; width: 100%; font: 12px var(--mono); }
+.tcrm-m-mx th { color: var(--muted); font-weight: 600; padding: 3px; text-align: center; }
+.tcrm-m-mx td { text-align: center; padding: 5px 3px; border: 1px solid var(--line); }
+.tcrm-m-mx td.tcrm-m-hit { background: color-mix(in srgb, var(--red) 30%, var(--card)); font-weight: 700; outline: 2px solid var(--red); }
+.tcrm-m-tier { font-size: 13px; padding: 6px 8px; border-radius: 8px; margin-top: 6px; border: 1.5px dashed var(--line-strong); color: var(--muted); }
+.tcrm-m-tier.tcrm-m-done { border-style: solid; color: var(--text); }
+.tcrm-m-tier.tcrm-m-now { border: 2px solid var(--purple); color: var(--text); background: color-mix(in srgb, var(--purple) 14%, var(--card)); font-weight: 600; }
+
+/* slas */
+.tcrm-m-tbl { border-collapse: collapse; width: 100%; font: 12.5px var(--mono); }
+.tcrm-m-tbl th, .tcrm-m-tbl td { padding: 4px 6px; text-align: left; }
+.tcrm-m-tbl tr th:first-child { color: var(--muted); }
+.tcrm-m-tbl tr.tcrm-m-hl { background: color-mix(in srgb, var(--blue) 18%, transparent); outline: 1.5px solid var(--blue); }
+.tcrm-m-axis { display: flex; gap: 0; height: 28px; }
+.tcrm-m-day {
+  flex: 1; box-sizing: border-box; font: 600 11.5px/28px var(--mono); color: var(--muted); text-align: center;
+  border: 1.5px solid var(--line-strong); background: color-mix(in srgb, var(--surface-2) 70%, transparent);
+}
+.tcrm-m-day + .tcrm-m-day { border-left: 0; }
+.tcrm-m-night { font: 600 10px var(--mono); color: var(--muted); text-align: center; background: var(--stage); border: 1px dashed var(--line-strong); border-radius: 6px; padding: 2px 0; z-index: 2; }
+.tcrm-m-pause {
+  box-sizing: border-box; height: 36px; font: 600 11px/36px var(--mono); text-align: center; color: var(--amber); z-index: 1;
+  background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--amber) 22%, transparent) 0 6px, transparent 6px 12px);
+  border: 1.5px dashed var(--amber); border-radius: 6px;
+}
+.tcrm-m-run { height: 16px; border-radius: 4px; background: color-mix(in srgb, var(--blue) 65%, transparent); z-index: 2; transition: width var(--t), background-color var(--t) !important; }
+.tcrm-m-run.tcrm-m-warn { background: color-mix(in srgb, var(--red) 70%, transparent); }
+.tcrm-m-mk { font: 600 11.5px/1.25 var(--mono); color: var(--c); text-align: center; }
+
+/* contact-centre */
+.tcrm-m-q, .tcrm-m-ag {
+  box-sizing: border-box; padding: 6px 9px; border-radius: 10px; min-height: 48px;
+  border: 1.5px solid color-mix(in srgb, var(--c) 60%, transparent); background: color-mix(in srgb, var(--c) 10%, var(--card));
+}
+.tcrm-m-q b, .tcrm-m-ag b { display: block; font-size: 13px; }
+.tcrm-m-q em { position: absolute; right: 9px; top: 6px; font: 600 11.5px var(--mono); font-style: normal; color: var(--muted); }
+.tcrm-m-qd { font-size: 11px; color: var(--c); letter-spacing: 2px; }
+.tcrm-m-ag span { font: 11.5px var(--mono); color: var(--muted); }
+
+/* omnichannel */
+.tcrm-m-ch, .tcrm-m-silo {
+  box-sizing: border-box; padding: 9px 10px; border-radius: 10px; font: 600 13px/1.2 var(--sans); text-align: center;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.tcrm-m-silo { --c: var(--red); border-style: dashed; font-weight: 500; }
+.tcrm-m-rep { margin-top: 6px; font-size: 12.5px; }
+.tcrm-m-rep b { font: 700 16px var(--mono); color: var(--c); }
+.tcrm-m-tl div { font: 12px/1.5 var(--mono); }
+.tcrm-m-sys {
+  box-sizing: border-box; text-align: center; padding: 6px; border-radius: 8px;
+  border: 1.5px solid var(--line-strong); background: var(--card);
+}
+.tcrm-m-sys b { display: block; font-size: 12.5px; }
+.tcrm-m-sys span { font: 11px var(--mono); color: var(--muted); }

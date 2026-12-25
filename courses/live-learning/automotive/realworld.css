@@ -1,0 +1,17 @@
+/* Automotive track: Real world visuals (aur*-). Shared aut-* pieces live in core.css. */
+
+/* ---------- 2. client project: plan bars ---------- */
+.aur2-row { display: grid; grid-template-columns: 112px 1fr 56px; align-items: center; gap: 8px; margin-top: 6px; }
+.aur2-row > span { font: 600 12px/1.25 var(--sans); }
+.aur2-row > b { font: 700 12px/1 var(--mono); text-align: right; white-space: nowrap; }
+.aur2-tr { position: relative; height: 13px; border-radius: 7px; background: var(--surface-2); }
+.aur2-seg { position: absolute; top: 0; bottom: 0; border-radius: 7px; background: var(--c, var(--gray)); }
+.aur2-seg.gray { --c: var(--gray); } .aur2-seg.blue { --c: var(--blue); } .aur2-seg.purple { --c: var(--purple); } .aur2-seg.green { --c: var(--green); }
+
+/* ---------- 3. Japan market: kei dimensions and the shaken years ---------- */
+.aur3-dim, .aur3-dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; }
+.aur3-dim span { font: 800 17px/1.2 var(--mono); color: var(--amber); padding: 6px 0 2px; }
+.aur3-dl span { font: 500 11px/1.2 var(--sans); color: var(--muted); margin-bottom: 6px; }
+.aur3-yrs { display: grid; grid-template-columns: repeat(13, 1fr); gap: 3px; margin: 4px 0 2px; }
+.aur3-yrs span { text-align: center; font: 600 11px/1 var(--mono); padding: 6px 0; border-radius: 5px; background: var(--surface-2); color: var(--muted); }
+.aur3-yrs span.on { background: var(--green); color: var(--badge-ink); }

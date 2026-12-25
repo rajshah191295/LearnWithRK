@@ -1,0 +1,78 @@
+{
+  "id": "ecommerce-recommender",
+  "group": "ai",
+  "level": "intermediate",
+  "school": "industries",
+  "hours": 35,
+  "stack": ["Python", "pandas", "NumPy", "scikit-learn", "implicit", "FastAPI"],
+  "skills": [
+    ["Recommender systems", "推薦システム"],
+    ["Collaborative filtering", "協調フィルタリング"],
+    ["Ranking metrics", "ランキングの評価指標"],
+    ["Serving a model as an API", "モデルを API として提供する"]
+  ],
+  "title": ["Product recommendation engine", "商品レコメンドエンジン"],
+  "summary": [
+    "Recommend products to each shopper from past purchases, measure how good the suggestions are, and serve them through an API.",
+    "過去の購入から買い物客ごとに商品を推薦し、その良さを測り、API で提供します。"
+  ],
+  "learn": [
+    ["Turn purchase logs into a user–item matrix", "購入ログをユーザー×商品の行列に変換する"],
+    ["Build popularity, item-similarity and matrix-factorisation recommenders and compare them", "人気順、商品類似度、行列分解の推薦を作って比べる"],
+    ["Measure ranked lists with precision@k and recall@k on a time-based split", "時間で分けたデータで、precision@k と recall@k を使ってランキングを評価する"],
+    ["Handle new users and new products (the cold-start problem)", "新しいユーザーや新しい商品（コールドスタート問題）に対応する"]
+  ],
+  "build": [
+    ["A data step that builds the user–item matrix from orders", "注文データからユーザー×商品の行列を作るデータ処理"],
+    ["A most-popular baseline that every other model must beat", "他のすべてのモデルが上回るべき、人気順の基準モデル"],
+    ["An item-to-item model: customers who bought this also bought", "商品間モデル（この商品を買った人はこんな商品も買っています）"],
+    ["A matrix-factorisation model trained on implicit feedback", "暗黙的フィードバック（購入やクリック）で学習する行列分解モデル"],
+    ["An evaluation report comparing all models at k = 10", "k = 10 ですべてのモデルを比べる評価レポート"],
+    ["A `FastAPI` endpoint that returns the top 10 products for a user id", "ユーザー ID に対して上位 10 商品を返す `FastAPI` のエンドポイント"]
+  ],
+  "before": ["recsys", "ecommerce", "datasci"],
+  "steps": [
+    {"t": ["Get the data", "データを用意する"],
+     "d": ["Use the public UCI Online Retail dataset (orders from a UK online shop) or MovieLens from GroupLens if you prefer ratings. Remove cancelled orders and rows with no customer id.",
+           "公開データの UCI Online Retail（英国のネットショップの注文）を使います。評価値を扱いたい場合は GroupLens の MovieLens でも構いません。キャンセルされた注文と顧客 ID のない行は除きます。"]},
+    {"t": ["Split by time", "時間で分ける"],
+     "d": ["Use the last few weeks of purchases as the test set and everything before as training. Keep only test users who also appear in training for the first comparison.",
+           "最後の数週間の購入をテストデータ、それより前を学習データにします。最初の比較では、学習データにも登場するテストユーザーだけを使います。"]},
+    {"t": ["Baseline and metrics", "基準モデルと評価指標"],
+     "d": ["Write a function that scores any recommender with precision@10 and recall@10. Score the most-popular list first and write the numbers down.",
+           "どんな推薦モデルでも precision@10 と recall@10 で評価できる関数を書きます。まず人気順のリストを評価し、数値を記録します。"]},
+    {"t": ["Item-to-item model", "商品間モデル"],
+     "d": ["Compute cosine similarity between product columns of the matrix with `scikit-learn`. For a user, score products by their similarity to what the user already bought. Never recommend items they already have.",
+           "`scikit-learn` で行列の商品列どうしのコサイン類似度を計算します。ユーザーがすでに買った商品との類似度で商品に点数を付けます。すでに持っている商品は推薦しません。"]},
+    {"t": ["Matrix factorisation", "行列分解"],
+     "d": ["Train an ALS (alternating least squares) model with the `implicit` library. Try a few sizes for the hidden factors and pick one on a validation split, not on the test set.",
+           "`implicit` ライブラリで ALS（交互最小二乗法）モデルを学習します。潜在因子の数をいくつか試し、テストデータではなく検証用データで選びます。"]},
+    {"t": ["Cold start", "コールドスタート"],
+     "d": ["For users with no history, fall back to popular items in the category they are browsing. For new products, use their category and description to find similar items.",
+           "履歴のないユーザーには、閲覧中のカテゴリで人気の商品を返します。新商品は、カテゴリと説明文から似た商品を探して扱います。"]},
+    {"t": ["Serve and document", "提供して文書にする"],
+     "d": ["Load the trained model once at start-up in `FastAPI` and return the top 10 product ids with names. Write a short evaluation report with the comparison table.",
+           "`FastAPI` の起動時に学習済みモデルを 1 回だけ読み込み、上位 10 商品の ID と名前を返します。比較表を含む短い評価レポートを書きます。"]}
+  ],
+  "done": [
+    ["The test period comes after the training period, with no overlap", "テスト期間は学習期間より後で、重なりがない"],
+    ["At least one model beats the most-popular baseline on recall@10", "少なくとも 1 つのモデルが recall@10 で人気順の基準モデルを上回る"],
+    ["No user is recommended a product they already bought", "すでに買った商品をユーザーに推薦しない"],
+    ["An unknown user id still gets 10 sensible products", "未知のユーザー ID でも妥当な 10 商品が返る"],
+    ["The API answers in well under a second", "API が 1 秒を大きく下回る時間で応答する"]
+  ],
+  "pitfalls": [
+    ["Splitting at random instead of by time. The model then sees the future and scores look far too good.", "時間ではなくランダムに分割すること。モデルが未来を見てしまい、スコアが良すぎる結果になります。"],
+    ["Tuning on the test set. Keep a separate validation period for choosing settings.", "テストデータで調整すること。設定を選ぶための検証期間を別に用意します。"],
+    ["Only checking accuracy. Also check how many different products get recommended, or every user sees the same few items.", "精度だけを見ること。推薦される商品の種類の多さも確認しないと、全員が同じ数個の商品ばかり見ることになります。"]
+  ],
+  "stretch": [
+    ["Add a re-ranking step that mixes in more variety", "多様性を加える並べ替えの段階を追加する"],
+    ["Compare with a two-tower neural model in PyTorch", "PyTorch の two-tower ニューラルモデルと比べる"],
+    ["Run a simulated A/B test with synthetic click data", "合成のクリックデータで A/B テストをシミュレーションする"]
+  ],
+  "show": [
+    "Put the comparison table of all models at the top of the README, then a sample API call and its answer. Add a short note on how cold start is handled.",
+    "README の先頭にすべてのモデルの比較表を置き、続けて API の呼び出し例と応答を載せます。コールドスタートへの対応を短く説明しましょう。"
+  ]
+}

@@ -1,0 +1,71 @@
+/* How to Learn a New Domain Fast — Foundations stage visuals (core.js). Every class and id starts with tlearnadoma-c-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it. */
+
+/* ---------- shared bits ---------- */
+.tlearnadoma-c-big { font: 600 16px/1.35 var(--sans); color: var(--text); }
+.tlearnadoma-c-sm { font: 500 13px/1.35 var(--mono); color: var(--muted); margin-top: 6px; }
+.tlearnadoma-c-mono { font: 500 14px/1.3 var(--mono); color: var(--text); }
+.tlearnadoma-c-sub { font: 500 12.5px/1.3 var(--mono); color: var(--muted); text-align: center; }
+
+/* ---------- 1. why domain knowledge ---------- */
+.tlearnadoma-c-dl {
+  --c: var(--gray); z-index: 3; display: flex; justify-content: space-between; gap: 8px; box-sizing: border-box;
+  padding: 7px 10px; border-radius: 8px; font: 500 14px/1.2 var(--mono); color: var(--text);
+  background: color-mix(in srgb, var(--blue) 12%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--blue) 45%, transparent);
+}
+.tlearnadoma-c-dl b { font-weight: 700; }
+.tlearnadoma-c-tot { font: 600 16px/1.3 var(--mono); margin-top: 6px; }
+.tlearnadoma-c-st {
+  display: inline-block; margin-top: 8px; padding: 4px 9px; border-radius: 999px; font: 700 13px/1.25 var(--mono);
+  color: var(--badge-ink); background: var(--c);
+}
+.tlearnadoma-c-sum { font: 700 19px/1.2 var(--mono); color: var(--c); }
+.tlearnadoma-c-cols { display: flex; justify-content: space-around; align-items: flex-end; height: 156px; }
+.tlearnadoma-c-col { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 80px; }
+.tlearnadoma-c-col i {
+  display: block; width: 46px; height: 2px; border-radius: 4px 4px 0 0; background: var(--blue);
+  transition: height calc(.8s / var(--spd)) ease, background-color var(--t);
+}
+.tlearnadoma-c-col span { font: 500 13px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.tlearnadoma-c-col.tlearnadoma-c-hot i { background: var(--red); }
+.tlearnadoma-c-col.tlearnadoma-c-hot span { color: var(--red); font-weight: 700; }
+.tlearnadoma-c-q {
+  padding: 6px 10px; margin-top: 6px; border-radius: 8px; font: 500 15px/1.3 var(--sans);
+  background: color-mix(in srgb, var(--blue) 10%, transparent); box-shadow: inset 3px 0 0 var(--blue);
+}
+.tlearnadoma-c-q::before { content: '? '; font-weight: 700; color: var(--blue); }
+
+/* ---------- 2. five questions ---------- */
+.tlearnadoma-c-wg { stroke: var(--green); }
+.tlearnadoma-c-wm { stroke: var(--amber); }
+.tlearnadoma-c-ans { font: 500 14px/1.35 var(--sans); color: var(--text); }
+.tlearnadoma-c-ans b { font-weight: 700; }
+#tlearnadoma-c-c5 .hd, #tlearnadoma-c-c4 .hd { margin-bottom: 4px; }
+#tlearnadoma-c-a5 { font-size: 13px; }
+.tlearnadoma-c-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 4px; margin-top: 8px; }
+.tlearnadoma-c-flow i { font-style: normal; color: var(--muted); }
+.tlearnadoma-c-bar { display: flex; height: 20px; margin-top: 6px; border-radius: 6px; overflow: hidden; }
+.tlearnadoma-c-bar i {
+  display: flex; align-items: center; justify-content: center; font: 700 11px/1 var(--mono); font-style: normal;
+  white-space: nowrap; color: var(--badge-ink); background: var(--gray);
+}
+.tlearnadoma-c-bar i + i { background: var(--green); }
+
+/* ---------- 3. glossary ---------- */
+.tlearnadoma-c-stk {
+  z-index: 3; padding: 8px 13px; font: 700 16px/1.2 var(--sans); color: var(--text); border-radius: 4px;
+  background: color-mix(in srgb, var(--c) 30%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c) 70%, transparent);
+  box-shadow: 0 6px 12px -8px rgba(15, 20, 40, .55); white-space: nowrap;
+}
+.tlearnadoma-c-gr {
+  --c: var(--blue); box-sizing: border-box; display: grid; grid-template-columns: 92px 120px 1fr 96px; gap: 8px; align-items: center;
+  min-height: 44px; padding: 4px 10px; border-radius: 8px; font: 500 13.5px/1.25 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c) 8%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c) 40%, transparent);
+}
+.tlearnadoma-c-gr span { min-width: 0; }
+.tlearnadoma-c-gr b { font-size: 16px; }
+.tlearnadoma-c-gr small { display: block; font: 500 11.5px/1.2 var(--mono); color: var(--muted); }
+.tlearnadoma-c-gr > span:nth-child(2) { font-family: var(--mono); }
+.tlearnadoma-c-th { --c: var(--gray); min-height: 28px; font: 700 12.5px/1.2 var(--mono); color: var(--muted); background: transparent; border-style: dashed; }
+.tlearnadoma-c-own .tlearnadoma-c-ow { font-weight: 700; color: var(--green); }
+.tlearnadoma-c-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font: 500 13.5px/1.3 var(--sans); }

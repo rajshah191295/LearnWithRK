@@ -1,0 +1,16 @@
+/* Web Performance track: Intermediate lesson styles (shared wpf- styles are in core.css). */
+.stage .wire.wpf-purple { stroke: var(--purple); }
+.stage .wpf-m-sub2 { min-height: 34px; }
+.stage .wpf-m-fix { margin-top: 6px; font: 600 11.5px/1.3 var(--mono); color: var(--green); white-space: nowrap; }
+.stage .wpf-m-slot { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; min-height: 58px; align-content: flex-start; }
+.stage .wpf-m-slot .chip { font-size: 11px; padding: 4px 7px; }
+.stage .chip.wpf-dim { opacity: .45; text-decoration: line-through; }
+.stage .wpf-m-row {
+  display: flex; align-items: center; gap: 10px; box-sizing: border-box; padding: 5px 10px; border-radius: 10px;
+  border: 1.5px solid var(--line); background: var(--card);
+  transition: opacity var(--t), transform var(--t), box-shadow var(--t), border-color var(--t);
+}
+.stage .wpf-m-row.wpf-hot { border-color: var(--amber); box-shadow: 0 0 0 3px color-mix(in srgb, var(--amber) 35%, transparent); }
+.stage .wpf-m-who { font: 500 13px/1.3 var(--sans); width: 150px; flex: none; white-space: nowrap; }
+.stage .wpf-m-file { width: 120px; flex: none; color: var(--muted); }
+.stage .wpf-m-row .chip { margin-left: auto; font-size: 12px; }

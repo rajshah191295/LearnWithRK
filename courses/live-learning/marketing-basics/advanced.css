@@ -1,0 +1,30 @@
+/* Marketing Basics & Digital Marketing track: Advanced lessons (mkb3-*). Shared pieces (mkb-*) live in core.css. */
+
+/* ---------- 7. Ad unit economics ---------- */
+.mkb3-tl { padding: 8px 6px; }
+.mkb3-arrow { font: 800 20px/1 var(--sans); color: var(--muted); }
+.mkb3-sc .mkb-big { margin-top: 2px; }
+.mkb3-pf .mkb-bar { grid-template-columns: 150px 1fr 86px; }
+.mkb3-res { font: 700 14px/1.3 var(--sans); margin-top: 8px; padding: 6px 9px; border-radius: 8px; }
+
+/* ---------- 8. UTM + attribution ---------- */
+.mkb3-url { font: 500 13px/1.6 var(--mono); color: var(--text); word-break: break-all; }
+.mkb3-url span { padding: 1px 3px; border-radius: 5px; transition: background-color var(--t), box-shadow var(--t); }
+.mkb3-url span.mkb3-on { background: color-mix(in srgb, var(--amber) 28%, var(--card)); box-shadow: 0 0 0 1.5px var(--amber); }
+.mkb3-tp { padding: 7px 9px; min-height: 64px; box-sizing: border-box; }
+.mkb3-tp .hd { font-size: 12px; margin-bottom: 2px; }
+.mkb3-tp .mkb-sm { margin-top: 0; }
+.mkb3-cr { text-align: center; padding: 6px 8px; }
+.mkb3-cr b { display: block; font: 800 18px/1.2 var(--mono); color: var(--c, var(--text)); }
+.mkb3-cr .mkb-trk { margin-top: 5px; height: 10px; }
+.mkb3-cr i { font: 600 11px/1.2 var(--mono); font-style: normal; color: var(--muted); }
+.mkb3-mods .chip.mkb3-act { --c: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); font-weight: 700; }
+
+/* ---------- 9. A/B testing ---------- */
+.mkb3-page { height: 150px; box-sizing: border-box; text-align: center; padding: 8px; }
+.mkb3-page .hd { text-align: left; }
+.mkb3-hero { font: 700 13.5px/1.3 var(--sans); color: var(--text); margin: 8px 0; min-height: 36px; }
+.mkb3-img { height: 22px; border-radius: 6px; background: var(--surface-2); margin: 4px 10px; }
+.mkb3-btn { display: inline-block; font: 700 12px/1 var(--sans); padding: 7px 12px; border-radius: 8px; background: var(--c, var(--gray)); color: var(--badge-ink); }
+.mkb3-ab .mkb-bar { grid-template-columns: 36px 1fr 150px; }
+.mkb3-z { font: 700 12.5px/1.3 var(--mono); margin-top: 8px; padding: 5px 8px; border-radius: 7px; background: var(--surface-2); }

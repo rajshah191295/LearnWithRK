@@ -1,0 +1,47 @@
+/* Next.js track: shared stage styles (all levels use them). Every class and id starts with tnextjs-. */
+.tnextjs-code { font: 500 12px/1.45 var(--mono); white-space: pre-wrap; word-break: break-word; color: var(--text); }
+.tnextjs-code.tnextjs-dim { color: var(--muted); }
+.tnextjs-hd { font: 600 13px/1.3 var(--sans); color: var(--c, var(--muted)); margin-bottom: 4px; }
+.tnextjs-sub { font: 500 12px/1.35 var(--sans); color: var(--muted); margin-top: 3px; }
+.tnextjs-note {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 9px;
+  font: 500 13px/1.4 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.tnextjs-seg {
+  box-sizing: border-box; height: 26px; border-radius: 6px; padding: 0 6px;
+  font: 600 11px/26px var(--sans); color: var(--text); white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 30%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 70%, transparent);
+}
+.tnextjs-axis { height: 0; border-top: 1.5px solid var(--line-strong); }
+.tnextjs-tick { font: 500 10.5px/1 var(--mono); color: var(--muted); white-space: nowrap; transform: translateX(-50%); }
+.tnextjs-mark { width: 0; border-left: 2px dashed var(--c, var(--amber)); }
+.tnextjs-row {
+  box-sizing: border-box; display: flex; justify-content: space-between; gap: 8px; align-items: center;
+  font: 500 12px/1.3 var(--mono); padding: 4px 8px; border-radius: 7px; color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent);
+  transition: background var(--t), box-shadow var(--t), opacity var(--t);
+}
+.tnextjs-row i { font-style: normal; color: var(--muted); font-family: var(--sans); }
+.tnextjs-row.tnextjs-hot { background: color-mix(in srgb, var(--amber) 24%, transparent); box-shadow: inset 0 0 0 1.5px var(--amber); }
+.tnextjs-row.tnextjs-good { background: color-mix(in srgb, var(--green) 18%, transparent); }
+.tnextjs-row.tnextjs-bad { background: color-mix(in srgb, var(--red) 16%, transparent); }
+.tnextjs-row.tnextjs-off { opacity: .4; }
+.tnextjs-barw { box-sizing: border-box; }
+.tnextjs-bl { font: 600 12px/1.3 var(--sans); color: var(--text); margin-bottom: 4px; }
+.tnextjs-bar { position: relative; height: 14px; border-radius: 7px; background: color-mix(in srgb, var(--c, var(--gray)) 14%, transparent); }
+.tnextjs-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 7px; background: var(--c, var(--gray)); transition: width var(--t); }
+.tnextjs-url {
+  box-sizing: border-box; font: 500 12.5px/1 var(--mono); padding: 8px 12px; border-radius: 999px; white-space: nowrap;
+  border: 1.5px solid var(--line-strong); background: var(--card); color: var(--text);
+}
+.tnextjs-frame { box-sizing: border-box; border-radius: 10px; border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card)); padding: 6px 8px; font: 500 12px/1.3 var(--sans); color: var(--text); }
+.tnextjs-skel { background: repeating-linear-gradient(90deg, var(--surface-2) 0 14px, color-mix(in srgb, var(--surface-2) 60%, var(--line-strong)) 14px 28px); color: var(--muted); }
+.stage .wire.tnextjs-ok { stroke: var(--green); }
+.stage .wire.tnextjs-bad { stroke: var(--red); }
+.stage .wire.tnextjs-blue { stroke: var(--blue); }
+.tnextjs-y { color: var(--green); font-weight: 700; }
+.tnextjs-n { color: var(--red); font-weight: 700; }

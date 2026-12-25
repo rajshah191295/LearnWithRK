@@ -1,0 +1,38 @@
+/* Japanese Onomatopoeia track: Advanced (adv) visuals. Every class and id starts with onm-.
+ * Shared pieces: core.css; the map frame (.onm-map, .onm-ax, .onm-side) comes from intermediate.css. */
+
+/* ---------- 7. texture: a bite, cut in half ---------- */
+.onm-bite { width: 150px; height: 150px; border-radius: 50%; position: relative;
+  background: radial-gradient(circle, #fff3c4 0 44%, #d9902b 46% 100%); border: 3px solid #9a5b12; }
+.onm-bite b { position: absolute; font: 700 14px/1.2 var(--sans); color: #3a2205; white-space: nowrap; }
+.onm-bite b.onm-out { left: 50%; top: 10px; transform: translateX(-50%); color: #fff; }
+.onm-bite b.onm-in { left: 50%; top: 64px; transform: translateX(-50%); }
+.onm-match { display: grid; grid-template-columns: 1fr 40px 1fr; gap: 8px 6px; align-items: center; font: 600 15px/1.3 var(--sans); }
+.onm-match span { text-align: center; color: var(--muted); }
+.onm-match b { padding: 6px 10px; border-radius: 10px; background: color-mix(in srgb, var(--c, var(--gray)) 12%, transparent); text-align: center; }
+.onm-match b.onm-ans { opacity: 0; transition: opacity var(--t); }
+.onm-match.onm-done b.onm-ans { opacity: 1; }
+
+/* ---------- 8. body: a figure with pins ---------- */
+.onm-body svg { display: block; width: 240px; height: 320px; }
+.onm-body .onm-sil { fill: color-mix(in srgb, var(--blue) 14%, var(--card)); stroke: color-mix(in srgb, var(--blue) 60%, transparent); stroke-width: 2.5; }
+.onm-pin { width: 22px; height: 22px; border-radius: 50%; background: var(--red); border: 3px solid #fff; box-shadow: 0 0 0 0 rgba(239,68,68,.6); z-index: 4; }
+.onm-pin.onm-pulse { animation: onm-pulse calc(.9s / var(--spd)) ease-out infinite; }
+.onm-pin.onm-pound { animation: onm-pound calc(.7s / var(--spd)) ease-in-out infinite; }
+.onm-pin.onm-spin { animation: onm-spin calc(1.2s / var(--spd)) linear infinite; border-style: dashed; }
+@keyframes onm-pulse { 0% { box-shadow: 0 0 0 0 rgba(239,68,68,.6); } 100% { box-shadow: 0 0 0 22px rgba(239,68,68,0); } }
+@keyframes onm-pound { 0%, 100% { transform: scale(1); } 20% { transform: scale(1.45); } 40% { transform: scale(1); } }
+@keyframes onm-spin { to { transform: rotate(360deg); } }
+.onm-q { font: 700 18px/1.35 var(--sans); }
+.onm-build { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
+.onm-build span { font: 700 16px/1.2 var(--sans); padding: 6px 10px; border-radius: 10px; background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent); }
+.onm-build small { display: block; font: 500 11px/1.2 var(--mono); color: var(--muted); margin-top: 3px; }
+
+/* ---------- 9. translation: two columns and arrows ---------- */
+.onm-col { font: 700 16px/1.3 var(--sans); text-align: center; }
+.onm-col small { display: block; font: 500 12px/1.2 var(--mono); color: var(--muted); }
+.onm-arrow { stroke: var(--purple); stroke-width: 2.5; }
+.onm-strat { counter-reset: s; }
+.onm-strat div { font: 500 13px/1.35 var(--sans); color: var(--muted); padding: 4px 8px; border-radius: 8px; margin-top: 4px; }
+.onm-strat div b { color: var(--text); }
+.onm-strat div.onm-on { color: var(--text); background: color-mix(in srgb, var(--purple) 14%, transparent); }

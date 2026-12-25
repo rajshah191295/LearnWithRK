@@ -1,0 +1,80 @@
+{
+  "id": "vgg",
+  "kind": "paper",
+  "year": 2014,
+  "authors": "Simonyan & Zisserman",
+  "org": "Visual Geometry Group, University of Oxford",
+  "venue": "ICLR 2015",
+  "url": "https://arxiv.org/abs/1409.1556",
+  "family": "deep-learning",
+  "builds": ["alexnet"],
+  "tracks": ["neural", "cv", "ai"],
+  "title": ["Very Deep Convolutional Networks for Large-Scale Image Recognition", "Very Deep Convolutional Networks for Large-Scale Image Recognition（VGG）"],
+  "short": ["VGG", "VGG"],
+  "one": [
+    "Making a convolutional network much deeper, using only small 3×3 filters in a plain, repeated pattern, clearly improved image recognition and gave the field a simple, reusable design.",
+    "小さな 3×3 のフィルタだけを単純に繰り返す形で畳み込みネットワークをずっと深くすると、画像認識がはっきり向上することを示し、分野に単純で再利用しやすい設計をもたらしました。"
+  ],
+  "problem": [
+    "After AlexNet, researchers tried many tweaks to CNNs, such as larger first-layer filters or different strides, but it was unclear which choices really mattered. Depth seemed important, yet nobody had tested it carefully while keeping everything else fixed. Deep networks were also hard to train from random starting weights.",
+    "AlexNet の後、研究者は 1 層目のフィルタを大きくしたりストライドを変えたりと、CNN にさまざまな工夫を試しましたが、どの選択が本当に重要なのかははっきりしませんでした。深さが大事らしいとは思われていましたが、他の条件を固定して丁寧に確かめた人はいませんでした。また、深いネットワークをランダムな初期重みから学習するのは難しいことでした。"
+  ],
+  "idea": [
+    "Fix almost every design choice and change only the depth. Use the smallest filter that still sees left, right, up and down, which is 3×3, everywhere. A stack of small filters covers the same area of the image as one large filter, but with fewer weights and more non-linear steps in between.",
+    "ほぼすべての設計を固定し、深さだけを変えます。上下左右を見られる最小のフィルタである 3×3 を、すべての層で使います。小さなフィルタを重ねると、大きなフィルタ 1 つと同じ範囲の画像を見られますが、重みは少なく、間に入る非線形の処理は多くなります。"
+  ],
+  "how": [
+    ["Build the network from blocks of 3×3 convolutions with ReLU, each block followed by 2×2 max pooling that halves the image size.", "ReLU 付きの 3×3 畳み込みのブロックでネットワークを作り、各ブロックの後に画像の大きさを半分にする 2×2 の最大値プーリングを置きます。"],
+    ["Double the number of channels after each pooling step, so the network trades spatial size for richer features.", "プーリングのたびにチャネル数を 2 倍にし、空間の大きさと引き換えに、より豊かな特徴を持たせます。"],
+    ["End with three fully connected layers and a softmax, as in AlexNet.", "AlexNet と同じく、最後に 3 つの全結合層と softmax を置きます。"],
+    ["Compare versions with roughly 11 to 19 weight layers; the 16- and 19-layer ones became known as **VGG-16** and **VGG-19**.", "重みのある層がおよそ 11 層から 19 層までの版を比べます。16 層と 19 層の版は **VGG-16**、**VGG-19** として知られるようになりました。"],
+    ["Train the shallow version first and use its weights to start some layers of the deeper ones, which helped the deep versions train.", "まず浅い版を学習し、その重みを深い版の一部の層の初期値に使います。これが深い版の学習を助けました。"],
+    ["Train and test on images at several scales, and at test time turn the fully connected layers into convolutions so the network can run on a whole image of any size.", "複数のスケールの画像で学習とテストを行い、テスト時には全結合層を畳み込みに変えて、どんな大きさの画像全体にもネットワークを適用できるようにします。"]
+  ],
+  "results": [
+    ["Accuracy improved steadily as depth grew from 11 to 16 layers, and leveled off around 19 layers on this dataset.", "深さを 11 層から 16 層へ増やすにつれて精度は着実に上がり、このデータセットでは 19 層あたりで頭打ちになりました。"],
+    ["In ILSVRC-2014, the team placed second in classification and first in localisation (finding where the object is).", "ILSVRC-2014 で、このチームは分類で 2 位、位置特定（物体がどこにあるかを見つけるタスク）で 1 位になりました。"],
+    ["Features from the trained networks transferred well to other datasets, often beating more complex methods with only a simple classifier on top.", "学習したネットワークの特徴は他のデータセットにもよく転用でき、上に単純な分類器を載せるだけで、より複雑な手法に勝つことが多くありました。"]
+  ],
+  "why": [
+    "VGG made deep CNN design feel like a simple rule: small filters, repeated blocks, more depth. Its clean structure made it a favourite backbone for detection, segmentation and style transfer, and a common teaching example. Its features are still used as a measure of how similar two images look to a network.",
+    "VGG は、深い CNN の設計を「小さなフィルタ、繰り返すブロック、より深く」という単純なルールに変えました。整った構造のため、物体検出、セグメンテーション、スタイル変換の基盤として好まれ、教材の定番にもなりました。その特徴は、2 枚の画像がネットワークから見てどれだけ似ているかを測る尺度として今も使われています。"
+  ],
+  "limits": [
+    ["The model is large and slow: most of its parameters sit in the fully connected layers, and running it needs a lot of computation.", "モデルは大きくて遅く、パラメータの大半は全結合層にあり、動かすのに多くの計算が必要です。"],
+    ["Simply stacking more layers stopped helping beyond about 19 layers; the paper did not solve how to train much deeper networks.", "単に層を重ねるだけでは約 19 層を超えると効果がなくなり、もっと深いネットワークの学習方法は解決していません。"],
+    ["Training took weeks on several GPUs, and the staged initialisation was a workaround rather than a general fix.", "学習には複数の GPU で数週間かかり、段階的な初期化は一般的な解決策ではなく応急の工夫でした。"]
+  ],
+  "next": [
+    ["GoogLeNet (Inception), from the same competition, reached similar accuracy with far fewer parameters by mixing filter sizes in one block.", "同じコンテストの GoogLeNet（Inception）は、1 つのブロックで複数のフィルタサイズを組み合わせ、はるかに少ないパラメータで同程度の精度に達しました。"],
+    ["Better weight initialisation and batch normalisation made deep plain networks train without the staged trick.", "より良い重みの初期化とバッチ正規化によって、段階的な工夫なしでも深い単純なネットワークを学習できるようになりました。"],
+    ["ResNet (2015) added shortcut connections and kept the 3×3 style, pushing depth past 100 layers.", "ResNet（2015）はショートカット接続を加えつつ 3×3 のスタイルを受け継ぎ、深さを 100 層以上に伸ばしました。"]
+  ],
+  "read": [
+    ["Start with the table of network configurations; it shows every version side by side and is the heart of the paper.", "まずネットワーク構成の表を見ましょう。すべての版が並んでいて、論文の中心になる部分です。"],
+    ["Read the short argument for why stacked 3×3 filters beat one large filter, and check the weight count yourself.", "3×3 のフィルタを重ねると大きなフィルタ 1 つより良い理由の短い説明を読み、重みの数を自分で計算してみましょう。"],
+    ["Look at the results tables that compare depths and training scales.", "深さと学習時のスケールを比べた結果の表を見ます。"],
+    ["Skim the localisation and transfer experiments at the end to see how the features were reused.", "最後の位置特定と転移の実験にざっと目を通し、特徴がどう再利用されたかを確かめましょう。"]
+  ],
+  "terms": [
+    {"t": ["Receptive field", "受容野"], "d": ["The area of the input image that can affect one unit's output.", "1 つのユニットの出力に影響しうる、入力画像の範囲。"]},
+    {"t": ["3×3 convolution", "3×3 畳み込み"], "d": ["A filter that looks at a pixel and its eight neighbours; the smallest size that sees all four directions.", "1 つのピクセルとその周りの 8 つを見るフィルタ。上下左右すべてを見られる最小の大きさです。"]},
+    {"t": ["Max pooling", "最大値プーリング"], "d": ["Shrinking a feature map by keeping only the largest value in each small window.", "小さな窓ごとに最大値だけを残して、特徴マップを縮小すること。"]},
+    {"t": ["Backbone", "バックボーン"], "d": ["A pre-trained network reused as the feature extractor inside a larger system, such as a detector.", "検出器などの大きなシステムの中で、特徴抽出器として再利用される学習済みネットワーク。"]},
+    {"t": ["Transfer learning", "転移学習"], "d": ["Reusing what a model learned on one task as the starting point for another task.", "あるタスクでモデルが学んだことを、別のタスクの出発点として再利用すること。"]}
+  ],
+  "quiz": [
+    {"q": ["What did the VGG paper mainly vary in its experiments?", "VGG の論文は実験で主に何を変えましたか？"],
+     "o": [["The dataset", "データセット"], ["The depth of the network", "ネットワークの深さ"], ["The activation function", "活性化関数"], ["The number of classes", "クラスの数"]],
+     "a": 1,
+     "e": ["Almost everything else was fixed so the effect of depth could be seen clearly.", "深さの効果をはっきり見られるよう、他のほぼすべてを固定しました。"]},
+    {"q": ["Why use a stack of 3×3 filters instead of one large filter?", "大きなフィルタ 1 つではなく 3×3 のフィルタを重ねるのはなぜですか？"],
+     "o": [["It sees a smaller area", "見える範囲が狭くなるから"], ["It removes the need for pooling", "プーリングが不要になるから"], ["It needs no training", "学習が不要だから"], ["It covers the same area with fewer weights and more non-linear steps", "同じ範囲をより少ない重みと、より多くの非線形の処理で扱えるから"]],
+     "a": 3,
+     "e": ["For example, two 3×3 layers see a 5×5 area but use fewer weights than one 5×5 layer.", "たとえば 3×3 の層を 2 つ重ねると 5×5 の範囲を見られますが、重みは 5×5 の層 1 つより少なくなります。"]},
+    {"q": ["What is a main drawback of VGG?", "VGG の主な欠点は何ですか？"],
+     "o": [["It is large and needs a lot of computation", "大きくて多くの計算が必要なこと"], ["It cannot use GPUs", "GPU を使えないこと"], ["It only works on text", "テキストにしか使えないこと"], ["It has too few layers to learn anything", "層が少なすぎて何も学べないこと"]],
+     "a": 0,
+     "e": ["Its many parameters, mostly in the fully connected layers, make it heavy to store and run.", "主に全結合層にある多くのパラメータのため、保存にも実行にも重いモデルです。"]}
+  ]
+}

@@ -1,0 +1,155 @@
+/* Course facts, study roadmap and reference pages. Facts checked 2026-12 against the official exam page
+   and exam guide (see examInfo.sources). */
+window.COURSE_DATA = window.COURSE_DATA || {};
+window.COURSE_DATA.examInfo = {
+  "code": "GenAI Leader",
+  "name": "Google Cloud Certified Generative AI Leader",
+  "level": "Foundational, business-level certification for any job role (no hands-on technical experience required)",
+  "status": "Generally available (checked 2026-12)",
+  "questions": "50–60 multiple-choice questions (official exam page)",
+  "duration": "90 minutes",
+  "durationNote": "",
+  "scoring": "Pass/fail. Google does not publish the passing score or a scaled-score method; the 700/1,000 used by this course's practice exams is only an estimate.",
+  "passingScore": 700,
+  "price": "US$99 plus tax where applicable (official exam page)",
+  "languages": "English, Japanese, Spanish (official exam page)",
+  "delivery": "Online-proctored or onsite-proctored at a test center (registration through Google Cloud's certification portal)",
+  "validity": "3 years; renew within the renewal eligibility period (a renewal exam is offered; see the Renewal FAQs)",
+  "retake": "Retake waiting periods apply after a failed attempt; check the official certification terms and FAQs.",
+  "officialUrl": "https://cloud.google.com/learn/certification/generative-ai-leader",
+  "domains": [
+    {"n": 1, "title": "Fundamentals of gen AI", "weight": 30},
+    {"n": 2, "title": "Google Cloud's gen AI offerings", "weight": 35},
+    {"n": 3, "title": "Techniques to improve gen AI model output", "weight": 20},
+    {"n": 4, "title": "Business strategies for a successful gen AI solution", "weight": 15}
+  ],
+  "audience": "Business leaders, managers, product owners, consultants, sales and anyone who influences gen AI initiatives. The exam tests strategic, business-level understanding of gen AI and Google Cloud's offerings, not implementation. No prerequisites.",
+  "notes": [
+    "Independent study guide: this course is not affiliated with, sponsored by or endorsed by Google or Google Cloud. All questions and explanations are our own writing; none come from the real exam.",
+    "Section weights are the approximate values in the official exam guide (~30%, ~35%, ~20%, ~15%). Google may change them; always check the current guide.",
+    "Product names follow the current exam guide: 'Agent Platform' (Gemini Enterprise Agent Platform, which grew out of Vertex AI), 'Agent Search' (formerly Vertex AI Search) and 'Agent Studio'. Older study material uses the Vertex AI names.",
+    "The passing score is not published by Google. Practice-exam scores here use 700/1,000 as a rough target only.",
+    "Our practice exams have 45 questions in 90 minutes; the real exam has 50–60 questions in the same time, so practise keeping a pace of about 1.5 minutes per question."
+  ],
+  "sources": [
+    {"title": "Google Cloud: Generative AI Leader certification page (checked 2026-12)", "url": "https://cloud.google.com/learn/certification/generative-ai-leader"},
+    {"title": "Generative AI Leader exam guide (PDF, checked 2026-12)", "url": "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf"},
+    {"title": "Generative AI Leader study guide (PDF)", "url": "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf"},
+    {"title": "Google Cloud certification renewal FAQs", "url": "https://support.google.com/cloud-certification/answer/9907853"}
+  ],
+  "examsIntro": "Two timed practice exams, each with 45 new scenario questions in 90 minutes, weighted like the exam guide (about 30/35/20/15). The real exam has 50–60 questions in 90 minutes and Google does not publish a passing score, so treat the 700/1,000 estimate as a rough target and aim for 80%+ before booking.",
+  "servicesTitle": "Google Cloud gen AI cheat sheet"
+};
+window.COURSE_DATA.roadmap = [
+  { n: 1, label: "Week", title: "Fundamentals: concepts, learning and use cases (30%)", hours: "4–5 h", items: [
+    { id: "r1a", t: "Task 1.1 lessons: vocabulary, ML approaches, choosing models, use cases", link: "#learn-d1", auto: "task:1.1" },
+    { id: "r1b", t: "Tasks 1.2–1.4 lessons: data, landscape layers, Google's models", link: "#learn-d1", auto: "task:1.2,1.3,1.4" },
+    { id: "r1c", t: "Score 80%+ on the Domain 1 quiz", link: "#quiz-d1", auto: "quiz:d1" }] },
+  { n: 2, label: "Week", title: "Offerings I: strengths, productivity and customer experience (35%)", hours: "4–5 h", items: [
+    { id: "r2a", t: "Task 2.1 lessons: why Google Cloud, AI infrastructure", link: "#learn-d2", auto: "task:2.1" },
+    { id: "r2b", t: "Task 2.2 lessons: Gemini app, Gems, Workspace, Gemini Enterprise", link: "#learn-d2", auto: "task:2.2" },
+    { id: "r2c", t: "Task 2.3 lessons: Agent Search, Customer Engagement Suite", link: "#learn-d2", auto: "task:2.3" }] },
+  { n: 3, label: "Week", title: "Offerings II: building with AI and agent tooling", hours: "4 h", items: [
+    { id: "r3a", t: "Tasks 2.4–2.5 lessons: Agent Platform, RAG offerings, agent tools and APIs", link: "#learn-d2", auto: "task:2.4,2.5" },
+    { id: "r3b", t: "Score 80%+ on the Domain 2 quiz", link: "#quiz-d2", auto: "quiz:d2" },
+    { id: "r3c", t: "Review the services cheat sheet", link: "#reference" }] },
+  { n: 4, label: "Week", title: "Improving output: limits, prompting, grounding (20%)", hours: "4 h", items: [
+    { id: "r4a", t: "Task 3.1 lessons: limitations and monitoring", link: "#learn-d3", auto: "task:3.1" },
+    { id: "r4b", t: "Tasks 3.2–3.3 lessons: prompting, grounding and sampling", link: "#learn-d3", auto: "task:3.2,3.3" },
+    { id: "r4c", t: "Score 80%+ on the Domain 3 quiz", link: "#quiz-d3", auto: "quiz:d3" }] },
+  { n: 5, label: "Week", title: "Business strategy, secure AI and responsible AI (15%)", hours: "3–4 h", items: [
+    { id: "r5a", t: "Task 4.1 lessons: choosing solutions, integration, measuring impact", link: "#learn-d4", auto: "task:4.1" },
+    { id: "r5b", t: "Tasks 4.2–4.3 lessons: SAIF, security tools, responsible AI, privacy", link: "#learn-d4", auto: "task:4.2,4.3" },
+    { id: "r5c", t: "Score 80%+ on the Domain 4 quiz", link: "#quiz-d4", auto: "quiz:d4" }] },
+  { n: 6, label: "Week", title: "Practice exams and final review", hours: "4–5 h", items: [
+    { id: "r6a", t: "Run all flashcards once", link: "#flashcards" },
+    { id: "r6b", t: "Sit Practice Exam 1 (timed, no notes)", link: "#exams", auto: "exam:exam1" },
+    { id: "r6c", t: "Take a weak-skills quiz on what you missed", link: "#quizzes", auto: "quizany:weak" },
+    { id: "r6d", t: "Sit Practice Exam 2 and review every explanation", link: "#exams", auto: "exam:exam2" }] }
+];
+window.COURSE_DATA.resources = [
+  { "category": "Official exam", "title": "Generative AI Leader certification page", "url": "https://cloud.google.com/learn/certification/generative-ai-leader", "why": "Price, length, languages, delivery and registration." },
+  { "category": "Official exam", "title": "Generative AI Leader exam guide (PDF)", "url": "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf", "why": "The official section outline and weights; every lesson maps to it." },
+  { "category": "Official exam", "title": "Generative AI Leader study guide (PDF)", "url": "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf", "why": "Google's own study guide with recommended learning resources." },
+  { "category": "Official exam", "title": "Generative AI Leader learning path (Google Cloud Skills Boost)", "url": "https://www.cloudskillsboost.google/paths/1951", "why": "Google's free official course series for this exam." },
+  { "category": "Google Cloud", "title": "What is generative AI?", "url": "https://cloud.google.com/learn/what-is-generative-ai", "why": "Plain-language overview of core concepts." },
+  { "category": "Google Cloud", "title": "Gemini enterprise platform (Agent Platform)", "url": "https://cloud.google.com/gemini/platform", "why": "Models, agents, grounding and governance for builders." },
+  { "category": "Google Cloud", "title": "Gemini Enterprise", "url": "https://cloud.google.com/gemini-enterprise", "why": "Company-wide AI search and agents for employees." },
+  { "category": "Google Cloud", "title": "Customer Engagement Suite", "url": "https://cloud.google.com/solutions/customer-engagement-ai", "why": "Conversational Agents, Agent Assist, Conversational Insights and CCaaS." },
+  { "category": "Google Cloud", "title": "Grounding overview", "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/grounding/overview", "why": "Grounding with your data and with Google Search." },
+  { "category": "Google Cloud", "title": "Introduction to prompting", "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/introduction-prompt-design", "why": "Official prompt design guidance." },
+  { "category": "Security and responsibility", "title": "Secure AI Framework (SAIF)", "url": "https://saif.google/", "why": "Google's framework for securing AI systems." },
+  { "category": "Security and responsibility", "title": "Google AI Principles", "url": "https://ai.google/responsibility/principles/", "why": "Google's principles for responsible AI." },
+  { "category": "Security and responsibility", "title": "Google Cloud Responsible AI", "url": "https://cloud.google.com/responsible-ai", "why": "How Google Cloud applies responsible AI in its products." }
+];
+window.COURSE_DATA.services = [
+  { "name": "Gemini (models)", "what": "Google's multimodal foundation model family for reasoning, chat, analysis and code.", "businessUse": "General assistants, summarisation, analysis of documents, images, audio and video.", "pricing": "Pay per use (tokens) on Google Cloud; included in some subscriptions.", "chooseWhen": "You need a managed, capable multimodal model.", "examAngle": "Default answer for multimodal understanding.", "sources": [{"title": "Gemini", "url": "https://deepmind.google/models/gemini/"}] },
+  { "name": "Gemma", "what": "Lightweight open models built from Gemini research.", "businessUse": "Self-hosted, on-device or fully customised models.", "pricing": "Open models; you pay for the infrastructure you run them on.", "chooseWhen": "Open, self-hosted, offline or full control of weights.", "examAngle": "'Open' or 'run it ourselves' → Gemma.", "sources": [{"title": "Gemma", "url": "https://ai.google.dev/gemma"}] },
+  { "name": "Imagen / Veo", "what": "Image generation (Imagen) and video generation (Veo) model families.", "businessUse": "Marketing images, product visuals, short video clips.", "pricing": "Pay per generated image or second of video on Google Cloud.", "chooseWhen": "Still images → Imagen; video → Veo.", "examAngle": "Match the media type.", "sources": [{"title": "Veo", "url": "https://deepmind.google/models/veo/"}] },
+  { "name": "Gemini app and Gems", "what": "Google's conversational AI assistant; Gems are saved custom assistants.", "businessUse": "Individual productivity, research, repeated personal tasks.", "pricing": "Free and paid tiers; business editions through Workspace.", "chooseWhen": "One person needs an assistant or repeats the same instructions.", "examAngle": "Repeated instructions → Gem.", "sources": [{"title": "Gems", "url": "https://gemini.google/overview/gems/"}] },
+  { "name": "Gemini for Google Workspace", "what": "Gemini inside Gmail, Docs, Sheets, Slides, Meet and Drive.", "businessUse": "Drafting, summarising, meeting notes where staff already work.", "pricing": "Included in or added to Google Workspace plans.", "chooseWhen": "Productivity help in Workspace apps, no development.", "examAngle": "'Where employees already work' → Workspace.", "sources": [{"title": "Workspace AI", "url": "https://workspace.google.com/solutions/ai/"}] },
+  { "name": "Gemini Enterprise", "what": "Workplace AI platform: search across company data, chat and agents with central governance.", "businessUse": "Find answers across many systems; use and build agents for employees.", "pricing": "Per-user subscription editions.", "chooseWhen": "Company-wide search and agents across Google and third-party systems.", "examAngle": "'Across many systems' + 'agents for employees'.", "sources": [{"title": "Gemini Enterprise", "url": "https://cloud.google.com/gemini-enterprise"}] },
+  { "name": "Agent Search", "what": "Managed search and grounded gen AI answers over an organization's own content (formerly Vertex AI Search); also prebuilt RAG.", "businessUse": "Website and app search, customer self-service, RAG for developers.", "pricing": "Pay per query and data indexed.", "chooseWhen": "Customers or apps need answers from your own content quickly.", "examAngle": "Prebuilt RAG / site search.", "sources": [{"title": "Enterprise search", "url": "https://cloud.google.com/enterprise-search"}] },
+  { "name": "Customer Engagement Suite", "what": "Conversational Agents, Agent Assist, Conversational Insights and Contact Center as a Service.", "businessUse": "Self-service, live agent help, conversation analytics, cloud contact center.", "pricing": "Usage-based per component.", "chooseWhen": "Any contact-center scenario.", "examAngle": "Match the component to who benefits.", "sources": [{"title": "Customer Engagement Suite", "url": "https://cloud.google.com/solutions/customer-engagement-ai"}] },
+  { "name": "Agent Platform (Gemini Enterprise Agent Platform)", "what": "Unified platform for models (Model Garden), Agent Studio, AutoML, RAG, tuning, agents and MLOps (grew out of Vertex AI).", "businessUse": "Developers build, ground, tune, deploy and govern custom AI solutions.", "pricing": "Pay per use by component.", "chooseWhen": "Custom, differentiating solutions with developers.", "examAngle": "The 'build' answer.", "sources": [{"title": "Gemini enterprise platform", "url": "https://cloud.google.com/gemini/platform"}] },
+  { "name": "Model Garden", "what": "Catalog of Google, partner and open models.", "businessUse": "Compare and deploy models; avoid lock-in.", "pricing": "Depends on the model chosen.", "chooseWhen": "Model choice or comparison is needed.", "examAngle": "Open approach.", "sources": [{"title": "Model Garden", "url": "https://cloud.google.com/model-garden"}] },
+  { "name": "Google AI Studio", "what": "Web tool to prototype quickly with Gemini and get a Gemini API key.", "businessUse": "Fast experiments and prototypes.", "pricing": "Free to start; paid API usage.", "chooseWhen": "Quick prototyping without enterprise governance needs.", "examAngle": "Versus Agent Studio (enterprise, governed).", "sources": [{"title": "Google AI Studio", "url": "https://aistudio.google.com/"}] },
+  { "name": "Pre-built AI APIs", "what": "Speech-to-Text, Text-to-Speech, Translation, Document AI, Cloud Vision, Video Intelligence, Natural Language.", "businessUse": "Ready-made AI capabilities, often used as agent tools.", "pricing": "Pay per request or unit processed.", "chooseWhen": "A standard task the API already does well.", "examAngle": "Match the data type to the API.", "sources": [{"title": "AI APIs", "url": "https://cloud.google.com/ai/apis"}] },
+  { "name": "TPUs and AI Hypercomputer", "what": "Google's custom ML chips and integrated AI supercomputing architecture.", "businessUse": "Cost-efficient training and serving at scale.", "pricing": "On-demand, committed-use or reserved capacity.", "chooseWhen": "Large training or inference workloads.", "examAngle": "Infrastructure layer.", "sources": [{"title": "AI Hypercomputer", "url": "https://cloud.google.com/ai-hypercomputer"}] },
+  { "name": "SAIF, IAM and Security Command Center", "what": "Google's Secure AI Framework; access control; central security posture and threat management.", "businessUse": "Secure AI systems from attack and misuse.", "pricing": "SAIF is a free framework; IAM is included; Security Command Center has tiers.", "chooseWhen": "Security questions about AI.", "examAngle": "Framework = SAIF; access = IAM; central view = SCC.", "sources": [{"title": "SAIF", "url": "https://saif.google/"}] },
+  { "name": "Sensitive Data Protection", "what": "Discover, classify and de-identify sensitive data.", "businessUse": "Mask or tokenise personal data before AI processing.", "pricing": "Pay per data inspected or transformed.", "chooseWhen": "Privacy and de-identification needs.", "examAngle": "Anonymization/pseudonymization support.", "sources": [{"title": "Sensitive Data Protection", "url": "https://cloud.google.com/sensitive-data-protection"}] }
+];
+window.COURSE_DATA.glossary = [
+  { "term": "Artificial intelligence (AI)", "def": "The field of building systems that perform tasks normally needing human intelligence.", "domain": 1 },
+  { "term": "Machine learning (ML)", "def": "AI that learns patterns from data instead of following explicit rules.", "domain": 1 },
+  { "term": "Deep learning", "def": "Machine learning with many-layered neural networks.", "domain": 1 },
+  { "term": "Generative AI", "def": "AI that creates new content such as text, images, audio, video and code.", "domain": 1 },
+  { "term": "Natural language processing (NLP)", "def": "AI that understands or produces human language.", "domain": 1 },
+  { "term": "Foundation model", "def": "A large model trained on broad data that can be adapted to many tasks.", "domain": 1 },
+  { "term": "Large language model (LLM)", "def": "A foundation model specialised in understanding and generating text.", "domain": 1 },
+  { "term": "Multimodal model", "def": "A model that works with more than one data type, such as text, images and audio.", "domain": 1 },
+  { "term": "Diffusion model", "def": "A generative model that creates images or video by gradually removing noise.", "domain": 1 },
+  { "term": "Supervised learning", "def": "Learning from labeled examples.", "domain": 1 },
+  { "term": "Unsupervised learning", "def": "Finding patterns in data without labels.", "domain": 1 },
+  { "term": "Reinforcement learning", "def": "Learning from rewards and penalties for actions.", "domain": 1 },
+  { "term": "Token", "def": "A small unit of text that models read and write; often the unit of pricing.", "domain": 1 },
+  { "term": "Context window", "def": "The maximum input a model can consider in one request.", "domain": 1 },
+  { "term": "Structured data", "def": "Data in a fixed schema of rows and columns.", "domain": 1 },
+  { "term": "Unstructured data", "def": "Data without a fixed schema, such as documents, images, audio and video.", "domain": 1 },
+  { "term": "Labeled data", "def": "Data with the correct answer attached to each example.", "domain": 1 },
+  { "term": "Gemma", "def": "Google's family of lightweight open models.", "domain": 1 },
+  { "term": "Imagen", "def": "Google's text-to-image model family.", "domain": 1 },
+  { "term": "Veo", "def": "Google's video generation model family.", "domain": 1 },
+  { "term": "TPU", "def": "Tensor Processing Unit: Google's custom ML accelerator chip.", "domain": 2 },
+  { "term": "AI Hypercomputer", "def": "Google Cloud's integrated AI-optimized architecture of hardware, software and consumption options.", "domain": 2 },
+  { "term": "Gems", "def": "Custom, reusable versions of Gemini with saved instructions.", "domain": 2 },
+  { "term": "Gemini Enterprise", "def": "Google Cloud's workplace AI platform for search and agents across company data.", "domain": 2 },
+  { "term": "Agent Platform", "def": "Gemini Enterprise Agent Platform: Google Cloud's unified platform for models, agents and MLOps (formerly Vertex AI).", "domain": 2 },
+  { "term": "Model Garden", "def": "Catalog of Google, partner and open models on Google Cloud.", "domain": 2 },
+  { "term": "Agent Search", "def": "Managed search and grounded answers over an organization's content (formerly Vertex AI Search).", "domain": 2 },
+  { "term": "Agent Assist", "def": "Real-time AI help for human contact-center agents.", "domain": 2 },
+  { "term": "Conversational Insights", "def": "Analytics over customer conversations.", "domain": 2 },
+  { "term": "AI agent", "def": "An AI system that reasons, plans and uses tools to complete tasks.", "domain": 2 },
+  { "term": "Function calling", "def": "A model requesting a defined function with arguments for the application to run.", "domain": 2 },
+  { "term": "Hallucination", "def": "A confident but false or unsupported model output.", "domain": 3 },
+  { "term": "Knowledge cutoff", "def": "The date after which a model has no training knowledge.", "domain": 3 },
+  { "term": "Grounding", "def": "Linking model outputs to verifiable sources.", "domain": 3 },
+  { "term": "Retrieval-augmented generation (RAG)", "def": "Retrieving relevant information and adding it to the prompt before generating.", "domain": 3 },
+  { "term": "Fine-tuning", "def": "Further training a model on task-specific examples.", "domain": 3 },
+  { "term": "Few-shot prompting", "def": "Including several examples in a prompt.", "domain": 3 },
+  { "term": "Chain-of-thought", "def": "Prompting a model to reason step by step.", "domain": 3 },
+  { "term": "ReAct", "def": "A prompting pattern that interleaves reasoning with tool actions.", "domain": 3 },
+  { "term": "Temperature", "def": "A setting that controls randomness of output.", "domain": 3 },
+  { "term": "Top-p", "def": "Nucleus sampling: sampling only from tokens whose cumulative probability reaches p.", "domain": 3 },
+  { "term": "Drift", "def": "Change in data or behaviour over time that lowers model performance.", "domain": 3 },
+  { "term": "Human in the loop (HITL)", "def": "Human review or approval inside an AI workflow.", "domain": 3 },
+  { "term": "SAIF", "def": "Google's Secure AI Framework.", "domain": 4 },
+  { "term": "Prompt injection", "def": "An attack that hides instructions in input to override a model's rules.", "domain": 4 },
+  { "term": "Data poisoning", "def": "Tampering with training data to corrupt a model.", "domain": 4 },
+  { "term": "IAM", "def": "Identity and Access Management: who can do what on which resources.", "domain": 4 },
+  { "term": "Security Command Center", "def": "Google Cloud's central security and risk management platform.", "domain": 4 },
+  { "term": "Anonymization", "def": "Irreversibly removing identifiers from data.", "domain": 4 },
+  { "term": "Pseudonymization", "def": "Replacing identifiers with tokens that can be re-linked with a separate key.", "domain": 4 },
+  { "term": "Explainability", "def": "Being able to describe why a model produced an output.", "domain": 4 },
+  { "term": "Accountability", "def": "Clear human ownership of AI outcomes.", "domain": 4 }
+];

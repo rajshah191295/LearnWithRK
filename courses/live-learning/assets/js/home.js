@@ -167,7 +167,7 @@
       copy.className = 'preview';
       stage.innerHTML = '';
       stage.appendChild(copy);
-      title.textContent = card.querySelector('h2').textContent;
+      title.textContent = card.querySelector('.tc-top > h2, .tc-top > h3').textContent;
       spot.href = card.getAttribute('href');
       spot.classList.remove('sp-in');
       void spot.offsetWidth;            /* restart the fade-in and the timer bar */

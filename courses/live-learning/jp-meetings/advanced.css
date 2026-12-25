@@ -1,0 +1,31 @@
+/* Advanced lessons: every class and id starts with jpmt-. Shared kit styles are in core.css. */
+.jpmt-a-link { stroke: var(--green); stroke-width: 2.5; }
+.jpmt-a-mark { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; z-index: 5;
+  font: 800 13px/1 var(--sans); color: var(--card); background: var(--c, var(--gray)); }
+.jpmt-a-prop b { display: block; font: 700 14px/1.3 var(--sans); }
+
+/* a2: directness dial, decoder */
+.jpmt-a-dial { display: block; width: 220px; height: 130px; overflow: visible; }
+.jpmt-a-arc { fill: none; stroke-width: 14; stroke-linecap: round; }
+.jpmt-a-arc.r { stroke: color-mix(in srgb, var(--red) 70%, transparent); }
+.jpmt-a-arc.a { stroke: color-mix(in srgb, var(--amber) 70%, transparent); }
+.jpmt-a-arc.g { stroke: color-mix(in srgb, var(--green) 70%, transparent); }
+.jpmt-a-needle { transform-origin: 110px 115px; transform-box: view-box; transition: transform calc(.8s / var(--spd)) cubic-bezier(.3, 1.4, .5, 1); }
+.jpmt-a-needle path { stroke: var(--text); stroke-width: 4; stroke-linecap: round; }
+.jpmt-a-needle circle { fill: var(--text); }
+.jpmt-a-dl { display: flex; justify-content: space-between; font: 600 11px/1.2 var(--mono); color: var(--muted); margin-top: 2px; }
+.jpmt-a-dq { flex: 1; }
+.jpmt-a-dm { flex: none; width: 190px; text-align: right; font: 700 13px/1.3 var(--sans); color: var(--c, var(--text)); }
+#jpmt-a2-dc .jpmt-row { opacity: .35; }
+#jpmt-a2-dc .jpmt-row.jpmt-on { opacity: 1; }
+
+/* a3: approval desks, stamps */
+.jpmt-a-desk { text-align: center; padding: 8px 6px; }
+.jpmt-a-desk b { display: block; font: 700 13px/1.3 var(--sans); }
+.jpmt-a-desk.jpmt-on { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 45%, transparent); }
+.jpmt-a-stamp { position: absolute; right: -14px; top: -24px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  font: 800 11px/1 var(--sans); color: var(--red); border: 2.5px solid var(--red); transform: rotate(-14deg) scale(1.6); opacity: 0;
+  transition: transform calc(.35s / var(--spd)) cubic-bezier(.3, 1.5, .5, 1), opacity calc(.2s / var(--spd)); }
+.jpmt-a-stamp.jpmt-a-on { transform: rotate(-14deg) scale(1); opacity: .9; }
+.jpmt-a-doc { z-index: 6; }
+.jpmt-a-doc .jpmt-row > b { min-width: 34px; }

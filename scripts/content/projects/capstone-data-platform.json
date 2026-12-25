@@ -1,0 +1,88 @@
+{
+  "id": "capstone-data-platform",
+  "group": "capstone",
+  "level": "advanced",
+  "school": "ai-data",
+  "hours": 90,
+  "stack": ["Python", "DuckDB", "dbt Core", "Dagster", "Evidence", "Great Expectations", "Docker", "GitHub Actions"],
+  "skills": [
+    ["Data warehouse design", "データウェアハウス設計"],
+    ["Dimensional modelling", "ディメンショナルモデリング"],
+    ["dbt models and tests", "dbt のモデルとテスト"],
+    ["Pipeline orchestration", "パイプラインのオーケストレーション"],
+    ["Data quality checks", "データ品質チェック"],
+    ["Dashboards and metrics", "ダッシュボードと指標"]
+  ],
+  "title": ["Capstone: a small data platform from raw files to dashboards", "キャップストーン：生データからダッシュボードまでの小さなデータ基盤"],
+  "summary": [
+    "A complete, free data platform that loads raw data into a warehouse, shapes it with dbt models, checks its quality on every run, and serves dashboards that anyone can rebuild with one command.",
+    "生データをウェアハウスに読み込み、dbt モデルで整え、実行のたびに品質を確認し、誰でも 1 つのコマンドで再現できるダッシュボードを提供する、無料の完全なデータ基盤を作ります。"
+  ],
+  "learn": [
+    ["Design a warehouse in layers: raw data, cleaned **staging** models, and **marts** (tables shaped for one business question)", "ウェアハウスを層で設計する：生データ、整えた **ステージング** モデル、**マート**（1 つの業務上の問いに合わせた表）"],
+    ["Build a **star schema** (fact tables of events joined to dimension tables that describe them) with `dbt` models", "`dbt` モデルで **スタースキーマ**（出来事を記録するファクト表と、それを説明するディメンション表を結ぶ形）を作る"],
+    ["Write data quality checks that stop bad data before it reaches a dashboard", "不正なデータがダッシュボードに届く前に止める、データ品質チェックを書く"],
+    ["Schedule and monitor a pipeline with an orchestrator, and load only new data on each run", "オーケストレーターでパイプラインをスケジュールして監視し、毎回新しいデータだけを読み込む"],
+    ["Define each metric once and explain it, so every chart agrees", "各指標を 1 か所で定義して説明し、すべてのグラフの数字をそろえる"]
+  ],
+  "build": [
+    ["Ingestion scripts that load at least two public data sources into a `DuckDB` warehouse file", "2 つ以上の公開データを `DuckDB` のウェアハウスファイルに読み込む取り込みスクリプト"],
+    ["A `dbt` project with staging, intermediate and mart layers, documented and tested", "ステージング・中間・マートの層を持ち、ドキュメントとテストが揃った `dbt` プロジェクト"],
+    ["Incremental models that process only new or changed rows", "新しい行や変更された行だけを処理するインクリメンタルモデル"],
+    ["An orchestrated daily run with `Dagster` that shows each step and its status", "各ステップと状態が見える、`Dagster` による毎日の自動実行"],
+    ["Data quality checks for freshness, row counts, nulls, uniqueness and accepted values", "鮮度、行数、NULL、一意性、許可値を確かめるデータ品質チェック"],
+    ["A dashboard site built with `Evidence` (or `Metabase` / `Apache Superset`) on top of the marts", "マートの上に `Evidence`（または `Metabase` / `Apache Superset`）で作るダッシュボードサイト"],
+    ["A CI pipeline that builds and tests the models on every pull request", "プルリクエストごとにモデルをビルドしてテストする CI パイプライン"]
+  ],
+  "before": ["sql", "data-engineering", "analytics-engineering"],
+  "steps": [
+    {"t": ["Milestone 1: Pick a question and a data source", "マイルストーン 1：問いとデータソースを決める"],
+     "d": ["Choose a public dataset that updates over time, such as city bike trips, open transport data or weather records, plus one smaller lookup dataset to join with it. Write three business questions the platform must answer and sketch the tables you expect. Done when a one-page design note in the README lists the sources, questions, layers and a diagram.",
+           "時間とともに更新される公開データ（シェアサイクルの利用記録、公共交通のオープンデータ、気象記録など）と、それに結合する小さな参照用データを 1 つ選びます。基盤が答えるべき業務上の問いを 3 つ書き、予想される表をスケッチします。README に、データソース、問い、層、図をまとめた 1 ページの設計メモができたら完了です。"]},
+    {"t": ["Milestone 2: Load raw data into the warehouse", "マイルストーン 2：生データをウェアハウスに読み込む"],
+     "d": ["Write Python scripts (or use `dlt`, which is free) that download the sources and load them unchanged into a `raw` schema in a `DuckDB` file. Record a load timestamp on every row. Running the script twice must not create duplicates. Done when one command fills the raw tables and a SQL count query shows the expected number of rows.",
+           "データソースをダウンロードし、手を加えずに `DuckDB` ファイルの `raw` スキーマへ読み込む Python スクリプトを書きます（無料の `dlt` を使っても構いません）。すべての行に読み込み時刻を記録します。スクリプトを 2 回実行しても重複ができないようにします。1 つのコマンドで生データの表が埋まり、SQL の件数確認で期待どおりの行数が出たら完了です。"]},
+    {"t": ["Milestone 3: Staging models in dbt", "マイルストーン 3：dbt のステージングモデル"],
+     "d": ["Create a `dbt` project with the `dbt-duckdb` adapter. Write one staging model per raw table: rename columns to a consistent style, cast types, and remove exact duplicates. Add `unique` and `not_null` tests on every key. Done when `dbt build` passes and `dbt docs generate` shows each model with a description.",
+           "`dbt-duckdb` アダプターで `dbt` プロジェクトを作ります。生データの表ごとにステージングモデルを 1 つ書き、列名を統一した形式に変え、型を変換し、完全な重複を除きます。すべてのキーに `unique` と `not_null` のテストを付けます。`dbt build` が成功し、`dbt docs generate` で各モデルに説明が表示されたら完了です。"]},
+    {"t": ["Milestone 4: A star schema of marts", "マイルストーン 4：マートのスタースキーマ"],
+     "d": ["Build at least one fact table and two dimension tables that answer your three questions. Use a date dimension, and make the large fact table incremental. Add `relationships` tests so every fact row points to a real dimension row. Done when a short SQL query on the marts answers each of your three questions, and the results are saved in the README.",
+           "3 つの問いに答えるファクト表を 1 つ以上、ディメンション表を 2 つ以上作ります。日付ディメンションを使い、大きなファクト表はインクリメンタルにします。すべてのファクト行が実在するディメンション行を指すよう、`relationships` テストを付けます。マートへの短い SQL で 3 つの問いにそれぞれ答えられ、その結果を README に載せたら完了です。"]},
+    {"t": ["Milestone 5: Data quality gates", "マイルストーン 5：データ品質のゲート"],
+     "d": ["Add checks beyond the basic tests: source freshness in `dbt`, row-count limits, accepted value lists, and value ranges (for example with the `dbt-expectations` package or `Great Expectations`). Mark each check as a warning or an error. Done when you insert a deliberately bad row into a raw table and the run stops with a clear message that names the failing check.",
+           "基本的なテストに加えてチェックを追加します。`dbt` のソース鮮度、行数の上下限、許可値のリスト、値の範囲などです（`dbt-expectations` パッケージや `Great Expectations` を使えます）。各チェックを警告かエラーに分けます。生データの表にわざと不正な行を入れたとき、どのチェックが失敗したかを示すわかりやすいメッセージで実行が止まれば完了です。"]},
+    {"t": ["Milestone 6: Orchestrate and schedule", "マイルストーン 6：オーケストレーションとスケジュール"],
+     "d": ["Wrap ingestion and the `dbt` build in `Dagster` (or `Prefect` / `Apache Airflow`) so they run in order on a daily schedule, and a failed quality check blocks the dashboard refresh. Package everything with `Docker Compose`. Done when a fresh clone starts with one command and the orchestrator's web page shows a successful run with every step.",
+           "取り込みと `dbt` のビルドを `Dagster`（または `Prefect` / `Apache Airflow`）でまとめ、毎日のスケジュールで順に実行し、品質チェックが失敗したらダッシュボードの更新を止めるようにします。すべてを `Docker Compose` でまとめます。新しくクローンした環境が 1 つのコマンドで起動し、オーケストレーターの画面に全ステップの成功した実行が表示されたら完了です。"]},
+    {"t": ["Milestone 7: Dashboards and metric definitions", "マイルストーン 7：ダッシュボードと指標の定義"],
+     "d": ["Build a dashboard with `Evidence` (or `Metabase` / `Apache Superset`) that reads only from the marts. Give each of your three questions its own page or section with a short explanation, and write a metrics page that defines every number shown. Done when the dashboard runs locally, and each headline number matches the SQL answer from milestone 4.",
+           "マートだけを読む `Evidence`（または `Metabase` / `Apache Superset`）のダッシュボードを作ります。3 つの問いそれぞれにページか節を設けて短い説明を付け、表示するすべての数字を定義した指標ページを書きます。ダッシュボードがローカルで動き、主要な数字がマイルストーン 4 の SQL の答えと一致したら完了です。"]},
+    {"t": ["Milestone 8: CI and handover", "マイルストーン 8：CI と引き継ぎ"],
+     "d": ["Add a `GitHub Actions` workflow that runs `dbt build` on a small sample of data for every pull request and fails if any test fails. Publish the `dbt` docs and, if you use `Evidence`, the static dashboard on `GitHub Pages`. Done when a pull request that breaks a test shows a red check, and the README explains how to run, extend and troubleshoot the platform.",
+           "プルリクエストごとに小さなサンプルデータで `dbt build` を実行し、テストが 1 つでも失敗したら落ちる `GitHub Actions` のワークフローを追加します。`dbt` のドキュメントと、`Evidence` を使う場合は静的なダッシュボードを `GitHub Pages` に公開します。テストを壊すプルリクエストに赤いチェックが付き、README に基盤の実行・拡張・トラブル対応の方法が書かれていれば完了です。"]}
+  ],
+  "done": [
+    ["On a fresh clone, one command loads the data, builds every model and starts the dashboard", "新しくクローンした環境で、1 つのコマンドでデータの読み込み、全モデルのビルド、ダッシュボードの起動ができる"],
+    ["`dbt build` passes, and every model has a description and at least one test", "`dbt build` が成功し、すべてのモデルに説明と 1 つ以上のテストがある"],
+    ["Inserting a bad row (a null key or an out-of-range value) makes the run fail before the dashboard refreshes", "不正な行（NULL のキーや範囲外の値）を入れると、ダッシュボードの更新前に実行が失敗する"],
+    ["Running the pipeline twice in a row gives the same row counts in every mart", "パイプラインを続けて 2 回実行しても、すべてのマートの行数が変わらない"],
+    ["Each headline dashboard number matches a SQL query on the marts shown in the README", "ダッシュボードの主要な数字が、README に載せたマートへの SQL の結果と一致する"],
+    ["A pull request that breaks a model test fails in CI", "モデルのテストを壊すプルリクエストが CI で失敗する"]
+  ],
+  "pitfalls": [
+    ["Putting business logic in the dashboard tool. Keep calculations in `dbt` models so every chart and query uses the same definition.", "業務ロジックをダッシュボードツールに書くこと。計算は `dbt` モデルに置き、すべてのグラフとクエリが同じ定義を使うようにしましょう。"],
+    ["Joining tables at the wrong **grain** (the level of detail one row stands for), which silently multiplies totals. Write down the grain of every model and test that its key is unique.", "**粒度**（1 行が表す詳しさの単位）の違う表を結合し、合計が気づかないうちに膨らむこと。各モデルの粒度を書き出し、キーが一意であることをテストしましょう。"],
+    ["Building incremental models before the full rebuild works. Make the full version correct first, then switch to incremental and compare the results.", "全体の再構築が正しく動く前にインクリメンタルモデルを作ること。まず全体版を正しくし、それからインクリメンタルに切り替えて結果を比べましょう。"],
+    ["Committing the warehouse file or large raw downloads to Git. Add them to `.gitignore` and let the pipeline recreate them.", "ウェアハウスファイルや大きな生データを Git にコミットすること。`.gitignore` に加え、パイプラインで作り直せるようにしましょう。"]
+  ],
+  "stretch": [
+    ["Track history in a dimension with `dbt` snapshots (a slowly changing dimension)", "`dbt` のスナップショットでディメンションの履歴を残す（緩やかに変化するディメンション）"],
+    ["Add a semantic layer so metrics are defined once and reused by the dashboard", "セマンティックレイヤーを加え、指標を 1 か所で定義してダッシュボードで再利用する"],
+    ["Send an alert to a chat channel when a quality check fails", "品質チェックが失敗したらチャットのチャンネルに通知を送る"],
+    ["Show data lineage from each dashboard chart back to its raw source", "ダッシュボードの各グラフから生データまでのデータリネージ（系譜）を表示する"]
+  ],
+  "show": [
+    "Write a README with the architecture diagram, the three business questions and their answers, a screenshot of the `dbt` lineage graph, a screenshot of a successful orchestrated run, and a short screen recording of a failed quality check stopping the pipeline. Link the published `dbt` docs and dashboard on GitHub Pages, and use only public data.",
+    "README に、構成図、3 つの業務上の問いとその答え、`dbt` のリネージグラフのスクリーンショット、オーケストレーターで成功した実行のスクリーンショット、品質チェックの失敗でパイプラインが止まる短い画面録画を載せます。GitHub Pages に公開した `dbt` のドキュメントとダッシュボードへのリンクを貼り、データは公開データだけを使いましょう。"
+  ]
+}

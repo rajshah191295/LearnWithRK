@@ -1,0 +1,12 @@
+/* Vector Databases track: Advanced lesson styles (shared kit is in core.css). Prefix vdb-c-. */
+.vdb-c-cell { box-sizing: border-box; height: 40px; display: flex; align-items: center; justify-content: center; font: 700 13px/1 var(--mono); }
+.vdb-c-cb small, .vdb-c-code small { display: block; font: 500 11px/1.35 var(--mono); color: var(--muted); }
+.vdb-c-code { text-align: center; }
+.vdb-c-code b { font: 700 15px/1.2 var(--mono); }
+.vdb-c-shard small { display: block; font: 500 11.5px/1.4 var(--mono); color: var(--muted); }
+.vdb-c-shard .vdb-c-top { display: block; margin-top: 4px; font: 700 12.5px/1.3 var(--mono); }
+.vdb-c-rep { text-align: center; font: 600 12px/1.2 var(--mono); }
+.vdb-c-id { width: 68px; box-sizing: border-box; text-align: center; padding: 6px 0; font-size: 12px; }
+.vdb-c-id.vdb-c-dead { text-decoration: line-through; }
+.vdb-c-stage { text-align: center; font: 600 12.5px/1.3 var(--sans); }
+.vdb-c-stage small { display: block; font: 500 11px/1.3 var(--mono); color: var(--muted); }

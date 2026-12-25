@@ -1,0 +1,80 @@
+/* Contracts & IT Law Basics track: "Check yourself" quiz and "Try it" task for the Advanced lessons.
+ * Numbers match the lessons. People and companies are fictional. General education, not legal advice. */
+window.LL_PRACTICE = Object.assign(window.LL_PRACTICE || {}, {
+  'liability-risk': {
+    quiz: [
+      { q: 'Fees are ¥1.5M a month. The cap is 12 months of fees, with a 3 × super-cap for data breaches. What is the super-cap?', o: ['¥18.0M', '¥4.5M', '¥54.0M', '¥45.0M'], a: 2,
+        why: 'Cap = ¥1.5M × 12 = ¥18.0M. Super-cap = 3 × ¥18.0M = ¥54.0M.' },
+      { q: 'A ¥45.0M data breach happens. With only the ¥18.0M general cap, how much does the client carry itself?', o: ['¥27.0M', '¥18.0M', '¥0', '¥45.0M'], a: 0,
+        why: '¥45.0M − ¥18.0M = ¥27.0M. The super-cap closes this gap.' },
+      { q: 'What does an IP <b>indemnity</b> usually do?', o: ['Lowers the price', 'Excludes all IP claims', 'Sets the governing law', 'Makes the vendor defend and pay third-party IP claims, often outside the cap'], a: 3,
+        why: 'An indemnity shifts the cost of third-party claims, such as infringement, to the vendor.' },
+      { q: 'Why might a cap not protect a vendor in Japan?', o: ['Caps are always illegal', 'Courts may not apply it when the vendor was grossly negligent', 'Caps only apply to individuals', 'Caps expire after 30 days'], a: 1,
+        why: 'Japanese courts have refused to apply caps where the vendor’s negligence was gross. Wilful misconduct is usually carved out too.' }
+    ],
+    tryit: {
+      task: '<b>What would you do?</b> A vendor proposes: “Total liability is limited to fees paid in the last 3 months. No liability for loss of data.” Your monthly fee is ¥1.5M and the service stores your customer data. Write your counter-proposal.',
+      hint: 'Compute the cap. Which risk is largest for a data service? What sits outside the cap?',
+      solution: [
+        '# Counter-proposal',
+        'Their cap: ¥1.5M × 3 = ¥4.5M. Too low for a data service.',
+        'Ask: cap = 12 months of fees (¥18.0M).',
+        'Data breach super-cap: 3 × cap (¥54.0M).',
+        'Delete “no liability for loss of data”: data is the service.',
+        'IP indemnity outside the cap; no cap for gross negligence or wilful misconduct.',
+        'Fallback: accept 2 × super-cap if they show cyber insurance.'
+      ].join('\n'),
+      lang: 'notes'
+    }
+  },
+  'cloud-sla': {
+    quiz: [
+      { q: 'How many minutes of downtime does 99.9% allow in a 30-day month?', o: ['4.3 minutes', '43.2 minutes', '432 minutes', '72 minutes'], a: 1,
+        why: '30 × 24 × 60 = 43,200 minutes; 0.1% of that is 43.2 minutes.' },
+      { q: 'The service was down 190 minutes, of which 60 were announced maintenance (excluded). What uptime counts?', o: ['99.56%', '99.86%', '99.90%', '99.70%'], a: 3,
+        why: '190 − 60 = 130 minutes. (43,200 − 130) / 43,200 ≈ 99.70%.' },
+      { q: 'The credit is 10% for 99.0–99.9% uptime and the fee is ¥800,000. What is the credit?', o: ['¥80,000', '¥8,000', '¥800,000', '¥0'], a: 0,
+        why: '99.70% is in the 10% tier: ¥800,000 × 10% = ¥80,000.' },
+      { q: 'Why does an <b>exit</b> clause matter?', o: ['It sets the SLA', 'It is only needed for on-premise software', 'It says how and when your data comes back, and that it is then deleted', 'It sets the price'], a: 2,
+        why: 'Without it, leaving a provider can mean late or unusable data, or data that is never deleted.' }
+    ],
+    tryit: {
+      task: '<b>What would you do?</b> Compare two hosting offers: A promises 99.95% with credits only if you claim within 15 days; B promises 99.9% with automatic credits and a 30-day data export at exit. Which do you prefer for a shop that cannot easily move, and why?',
+      hint: 'Compute the allowed downtime of each. Then look beyond the SLA number.',
+      solution: [
+        '# Model answer',
+        'A: 0.05% of 43,200 = 21.6 min a month. B: 43.2 min.',
+        'A looks better on paper, but credits need a claim in 15 days.',
+        'B has automatic credits and a clear exit with data export.',
+        'For a shop that cannot easily move, the exit clause matters most: choose B,',
+        'or ask A for an exit clause and automatic credits.'
+      ].join('\n'),
+      lang: 'notes'
+    }
+  },
+  'ai-law': {
+    quiz: [
+      { q: 'In Japan, which provision allows using works for AI training in many cases?', o: ['Copyright Act Article 30-4', 'The APPI', 'The Patent Act', 'The Subcontract Act'], a: 0,
+        why: 'Article 30-4 allows use for information analysis, where the aim is not to enjoy the expression and rights holders are not unreasonably harmed.' },
+      { q: 'When does AI output infringe copyright?', o: ['Always', 'Never, because a machine made it', 'Only if it is sold', 'When it is similar to a work and based on it'], a: 3,
+        why: 'The usual test applies: similarity plus reliance (依拠性).' },
+      { q: 'Text generated by AI with no human creative input…', o: ['always belongs to the AI vendor', 'may not be protected by copyright at all', 'belongs to the government', 'is automatically patented'], a: 1,
+        why: 'Copyright needs human creative expression, so the contract should set who may use the output.' },
+      { q: 'Under the EU AI Act, a CV-screening tool for hiring is usually…', o: ['banned', 'minimal risk', 'high risk, with strict duties', 'not covered'], a: 2,
+        why: 'Hiring tools are listed as high risk. Banned uses include social scoring; chatbots have transparency duties.' }
+    ],
+    tryit: {
+      task: '<b>What would you do?</b> Your company wants to buy an AI writing service for its marketing team. Write five contract questions for the vendor.',
+      hint: 'Think: data in, model training, output rights, IP claims, personal data.',
+      solution: [
+        '# Five questions',
+        '1. Do you train on our inputs or outputs? We want opt-in only.',
+        '2. Who owns or may use the output? We need full rights to use it.',
+        '3. Will you defend us if the output is said to infringe (indemnity)?',
+        '4. Where are prompts stored, for how long, and who can see them?',
+        '5. How do you handle personal data in prompts (APPI, overseas transfer)?'
+      ].join('\n'),
+      lang: 'notes'
+    }
+  }
+});

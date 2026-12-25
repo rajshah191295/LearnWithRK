@@ -1,0 +1,110 @@
+/* Small & Local Models track: shared stage pieces (used by every level) + Foundations lessons.
+ * Every class and id starts with tlocalmodel-. Tone classes (gray/blue/...) set --c. */
+
+/* ---------- note box ---------- */
+.tlocalmodel-note {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 9px;
+  font: 500 13px/1.45 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.tlocalmodel-note b { color: var(--text); }
+
+/* ---------- meter row: label · bar · value ---------- */
+.tlocalmodel-meter {
+  display: flex; align-items: center; gap: 9px; box-sizing: border-box; padding: 0 10px; border-radius: 9px; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}
+.tlocalmodel-ml { flex: none; font: 700 12.5px/1.15 var(--sans); color: var(--text); white-space: normal; }
+.tlocalmodel-mt { flex: 1; height: 11px; border-radius: 6px; background: var(--surface-2); overflow: hidden; display: flex; }
+.tlocalmodel-mt i {
+  display: block; height: 100%; width: 0; border-radius: 6px; background: var(--c, var(--accent));
+  transition: width calc(.8s / var(--spd)) ease;
+}
+.tlocalmodel-mv { flex: none; text-align: right; font: 700 12.5px/1.1 var(--mono); color: var(--text); white-space: nowrap; }
+
+/* ---------- table rows and cells ---------- */
+.tlocalmodel-row {
+  display: flex; align-items: center; gap: 6px; box-sizing: border-box; padding: 0 8px; border-radius: 8px; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}
+.tlocalmodel-row.tlocalmodel-head {
+  border-color: transparent; background: none; font: 600 11px/1.15 var(--sans); color: var(--muted);
+}
+.tlocalmodel-c { flex: none; box-sizing: border-box; font: 600 12.5px/1.15 var(--mono); white-space: nowrap; }
+.tlocalmodel-c.t { font: 600 12.5px/1.15 var(--sans); white-space: normal; }
+.tlocalmodel-c.r { text-align: right; }
+.tlocalmodel-c.ctr { text-align: center; }
+.tlocalmodel-head .tlocalmodel-c { font: inherit; white-space: normal; }
+.tlocalmodel-cv { display: inline-block; padding: 2px 5px; border-radius: 5px; }
+.tlocalmodel-cv.good { background: color-mix(in srgb, var(--green) 20%, transparent); }
+.tlocalmodel-cv.bad { background: color-mix(in srgb, var(--red) 22%, transparent); }
+.tlocalmodel-cv.mid { background: color-mix(in srgb, var(--amber) 24%, transparent); }
+
+/* ---------- small pieces ---------- */
+.tlocalmodel-tag {
+  display: inline-block; font: 700 11.5px/1 var(--sans); padding: 5px 8px; border-radius: 6px; white-space: nowrap;
+  background: var(--c, var(--gray)); color: var(--badge-ink);
+}
+.tlocalmodel-hdr { font: 700 13px/1.3 var(--sans); color: var(--text); white-space: nowrap; }
+.tlocalmodel-hdr small { font: 500 11.5px/1 var(--sans); color: var(--muted); }
+.tlocalmodel-big { font: 800 22px/1.1 var(--mono); color: var(--c, var(--text)); white-space: nowrap; }
+.tlocalmodel-sub { font: 500 12px/1.35 var(--sans); color: var(--muted); }
+.tlocalmodel-region {
+  box-sizing: border-box; border: 2px dashed color-mix(in srgb, var(--c, var(--line-strong)) 70%, transparent); border-radius: 16px;
+  background: color-mix(in srgb, var(--c, var(--surface-2)) 6%, transparent);
+}
+.tlocalmodel-rl { position: absolute; top: 8px; left: 12px; font: 700 11.5px/1 var(--sans); color: var(--c, var(--muted)); letter-spacing: .04em; white-space: nowrap; }
+.tlocalmodel-card { box-sizing: border-box; }
+.tlocalmodel-card .hd { white-space: nowrap; }
+.tlocalmodel-card .tlocalmodel-sub { margin-top: 2px; }
+
+/* ---------- memory stack: one bar with coloured segments ---------- */
+.tlocalmodel-stack {
+  position: relative; box-sizing: border-box; border-radius: 9px; border: 2px solid var(--line-strong);
+  background: var(--surface-2); display: flex; overflow: visible;
+}
+.tlocalmodel-stack > i {
+  display: block; height: 100%; width: 0; flex: none; background: var(--c, var(--gray)); font-style: normal;
+  transition: width calc(.8s / var(--spd)) ease, background-color var(--t);
+}
+.tlocalmodel-stack > i:first-child { border-radius: 7px 0 0 7px; }
+.tlocalmodel-over { outline: 3px solid var(--red); outline-offset: 2px; }
+
+/* ---------- dots on a number line ---------- */
+.tlocalmodel-dot {
+  width: 20px; height: 20px; border-radius: 50%; box-sizing: border-box; display: grid; place-items: center;
+  font: 700 11px/1 var(--mono); color: var(--badge-ink); background: var(--c, var(--blue));
+  border: 2px solid var(--card); box-shadow: 0 3px 8px -3px rgba(0, 0, 0, .4);
+}
+.tlocalmodel-axis { position: relative; height: 40px; }
+.tlocalmodel-axis > i { position: absolute; top: 12px; width: 1.5px; height: 16px; background: var(--line-strong); }
+.tlocalmodel-axis > i.z { background: var(--text); height: 22px; top: 9px; width: 2px; }
+.tlocalmodel-axis > i.f { height: 8px; top: 16px; width: 1px; opacity: .55; }
+.tlocalmodel-axis > b { position: absolute; top: 31px; transform: translateX(-50%); font: 600 10.5px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.tlocalmodel-axis::before { content: ''; position: absolute; left: 0; right: 0; top: 19px; height: 2px; background: var(--line-strong); }
+
+/* ---------- layer strip (runtime lessons) ---------- */
+.tlocalmodel-strip { display: flex; gap: 2px; }
+.tlocalmodel-strip > i { flex: 1; height: 100%; border-radius: 3px; background: var(--c, var(--gray)); opacity: .85; transition: background-color var(--t); }
+
+/* ---------- grid cells (pruning) ---------- */
+.tlocalmodel-cell {
+  box-sizing: border-box; display: grid; place-items: center; border-radius: 8px;
+  font: 700 13px/1 var(--mono); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--blue)) calc(var(--m, .5) * 70%), var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--blue)) 45%, transparent);
+}
+.tlocalmodel-cell.zero { --m: 0; color: var(--muted); border-style: dashed; }
+
+/* ---------- Foundations: why local ---------- */
+.tlocalmodel-wl-dev { text-align: center; }
+.tlocalmodel-wl-dev .tlocalmodel-big { font-size: 15px; }
+.wire.tlocalmodel-wgreen { stroke: var(--green); }
+.wire.tlocalmodel-wred { stroke: var(--red); }
+.wire.tlocalmodel-wblue { stroke: var(--blue); }
+.tlocalmodel-ok { color: var(--green); }
+.tlocalmodel-no { color: var(--red); }
+.tlocalmodel-fmt { font-family: var(--mono); }

@@ -1,0 +1,5 @@
+/* intermediate lessons: every class and id starts with thrtech- */
+.thrtech-slip .field { font-size: 12.5px; padding: 5px 8px; }
+.thrtech-legend { display: flex; flex-wrap: wrap; gap: 5px; }
+.thrtech-legend .chip { font-size: 11.5px; padding: 4px 8px; }
+#thrtech-gn-side .thrtech-kv span { white-space: normal; }

@@ -151,7 +151,7 @@
 .prm-a-tl i { display: block; height: 100%; background: var(--c); font: 700 10.5px/22px var(--mono); font-style: normal; color: var(--badge-ink); text-align: center; overflow: hidden; white-space: nowrap; transition: box-shadow var(--t), filter var(--t); }
 .prm-a-tl i.prm-a-on { box-shadow: inset 0 0 0 2.5px var(--text); }
 .prm-a-tll { display: flex; margin-top: 3px; }
-.prm-a-tll span { font: 500 10.5px/1.2 var(--sans); color: var(--muted); text-align: center; overflow: hidden; white-space: nowrap; }
+.prm-a-tll span { font: 500 10.5px/1.15 var(--sans); color: var(--muted); text-align: center; overflow: hidden; white-space: normal; }   /* a short slot's label ("Next step") wraps */
 
 /* ---------- extra pieces ---------- */
 .prm-a-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }

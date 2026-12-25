@@ -1,0 +1,77 @@
+{
+  "id": "react",
+  "kind": "paper",
+  "year": 2022,
+  "authors": "Yao et al.",
+  "org": "Princeton University, Google Research",
+  "venue": "ICLR 2023",
+  "url": "https://arxiv.org/abs/2210.03629",
+  "family": "reasoning",
+  "builds": ["chain-of-thought"],
+  "tracks": ["agents", "llm", "rag"],
+  "title": ["ReAct: Synergizing Reasoning and Acting in Language Models", "ReAct: Synergizing Reasoning and Acting in Language Models（推論と行動の組み合わせ）"],
+  "short": ["ReAct", "ReAct"],
+  "one": [
+    "Letting a language model alternate between thinking in words and taking actions, such as searching Wikipedia, gives more grounded answers and better results on interactive tasks.",
+    "言語モデルに、言葉で考えることと Wikipedia の検索などの行動をすることを交互に行わせると、根拠のある答えが増え、対話的なタスクの成績も上がることを示しました。"
+  ],
+  "problem": [
+    "Chain-of-thought prompting let models reason, but only with what was already inside the model, so they often made up facts. Other work used models to choose actions in an environment, but without any reasoning about goals or progress. The two abilities had been studied apart.",
+    "思考の連鎖プロンプトでモデルは推論できるようになりましたが、使えるのはモデル内部の知識だけなので、事実をでっち上げることがよくありました。別の研究ではモデルに環境内の行動を選ばせていましたが、目標や進み具合についての推論はありませんでした。2 つの能力は別々に研究されていました。"
+  ],
+  "idea": [
+    "Combine them in one loop. The model writes a **thought** (its plan or what it has learned), then an **action** (for example a search), then reads the **observation** the tool returns, and repeats. Thinking decides what to do next; acting brings in fresh facts that the thinking can use.",
+    "2 つを 1 つのループにまとめます。モデルは**思考（thought）**（計画やわかったこと）を書き、次に**行動（action）**（たとえば検索）を書き、ツールが返す**観察（observation）**を読んで、これを繰り返します。思考が次の行動を決め、行動が思考に使える新しい事実を持ち込みます。"
+  ],
+  "how": [
+    ["Define a small action space for each task; for question answering this is a simple Wikipedia API with search, look up a phrase on the current page, and finish with an answer.", "タスクごとに小さな行動の集合を決めます。質問応答では、検索、現在のページ内で語句を探す、答えを出して終える、という簡単な Wikipedia API です。"],
+    ["Write a few example trajectories by hand that interleave thoughts, actions and observations.", "思考・行動・観察が交互に並ぶ例の軌跡を、手でいくつか書きます。"],
+    ["Prompt a large model (PaLM 540B in the main experiments) with these examples; it then produces its own thought and action lines.", "これらの例で大きなモデル（主な実験では PaLM 540B）にプロンプトを与えると、モデルは自分で思考と行動の行を生成します。"],
+    ["After each action, the environment's real result is pasted into the text as an observation, and the model continues.", "各行動の後、環境が返した実際の結果を観察としてテキストに貼り込み、モデルが続きを書きます。"],
+    ["For hard cases, fall back between ReAct and chain-of-thought with self-consistency, using whichever is more reliable.", "難しい場合には、ReAct と自己一貫性付きの思考の連鎖の間で切り替え、より信頼できるほうを使います。"]
+  ],
+  "results": [
+    ["On HotpotQA and FEVER, ReAct made far fewer made-up facts than chain-of-thought alone, and combining ReAct with chain-of-thought gave the best scores.", "HotpotQA と FEVER では、ReAct は思考の連鎖だけの場合よりでっち上げの事実がずっと少なく、ReAct と思考の連鎖を組み合わせたものが最高のスコアでした。"],
+    ["On ALFWorld (a text-based household game) and WebShop (online shopping), ReAct with only one or two examples beat imitation and reinforcement learning methods trained on much more data.", "ALFWorld（テキストで進める家事のゲーム）と WebShop（ネットショッピング）では、例を 1〜2 個与えただけの ReAct が、はるかに多くのデータで学習した模倣学習や強化学習の手法を上回りました。"],
+    ["The thoughts make each step readable, so people can see why the model acted and even correct a thought to change its course.", "思考が各手順を読みやすくするので、人はモデルがなぜその行動をしたかを理解でき、思考を書き直して進路を変えることもできます。"]
+  ],
+  "why": [
+    "The thought, action, observation loop is the basic pattern behind today's LLM agents and tool-calling systems. Most agent frameworks still follow it, even when the tools are code runners, APIs or web browsers.",
+    "思考・行動・観察のループは、今日の LLM エージェントやツール呼び出しの仕組みの基本パターンです。ツールがコード実行、API、Web ブラウザに変わっても、多くのエージェントのフレームワークは今もこの形に従っています。"
+  ],
+  "limits": [
+    ["On HotpotQA, ReAct alone did not beat chain-of-thought: bad search results could derail it, and it sometimes repeated the same actions in a loop.", "HotpotQA では ReAct 単独では思考の連鎖を上回れませんでした。検索結果が悪いと迷走し、同じ行動を繰り返すループに入ることもありました。"],
+    ["Prompts can hold only a few examples, and long trajectories fill up the context window.", "プロンプトに入る例は少数で、長い軌跡はコンテキストウィンドウを圧迫します。"]
+  ],
+  "next": [
+    ["Toolformer (2023) taught a model to insert tool calls itself, through self-supervised training.", "Toolformer（2023）は、自己教師あり学習でモデル自身がツール呼び出しを挿入できるようにしました。"],
+    ["Reflexion and similar work added self-reflection, so an agent learns from its failed attempts.", "Reflexion などの研究は自己反省を加え、エージェントが失敗した試行から学べるようにしました。"],
+    ["Native function calling in chat models made the action step structured instead of free text.", "チャットモデルに組み込まれた関数呼び出しにより、行動のステップは自由なテキストではなく構造化された形になりました。"]
+  ],
+  "read": [
+    ["Start with the first figure, which compares reasoning only, acting only and ReAct on the same question.", "まず、推論だけ・行動だけ・ReAct を同じ質問で比べた最初の図を見ましょう。"],
+    ["Read the knowledge-task section and its error analysis of where each method fails.", "知識タスクの節と、各手法がどこで失敗するかを分析した部分を読みます。"],
+    ["Then read the decision-making results on ALFWorld and WebShop.", "次に、ALFWorld と WebShop での意思決定の結果を読みます。"],
+    ["Look at a full example trajectory in the appendix and trace each step.", "付録にある完全な軌跡の例を 1 つ選び、各手順を追ってみましょう。"]
+  ],
+  "terms": [
+    {"t": ["Agent", "エージェント"], "d": ["A system where a model repeatedly chooses actions, sees their results and decides what to do next.", "モデルが行動を選び、その結果を見て、次に何をするかを繰り返し決めるシステム。"]},
+    {"t": ["Thought", "思考"], "d": ["Free text the model writes for itself to plan, track progress or note what it has found; it does not change the environment.", "計画を立てたり、進み具合や見つけたことを書き留めたりするためにモデルが自分用に書くテキスト。環境は変えません。"]},
+    {"t": ["Observation", "観察"], "d": ["The result an action returns, such as a search snippet, added to the text for the model to read.", "検索結果の抜粋など、行動が返す結果。モデルが読めるようにテキストに加えます。"]},
+    {"t": ["Hallucination", "幻覚（ハルシネーション）"], "d": ["When a model states something false or made-up as if it were fact.", "モデルが誤った内容やでっち上げを事実のように述べること。"]}
+  ],
+  "quiz": [
+    {"q": ["What is the basic loop in ReAct?", "ReAct の基本的なループは何ですか？"],
+     "o": [["Train, test, deploy", "学習・テスト・デプロイ"], ["Thought, action, observation", "思考・行動・観察"], ["Encode, decode, translate", "符号化・復号・翻訳"], ["Search, rank, summarise", "検索・順位付け・要約"]],
+     "a": 1,
+     "e": ["The model thinks, acts, reads the result and repeats until it can answer.", "モデルは考え、行動し、結果を読み、答えられるまで繰り返します。"]},
+    {"q": ["Why did ReAct make fewer made-up facts than chain-of-thought?", "ReAct が思考の連鎖よりでっち上げの事実が少なかったのはなぜですか？"],
+     "o": [["It used a bigger model", "より大きなモデルを使ったから"], ["It refused to answer", "答えるのを拒否したから"], ["It looked up real information instead of relying only on memory", "記憶だけに頼らず、実際の情報を調べたから"], ["It was fine-tuned on Wikipedia", "Wikipedia でファインチューニングしたから"]],
+     "a": 2,
+     "e": ["Search results ground the reasoning in real text.", "検索結果が推論を実際のテキストに結び付けます。"]},
+    {"q": ["How many examples did ReAct need on ALFWorld and WebShop?", "ALFWorld と WebShop で ReAct に必要だった例はいくつですか？"],
+     "o": [["One or two", "1〜2 個"], ["About a hundred", "約 100 個"], ["Thousands", "数千個"], ["None, it was trained with RL", "不要。強化学習で学習した"]],
+     "a": 0,
+     "e": ["With just one or two in-prompt examples it beat methods trained on far more data.", "プロンプト内の例が 1〜2 個だけで、はるかに多くのデータで学習した手法に勝ちました。"]}
+  ]
+}

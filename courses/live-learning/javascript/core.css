@@ -1,0 +1,51 @@
+/* JavaScript track: shared stage styles (all levels use them). Every class and id starts with tjavascript-. */
+.tjavascript-code { font: 500 12.5px/1.5 var(--mono); white-space: pre-wrap; word-break: break-word; color: var(--text); }
+.tjavascript-code.tjavascript-dim { color: var(--muted); }
+.tjavascript-hd { font: 600 13px/1.3 var(--sans); color: var(--c, var(--muted)); margin-bottom: 6px; }
+.tjavascript-sub { font: 500 12px/1.35 var(--sans); color: var(--muted); margin-top: 4px; }
+.tjavascript-note {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 9px;
+  font: 500 13px/1.4 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.tjavascript-con {
+  box-sizing: border-box; border-radius: 10px; padding: 8px 12px;
+  background: #121826; color: #e6ebf5; border: 1px solid #2a3350;
+  box-shadow: 0 10px 24px -16px rgba(10, 14, 30, .7);
+}
+.tjavascript-con-h { font: 600 11px/1.2 var(--mono); color: #8d97b5; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; }
+.tjavascript-con-b { font: 500 12.5px/1.55 var(--mono); white-space: pre-wrap; word-break: break-word; }
+.tjavascript-con-b .e { color: #ff8f8f; }
+.tjavascript-con-b .g { color: #8ee6a8; }
+.tjavascript-con-b .m { color: #8d97b5; }
+.stage .field.tjavascript-hot { background: color-mix(in srgb, var(--amber) 22%, transparent); box-shadow: inset 0 0 0 1.5px var(--amber); }
+.stage .field.tjavascript-badf { background: color-mix(in srgb, var(--red) 16%, transparent); box-shadow: inset 0 0 0 1.5px var(--red); }
+.stage .field.tjavascript-goodf { background: color-mix(in srgb, var(--green) 16%, transparent); }
+.stage .field.tjavascript-gone { opacity: .35; text-decoration: line-through; }
+.stage .card.tjavascript-gone { opacity: .35; }
+.stage .card.tjavascript-gone .hd { text-decoration: line-through; }
+.stage .wire.tjavascript-ok { stroke: var(--green); }
+.stage .wire.tjavascript-bad { stroke: var(--red); }
+.stage .wire.tjavascript-blue { stroke: var(--blue); }
+.stage .wire.tjavascript-amber { stroke: var(--amber); }
+.tjavascript-bar {
+  box-sizing: border-box; height: 22px; border-radius: 6px; padding: 0 8px;
+  font: 600 11.5px/22px var(--mono); white-space: nowrap; color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--blue)) 30%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--blue)) 70%, transparent);
+  transition: left var(--t), width var(--t), opacity var(--t), background-color var(--t);
+}
+.tjavascript-col { box-sizing: border-box; border-radius: 5px 5px 0 0; background: var(--c, var(--blue)); transition: height var(--t), top var(--t), opacity var(--t), background-color var(--t); }
+.tjavascript-axis { border-top: 1.5px solid var(--line-strong); }
+.tjavascript-tick { font: 500 11px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.tjavascript-region {
+  box-sizing: border-box; border-radius: 14px; padding: 8px 12px;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 70%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 5%, transparent);
+}
+.tjavascript-region > .tjavascript-hd { font: 600 11px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .07em; }
+.tjavascript-q { display: flex; gap: 6px; flex-wrap: wrap; min-height: 30px; align-items: center; }
+.tjavascript-big { font: 700 22px/1.2 var(--mono); color: var(--text); }
+.tjavascript-node { text-align: center; }
+.tjavascript-tag { display: inline-block; font: 600 10.5px/1 var(--sans); padding: 3px 6px; border-radius: 5px; margin-left: 6px; vertical-align: middle; background: var(--c, var(--gray)); color: #fff; }

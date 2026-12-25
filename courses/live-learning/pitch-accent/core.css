@@ -1,0 +1,129 @@
+/* Japanese Pronunciation & Pitch Accent: shared stage styles for every level (the engine lives in core.js).
+ * Every class and id starts with tpitchaccen-. Tone classes (gray/blue/...) set --c; these rules only read it.
+ * Entry animations use the --d delay; when the player jumps (.stage.instant) animations are off, so the
+ * resting style below is always the finished picture. */
+
+/* ---------- entry animations ---------- */
+.tpitchaccen-pop { animation: tpitchaccen-in calc(.5s / var(--spd, 1)) cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--d, 0ms) / var(--spd, 1)); }
+@keyframes tpitchaccen-in { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
+svg .tpitchaccen-pop { transform-box: fill-box; transform-origin: center; }
+.tpitchaccen-seg { stroke-dasharray: 1; stroke-dashoffset: 0; animation: tpitchaccen-draw calc(.4s / var(--spd, 1)) ease-out both; animation-delay: calc(var(--d, 0ms) / var(--spd, 1)); }
+@keyframes tpitchaccen-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .tpitchaccen-pop, .tpitchaccen-seg { animation: none; } }
+
+/* ---------- Japanese · kana · romaji · English ---------- */
+.tpitchaccen-jp { display: block; font: 700 16px/1.35 var(--sans); color: var(--text); }
+.tpitchaccen-rd { display: block; margin-top: 1px; }
+.tpitchaccen-ka { font: 500 12.5px/1.3 var(--sans); color: var(--muted); margin-right: 8px; }
+.tpitchaccen-ro { font: 500 12.5px/1.3 var(--mono); color: var(--c, var(--accent)); }
+.tpitchaccen-en { display: block; font: 500 12.5px/1.3 var(--sans); color: var(--muted); margin-top: 2px; font-style: italic; }
+.tpitchaccen-h { font: 700 12.5px/1.25 var(--mono); color: var(--c, var(--muted)); margin-bottom: 4px; }
+.tpitchaccen-note { font: 500 14px/1.4 var(--sans); color: var(--muted); margin-top: 12px; text-align: center; }
+.tpitchaccen-note b { color: var(--text); }
+
+/* title strip */
+.tpitchaccen-strip {
+  box-sizing: border-box; text-align: center; padding: 6px 14px; border-radius: 12px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--purple)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--purple)) 9%, var(--card));
+}
+.tpitchaccen-strip .tpitchaccen-jp { display: inline; font-size: 18px; }
+.tpitchaccen-strip .tpitchaccen-rd { display: inline; margin-left: 8px; }
+.tpitchaccen-strip .tpitchaccen-en { display: inline; margin-left: 8px; }
+
+/* ---------- cards ---------- */
+.tpitchaccen-cards { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 16px; align-items: stretch; margin-top: 30px; }
+.tpitchaccen-cd { min-height: 120px; }
+.tpitchaccen-cd { box-sizing: border-box; padding: 14px 16px; transition: opacity var(--t), box-shadow var(--t); }
+.tpitchaccen-cd .tpitchaccen-jp { font-size: 19px; }
+.tpitchaccen-cd .tpitchaccen-h { font-size: 13px; margin-bottom: 6px; }
+.tpitchaccen-cd.tpitchaccen-on { background: color-mix(in srgb, var(--c) 17%, var(--card)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 26%, transparent); }
+.tpitchaccen-cd.tpitchaccen-dim { opacity: .4; }
+.tpitchaccen-big { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font: 800 24px/1.25 var(--sans); color: var(--text); margin: 4px 0 6px; }
+.tpitchaccen-stress { color: var(--red); font-size: 1.2em; }
+.tpitchaccen-nt { font: 500 13px/1.4 var(--sans); color: var(--muted); margin-top: 6px; }
+.tpitchaccen-nt b { color: var(--text); }
+.tpitchaccen-mini { display: block; overflow: visible; }
+.tpitchaccen-mln { fill: none; stroke: var(--c, var(--blue)); stroke-width: 3; stroke-linejoin: round; }
+.tpitchaccen-mdot { fill: var(--c, var(--blue)); }
+.tpitchaccen-mdot.tpitchaccen-mpt { fill: var(--card); stroke: var(--c, var(--blue)); stroke-width: 2; }
+
+/* ---------- rows (tables) ---------- */
+.tpitchaccen-grid { display: grid; gap: 6px 10px; align-items: center; margin-top: 8px; }
+.tpitchaccen-grid > div { padding: 6px 11px; border-radius: 7px; transition: background-color var(--t), box-shadow var(--t); }
+.tpitchaccen-grid .tpitchaccen-th { font: 700 12.5px/1.2 var(--mono); color: var(--c, var(--muted)); text-transform: uppercase; letter-spacing: .04em; padding-bottom: 2px; }
+.tpitchaccen-grid b { display: block; font: 700 17px/1.25 var(--sans); color: var(--text); }
+.tpitchaccen-grid small { display: block; font: 500 12.5px/1.25 var(--mono); color: var(--muted); }
+.tpitchaccen-grid .tpitchaccen-c { background: color-mix(in srgb, var(--c, var(--gray)) 14%, transparent); }
+.tpitchaccen-grid .tpitchaccen-c small { color: var(--c, var(--muted)); }
+.tpitchaccen-grid .tpitchaccen-c.tpitchaccen-on { background: color-mix(in srgb, var(--c, var(--amber)) 24%, transparent); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c, var(--amber)) 60%, transparent); }
+.tpitchaccen-grid.tpitchaccen-tight > div { padding: 4px 10px; }
+.tpitchaccen-grid.tpitchaccen-tight b { font-size: 15.5px; }
+.tpitchaccen-grid.tpitchaccen-tight small { font-size: 11.5px; }
+
+/* ---------- beats: one equal box per mora ---------- */
+.tpitchaccen-beats { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
+.tpitchaccen-beats.tpitchaccen-tight { gap: 7px; margin-top: 0; }
+.tpitchaccen-brow { display: grid; grid-template-columns: 170px 1fr 78px; align-items: center; gap: 12px; }
+.tpitchaccen-bl b { display: block; font: 700 20px/1.2 var(--sans); color: var(--text); }
+.tpitchaccen-bl span { display: block; font: italic 500 12.5px/1.25 var(--sans); color: var(--muted); }
+.tpitchaccen-bl i { float: left; margin: 2px 8px 0 0; font: 800 13px/22px var(--mono); font-style: normal; width: 24px; text-align: center; border-radius: 6px; color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); }
+.tpitchaccen-btrack { display: flex; gap: 4px; }
+.tpitchaccen-bx {
+  box-sizing: border-box; width: 56px; flex: none; text-align: center; padding: 5px 0 4px; border-radius: 8px;
+  border: 2px solid color-mix(in srgb, var(--blue) 55%, transparent);
+  background: color-mix(in srgb, var(--blue) 10%, var(--card));
+}
+.tpitchaccen-bx b { display: block; font: 700 21px/1.15 var(--sans); color: var(--text); }
+.tpitchaccen-bx small { display: block; font: 500 12.5px/1.2 var(--mono); color: var(--muted); }
+.tpitchaccen-bx i { display: block; font: 700 10.5px/1.2 var(--sans); font-style: normal; color: var(--amber); }
+.tpitchaccen-bx.tpitchaccen-sp { border-color: var(--amber); background: color-mix(in srgb, var(--amber) 16%, var(--card)); }
+.tpitchaccen-bx.tpitchaccen-dv { border-style: dashed; background: transparent; }
+.tpitchaccen-bx.tpitchaccen-dv b { color: var(--muted); }
+.tpitchaccen-bx.tpitchaccen-dv i { color: var(--muted); }
+.tpitchaccen-tight .tpitchaccen-bx { padding: 3px 0 2px; }
+.tpitchaccen-tight .tpitchaccen-bx b { font-size: 18px; }
+.tpitchaccen-tight .tpitchaccen-bl b { font-size: 17px; }
+.tpitchaccen-bn { text-align: center; border-radius: 10px; padding: 4px 0; background: color-mix(in srgb, var(--c, var(--blue)) 14%, transparent); }
+.tpitchaccen-bn b { display: block; font: 800 24px/1.1 var(--sans); color: var(--c, var(--text)); }
+.tpitchaccen-bn small { display: block; font: 600 11px/1.2 var(--mono); color: var(--muted); }
+
+/* ---------- pitch: H / L dots over mora boxes ---------- */
+.tpitchaccen-pitch { display: flex; flex-direction: column; gap: 8px; }
+.tpitchaccen-prow {
+  display: grid; grid-template-columns: 220px 1fr; align-items: center; gap: 14px; padding: 4px 14px; border-radius: 12px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--blue)) 30%, transparent); background: color-mix(in srgb, var(--c, var(--blue)) 5%, var(--card));
+  transition: opacity var(--t), box-shadow var(--t);
+}
+.tpitchaccen-prow.tpitchaccen-on { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 24%, transparent); }
+.tpitchaccen-prow.tpitchaccen-dim { opacity: .45; }
+.tpitchaccen-pl b { display: block; font: 700 26px/1.15 var(--sans); color: var(--text); }
+.tpitchaccen-pl span { display: block; font: italic 500 13px/1.3 var(--sans); color: var(--muted); }
+.tpitchaccen-pl i { display: block; font: 600 12px/1.3 var(--mono); font-style: normal; color: var(--c, var(--accent)); margin-top: 2px; }
+.tpitchaccen-tight .tpitchaccen-prow { padding: 0 14px; }
+.tpitchaccen-psvg, .tpitchaccen-lsvg { display: block; overflow: visible; }
+.tpitchaccen-mb { fill: color-mix(in srgb, var(--c, var(--blue)) 10%, var(--card)); stroke: color-mix(in srgb, var(--c, var(--blue)) 50%, transparent); stroke-width: 1.5; }
+.tpitchaccen-mbs { fill: color-mix(in srgb, var(--amber) 16%, var(--card)); stroke: var(--amber); }
+.tpitchaccen-mbp { fill: none; stroke-dasharray: 4 3; }
+.tpitchaccen-mk { font: 700 19px var(--sans); fill: var(--text); text-anchor: middle; }
+.tpitchaccen-mr { font: 500 12px var(--mono); fill: var(--muted); text-anchor: middle; }
+.tpitchaccen-seg { stroke: var(--c, var(--blue)); stroke-width: 3.5; stroke-linecap: round; }
+.tpitchaccen-seg.tpitchaccen-segp { stroke-dasharray: none; opacity: .75; }
+.tpitchaccen-seg.tpitchaccen-fall { stroke: var(--red); stroke-width: 4.5; }
+.tpitchaccen-dot { fill: var(--c, var(--blue)); stroke: var(--card); stroke-width: 2; }
+.tpitchaccen-dot.tpitchaccen-dotp { fill: var(--card); stroke: var(--c, var(--blue)); stroke-width: 2.5; }
+
+/* ---------- line: a whole sentence ---------- */
+.tpitchaccen-line { display: flex; justify-content: center; margin-top: 6px; }
+.tpitchaccen-ceil { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 4; }
+.tpitchaccen-phb { fill: color-mix(in srgb, var(--blue) 8%, var(--card)); stroke: color-mix(in srgb, var(--blue) 40%, transparent); stroke-width: 1.5; }
+.tpitchaccen-phb.tpitchaccen-phf { fill: color-mix(in srgb, var(--amber) 16%, var(--card)); stroke: var(--amber); }
+.tpitchaccen-line .tpitchaccen-seg { stroke: var(--blue); }
+.tpitchaccen-line .tpitchaccen-seg.tpitchaccen-fall { stroke: var(--red); }
+.tpitchaccen-line .tpitchaccen-dot { fill: var(--blue); }
+.tpitchaccen-line .tpitchaccen-seg.tpitchaccen-up { stroke: var(--green); }
+.tpitchaccen-line .tpitchaccen-seg.tpitchaccen-down { stroke: var(--purple); }
+.tpitchaccen-tip.tpitchaccen-up { fill: var(--green); }
+.tpitchaccen-tip.tpitchaccen-down { fill: var(--purple); }
+.tpitchaccen-ls { box-sizing: border-box; margin: 10px auto 0; max-width: 620px; padding: 8px 16px; text-align: center; }
+.tpitchaccen-ls .tpitchaccen-jp { font-size: 19px; }

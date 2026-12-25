@@ -1,0 +1,22 @@
+/* pro lessons: every class and id starts with hgx- (shared styles are in core.css) */
+
+/* ---------- 10. furnace case ---------- */
+#hgx-r1-ex { font: 500 13px/1.45 var(--sans); }
+#hgx-r1-cl .field, #hgx-r1-ph .field, #hgx-r1-opt .field { font-size: 12.5px; }
+
+/* ---------- 11. Japan GX ---------- */
+.hgx-r2-rail { height: 0; border-top: 2px solid var(--line-strong); top: 22px; }
+.hgx-r2-ms { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 3px; }
+.hgx-r2-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--blue); border: 2px solid var(--bg, #111); }
+.hgx-r2-yr { font: 700 12.5px var(--mono); color: var(--text); }
+.hgx-r2-lb { font: 500 11.5px/1.25 var(--sans); color: var(--muted); }
+.hgx-r2-hot .hgx-r2-dot { background: var(--amber); transform: scale(1.3); }
+.hgx-r2-hot .hgx-r2-lb { color: var(--text); font-weight: 700; }
+#hgx-r2-cut { --lw: 70px; --vw: 50px; }
+#hgx-r2-h2 { --lw: 50px; --vw: 54px; }
+#hgx-r2-money .field { font-size: 12.5px; }
+#hgx-r2-mkt .chip { font-size: 12px; }
+
+/* ---------- 12. MACC ---------- */
+#hgx-r3-tl.hgx-r3-met .hgx-line { stroke: var(--green); }
+#hgx-r3-res .hgx-ex { font-size: 13.5px; }

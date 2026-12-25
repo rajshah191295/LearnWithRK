@@ -1,0 +1,13 @@
+/* Shipping & Ports track: Advanced lessons (shp3-). Shared classes are in core.css. */
+.shp3-term { text-align: left; }
+.shp3-sea { display: flex; align-items: center; justify-content: center; font: 600 12px/1 var(--mono); color: var(--muted); }
+.shp3-em { color: var(--c, var(--text)); font-weight: 800; }
+.shp3-cii { box-sizing: border-box; border-radius: 8px; display: flex; align-items: center; justify-content: center; font: 800 22px/1 var(--sans); color: var(--text); border: 1.5px solid var(--c); background: color-mix(in srgb, var(--c) 30%, var(--card)); }
+.shp3-c0 { --c: var(--green); } .shp3-c1 { --c: var(--green); } .shp3-c2 { --c: var(--amber); } .shp3-c3 { --c: var(--red); } .shp3-c4 { --c: var(--red); }
+.shp3-mark { text-align: center; font: 700 18px/1 var(--sans); color: var(--text); }
+.shp3-afr { display: flex; align-items: center; justify-content: center; text-align: center; }
+.shp3-afr b { font: 700 13px/1.2 var(--sans); color: var(--muted); }
+.shp3-win { box-sizing: border-box; border-radius: 10px; background: color-mix(in srgb, var(--green) 10%, transparent); border: 1.5px dashed color-mix(in srgb, var(--green) 55%, transparent);
+  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px; font: 600 11.5px/1.2 var(--mono); color: var(--muted); }
+.shp3-down { border-style: dashed; background: transparent; }
+.shp3-down b, .shp3-down small { color: var(--muted); text-decoration: line-through; }

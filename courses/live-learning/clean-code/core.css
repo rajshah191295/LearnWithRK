@@ -1,0 +1,69 @@
+/* Clean Code & Refactoring track: shared stage pieces (used by every level) + Foundations lessons.
+ * Every class and id starts with tcleancode-. Tone classes (gray/blue/...) set --c; these rules read it. */
+
+/* ---------- editor card: a small dark code window on the stage ---------- */
+.tcleancode-code {
+  box-sizing: border-box; border-radius: 12px; overflow: visible;
+  background: var(--code-bg); color: var(--code-text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  box-shadow: 0 10px 24px -14px rgba(10, 14, 30, .6);
+}
+.tcleancode-fh {
+  display: flex; align-items: center; gap: 8px; padding: 6px 10px 5px;
+  font: 600 11.5px/1.2 var(--mono); color: #9aa5c4; border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+.tcleancode-fh i { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--gray)); flex: none; }
+.tcleancode-cd { padding: 5px 0 6px; }
+.tcleancode-ln {
+  font: 500 12px/17px var(--mono); white-space: pre; padding: 0 10px 0 9px; min-height: 17px;
+  border-left: 3px solid transparent;
+  transition: background-color var(--t), border-color var(--t), opacity var(--t);
+}
+.tcleancode-ln.tcleancode-bad { background: rgba(248, 113, 113, .18); border-left-color: #f87171; }
+.tcleancode-ln.tcleancode-good { background: rgba(74, 222, 128, .15); border-left-color: #4ade80; }
+.tcleancode-ln.tcleancode-hot { background: rgba(251, 191, 36, .18); border-left-color: #fbbf24; }
+.tcleancode-ln.tcleancode-cool { background: rgba(96, 165, 250, .17); border-left-color: #60a5fa; }
+.tcleancode-ln.tcleancode-pur { background: rgba(196, 181, 253, .18); border-left-color: #c4b5fd; }
+.tcleancode-ln.tcleancode-fade { opacity: .32; }
+.tcleancode-ln.tcleancode-gone { display: none; }
+.tcleancode-k { color: #c4b5fd; }
+.tcleancode-s { color: #86efac; }
+.tcleancode-c { color: #7c89a8; font-style: italic; }
+.tcleancode-n { color: #fcd34d; }
+
+/* ---------- notes, meters, rows ---------- */
+.tcleancode-note {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 9px;
+  font: 500 13px/1.4 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.tcleancode-meter { box-sizing: border-box; padding: 7px 10px; border-radius: 9px; background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent); }
+.tcleancode-ml { font: 600 11.5px/1.3 var(--sans); color: var(--muted); white-space: normal; }
+.tcleancode-mr { display: flex; align-items: center; gap: 8px; margin-top: 5px; }
+.tcleancode-mb { flex: 1; height: 10px; border-radius: 6px; background: color-mix(in srgb, var(--muted) 18%, transparent); position: relative; }
+.tcleancode-mb i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 6px; background: var(--c, var(--gray)); transition: width var(--t); }
+.tcleancode-mv { font: 700 13px/1 var(--mono); color: var(--text); white-space: nowrap; }
+
+.tcleancode-row {
+  display: flex; align-items: center; gap: 8px; box-sizing: border-box; padding: 5px 10px; border-radius: 8px;
+  font: 500 12.5px/1.3 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.tcleancode-row b.tcleancode-ic {
+  flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
+  font: 700 11px/1 var(--mono); background: var(--c, var(--gray)); color: var(--badge-ink);
+}
+.tcleancode-row code { font: 600 12px/1.2 var(--mono); }
+.tcleancode-title { font: 700 11px/1.2 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .07em; white-space: normal; }
+.tcleancode-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.tcleancode-chips .chip { font-size: 12px; padding: 5px 9px; }
+.tcleancode-x { text-decoration: line-through; opacity: .7; }
+
+/* ---------- core: naming ---------- */
+.tcleancode-core-q .tcleancode-row { margin-top: 6px; }
+/* ---------- core: comments timeline ---------- */
+.tcleancode-core-tl { display: flex; gap: 10px; }
+.tcleancode-core-tl > div { flex: 1; }

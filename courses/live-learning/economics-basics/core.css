@@ -1,0 +1,113 @@
+/* Economics Basics: shared stage styles for all four levels (every class and id starts with ecb-).
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* ---------- text ---------- */
+.ecb-side { box-sizing: border-box; white-space: normal; }
+.ecb-side .hd { white-space: normal; }
+.ecb-li { font: 500 13px/1.35 var(--sans); color: var(--text); padding: 6px 9px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); white-space: normal; }
+.ecb-li b { color: var(--text); font-weight: 700; }
+.ecb-li.ecb-yes { background: color-mix(in srgb, var(--green) 16%, transparent); }
+.ecb-li.ecb-no { background: color-mix(in srgb, var(--red) 13%, transparent); }
+.ecb-li.ecb-hi { background: color-mix(in srgb, var(--amber) 18%, transparent); }
+.ecb-moral span { font-size: 15px; }
+.ecb-tag {
+  box-sizing: border-box; text-align: center; font: 600 12.5px/1.25 var(--mono); padding: 4px 9px; border-radius: 999px; z-index: 6;
+  color: var(--text); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card)); white-space: normal;
+}
+.ecb-tag b { color: var(--c, var(--text)); }
+.ecb-cap { font: 600 13px/1.3 var(--mono); color: var(--muted); white-space: normal; }
+.ecb-big { font: 800 26px/1.1 var(--sans); color: var(--text); letter-spacing: -.02em; }
+.ecb-big small { display: block; font: 500 12px/1.3 var(--mono); color: var(--muted); letter-spacing: 0; margin-top: 3px; }
+.ecb-c { text-align: center; }
+.ecb-r { text-align: right; }
+.ecb-front { z-index: 8; }
+
+/* ---------- charts ---------- */
+.wire.ecb-ax { stroke: var(--muted); stroke-width: 1.6; }
+.wire.ecb-grid { stroke: color-mix(in srgb, var(--muted) 45%, transparent); stroke-width: 1.2; stroke-dasharray: .02 .015; }
+.wire.ecb-blue { stroke: var(--blue); stroke-width: 3.2; }
+.wire.ecb-red { stroke: var(--red); stroke-width: 3.2; }
+.wire.ecb-amber { stroke: var(--amber); stroke-width: 3.2; }
+.wire.ecb-green { stroke: var(--green); stroke-width: 3.2; }
+.wire.ecb-purple { stroke: var(--purple); stroke-width: 3.2; }
+.wire.ecb-gray { stroke: var(--line-strong); stroke-width: 2.6; }
+.wire.ecb-thin { stroke-width: 2; }
+.wire.ecb-ghost { stroke-dasharray: .03 .02; stroke-dashoffset: 0; opacity: 0; transition: opacity calc(.5s / var(--spd)); }
+.wire.ecb-ghost.drawn { opacity: .55; }
+.wire.ecb-guide { stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: .03 .025; stroke-dashoffset: 0; opacity: 0; transition: opacity calc(.5s / var(--spd)); }
+.wire.ecb-guide.drawn { opacity: .8; }
+.wire.ecb-area { stroke: none; stroke-dasharray: none; fill: color-mix(in srgb, var(--c, var(--red)) 30%, transparent); opacity: 0; transition: opacity calc(.6s / var(--spd)); }
+.wire.ecb-area.drawn { opacity: 1; }
+.ecb-axl { pointer-events: none; }
+.ecb-axl span { position: absolute; font: 500 11px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.ecb-axl span.ecb-xt { transform: translateX(-50%); }
+.ecb-axl span.ecb-yt { transform: translate(-100%, -50%); }
+.ecb-axl span.ecb-ttl { font: 600 12px/1.2 var(--sans); color: var(--text); white-space: normal; }
+.ecb-lbl { font: 700 13px/1.1 var(--mono); color: var(--c, var(--text)); white-space: nowrap; z-index: 5; }
+.ecb-dot {
+  box-sizing: border-box; border-radius: 50%; z-index: 7;
+  background: var(--c, var(--accent)); border: 2.5px solid var(--card);
+  box-shadow: 0 0 0 1.5px var(--c, var(--accent)), 0 4px 10px -4px rgba(0, 0, 0, .5);
+}
+.ecb-gap {
+  box-sizing: border-box; border-radius: 4px; z-index: 4;
+  background: color-mix(in srgb, var(--c, var(--red)) 55%, transparent); border: 1.5px solid var(--c, var(--red));
+  transition: left var(--t), top var(--t), width var(--t), height var(--t), opacity var(--t), transform var(--t);
+}
+.ecb-rect {
+  box-sizing: border-box; border-radius: 3px 3px 0 0; z-index: 2;
+  background: color-mix(in srgb, var(--c, var(--blue)) 20%, transparent); border: 2px solid var(--c, var(--blue));
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font: 700 13px/1.2 var(--mono); color: var(--text);
+  transition: left var(--t), top var(--t), width var(--t), height var(--t), opacity var(--t), transform var(--t), background-color var(--t), border-color var(--t);
+}
+
+/* ---------- bars ---------- */
+.ecb-bar {
+  box-sizing: border-box; border-radius: 5px; display: flex; align-items: center; justify-content: flex-end; padding: 0 6px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 42%, var(--card)); border: 1.5px solid var(--c, var(--gray));
+  font: 700 12px/1 var(--mono); color: var(--text); white-space: nowrap;
+  transition: left var(--t), top var(--t), width var(--t), height var(--t), opacity var(--t), transform var(--t), background-color var(--t), border-color var(--t);
+}
+.ecb-bar.ecb-v { align-items: flex-start; justify-content: center; padding: 4px 0 0; border-radius: 5px 5px 0 0; }
+.ecb-bar.ecb-out { justify-content: flex-start; }
+.ecb-bl { font: 600 12.5px/1.2 var(--sans); color: var(--text); display: flex; align-items: center; justify-content: flex-end; text-align: right; white-space: normal; }
+.ecb-bv { font: 700 12px/1.1 var(--mono); color: var(--text); white-space: nowrap; }
+.ecb-seg {
+  box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  background: color-mix(in srgb, var(--c, var(--gray)) 30%, var(--card)); border: 2px solid var(--c, var(--gray));
+  font: 600 11.5px/1.2 var(--mono); color: var(--text); white-space: normal;
+  transition: left var(--t), top var(--t), width var(--t), height var(--t), opacity var(--t), transform var(--t);
+}
+.ecb-seg b { font: 800 16px/1.1 var(--sans); }
+
+/* ---------- boxes and flows ---------- */
+.ecb-node {
+  box-sizing: border-box; border-radius: 12px; z-index: 3;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; padding: 4px 8px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 40%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+  white-space: normal;
+}
+.ecb-node b { font: 700 13px/1.2 var(--sans); color: var(--text); }
+.ecb-node small { font: 500 11.5px/1.25 var(--mono); color: var(--muted); }
+.ecb-node.ecb-on {
+  border-color: var(--c, var(--gray));
+  background: color-mix(in srgb, var(--c, var(--gray)) 17%, var(--card));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--gray)) 16%, transparent), 0 10px 22px -14px rgba(15, 20, 40, .55);
+}
+.ecb-node.ecb-dim { opacity: .3; }
+.ecb-tbl { width: 100%; border-collapse: collapse; font: 500 12.5px/1.25 var(--mono); color: var(--text); }
+.ecb-tbl td, .ecb-tbl th { padding: 4px 6px; border-bottom: 1px solid color-mix(in srgb, var(--muted) 25%, transparent); text-align: right; }
+.ecb-tbl th { font: 600 11.5px/1.2 var(--sans); color: var(--muted); }
+.ecb-tbl td:first-child, .ecb-tbl th:first-child { text-align: left; }
+.ecb-tbl tr.ecb-on td { background: color-mix(in srgb, var(--c, var(--amber)) 18%, transparent); font-weight: 700; }
+.ecb-mini { display: inline-block; height: 10px; border-radius: 3px; background: var(--c, var(--accent)); vertical-align: middle; margin-right: 6px; }
+.ecb-arrow { font: 800 22px/1 var(--sans); color: var(--c, var(--muted)); text-align: center; z-index: 5; }
+.ecb-pline {
+  box-sizing: border-box; height: 3px !important; z-index: 3;
+  background: repeating-linear-gradient(90deg, var(--c, var(--red)) 0 7px, transparent 7px 12px);
+  transition: left var(--t), top var(--t), width var(--t), opacity var(--t), transform var(--t);
+}
+.ecb-bl small { font: 500 11px/1.2 var(--mono); color: var(--muted); }

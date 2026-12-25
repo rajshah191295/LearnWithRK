@@ -1,0 +1,11 @@
+/* Banking track: Real world lessons. Ids and classes bnp-; kit classes bnk- are in core.css. */
+.bnp-col { justify-content: center; align-items: flex-start; padding: 3px 0 0; }
+.bnp-gantt { justify-content: flex-start; font: 600 12px/1.2 var(--mono); color: var(--text); }
+.bnp-step {
+  box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 12px; border-radius: 10px; z-index: 3;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.bnp-step b { flex: none; min-width: 96px; font: 700 13px/1.2 var(--mono); color: var(--c, var(--text)); }
+.bnp-step span { font: 500 13px/1.25 var(--sans); color: var(--text); }
+.bnp-now { background: var(--red); border-radius: 2px; z-index: 5; }

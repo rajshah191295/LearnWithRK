@@ -1,0 +1,87 @@
+/* Power Generation & Power Plants: shared stage classes for all four levels (every class and id starts with tpowerplant-).
+ * Tone classes (gray/blue/...) set --c; these rules read it as var(--c, fallback). */
+.tpowerplant-box { box-sizing: border-box; white-space: normal; z-index: 3; }
+.tpowerplant-box .hd { white-space: normal; }
+.tpowerplant-li {
+  font: 500 12.5px/1.35 var(--sans); color: var(--text); padding: 5px 8px; margin-top: 4px; border-radius: 7px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); white-space: normal;
+}
+.tpowerplant-li b { font-weight: 700; }
+.tpowerplant-big { font: 800 25px/1.15 var(--sans); color: var(--c, var(--text)); margin: 2px 0 2px; white-space: nowrap; }
+.tpowerplant-cap { font: 600 13px/1.3 var(--mono); color: var(--muted); white-space: normal; }
+.tpowerplant-axl { font: 500 11px/1.25 var(--mono); color: var(--muted); text-align: center; white-space: normal; }
+.tpowerplant-axl b { color: var(--text); }
+.tpowerplant-node {
+  box-sizing: border-box; border-radius: 12px; z-index: 3; text-align: center; padding: 4px 6px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  font: 700 13px/1.2 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.tpowerplant-node small { font: 500 11px/1.2 var(--mono); color: var(--muted); }
+.tpowerplant-tag {
+  box-sizing: border-box; text-align: center; font: 600 12px/1.3 var(--mono); padding: 5px 10px; border-radius: 999px; z-index: 4;
+  color: var(--text); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card)); white-space: normal;
+}
+.tpowerplant-bar {
+  box-sizing: border-box; border-radius: 6px; z-index: 2; display: flex; align-items: center; padding: 0 8px;
+  font: 600 12px/1 var(--mono); color: var(--text); white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 45%, var(--card));
+  border: 1.5px solid var(--c, var(--gray));
+  transition: width var(--t), height var(--t), top var(--t), left var(--t), background-color var(--t);
+}
+.tpowerplant-col {
+  box-sizing: border-box; border-radius: 4px 4px 0 0; z-index: 2;
+  background: color-mix(in srgb, var(--c, var(--gray)) 50%, var(--card)); border: 1.5px solid var(--c, var(--gray));
+}
+.tpowerplant-axis { background: var(--line-strong); border-radius: 2px; }
+.tpowerplant-vline { border-left: 3px dashed var(--red); z-index: 5; transition: left var(--t); }
+.tpowerplant-vline span {
+  position: absolute; top: -24px; left: -70px; width: 140px; text-align: center;
+  font: 700 12px/1.2 var(--mono); color: var(--red); white-space: nowrap;
+}
+.tpowerplant-hline { border-top: 2px dashed var(--c, var(--red)); z-index: 5; }
+.tpowerplant-hline span { position: absolute; right: 0; top: -18px; font: 700 11px/1.2 var(--mono); color: var(--c, var(--red)); white-space: nowrap; }
+.tpowerplant-dot {
+  box-sizing: border-box; width: 14px; height: 14px; border-radius: 50%; z-index: 6;
+  background: var(--c, var(--accent)); border: 2px solid var(--card); box-shadow: 0 0 0 2px var(--c, var(--accent));
+  transition: left var(--t), top var(--t), background-color var(--t);
+}
+.tpowerplant-moral span { font-size: 15px; }
+.tpowerplant-region { box-sizing: border-box; border: 1.5px dashed var(--line-strong); border-radius: 14px; z-index: 1; }
+.tpowerplant-region span { position: absolute; top: 6px; left: 10px; font: 600 11px/1.2 var(--mono); color: var(--muted); letter-spacing: .04em; }
+
+/* wires */
+.wire.tpowerplant-hot { stroke: var(--red); }
+.wire.tpowerplant-pow { stroke: var(--amber); }
+.wire.tpowerplant-cool { stroke: var(--blue); }
+.wire.tpowerplant-pump { stroke: var(--purple); stroke-dasharray: .03 .02; }
+.wire.tpowerplant-pump.drawn { stroke-dashoffset: 0; }
+.wire.tpowerplant-ok { stroke: var(--green); }
+.wire.tpowerplant-thin { stroke-width: 1.4; }
+
+/* nuclear (core lesson 3) */
+.tpowerplant-vessel {
+  box-sizing: border-box; border-radius: 60px 60px 40px 40px; z-index: 1;
+  border: 3px solid var(--line-strong);
+  background: color-mix(in srgb, var(--amber) calc(var(--glow, 0) * 22%), var(--card));
+  transition: background-color var(--t);
+}
+.tpowerplant-vessel span { position: absolute; bottom: 8px; left: 0; right: 0; text-align: center; font: 600 11px/1.2 var(--mono); color: var(--muted); }
+.tpowerplant-rod { border-radius: 4px; background: color-mix(in srgb, var(--amber) 70%, var(--red)); z-index: 2; }
+.tpowerplant-crod { z-index: 3; display: flex; justify-content: space-between; height: 150px; transition: top var(--t); }
+.tpowerplant-crod i { width: 8px; height: 100%; border-radius: 3px; background: var(--text); opacity: .75; }
+/* hydro */
+.tpowerplant-water {
+  box-sizing: border-box; border-radius: 10px; z-index: 2;
+  background: color-mix(in srgb, var(--blue) 30%, var(--card)); border: 1.5px solid var(--blue);
+}
+.tpowerplant-water span { position: absolute; left: 8px; top: 6px; font: 600 11.5px/1.2 var(--mono); color: var(--text); }
+.tpowerplant-head { box-sizing: border-box; border-left: 2px solid var(--muted); z-index: 2; }
+.tpowerplant-head span { position: absolute; left: 8px; top: 45%; font: 700 12px/1.2 var(--mono); color: var(--text); white-space: nowrap; }
+.tpowerplant-band span { width: 108px; white-space: normal; line-height: 1.25; }
+.tpowerplant-dmz { border-color: color-mix(in srgb, var(--red) 60%, transparent); background: color-mix(in srgb, var(--red) 6%, transparent); }
+/* risk grid and pipe (advanced lessons) */
+.tpowerplant-cell { box-sizing: border-box; border-radius: 6px; z-index: 1; background: color-mix(in srgb, var(--c, var(--gray)) 22%, var(--card)); border: 1px solid color-mix(in srgb, var(--c, var(--gray)) 40%, transparent); }
+.tpowerplant-pipe { border-radius: 5px; z-index: 1; background: color-mix(in srgb, var(--blue) 35%, var(--card)); border: 1.5px solid var(--blue); }

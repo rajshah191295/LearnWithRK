@@ -26,7 +26,7 @@
 
 /* ranked result row: rank · id · title · bar · score · mark */
 .rg2-row {
-  display: flex; align-items: center; gap: 7px; box-sizing: border-box; padding: 0 9px; border-radius: 8px;
+  display: flex; align-items: center; gap: 6px; box-sizing: border-box; padding: 0 7px; border-radius: 8px;
   color: var(--text);
   border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
   background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
@@ -34,14 +34,14 @@
 .rg2-rk { flex: none; width: 20px; font: 700 11.5px/1 var(--mono); color: var(--muted); }
 .rg2-id { flex: none; width: 22px; font: 700 12px/1 var(--mono); color: var(--c, var(--gray)); }
 .rg2-t { flex: 1; min-width: 0; font: 500 12.5px/1.2 var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.rg2-bar { flex: none; width: 36px; height: 8px; border-radius: 6px; background: var(--surface-2); overflow: hidden; display: flex; position: relative; }
+.rg2-bar { flex: none; width: 30px; height: 8px; border-radius: 6px; background: var(--surface-2); overflow: hidden; display: flex; position: relative; }
 .rg2-bar i {
   display: block; height: 100%; width: 0; border-radius: 6px; background: var(--c, var(--accent));
   transition: width calc(.8s / var(--spd)) ease;
 }
 .rg2-sc { flex: none; min-width: 34px; text-align: right; font: 700 12px/1 var(--mono); white-space: nowrap; }
 .rg2-mk { flex: none; min-width: 16px; text-align: center; font: 700 13px/1 var(--sans); color: var(--c, var(--gray)); white-space: nowrap; }
-.rg2-mk:empty { min-width: 0; margin-left: -7px; }
+.rg2-mk:empty { min-width: 0; margin-left: -6px; }
 .rg2-up { color: var(--green); font-family: var(--mono); font-size: 12px; }
 .rg2-dn { color: var(--red); font-family: var(--mono); font-size: 12px; }
 .rg2-eq0 { color: var(--muted); font-family: var(--mono); font-size: 12px; }

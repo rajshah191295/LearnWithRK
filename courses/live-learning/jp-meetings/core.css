@@ -1,0 +1,93 @@
+/* Meetings in Japanese track: shared stage kit (people, bubbles, phrases, boards) + Foundations lessons.
+ * Every class and id starts with jpmt-. Tone classes (gray/blue/...) set --c; rules here read var(--c). */
+
+/* ---------- people: simple SVG figure + name ---------- */
+.jpmt-fig { text-align: center; z-index: 3; }
+.jpmt-svg { display: block; width: 56px; height: 56px; margin: 0 auto; overflow: visible; transform-origin: 50% 100%; transition: transform calc(.5s / var(--spd)) ease; }
+.jpmt-fig.jpmt-bow .jpmt-svg { transform: rotate(12deg) translateY(2px); }
+.jpmt-svg .jpmt-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; transition: fill var(--t), stroke var(--t); }
+.jpmt-svg .jpmt-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; transition: fill var(--t), stroke var(--t); }
+.jpmt-svg .jpmt-eye { fill: var(--text); }
+.jpmt-svg .jpmt-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.jpmt-svg .jpmt-arm { fill: none; stroke: var(--c, var(--gray)); stroke-width: 4; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.jpmt-svg .jpmt-tie { fill: var(--card); stroke: var(--c, var(--gray)); stroke-width: 1.4; opacity: 0; }
+.jpmt-fig.jpmt-boss .jpmt-tie { opacity: 1; }
+.jpmt-fig.jpmt-hand .jpmt-arm { opacity: 1; }
+.jpmt-fig:not(.jpmt-hap):not(.jpmt-sad) .jpmt-mo-ok,
+.jpmt-fig.jpmt-hap .jpmt-mo-hap,
+.jpmt-fig.jpmt-sad .jpmt-mo-sad { opacity: 1; }
+.jpmt-fig b, .jpmt-fig small { display: block; width: 150px; margin-left: -45px; text-align: center; white-space: nowrap; }
+.jpmt-fig b { font: 700 13px/1.2 var(--sans); color: var(--text); margin-top: 2px; }
+.jpmt-fig small { font: 500 11px/1.2 var(--mono); color: var(--muted); }
+.jpmt-fig.jpmt-talk .jpmt-hd { stroke-width: 3.5; }
+.jpmt-fig.jpmt-talk b { color: var(--c, var(--text)); }
+
+/* ---------- speech bubbles ---------- */
+.jpmt-bub {
+  box-sizing: border-box; padding: 7px 11px; border-radius: 12px; z-index: 6;
+  font: 500 13px/1.35 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .5);
+}
+.jpmt-bub::after {
+  content: ''; position: absolute; width: 10px; height: 10px; transform: rotate(45deg);
+  background: inherit; border: 0 solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+}
+.jpmt-bub.jpmt-bl::after { bottom: -7px; left: 26px; border-right-width: 2px; border-bottom-width: 2px; }
+.jpmt-bub.jpmt-br::after { bottom: -7px; right: 26px; border-right-width: 2px; border-bottom-width: 2px; }
+.jpmt-bub.jpmt-tl::after { top: -7px; left: 26px; border-left-width: 2px; border-top-width: 2px; }
+.jpmt-bub.jpmt-tr::after { top: -7px; right: 26px; border-left-width: 2px; border-top-width: 2px; }
+.jpmt-bub.jpmt-nt::after { display: none; }
+
+/* ---------- a key phrase: Japanese · reading · English ---------- */
+.jpmt-jp { display: block; font: 700 15px/1.35 var(--sans); color: var(--text); }
+.jpmt-ro { display: block; font: 500 11.5px/1.3 var(--mono); color: var(--muted); margin-top: 1px; }
+.jpmt-en { display: block; font: italic 500 12.5px/1.3 var(--sans); color: color-mix(in srgb, var(--c, var(--text)) 55%, var(--text)); margin-top: 2px; }
+.jpmt-strip { box-sizing: border-box; padding: 6px 14px; border-radius: 12px; text-align: center; z-index: 5;
+  background: color-mix(in srgb, var(--c, var(--purple)) 12%, var(--card)); border: 2px solid color-mix(in srgb, var(--c, var(--purple)) 50%, transparent); }
+.jpmt-strip .jpmt-jp { font-size: 17px; }
+.jpmt-strip .jpmt-jp, .jpmt-strip .jpmt-ro, .jpmt-strip .jpmt-en { display: inline; margin: 0 4px; }
+
+/* ---------- boards, rows, tags ---------- */
+.jpmt-tag { box-sizing: border-box; padding: 5px 10px; border-radius: 9px; font: 600 12.5px/1.3 var(--sans); text-align: center;
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent); z-index: 5; }
+.jpmt-row { display: flex; align-items: flex-start; gap: 8px; padding: 5px 7px; border-radius: 8px; margin-top: 4px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, transparent); font-size: 12.5px; line-height: 1.3; transition: background var(--t), opacity var(--t); }
+.jpmt-row > b { flex: none; min-width: 22px; font: 700 12px/1.3 var(--mono); color: var(--c, var(--muted)); }
+.jpmt-row .jpmt-jp { font-size: 13.5px; }
+.jpmt-row .jpmt-en { font-size: 12px; }
+.jpmt-row.jpmt-on { background: color-mix(in srgb, var(--c, var(--accent)) 22%, transparent); box-shadow: inset 3px 0 0 var(--c, var(--accent)); }
+.jpmt-row.jpmt-dim { opacity: .38; }
+.jpmt-k { font: 700 11px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.jpmt-big { font: 800 30px/1.1 var(--sans); color: var(--c, var(--text)); }
+.jpmt-mid { font: 700 18px/1.2 var(--sans); color: var(--c, var(--text)); }
+.jpmt-sm { font-size: 12px; color: var(--muted); line-height: 1.3; }
+.jpmt-x { text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+.jpmt-tok { box-sizing: border-box; padding: 4px 9px; border-radius: 999px; font: 700 11.5px/1.2 var(--mono); color: var(--accent-ink);
+  background: var(--accent); box-shadow: 0 8px 18px -8px var(--accent); z-index: 7; text-align: center; }
+.jpmt-table { border-radius: 26px; z-index: 1;
+  background: color-mix(in srgb, var(--amber) 14%, var(--card)); border: 2px solid color-mix(in srgb, var(--amber) 45%, transparent); }
+.jpmt-table span { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; font: 600 12px/1.2 var(--mono); color: var(--muted); }
+
+/* ---------- timeline bar (meeting-flow) ---------- */
+.jpmt-tline { display: flex; height: 46px; border-radius: 10px; overflow: visible; }
+.jpmt-seg { position: relative; box-sizing: border-box; border: 2px solid var(--card); border-radius: 8px; text-align: center; padding-top: 4px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--surface-2)); transition: background var(--t), transform var(--t); }
+.jpmt-seg b { display: block; font: 700 12px/1.2 var(--sans); color: var(--text); white-space: nowrap; }
+.jpmt-seg small { display: block; font: 500 11px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.jpmt-seg.jpmt-on { background: color-mix(in srgb, var(--c, var(--accent)) 55%, var(--card)); transform: translateY(-3px); }
+.jpmt-seg.jpmt-done { background: color-mix(in srgb, var(--c, var(--accent)) 30%, var(--card)); }
+.jpmt-seg.jpmt-narrow b, .jpmt-seg.jpmt-narrow small { font-size: 10px; }
+
+/* ---------- c2: hōrensō ---------- */
+.jpmt-c2-line { height: 4px; border-radius: 4px; background: var(--line-strong); }
+.jpmt-c2-mk { text-align: center; z-index: 4; }
+.jpmt-c2-mk i { display: block; width: 14px; height: 14px; margin: 0 auto 4px; border-radius: 50%; background: var(--c, var(--gray)); box-shadow: 0 0 0 3px var(--card); }
+.jpmt-c2-mk b { display: block; font: 700 12.5px/1.2 var(--sans); color: var(--c, var(--text)); white-space: nowrap; }
+.jpmt-c2-mk small { display: block; font: 500 11px/1.25 var(--sans); color: var(--muted); }
+.jpmt-c2-card .jpmt-jp { font-size: 22px; }
+.jpmt-c2-card.jpmt-on { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 45%, transparent), 0 10px 22px -12px var(--c); }
+
+/* ---------- c3: turn-taking ---------- */
+.jpmt-c3-kit .jpmt-row { margin-top: 3px; padding: 4px 7px; }

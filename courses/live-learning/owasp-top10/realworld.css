@@ -1,0 +1,18 @@
+/* OWASP Top 10 Hands-on: Real-world lessons (realworld.js). Every class and id starts with owt-. */
+
+/* ---------- incident-response: timeline ---------- */
+.owt-irline { --p: 0%; border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent) var(--p), var(--line-strong) var(--p)); transition: background var(--t); }
+.owt-irdot { display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; color: var(--text); }
+.owt-irdot b { font: 700 12px/1 var(--mono); color: var(--c, var(--muted)); }
+.owt-irdot i { display: block; width: 16px; height: 16px; border-radius: 50%; box-sizing: border-box;
+  border: 3px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 35%, var(--card)); transition: background-color var(--t), border-color var(--t); }
+.owt-irdot span { font: 500 11.5px/1.2 var(--sans); white-space: normal; }
+.owt-irdot.gray span, .owt-irdot.gray b { color: var(--muted); }
+
+/* ---------- secure-pipeline: stages ---------- */
+.owt-spst { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 5px; padding: 6px 8px; border-radius: 10px; text-align: center;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card)); color: var(--text); white-space: normal; }
+.owt-spst b { font: 700 11.5px/1.15 var(--mono); color: var(--c, var(--muted)); }
+.owt-spst span { font: 600 12px/1 var(--mono); }

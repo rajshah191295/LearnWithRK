@@ -1,0 +1,7 @@
+/* Industry Regulations Overview track: Real world lessons (rgl4-*). Shared kit (rgl-*) is in core.css. */
+.rgl4-ck .rgl-row { margin-top: 3px; padding: 3px 8px; font-size: 12px; }
+.rgl4-big { font: 800 30px/1.1 var(--mono); color: var(--text); text-align: center; margin: 4px 0 2px; }
+.rgl4-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.rgl4-chips > span { font: 600 11.5px/1.2 var(--sans); color: var(--text); padding: 4px 8px; border-radius: 999px;
+  background: color-mix(in srgb, var(--c, var(--green)) 14%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c, var(--green)) 55%, transparent); }
+.rgl4-col .rgl-row { font-size: 12px; }

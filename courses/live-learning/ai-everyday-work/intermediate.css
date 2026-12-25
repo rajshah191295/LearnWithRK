@@ -1,0 +1,81 @@
+/* AI for Everyday Work: Intermediate stage visuals (intermediate.js). Every class and id starts with taieveryday-mid-. */
+.taieveryday-mid-off { display: none !important; }
+.taieveryday-mid-txt { font: 500 13px/1.4 var(--sans); color: var(--text); }
+
+/* status rows (claims, summary items) */
+.taieveryday-mid-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 5px 8px; margin-top: 5px; border-radius: 8px; font: 500 12.5px/1.3 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, transparent); box-shadow: inset 3px 0 0 transparent;
+  transition: background-color var(--t), box-shadow var(--t);
+}
+.taieveryday-mid-row sup { font: 600 10px var(--mono); color: var(--muted); }
+.taieveryday-mid-row em {
+  flex: none; font: 600 11px/1 var(--mono); font-style: normal; white-space: nowrap;
+  padding: 4px 7px; border-radius: 999px; color: var(--badge-ink); background: var(--gray);
+}
+.taieveryday-mid-row em:empty { display: none; }
+.taieveryday-mid-row.taieveryday-mid-ok { background: color-mix(in srgb, var(--green) 12%, var(--card)); box-shadow: inset 3px 0 0 var(--green); }
+.taieveryday-mid-row.taieveryday-mid-ok em { background: var(--green); }
+.taieveryday-mid-row.taieveryday-mid-bad { background: color-mix(in srgb, var(--red) 12%, var(--card)); box-shadow: inset 3px 0 0 var(--red); }
+.taieveryday-mid-row.taieveryday-mid-bad em { background: var(--red); }
+.taieveryday-mid-row.taieveryday-mid-warn { background: color-mix(in srgb, var(--amber) 12%, var(--card)); box-shadow: inset 3px 0 0 var(--amber); }
+.taieveryday-mid-row.taieveryday-mid-warn em { background: var(--amber); }
+.taieveryday-mid-row.taieveryday-mid-info { background: color-mix(in srgb, var(--blue) 12%, var(--card)); box-shadow: inset 3px 0 0 var(--blue); }
+.taieveryday-mid-row.taieveryday-mid-info em { background: var(--blue); }
+
+.taieveryday-mid-tally, .taieveryday-mid-chain {
+  margin-top: 8px; padding: 6px 8px; border-radius: 8px; font: 500 12.5px/1.35 var(--sans);
+  background: color-mix(in srgb, var(--accent) 10%, var(--card)); color: var(--text);
+}
+.taieveryday-mid-chain { background: color-mix(in srgb, var(--green) 12%, var(--card)); }
+
+/* writing: tone tag + fact grid */
+.taieveryday-mid-tone {
+  display: inline-block; margin-top: 7px; padding: 4px 9px; border-radius: 999px; font: 600 11.5px/1.2 var(--mono);
+  color: var(--badge-ink); background: var(--gray);
+}
+.taieveryday-mid-tone.taieveryday-mid-ok { background: var(--green); }
+.taieveryday-mid-tone.taieveryday-mid-warn { background: var(--amber); }
+.taieveryday-mid-grid {
+  display: grid; grid-template-columns: 1fr 44px 44px; gap: 6px; align-items: center;
+  margin-top: 5px; font: 500 13px/1.2 var(--sans);
+}
+.taieveryday-mid-grid i {
+  font: 700 13px/1 var(--mono); font-style: normal; text-align: center; padding: 5px 0; border-radius: 7px;
+  background: color-mix(in srgb, var(--gray) 12%, transparent); color: var(--muted);
+}
+.taieveryday-mid-grid.taieveryday-mid-ghd i { background: none; padding: 0; font-size: 11.5px; }
+.taieveryday-mid-grid i.taieveryday-mid-ok { background: var(--green); color: var(--badge-ink); }
+.taieveryday-mid-grid i.taieveryday-mid-bad { background: var(--red); color: var(--badge-ink); }
+
+/* meeting transcript + summary sections */
+.taieveryday-mid-line {
+  padding: 4px 7px; margin-top: 3px; border-radius: 7px; font: 500 12.5px/1.3 var(--sans); color: var(--text);
+  transition: background-color var(--t), box-shadow var(--t);
+}
+.taieveryday-mid-line b { color: var(--muted); font-weight: 600; }
+.taieveryday-mid-line.taieveryday-mid-ok { background: color-mix(in srgb, var(--green) 16%, var(--card)); box-shadow: inset 3px 0 0 var(--green); }
+.taieveryday-mid-line.taieveryday-mid-bad { background: color-mix(in srgb, var(--red) 14%, var(--card)); box-shadow: inset 3px 0 0 var(--red); }
+.taieveryday-mid-line.taieveryday-mid-warn { background: color-mix(in srgb, var(--amber) 16%, var(--card)); box-shadow: inset 3px 0 0 var(--amber); }
+.taieveryday-mid-sec { margin-top: 7px; font: 600 11px/1.2 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+
+/* spreadsheet */
+.taieveryday-mid-tbl { width: 100%; border-collapse: collapse; font: 500 12px/1.2 var(--mono); }
+.taieveryday-mid-tbl th { font-size: 10.5px; color: var(--muted); text-align: right; padding: 3px 5px; border-bottom: 1.5px solid var(--line-strong); white-space: nowrap; }
+.taieveryday-mid-tbl td { text-align: right; padding: 4px 5px; border-bottom: 1px solid var(--line); transition: background-color var(--t); }
+.taieveryday-mid-tbl th:first-child, .taieveryday-mid-tbl td:first-child { text-align: left; }
+.taieveryday-mid-tbl tr.taieveryday-mid-ok td { background: color-mix(in srgb, var(--green) 18%, var(--card)); }
+.taieveryday-mid-tbl tr.taieveryday-mid-bad td { background: color-mix(in srgb, var(--red) 16%, var(--card)); }
+.taieveryday-mid-tbl tr.taieveryday-mid-info td { background: color-mix(in srgb, var(--blue) 12%, var(--card)); }
+.taieveryday-mid-tbl tr.taieveryday-mid-totr td { font-weight: 700; border-bottom: none; border-top: 1.5px solid var(--line-strong); }
+.taieveryday-mid-code { display: block; font: 600 12.5px/1.3 var(--mono); padding: 6px 8px; border-radius: 7px; background: var(--code-bg); color: var(--code-text); white-space: nowrap; }
+.taieveryday-mid-gbar { display: grid; grid-template-columns: 56px 1fr 46px; gap: 7px; align-items: center; margin-top: 5px; font: 500 12.5px/1.2 var(--sans); }
+.taieveryday-mid-gbar b { font: 700 12px/1 var(--mono); text-align: right; }
+.taieveryday-mid-gtrack { height: 10px; border-radius: 5px; background: color-mix(in srgb, var(--gray) 14%, transparent); }
+.taieveryday-mid-gtrack i { display: block; height: 10px; border-radius: 5px; background: var(--gray); transition: background-color var(--t); }
+.taieveryday-mid-gbar.taieveryday-mid-ok .taieveryday-mid-gtrack i { background: var(--green); }
+.taieveryday-mid-gbar.taieveryday-mid-ok b { color: var(--green); }
+.taieveryday-mid-gbar.taieveryday-mid-bad .taieveryday-mid-gtrack i { background: var(--red); }
+.taieveryday-mid-gbar.taieveryday-mid-bad b { color: var(--red); }
+.taieveryday-mid-gbar.taieveryday-mid-info .taieveryday-mid-gtrack i { background: var(--blue); }

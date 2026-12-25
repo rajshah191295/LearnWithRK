@@ -1,0 +1,18 @@
+/* IT Services & System Integration: Real world lessons. Every class and id starts with itsv-. */
+#itsv-p1-s0 i, #itsv-p1-s1 i, #itsv-p1-s2 i { font: 800 15px/1.2 var(--mono); font-style: normal; color: var(--c); margin-top: 4px; }
+.itsv-p1-bidc .itsv-big { display: block; margin: 2px 0 4px; font-size: 22px; }
+.itsv-p1-row {
+  box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 10px;
+  border: 1.5px solid var(--line); background: var(--card); font: 600 13.5px/1.2 var(--sans); color: var(--text);
+}
+.itsv-p1-row span:first-child { flex: 1; }
+.itsv-p1-row span + span { width: 84px; text-align: center; font: 800 17px/1 var(--mono); }
+.itsv-p1-head { border: 0; background: transparent; font: 600 12px/1.2 var(--mono); color: var(--muted); }
+.itsv-p1-head span + span { font: 600 12px/1.2 var(--mono); color: var(--muted); }
+.itsv-p2-axis { background: var(--line-strong); }
+.itsv-p3-dot { box-sizing: border-box; border-radius: 8px 8px 4px 4px; border: 2px solid var(--c); background: color-mix(in srgb, var(--c) 30%, var(--card)); }
+.itsv-p3-leg { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.itsv-p3-leg small { font: 500 12px/1.2 var(--mono); color: var(--muted); }
+.itsv-p3-lab { flex-direction: column; align-items: flex-end; justify-content: center; gap: 2px; }
+.itsv-p3-lab small { font: 500 11.5px/1.2 var(--mono); color: var(--muted); }
+#itsv-p3-k0 .itsv-jp, #itsv-p3-k1 .itsv-jp, #itsv-p3-k2 .itsv-jp, #itsv-p3-k3 .itsv-jp { font-size: 16px; }

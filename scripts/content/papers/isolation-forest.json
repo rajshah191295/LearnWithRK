@@ -1,0 +1,77 @@
+{
+  "id": "isolation-forest",
+  "kind": "paper",
+  "year": 2008,
+  "authors": "Liu et al.",
+  "org": "Monash University, Nanjing University",
+  "venue": "ICDM 2008",
+  "url": "https://doi.org/10.1109/ICDM.2008.17",
+  "family": "applied",
+  "builds": [],
+  "tracks": ["anomaly", "banking", "manufacturing"],
+  "title": ["Isolation Forest", "Isolation Forest（孤立の森）"],
+  "short": ["Isolation Forest", "Isolation Forest"],
+  "one": [
+    "Instead of learning what normal data looks like, isolate each point with random cuts: anomalies are few and different, so they get separated after very few cuts.",
+    "正常なデータの姿を学ぶ代わりに、ランダムな分割で各点を孤立させます。異常は少なく、他と違うので、ごく少ない分割で切り離されます。"
+  ],
+  "problem": [
+    "Most anomaly detectors first build a model of normal data, then flag points that do not fit, often by measuring distance or density to other points. That is slow on large data, struggles with many features, and is tuned to describe normal data rather than to find anomalies.",
+    "多くの異常検知の手法は、まず正常なデータのモデルを作り、それに合わない点に印を付けます。他の点との距離や密度を測ることが多く、大きなデータでは遅く、特徴量が多いと苦しくなります。しかも異常を見つけるためではなく正常を表すために調整されています。"
+  ],
+  "idea": [
+    "Anomalies are **few and different**. If you split the data again and again at random, an anomaly ends up alone after only a few splits, while a normal point deep in a dense cluster needs many. So the **path length** to isolate a point is a direct anomaly score.",
+    "異常は**少なく、他と違う**ものです。データをランダムに何度も分割すると、異常はわずかな回数で 1 点だけになりますが、密集した中の正常な点には多くの分割が必要です。そのため、点を孤立させるまでの**経路長**がそのまま異常の点数になります。"
+  ],
+  "how": [
+    ["Take a small random subsample of the data.", "データから小さなランダムな部分標本を取ります。"],
+    ["Build an **isolation tree**: pick a random feature and a random split value between its min and max, and repeat on each side until points are alone or a depth limit is reached.", "**孤立木**を作ります。ランダムに特徴量を選び、その最小値と最大値の間のランダムな値で分け、点が 1 つになるか深さの上限に達するまで両側で繰り返します。"],
+    ["Build many such trees on different subsamples to form the forest.", "異なる部分標本で多くの木を作り、森にします。"],
+    ["For a new point, average how deep it lands across all trees, and turn that into a score between 0 and 1 using the expected path length for that sample size.", "新しい点について、すべての木でどの深さに落ちるかを平均し、その標本の大きさでの期待経路長を使って 0 から 1 の点数に変えます。"],
+    ["Scores close to 1 mean likely anomalies; scores well below 0.5 mean normal points.", "1 に近い点数は異常の可能性が高く、0.5 を大きく下回る点数は正常を意味します。"]
+  ],
+  "results": [
+    ["On a range of benchmark datasets, it matched or beat well-known methods such as ORCA, LOF and random-forest-based detection in detection quality.", "さまざまなベンチマークのデータで、ORCA、LOF、ランダムフォレストを使う検知などの有名な手法と同等以上の検知性能を示しました。"],
+    ["It ran much faster, with time that grows linearly with the data and low memory, because each tree only needs a small subsample.", "各木は小さな部分標本しか必要としないため、データ量に対して線形に増える計算時間と少ないメモリで、はるかに速く動きました。"],
+    ["Small subsamples worked well, and even helped, since they reduce the swamping and masking of anomalies by many normal points.", "小さな部分標本でうまく動き、むしろ有利でした。多くの正常な点によって異常が埋もれたり隠れたりする効果が減るためです。"]
+  ],
+  "why": [
+    "Isolation Forest is one of the default tools for unsupervised anomaly detection in fraud, security and sensor monitoring. It is fast, needs no labels and has few settings, and it ships with scikit-learn.",
+    "Isolation Forest は、不正検知、セキュリティ、センサー監視における教師なし異常検知の定番の道具の 1 つです。速く、ラベルが不要で、設定が少なく、scikit-learn にも入っています。"
+  ],
+  "limits": [
+    ["Splits are always parallel to the feature axes, which creates blind spots for some shapes of data.", "分割は常に特徴量の軸に平行なので、データの形によっては見落としが生じます。"],
+    ["It finds points that are globally unusual, and can miss anomalies that are only unusual within a local group.", "全体から見て珍しい点は見つけられますが、局所的なまとまりの中でだけ珍しい異常は見逃すことがあります。"],
+    ["Features with no relation to the anomaly add noise to the random splits.", "異常と関係のない特徴量は、ランダムな分割にノイズを加えます。"]
+  ],
+  "next": [
+    ["Extended Isolation Forest (Hariri et al.) uses splits at random angles to remove the axis-parallel blind spots.", "Extended Isolation Forest（Hariri ら）はランダムな角度で分割し、軸に平行な分割による見落としをなくしました。"],
+    ["Streaming versions such as Robust Random Cut Forest score data as it arrives.", "Robust Random Cut Forest などのストリーミング版は、届いたデータに順に点数を付けます。"]
+  ],
+  "read": [
+    ["Start with the figure comparing how many splits a normal point and an anomaly need; it is the whole idea.", "正常な点と異常に必要な分割の回数を比べた図から始めましょう。それが考え方のすべてです。"],
+    ["Read how the anomaly score is defined from the average path length.", "平均経路長から異常の点数がどう定義されるかを読みます。"],
+    ["Read the part on subsample size and why small samples help.", "部分標本の大きさと、小さな標本が役立つ理由の部分を読みます。"],
+    ["Skim the benchmark tables, focusing on run time as much as accuracy.", "ベンチマークの表は流し読みし、精度と同じくらい実行時間に注目します。"]
+  ],
+  "terms": [
+    {"t": ["Isolation", "孤立"], "d": ["Separating one point from all the others with a series of splits.", "一連の分割で、1 つの点を他のすべての点から切り離すこと。"]},
+    {"t": ["Path length", "経路長"], "d": ["The number of splits from the root of a tree down to the leaf where a point ends up.", "木の根から、点がたどり着く葉までの分割の回数。"]},
+    {"t": ["Subsampling", "部分標本化"], "d": ["Building each tree from a small random part of the data instead of all of it.", "データ全体ではなく、ランダムに選んだ一部から各木を作ること。"]},
+    {"t": ["Unsupervised detection", "教師なし検知"], "d": ["Finding anomalies without any labelled examples of what an anomaly is.", "異常とは何かを示すラベル付きの例なしに異常を見つけること。"]}
+  ],
+  "quiz": [
+    {"q": ["Why are anomalies isolated after fewer splits?", "異常が少ない分割で孤立するのはなぜですか？"],
+     "o": [["They have more features", "特徴量が多いから"], ["They are few and different from the rest", "数が少なく、他と違うから"], ["They are always larger numbers", "常に大きな数だから"], ["They are labelled", "ラベルが付いているから"]],
+     "a": 1,
+     "e": ["A point far from dense groups gets cut off from the rest by a random split very early.", "密集から離れた点は、ランダムな分割によってとても早い段階で他から切り離されます。"]},
+    {"q": ["What does a score close to 1 mean?", "1 に近い点数は何を意味しますか？"],
+     "o": [["The point is very likely normal", "その点はほぼ確実に正常"], ["The tree is too deep", "木が深すぎる"], ["The point is likely an anomaly", "その点は異常である可能性が高い"], ["The data needs more features", "データに特徴量がもっと必要"]],
+     "a": 2,
+     "e": ["A short average path length gives a score near 1, which signals an anomaly.", "平均経路長が短いと点数は 1 に近くなり、異常を示します。"]},
+    {"q": ["Why does each tree use only a small subsample?", "各木が小さな部分標本だけを使うのはなぜですか？"],
+     "o": [["It is faster and reduces the masking of anomalies by many normal points", "速く、多くの正常な点によって異常が隠れることを減らせるから"], ["Labels are only available for a few points", "ラベルが少しの点にしかないから"], ["Small samples are more accurate for every method", "どの手法でも小さな標本のほうが正確だから"], ["To use the GPU", "GPU を使うため"]],
+     "a": 0,
+     "e": ["Fewer points mean faster trees and less crowding around anomalies.", "点が少ないほど木が速く作れ、異常の周りの混み合いも減ります。"]}
+  ]
+}

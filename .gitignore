@@ -5,3 +5,5 @@ Thumbs.db
 book-source/
 *.mp3
 __pycache__/
+# Per-track translation files, already merged into scripts/i18n/*.ja.json
+scripts/i18n/new/merged/

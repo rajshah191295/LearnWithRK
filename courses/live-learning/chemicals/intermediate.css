@@ -1,0 +1,26 @@
+/* Chemicals & Materials track — Intermediate visuals (chm2-*). */
+
+/* ---------- 4. ISA-88 ---------- */
+.chm2-lv { padding: 8px 12px; min-height: 40px; }
+.chm2-lv b { display: block; font: 700 13.5px/1.25 var(--sans); color: var(--c); }
+.chm2-lv small { display: block; font: 500 12px/1.3 var(--sans); color: var(--muted); margin-top: 2px; }
+.chm2-pr { display: flex; align-items: baseline; gap: 10px; margin-top: 7px; padding: 6px 9px; border-radius: 8px;
+  border-left: 3px solid var(--c); background: color-mix(in srgb, var(--c) 10%, transparent); font: 13px/1.25 var(--sans); }
+.chm2-pr i { font-style: normal; color: var(--muted); font-family: var(--mono); font-size: 12px; white-space: nowrap; }
+.chm2-pr b { font-weight: 700; transition: opacity var(--t); }
+.chm2-rec { grid-template-columns: 1.1fr 1fr 1fr; margin: 4px 0 6px; }
+
+/* ---------- 5. plant IT stack ---------- */
+.chm2-nd { text-align: center; font: 700 13px/1.25 var(--sans); padding: 6px 6px; min-height: 40px; }
+.chm2-nd small { display: block; font: 500 11.5px/1.25 var(--sans); color: var(--muted); margin-top: 2px; }
+.chm2-flow { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; margin-top: 4px; }
+.chm2-flow .chip { white-space: normal; }
+
+/* ---------- 6. plant KPIs ---------- */
+.chm2-sqs { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0 6px; }
+.chm2-sqs i { display: block; width: 24px; height: 24px; border-radius: 6px; background: var(--green); transition: opacity var(--t); }
+.chm2-sqs i.chm2-rw { background: var(--amber); }
+.chm2-g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.chm2-g3 .field.chm2-cell { display: block; margin-top: 0; }
+.chm2-g3 .field.chm2-cell i { display: block; font-size: 12px; margin-bottom: 4px; }
+.chm2-g3 .field.chm2-cell b { white-space: normal; padding: 0; }

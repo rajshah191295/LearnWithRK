@@ -1,0 +1,81 @@
+{
+  "id": "dqn",
+  "kind": "paper",
+  "year": 2015,
+  "authors": "Mnih et al.",
+  "org": "DeepMind",
+  "venue": "Nature 2015",
+  "url": "https://doi.org/10.1038/nature14236",
+  "family": "deep-learning",
+  "builds": ["alexnet"],
+  "tracks": ["rl", "neural", "ai"],
+  "title": ["Human-level control through deep reinforcement learning", "Human-level control through deep reinforcement learning（DQN）"],
+  "short": ["DQN", "DQN"],
+  "one": [
+    "One neural network, trained only from screen pixels and the game score, learned to play dozens of different Atari games, many at or above the level of a skilled human player.",
+    "画面のピクセルとゲームのスコアだけから学習した 1 つのニューラルネットワークが、何十種類ものアタリのゲームを遊べるようになり、その多くで熟練した人間と同等以上の腕前に達しました。"
+  ],
+  "problem": [
+    "Reinforcement learning lets an agent learn by trial and error from rewards, but it worked mostly with small, hand-made descriptions of the world. When people tried to combine it with large neural networks that read raw images, training often became unstable and the values the network predicted could spiral out of control.",
+    "強化学習では、エージェントが報酬をもとに試行錯誤で学びますが、主に人が作った小さな状態の表現でしか機能していませんでした。生の画像を読む大きなニューラルネットワークと組み合わせようとすると、学習が不安定になりやすく、ネットワークが予測する価値が制御できないほど膨らむこともありました。"
+  ],
+  "idea": [
+    "Use a convolutional network to estimate the **Q-value**: how much future reward each action is likely to bring from the current screen. Make training stable with two tricks. First, store past experiences and train on random samples of them (**experience replay**). Second, compute the training targets with an older, frozen copy of the network that is updated only now and then.",
+    "畳み込みネットワークで **Q 値**、つまり今の画面から各行動を選んだときに将来どれだけ報酬が得られそうかを推定します。学習を安定させるために 2 つの工夫をします。1 つ目は、過去の経験を保存しておき、そこから無作為に取り出して学習すること（**経験再生**）です。2 つ目は、学習の目標値を、ときどきしか更新しない古い固定コピーのネットワークで計算することです。"
+  ],
+  "how": [
+    ["Turn the last few game frames into small grey images and stack them, so the network can see motion.", "直近の数フレームを小さな白黒画像にして重ね、ネットワークが動きを読み取れるようにします。"],
+    ["A convolutional network reads the stack and outputs one Q-value for each possible joystick action.", "畳み込みネットワークがその画像の束を読み、操作できる行動ごとに 1 つずつ Q 値を出力します。"],
+    ["The agent mostly picks the action with the highest Q-value, but sometimes picks a random one so it keeps exploring.", "エージェントは基本的に Q 値が最も高い行動を選びますが、探索を続けるためにときどき無作為な行動も選びます。"],
+    ["Each step (screen, action, reward, next screen) goes into a large replay memory; training uses random mini-batches from it.", "各ステップの（画面、行動、報酬、次の画面）を大きな再生メモリに入れ、学習ではそこから無作為に選んだミニバッチを使います。"],
+    ["The target for each sample is the reward plus the discounted best Q-value of the next screen, taken from the frozen target network.", "各サンプルの目標値は、報酬に、固定したターゲットネットワークで求めた次の画面の最大 Q 値を割り引いて足したものです。"],
+    ["The same network design and settings are used for every game; only the training data differs.", "すべてのゲームで同じネットワーク構成と設定を使い、違うのは学習データだけです。"]
+  ],
+  "results": [
+    ["The agent was tested on 49 Atari 2600 games with one shared design and set of settings.", "1 つの共通の構成と設定で、49 本の Atari 2600 のゲームでテストしました。"],
+    ["It beat earlier reinforcement learning methods on most of the games and reached a level comparable to a professional human games tester across the set.", "ほとんどのゲームで以前の強化学習の手法を上回り、全体として人間のプロのゲームテスターに匹敵する水準に達しました。"],
+    ["It did very well on fast reaction games but poorly on games that need long-term planning, such as Montezuma's Revenge.", "素早い反応が求められるゲームではとても良い成績でしたが、Montezuma's Revenge のように長い先読みが必要なゲームでは苦戦しました。"],
+    ["Removing experience replay or the target network made results much worse, showing both tricks matter.", "経験再生やターゲットネットワークを外すと成績が大きく下がり、どちらの工夫も重要だとわかりました。"]
+  ],
+  "why": [
+    "DQN showed that deep learning and reinforcement learning work together on raw sensory input. It started the field of deep reinforcement learning, and its replay memory and target network are still standard parts of many value-based agents.",
+    "DQN は、生の感覚入力に対してディープラーニングと強化学習を組み合わせられることを示しました。これが深層強化学習という分野の出発点となり、再生メモリとターゲットネットワークは今も多くの価値ベースのエージェントの標準的な部品です。"
+  ],
+  "limits": [
+    ["It needs a huge number of game frames, far more than a human needs to learn a game.", "膨大な数のゲームフレームが必要で、人間がゲームを覚えるのに必要な量よりはるかに多いです。"],
+    ["It works only with a small, fixed set of discrete actions, not continuous control like steering.", "少数の決まった離散的な行動にしか使えず、ハンドル操作のような連続的な制御には向きません。"],
+    ["It struggles when rewards are rare and the agent must plan far ahead.", "報酬がめったに得られず、遠い先まで計画する必要がある場面では苦戦します。"]
+  ],
+  "next": [
+    ["Double DQN, dueling networks and prioritised replay each fixed a weakness, and Rainbow combined them.", "Double DQN、デュエリングネットワーク、優先度付き経験再生がそれぞれ弱点を補い、Rainbow がそれらをまとめました。"],
+    ["Methods such as DDPG and later actor-critic algorithms carried the ideas to continuous control.", "DDPG や、その後のアクター・クリティック系のアルゴリズムが、これらの考えを連続的な制御に広げました。"],
+    ["AlphaGo (2016) from the same lab combined deep networks with tree search to master Go.", "同じ研究所の AlphaGo（2016）は、深いネットワークと木探索を組み合わせて囲碁を極めました。"]
+  ],
+  "read": [
+    ["Start with the network diagram that shows frames going in and one value per action coming out.", "フレームが入り、行動ごとに 1 つの値が出てくる様子を描いたネットワークの図から始めましょう。"],
+    ["Read the methods section on experience replay and the target network, and write the loss by hand once.", "経験再生とターゲットネットワークについての手法の節を読み、損失の式を一度手で書いてみましょう。"],
+    ["Look at the bar chart comparing the agent with a human tester across all games, and note which games failed.", "全ゲームでエージェントと人間のテスターを比べた棒グラフを見て、うまくいかなかったゲームに注目します。"],
+    ["Read the ablation table that removes each trick to see how much it helps.", "各工夫を外した比較の表を読み、それぞれがどれだけ効いているかを確かめます。"]
+  ],
+  "terms": [
+    {"t": ["Reinforcement learning", "強化学習"], "d": ["Learning which actions to take by trying them and receiving rewards or penalties.", "行動を試して報酬や罰を受けることで、どの行動を選ぶべきかを学ぶこと。"]},
+    {"t": ["Q-value", "Q 値"], "d": ["The expected total future reward of taking an action in a state and acting well afterwards.", "ある状態である行動を取り、その後もうまく行動したときに得られる将来の報酬の合計の期待値。"]},
+    {"t": ["Experience replay", "経験再生"], "d": ["Saving past steps in a memory and training on random samples from it, which breaks up correlated data.", "過去のステップをメモリに保存し、そこから無作為に取り出して学習すること。続いたデータの偏りを崩せます。"]},
+    {"t": ["Target network", "ターゲットネットワーク"], "d": ["A slowly updated copy of the network used to compute training targets, so the targets do not shift every step.", "学習の目標値を計算するための、ゆっくり更新されるネットワークのコピー。目標値が毎ステップ動かないようにします。"]},
+    {"t": ["Exploration", "探索"], "d": ["Trying actions that do not look best yet, so the agent can discover better ones.", "まだ最善に見えない行動も試して、より良い行動を見つけられるようにすること。"]}
+  ],
+  "quiz": [
+    {"q": ["What input did DQN learn from?", "DQN は何を入力にして学習しましたか？"],
+     "o": [["Hand-made game features", "人が作ったゲームの特徴量"], ["Raw screen pixels and the score", "生の画面ピクセルとスコア"], ["The game's source code", "ゲームのソースコード"], ["Recordings of human players only", "人間のプレイの記録だけ"]],
+     "a": 1,
+     "e": ["The agent saw only the screen and the score, like a human player.", "エージェントが見たのは、人間のプレイヤーと同じく画面とスコアだけです。"]},
+    {"q": ["Why does DQN use experience replay?", "DQN が経験再生を使うのはなぜですか？"],
+     "o": [["To make the game run faster", "ゲームを速く動かすため"], ["To show replays to humans", "人間にリプレイを見せるため"], ["To train on random past samples and reduce instability", "過去の経験を無作為に学習して不安定さを減らすため"], ["To avoid using a neural network", "ニューラルネットワークを使わないため"]],
+     "a": 2,
+     "e": ["Consecutive frames are very similar; random sampling from memory makes training data more varied and stable.", "連続するフレームはとても似ています。メモリから無作為に取り出すと、学習データに多様性が出て安定します。"]},
+    {"q": ["Which kind of game was hardest for DQN?", "DQN にとって最も難しかったのはどんなゲームですか？"],
+     "o": [["Games with rare rewards that need long-term planning", "報酬がまれで長い先読みが必要なゲーム"], ["Games with fast reactions", "素早い反応が必要なゲーム"], ["Games with colourful graphics", "カラフルな画面のゲーム"], ["Games with only two actions", "行動が 2 つしかないゲーム"]],
+     "a": 0,
+     "e": ["Random exploration rarely finds distant rewards, so games like Montezuma's Revenge stayed hard.", "無作為な探索では遠くの報酬にめったにたどり着けないため、Montezuma's Revenge のようなゲームは難しいままでした。"]}
+  ]
+}

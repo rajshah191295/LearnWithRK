@@ -1,0 +1,9 @@
+/* Search & Ranking track, intermediate lessons. Shared pieces live in core.css; every selector starts with tsrk-. */
+.tsrk-pr-cut { border-top: 2px dashed var(--amber); }
+.tsrk-pr-cutl {
+  position: absolute; right: 0; top: -9px; padding: 1px 6px; border-radius: 5px;
+  font: 700 10.5px/1.3 var(--mono); color: var(--badge-ink); background: var(--amber); white-space: nowrap;
+}
+.tsrk-row.tsrk-fb-bar { gap: 6px; padding: 0 8px; }
+.tsrk-fb-bar .tsrk-val { min-width: 40px; font-size: 12px; }
+.tsrk-formula.tsrk-fb-fx { font-size: 13px; white-space: nowrap; padding: 9px 8px; }

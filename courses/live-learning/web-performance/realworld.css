@@ -1,0 +1,16 @@
+/* Web Performance track: Real world lesson styles (shared wpf- styles are in core.css). */
+.stage .wpf-p-track { position: relative; height: 66px; margin-top: 4px; border-bottom: 2px solid var(--line-strong); }
+.stage .wpf-p-track .wpf-dot { position: absolute; }
+.stage .wpf-p-pin { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--amber); }
+.stage .wpf-p-pinl { position: absolute; top: 34px; font: 600 11px var(--mono); color: var(--amber); white-space: nowrap; }
+.stage .wpf-p-tk { position: absolute; top: 70px; transform: translateX(-50%); font: 500 10px var(--mono); color: var(--muted); white-space: nowrap; }
+.stage #wpf-p1-dist { padding-bottom: 22px; }
+.stage .wpf-p-two, .stage .wpf-p-three { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.stage .wpf-p-three { grid-template-columns: 1fr 1fr 1fr; }
+.stage .wpf-p-two .field, .stage .wpf-p-three .field { margin-top: 0; }
+.stage .wpf-p-url { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 6px; }
+.stage .wpf-p-url .wpf-code { font-size: 10px; white-space: nowrap; }
+.stage .wpf-p-url .chip { font-size: 10px; padding: 3px 6px; flex: none; }
+.stage .wpf-p-url .chip.hidden { display: none; }
+.stage .wpf-p-key { margin-top: 10px; display: flex; gap: 6px; align-items: center; color: var(--green); font-weight: 700; }
+.stage .wpf-p-pm { display: flex; gap: 18px; flex-wrap: wrap; font: 500 13px/1.4 var(--sans); }

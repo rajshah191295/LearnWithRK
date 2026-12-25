@@ -1,0 +1,63 @@
+/* HTML & CSS track: shared stage kit (all levels) + Foundations lessons. Every class and id starts with hcx-. */
+/* The highlighter has no HTML/CSS mode; lessons use the JavaScript one, so relabel the panel tag. */
+.code-col[data-lang="javascript"] .code-lang { font-size: 0; }
+.code-col[data-lang="javascript"] .code-lang::after { content: 'HTML · CSS'; font-size: 12px; }
+
+.hcx-code { font: 500 12.5px/1.5 var(--mono); white-space: pre-wrap; word-break: break-word; color: var(--text); }
+.hcx-code.hcx-dim { color: var(--muted); }
+.hcx-hd { font: 600 13px/1.3 var(--sans); color: var(--c, var(--muted)); margin-bottom: 6px; }
+.hcx-sub { font: 500 12px/1.35 var(--sans); color: var(--muted); margin-top: 4px; }
+.hcx-note {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 9px;
+  font: 500 13px/1.4 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.hcx-tag { font: 600 12.5px/1.3 var(--mono); color: var(--c, var(--muted)); }
+.hcx-big { font: 700 22px/1.2 var(--mono); }
+.stage .field.hcx-hot { background: color-mix(in srgb, var(--amber) 22%, transparent); box-shadow: inset 0 0 0 1.5px var(--amber); }
+.stage .field.hcx-bad { background: color-mix(in srgb, var(--red) 16%, transparent); box-shadow: inset 0 0 0 1.5px var(--red); }
+.stage .field.hcx-good { background: color-mix(in srgb, var(--green) 16%, transparent); }
+.stage .hcx-gone { opacity: .35; text-decoration: line-through; }
+.stage .wire.hcx-ok { stroke: var(--green); }
+.stage .wire.hcx-badw { stroke: var(--red); }
+.hcx-mini { display: inline-block; font: 600 11.5px/1.2 var(--mono); padding: 2px 7px; border-radius: 6px; margin: 2px 4px 0 0;
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, transparent); color: var(--text); white-space: nowrap; }
+.hcx-mini.ok { --c: var(--green); }
+.hcx-mini.no { --c: var(--red); }
+
+/* 1. semantic html */
+.hcx-s1-reg { box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-align: center; }
+.hcx-s1-in { position: absolute; left: 14px; right: 14px; top: 44px; bottom: 14px; border: 1.5px dashed var(--line-strong); border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; transition: opacity var(--t); }
+.hcx-s1-in.hcx-s1-sem { border-color: var(--green); background: color-mix(in srgb, var(--green) 8%, transparent); }
+.hcx-s1-ol .field { justify-content: flex-start; }
+.hcx-s1-ol .field.l2 { margin-left: 18px; }
+.hcx-s1-ol .field.l3 { margin-left: 36px; }
+
+/* 2. box model: a real element; padding, border, width and box-sizing change on stage */
+.hcx-b2-wrap { box-sizing: content-box; padding: 0; border: 1.5px dashed transparent; border-radius: 4px;
+  transition: padding var(--t), border-color var(--t); }
+.hcx-b2-wrap.on { border-color: var(--amber); background: color-mix(in srgb, var(--amber) 12%, transparent); }
+#hcx-b2-box {
+  width: 200px; padding: 0; border: 0 solid #475066; box-sizing: content-box;
+  background: linear-gradient(color-mix(in srgb, var(--blue) 30%, var(--card)), color-mix(in srgb, var(--blue) 30%, var(--card))) content-box,
+    linear-gradient(color-mix(in srgb, var(--green) 30%, var(--card)), color-mix(in srgb, var(--green) 30%, var(--card))) padding-box;
+  font: 600 13px/44px var(--mono); text-align: center; color: var(--text);
+  transition: padding var(--t), border-width var(--t), width var(--t);
+}
+.hcx-b2-ruler { height: 2px; background: var(--c, var(--gray)); position: relative; transition: width var(--t); }
+.hcx-b2-ruler::before, .hcx-b2-ruler::after { content: ''; position: absolute; top: -5px; width: 2px; height: 12px; background: inherit; }
+.hcx-b2-ruler::before { left: 0; } .hcx-b2-ruler::after { right: 0; }
+.hcx-b2-flow { width: 260px; border: 1.5px solid var(--line-strong); border-radius: 8px; padding: 0 10px; }
+.hcx-b2-flow p { margin: 0; padding: 8px 10px; border-radius: 6px; font: 600 12.5px/1.3 var(--mono);
+  background: color-mix(in srgb, var(--blue) 18%, var(--card)); }
+.hcx-b2-flow p.a { margin: 14px 0 24px; }
+.hcx-b2-flow p.b { margin: 16px 0 14px; }
+.hcx-b2-gap { position: absolute; left: 270px; top: 48px; height: 24px; width: 2px; background: var(--red); }
+
+/* 3. cascade */
+.hcx-c3-rule { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.hcx-c3-btn { display: inline-block; padding: 10px 22px; border-radius: 9px; font: 700 15px/1 var(--sans); color: #fff;
+  background: var(--gray); transition: background-color var(--t); }
+.hcx-c3-lad .field { justify-content: flex-start; }

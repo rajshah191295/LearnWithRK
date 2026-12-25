@@ -1,0 +1,88 @@
+/* Prompt Engineering track: Real world stage visuals (realworld.js). Every class and id starts with pe4-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it. */
+
+.pe4-off { display: none !important; }
+.stage .pe4-off { display: none !important; }
+
+/* shared rows */
+.pe4-cap { font: 500 12.5px/1.35 var(--sans); color: var(--muted); margin-top: 7px; }
+.pe4-kv { display: grid; grid-template-columns: 74px 1fr; gap: 8px; align-items: baseline; margin-top: 6px; font: 500 13px/1.3 var(--sans); color: var(--text); }
+.pe4-kv i { font: 600 11.5px/1.3 var(--mono); font-style: normal; color: var(--muted); }
+.pe4-kv i.pe4-gt { color: var(--green); }
+.pe4-kv i.pe4-rt { color: var(--red); }
+.pe4-bar { position: relative; height: 12px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+.pe4-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: var(--c, var(--gray)); }
+.pe4-gl { font: 500 13px/1.3 var(--sans); color: var(--text); margin-top: 6px; padding-left: 22px; position: relative; }
+.pe4-gl::before { content: '✓'; position: absolute; left: 3px; top: 0; font-weight: 700; color: var(--green); }
+
+/* ---------- eval grid ---------- */
+.pe4-grow { display: grid; grid-template-columns: 96px 1fr; gap: 8px; align-items: center; margin-top: 7px; }
+.pe4-grow span { font: 500 11.5px/1.2 var(--mono); color: var(--text); }
+.pe4-cells { display: grid; grid-template-columns: repeat(10, 20px); gap: 4px; }
+.pe4-cell { display: block; width: 20px; height: 20px; border-radius: 5px; background: var(--surface-2); border: 1.5px solid var(--line-strong); box-sizing: border-box; transition: background-color var(--t), box-shadow var(--t); }
+.pe4-cell.pe4-pass, .pe4-k.pe4-pass { background: color-mix(in srgb, var(--green) 55%, var(--card)); border-color: var(--green); }
+.pe4-cell.pe4-fail, .pe4-k.pe4-fail { background: color-mix(in srgb, var(--red) 50%, var(--card)); border-color: var(--red); }
+.pe4-cell.pe4-fixed, .pe4-k.pe4-fixed { box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 45%, transparent); background: var(--green); }
+.pe4-cell.pe4-broke, .pe4-k.pe4-broke { box-shadow: 0 0 0 3px color-mix(in srgb, var(--red) 50%, transparent); background: var(--red); }
+.pe4-key { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 10px; font: 500 11px/1 var(--mono); color: var(--muted); }
+.pe4-k { display: inline-block; width: 11px; height: 11px; border-radius: 3px; border: 1.5px solid var(--line-strong); box-sizing: border-box; margin-left: 4px; }
+
+.pe4-vrow {
+  display: grid; grid-template-columns: 104px 1fr 60px; gap: 10px; align-items: center; box-sizing: border-box;
+  padding: 8px 12px; border-radius: 12px; background: var(--card); border: 2px solid var(--line-strong);
+}
+.pe4-vrow b { font: 700 13px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.pe4-vrow em { font: 700 13px/1 var(--mono); font-style: normal; color: var(--text); text-align: right; white-space: nowrap; }
+.pe4-tests { display: flex; flex-wrap: wrap; gap: 6px; }
+.pe4-log { font: 500 12.5px/1.3 var(--sans); color: var(--text); margin-top: 6px; }
+.pe4-log span { display: inline-block; min-width: 28px; font: 700 12px/1 var(--mono); color: var(--purple); }
+
+/* ---------- Japanese vs English ---------- */
+.pe4-pl { font: 500 12.5px/1.35 var(--sans); color: var(--text); padding: 5px 8px; margin-top: 5px; border-radius: 7px; background: var(--surface-2); }
+.pe4-pl.pe4-new { background: color-mix(in srgb, var(--green) 14%, var(--card)); box-shadow: inset 3px 0 0 var(--green); }
+.pe4-mail { font: 500 13.5px/1.55 var(--sans); color: var(--text); }
+.pe4-mail mark { color: var(--text); border-radius: 4px; padding: 0 2px; }
+.pe4-mail mark.pe4-bad { background: color-mix(in srgb, var(--red) 22%, transparent); text-decoration: underline wavy var(--red); text-underline-offset: 3px; }
+.pe4-mail mark.pe4-good { background: color-mix(in srgb, var(--green) 20%, transparent); }
+.pe4-ck { font: 500 13px/1.3 var(--sans); color: var(--text); margin-top: 6px; padding-left: 24px; position: relative; }
+.pe4-ck::before { position: absolute; left: 2px; top: 0; font-weight: 700; }
+.pe4-ck.pe4-no::before { content: '✗'; color: var(--red); }
+.pe4-ck.pe4-ok::before { content: '✓'; color: var(--green); }
+.pe4-ck.pe4-no { color: var(--muted); }
+.pe4-jrow { display: grid; grid-template-columns: 138px 1fr 50px; gap: 8px; align-items: center; margin-top: 8px; }
+.pe4-jrow span { font: 500 11.5px/1.25 var(--mono); color: var(--text); }
+.pe4-jrow em { font: 700 12.5px/1 var(--mono); font-style: normal; color: var(--text); text-align: right; white-space: nowrap; }
+
+/* ---------- incident timeline ---------- */
+.pe4-tlbox { box-sizing: border-box; }
+.pe4-tl { position: relative; height: 84px; margin-left: 10px; }
+.pe4-line { position: absolute; left: 0; width: 720px; top: 41px; height: 3px; border-radius: 2px; background: var(--line-strong); }
+.pe4-mk { position: absolute; top: 0; height: 84px; width: 0; }
+.pe4-mk i { position: absolute; left: -7px; top: 35px; width: 14px; height: 14px; border-radius: 50%; background: var(--c, var(--gray)); box-shadow: 0 0 0 3px var(--card); }
+.pe4-mk span {
+  position: absolute; left: -10px; white-space: nowrap; font: 500 12px/1.2 var(--sans); color: var(--text);
+  padding: 4px 8px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+}
+.pe4-mk span b { font: 700 12px/1 var(--mono); }
+.pe4-mk.pe4-up span { top: 0; }
+.pe4-mk.pe4-dn span { top: 56px; }
+
+.pe4-dl { font: 500 12px/1.3 var(--mono); padding: 3px 8px; margin-top: 5px; border-radius: 6px; color: var(--text); }
+.pe4-dl.pe4-del { background: color-mix(in srgb, var(--red) 14%, transparent); text-decoration: line-through; text-decoration-color: var(--red); }
+.pe4-dl.pe4-add { background: color-mix(in srgb, var(--amber) 18%, transparent); }
+.pe4-dl.pe4-rb { background: color-mix(in srgb, var(--green) 20%, transparent); font-weight: 700; }
+
+.pe4-chart { position: relative; height: 92px; display: flex; align-items: flex-end; gap: 6px; border-bottom: 2px solid var(--line-strong); padding: 0 2px; }
+.pe4-chart i { flex: 1; border-radius: 4px 4px 0 0; background: color-mix(in srgb, var(--green) 60%, var(--card)); }
+.pe4-chart i.pe4-ghost { opacity: 0; }
+.pe4-chart i.pe4-hot { background: color-mix(in srgb, var(--red) 70%, var(--card)); }
+.pe4-alert { position: absolute; left: 0; right: 0; height: 0; border-top: 2px dashed var(--amber); z-index: 2; }
+.pe4-alert span { position: absolute; right: 0; top: -18px; font: 600 11px/1 var(--mono); font-style: normal; color: var(--amber); }
+.pe4-axis { display: flex; justify-content: space-between; margin-top: 4px; font: 500 11px/1 var(--mono); color: var(--muted); }
+.pe4-chat { font: 500 13px/1.4 var(--sans); color: var(--text); }
+.pe4-imp { display: flex; gap: 10px; }
+.pe4-imp span { flex: 1; text-align: center; font: 500 11.5px/1.25 var(--sans); color: var(--muted); }
+.pe4-imp b { display: block; font: 800 22px/1.1 var(--mono); color: var(--red); }
+.pe4-why { font: 500 13px/1.35 var(--sans); color: var(--text); margin-top: 6px; }
+.pe4-why.pe4-not { color: var(--muted); text-decoration: line-through; }

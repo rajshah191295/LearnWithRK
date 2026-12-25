@@ -1,0 +1,11 @@
+/* IT Services & System Integration: Advanced lessons. Every class and id starts with itsv-. */
+.itsv-v2-hc { border-radius: 0; border-left-width: 0; padding: 0; }
+#itsv-v2-h3 { border-radius: 0 10px 10px 0; }
+.itsv-v2-leg { display: flex; flex-wrap: wrap; gap: 6px; }
+.itsv-v2-leg .chip { font-size: 12px; padding: 5px 9px; }
+#itsv-v2-z0 i, #itsv-v2-z1 i, #itsv-v2-z2 i, #itsv-v2-z3 i { font: 800 18px/1.2 var(--sans); font-style: normal; color: var(--c); margin-top: 4px; }
+.itsv-v3-axis { background: var(--line-strong); }
+.itsv-v4-k { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin: 0 4px 0 10px; vertical-align: -1px; background: var(--c); }
+.itsv-v4-hot { color: var(--accent); }
+.itsv-v4-round { border-radius: 10px; }
+#itsv-v4-run b, #itsv-v4-chg b { font-size: 22px; }

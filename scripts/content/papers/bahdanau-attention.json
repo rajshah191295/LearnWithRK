@@ -1,0 +1,80 @@
+{
+  "id": "bahdanau-attention",
+  "kind": "paper",
+  "year": 2014,
+  "authors": "Bahdanau, Cho & Bengio",
+  "org": "Jacobs University Bremen, Université de Montréal",
+  "venue": "ICLR 2015",
+  "url": "https://arxiv.org/abs/1409.0473",
+  "family": "deep-learning",
+  "builds": ["seq2seq"],
+  "tracks": ["nlp", "neural", "llm"],
+  "title": ["Neural Machine Translation by Jointly Learning to Align and Translate", "Neural Machine Translation by Jointly Learning to Align and Translate（注意機構による翻訳）"],
+  "short": ["Attention (RNN)", "注意機構（RNN）"],
+  "one": [
+    "A translation network works much better on long sentences if, for each output word, it can look back over all the input words and choose which ones to focus on, instead of squeezing the whole sentence into one fixed vector.",
+    "翻訳のネットワークは、文全体を 1 つの固定長ベクトルに詰め込む代わりに、出力する単語ごとに入力の単語全体を見返して、どこに注目するかを選べるようにすると、長い文でずっとうまく動くことを示しました。"
+  ],
+  "problem": [
+    "Early neural translation used an **encoder-decoder**: one recurrent network read the source sentence into a single fixed-length vector, and a second network wrote the translation from that vector. One vector of the same size had to hold a short phrase or a long sentence alike. As sentences grew longer, translation quality dropped sharply.",
+    "初期のニューラル翻訳は**エンコーダ・デコーダ**を使っていました。1 つ目の再帰型ネットワークが原文を 1 つの固定長ベクトルに読み込み、2 つ目のネットワークがそのベクトルから訳文を書きます。短い句でも長い文でも、同じ大きさの 1 つのベクトルにすべてを収める必要がありました。そのため文が長くなるほど、翻訳の品質は大きく落ちました。"
+  ],
+  "idea": [
+    "Keep one vector per source word instead of one for the whole sentence. Each time the decoder writes a word, it scores every source position, turns the scores into weights that add up to 1, and takes a weighted average of the source vectors. This learned, soft way of choosing where to look is now called **attention**, and the model learns it together with translation.",
+    "文全体で 1 つではなく、原文の単語ごとに 1 つずつベクトルを持ちます。デコーダは単語を 1 つ書くたびに、原文のすべての位置に点数を付け、その点数を合計 1 になる重みに変えて、原文のベクトルの重み付き平均を取ります。この学習される柔らかい「どこを見るか」の選び方が、今日**注意機構（attention）**と呼ばれるもので、モデルは翻訳と一緒にこれを学習します。"
+  ],
+  "how": [
+    ["A **bidirectional RNN** reads the source sentence forwards and backwards, so each word gets a vector that describes it in the context of the words on both sides.", "**双方向 RNN** が原文を前向きと後ろ向きの両方から読み、各単語に、左右両側の単語を踏まえたベクトルを与えます。"],
+    ["Before writing the next word, the decoder compares its current state with each source vector using a small feed-forward network, giving one score per source word.", "次の単語を書く前に、デコーダは小さな全結合ネットワークで自分の現在の状態と原文の各ベクトルを比べ、原文の単語ごとに 1 つの点数を出します。"],
+    ["A softmax turns the scores into weights between 0 and 1 that add up to 1; these are the attention weights.", "softmax で点数を 0 から 1 の間で合計 1 になる重みに変えます。これが注意の重みです。"],
+    ["The weighted average of the source vectors, called the **context vector**, is fed into the decoder to predict the next word.", "原文のベクトルを重み付きで平均したもの（**文脈ベクトル**）をデコーダに入れて、次の単語を予測します。"],
+    ["Everything, including the scoring network, is trained end to end on sentence pairs, with no separate alignment data.", "点数を出すネットワークも含めて、すべてを文の対だけで端から端まで学習します。別の対応付けデータは要りません。"]
+  ],
+  "results": [
+    ["On English-to-French translation, the attention model clearly beat a same-sized encoder-decoder without attention.", "英仏翻訳で、注意機構を持つモデルは、同じ大きさの注意機構なしのエンコーダ・デコーダをはっきり上回りました。"],
+    ["Its quality held up on long sentences, where the fixed-vector model fell off steeply.", "固定長ベクトルのモデルが大きく崩れる長い文でも、品質をほぼ保ちました。"],
+    ["On sentences without unknown words, it came close to a strong phrase-based statistical system, which was the standard at the time.", "未知語を含まない文では、当時の標準だった強力なフレーズベースの統計的翻訳システムに迫る結果を出しました。"],
+    ["Plots of the attention weights showed sensible word alignments, including reordering such as adjective and noun swaps between English and French.", "注意の重みを図にすると、英語とフランス語で形容詞と名詞の順序が入れ替わるような語順の変化も含め、筋の通った単語の対応が見えました。"]
+  ],
+  "why": [
+    "This paper introduced the attention mechanism that the Transformer later made the centre of the whole model. Every modern language model computes weighted averages over earlier tokens in the same spirit. The attention plots also gave one of the first easy ways to peek inside a neural network's decisions.",
+    "この論文が導入した注意機構を、後に Transformer がモデル全体の中心に据えました。現代の言語モデルはどれも、同じ考え方で前のトークンの重み付き平均を計算しています。また注意の図は、ニューラルネットワークの判断の中をのぞく最初の手軽な方法の 1 つにもなりました。"
+  ],
+  "limits": [
+    ["The model still used recurrent networks, which process words one at a time and are slow to train on long text.", "モデルはまだ再帰型ネットワークを使っており、単語を 1 つずつ処理するので、長い文章の学習には時間がかかりました。"],
+    ["Scoring every source word for every output word costs time that grows with the product of the two lengths.", "出力の単語ごとに原文のすべての単語に点数を付けるので、計算量は 2 つの長さの積に比例して増えます。"],
+    ["Rare and unknown words were still handled poorly because the vocabulary was a fixed word list.", "語彙が固定の単語リストだったため、まれな単語や未知語の扱いはまだ苦手でした。"]
+  ],
+  "next": [
+    ["Luong and colleagues (2015) tried simpler scoring functions, such as a dot product, and local attention over a window.", "Luong らの研究（2015）は、内積のようなより単純な点数の出し方や、一定の範囲だけを見る局所的な注意を試しました。"],
+    ["The Transformer (2017) dropped recurrence entirely and built the model from attention alone, including self-attention within one sentence.", "Transformer（2017）は再帰を完全にやめ、1 つの文の中での自己注意も含めて、注意機構だけでモデルを組み立てました。"],
+    ["Attention spread to image captioning, speech recognition and many other sequence tasks.", "注意機構は画像のキャプション生成や音声認識など、多くの系列タスクに広がりました。"]
+  ],
+  "read": [
+    ["Start with the figure of the model, which shows the bidirectional encoder and the weighted sum feeding the decoder.", "まず、双方向エンコーダと、デコーダに入る重み付き和を描いたモデルの図から始めましょう。"],
+    ["Read the section on the decoder and write the three steps by hand: score, softmax, weighted sum.", "デコーダの節を読み、点数付け、softmax、重み付き和の 3 段階を手で書いてみましょう。"],
+    ["Look at the plot of quality against sentence length; it shows the main claim at a glance.", "文の長さと品質の関係を示すグラフを見ます。論文の主張がひと目でわかります。"],
+    ["Finish with the attention heat maps and check whether the alignments match your own sense of the translation.", "最後に注意のヒートマップを見て、対応付けが自分の感覚と合っているか確かめましょう。"]
+  ],
+  "terms": [
+    {"t": ["Encoder-decoder", "エンコーダ・デコーダ"], "d": ["A model where one network reads the input and another writes the output.", "1 つのネットワークが入力を読み、別のネットワークが出力を書くモデル。"]},
+    {"t": ["Attention", "注意機構（attention）"], "d": ["A learned set of weights that decides how much each input position contributes to the current output.", "各入力位置が現在の出力にどれだけ寄与するかを決める、学習される重みの組。"]},
+    {"t": ["Context vector", "文脈ベクトル"], "d": ["The weighted average of the input vectors that the decoder uses for one output step.", "デコーダが 1 回の出力に使う、入力ベクトルの重み付き平均。"]},
+    {"t": ["Alignment", "アラインメント（対応付け）"], "d": ["Which source words correspond to which target words in a translation.", "翻訳で、原文のどの単語が訳文のどの単語に対応するかということ。"]},
+    {"t": ["Bidirectional RNN", "双方向 RNN"], "d": ["Two recurrent networks, one reading left to right and one right to left, whose outputs are joined.", "左から右へ読むものと右から左へ読むものの 2 つの再帰型ネットワークで、その出力をつなげて使います。"]}
+  ],
+  "quiz": [
+    {"q": ["What problem with the basic encoder-decoder did this paper target?", "この論文は基本的なエンコーダ・デコーダのどの問題に取り組みましたか？"],
+     "o": [["It could not use GPUs", "GPU を使えなかった"], ["The whole sentence had to fit into one fixed-length vector", "文全体を 1 つの固定長ベクトルに収める必要があった"], ["It needed labelled alignments", "対応付けのラベルが必要だった"], ["It only worked for French", "フランス語にしか使えなかった"]],
+     "a": 1,
+     "e": ["One fixed vector became a bottleneck, so long sentences were translated badly.", "1 つの固定ベクトルがボトルネックになり、長い文の翻訳が悪くなっていました。"]},
+    {"q": ["How is the context vector computed?", "文脈ベクトルはどのように計算されますか？"],
+     "o": [["By taking the last encoder state only", "エンコーダの最後の状態だけを使う"], ["By picking the single highest-scoring word", "点数が最も高い 1 語だけを選ぶ"], ["As a weighted average of all source vectors, with softmax weights", "softmax の重みで原文のすべてのベクトルを重み付き平均する"], ["By concatenating all source vectors", "原文のすべてのベクトルをつなげる"]],
+     "a": 2,
+     "e": ["The soft weighted average keeps everything differentiable, so it can be trained with backpropagation.", "柔らかい重み付き平均なので全体が微分可能で、誤差逆伝播で学習できます。"]},
+    {"q": ["Where did the alignment between words come from?", "単語どうしの対応付けはどこから得られましたか？"],
+     "o": [["It was learned during translation training, without extra labels", "追加のラベルなしで、翻訳の学習中に学習された"], ["From a hand-made dictionary", "人手で作った辞書から"], ["From a separate statistical aligner", "別の統計的な対応付けツールから"], ["From human annotators", "人間の注釈者から"]],
+     "a": 0,
+     "e": ["The attention weights were trained jointly with translation, which is what the title means by jointly learning to align.", "注意の重みは翻訳と同時に学習されました。題名の「対応付けを同時に学習する」とはこのことです。"]}
+  ]
+}

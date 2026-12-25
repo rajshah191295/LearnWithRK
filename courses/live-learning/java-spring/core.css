@@ -1,0 +1,45 @@
+/* Java & Spring Boot track: shared stage styles (all levels use them) + core lessons.
+ * Every class and id starts with tjavaspring-. */
+.tjavaspring-hd { font: 600 13px/1.3 var(--mono); color: var(--c, var(--muted)); margin-bottom: 6px; white-space: normal; overflow-wrap: anywhere; }
+.tjavaspring-sub { font: 500 12px/1.4 var(--sans); color: var(--muted); margin-top: 4px; }
+.tjavaspring-code { font: 500 12px/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); }
+.tjavaspring-code.tjavaspring-dim { color: var(--muted); }
+.tjavaspring-note {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 9px;
+  font: 500 13px/1.4 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.tjavaspring-log {
+  box-sizing: border-box; padding: 7px 11px; border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere;
+  font: 500 11.5px/1.45 var(--mono); color: var(--text);
+  border-left: 4px solid var(--c, var(--gray));
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  box-shadow: 0 8px 20px -14px rgba(15, 20, 40, .45);
+}
+.tjavaspring-region {
+  box-sizing: border-box; border: 1.5px dashed var(--line-strong); border-radius: 16px;
+  background: color-mix(in srgb, var(--c, var(--surface-2)) 8%, transparent);
+}
+.tjavaspring-region > .tjavaspring-rl { position: absolute; top: 8px; left: 12px; font: 600 11px/1.2 var(--mono); color: var(--muted); letter-spacing: .04em; }
+.tjavaspring-big { font: 700 30px/1 var(--mono); color: var(--c, var(--text)); text-align: center; }
+.tjavaspring-cap { font: 500 12px/1.3 var(--sans); color: var(--muted); text-align: center; margin-top: 4px; }
+.stage .field.tjavaspring-hot { background: color-mix(in srgb, var(--amber) 22%, transparent); box-shadow: inset 0 0 0 1.5px var(--amber); }
+.stage .field.tjavaspring-bad { background: color-mix(in srgb, var(--red) 16%, transparent); box-shadow: inset 0 0 0 1.5px var(--red); }
+.stage .field.tjavaspring-good { background: color-mix(in srgb, var(--green) 16%, transparent); box-shadow: inset 0 0 0 1.5px var(--green); }
+.stage .field.tjavaspring-off { opacity: .35; }
+.stage .wire.tjavaspring-ok { stroke: var(--green); }
+.stage .wire.tjavaspring-err { stroke: var(--red); }
+.stage .wire.tjavaspring-blue { stroke: var(--blue); }
+.stage .wire.tjavaspring-amber { stroke: var(--amber); }
+.stage .chip.tjavaspring-x { text-decoration: line-through; opacity: .55; }
+.stage .tjavaspring-strike { text-decoration: line-through; opacity: .5; }
+.tjavaspring-bar { position: relative; height: 14px; border-radius: 7px; background: color-mix(in srgb, var(--c, var(--gray)) 14%, transparent); }
+.tjavaspring-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 7px; background: var(--c, var(--gray)); transition: width var(--t); }
+.tjavaspring-slot {
+  display: inline-block; width: 22px; height: 22px; margin: 2px; border-radius: 5px; vertical-align: middle;
+  background: color-mix(in srgb, var(--c, var(--gray)) 30%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 70%, transparent); transition: background-color var(--t), border-color var(--t);
+}
+.tjavaspring-row { display: flex; align-items: center; gap: 8px; font: 500 12.5px/1.3 var(--sans); }
+.tjavaspring-json { font: 500 12px/1.45 var(--mono); white-space: pre; color: var(--text); }

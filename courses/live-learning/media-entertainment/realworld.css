@@ -1,0 +1,6 @@
+/* Media & Entertainment track: Real-world lessons (ids mdr-). Kit classes mde- live in core.css. */
+.mdr-lv-capline { background: repeating-linear-gradient(to right, var(--red) 0 8px, transparent 8px 14px); z-index: 4; }
+#mdr-lv-capl { color: var(--red); font-weight: 700; }
+#mdr-pc-tbl td, #mdr-pc-tbl th { padding: 5px 6px; }
+#mdr-gl-con .mde-li, #mdr-gl-rec .mde-li { margin-top: 6px; }
+.mdr-gl-v { z-index: 5; }

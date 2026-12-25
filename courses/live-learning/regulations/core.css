@@ -1,0 +1,76 @@
+/* Industry Regulations Overview track: shared stage kit (rgl-*, used by all four levels) + Foundations (rgl1-*).
+ * Tone classes (gray/blue/green/red/amber/purple) set --c; these rules only read it. */
+
+.rgl-off { display: none !important; }
+
+/* node: a system, a person or a document, with an icon */
+.rgl-node { text-align: center; padding: 8px 8px 9px; z-index: 2; }
+.rgl-node .rgl-ico { display: block; font-style: normal; font-size: 26px; line-height: 1.1; }
+.rgl-node b { display: block; font: 700 13.5px/1.25 var(--sans); color: var(--text); margin-top: 3px; }
+.rgl-node small { display: block; font: 500 11.5px/1.25 var(--mono); color: var(--muted); margin-top: 3px; }
+
+/* list rows inside a card */
+.rgl-row {
+  display: flex; align-items: flex-start; gap: 7px; padding: 5px 8px; margin-top: 5px; border-radius: 7px;
+  font: 500 12.5px/1.3 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent);
+  transition: background-color var(--t), opacity var(--t), box-shadow var(--t);
+}
+.rgl-row > i {
+  flex: none; display: flex; align-items: center; justify-content: center; min-width: 19px; height: 19px; padding: 0 3px;
+  border-radius: 10px; box-sizing: border-box; font: 800 11px/1 var(--mono); font-style: normal;
+  color: var(--badge-ink); background: var(--c, var(--gray));
+}
+.rgl-row > span { flex: 1; min-width: 0; }
+.rgl-row > em { flex: none; font: 600 11.5px/1.3 var(--mono); font-style: normal; color: var(--muted); }
+.rgl-row.rgl-hot { box-shadow: inset 3px 0 0 var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 22%, var(--card)); }
+.rgl-row.rgl-dim { opacity: .4; }
+.rgl-row.rgl-x > span { text-decoration: line-through; text-decoration-color: var(--red); }
+
+/* small status tag */
+.rgl-tag {
+  font: 700 12px/1.1 var(--mono); text-align: center; padding: 5px 9px; border-radius: 999px; z-index: 4;
+  color: var(--badge-ink); background: var(--c, var(--gray)); box-shadow: 0 6px 14px -8px var(--c, var(--gray));
+}
+.rgl-note { font: 500 12px/1.35 var(--sans); color: var(--muted); }
+.rgl-note b { color: var(--text); }
+
+/* bars: label | track | value */
+.rgl-bar { display: grid; grid-template-columns: 104px 1fr 62px; align-items: center; gap: 8px; margin-top: 8px; }
+.rgl-bar > span { font: 500 12px/1.2 var(--sans); color: var(--text); }
+.rgl-bar > b { font: 700 12.5px/1 var(--mono); color: var(--text); text-align: right; }
+.rgl-track { position: relative; height: 14px; border-radius: 7px; background: var(--surface-2); }
+.rgl-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 7px; background: var(--c, var(--gray)); transition: width calc(.9s / var(--spd)) ease; }
+
+/* timeline: an axis with markers placed by percent */
+.rgl-axis { position: relative; height: 4px; border-radius: 2px; background: var(--line-strong); margin: 30px 28px 34px; }
+.rgl-mk { position: absolute; top: -7px; width: 0; transition: left calc(.8s / var(--spd)) ease, opacity var(--t); }
+.rgl-mk::before { content: ''; position: absolute; left: -8px; top: 0; width: 16px; height: 16px; border-radius: 50%; box-sizing: border-box;
+  background: var(--card); border: 3px solid var(--c, var(--gray)); }
+.rgl-mk > b { position: absolute; left: 0; transform: translateX(-50%); top: -22px; white-space: nowrap; font: 700 11px/1.1 var(--mono); color: var(--c, var(--text)); }
+.rgl-mk > small { position: absolute; left: 0; transform: translateX(-50%); top: 22px; white-space: nowrap; font: 500 11px/1.2 var(--sans); color: var(--text); }
+.rgl-mk.rgl-mk-l > b, .rgl-mk.rgl-mk-l > small { transform: translateX(-7px); }
+.rgl-mk.rgl-mk-r > b, .rgl-mk.rgl-mk-r > small { transform: translateX(calc(-100% + 7px)); }
+.rgl-span { position: absolute; top: -3px; height: 10px; border-radius: 5px; background: color-mix(in srgb, var(--c, var(--gray)) 45%, transparent); transition: width calc(.9s / var(--spd)) ease; }
+
+/* ---------- Foundations (rgl1-) ---------- */
+.rgl1-law { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 4px; }
+.rgl1-law > div { border-radius: 8px; padding: 6px 6px 7px; text-align: center; font: 500 11.5px/1.3 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent); }
+.rgl1-law > div b { display: block; font: 700 12.5px/1.25 var(--sans); margin-bottom: 3px; }
+
+.rgl1-rec .rgl-row > em { min-width: 64px; text-align: right; }
+.rgl1-mix { font: 600 12.5px/1.35 var(--mono); color: var(--text); text-align: center; }
+
+/* consent banner mock-up */
+.rgl1-ban { font: 500 12.5px/1.35 var(--sans); color: var(--text); }
+.rgl1-box { display: flex; align-items: flex-start; gap: 7px; margin-top: 7px; }
+.rgl1-box > i { flex: none; width: 16px; height: 16px; border-radius: 4px; box-sizing: border-box; border: 2px solid var(--line-strong);
+  font: 800 11px/12px var(--mono); font-style: normal; text-align: center; color: var(--badge-ink); }
+.rgl1-box.rgl1-on > i { background: var(--blue); border-color: var(--blue); }
+.rgl1-box.rgl1-on > i::before { content: '✓'; }
+.rgl1-btns { display: flex; gap: 8px; margin-top: 10px; }
+.rgl1-btns > span { flex: 1; text-align: center; padding: 6px 4px; border-radius: 8px; font: 700 12px/1.2 var(--sans); }
+.rgl1-big { background: var(--blue); color: var(--badge-ink); }
+.rgl1-tiny { color: var(--muted); font-weight: 500 !important; font-size: 10.5px !important; text-decoration: underline; }
+.rgl1-same { background: color-mix(in srgb, var(--blue) 16%, var(--card)); color: var(--text); border: 1.5px solid var(--blue); }

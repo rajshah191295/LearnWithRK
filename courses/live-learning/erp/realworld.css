@@ -1,0 +1,26 @@
+/* ERP Basics — Real world lessons (realworld.js). Every class and id starts with terp-.
+ * Shared stage styles live in core.css; chains, tables and bars in intermediate.css / advanced.css. */
+
+/* a Japanese term: kanji · reading */
+.terp-jp { font: 700 13.5px/1.3 var(--sans); color: var(--text); }
+.terp-ro { font: 500 11.5px/1.3 var(--mono); color: var(--c, var(--accent)); margin-left: 4px; }
+
+/* year timeline */
+.terp-axis { box-sizing: border-box; border-top: 2px solid var(--line-strong); }
+.terp-yr { font: 600 12px/1.2 var(--mono); color: var(--muted); text-align: center; }
+.terp-mark { box-sizing: border-box; border-left: 3px solid var(--c, var(--gray)); padding: 2px 0 2px 8px; font: 600 12px/1.3 var(--sans); color: var(--text); white-space: normal; }
+.terp-mark b { color: var(--c, var(--text)); display: block; font: 700 12.5px/1.3 var(--mono); }
+.terp-span { box-sizing: border-box; border-radius: 6px; display: flex; align-items: center; padding: 0 8px; font: 600 12px/1.2 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 30%, var(--card)); border: 1.5px solid var(--c, var(--gray)); white-space: nowrap; }
+
+/* mark that ends at its line (border on the right) */
+.terp-mark.terp-r { border-left: 0; border-right: 3px solid var(--c, var(--gray)); padding: 2px 8px 2px 0; text-align: right; }
+
+/* runbook / timeline rows */
+.terp-rb { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; font: 500 12.5px/1.3 var(--sans); margin-top: 4px; }
+.terp-rb i { font: 600 12px/1.3 var(--mono); font-style: normal; color: var(--muted); white-space: nowrap; }
+.terp-rb span { color: var(--muted); }
+.terp-rb .terp-now { color: var(--text); font-weight: 700; }
+.terp-rb i.terp-now { color: var(--accent); }
+.terp-rb .terp-red { color: var(--red); font-weight: 700; }
+.terp-rb .terp-past { color: var(--text); }

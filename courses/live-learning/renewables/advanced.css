@@ -1,0 +1,37 @@
+/* Renewable Energy track: Advanced visuals (storage, curtailment, FIT/FIP/PPA, AI). Every class and id starts with rnw-.
+ * Shared pieces (bars, lines, chips, notes, legend) live in core.css and intermediate.css. */
+
+/* ---------- 8. storage ---------- */
+.rnw-price { fill: color-mix(in srgb, var(--amber) 70%, var(--card)); }
+.rnw-price.rnw-chg { fill: var(--blue); } .rnw-price.rnw-dis { fill: var(--green); }
+.rnw-band { transition: opacity var(--t); }
+.rnw-bandc { fill: color-mix(in srgb, var(--blue) 16%, transparent); }
+.rnw-bandd { fill: color-mix(in srgb, var(--green) 16%, transparent); }
+.rnw-batt { position: relative; height: 70px; margin: 4px 0 8px; border: 3px solid var(--blue); border-radius: 10px; overflow: hidden;
+  background: color-mix(in srgb, var(--surface-2) 70%, transparent); }
+.rnw-batt::after { content: ''; position: absolute; right: -3px; top: 24px; width: 6px; height: 18px; background: var(--blue); border-radius: 0 3px 3px 0; }
+.rnw-soc { position: absolute; left: 0; bottom: 0; width: 100%; height: 0; background: linear-gradient(0deg, var(--green), color-mix(in srgb, var(--green) 60%, var(--card)));
+  transition: height calc(1.2s / var(--spd)) ease; }
+.rnw-batt span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 800 20px var(--mono); color: var(--text); }
+
+/* ---------- 9. curtailment ---------- */
+.rnw-cut { fill: var(--amber); opacity: .35; transition: fill var(--t), opacity var(--t); }
+.rnw-cuton .rnw-cut { fill: var(--red); opacity: .9; }
+.rnw-row { display: flex; gap: 8px; align-items: baseline; font: 500 12px/1.25 var(--sans); color: var(--text); margin-top: 4px; }
+.rnw-row b { flex: none; width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  font: 700 11px var(--mono); color: var(--badge-ink); background: var(--c); }
+
+/* ---------- 10. FIT / FIP / PPA ---------- */
+.rnw-li { font: 500 12px/1.25 var(--sans); color: var(--text); padding: 3px 8px; margin-top: 4px; border-radius: 7px;
+  background: color-mix(in srgb, var(--c) 11%, transparent); }
+.rnw-mkt { fill: var(--blue); } .rnw-prem { fill: var(--green); }
+.rnw-km { --c: var(--blue); } .rnw-kp { --c: var(--green); }
+.rnw-mark.rnw-gray { stroke: var(--muted); }
+.rnw-tab { display: grid; grid-template-columns: 1.1fr 1fr 1.2fr 1.2fr; gap: 6px; margin-top: 5px; }
+.rnw-tab span { font: 500 12.5px/1.3 var(--sans); color: var(--text); padding: 6px 8px; border-radius: 7px; background: color-mix(in srgb, var(--c) 9%, transparent); }
+.rnw-tab span:first-child { font-weight: 700; }
+.rnw-th span { font: 700 13px var(--mono); background: transparent; }
+
+/* ---------- 11. AI ---------- */
+.rnw-inv { fill: var(--blue); }
+.rnw-inv.rnw-warn { fill: var(--amber); } .rnw-inv.rnw-flag { fill: var(--red); }

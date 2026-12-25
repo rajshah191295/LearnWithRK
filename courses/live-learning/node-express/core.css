@@ -1,0 +1,82 @@
+/* Node.js & Express APIs track. Every class and id starts with nx-.
+ * Part 1 — shared pieces used by all four levels (nx-note, nx-row, nx-term, nx-bar, nx-box, nx-tag).
+ * Part 2 — Foundations lessons only (nx-a-).
+ * Tone classes (gray/blue/green/red/amber/purple) set --c; these rules read it with a fallback. */
+
+/* ---------- shared: dashed explanation note ---------- */
+.nx-note {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 8px;
+  font: 500 13px/1.4 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.nx-note b { color: var(--text); }
+.nx-note code { font: 600 12px/1 var(--mono); }
+
+/* ---------- shared: toned row (one line of a table, queue item, log entry) ---------- */
+.nx-row {
+  display: flex; align-items: center; gap: 8px; box-sizing: border-box; padding: 0 10px; border-radius: 9px; color: var(--text);
+  font: 500 13px/1.2 var(--mono); white-space: nowrap; overflow: hidden;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+  transition: opacity var(--t), border-color var(--t), background-color var(--t), box-shadow var(--t), left var(--t), top var(--t);
+}
+.nx-row small { font: 500 11px/1 var(--mono); color: var(--muted); }
+.nx-row .nx-r { margin-left: auto; font-weight: 700; }
+
+/* ---------- shared: small boxed component (server, queue, middleware…) ---------- */
+.nx-box {
+  box-sizing: border-box; padding: 8px 10px; border-radius: 12px; text-align: center; color: var(--text);
+  font: 600 13px/1.25 var(--mono);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  transition: opacity var(--t), border-color var(--t), background-color var(--t), box-shadow var(--t), left var(--t), top var(--t), transform var(--t);
+}
+.nx-box small { display: block; margin-top: 3px; font: 500 11px/1.25 var(--sans); color: var(--muted); }
+
+/* ---------- shared: filled tag ---------- */
+.nx-tag {
+  display: inline-block; font: 700 11.5px/1 var(--mono); padding: 4px 7px; border-radius: 6px; white-space: nowrap;
+  background: var(--c, var(--gray)); color: var(--badge-ink);
+}
+
+/* ---------- shared: terminal / log panel ---------- */
+.nx-term {
+  box-sizing: border-box; padding: 10px 12px; border-radius: 10px; overflow: hidden;
+  background: #151a24; color: #d6deeb; border: 1.5px solid #2a3242;
+  font: 500 12px/1.55 var(--mono); white-space: pre;
+}
+.nx-term .hd { color: #8b95a8; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+.nx-term i { font-style: normal; color: #7f8aa0; }
+.nx-term b { color: #7ee2a8; font-weight: 600; }
+.nx-term em { font-style: normal; color: #ff8f8f; }
+.nx-term u { text-decoration: none; color: #ffd27a; }
+
+/* ---------- shared: horizontal bar (set width of <i> with a.css(id, 'width', '40%')) ---------- */
+.nx-bar { display: block; height: 10px; border-radius: 99px; overflow: hidden; background: color-mix(in srgb, var(--c, var(--gray)) 16%, transparent); }
+.nx-bar i { display: block; height: 100%; width: 0; border-radius: 99px; background: var(--c, var(--gray)); transition: width calc(.6s / var(--spd)) ease; }
+
+/* ======================= Foundations (nx-a-) ======================= */
+.nx-a-stack { display: flex; flex-direction: column; gap: 5px; }
+.nx-a-slot {
+  box-sizing: border-box; height: 28px; padding: 0 8px; border-radius: 7px; display: flex; align-items: center;
+  font: 600 12px/1 var(--mono); white-space: nowrap; overflow: hidden;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.nx-a-loop {
+  box-sizing: border-box; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-align: center;
+  font: 700 14px/1.25 var(--mono); color: var(--text);
+  border: 3px dashed color-mix(in srgb, var(--c, var(--blue)) 70%, transparent);
+  background: color-mix(in srgb, var(--c, var(--blue)) 8%, var(--card));
+}
+.nx-a-loop.nx-a-spin { animation: ll-spin calc(6s / var(--spd)) linear infinite; }
+.nx-a-file { font: 500 12px/1.5 var(--mono); white-space: pre; text-align: left; }
+.nx-a-file b { color: var(--c, var(--text)); }
+.nx-a-tl { position: relative; box-sizing: border-box; height: 34px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 8%, transparent); }
+.nx-a-seg {
+  position: absolute; top: 4px; height: 26px; box-sizing: border-box; border-radius: 6px; overflow: hidden;
+  font: 600 11px/26px var(--mono); text-align: center; white-space: nowrap; color: var(--badge-ink);
+  background: var(--c, var(--gray));
+  transition: width calc(.6s / var(--spd)) ease, left calc(.6s / var(--spd)) ease, opacity var(--t);
+}

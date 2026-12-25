@@ -1,0 +1,7 @@
+/* pro lessons: every class and id starts with thrtech- */
+.thrtech-mid { text-align: center; }
+.thrtech-yrc { text-align: center; }
+.thrtech-yrc b { font-size: 15px; }
+[id^="thrtech-yr-m"] b { font-size: 13px; }
+[id^="thrtech-in-p"] b { font-size: 12.5px; }
+.thrtech-slip .field { font-size: 12.5px; padding: 5px 8px; }

@@ -1,0 +1,21 @@
+/* Real world lessons: every class and id starts with tlocalmodel- (shared pieces live in core.css). */
+.tlocalmodel-mono { margin-top: 8px; font: 600 12.5px/1.35 var(--mono); color: var(--text); }
+.tlocalmodel-masked { padding: 4px 6px; border-radius: 6px; background: color-mix(in srgb, var(--green) 18%, var(--card)); }
+.tlocalmodel-bars { display: flex; align-items: flex-end; gap: 14px; height: 96px; margin-top: 12px; padding: 0 8px; }
+.tlocalmodel-bars i {
+  position: relative; flex: 1; border-radius: 5px 5px 0 0; background: color-mix(in srgb, var(--blue) 60%, var(--card));
+  transition: height calc(.6s / var(--spd)) ease;
+}
+.tlocalmodel-bars i.hi { background: var(--red); }
+.tlocalmodel-bars b { position: absolute; top: -17px; left: 0; right: 0; text-align: center; font: 700 11px/1 var(--mono); color: var(--text); }
+.tlocalmodel-ev {
+  box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 4px 10px;
+  border-radius: 9px; border: 1.5px solid var(--line-strong); background: var(--card);
+  font: 500 11.5px/1.25 var(--sans); color: var(--text); transition: opacity var(--t);
+}
+.tlocalmodel-ev b { font: 700 11.5px/1 var(--mono); color: var(--accent); }
+.tlocalmodel-ev.dim { opacity: .3; }
+.tlocalmodel-erdot { transition: background-color var(--t); }
+.tlocalmodel-erk { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin: 0 4px 0 8px; background: var(--c, var(--gray)); vertical-align: -1px; }
+.tlocalmodel-erk:first-child { margin-left: 0; }
+.tlocalmodel-ol { margin: 6px 0 0; padding-left: 20px; font: 500 12.5px/1.5 var(--sans); color: var(--text); }

@@ -1,0 +1,63 @@
+/* User Research track, Advanced stage visuals (advanced.js). Every class and id starts with uxr3-. */
+.uxr3-off { display: none !important; }
+.uxr3-cap { font: 500 12px/1.3 var(--mono); color: var(--muted); margin-top: 7px; }
+.uxr3-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.uxr3-li { font: 500 13px/1.3 var(--sans); padding: 4px 7px; margin-top: 5px; border-radius: 7px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); }
+
+/* sticky notes */
+.uxr3-note {
+  --c: var(--amber);
+  box-sizing: border-box; min-height: 50px; padding: 5px 7px 4px; border-radius: 4px 4px 10px 4px;
+  background: color-mix(in srgb, var(--c) 24%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c) 60%, transparent);
+  box-shadow: 0 6px 12px -8px rgba(15, 20, 40, .5); z-index: 2;
+}
+.uxr3-note span { display: block; font: 500 11.5px/1.25 var(--sans); color: var(--text); }
+.uxr3-note b { display: block; text-align: right; font: 700 10.5px/1.1 var(--mono); color: var(--muted); }
+.uxr3-note.uxr3-loud { box-shadow: 0 0 0 3px var(--red); }
+.uxr3-gh {
+  box-sizing: border-box; padding: 8px 10px; border-radius: 10px; text-align: center;
+  font: 700 13.5px/1.25 var(--sans); color: var(--text);
+  border: 2px solid var(--c); background: color-mix(in srgb, var(--c) 16%, var(--card));
+}
+.uxr3-cnt { text-align: center; font: 500 12.5px/1.3 var(--mono); color: var(--muted); padding: 5px; border-radius: 8px; transition: box-shadow var(--t), background-color var(--t); }
+.uxr3-cnt b { color: var(--text); }
+.uxr3-cnt.uxr3-big { box-shadow: 0 0 0 2px var(--amber); }
+.uxr3-cnt.uxr3-win { background: color-mix(in srgb, var(--green) 16%, transparent); box-shadow: 0 0 0 2px var(--green); }
+.uxr3-ins { display: flex; gap: 10px; }
+.uxr3-ins > div { flex: 1; font: 500 13px/1.3 var(--sans); color: var(--text); padding: 6px 8px; border-radius: 8px; background: color-mix(in srgb, var(--purple) 10%, transparent); }
+.uxr3-ins b { display: block; font: 700 11.5px var(--mono); color: var(--purple); text-transform: uppercase; letter-spacing: .04em; }
+
+/* bias and ethics */
+.uxr3-stage {
+  box-sizing: border-box; padding: 8px 6px; border-radius: 10px; text-align: center;
+  font: 700 13px/1.2 var(--mono); color: var(--text);
+  border: 2px solid var(--line-strong); background: var(--card); transition: border-color var(--t), box-shadow var(--t);
+}
+.uxr3-stage.uxr3-act { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent); }
+.uxr3-sqs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 4px; }
+.uxr3-sq { height: 26px; border-radius: 6px; background: var(--c); font-style: normal; transition: background-color var(--t); }
+.uxr3-lab { font: 600 12px/1.3 var(--sans); color: var(--text); margin-top: 8px; }
+.uxr3-trow { display: flex; justify-content: space-between; align-items: center; font: 500 13px var(--sans); padding: 6px 8px; margin-top: 6px; border-radius: 7px; background: color-mix(in srgb, var(--c) 10%, transparent); }
+.uxr3-trow b { font: 700 18px var(--mono); }
+.uxr3-rec { font: 500 12.5px/1.45 var(--mono); padding: 6px 8px; border-radius: 7px; background: color-mix(in srgb, var(--red) 12%, transparent); }
+.uxr3-rec.uxr3-safe { background: color-mix(in srgb, var(--green) 12%, transparent); }
+
+/* mixed methods */
+.uxr3-frow { display: flex; align-items: center; gap: 8px; margin-top: 6px; padding: 2px 4px; border-radius: 7px; font: 500 12.5px var(--sans); transition: box-shadow var(--t); }
+.uxr3-frow.uxr3-hit { box-shadow: 0 0 0 2px var(--red); }
+.uxr3-frow > span { flex: none; width: 70px; color: var(--muted); }
+.uxr3-frow > b { flex: none; width: 52px; text-align: right; font: 700 12.5px var(--mono); }
+.uxr3-frow > em { flex: none; width: 40px; text-align: right; font: 700 12px var(--mono); font-style: normal; color: var(--red); }
+.uxr3-track { flex: 1; height: 14px; border-radius: 7px; position: relative; background: color-mix(in srgb, var(--text) 8%, transparent); }
+.uxr3-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 7px; background: var(--c, var(--blue)); transition: width calc(.9s / var(--spd)) ease; }
+.uxr3-avs { display: flex; gap: 8px; margin-top: 4px; }
+.uxr3-av {
+  width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 700 12px var(--mono); font-style: normal;
+  border: 2px solid var(--purple); background: color-mix(in srgb, var(--purple) 12%, var(--card)); transition: border-color var(--t), background-color var(--t);
+}
+.uxr3-av.uxr3-stuck { border-color: var(--red); background: color-mix(in srgb, var(--red) 22%, var(--card)); }
+.uxr3-fl { font: 600 12px var(--sans); color: var(--muted); }
+.uxr3-in { font: 600 15px/1 var(--mono); padding: 8px 10px; margin-top: 4px; border-radius: 7px; border: 2px solid var(--red); background: var(--card); }
+.uxr3-in.uxr3-okin { border-color: var(--green); }
+.uxr3-msg { font: 600 12px/1.3 var(--sans); color: var(--red); margin-top: 5px; }
+.uxr3-msg.uxr3-good { color: var(--green); }

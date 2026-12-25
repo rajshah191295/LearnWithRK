@@ -1,0 +1,82 @@
+/* Microservices & Event-driven Architecture track: shared stage pieces (used by every level file).
+ * Every class and id starts with msv-. Tone classes (gray/blue/...) set --c; these rules read it with a fallback. */
+
+/* service box */
+.msv-svc { box-sizing: border-box; padding: 8px 10px; text-align: center; }
+.msv-t { font: 700 14px/1.25 var(--mono); color: var(--c, var(--text)); }
+.msv-s { font: 500 11.5px/1.3 var(--sans); color: var(--muted); margin-top: 3px; min-height: 15px; }
+.msv-svc.msv-down { --c: var(--red); background: color-mix(in srgb, var(--red) 14%, var(--card)); }
+
+/* database tag */
+.msv-db {
+  box-sizing: border-box; text-align: center; padding: 5px 8px; border-radius: 10px 10px 14px 14px;
+  font: 600 12px/1.2 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+
+/* small message / event chip */
+.msv-msg {
+  display: inline-block; box-sizing: border-box; white-space: nowrap;
+  font: 600 11.5px/1 var(--mono); padding: 5px 8px; border-radius: 7px; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+}
+.msv-msg.msv-solid { background: var(--c, var(--gray)); color: var(--badge-ink); border-color: transparent; }
+
+/* explanation note */
+.msv-note {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 9px;
+  font: 500 13px/1.45 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.msv-note b { color: var(--text); }
+
+/* big read-out: label + value */
+.msv-ro {
+  box-sizing: border-box; padding: 6px 10px; border-radius: 9px; text-align: center;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.msv-ro i { display: block; font: 500 11.5px/1.3 var(--sans); font-style: normal; color: var(--muted); }
+.msv-ro b { display: block; font: 700 18px/1.25 var(--mono); color: var(--c, var(--text)); }
+
+/* region (a group of boxes) */
+.msv-reg {
+  box-sizing: border-box; border-radius: 16px;
+  border: 2px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 6%, transparent);
+}
+.msv-reg > span { position: absolute; left: 12px; top: -11px; padding: 1px 7px; border-radius: 6px; background: var(--stage, var(--card));
+  font: 700 12px/1.3 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; }
+
+/* horizontal bar: <span class="msv-bar"><i></i></span> */
+.msv-bar { display: block; height: 12px; border-radius: 6px; background: color-mix(in srgb, var(--c, var(--gray)) 14%, transparent); }
+.msv-bar i { display: block; height: 100%; width: 0; border-radius: 6px; background: var(--c, var(--gray)); transition: width calc(.8s / var(--spd)) ease; }
+
+/* timeline segment */
+.msv-seg {
+  box-sizing: border-box; height: 30px; border-radius: 6px; text-align: center; white-space: nowrap;
+  font: 600 11.5px/30px var(--mono); color: var(--badge-ink); background: var(--c, var(--gray));
+}
+
+/* queue rail */
+.msv-rail {
+  box-sizing: border-box; border-radius: 12px; padding: 0 10px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--purple)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--purple)) 6%, var(--card));
+}
+.msv-rail > span { position: absolute; left: 10px; top: -20px; font: 700 12px/1.3 var(--mono); color: var(--c, var(--purple)); white-space: nowrap; }
+
+/* status mark (✓ / ✗) */
+.msv-mark { font: 800 20px/1 var(--sans); color: var(--c, var(--text)); }
+
+/* weight on an edge */
+.msv-w { font: 700 11.5px/1 var(--mono); padding: 3px 6px; border-radius: 6px; background: var(--card); color: var(--c, var(--text));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent); white-space: nowrap; }
+
+.stage .wire.msv-hot { stroke: var(--red); }
+.stage .wire.msv-ok { stroke: var(--green); }
+.stage .wire.msv-cold { stroke: var(--line-strong); opacity: .45; }
+.stage .wire.msv-async { stroke: var(--purple); stroke-dasharray: .03 .02; stroke-dashoffset: 0; }

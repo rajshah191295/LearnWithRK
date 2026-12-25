@@ -1,0 +1,15 @@
+/* Spark & Big Data track: Advanced lessons. Every class starts with tspark-. Shared styles are in core.css. */
+
+/* one segment of the executor memory bar (memory-spill lesson) */
+.tspark-seg {
+  box-sizing: border-box; display: flex; align-items: center; justify-content: center;
+  border-radius: 6px; font: 700 11.5px/1 var(--mono); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 70%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 22%, var(--card));
+}
+#tspark-mm-ov { border-style: dashed; }
+
+/* count + status in a streaming window (streaming-watermarks lesson) */
+.tspark-swc { position: absolute; left: 0; right: 0; top: 34px; text-align: center; }
+.tspark-swc b { display: block; font: 700 30px/1.1 var(--mono); color: var(--text); }
+.tspark-swc span { display: block; margin-top: 4px; font: 600 11px/1.2 var(--sans); color: var(--c, var(--muted)); white-space: nowrap; }

@@ -1,0 +1,21 @@
+/* Transportation & Railways: Intermediate (mid) lessons. Shared stage classes live in core.css.
+ * Every class and id starts with trailways-. */
+.trailways-st { font: 600 12px/1.2 var(--mono); color: var(--text); white-space: nowrap; }
+.trailways-st small { color: var(--muted); font-weight: 500; }
+.trailways-hl { box-sizing: border-box; border-top: 1px solid color-mix(in srgb, var(--line-strong) 55%, transparent); z-index: 1; }
+.trailways-x {
+  box-sizing: border-box; z-index: 8; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font: 800 13px/1 var(--sans); color: #fff; background: var(--c, var(--red)); box-shadow: 0 0 0 5px color-mix(in srgb, var(--c, var(--red)) 30%, transparent);
+}
+.trailways-gb {
+  box-sizing: border-box; border-radius: 5px; display: flex; align-items: center; justify-content: center; text-align: center;
+  font: 600 11px/1.1 var(--mono); color: var(--text); white-space: nowrap; z-index: 3;
+  background: color-mix(in srgb, var(--c, var(--blue)) 34%, var(--card)); border: 1.5px solid var(--c, var(--blue));
+}
+.trailways-depot { box-sizing: border-box; border-radius: 12px; border: 1.5px dashed var(--line-strong); background: color-mix(in srgb, var(--amber) 6%, transparent); padding: 6px 10px; }
+.trailways-depot b { font: 700 12.5px/1.2 var(--mono); color: var(--muted); }
+.trailways-od { border-collapse: collapse; font: 600 12px/1.2 var(--mono); width: 100%; margin-top: 4px; }
+.trailways-od td, .trailways-od th { border: 1px solid var(--line); padding: 5px 6px; text-align: center; color: var(--text); }
+.trailways-od th { color: var(--muted); font-weight: 600; }
+.trailways-od td.trailways-hot { background: color-mix(in srgb, var(--red) 24%, transparent); }
+.trailways-loop { box-sizing: border-box; border: 6px solid var(--line-strong); border-radius: 60px; z-index: 1; }

@@ -392,7 +392,7 @@
   var SA_T = { intent: 'change_address', p: 0.96, urgency: 'medium' };
   var SA_KB = [
     { t: 'Change a delivery address', s: 0.92 },
-    { t: 'Order change cut-off times', s: 0.81 },
+    { t: 'Order change deadlines', s: 0.81 },
     { t: 'Track your parcel', s: 0.55 },
     { t: 'Refunds and returns', s: 0.31 }
   ];

@@ -1,0 +1,76 @@
+{
+  "id": "glove",
+  "kind": "paper",
+  "year": 2014,
+  "authors": "Pennington, Socher & Manning",
+  "org": "Stanford University",
+  "venue": "EMNLP 2014",
+  "url": "https://aclanthology.org/D14-1162/",
+  "family": "deep-learning",
+  "builds": ["word2vec"],
+  "tracks": ["nlp", "neural", "ai"],
+  "title": ["GloVe: Global Vectors for Word Representation", "GloVe: Global Vectors for Word Representation"],
+  "short": ["GloVe", "GloVe"],
+  "one": [
+    "Word vectors learned from a table of how often words appear near each other worked as well as or better than word2vec, and the method explained why vector arithmetic on words works.",
+    "単語どうしが近くに現れる回数の表から学んだ単語ベクトルが、word2vec と同等以上に働くことを示し、単語ベクトルの足し算・引き算がうまくいく理由も説明しました。"
+  ],
+  "problem": [
+    "There were two kinds of word vectors. Count-based methods, such as factorising a big co-occurrence matrix, used statistics from the whole corpus but did poorly on analogy tasks. Window-based methods like word2vec did well on analogies but only looked at one small window at a time and never used the global counts directly.",
+    "当時、単語ベクトルには 2 つの流れがありました。共起行列を分解するようなカウント型の手法はコーパス全体の統計を使えるものの、類推タスクは苦手でした。word2vec のような窓型の手法は類推に強い一方、一度に小さな窓しか見ず、全体の集計を直接は使っていませんでした。"
+  ],
+  "idea": [
+    "The meaning of a word shows up in **ratios** of co-occurrence probabilities: how much more likely one context word is near word A than near word B. GloVe trains vectors so that the dot product of two word vectors matches the logarithm of how often they occur together. This joins the global counts of the first family with the vector space of the second.",
+    "単語の意味は共起確率の**比**に現れます。つまり、ある文脈語が単語 A の近くに現れる確率が単語 B の近くと比べてどれだけ高いか、です。GloVe は、2 つの単語ベクトルの内積が、それらが一緒に現れる回数の対数に一致するようにベクトルを学習します。これにより、1 つめの流れの全体集計と、2 つめの流れのベクトル空間を組み合わせました。"
+  ],
+  "how": [
+    ["Scan the whole corpus once and build a **co-occurrence matrix**: for each pair of words, count how often they appear within a window, giving closer words more weight.", "コーパス全体を 1 度読み、**共起行列**を作ります。単語の組ごとに窓の中で一緒に現れた回数を数え、近い位置の語ほど大きく数えます。"],
+    ["Give every word two vectors (one as the centre word, one as a context word) plus a bias for each.", "各単語に 2 つのベクトル（中心語としてのものと文脈語としてのもの）と、それぞれのバイアスを持たせます。"],
+    ["Train with a **weighted least-squares** loss: the dot product plus biases should equal the log of the count for that pair.", "**重み付き最小二乗**の損失で学習します。内積とバイアスの和が、その組の回数の対数に等しくなるようにします。"],
+    ["A weighting function lowers the influence of rare pairs, which are noisy, and caps the influence of very frequent pairs such as those with \"the\".", "重み関数で、ノイズの多いまれな組の影響を小さくし、\"the\" を含む組のような非常に多い組の影響には上限を設けます。"],
+    ["Pairs that never occur are skipped, so training only touches the non-zero cells of the matrix; at the end the two vectors of each word are added together.", "一度も現れない組は飛ばすので、学習では行列の 0 でないセルだけを扱います。最後に各単語の 2 つのベクトルを足し合わせます。"]
+  ],
+  "results": [
+    ["On the word analogy test (\"king is to queen as man is to ?\") GloVe scored higher than word2vec and other methods trained on similar data.", "単語の類推テスト（「king に対する queen は、man に対する何か」）で、同程度のデータで学習した word2vec や他の手法より高い正解率を出しました。"],
+    ["It also did well on word similarity tests and helped a named-entity recognition system when used as input features.", "単語類似度のテストでもよい結果を出し、入力特徴として使うと固有表現抽出の性能も上がりました。"],
+    ["The authors released ready-made vectors trained on Wikipedia and on very large web crawls, which many later projects used directly.", "著者らは Wikipedia や非常に大きな Web クロールで学習済みのベクトルを公開し、後の多くのプロジェクトがそのまま使いました。"]
+  ],
+  "why": [
+    "GloVe vectors were the standard first layer of NLP models for several years before contextual models like ELMo and BERT. Its view of embeddings as a factorised co-occurrence table still helps people understand what any embedding model is learning.",
+    "GloVe のベクトルは、ELMo や BERT のような文脈を考慮するモデルが現れるまでの数年間、NLP モデルの最初の層として標準的に使われました。埋め込みを共起表の分解として見る考え方は、今もあらゆる埋め込みモデルが何を学んでいるかを理解する助けになります。"
+  ],
+  "limits": [
+    ["Each word gets one vector, so a word with several meanings, like \"bank\", mixes them all together.", "1 つの単語に 1 つのベクトルしかないため、\"bank\" のように複数の意味を持つ語では意味が混ざってしまいます。"],
+    ["Words not in the vocabulary get no vector at all, and the co-occurrence matrix needs a lot of memory for big vocabularies.", "語彙にない単語にはベクトルがなく、語彙が大きいと共起行列に多くのメモリが必要です。"]
+  ],
+  "next": [
+    ["fastText (2016) built word vectors from character pieces, so it could handle new and rare words.", "fastText（2016）は文字の断片から単語ベクトルを作り、新しい語やまれな語も扱えるようにしました。"],
+    ["ELMo (2018) and BERT (2018) gave each word a different vector depending on its sentence.", "ELMo（2018）と BERT（2018）は、文に応じて同じ単語に異なるベクトルを与えました。"]
+  ],
+  "read": [
+    ["Read the table of co-occurrence probability ratios for \"ice\" and \"steam\" first; the whole method grows from it.", "まず \"ice\" と \"steam\" の共起確率の比を示した表を読みましょう。手法全体がそこから生まれています。"],
+    ["Follow the short derivation in section 3 that turns the ratio idea into the loss function.", "比の考え方を損失関数に変える 3 章の短い導出を追ってみましょう。"],
+    ["Look at the plot of the weighting function and ask why rare and very common pairs are treated differently.", "重み関数のグラフを見て、まれな組と非常に多い組をなぜ別に扱うのか考えます。"],
+    ["Read the discussion comparing GloVe with word2vec; it shows the two are closer than they first appear.", "GloVe と word2vec を比べた議論を読みます。両者が見た目ほど違わないことがわかります。"]
+  ],
+  "terms": [
+    {"t": ["Word vector (embedding)", "単語ベクトル（埋め込み）"], "d": ["A list of numbers for a word, placed so that words with similar meanings are close together.", "単語を表す数値の並びで、意味の近い単語どうしが近くに来るように配置されたもの。"]},
+    {"t": ["Co-occurrence matrix", "共起行列"], "d": ["A table that counts how often each pair of words appears near each other in a corpus.", "コーパスの中で単語の組がどれだけ近くに一緒に現れたかを数えた表。"]},
+    {"t": ["Word analogy", "単語の類推"], "d": ["A test where vector arithmetic such as king − man + woman should land near queen.", "king − man + woman が queen の近くになる、といったベクトルの計算で意味の関係を確かめるテスト。"]},
+    {"t": ["Weighted least squares", "重み付き最小二乗"], "d": ["A loss that adds up squared errors but gives each error its own weight.", "誤差の 2 乗を足し合わせるときに、誤差ごとに異なる重みを付ける損失。"]}
+  ],
+  "quiz": [
+    {"q": ["What does GloVe train word vectors to match?", "GloVe は単語ベクトルを何に合わせるように学習しますか？"],
+     "o": [["The next word in a sentence", "文の次の単語"], ["The log of how often two words occur together", "2 つの単語が一緒に現れる回数の対数"], ["The spelling of each word", "各単語のつづり"], ["A label chosen by people", "人が付けたラベル"]],
+     "a": 1,
+     "e": ["The dot product of two word vectors plus biases should equal the log of their co-occurrence count.", "2 つの単語ベクトルの内積とバイアスの和が、共起回数の対数と等しくなるようにします。"]},
+    {"q": ["Why does GloVe use a weighting function in its loss?", "GloVe が損失に重み関数を使うのはなぜですか？"],
+     "o": [["To make training use a GPU", "GPU で学習するため"], ["To translate words into other languages", "単語を他の言語に訳すため"], ["To limit the effect of rare, noisy pairs and very frequent pairs", "まれでノイズの多い組と非常に多い組の影響を抑えるため"], ["To add new words to the vocabulary", "語彙に新しい単語を加えるため"]],
+     "a": 2,
+     "e": ["Rare counts are unreliable and very common pairs would otherwise dominate, so each pair is weighted by its count with a cap.", "まれな回数は当てにならず、非常に多い組は放っておくと支配的になるため、回数に応じた上限付きの重みを付けます。"]},
+    {"q": ["What is a main weakness of GloVe vectors?", "GloVe のベクトルの主な弱点は何ですか？"],
+     "o": [["One vector per word, so different meanings of a word are mixed", "1 語に 1 ベクトルなので、語の異なる意味が混ざる"], ["They cannot be used for analogies", "類推に使えない"], ["They need labelled data", "ラベル付きデータが必要"], ["They only work for English", "英語でしか使えない"]],
+     "a": 0,
+     "e": ["A word like \"bank\" gets one vector whatever the sentence; later contextual models fixed this.", "\"bank\" のような語は文に関係なく 1 つのベクトルになります。後の文脈モデルがこれを解決しました。"]}
+  ]
+}

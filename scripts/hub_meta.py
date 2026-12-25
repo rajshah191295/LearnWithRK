@@ -20,7 +20,8 @@ DICT = os.path.join(ROOT, "scripts", "i18n", "live-learning.ja.json")
 # Tracks added in the latest release. They carry "New" until NEW_UNTIL (home.js removes it after).
 NEW = ["multimodal-ai", "ai-evaluation", "fine-tuning", "generative-media", "voice-ai", "ai-safety",
        "ai-governance", "ai-product", "project-management", "product-management", "system-design",
-       "data-engineering", "finops", "business-japanese", "jlpt-n3", "jlpt-n1", "japanese-it"]
+       "data-engineering", "finops", "business-japanese", "jlpt-n3", "jlpt-n1", "japanese-it",
+       "recsys", "time-series", "vector-db", "typescript", "react", "node-express", "mongodb", "fastapi", "http-web", "api-design", "testing", "clean-code", "linux-shell", "docker-k8s", "prompt-engineering", "ai-apis", "mcp-tooling", "ai-everyday-work", "ai-literacy", "jlpt-n5", "jlpt-n4", "jlpt-n2", "learn-a-domain", "erp", "crm", "regulations", "ai-by-industry", "retail", "ecommerce", "power-plants", "renewables", "power-grid", "healthcare", "banking", "insurance", "manufacturing", "logistics", "it-services"]
 NEW_UNTIL = "2027-01-31"
 
 # What a learner should know first (English, Japanese). None = nothing needed.
@@ -80,15 +81,183 @@ NEEDS = {
     "japanese-it": ("Japanese at about N4", "N4 程度の日本語"),
     "jlpt-n3": ("Japanese at N4 level", "N4 レベルの日本語"),
     "jlpt-n1": ("Japanese at N2 level", "N2 レベルの日本語"),
+    "recsys": ("Python basics, Statistics", "Python の基礎、統計"),
+    "time-series": ("Python basics, Statistics", "Python の基礎、統計"),
+    "vector-db": ("Python basics; Transformers &amp; LLMs helps", "Python の基礎。Transformer &amp; LLM を先に見ると理解しやすい"),
+    "typescript": ("JavaScript basics", "JavaScript の基礎"),
+    "react": ("JavaScript basics (functions, arrays, objects)", "JavaScript の基礎（関数・配列・オブジェクト）"),
+    "node-express": ("JavaScript basics (functions, objects, async/await)", "JavaScript の基礎（関数・オブジェクト・async/await）"),
+    "mongodb": ("JavaScript basics; Databases &amp; SQL helps", "JavaScript の基礎。データベースと SQL を先に見ると理解しやすい"),
+    "fastapi": ("Python basics", "Python の基礎"),
+    "http-web": NONE,
+    "api-design": ("HTTP &amp; Web Basics", "HTTP と Web の基礎"),
+    "testing": ("Python basics", "Python の基礎"),
+    "clean-code": ("Python basics", "Python の基礎"),
+    "linux-shell": NONE,
+    "docker-k8s": ("Linux &amp; Shell", "Linux とシェル"),
+    "prompt-engineering": NONE,
+    "ai-apis": ("Python basics; Transformers &amp; LLMs helps", "Python の基礎。Transformer &amp; LLM を先に見ると理解しやすい"),
+    "mcp-tooling": ("Python basics, Building with AI APIs", "Python の基礎、AI API で作る"),
+    "ai-everyday-work": NONE,
+    "ai-literacy": NONE,
+    "jlpt-n5": NONE,
+    "jlpt-n4": ("Japanese at N5 level", "N5 レベルの日本語"),
+    "jlpt-n2": ("Japanese at N3 level", "N3 レベルの日本語"),
+    "learn-a-domain": NONE,
+    "erp": NONE,
+    "crm": NONE,
+    "regulations": NONE,
+    "ai-by-industry": NONE,
+    "retail": NONE,
+    "ecommerce": NONE,
+    "power-plants": NONE,
+    "renewables": ("MW vs MWh and basic percentages; no code", "MW と MWh の違い、基本的な割合の計算。コードは不要"),
+    "power-grid": NONE,
+    "healthcare": NONE,
+    "banking": NONE,
+    "insurance": NONE,
+    "manufacturing": NONE,
+    "logistics": NONE,
+    "it-services": NONE,
+    "fmcg": NONE,  # added by new_track.py
+    "food-beverage": NONE,  # added by new_track.py
+    "fashion": NONE,  # added by new_track.py
+    "hospitality": NONE,  # added by new_track.py
+    "travel-airlines": NONE,  # added by new_track.py
+    "electricity-markets": NONE,  # added by new_track.py
+    "oil-gas": NONE,  # added by new_track.py
+    "water-utilities": NONE,  # added by new_track.py
+    "hydrogen-gx": NONE,  # added by new_track.py
+    "health-insurance": NONE,  # added by new_track.py
+    "pharma": NONE,  # added by new_track.py
+    "medical-devices": NONE,  # added by new_track.py
+    "digital-health": NONE,  # added by new_track.py
+    "elderly-care": NONE,  # added by new_track.py
+    "health-data-privacy": NONE,  # added by new_track.py
+    "payments": NONE,  # added by new_track.py
+    "capital-markets": NONE,  # added by new_track.py
+    "wealth-management": NONE,  # added by new_track.py
+    "fintech": NONE,  # added by new_track.py
+    "accounting-tax": NONE,  # added by new_track.py
+    "automotive": NONE,  # added by new_track.py
+    "semiconductors": NONE,  # added by new_track.py
+    "chemicals": NONE,  # added by new_track.py
+    "smart-factory": NONE,  # added by new_track.py
+    "construction-realestate": NONE,  # added by new_track.py
+    "aerospace": NONE,  # added by new_track.py
+    "supply-chain": NONE,  # added by new_track.py
+    "railways": NONE,  # added by new_track.py
+    "shipping-ports": NONE,  # added by new_track.py
+    "maas": NONE,  # added by new_track.py
+    "government": NONE,  # added by new_track.py
+    "edtech": NONE,  # added by new_track.py
+    "smart-cities": NONE,  # added by new_track.py
+    "agritech": NONE,  # added by new_track.py
+    "sustainability-esg": NONE,  # added by new_track.py
+    "nonprofits": NONE,  # added by new_track.py
+    "telecom": NONE,  # added by new_track.py
+    "media-entertainment": NONE,  # added by new_track.py
+    "adtech": NONE,  # added by new_track.py
+    "saas-business": NONE,  # added by new_track.py
+    "hr-tech": NONE,  # added by new_track.py
+    "legaltech": NONE,  # added by new_track.py
+    "sports-business": NONE,  # added by new_track.py
+    "math-ml": ("Python basics", "Python の基礎"),  # added by new_track.py
+    "data-viz": ("Python basics", "Python の基礎"),  # added by new_track.py
+    "analytics-engineering": ("SQL", "SQL"),  # added by new_track.py
+    "spark": ("Python basics", "Python の基礎"),  # added by new_track.py
+    "ab-testing": ("Statistics basics", "統計の基礎"),  # added by new_track.py
+    "knowledge-graphs": ("Python basics", "Python の基礎"),  # added by new_track.py
+    "search-ranking": ("Python basics", "Python の基礎"),  # added by new_track.py
+    "local-models": ("Python basics", "Python の基礎"),  # added by new_track.py
+    "ai-infra": ("Python basics", "Python の基礎"),  # added by new_track.py
+    "javascript": ("some coding experience", "ある程度のプログラミング経験"),  # added by new_track.py
+    "python-deep": ("Python basics", "Python の基礎"),  # added by new_track.py
+    "golang": ("some coding experience", "ある程度のプログラミング経験"),  # added by new_track.py
+    "java-spring": ("Java basics (OOP track)", "Java の基礎（オブジェクト指向のトラック）"),  # added by new_track.py
+    "csharp-dotnet": ("some coding experience", "ある程度のプログラミング経験"),  # added by new_track.py
+    "rust": ("some coding experience", "ある程度のプログラミング経験"),  # added by new_track.py
+    "regex": NONE,  # added by new_track.py
+    "operating-systems": ("some coding experience", "ある程度のプログラミング経験"),  # added by new_track.py
+    "db-internals": ("Databases & SQL", "データベースと SQL"),  # added by new_track.py
+    "distributed-systems": ("System Design", "システム設計"),  # added by new_track.py
+    "compilers": ("some coding experience", "ある程度のプログラミング経験"),  # added by new_track.py
+    "coding-interview": ("Data Structures", "データ構造"),  # added by new_track.py
+    "html-css": NONE,  # added by new_track.py
+    "nextjs": ("React", "React"),  # added by new_track.py
+    "graphql": ("API design", "API 設計"),  # added by new_track.py
+    "mobile-apps": ("React", "React"),  # added by new_track.py
+    "web-performance": ("HTML & CSS", "HTML と CSS"),  # added by new_track.py
+    "networks-deep": ("Networking", "ネットワーク"),  # added by new_track.py
+    "microservices": ("System Design", "システム設計"),  # added by new_track.py
+    "serverless-aws": ("Cloud Computing", "クラウドコンピューティング"),  # added by new_track.py
+    "iac": ("Cloud Computing", "クラウドコンピューティング"),  # added by new_track.py
+    "observability": ("DevOps", "DevOps"),  # added by new_track.py
+    "sre": ("DevOps", "DevOps"),  # added by new_track.py
+    "owasp-top10": ("Cybersecurity", "サイバーセキュリティ"),  # added by new_track.py
+    "aws-security": ("Cloud Computing", "クラウドコンピューティング"),  # added by new_track.py
+    "identity-auth": ("HTTP & the web", "HTTP とウェブ"),  # added by new_track.py
+    "secure-ai-apps": ("AI APIs", "AI API"),  # added by new_track.py
+    "ux-basics": NONE,  # added by new_track.py
+    "ui-design-systems": NONE,  # added by new_track.py
+    "user-research": NONE,  # added by new_track.py
+    "figma-dev": NONE,  # added by new_track.py
+    "growth-analytics": ("Statistics", "統計"),  # added by new_track.py
+    "business-analysis": NONE,  # added by new_track.py
+    "agile-coaching": ("Methodologies", "開発手法"),  # added by new_track.py
+    "startup-basics": NONE,  # added by new_track.py
+    "sales-presales": NONE,  # added by new_track.py
+    "marketing-basics": NONE,  # added by new_track.py
+    "accounting-basics": NONE,  # added by new_track.py
+    "it-law": NONE,  # added by new_track.py
+    "strategy-models": NONE,  # added by new_track.py
+    "technical-writing": NONE,  # added by new_track.py
+    "presentation-skills": NONE,  # added by new_track.py
+    "interview-prep": NONE,  # added by new_track.py
+    "freelancing": NONE,  # added by new_track.py
+    "working-in-japan": NONE,  # added by new_track.py
+    "kana-7days": NONE,  # added by new_track.py
+    "kanji-builder": ("hiragana and katakana", "ひらがなとカタカナ"),  # added by new_track.py
+    "grammar-visualized": ("hiragana and katakana", "ひらがなとカタカナ"),  # added by new_track.py
+    "keigo-deep-dive": ("Business Japanese & Keigo", "ビジネス日本語と敬語"),  # added by new_track.py
+    "pitch-accent": ("hiragana and katakana", "ひらがなとカタカナ"),  # added by new_track.py
+    "listening-practice": ("Japanese at about N5", "N5 程度の日本語"),  # added by new_track.py
+    "conversation-scenes": ("Japanese at about N5", "N5 程度の日本語"),  # added by new_track.py
+    "daily-life-japan": ("Japanese at about N5", "N5 程度の日本語"),  # added by new_track.py
+    "jp-email-chat": ("Japanese at about N4", "N4 程度の日本語"),  # added by new_track.py
+    "jp-meetings": ("Japanese at about N4", "N4 程度の日本語"),  # added by new_track.py
+    "jp-job-hunting": ("Japanese at about N3", "N3 程度の日本語"),  # added by new_track.py
+    "onomatopoeia": ("Japanese at about N4", "N4 程度の日本語"),  # added by new_track.py
+    "yojijukugo": ("Japanese at about N3", "N3 程度の日本語"),  # added by new_track.py
+    "graded-readers": ("hiragana and katakana", "ひらがなとカタカナ"),  # added by new_track.py
+    "japanese-tech-reading": ("Japanese at about N4", "N4 程度の日本語"),  # added by new_track.py
+    "business-english": NONE,  # added by new_track.py
+    "english-writing-eng": NONE,  # added by new_track.py
+    "time-energy": NONE,  # added by new_track.py
+    "public-speaking": NONE,  # added by new_track.py
+    "health-fitness": NONE,  # added by new_track.py
+    "personal-finance": NONE,  # added by new_track.py
+    "investing-basics": NONE,  # added by new_track.py
+    "physics-programmers": ("Python basics, school maths", "Python の基礎、高校までの数学"),  # added by new_track.py
+    "economics-basics": NONE,  # added by new_track.py
+    "history-computing": NONE,  # added by new_track.py
+    "psychology-basics": NONE,  # added by new_track.py
 }
 JLPT_LINK = {"jlpt-n3": "n3", "jlpt-n1": "n1"}
 
-# Section order on the hub: the basics first.
-ORDER = ["Programming Fundamentals", "AI &amp; Data", "Data &amp; Analytics", "Networking &amp; Security",
-         "Cloud &amp; DevOps", "Projects &amp; Delivery", "Mind &amp; People", "Language &amp; Culture"]
+# Section order on the hub: one section per school, in assets/data/schools.json order
+# (scripts/schools.py regroups the cards; this only checks the order and adds the boxes).
+def _school_order():
+    import html as _h
+    s = json.load(open(os.path.join(ROOT, "assets", "data", "schools.json"), encoding="utf-8"))
+    return [_h.escape(x["t"], quote=False) for x in s["schools"] if x["groups"]]
+
+
+ORDER = _school_order()
+JLPT_SECTION = "Japanese &amp; Languages"
 
 START_HERE = """<!--hub:start--><section class="start-here" aria-labelledby="sh-h">
-      <h3 id="sh-h">New here? Start with…</h3>
+      <h2 id="sh-h">New here? Start with…</h2>
       <div class="sh-grid">
         <a class="sh-card" href="oops/index.html"><b>New to coding</b><span>Object-Oriented Programming → Data Structures → Databases &amp; SQL → Git</span></a>
         <a class="sh-card" href="ai/index.html"><b>Curious about AI</b><span>AI &amp; Machine Learning → Neural Networks → Transformers &amp; LLMs</span></a>
@@ -98,8 +267,7 @@ START_HERE = """<!--hub:start--><section class="start-here" aria-labelledby="sh-
       <p class="sh-more">Every card shows what it needs first and about how long it takes. Want a full route? Follow a <a href="../../paths.html">learning path</a>.</p>
     </section><!--/hub:start-->
 """
-JLPT_NOTE = ('<!--hub:jlpt--><p class="sec-note">JLPT N3 and N1 here are short animated practice sets. '
-             'For full study of every level from N5 to N1, use the <a href="../japanese-jlpt/index.html">Japanese JLPT course</a>.</p><!--/hub:jlpt-->\n')
+JLPT_NOTE = ('<!--hub:jlpt--><p class="sec-note">' + 'JLPT N3 and N1 here are short animated practice sets with original questions. For book-based study of every level from N5 to N1, use <a href="../japanese-jlpt/index.html">JLPT Books Learning</a>, kept as its own section.' + '</p><!--/hub:jlpt-->\n')
 
 JA = {
     "New here? Start with…": "はじめての方は、ここから",
@@ -113,8 +281,8 @@ JA = {
         "<b>日本と働く</b><span>日本文化 → ビジネス日本語と敬語 → IT 業務のための日本語</span>",
     'Every card shows what it needs first and about how long it takes. Want a full route? Follow a <a href="../../paths.html">learning path</a>.':
         'どのカードにも、前提となる知識とおおよその所要時間を示しています。順番に学びたいときは<a href="../../paths.html">学習パス</a>をどうぞ。',
-    'JLPT N3 and N1 here are short animated practice sets. For full study of every level from N5 to N1, use the <a href="../japanese-jlpt/index.html">Japanese JLPT course</a>.':
-        'ここにある JLPT N3・N1 は、短いアニメーション形式の演習です。N5 から N1 までをしっかり学ぶなら、<a href="../japanese-jlpt/index.html">日本語 JLPT コース</a>をご利用ください。',
+    'JLPT N3 and N1 here are short animated practice sets with original questions. For book-based study of every level from N5 to N1, use <a href="../japanese-jlpt/index.html">JLPT Books Learning</a>, kept as its own section.':
+        'ここにある JLPT N3・N1 は、オリジナル問題による短いアニメーション形式の演習です。N5 から N1 までを書籍にもとづいて学ぶなら、独立したセクションの<a href="../japanese-jlpt/index.html">JLPT 書籍学習</a>をご利用ください。',
 }
 
 
@@ -166,10 +334,12 @@ def main():
 
     # 2. sections in ORDER, the Start-here box before them, the JLPT note under Language & Culture
     src = re.sub(r"<!--hub:(\w+)-->.*?<!--/hub:\1-->\s*", "", src, flags=re.S)
-    first = src.find('<h3 ', src.find('id="no-results"'))
+    nr = src.find('id="no-results"')
+    m0 = re.compile(r'<h[23] [^>]*class="sec-h"').search(src, nr)
+    first = m0.start() if m0 else -1
     end = src.find("</main>")
     body = src[first:end]
-    parts = re.split(r'(?=\n?[ \t]*<h3 [^>]*class="sec-h")', body)
+    parts = re.split(r'(?=\n?[ \t]*<h[23] [^>]*class="sec-h")', body)
     secs = {}
     for p in parts:
         m = re.search(r'class="sec-h">(.*?) <small>', p)
@@ -180,8 +350,8 @@ def main():
     out = []
     for name in ORDER:
         s = "    " + secs[name].lstrip()
-        if name == "Language &amp; Culture":
-            s = re.sub(r"(</h3>\n)", r"\1    " + JLPT_NOTE.replace("\\", r"\\"), s, count=1)
+        if name == JLPT_SECTION:
+            s = re.sub(r"(</h[23]>\n)", r"\1    " + JLPT_NOTE.replace("\\", r"\\"), s, count=1)
         out.append(s.rstrip() + "\n")
     src = src[:first] + START_HERE + "\n" + "\n".join(out) + "  " + src[end:]
     open(HUB, "w", encoding="utf-8", newline="\n").write(src)
@@ -194,10 +364,10 @@ def main():
         add = f'<p class="side-meta">{meta_en(slug, n)}</p>'
         if slug in JLPT_LINK:
             lv = JLPT_LINK[slug]
-            add += (f'<p class="side-meta"><a href="../../japanese-jlpt/{lv}/index.html">Full {lv.upper()} course: '
+            add += (f'<p class="side-meta"><a href="../../japanese-jlpt/{lv}/index.html">JLPT Books Learning {lv.upper()}: '
                     f'vocabulary, kanji, grammar, reading and listening →</a></p>')
-            ja[f'<a href="../../japanese-jlpt/{lv}/index.html">Full {lv.upper()} course: vocabulary, kanji, grammar, reading and listening →</a>'] = \
-                f'<a href="../../japanese-jlpt/{lv}/index.html">{lv.upper()} の本格コース：語彙・漢字・文法・読解・聴解 →</a>'
+            ja[f'<a href="../../japanese-jlpt/{lv}/index.html">JLPT Books Learning {lv.upper()}: vocabulary, kanji, grammar, reading and listening →</a>'] = \
+                f'<a href="../../japanese-jlpt/{lv}/index.html">JLPT 書籍学習 {lv.upper()}：語彙・漢字・文法・読解・聴解 →</a>'
         t, k = re.subn(r'(<div (?:data-i18n="\w+" )?class="side-h">.*?</div>\n)(\s*)',
                        lambda m: m.group(1) + m.group(2) + "<!--hub:meta-->" + add + "<!--/hub:meta-->\n" + m.group(2), t, count=1, flags=re.S)
         if not k:

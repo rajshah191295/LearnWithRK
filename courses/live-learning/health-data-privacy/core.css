@@ -1,0 +1,105 @@
+/* Healthcare Data & Privacy: shared stage kit (hdp-*) + Foundations lessons (hdp1-*).
+ * All CSS files of the track load on the page, so the kit here is used by every level.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* ---------- text ---------- */
+.hdp-side .hd, .hdp-card .hd { white-space: normal; }
+.hdp-side { z-index: 6; }
+.hdp-li { font: 500 12.5px/1.38 var(--sans); color: var(--text); padding: 5px 9px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); white-space: normal; }
+.hdp-li b { font-weight: 700; }
+.hdp-li.hdp-yes { background: color-mix(in srgb, var(--green) 16%, transparent); }
+.hdp-li.hdp-no { background: color-mix(in srgb, var(--red) 13%, transparent); }
+.hdp-jp { font-weight: 700; }
+.hdp-cap { font: 600 12.5px/1.3 var(--mono); color: var(--muted); }
+.hdp-c { text-align: center; }
+.moral span { font-size: 15px; }
+
+/* ---------- small pills ---------- */
+.hdp-tag {
+  box-sizing: border-box; text-align: center; font: 600 12px/1.25 var(--mono); padding: 5px 10px; border-radius: 999px; z-index: 5;
+  color: var(--text); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card));
+}
+.hdp-tag b { color: var(--c, var(--text)); }
+
+/* ---------- flow nodes ---------- */
+.hdp-node {
+  box-sizing: border-box; padding: 4px 8px; text-align: center; z-index: 3;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+}
+.hdp-node .hdp-ico { font-style: normal; font-size: 20px; line-height: 1.1; }
+.hdp-node b { font: 700 12.5px/1.2 var(--sans); color: var(--text); }
+.hdp-node small { font: 500 11px/1.2 var(--mono); color: var(--muted); }
+.hdp-node.hdp-on { border-color: var(--c, var(--gray)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--gray)) 18%, transparent); }
+.hdp-node.hdp-dim { opacity: .35; }
+
+/* ---------- tables ---------- */
+.hdp-tbl { z-index: 3; border-radius: 10px; overflow: hidden; border: 1.5px solid var(--line-strong); background: var(--card); }
+.hdp-tr { display: flex; border-top: 1px solid var(--line); transition: opacity var(--t), background-color var(--t); }
+.hdp-tr:first-child { border-top: 0; }
+.hdp-tr > span {
+  flex: none; box-sizing: border-box; height: 25px; padding: 0 6px; overflow: hidden; white-space: nowrap;
+  font: 500 12px/25px var(--mono); color: var(--text); transition: background-color var(--t), color var(--t);
+}
+.hdp-th > span { font: 700 11.5px/25px var(--sans); color: var(--muted); background: var(--surface-2); }
+.hdp-tr > span.red, .hdp-tr > span.amber, .hdp-tr > span.green, .hdp-tr > span.blue, .hdp-tr > span.purple, .hdp-tr > span.gray,
+.hdp-tr.red > span, .hdp-tr.amber > span, .hdp-tr.green > span, .hdp-tr.blue > span, .hdp-tr.purple > span, .hdp-tr.gray > span {
+  background: color-mix(in srgb, var(--c) 20%, var(--card));
+}
+.hdp-th > span.red, .hdp-th > span.amber, .hdp-th > span.purple, .hdp-th > span.green, .hdp-th > span.blue { color: var(--text); background: color-mix(in srgb, var(--c) 38%, var(--card)); }
+.hdp-tr.hdp-x > span { text-decoration: line-through; color: var(--muted); opacity: .55; }
+.hdp-tr.hdp-hot { box-shadow: inset 0 0 0 2px var(--red); }
+.hdp-tr > span.hdp-gone { color: var(--muted); }
+
+/* ---------- bars ---------- */
+.hdp-bar {
+  box-sizing: border-box; border-radius: 6px; display: flex; align-items: center; justify-content: flex-end; padding: 0 7px; z-index: 3;
+  background: color-mix(in srgb, var(--c, var(--gray)) 45%, var(--card)); border: 1.5px solid var(--c, var(--gray));
+  transition: width var(--t), left var(--t), top var(--t), opacity var(--t), transform var(--t);
+}
+.hdp-bar span { font: 700 12px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.hdp-blab { display: flex; align-items: center; justify-content: flex-end; font: 600 12.5px/1.2 var(--sans); color: var(--text); text-align: right; }
+
+/* ---------- dot grids (100 dots = a population) ---------- */
+.hdp-dots { display: grid; grid-template-columns: repeat(10, 18px); gap: 5px; z-index: 3; }
+.hdp-dots i { width: 18px; height: 18px; border-radius: 50%; background: color-mix(in srgb, var(--gray) 30%, var(--card)); border: 1.5px solid var(--gray); transition: background-color var(--t), border-color var(--t), opacity var(--t); }
+.hdp-dots i.green { background: color-mix(in srgb, var(--green) 55%, var(--card)); border-color: var(--green); }
+.hdp-dots i.red { background: color-mix(in srgb, var(--red) 40%, var(--card)); border-color: var(--red); }
+.hdp-dots i.amber { background: color-mix(in srgb, var(--amber) 55%, var(--card)); border-color: var(--amber); }
+.hdp-dots i.blue { background: color-mix(in srgb, var(--blue) 55%, var(--card)); border-color: var(--blue); }
+.hdp-dots i.hdp-off { opacity: .18; }
+
+/* ---------- record card ---------- */
+.hdp-rec .field { font-size: 12px; padding: 4px 8px; margin-top: 4px; }
+.hdp-rec .field b { max-width: 150px; overflow: hidden; white-space: nowrap; text-overflow: clip; }
+.hdp-rec .field.red { background: color-mix(in srgb, var(--red) 18%, transparent); }
+.hdp-rec .field.amber { background: color-mix(in srgb, var(--amber) 20%, transparent); }
+.hdp-rec .field.purple { background: color-mix(in srgb, var(--purple) 20%, transparent); }
+.hdp-rec .field.green { background: color-mix(in srgb, var(--green) 18%, transparent); }
+
+/* ---------- Foundations lessons ---------- */
+.hdp1-leak { display: grid; grid-template-columns: 26px 1fr; align-items: center; gap: 6px; }
+.hdp1-leak i { font-style: normal; font-size: 18px; }
+.hdp1-leak b { font: 700 12.5px/1.2 var(--sans); }
+.hdp1-leak small { display: block; font: 500 11px/1.25 var(--mono); color: var(--muted); }
+.hdp1-fam { width: 54px; height: 54px; border-radius: 50%; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  border: 2px solid var(--gray); background: color-mix(in srgb, var(--gray) 10%, var(--card)); font: 600 10.5px/1.15 var(--sans); z-index: 3; }
+.hdp1-fam i { font-style: normal; font-size: 17px; }
+.hdp1-fam.red { border-color: var(--red); background: color-mix(in srgb, var(--red) 18%, var(--card)); }
+.hdp1-fam.amber { border-color: var(--amber); background: color-mix(in srgb, var(--amber) 20%, var(--card)); }
+.hdp1-region { border: 1.5px dashed var(--line-strong); border-radius: 14px; background: color-mix(in srgb, var(--green) 5%, transparent); z-index: 1; }
+.hdp1-region .region-l { position: absolute; top: 6px; left: 10px; font: 600 10.5px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.hdp1-region.amber { background: color-mix(in srgb, var(--amber) 6%, transparent); }
+.wire.hdp-ok { stroke: var(--green); }
+.wire.hdp-bad { stroke: var(--red); }
+.wire.hdp-warn { stroke: var(--amber); }
+.hdp-card mark { background: color-mix(in srgb, var(--red) 30%, transparent); color: var(--text); padding: 0 3px; border-radius: 4px; }
+.hdp-card .hdp-tag { display: inline-block; margin-top: 6px; }
+.hdp1-cmp .hdp-tr > span { font: 500 12px/25px var(--sans); }
+.hdp1-cmp .hdp-th > span { font-weight: 700; }
+
+/* ---------- wrapping table (text cells): used by later levels ---------- */
+.hdp-wrap .hdp-tr { align-items: stretch; }
+.hdp-wrap .hdp-tr > span { height: auto; min-height: 25px; white-space: normal; overflow: visible; font: 500 12px/1.3 var(--sans); padding: 4px 6px; }
+.hdp-wrap .hdp-th > span { font: 700 11.5px/1.3 var(--sans); }
+.hdp-tr > span.hdp-num { text-align: center; font-family: var(--mono); }

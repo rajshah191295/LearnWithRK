@@ -1,0 +1,81 @@
+{
+  "id": "lora-finetune",
+  "group": "ai",
+  "level": "advanced",
+  "school": "ai-data",
+  "hours": 45,
+  "stack": ["Python", "Hugging Face Transformers", "PEFT", "TRL", "Datasets", "Google Colab", "Kaggle Notebooks"],
+  "skills": [
+    ["LoRA fine-tuning", "LoRA によるファインチューニング"],
+    ["Training data preparation", "学習データの準備"],
+    ["Before/after evaluation", "学習前後の評価"],
+    ["Working within GPU limits", "GPU の制約内での作業"],
+    ["Model cards", "モデルカード"]
+  ],
+  "title": ["Fine-tune a small open model with LoRA", "小さなオープンモデルを LoRA でファインチューニング"],
+  "summary": [
+    "Teach a small open model one narrow task with LoRA on a free GPU notebook, and prove with numbers whether it improved.",
+    "無料の GPU ノートブックで、小さなオープンモデルに LoRA を使って 1 つの狭いタスクを学ばせ、改善したかどうかを数字で示します。"
+  ],
+  "learn": [
+    ["Explain what **LoRA** does: it trains small extra weight matrices instead of the whole model", "**LoRA** の仕組みを説明する：モデル全体ではなく、小さな追加の重み行列だけを学習する"],
+    ["Prepare, clean and split a dataset into train, validation and test sets", "データセットを準備・整理し、学習・検証・テスト用に分ける"],
+    ["Run training with `PEFT` and `TRL` within the memory of a free GPU", "無料 GPU のメモリ内で、`PEFT` と `TRL` を使って学習を実行する"],
+    ["Measure the model on the same test set before and after training", "学習の前と後で、同じテストセットを使ってモデルを測る"],
+    ["Decide honestly whether fine-tuning beat a good prompt", "ファインチューニングが良いプロンプトより優れていたかを、正直に判断する"]
+  ],
+  "build": [
+    ["A dataset of a few hundred to a few thousand examples for one task, with a data card", "1 つのタスク用に数百〜数千件の例を集め、データカードを付けたデータセット"],
+    ["A baseline score for the base model, with and without a good prompt", "ベースモデルのスコア（良いプロンプトあり・なしの両方）"],
+    ["A training notebook that runs on a free Colab or Kaggle GPU", "無料の Colab または Kaggle の GPU で動く学習用ノートブック"],
+    ["A saved LoRA adapter (a small file, not the whole model)", "保存した LoRA アダプター（モデル全体ではない小さなファイル）"],
+    ["An evaluation table comparing base, base with prompt, and fine-tuned", "ベース、プロンプト付きベース、ファインチューニング後を比べた評価表"],
+    ["A model card describing the data, training settings, results and limits", "データ、学習設定、結果、限界を書いたモデルカード"]
+  ],
+  "before": ["llm", "fine-tuning", "ai-evaluation", "neural"],
+  "steps": [
+    {"t": ["Choose a narrow task", "狭いタスクを選ぶ"],
+     "d": ["Pick a task with clear right answers, for example turning short support messages into a category and a JSON summary, or rewriting casual Japanese into polite Japanese. Choose a small open model (about 0.5–3 billion parameters) whose license allows your use.",
+           "正解がはっきりしたタスクを選びます。例えば、短い問い合わせを分類して JSON の要約にする、くだけた日本語を丁寧な日本語に書き換える、などです。利用条件に合うライセンスの、小さなオープンモデル（パラメータ数 5 億〜30 億程度）を選びます。"]},
+    {"t": ["Prepare the data", "データを準備する"],
+     "d": ["Collect or write examples, using only data you are allowed to use. Remove duplicates and broken rows, then split into train, validation and test sets before training. Load them with `Datasets` and print 10 random examples to check the format.",
+           "使ってよいデータだけで例を集めるか書きます。重複や壊れた行を除き、学習の前に学習・検証・テスト用に分けます。`Datasets` で読み込み、ランダムに 10 件表示して形式を確認します。"]},
+    {"t": ["Measure the baseline", "基準を測る"],
+     "d": ["Run the base model on the test set twice: with a plain instruction and with your best prompt plus a few examples. Score it with a simple metric such as exact match or field accuracy. These numbers are what the fine-tuned model must beat.",
+           "ベースモデルをテストセットで 2 回実行します。単純な指示だけの場合と、例をいくつか付けた最良のプロンプトの場合です。完全一致や項目ごとの正解率などの単純な指標で採点します。この数字が、ファインチューニング後のモデルが超えるべき基準です。"]},
+    {"t": ["Set up the free GPU", "無料 GPU を準備する"],
+     "d": ["Open a free Google Colab or Kaggle notebook with a GPU. Store your Hugging Face token in the notebook's secrets feature, never in a cell. Load the model in 4-bit (QLoRA) if memory is tight, and check one forward pass works before training.",
+           "GPU 付きの無料の Google Colab か Kaggle のノートブックを開きます。Hugging Face のトークンはセルに書かず、ノートブックのシークレット機能に保存します。メモリが足りなければ 4 ビットで読み込み（QLoRA）、学習の前に 1 回の推論が動くことを確認します。"]},
+    {"t": ["Train with LoRA", "LoRA で学習する"],
+     "d": ["Configure a LoRA adapter with `PEFT` and train with `TRL`'s supervised fine-tuning trainer. Start with a short run on a small slice to check the loss goes down. Watch the validation loss and save checkpoints, since free sessions can disconnect.",
+           "`PEFT` で LoRA アダプターを設定し、`TRL` の教師ありファインチューニング用トレーナーで学習します。まず小さな一部で短く学習し、損失が下がることを確かめます。検証損失を見ながら、無料セッションは切れることがあるのでチェックポイントを保存します。"]},
+    {"t": ["Evaluate after training", "学習後に評価する"],
+     "d": ["Load the base model plus the adapter and run the same test set with the same settings. Fill in the comparison table. Also try 10 inputs outside the task to see whether general abilities got worse.",
+           "ベースモデルにアダプターを読み込み、同じ設定で同じテストセットを実行します。比較表を埋めます。タスク外の入力も 10 個試し、一般的な能力が落ちていないか確認します。"]},
+    {"t": ["Write the model card", "モデルカードを書く"],
+     "d": ["Document the base model and its license, the data source, the training settings (rank, learning rate, epochs), the results table and known failures. If you publish the adapter on Hugging Face, include this card.",
+           "ベースモデルとそのライセンス、データの出所、学習設定（ランク、学習率、エポック数）、結果の表、わかっている失敗例を書きます。アダプターを Hugging Face で公開する場合は、このカードを付けます。"]}
+  ],
+  "done": [
+    ["The test set was split off before training and never used for training", "テストセットは学習前に分けられ、学習には一度も使われていない"],
+    ["The results table shows base, base with prompt, and fine-tuned scores on the same test set", "結果の表に、同じテストセットでのベース、プロンプト付きベース、ファインチューニング後のスコアがある"],
+    ["The notebook runs from top to bottom on a free GPU without errors", "ノートブックが無料 GPU で上から下までエラーなく動く"],
+    ["The saved adapter loads on a fresh session and gives the same test score", "保存したアダプターを新しいセッションで読み込み、同じテストスコアが出る"],
+    ["No token or key appears in the notebook or repository", "ノートブックにもリポジトリにも、トークンやキーが含まれていない"]
+  ],
+  "pitfalls": [
+    ["Skipping the prompt baseline. Often a good prompt does as well; without the baseline you cannot tell whether training helped.", "プロンプトでの基準を省くこと。良いプロンプトで十分なことも多く、基準がないと学習が役立ったかわかりません。"],
+    ["Test examples leaking into the training data, for example as near-duplicates. Split first, then check for overlap.", "テスト用の例が、ほぼ同じ形で学習データに混ざること。先に分けてから、重複がないか確認します。"],
+    ["Training too long on a small dataset. The model memorises it and gets worse on new inputs; watch the validation loss.", "小さなデータセットで長く学習しすぎること。モデルが丸暗記し、新しい入力で悪くなります。検証損失を見ましょう。"],
+    ["Losing hours of work when a free session ends. Save checkpoints to Google Drive or the Hugging Face Hub during training.", "無料セッションが切れて何時間もの作業を失うこと。学習中に Google Drive か Hugging Face Hub へチェックポイントを保存します。"]
+  ],
+  "stretch": [
+    ["Try two LoRA ranks and compare score against training time", "2 種類の LoRA ランクを試し、スコアと学習時間を比べる"],
+    ["Merge the adapter, convert it to GGUF and run it locally with `Ollama`", "アダプターを統合して GGUF に変換し、`Ollama` でローカル実行する"],
+    ["Plot how the score changes with 25%, 50% and 100% of the training data", "学習データを 25%、50%、100% にしたときのスコアの変化をグラフにする"]
+  ],
+  "show": [
+    "Share the notebook (with outputs), the results table and the model card in a repository. In the README, state the task, the data source, the before/after numbers, and an honest conclusion: did fine-tuning beat the best prompt, and by how much?",
+    "ノートブック（出力付き）、結果の表、モデルカードをリポジトリで共有します。README には、タスク、データの出所、前後の数字、そして正直な結論（ファインチューニングは最良のプロンプトに勝ったか、どの程度か）を書きます。"
+  ]
+}

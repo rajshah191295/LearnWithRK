@@ -1,0 +1,59 @@
+/* Medical Devices — Foundations (core.js) lessons. Every class and id is prefixed tmedicaldev-c-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+.tmedicaldev-c-side .hd, .tmedicaldev-c-card .hd { white-space: normal; line-height: 1.25; }
+.tmedicaldev-c-li { font: 500 13px/1.35 var(--sans); color: var(--text); padding: 6px 9px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); white-space: normal; }
+.tmedicaldev-c-li b { font-weight: 700; }
+.tmedicaldev-c-cap { font: 600 13px/1.3 var(--mono); color: var(--muted); white-space: normal; }
+.tmedicaldev-c-moral span { font-size: 15px; }
+.tmedicaldev-c-tag {
+  box-sizing: border-box; text-align: center; font: 600 12.5px/1.25 var(--mono); padding: 5px 10px; border-radius: 999px; z-index: 4;
+  color: var(--text); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card)); white-space: normal;
+}
+.tmedicaldev-c-node {
+  box-sizing: border-box; border-radius: 12px; z-index: 3; padding: 4px 8px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 40%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}
+.tmedicaldev-c-node b { font: 700 13px/1.2 var(--sans); color: var(--text); }
+.tmedicaldev-c-node small { font: 500 11.5px/1.2 var(--mono); color: var(--muted); }
+.tmedicaldev-c-node.tmedicaldev-c-on {
+  border-color: var(--c, var(--gray));
+  background: color-mix(in srgb, var(--c, var(--gray)) 20%, var(--card));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--gray)) 16%, transparent);
+}
+.tmedicaldev-c-node.tmedicaldev-c-dim { opacity: .35; }
+.tmedicaldev-c-card { box-sizing: border-box; }
+.tmedicaldev-c-blab { display: flex; align-items: center; justify-content: flex-end; text-align: right; font: 600 12.5px/1.15 var(--sans); color: var(--text); white-space: normal; }
+.tmedicaldev-c-bar {
+  box-sizing: border-box; border-radius: 6px; display: flex; align-items: center; justify-content: flex-end; padding: 0 7px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 45%, var(--card)); border: 1.5px solid var(--c, var(--gray));
+  transition: width var(--t), height var(--t), left var(--t), top var(--t), opacity var(--t), transform var(--t);
+}
+.tmedicaldev-c-bar span { font: 700 12px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.tmedicaldev-c-col {
+  box-sizing: border-box; border-radius: 6px 6px 0 0; display: flex; align-items: flex-start; justify-content: center; padding-top: 3px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 45%, var(--card)); border: 1.5px solid var(--c, var(--gray)); border-bottom: 0;
+}
+.tmedicaldev-c-col span { font: 700 11.5px/1 var(--mono); color: var(--text); }
+.tmedicaldev-c-cell {
+  box-sizing: border-box; border-radius: 6px; display: flex; align-items: center; justify-content: center; text-align: center;
+  font: 600 12px/1.15 var(--sans); color: var(--text); white-space: normal; padding: 2px 4px;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+}
+.tmedicaldev-c-cell.tmedicaldev-c-on { border-color: var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 42%, var(--card)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c, var(--gray)) 22%, transparent); }
+.tmedicaldev-c-hl { font: 600 11.5px/1.15 var(--mono); color: var(--muted); display: flex; align-items: center; justify-content: center; text-align: center; white-space: normal; }
+.tmedicaldev-c-dot {
+  box-sizing: border-box; border-radius: 999px; display: flex; align-items: center; justify-content: center; z-index: 6;
+  font: 800 12px/1 var(--mono); color: var(--badge-ink); background: var(--c, var(--accent)); box-shadow: 0 4px 12px -4px var(--c, var(--accent));
+}
+.tmedicaldev-c-pchip {
+  box-sizing: border-box; border-radius: 10px; padding: 4px 8px; display: flex; align-items: center; justify-content: center; text-align: center; z-index: 4;
+  border: 2px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+  font: 600 12px/1.2 var(--sans); color: var(--text); white-space: normal;
+}
+.tmedicaldev-c-axis { font: 600 11.5px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.tmedicaldev-c-big { font: 800 22px/1.1 var(--mono); color: var(--text); text-align: center; }
+.tmedicaldev-c-big small { display: block; font: 600 11.5px/1.2 var(--sans); color: var(--muted); margin-top: 3px; }

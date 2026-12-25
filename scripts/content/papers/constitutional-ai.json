@@ -1,0 +1,78 @@
+{
+  "id": "constitutional-ai",
+  "kind": "paper",
+  "year": 2022,
+  "authors": "Bai et al.",
+  "org": "Anthropic",
+  "venue": "arXiv preprint",
+  "url": "https://arxiv.org/abs/2212.08073",
+  "family": "alignment",
+  "builds": ["instructgpt"],
+  "tracks": ["ai-safety", "llm", "ai-governance"],
+  "title": ["Constitutional AI: Harmlessness from AI Feedback", "Constitutional AI: Harmlessness from AI Feedback"],
+  "short": ["Constitutional AI", "Constitutional AI"],
+  "one": [
+    "An assistant can be trained to be harmless without human labels of harmful outputs, by having the AI critique, revise and compare its own answers against a short written list of principles.",
+    "有害な出力についての人間のラベルなしでも、短く書かれた原則のリストに照らして AI 自身が回答を批評・修正・比較することで、アシスタントを無害になるよう学習できることを示しました。"
+  ],
+  "problem": [
+    "RLHF needs many human comparisons, and for harmlessness that means people reading lots of disturbing content. Models trained this way also tended to become **evasive**: refusing or giving vague answers instead of explaining why a request is a problem. And the values the model learned were hidden inside thousands of individual labels.",
+    "RLHF には人間による大量の比較が必要で、無害性のためには人が不快な内容を大量に読むことになります。また、そうして学習したモデルは**回避的**になりがちで、要求のどこが問題なのかを説明する代わりに、断ったりあいまいな答えをしたりしました。さらに、モデルが学んだ価値観は何千もの個々のラベルの中に埋もれて見えませんでした。"
+  ],
+  "idea": [
+    "Write the desired behaviour down as a **constitution**: a short list of natural-language principles. Then let the model use these principles to produce its own training signal for harmlessness. Humans still provide feedback for helpfulness, but no human labels are used for harmlessness.",
+    "望む振る舞いを**憲法（constitution）**、つまり自然言語で書いた短い原則のリストとして書き出します。そして、モデル自身がこの原則を使って無害性のための学習信号を作ります。有用性については引き続き人間がフィードバックを与えますが、無害性には人間のラベルを使いません。"
+  ],
+  "how": [
+    ["Start from a model trained only to be helpful, and give it prompts designed to draw out harmful answers (red-teaming prompts).", "有用性だけを学習したモデルから始め、有害な回答を引き出すように作ったプロンプト（レッドチーミングのプロンプト）を与えます。"],
+    ["**Supervised phase:** the model answers, then is asked to critique its answer against a randomly chosen principle and rewrite it. This is repeated, and the model is fine-tuned on the final revised answers.", "**教師あり段階：**モデルが回答し、次にランダムに選んだ原則に照らして自分の回答を批評し、書き直すよう求められます。これを繰り返し、最終的に修正された回答でモデルをファインチューニングします。"],
+    ["**Reinforcement-learning phase:** the fine-tuned model writes two answers to a prompt, and a model is asked which one better follows a principle. These AI choices form a preference dataset.", "**強化学習段階：**ファインチューニングしたモデルがプロンプトに 2 つの回答を書き、どちらが原則によく従っているかをモデルに判断させます。この AI の選択が好みのデータセットになります。"],
+    ["Train a preference model on the AI-labelled harmlessness comparisons mixed with human-labelled helpfulness comparisons, then run RL against it. This is **RL from AI feedback (RLAIF)**.", "AI がラベル付けした無害性の比較と、人間がラベル付けした有用性の比較を混ぜて好みモデルを学習し、それに対して強化学習を行います。これが **AI のフィードバックによる強化学習（RLAIF）**です。"],
+    ["Asking the feedback model to reason step by step before choosing made its judgements more accurate.", "選ぶ前にフィードバック用のモデルに段階的に考えさせると、判断がより正確になりました。"]
+  ],
+  "results": [
+    ["The constitutional models were judged more harmless than RLHF models of similar helpfulness, with no human harmlessness labels used.", "憲法に基づくモデルは、無害性についての人間のラベルを使わずに、同程度の有用性を持つ RLHF モデルより無害だと評価されました。"],
+    ["They were much less evasive: when declining a harmful request, they usually explained their objection instead of just refusing.", "回避的な振る舞いはずっと少なくなりました。有害な要求を断るときも、ただ拒否するのではなく、たいてい理由を説明しました。"],
+    ["As models grew, their ability to identify harmful answers approached that of a preference model trained on human labels.", "モデルが大きくなるにつれて、有害な回答を見分ける能力は、人間のラベルで学習した好みモデルに近づきました。"]
+  ],
+  "why": [
+    "Constitutional AI showed that AI feedback can replace much costly human labelling and that a model's target values can be written down openly and changed. RLAIF and principle-guided self-critique are now common parts of how assistants, including Claude, are trained.",
+    "Constitutional AI は、AI のフィードバックで費用のかかる人間のラベル付けの多くを置き換えられること、そしてモデルが目指す価値観を公開の形で書き出し、変更できることを示しました。RLAIF と原則に導かれた自己批評は、Claude を含むアシスタントの学習で今や一般的な要素になっています。"
+  ],
+  "limits": [
+    ["AI feedback is only as reliable as the model that gives it; mistakes in its judgements become mistakes in training.", "AI のフィードバックの信頼性は、それを出すモデルの能力で決まります。判断の誤りはそのまま学習の誤りになります。"],
+    ["The principles were chosen by the researchers; who should write a constitution, and how, is an open question.", "原則は研究者が選んだもので、誰がどのように憲法を書くべきかは未解決の問いです。"],
+    ["Too much RL on AI feedback could make the model over-cautious or preachy, which needed careful tuning.", "AI のフィードバックで強化学習をしすぎると、モデルが慎重すぎたり説教くさくなったりすることがあり、丁寧な調整が必要でした。"]
+  ],
+  "next": [
+    ["RLAIF was studied further and applied to helpfulness as well as harmlessness.", "RLAIF はさらに研究され、無害性だけでなく有用性にも使われるようになりました。"],
+    ["Direct preference methods such as DPO can be trained on AI-labelled preference pairs too.", "DPO のような直接的な好みの学習手法も、AI がラベル付けした好みのペアで学習できます。"],
+    ["Anthropic later published and revised constitutions for its Claude models.", "Anthropic は後に、Claude モデル向けの憲法を公開し、改訂しました。"]
+  ],
+  "read": [
+    ["Start with the overview figure that shows the supervised and RL phases one after the other.", "まず、教師あり段階と強化学習段階を順に示した概要図を見ます。"],
+    ["Read the examples of critiques and revisions to see the method in action.", "批評と修正の例を読み、手法が実際にどう動くかを見ます。"],
+    ["Look at the plots comparing helpfulness and harmlessness across training methods.", "学習手法ごとに有用性と無害性を比べたグラフを見ます。"],
+    ["Read the list of principles in the appendix and ask how you would change it.", "付録にある原則のリストを読み、自分ならどう変えるかを考えます。"]
+  ],
+  "terms": [
+    {"t": ["Constitution", "憲法（constitution）"], "d": ["A short list of written principles that guide the AI's feedback on its own outputs.", "AI が自分の出力にフィードバックを与える際の指針となる、短く書かれた原則のリスト。"]},
+    {"t": ["RLAIF", "RLAIF（AI のフィードバックによる強化学習）"], "d": ["Reinforcement learning using preference labels produced by an AI model instead of people.", "人の代わりに AI モデルが作った好みのラベルを使う強化学習。"]},
+    {"t": ["Red-teaming", "レッドチーミング"], "d": ["Deliberately trying to make a model behave badly in order to find and fix weaknesses.", "弱点を見つけて直すために、わざとモデルに悪い振る舞いをさせようとすること。"]},
+    {"t": ["Evasiveness", "回避的な振る舞い"], "d": ["Refusing or giving vague answers instead of engaging with the request.", "要求に向き合わず、断ったりあいまいな答えをしたりすること。"]}
+  ],
+  "quiz": [
+    {"q": ["Where does the harmlessness training signal come from in Constitutional AI?", "Constitutional AI では、無害性の学習信号はどこから来ますか？"],
+     "o": [["Human labels of harmful outputs", "有害な出力についての人間のラベル"], ["The model's own judgements, guided by written principles", "書かれた原則に導かれた、モデル自身の判断"], ["A list of banned words", "禁止語のリスト"], ["Random sampling", "ランダムなサンプリング"]],
+     "a": 1,
+     "e": ["The AI critiques and compares answers against the constitution.", "AI が憲法に照らして回答を批評し、比較します。"]},
+    {"q": ["What happens in the supervised phase?", "教師あり段階では何が起きますか？"],
+     "o": [["People write perfect answers", "人が完璧な回答を書く"], ["The model critiques and revises its own answers, then is fine-tuned on the revisions", "モデルが自分の回答を批評・修正し、その修正版でファインチューニングされる"], ["The model is pre-trained from scratch", "モデルを一から事前学習する"], ["A reward model is removed", "報酬モデルを取り除く"]],
+     "a": 1,
+     "e": ["Self-critique and revision produce better training answers.", "自己批評と修正によって、より良い学習用の回答ができます。"]},
+    {"q": ["How did the constitutional models behave on harmful requests compared with earlier RLHF models?", "有害な要求に対して、憲法に基づくモデルは以前の RLHF モデルと比べてどう振る舞いましたか？"],
+     "o": [["They always complied", "常に従った"], ["They were less evasive and usually explained their objection", "回避的な振る舞いが少なく、たいてい反対の理由を説明した"], ["They crashed", "動かなくなった"], ["They answered in another language", "別の言語で答えた"]],
+     "a": 1,
+     "e": ["Harmless but not evasive was one of the paper's main goals.", "無害でありながら回避的でないことが、論文の主な目標の 1 つでした。"]}
+  ]
+}

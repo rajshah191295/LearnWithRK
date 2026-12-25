@@ -1,0 +1,19 @@
+/* Data Visualization track: Advanced lessons. Every class and id starts with tdataviz-.
+ * Shared chart pieces (axes, bars, lines, notes) live in core.css. */
+
+/* ---------- averages-hide-shape ---------- */
+.tdataviz-a-tail { fill: color-mix(in srgb, var(--red) 10%, transparent); }
+.tdataviz-a-tbl { border-collapse: collapse; width: 100%; font: 500 12.5px var(--sans); }
+.tdataviz-a-tbl td, .tdataviz-a-tbl th { padding: 5px 6px; border-bottom: 1px solid var(--line); text-align: left; }
+.tdataviz-a-tbl th { font: 700 11px var(--mono); color: var(--muted); text-align: right; }
+.tdataviz-a-tbl td.r { text-align: right; font-family: var(--mono); font-weight: 700; white-space: nowrap; }
+.tdataviz-a-tbl tr { transition: opacity var(--t); }
+
+/* ---------- show-uncertainty ---------- */
+.tdataviz-a-ci { opacity: .75; }
+.tdataviz-a-band { fill: color-mix(in srgb, #E69F00 12%, transparent); }
+.tdataviz-a-over { fill: color-mix(in srgb, var(--red) 30%, transparent); }
+.tdataviz-a-fan { fill: color-mix(in srgb, #0072B2 16%, transparent); stroke: none; }
+.tdataviz-a-fan2 { fill: color-mix(in srgb, #0072B2 28%, transparent); }
+.tdataviz-a-f { font: 700 13px/1.4 var(--mono); color: var(--text); margin: 2px 0 4px; white-space: nowrap; }
+.tdataviz-sml2 { font: 600 12px/1.4 var(--sans); color: var(--c); margin-top: 6px; }

@@ -1,0 +1,34 @@
+/* Japanese Job Hunting track: Advanced lessons (shared styles are in core.css). Prefix jjh-. */
+/* interview room */
+.jjh-door { box-sizing: border-box; background: color-mix(in srgb, var(--amber) 45%, var(--card)); border: 2px solid var(--amber); border-radius: 3px; transform-origin: 0 50%; }
+.jjh-door.jjh-open { transform: perspective(300px) rotateY(-60deg); }
+.jjh-furn { box-sizing: border-box; border-radius: 6px; text-align: center; font: 600 11px/1.2 var(--mono); color: var(--muted); padding-top: 4px;
+  background: color-mix(in srgb, var(--gray) 22%, var(--card)); border: 1.5px solid var(--line-strong); }
+.jjh-fig.jjh-sit .jjh-svg { transform: scale(.86); }
+.jjh-fig.jjh-sit.jjh-bow .jjh-svg { transform: scale(.86) rotate(14deg); }
+.jjh-knock { font: 800 14px/1 var(--mono); color: var(--amber); letter-spacing: .05em; }
+/* five question chips */
+.jjh-qk { text-align: center; padding: 6px 4px; border-radius: 10px; font: 600 13px/1.25 var(--sans); transition: background var(--t), border-color var(--t);
+  border: 2px solid color-mix(in srgb, var(--gray) 40%, transparent); background: color-mix(in srgb, var(--gray) 8%, var(--card)); }
+.jjh-qk.jjh-on { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 18%, var(--card)); }
+.jjh-qk small { display: block; font: 500 11px/1.2 var(--sans); color: var(--muted); }
+.jjh-seg { display: flex; height: 30px; border-radius: 8px; overflow: hidden; margin-top: 6px; }
+.jjh-seg > div { display: flex; align-items: center; justify-content: center; font: 600 12px/1.2 var(--sans); color: var(--text); white-space: nowrap; }
+.jjh-arrow3 { display: grid; grid-template-columns: 1fr 40px 1fr; align-items: center; gap: 6px; }
+.jjh-arrow3 > span { text-align: center; font: 800 20px var(--mono); color: var(--green); }
+/* laptop */
+.jjh-lap { box-sizing: border-box; border: 10px solid color-mix(in srgb, var(--gray) 60%, var(--card)); border-radius: 12px; overflow: hidden; background: var(--card); }
+.jjh-wall { position: absolute; inset: 0; background: color-mix(in srgb, var(--blue) 6%, var(--card)); }
+.jjh-mess i { position: absolute; display: block; border-radius: 3px; }
+.jjh-lamp { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle, #fde68a, #f59e0b 60%, transparent 70%); transition: left var(--t), top var(--t), opacity var(--t); }
+.jjh-me { position: absolute; left: 50%; top: 40px; width: 120px; margin-left: -60px; transition: transform var(--t), filter var(--t); }
+.jjh-me .jjh-svg { width: 120px; height: 120px; }
+.jjh-me.jjh-dark { filter: brightness(.35); }
+.jjh-me.jjh-low { transform: translateY(70px) scale(1.4); }
+.jjh-cam { position: absolute; left: 50%; top: 2px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 50%, transparent); }
+.jjh-tl { position: relative; height: 70px; margin-top: 4px; }
+.jjh-tl::before { content: ''; position: absolute; left: 4%; right: 4%; top: 22px; height: 3px; background: var(--line-strong); }
+.jjh-tp { position: absolute; top: 12px; width: 140px; margin-left: -70px; text-align: center; font: 600 12px/1.3 var(--sans); }
+.jjh-tp::before { content: ''; display: block; width: 18px; height: 18px; margin: 0 auto 4px; border-radius: 50%; background: var(--c, var(--blue)); }
+.jjh-blk3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
+.jjh-blk3 > div { padding: 8px; border-radius: 10px; text-align: center; background: color-mix(in srgb, var(--c, var(--blue)) 12%, transparent); border: 1.5px solid color-mix(in srgb, var(--c, var(--blue)) 50%, transparent); }

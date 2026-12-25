@@ -1,0 +1,32 @@
+/* MongoDB track: Advanced lessons. Shared pieces live in core.css; these start with tmongodb-ad-. */
+.tmongodb-ad-stage {
+  box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px;
+  border-radius: 12px; border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+}
+.tmongodb-ad-stage b { font: 700 16px/1 var(--mono); color: var(--c, var(--text)); }
+.tmongodb-ad-stage span { font: 700 13px/1 var(--mono); color: var(--text); min-height: 13px; }
+.tmongodb-ad-st { display: inline-block; font: 700 11px/1 var(--mono); padding: 4px 7px; border-radius: 6px; background: var(--c); color: var(--badge-ink); margin-bottom: 5px; }
+.tmongodb-ad-rev { font: 800 26px/1.1 var(--mono); color: var(--purple); margin: 2px 0; }
+.tmongodb-ad-num { font-size: 18px; }
+.tmongodb-ad-op { font: 600 13.5px/1.3 var(--mono); padding: 8px 10px; border-radius: 8px; margin-top: 8px; white-space: normal; border: 1.5px dashed var(--line-strong); }
+.tmongodb-ad-op.wait { border-color: var(--amber); background: color-mix(in srgb, var(--amber) 12%, transparent); }
+.tmongodb-ad-op.done { border-style: solid; border-color: var(--green); background: color-mix(in srgb, var(--green) 14%, transparent); }
+.tmongodb-ad-op.bad { border-color: var(--red); background: color-mix(in srgb, var(--red) 14%, transparent); }
+.tmongodb-ad-dots { display: grid; grid-template-columns: repeat(24, 1fr); gap: 4px; margin: 6px 0; }
+.tmongodb-ad-dots i { display: block; height: 10px; border-radius: 3px; background: color-mix(in srgb, var(--red) 55%, transparent); }
+.tmongodb-ad-bars { display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; margin: 6px 0 8px; }
+.tmongodb-ad-bars i { display: block; height: 22px; border-radius: 3px; background: var(--green); }
+.tmongodb-ad-hrow { display: flex; align-items: center; gap: 8px; margin: 8px 0; font: 500 13px/1.2 var(--sans); }
+.tmongodb-ad-hrow span { flex: none; width: 92px; color: var(--muted); }
+.tmongodb-ad-hrow em { font: 700 13px/1 var(--mono); font-style: normal; }
+.tmongodb-ad-hbar { display: block; height: 14px; border-radius: 4px; background: var(--blue); }
+.tmongodb-ad-hbar.red { background: var(--red); }
+.tmongodb-ad-hbar[style*="width:2px"] { min-width: 4px; }
+.tmongodb-ad-calc { font: 700 15px/1.4 var(--mono); margin-top: 8px; white-space: normal; }
+.tmongodb-ad-calc.red { color: var(--red); }
+.tmongodb-ad-calc.green { color: var(--green); font-size: 13.5px; }
+.tmongodb-ad-nd { font: 600 11px/1.2 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.tmongodb-ad-chunks { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
+.tmongodb-ad-chunks span { font: 600 12px/1 var(--mono); padding: 6px 8px; border-radius: 6px; background: color-mix(in srgb, var(--blue) 18%, var(--card)); }
+.tmongodb-ad-hot { --c: var(--red); box-shadow: 0 0 0 5px color-mix(in srgb, var(--red) 35%, transparent) !important; }

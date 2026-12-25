@@ -1,0 +1,23 @@
+/* Real-world lessons: extras on top of the shared kit in core.css. Every class and id starts with taccounting-. */
+/* incident timeline strip */
+.taccounting-tl { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin: 4px 0 10px; }
+.taccounting-tl > div {
+  box-sizing: border-box; border-radius: 8px; padding: 4px 4px; text-align: center; overflow: hidden;
+  border: 1.5px solid var(--line-strong); background: var(--card); opacity: .45; transition: opacity var(--t), background var(--t);
+}
+.taccounting-tl b { display: block; font: 700 11px/1.2 var(--mono); color: var(--text); }
+.taccounting-tl span { display: block; font: 500 10px/1.2 var(--sans); color: var(--muted); white-space: normal; }
+.taccounting-tl > div.done { opacity: 1; border-color: color-mix(in srgb, var(--green) 60%, transparent); background: color-mix(in srgb, var(--green) 10%, var(--card)); }
+.taccounting-tl > div.now { opacity: 1; border-color: var(--amber); background: color-mix(in srgb, var(--amber) 18%, var(--card)); }
+/* month strip of the Japanese calendar */
+.taccounting-mon { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; height: 100%; }
+.taccounting-mon > div {
+  box-sizing: border-box; border-radius: 10px; padding: 6px; overflow: hidden; display: flex; flex-direction: column; gap: 4px;
+  border: 1.5px solid var(--line-strong); background: var(--card);
+}
+.taccounting-mon > div > b { font: 700 12px/1.2 var(--mono); color: var(--muted); }
+.taccounting-mon span {
+  font: 500 10.5px/1.25 var(--sans); color: var(--text); border-radius: 6px; padding: 3px 5px; white-space: normal;
+  border: 1px solid color-mix(in srgb, var(--c, var(--gray)) 40%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 8%, transparent); opacity: .55;
+}
+.taccounting-mon span.on { opacity: 1; font-weight: 700; border-color: var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 22%, transparent); }

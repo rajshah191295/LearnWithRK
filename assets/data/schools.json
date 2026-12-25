@@ -1,0 +1,977 @@
+{
+  "v": 1,
+  "_about": "The 8 schools of Learn With RK. Edit by hand, then run: python scripts/schools.py (see README). Every Live Learning track must be in exactly one group. 'soon' lists planned topics (from TASKS.md) shown as 'Planned'. JLPT Books Learning (courses/japanese-jlpt) is a separate menu and is never changed by this file.",
+  "schools": [
+    {
+      "id": "ai-data",
+      "icon": "◆",
+      "t": "AI & Data",
+      "tj": "AI & データ",
+      "d": "Machine learning, neural networks, LLMs, RAG and agents, responsible AI, and the data and MLOps work behind them.",
+      "dj": "機械学習、ニューラルネットワーク、LLM、RAG とエージェント、責任ある AI、そしてそれを支えるデータと MLOps。",
+      "groups": [
+        {
+          "t": "AI foundations",
+          "tj": "AI の基礎",
+          "tracks": [
+            "ai",
+            "neural",
+            "llm",
+            "nlp",
+            "cv",
+            "rl",
+            "math-ml"
+          ]
+        },
+        {
+          "t": "LLM apps & agents",
+          "tj": "LLM アプリとエージェント",
+          "tracks": [
+            "rag",
+            "agents",
+            "coding-ai",
+            "fine-tuning",
+            "vector-db",
+            "prompt-engineering",
+            "ai-apis",
+            "mcp-tooling",
+            "local-models"
+          ]
+        },
+        {
+          "t": "Applied & specialist AI",
+          "tj": "応用・専門分野の AI",
+          "tracks": [
+            "applied-ai",
+            "multimodal-ai",
+            "voice-ai",
+            "generative-media",
+            "physical-ai",
+            "emotional-ai",
+            "recsys",
+            "knowledge-graphs",
+            "search-ranking"
+          ]
+        },
+        {
+          "t": "Responsible AI",
+          "tj": "責任ある AI",
+          "tracks": [
+            "ai-evaluation",
+            "ai-safety",
+            "ai-governance"
+          ]
+        },
+        {
+          "t": "Data & MLOps",
+          "tj": "データと MLOps",
+          "tracks": [
+            "stats",
+            "datasci",
+            "anomaly",
+            "data-engineering",
+            "mlops",
+            "time-series",
+            "data-viz",
+            "analytics-engineering",
+            "spark",
+            "ab-testing",
+            "ai-infra"
+          ]
+        },
+        {
+          "t": "AI for everyone",
+          "tj": "みんなの AI",
+          "tracks": [
+            "ai-everyday-work",
+            "ai-literacy"
+          ]
+        }
+      ],
+      "courses": [
+        "aws-ai-strategist",
+        "aws-mla-c01",
+        "azure-ai-900",
+        "gcp-genai-leader"
+      ],
+      "soon": [
+        {
+          "t": "Recommender Systems",
+          "tj": "レコメンドシステム"
+        },
+        {
+          "t": "Time Series",
+          "tj": "時系列分析"
+        },
+        {
+          "t": "Vector Databases",
+          "tj": "ベクトルデータベース"
+        },
+        {
+          "t": "Prompt Engineering",
+          "tj": "プロンプトエンジニアリング"
+        },
+        {
+          "t": "MCP & Agent Tooling",
+          "tj": "MCP とエージェントのツール"
+        }
+      ]
+    },
+    {
+      "id": "software",
+      "icon": "⌘",
+      "t": "Software Engineering",
+      "tj": "ソフトウェアエンジニアリング",
+      "d": "Object-oriented code, data structures and algorithms, design patterns, databases, Git and system design.",
+      "dj": "オブジェクト指向、データ構造とアルゴリズム、デザインパターン、データベース、Git、システム設計。",
+      "groups": [
+        {
+          "t": "Code & computer science",
+          "tj": "コードとコンピュータサイエンス",
+          "tracks": [
+            "oops",
+            "ds",
+            "algorithms",
+            "patterns",
+            "testing",
+            "clean-code",
+            "operating-systems",
+            "db-internals",
+            "distributed-systems",
+            "compilers",
+            "coding-interview"
+          ]
+        },
+        {
+          "t": "Data, tools & architecture",
+          "tj": "データ・ツール・アーキテクチャ",
+          "tracks": [
+            "sql",
+            "git",
+            "system-design"
+          ]
+        },
+        {
+          "t": "Web & app development",
+          "tj": "Web・アプリ開発",
+          "tracks": [
+            "typescript",
+            "react",
+            "node-express",
+            "mongodb",
+            "fastapi",
+            "http-web",
+            "api-design",
+            "html-css",
+            "nextjs",
+            "graphql",
+            "mobile-apps",
+            "web-performance"
+          ]
+        },
+        {
+          "t": "Languages",
+          "tj": "プログラミング言語",
+          "tracks": [
+            "javascript",
+            "python-deep",
+            "golang",
+            "java-spring",
+            "csharp-dotnet",
+            "rust",
+            "regex"
+          ]
+        }
+      ],
+      "courses": [
+        "it-passport",
+        "fe-exam"
+      ],
+      "soon": [
+        {
+          "t": "TypeScript",
+          "tj": "TypeScript"
+        },
+        {
+          "t": "React",
+          "tj": "React"
+        },
+        {
+          "t": "Node.js & Express APIs",
+          "tj": "Node.js と Express の API"
+        },
+        {
+          "t": "MongoDB",
+          "tj": "MongoDB"
+        },
+        {
+          "t": "Python & FastAPI",
+          "tj": "Python と FastAPI"
+        },
+        {
+          "t": "Software Testing",
+          "tj": "ソフトウェアテスト"
+        }
+      ]
+    },
+    {
+      "id": "cloud-security",
+      "icon": "☁",
+      "t": "Cloud, DevOps & Security",
+      "tj": "クラウド・DevOps・セキュリティ",
+      "d": "How networks and the cloud work, shipping with DevOps, keeping cloud costs in check, and defending systems.",
+      "dj": "ネットワークとクラウドのしくみ、DevOps によるリリース、クラウドコストの管理、そしてシステムの防御。",
+      "groups": [
+        {
+          "t": "Networks & security",
+          "tj": "ネットワークとセキュリティ",
+          "tracks": [
+            "networking",
+            "security",
+            "networks-deep",
+            "owasp-top10",
+            "aws-security",
+            "identity-auth",
+            "secure-ai-apps"
+          ]
+        },
+        {
+          "t": "Cloud & operations",
+          "tj": "クラウドと運用",
+          "tracks": [
+            "cloud",
+            "devops",
+            "finops",
+            "linux-shell",
+            "docker-k8s",
+            "microservices",
+            "serverless-aws",
+            "iac",
+            "observability",
+            "sre"
+          ]
+        }
+      ],
+      "courses": [
+        "aws-clf-c02",
+        "aws-saa-c03",
+        "aws-dva-c02",
+        "ckad"
+      ],
+      "soon": [
+        {
+          "t": "Linux & Shell",
+          "tj": "Linux とシェル"
+        },
+        {
+          "t": "Docker & Kubernetes",
+          "tj": "Docker と Kubernetes"
+        },
+        {
+          "t": "Observability & SRE",
+          "tj": "オブザーバビリティと SRE"
+        },
+        {
+          "t": "AWS Cloud Practitioner prep",
+          "tj": "AWS クラウドプラクティショナー対策"
+        }
+      ]
+    },
+    {
+      "id": "product-delivery",
+      "icon": "▣",
+      "t": "Product, Design & Delivery",
+      "tj": "プロダクト・デザイン・デリバリー",
+      "d": "Development methodologies, project and product management, and building AI products people want.",
+      "dj": "開発手法、プロジェクトとプロダクトのマネジメント、そして求められる AI プロダクトづくり。",
+      "groups": [
+        {
+          "t": "Delivery",
+          "tj": "デリバリー",
+          "tracks": [
+            "methodologies",
+            "project-management",
+            "agile-coaching"
+          ]
+        },
+        {
+          "t": "Product",
+          "tj": "プロダクト",
+          "tracks": [
+            "product-management",
+            "ai-product",
+            "growth-analytics",
+            "business-analysis"
+          ]
+        },
+        {
+          "t": "Design",
+          "tj": "デザイン",
+          "tracks": [
+            "ux-basics",
+            "ui-design-systems",
+            "user-research",
+            "figma-dev"
+          ]
+        }
+      ],
+      "courses": [
+        "pmp",
+        "psm-1"
+      ],
+      "soon": [
+        {
+          "t": "UX Design Basics",
+          "tj": "UX デザインの基礎"
+        },
+        {
+          "t": "Business Analysis & Requirements",
+          "tj": "業務分析と要件定義"
+        },
+        {
+          "t": "Agile Coaching & Scrum Master",
+          "tj": "アジャイルコーチングとスクラムマスター"
+        }
+      ]
+    },
+    {
+      "id": "business-career",
+      "icon": "▲",
+      "t": "Business & Career",
+      "tj": "ビジネスとキャリア",
+      "d": "Communicating and negotiating, working across cultures, and leading, managing and coaching people.",
+      "dj": "伝える力と交渉、異文化での協働、そして人をリードし、マネジメントし、育てる力。",
+      "groups": [
+        {
+          "t": "Communication & influence",
+          "tj": "コミュニケーションと影響力",
+          "tracks": [
+            "communication",
+            "negotiation",
+            "cross-cultural"
+          ]
+        },
+        {
+          "t": "Leading people",
+          "tj": "人をリードする",
+          "tracks": [
+            "leadership",
+            "people",
+            "teams",
+            "coaching"
+          ]
+        },
+        {
+          "t": "Business basics",
+          "tj": "ビジネスの基礎",
+          "tracks": [
+            "startup-basics",
+            "sales-presales",
+            "marketing-basics",
+            "accounting-basics",
+            "it-law",
+            "strategy-models"
+          ]
+        },
+        {
+          "t": "Career skills",
+          "tj": "キャリアスキル",
+          "tracks": [
+            "technical-writing",
+            "presentation-skills",
+            "interview-prep",
+            "freelancing",
+            "working-in-japan"
+          ]
+        }
+      ],
+      "courses": [],
+      "soon": [
+        {
+          "t": "Technical Writing",
+          "tj": "テクニカルライティング"
+        },
+        {
+          "t": "Presentation Skills",
+          "tj": "プレゼンテーションスキル"
+        },
+        {
+          "t": "Interview Prep",
+          "tj": "面接対策"
+        }
+      ]
+    },
+    {
+      "id": "japanese",
+      "icon": "あ",
+      "t": "Japanese & Languages",
+      "tj": "日本語と言語",
+      "d": "Japanese culture, business Japanese and keigo, Japanese for IT work, and original animated JLPT practice.",
+      "dj": "日本文化、ビジネス日本語と敬語、IT 業務のための日本語、そしてオリジナルのアニメーション JLPT 演習。",
+      "groups": [
+        {
+          "t": "Culture & work",
+          "tj": "文化と仕事",
+          "tracks": [
+            "japanese-culture",
+            "business-japanese",
+            "japanese-it",
+            "keigo-deep-dive",
+            "conversation-scenes",
+            "daily-life-japan",
+            "jp-email-chat",
+            "jp-meetings",
+            "jp-job-hunting",
+            "japanese-tech-reading"
+          ]
+        },
+        {
+          "t": "JLPT practice (original)",
+          "tj": "JLPT 演習（オリジナル）",
+          "tracks": [
+            "jlpt-n3",
+            "jlpt-n1",
+            "jlpt-n5",
+            "jlpt-n4",
+            "jlpt-n2"
+          ]
+        },
+        {
+          "t": "Kana, kanji & grammar",
+          "tj": "かな・漢字・文法",
+          "tracks": [
+            "kana-7days",
+            "kanji-builder",
+            "grammar-visualized",
+            "pitch-accent",
+            "listening-practice",
+            "onomatopoeia",
+            "yojijukugo",
+            "graded-readers"
+          ]
+        },
+        {
+          "t": "English",
+          "tj": "英語",
+          "tracks": [
+            "business-english",
+            "english-writing-eng"
+          ]
+        }
+      ],
+      "courses": [
+        "japanese-jlpt",
+        "bjt",
+        "jlpt-original-n5",
+        "jlpt-original-n4",
+        "jlpt-original-n3",
+        "jlpt-original-n2",
+        "jlpt-original-n1"
+      ],
+      "soon": [
+        {
+          "t": "JLPT N5, N4 and N2 practice",
+          "tj": "JLPT N5・N4・N2 の演習"
+        },
+        {
+          "t": "JLPT Original course (N5–N1)",
+          "tj": "JLPT オリジナルコース（N5〜N1）"
+        },
+        {
+          "t": "Hiragana & Katakana",
+          "tj": "ひらがなとカタカナ"
+        },
+        {
+          "t": "Kanji Builder",
+          "tj": "漢字ビルダー"
+        }
+      ]
+    },
+    {
+      "id": "mind-life",
+      "icon": "●",
+      "t": "Mind & Life",
+      "tj": "心と暮らし",
+      "d": "How people think and decide, learning how to learn, philosophy, emotional intelligence, habits and wellbeing.",
+      "dj": "人の考え方と意思決定、学び方を学ぶ、哲学、感情知性、習慣、そしてウェルビーイング。",
+      "groups": [
+        {
+          "t": "Thinking & learning",
+          "tj": "考えることと学ぶこと",
+          "tracks": [
+            "decision-making",
+            "learning-to-learn",
+            "behavior",
+            "philosophy"
+          ]
+        },
+        {
+          "t": "Self & wellbeing",
+          "tj": "自分とウェルビーイング",
+          "tracks": [
+            "emotional-intelligence",
+            "productivity",
+            "wellbeing",
+            "time-energy",
+            "public-speaking",
+            "health-fitness",
+            "personal-finance",
+            "investing-basics"
+          ]
+        },
+        {
+          "t": "Science & society",
+          "tj": "科学と社会",
+          "tracks": [
+            "physics-programmers",
+            "economics-basics",
+            "history-computing",
+            "psychology-basics"
+          ]
+        }
+      ],
+      "courses": [],
+      "soon": [
+        {
+          "t": "Public Speaking",
+          "tj": "人前で話す力"
+        },
+        {
+          "t": "Personal Finance Basics",
+          "tj": "個人のお金の基礎"
+        },
+        {
+          "t": "History of Computing & AI",
+          "tj": "コンピュータと AI の歴史"
+        }
+      ]
+    },
+    {
+      "id": "industries",
+      "icon": "▦",
+      "t": "Industries & Domains",
+      "tj": "業界とドメイン",
+      "d": "How industries work, from retail and energy to healthcare and finance, so you can speak your client's language.",
+      "dj": "小売やエネルギーから医療や金融まで、業界のしくみを学び、お客様の言葉で話せるようになります。",
+      "groups": [
+        {
+          "t": "Cross-domain basics",
+          "tj": "業界共通の基礎",
+          "tracks": [
+            "learn-a-domain",
+            "erp",
+            "crm",
+            "regulations",
+            "ai-by-industry"
+          ]
+        },
+        {
+          "t": "Wave 1 domains",
+          "tj": "主要な業界（第 1 弾）",
+          "tracks": [
+            "retail",
+            "ecommerce",
+            "power-plants",
+            "renewables",
+            "power-grid",
+            "healthcare",
+            "banking",
+            "insurance",
+            "manufacturing",
+            "logistics",
+            "it-services"
+          ]
+        },
+        {
+          "t": "Commerce & consumer",
+          "tj": "商業・消費財",
+          "tracks": [
+            "fmcg",
+            "food-beverage",
+            "fashion",
+            "hospitality",
+            "travel-airlines"
+          ]
+        },
+        {
+          "t": "Energy & utilities",
+          "tj": "エネルギー・公益",
+          "tracks": [
+            "electricity-markets",
+            "oil-gas",
+            "water-utilities",
+            "hydrogen-gx"
+          ]
+        },
+        {
+          "t": "Health & life sciences",
+          "tj": "ヘルスケア・ライフサイエンス",
+          "tracks": [
+            "health-insurance",
+            "pharma",
+            "medical-devices",
+            "digital-health",
+            "elderly-care",
+            "health-data-privacy"
+          ]
+        },
+        {
+          "t": "Financial services",
+          "tj": "金融サービス",
+          "tracks": [
+            "payments",
+            "capital-markets",
+            "wealth-management",
+            "fintech",
+            "accounting-tax"
+          ]
+        },
+        {
+          "t": "Industry & manufacturing",
+          "tj": "産業・製造",
+          "tracks": [
+            "automotive",
+            "semiconductors",
+            "chemicals",
+            "smart-factory",
+            "construction-realestate",
+            "aerospace"
+          ]
+        },
+        {
+          "t": "Supply chain & mobility",
+          "tj": "サプライチェーン・モビリティ",
+          "tracks": [
+            "supply-chain",
+            "railways",
+            "shipping-ports",
+            "maas"
+          ]
+        },
+        {
+          "t": "Public sector & society",
+          "tj": "公共・社会",
+          "tracks": [
+            "government",
+            "edtech",
+            "smart-cities",
+            "agritech",
+            "sustainability-esg",
+            "nonprofits"
+          ]
+        },
+        {
+          "t": "Tech, media & services",
+          "tj": "IT・メディア・サービス",
+          "tracks": [
+            "telecom",
+            "media-entertainment",
+            "adtech",
+            "saas-business",
+            "hr-tech",
+            "legaltech",
+            "sports-business"
+          ]
+        }
+      ],
+      "courses": [],
+      "soon": [
+        {
+          "t": "How to Learn a New Domain Fast",
+          "tj": "新しい業界を素早く理解する方法"
+        },
+        {
+          "t": "Retail",
+          "tj": "小売"
+        },
+        {
+          "t": "Power Plants & Energy",
+          "tj": "発電所とエネルギー"
+        },
+        {
+          "t": "Healthcare & Hospitals",
+          "tj": "医療と病院"
+        },
+        {
+          "t": "Banking & Insurance",
+          "tj": "銀行と保険"
+        },
+        {
+          "t": "Manufacturing",
+          "tj": "製造業"
+        }
+      ]
+    }
+  ],
+  "courses": {
+    "aws-ai-strategist": {
+      "url": "courses/aws-ai-strategist/index.html",
+      "icon": "☁",
+      "cls": "c-aws",
+      "t": "AWS AI Business Strategist (AIB-C01)",
+      "tj": "AWS AI ビジネスストラテジスト（AIB-C01）",
+      "d": "Exam prep: a lesson for every skill, domain quizzes, timed practice exams and flashcards.",
+      "dj": "試験対策：スキルごとのレッスン、分野別クイズ、時間制限付きの模擬試験、フラッシュカード。"
+    },
+    "japanese-jlpt": {
+      "url": "courses/japanese-jlpt/index.html",
+      "icon": "あ",
+      "cls": "c-jlpt",
+      "t": "JLPT Books Learning (N5–N1)",
+      "tj": "JLPT 書籍学習（N5〜N1）",
+      "d": "The book-based JLPT study course, kept as its own section: vocabulary, kanji, grammar, reading, listening and mock tests.",
+      "dj": "書籍にもとづく JLPT 学習コース（独立したセクション）：語彙・漢字・文法・読解・聴解・模擬試験。"
+    },
+    "aws-clf-c02": {
+      "url": "courses/aws-clf-c02/index.html",
+      "icon": "✎",
+      "cls": "s-cloud-security",
+      "t": "AWS Certified Cloud Practitioner (CLF-C02)",
+      "tj": "AWS 認定クラウドプラクティショナー（CLF-C02）",
+      "d": "Cloud concepts, security, core services and billing: the first AWS certification.",
+      "dj": "クラウドの概念、セキュリティ、主要サービス、料金。最初の AWS 認定です。"
+    },
+    "aws-saa-c03": {
+      "url": "courses/aws-saa-c03/index.html",
+      "icon": "✎",
+      "cls": "s-cloud-security",
+      "t": "AWS Solutions Architect – Associate (SAA-C03)",
+      "tj": "AWS ソリューションアーキテクト – アソシエイト（SAA-C03）",
+      "d": "Design resilient, secure, fast and cost-optimised architectures on AWS.",
+      "dj": "回復力があり、安全で、高速かつコスト最適な AWS アーキテクチャを設計します。"
+    },
+    "aws-dva-c02": {
+      "url": "courses/aws-dva-c02/index.html",
+      "icon": "✎",
+      "cls": "s-cloud-security",
+      "t": "AWS Developer – Associate (DVA-C02)",
+      "tj": "AWS デベロッパー – アソシエイト（DVA-C02）",
+      "d": "Build, deploy, secure and debug applications on AWS.",
+      "dj": "AWS 上でアプリを開発・デプロイし、保護し、デバッグします。"
+    },
+    "aws-mla-c01": {
+      "url": "courses/aws-mla-c01/index.html",
+      "icon": "✎",
+      "cls": "s-ai-data",
+      "t": "AWS Machine Learning Engineer – Associate (MLA-C01)",
+      "tj": "AWS 機械学習エンジニア – アソシエイト（MLA-C01）",
+      "d": "Prepare data, train, deploy and monitor ML models on AWS.",
+      "dj": "AWS でデータを準備し、ML モデルを学習・デプロイ・監視します。"
+    },
+    "azure-ai-900": {
+      "url": "courses/azure-ai-900/index.html",
+      "icon": "✎",
+      "cls": "s-ai-data",
+      "t": "Microsoft Azure AI Fundamentals (AI-900)",
+      "tj": "Microsoft Azure AI Fundamentals（AI-900）",
+      "d": "AI workloads, machine learning, vision, language and generative AI on Azure. AI-900 was retired on 30 June 2026 (now AI-901); this course follows the last AI-900 outline.",
+      "dj": "Azure の AI ワークロード、機械学習、ビジョン、言語、生成 AI。AI-900 は 2026 年 6 月 30 日に終了し、AI-901 に移行しました。このコースは最後の AI-900 の出題範囲に沿っています。"
+    },
+    "gcp-genai-leader": {
+      "url": "courses/gcp-genai-leader/index.html",
+      "icon": "✎",
+      "cls": "s-ai-data",
+      "t": "Google Cloud Generative AI Leader (GenAI Leader)",
+      "tj": "Google Cloud 生成 AI リーダー（GenAI Leader）",
+      "d": "Generative AI concepts, Google Cloud offerings and leading AI adoption.",
+      "dj": "生成 AI の概念、Google Cloud のサービス、AI 導入のリード。"
+    },
+    "ckad": {
+      "url": "courses/ckad/index.html",
+      "icon": "✎",
+      "cls": "s-cloud-security",
+      "t": "Certified Kubernetes Application Developer (CKAD)",
+      "tj": "認定 Kubernetes アプリケーション開発者（CKAD）",
+      "d": "Design, build, configure and expose cloud-native apps on Kubernetes.",
+      "dj": "Kubernetes でクラウドネイティブなアプリを設計・構築・設定・公開します。"
+    },
+    "it-passport": {
+      "url": "courses/it-passport/index.html",
+      "icon": "✎",
+      "cls": "s-software",
+      "t": "IT Passport (iパス)",
+      "tj": "ITパスポート（iパス）",
+      "d": "Japan's national IT literacy exam: strategy, management and technology.",
+      "dj": "日本の国家試験。ストラテジ、マネジメント、テクノロジの基礎。"
+    },
+    "fe-exam": {
+      "url": "courses/fe-exam/index.html",
+      "icon": "✎",
+      "cls": "s-software",
+      "t": "Fundamental Information Technology Engineer (FE)",
+      "tj": "基本情報技術者（FE）",
+      "d": "Japan's national exam for engineers: computer science, algorithms, security and management.",
+      "dj": "技術者向けの国家試験。コンピュータ科学、アルゴリズム、セキュリティ、マネジメント。"
+    },
+    "pmp": {
+      "url": "courses/pmp/index.html",
+      "icon": "✎",
+      "cls": "s-product-delivery",
+      "t": "Project Management Professional (PMP)",
+      "tj": "PMP 試験対策（PMP）",
+      "d": "People, process and business environment: predictive, agile and hybrid project management.",
+      "dj": "人、プロセス、ビジネス環境。予測型・アジャイル・ハイブリッドのプロジェクトマネジメント。"
+    },
+    "psm-1": {
+      "url": "courses/psm-1/index.html",
+      "icon": "✎",
+      "cls": "s-product-delivery",
+      "t": "Professional Scrum Master I (PSM I)",
+      "tj": "プロフェッショナル スクラムマスター I（PSM I）",
+      "d": "Scrum theory, roles, events and artifacts, as the Scrum Guide defines them.",
+      "dj": "スクラムガイドに沿った、スクラムの理論・役割・イベント・作成物。"
+    },
+    "bjt": {
+      "url": "courses/bjt/index.html",
+      "icon": "✎",
+      "cls": "s-japanese",
+      "t": "BJT Business Japanese Proficiency Test (BJT)",
+      "tj": "BJT ビジネス日本語能力テスト（BJT）",
+      "d": "Business Japanese for work: listening, reading and judging situations in Japanese companies.",
+      "dj": "仕事の日本語。日本企業での聴解・読解・状況判断。"
+    },
+    "jlpt-original-n5": {
+      "url": "courses/jlpt-original-n5/index.html",
+      "icon": "あ",
+      "cls": "s-japanese",
+      "t": "JLPT Original N5",
+      "tj": "JLPT オリジナル N5",
+      "d": "Original JLPT N5 course: grammar, vocabulary, kanji, reading and listening lessons, quizzes, two timed mock exams and flashcards, all written by Learn With RK.",
+      "dj": "オリジナルのJLPT N5講座：文法・語彙・漢字・読解・聴解のレッスン、クイズ、時間制限付き模擬試験2回、フラッシュカード。すべてLearn With RKが作成。"
+    },
+    "jlpt-original-n4": {
+      "url": "courses/jlpt-original-n4/index.html",
+      "icon": "あ",
+      "cls": "s-japanese",
+      "t": "JLPT Original N4",
+      "tj": "JLPT オリジナル N4",
+      "d": "Original JLPT N4 course: grammar, vocabulary, kanji, reading and listening lessons, quizzes, two timed mock exams and flashcards, all written by Learn With RK.",
+      "dj": "オリジナルのJLPT N4講座：文法・語彙・漢字・読解・聴解のレッスン、クイズ、時間制限付き模擬試験2回、フラッシュカード。すべてLearn With RKが作成。"
+    },
+    "jlpt-original-n3": {
+      "url": "courses/jlpt-original-n3/index.html",
+      "icon": "あ",
+      "cls": "s-japanese",
+      "t": "JLPT Original N3",
+      "tj": "JLPT オリジナル N3",
+      "d": "Original JLPT N3 course: grammar, vocabulary, kanji, reading and listening lessons, quizzes, two timed mock exams and flashcards, all written by Learn With RK.",
+      "dj": "オリジナルのJLPT N3講座：文法・語彙・漢字・読解・聴解のレッスン、クイズ、時間制限付き模擬試験2回、フラッシュカード。すべてLearn With RKが作成。"
+    },
+    "jlpt-original-n2": {
+      "url": "courses/jlpt-original-n2/index.html",
+      "icon": "あ",
+      "cls": "s-japanese",
+      "t": "JLPT Original N2",
+      "tj": "JLPT オリジナル N2",
+      "d": "Original JLPT N2 course: grammar, vocabulary, kanji, reading and listening lessons, quizzes, two timed mock exams and flashcards, all written by Learn With RK.",
+      "dj": "オリジナルのJLPT N2講座：文法・語彙・漢字・読解・聴解のレッスン、クイズ、時間制限付き模擬試験2回、フラッシュカード。すべてLearn With RKが作成。"
+    },
+    "jlpt-original-n1": {
+      "url": "courses/jlpt-original-n1/index.html",
+      "icon": "あ",
+      "cls": "s-japanese",
+      "t": "JLPT Original N1",
+      "tj": "JLPT オリジナル N1",
+      "d": "Original JLPT N1 course: grammar, vocabulary, kanji, reading and listening lessons, quizzes, two timed mock exams and flashcards, all written by Learn With RK.",
+      "dj": "オリジナルのJLPT N1講座：文法・語彙・漢字・読解・聴解のレッスン、クイズ、時間制限付き模擬試験2回、フラッシュカード。すべてLearn With RKが作成。"
+    }
+  },
+  "start": [
+    {
+      "id": "coding",
+      "t": "Coding",
+      "tj": "プログラミング",
+      "tracks": [
+        "oops",
+        "ds",
+        "sql",
+        "git"
+      ],
+      "path": "software-craftsman"
+    },
+    {
+      "id": "ai",
+      "t": "AI",
+      "tj": "AI",
+      "tracks": [
+        "ai",
+        "neural",
+        "llm",
+        "rag"
+      ],
+      "path": "ai-engineer"
+    },
+    {
+      "id": "data",
+      "t": "Data",
+      "tj": "データ",
+      "tracks": [
+        "stats",
+        "datasci",
+        "sql",
+        "data-engineering"
+      ],
+      "path": "data-scientist"
+    },
+    {
+      "id": "cloud",
+      "t": "Cloud & DevOps",
+      "tj": "クラウドと DevOps",
+      "tracks": [
+        "networking",
+        "cloud",
+        "devops",
+        "security"
+      ],
+      "path": "cloud-devops"
+    },
+    {
+      "id": "delivery",
+      "t": "Running projects",
+      "tj": "プロジェクトの進め方",
+      "tracks": [
+        "methodologies",
+        "project-management",
+        "product-management",
+        "ai-product"
+      ],
+      "path": "delivery-lead"
+    },
+    {
+      "id": "lead",
+      "t": "Leading people",
+      "tj": "人を率いる",
+      "tracks": [
+        "communication",
+        "teams",
+        "leadership",
+        "coaching"
+      ],
+      "path": "team-lead"
+    },
+    {
+      "id": "japan",
+      "t": "Working with Japan",
+      "tj": "日本と働く",
+      "tracks": [
+        "japanese-culture",
+        "business-japanese",
+        "japanese-it",
+        "jlpt-n3"
+      ],
+      "path": "working-in-japan"
+    },
+    {
+      "id": "growth",
+      "t": "Personal growth",
+      "tj": "自己成長",
+      "tracks": [
+        "learning-to-learn",
+        "productivity",
+        "decision-making",
+        "wellbeing"
+      ],
+      "path": "personal-growth"
+    }
+  ]
+}

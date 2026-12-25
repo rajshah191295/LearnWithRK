@@ -1,0 +1,9 @@
+/* Intermediate lessons: every class and id starts with tlocalmodel- (shared pieces live in core.css). */
+.tlocalmodel-qzlab { display: flex; align-items: center; font: 700 12px/1.2 var(--sans); color: var(--muted); }
+.tlocalmodel-qzdiv { background: var(--line-strong); border-radius: 2px; }
+.tlocalmodel-cell.tlocalmodel-hot { outline: 3px solid var(--red); outline-offset: 2px; }
+.tlocalmodel-word {
+  display: inline-block; margin: 6px 2px 0 0; padding: 3px 7px; border-radius: 6px;
+  font: 600 13px/1.2 var(--mono); color: var(--text);
+  background: color-mix(in srgb, var(--green) 18%, var(--card));
+}

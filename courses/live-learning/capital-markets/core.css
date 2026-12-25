@@ -1,0 +1,95 @@
+/* Capital Markets & Trading track. This file holds the shared kit (classes cmtk-, used by every level) and the
+ * Foundations lessons (ids and classes cmtc-). Tone classes (gray/blue/...) set --c; these rules read it as
+ * var(--c, fallback). No box uses overflow: hidden, so long Japanese text wraps instead of being cut. */
+
+/* ---------- kit: side card and text ---------- */
+.cmtk-side { z-index: 5; }
+.cmtk-side .hd { white-space: normal; }
+.cmtk-li { font: 500 13px/1.35 var(--sans); color: var(--text); padding: 6px 9px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); white-space: normal; }
+.cmtk-li b { color: var(--text); font-weight: 700; }
+.cmtk-li.cmtk-ok { background: color-mix(in srgb, var(--green) 16%, transparent); }
+.cmtk-li.cmtk-bad { background: color-mix(in srgb, var(--red) 13%, transparent); }
+.cmtk-jp { font: 700 14px/1.3 var(--sans); color: var(--text); }
+.cmtk-ro { font: 500 12px/1.3 var(--mono); color: var(--c, var(--accent)); }
+.cmtk-en { font: 500 12px/1.3 var(--sans); color: var(--muted); }
+.cmtk-cap { font: 600 12.5px/1.3 var(--mono); color: var(--muted); white-space: normal; text-align: center; }
+.cmtk-moral { z-index: 9; }
+.cmtk-moral span { font-size: 15px; }
+.cmtk-tag {
+  box-sizing: border-box; text-align: center; font: 600 12.5px/1.25 var(--mono); padding: 5px 10px; border-radius: 999px; z-index: 4;
+  color: var(--text); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card)); white-space: normal;
+}
+.cmtk-tag b { color: var(--c, var(--text)); }
+.cmtk-alert {
+  box-sizing: border-box; z-index: 6; display: flex; align-items: center; justify-content: center; text-align: center;
+  font: 700 12.5px/1.3 var(--sans); color: var(--text); padding: 6px 10px; border-radius: 10px;
+  border: 2px dashed var(--red); background: color-mix(in srgb, var(--red) 22%, var(--card));
+}
+
+/* ---------- kit: boxes (actors, systems) ---------- */
+.cmtk-box {
+  box-sizing: border-box; border-radius: 12px; z-index: 3; text-align: center; padding: 6px 8px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+  transition: opacity var(--t), box-shadow var(--t), border-color var(--t), left var(--t), top var(--t);
+}
+.cmtk-box b { font: 700 13px/1.2 var(--sans); color: var(--text); }
+.cmtk-box small { font: 500 11.5px/1.25 var(--mono); color: var(--muted); }
+.cmtk-box.cmtk-on {
+  border-color: var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 18%, var(--card));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--gray)) 16%, transparent), 0 10px 22px -14px rgba(15, 20, 40, .55);
+}
+.cmtk-dim { opacity: .3; }
+
+/* ---------- kit: bars, columns and KPI tiles ---------- */
+.cmtk-blab { display: flex; align-items: center; justify-content: flex-end; text-align: right; font: 600 12px/1.15 var(--sans); color: var(--text); }
+.cmtk-bar {
+  box-sizing: border-box; border-radius: 6px; display: flex; align-items: center; justify-content: flex-end; padding: 0 7px; z-index: 2;
+  background: color-mix(in srgb, var(--c, var(--gray)) 42%, var(--card)); border: 1.5px solid var(--c, var(--gray));
+  transition: width var(--t), left var(--t), top var(--t), height var(--t), opacity var(--t);
+}
+.cmtk-bar span { font: 700 12px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.cmtk-col {
+  box-sizing: border-box; border-radius: 4px 4px 0 0; z-index: 2;
+  background: color-mix(in srgb, var(--c, var(--gray)) 55%, var(--card)); border: 1.5px solid var(--c, var(--gray));
+  transition: height var(--t), top var(--t), left var(--t), opacity var(--t);
+}
+.cmtk-col.cmtk-neg { border-radius: 0 0 4px 4px; }
+.cmtk-axis { background: var(--line-strong); border-radius: 2px; z-index: 1; }
+.cmtk-kpi {
+  box-sizing: border-box; border-radius: 12px; padding: 8px 10px; text-align: center; z-index: 3;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.cmtk-kpi small { display: block; font: 600 11.5px/1.25 var(--sans); color: var(--muted); }
+.cmtk-kpi b { display: block; font: 800 22px/1.15 var(--sans); color: var(--c, var(--text)); letter-spacing: -.02em; }
+.cmtk-kpi i { display: block; font: 500 11px/1.25 var(--mono); font-style: normal; color: var(--muted); }
+
+/* ---------- kit: order-book rows ---------- */
+.cmtk-row {
+  box-sizing: border-box; display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; z-index: 3;
+  font: 600 13px/1.2 var(--mono); color: var(--text); border-radius: 6px; border: 1.5px solid var(--line);
+  background: var(--card); transition: opacity var(--t), background var(--t), border-color var(--t);
+}
+.cmtk-row > span { text-align: center; padding: 0 4px; }
+.cmtk-row .cmtk-bq { color: var(--blue); }
+.cmtk-row .cmtk-aq { color: var(--red); }
+.cmtk-row .cmtk-px { font-weight: 800; }
+.cmtk-row.cmtk-hl { border-color: var(--c, var(--accent)); background: color-mix(in srgb, var(--c, var(--accent)) 16%, var(--card)); }
+.cmtk-row.cmtk-gone { opacity: .35; text-decoration: line-through; }
+.cmtk-head { font: 700 11.5px/1.2 var(--sans); color: var(--muted); display: grid; grid-template-columns: 1fr 1fr 1fr; text-align: center; }
+
+/* ---------- kit: message / log lines ---------- */
+.cmtk-msg { box-sizing: border-box; font: 600 12.5px/1.35 var(--mono); color: var(--text); padding: 6px 10px; border-radius: 8px; z-index: 3;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card)); white-space: normal; }
+.cmtk-msg b { color: var(--c, var(--text)); }
+
+/* ---------- Foundations ---------- */
+.cmtc-cls { align-items: flex-start; text-align: left; }
+.cmtc-cls b { font-size: 13.5px; }
+.cmtc-where { font: 700 11px/1 var(--mono); padding: 4px 7px; border-radius: 999px; z-index: 4; text-align: center; white-space: nowrap;
+  color: var(--text); background: color-mix(in srgb, var(--c, var(--gray)) 22%, var(--card)); border: 1.5px solid var(--c, var(--gray)); }
+.wire.cmtk-cash { stroke: var(--green); }
+.wire.cmtk-risk { stroke: var(--red); }

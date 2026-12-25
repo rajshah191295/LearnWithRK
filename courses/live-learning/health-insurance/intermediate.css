@@ -1,0 +1,3 @@
+/* Health Insurance & Claims track: Intermediate lessons (intermediate.js). Shared look comes from core.css (hic1-);
+ * classes of this level start with hic2-. */
+.hic2-tick { box-sizing: border-box; z-index: 4; border-radius: 2px; background: var(--text); opacity: .75; }

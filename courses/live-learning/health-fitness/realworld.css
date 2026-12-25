@@ -1,0 +1,39 @@
+/* Health & Fitness Basics track: Real-world lessons (health check, crunch week, team wellness plan). Every class and id starts with hfb-.
+ * Shared pieces (meters, rows, checks) live in core.css. */
+
+/* ---------- health check report ---------- */
+.hfb-hc-f { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; padding: 5px 8px; margin-top: 5px; border-radius: 7px;
+  font: 500 13px/1.2 var(--mono); background: color-mix(in srgb, var(--c, var(--gray)) 12%, transparent); transition: background-color var(--t); }
+.hfb-hc-f span { color: var(--muted); }
+.hfb-hc-f b { color: var(--text); }
+.hfb-hc-f.red b, .hfb-hc-f.amber b, .hfb-hc-f.green b { color: var(--c); }
+.hfb-scale { position: relative; display: flex; height: 22px; border-radius: 6px; overflow: hidden; margin-top: 8px; }
+.hfb-scale > i { display: flex; align-items: center; justify-content: center; font: 600 10.5px/1 var(--mono); font-style: normal; color: var(--text);
+  background: color-mix(in srgb, var(--c) 38%, var(--card)); white-space: nowrap; box-shadow: inset -2px 0 0 var(--card); }
+.hfb-pin { position: absolute; top: 34px; width: 0; transition: left calc(.9s / var(--spd)) cubic-bezier(.2, .8, .2, 1); }
+.hfb-pin::before { content: ''; position: absolute; left: -6px; top: -6px; border: 6px solid transparent; border-bottom-color: var(--text); }
+.hfb-pin b { position: absolute; top: 6px; left: 0; transform: translateX(-50%); font: 700 12px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.hfb-ticks { position: relative; height: 14px; }
+.hfb-ticks em { position: absolute; top: 2px; transform: translateX(-50%); font: 500 10.5px/1 var(--mono); font-style: normal; color: var(--muted); }
+
+/* ---------- crunch week ---------- */
+.hfb-cw-bars { position: relative; display: flex; gap: 8px; align-items: flex-end; height: 120px; margin-top: 6px; border-bottom: 1.5px solid var(--line-strong); }
+.hfb-cw-d { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
+.hfb-cw-b { height: 0; border-radius: 5px 5px 0 0; background: color-mix(in srgb, var(--c, var(--purple)) 60%, var(--card)); display: flex; justify-content: center;
+  font: 700 11px/1 var(--mono); color: var(--text); transition: height calc(.8s / var(--spd)) cubic-bezier(.2, .8, .2, 1), background-color var(--t); }
+.hfb-cw-b span { margin-top: -14px; white-space: nowrap; }
+.hfb-cw-need { position: absolute; left: 0; right: 0; border-top: 2px dashed var(--green); }
+.hfb-cw-need em { position: absolute; right: 0; top: -16px; font: 700 11px/1 var(--mono); font-style: normal; color: var(--green); }
+.hfb-cw-lb { display: flex; gap: 8px; }
+.hfb-cw-lb em { flex: 1; text-align: center; font: 600 11px/1.3 var(--mono); font-style: normal; color: var(--muted); margin-top: 3px; }
+
+/* ---------- team plan ---------- */
+.hfb-tp-fun { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.hfb-tp-fr { display: grid; grid-template-columns: 110px 1fr 74px; gap: 8px; align-items: center; }
+.hfb-tp-fr > span { font: 600 12px/1.2 var(--mono); color: var(--text); }
+.hfb-tp-fr > b { font: 700 12.5px/1 var(--mono); color: var(--text); text-align: right; white-space: nowrap; }
+.hfb-tp-fr .hfb-meter { margin-top: 0; height: 20px; }
+.hfb-tp-kpi { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+.hfb-tp-kpi > div { padding: 6px 8px; border-radius: 8px; background: color-mix(in srgb, var(--c) 12%, transparent); }
+.hfb-tp-kpi b { display: block; font: 800 17px/1.1 var(--sans); color: var(--c); }
+.hfb-tp-kpi small { display: block; font: 500 11.5px/1.25 var(--sans); color: var(--muted); }

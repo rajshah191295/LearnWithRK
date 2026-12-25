@@ -1,0 +1,16 @@
+/* Business Analysis & Requirements: Advanced lessons (advanced.js). Shared bza- styles live in core.css. */
+.bza-card {
+  box-sizing: border-box; border-radius: 8px; padding: 4px 7px; z-index: 3;
+  display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
+  font: 600 11.5px/1.2 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 13%, var(--card));
+  transition: left var(--t), top var(--t), width var(--t), opacity var(--t), transform var(--t), background-color var(--t), border-color var(--t);
+}
+.bza-card small { font: 500 10.5px/1 var(--mono); color: var(--muted); margin-left: auto; }
+.bza-card b { font-family: var(--mono); }
+.bza-card.bza-hot { border-color: var(--amber); background: color-mix(in srgb, var(--amber) 30%, var(--card)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--amber) 25%, transparent); }
+.bza-card.bza-bad { border-color: var(--red); background: color-mix(in srgb, var(--red) 25%, var(--card)); }
+.wire.bza-hw { stroke: var(--amber); stroke-width: 3.4; }
+.bza-tblbox { padding: 8px; }
+.bza-tblbox .bza-tbl td, .bza-tblbox .bza-tbl th { padding: 4px 3px; min-width: 26px; }

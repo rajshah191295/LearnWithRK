@@ -1,0 +1,31 @@
+/* Personal Finance Basics track: Real world visuals (realworld.js). Every class and id starts with pfb-. */
+
+/* ---------- payslip ---------- */
+.pfb-slip { font-family: var(--mono); }
+.pfb-slip-r { display: flex; justify-content: space-between; gap: 10px; padding: 5px 8px; margin-top: 3px; border-radius: 6px;
+  font: 500 12.5px/1.3 var(--mono); transition: opacity var(--t), background-color var(--t), box-shadow var(--t); }
+.pfb-slip-r b { font-weight: 700; white-space: nowrap; }
+.pfb-slip-r.pfb-slip-g { background: color-mix(in srgb, var(--blue) 14%, transparent); }
+.pfb-slip-r.pfb-slip-t { margin-top: 8px; border-top: 2px solid var(--line-strong); font-size: 14px; background: color-mix(in srgb, var(--green) 16%, transparent); }
+.pfb-slip-r.pfb-on { --c: var(--amber); background: color-mix(in srgb, var(--amber) 26%, transparent); }
+
+/* ---------- bonus pile and buckets ---------- */
+.pfb-pile { text-align: center; padding: 10px; border-radius: 14px; color: var(--badge-ink); background: linear-gradient(135deg, var(--green), color-mix(in srgb, var(--green) 55%, var(--blue)));
+  box-shadow: 0 14px 26px -16px var(--green); }
+.pfb-pile small { display: block; font: 600 12px/1.2 var(--sans); opacity: .92; }
+.pfb-pile b { display: block; font: 800 26px/1.2 var(--mono); }
+.pfb-bucket .hd { white-space: normal; min-height: 36px; }
+.pfb-jar { position: relative; height: 70px; border-radius: 10px; border: 2px solid color-mix(in srgb, var(--c) 55%, transparent); background: var(--surface-2); }
+.pfb-jar i { position: absolute; left: 0; right: 0; bottom: 0; height: 0; border-radius: 8px; background: var(--c); transition: height calc(.9s / var(--spd)) ease; }
+.pfb-bucket .pfb-big { font-size: 18px; margin-top: 6px; text-align: center; }
+
+/* ---------- freelance ---------- */
+.pfb-potb { z-index: 2; border-radius: 8px 8px 0 0; }
+.pfb-zero { position: absolute; left: 0; right: 0; top: 262px; text-align: center; font: 700 13px/1 var(--mono); color: var(--red); }
+.pfb-bufrow { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.pfb-bufrow i { text-align: center; padding: 6px 0; border-radius: 7px; font: 700 11.5px/1 var(--mono); font-style: normal;
+  color: var(--text); background: color-mix(in srgb, var(--green) 18%, transparent); transition: opacity var(--t), background-color var(--t); }
+.pfb-bufrow i.pfb-low { background: color-mix(in srgb, var(--red) 26%, transparent); }
+.pfb-hline { height: 0; border-top: 2px dashed var(--c); z-index: 3; }
+.pfb-hline span { position: absolute; right: 0; top: -18px; font: 700 11px/1 var(--mono); color: var(--c); white-space: nowrap; background: var(--stage); padding: 1px 4px; border-radius: 4px; }
+.pfb-hl-out span { right: auto; left: 100%; margin-left: 6px; top: -8px; }

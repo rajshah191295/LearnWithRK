@@ -1,0 +1,12 @@
+/* Retail track: Intermediate lessons (intermediate.js). Every class and id starts with tretail-. */
+.tretail-mcode { font: 600 11.5px/1.3 var(--mono); color: var(--muted); }
+.tretail-mlog { font: 500 12px/1.6 var(--mono); color: var(--text); padding: 6px 8px; border-radius: 8px; background: color-mix(in srgb, var(--amber) 10%, transparent); }
+.tretail-mrop { border-top: 2px dashed var(--green); z-index: 4; pointer-events: none; }
+.tretail-mrop.red { border-top-color: var(--red); }
+.tretail-mrop span { position: absolute; left: calc(100% + 4px); top: -8px; font: 700 11.5px/1 var(--mono); color: var(--green); background: var(--stage, transparent); padding: 1px 4px; border-radius: 4px; white-space: nowrap; }
+.tretail-mrop.red span { color: var(--red); }
+.tretail-mbar span { position: absolute; left: 0; right: 0; top: -17px; text-align: center; font: 700 11.5px/1 var(--mono); color: var(--text); }
+.tretail-mflag { text-align: center; font: 700 11px/1.2 var(--mono); padding: 3px 0; border-radius: 6px; color: var(--text); border: 1.5px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 18%, var(--card)); white-space: nowrap; }
+.tretail-mrow { display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: left; }
+.tretail-mrow small { font: 600 11.5px/1.2 var(--sans); color: var(--muted); }
+.tretail-mrow b { font: 700 12.5px/1.2 var(--mono); color: var(--text); white-space: nowrap; }

@@ -1,0 +1,42 @@
+/* Semiconductors track — Real-world visuals (smc4-*). Shared pieces (smc-*) live in core.css. */
+.smc-k5 { background: var(--red); }
+
+/* ---------- excursion: clock and lots ---------- */
+.smc4-clock .smc-big { font-size: 30px; margin: 6px 0 4px; }
+.smc4-lots { display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px; margin: 6px 0 8px; }
+.smc4-lot { text-align: center; padding: 6px 0; border-radius: 8px; background: color-mix(in srgb, var(--gray) 16%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--gray) 50%, transparent); transition: background var(--t), border-color var(--t); }
+.smc4-lot b { display: block; font: 800 14px/1.2 var(--mono); color: var(--text); }
+.smc4-lot small { display: block; font: 500 10.5px/1.2 var(--mono); color: var(--muted); }
+.smc4-lot.smc4-hold { background: color-mix(in srgb, var(--amber) 28%, var(--card)); border-color: var(--amber); }
+.smc4-lot.smc4-out { background: color-mix(in srgb, var(--red) 28%, var(--card)); border-color: var(--red); }
+
+/* ---------- Japan: schematic map and cards ---------- */
+.smc4-map { display: block; }
+.smc4-map ellipse { fill: color-mix(in srgb, var(--green) 16%, var(--card)); stroke: color-mix(in srgb, var(--green) 50%, transparent); stroke-width: 2; }
+.smc4-map-n { position: absolute; left: 0; bottom: 0; }
+.smc4-pin i { position: absolute; inset: 0; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 30%, transparent); }
+.smc4-pin span { position: absolute; left: 20px; top: -3px; font: 700 12px/1.2 var(--mono); color: var(--text); white-space: nowrap;
+  background: color-mix(in srgb, var(--card) 85%, transparent); padding: 2px 6px; border-radius: 6px; }
+.smc4-str { display: grid; grid-template-columns: 150px 1fr; gap: 8px; align-items: center; margin-top: 8px; font: 500 12.5px/1.35 var(--sans); color: var(--text); }
+.smc4-str .chip { justify-content: center; white-space: normal; text-align: center; line-height: 1.2; }
+.smc4-4m { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 8px 0 4px; }
+.smc4-4m span { text-align: center; padding: 8px 2px; border-radius: 8px; font: 700 12.5px/1.2 var(--mono); color: var(--text);
+  background: color-mix(in srgb, var(--blue) 16%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--blue) 50%, transparent); }
+.smc4-4m small { display: block; font: 600 12px/1.3 var(--sans); color: var(--muted); margin-top: 3px; }
+
+/* ---------- node case: break-even chart ---------- */
+.smc4-chart { display: block; overflow: visible; }
+.smc4-chart .hidden { opacity: 0; transform: none; }
+.smc4-axis, .smc4-zero { stroke: var(--line-strong); stroke-width: 1.5; }
+.smc4-zero { stroke-dasharray: 5 4; }
+.smc4-ax { font: 600 11px var(--mono); fill: var(--muted); }
+.smc4-plan { stroke: var(--amber); stroke-width: 2; stroke-dasharray: 6 4; transition: opacity var(--t); }
+.smc4-ln { fill: none; stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0;
+  transition: stroke-dashoffset calc(.9s / var(--spd)) ease, opacity calc(.25s / var(--spd)); }
+.smc4-ln.drawn { stroke-dashoffset: 0; opacity: 1; }
+.smc4-l1 { stroke: var(--red); }
+.smc4-l2 { stroke: var(--green); }
+.smc4-be { fill: var(--card); stroke: var(--text); stroke-width: 2.5; transition: opacity var(--t); }
+.smc4-leg { display: flex; flex-wrap: wrap; gap: 6px 14px; font: 600 12px/1.3 var(--mono); color: var(--muted); margin-bottom: 4px; }
+.smc4-leg b { color: var(--text); }

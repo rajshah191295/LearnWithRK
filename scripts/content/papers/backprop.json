@@ -1,0 +1,77 @@
+{
+  "id": "backprop",
+  "kind": "paper",
+  "year": 1986,
+  "authors": "Rumelhart, Hinton & Williams",
+  "org": "University of California San Diego, Carnegie Mellon University",
+  "venue": "Nature, 1986",
+  "url": "https://doi.org/10.1038/323533a0",
+  "family": "deep-learning",
+  "builds": [],
+  "tracks": ["neural", "ai", "ds"],
+  "title": ["Learning representations by back-propagating errors", "Learning representations by back-propagating errors（誤差逆伝播法）"],
+  "short": ["Backpropagation", "誤差逆伝播法"],
+  "one": [
+    "A network with hidden layers can learn useful inner features by itself if each weight is nudged by how much it added to the output error, passed backwards layer by layer.",
+    "出力の誤差を層ごとに後ろへ伝え、各重みが誤差にどれだけ関わったかに応じて少しずつ直せば、隠れ層を持つネットワークが役に立つ内部の特徴を自分で学べることを示しました。"
+  ],
+  "problem": [
+    "Simple one-layer networks such as the perceptron could only learn problems where a straight line separates the classes. Networks with hidden layers could do more, but nobody had a practical way to tell a hidden unit how to change, because there is no target answer for it. Many researchers had lost hope in neural networks.",
+    "パーセプトロンのような 1 層の単純なネットワークは、クラスを直線で分けられる問題しか学べませんでした。隠れ層を持つネットワークならもっと多くのことができますが、隠れユニットには正解がないため、どう変えればよいかを伝える実用的な方法がありませんでした。そのため多くの研究者がニューラルネットワークに期待しなくなっていました。"
+  ],
+  "idea": [
+    "Measure the error at the output, then use the **chain rule** from calculus to work out, layer by layer going backwards, how much each weight contributed to that error. Change every weight a little in the direction that lowers the error. Repeat over many examples, and the hidden units come to stand for features of the task that no one designed by hand.",
+    "まず出力で誤差を測り、微分の**連鎖律**を使って、後ろの層から順に各重みがその誤差にどれだけ関わったかを計算します。そしてすべての重みを誤差が減る方向に少しだけ動かします。これを多くの例で繰り返すと、隠れユニットは人が設計していない、課題に役立つ特徴を表すようになります。"
+  ],
+  "how": [
+    ["**Forward pass:** the input flows through the layers; each unit adds up its weighted inputs and squashes the sum with a smooth S-shaped function.", "**順伝播：**入力が層を通って流れます。各ユニットは重み付きの入力を足し合わせ、その和をなめらかな S 字型の関数でつぶします。"],
+    ["The output is compared with the target, and the total error is the sum of squared differences.", "出力を正解と比べ、差の 2 乗の和を全体の誤差とします。"],
+    ["**Backward pass:** starting at the output, each unit gets an error signal; a hidden unit's signal is the weighted sum of the signals of the units it feeds, times the slope of its own function.", "**逆伝播：**出力から始めて、各ユニットが誤差信号を受け取ります。隠れユニットの信号は、つながった先のユニットの信号の重み付き和に、自分の関数の傾きを掛けたものです。"],
+    ["Each weight changes by a small step in proportion to its input times the error signal it carries, which is **gradient descent** on the error.", "各重みは、その入力と運ぶ誤差信号の積に比例した小さな幅で変わります。これは誤差に対する**勾配降下法**です。"],
+    ["A **momentum** term adds part of the last change to the new one, which smooths and speeds up learning.", "**モーメンタム**項で前回の変化の一部を今回の変化に足し、学習をなめらかに速くします。"]
+  ],
+  "results": [
+    ["On a small family-tree task, the hidden units learned features such as generation and family branch, which were never given to the network directly.", "小さな家系図の課題で、隠れユニットは世代や家系の枝といった特徴を学びました。これらはネットワークに直接与えられていないものでした。"],
+    ["The method also learned tasks a single layer cannot do, such as detecting whether a pattern is mirror-symmetric.", "パターンが左右対称かどうかを見分けるなど、1 層ではできない課題も学べました。"],
+    ["The paper showed the same idea works for networks that loop over time, by unrolling them into many layers.", "時間方向にループするネットワークも、多くの層に展開すれば同じ考え方で学習できることを示しました。"]
+  ],
+  "why": [
+    "Every modern neural network, from image classifiers to large language models, is still trained with backpropagation and gradient descent. Deep learning frameworks such as PyTorch compute these backward passes for you automatically.",
+    "画像分類器から大規模言語モデルまで、現代のニューラルネットワークはすべて今も誤差逆伝播法と勾配降下法で学習しています。PyTorch などの深層学習フレームワークは、この逆伝播を自動で計算してくれます。"
+  ],
+  "limits": [
+    ["Learning can get stuck in a poor solution, and it was slow on the computers of the time.", "学習が良くない解で止まってしまうことがあり、当時のコンピュータでは時間もかかりました。"],
+    ["In networks with many layers the error signal often shrinks or explodes on the way back, so deep networks stayed hard to train for many years.", "層が多いネットワークでは、後ろへ伝わる途中で誤差信号が小さくなりすぎたり大きくなりすぎたりしやすく、深いネットワークは長い間学習が難しいままでした。"],
+    ["The idea of passing derivatives backwards had appeared earlier in other fields; this paper made it widely known for neural networks rather than inventing it from nothing.", "微分を後ろへ伝える考え方は他の分野で先に登場していました。この論文はそれをゼロから発明したというより、ニューラルネットワークの世界に広く知らせた論文です。"]
+  ],
+  "next": [
+    ["LeNet (1998) used backpropagation to train convolutional networks that read handwritten digits.", "LeNet（1998）は誤差逆伝播法で畳み込みネットワークを学習させ、手書き数字を読み取りました。"],
+    ["AlexNet (2012) trained a much deeper network on GPUs and started the deep learning boom.", "AlexNet（2012）は GPU でずっと深いネットワークを学習させ、深層学習ブームの始まりとなりました。"],
+    ["Later tools such as ReLU, careful initialisation, batch normalisation and residual connections made very deep networks trainable with the same algorithm.", "その後、ReLU、初期値の工夫、バッチ正規化、残差接続などにより、同じアルゴリズムでとても深いネットワークも学習できるようになりました。"]
+  ],
+  "read": [
+    ["The paper is only a few pages long, so read it in one sitting before reading any tutorial.", "論文は数ページしかないので、解説記事を読む前に一度通して読んでみましょう。"],
+    ["Write out the update rules on paper for a tiny network with one hidden unit, and check them with numbers.", "隠れユニットが 1 つだけの小さなネットワークについて更新式を紙に書き、数値で確かめましょう。"],
+    ["Look closely at the family-tree figure: it shows what the hidden units learned, which is the real point of the title.", "家系図の図をよく見ましょう。隠れユニットが何を学んだかを示しており、これがタイトルの本当の主張です。"]
+  ],
+  "terms": [
+    {"t": ["Hidden unit", "隠れユニット"], "d": ["A unit between input and output; it has no target value of its own, so it must learn what to represent.", "入力と出力の間にあるユニット。自分の正解の値がないため、何を表すかを学習で身につける必要があります。"]},
+    {"t": ["Chain rule", "連鎖律"], "d": ["A rule from calculus for finding the slope of a function made of other functions, by multiplying their slopes.", "関数を組み合わせた関数の傾きを、それぞれの傾きを掛け合わせて求める微分の規則。"]},
+    {"t": ["Gradient descent", "勾配降下法"], "d": ["Repeatedly moving the weights a small step in the direction that makes the error go down fastest.", "誤差が最も速く減る方向へ、重みを少しずつ繰り返し動かす方法。"]},
+    {"t": ["Momentum", "モーメンタム"], "d": ["Adding part of the previous weight change to the current one, so learning keeps moving in a steady direction.", "前回の重みの変化の一部を今回の変化に加え、学習が安定した方向に進み続けるようにする工夫。"]}
+  ],
+  "quiz": [
+    {"q": ["What problem did backpropagation solve?", "誤差逆伝播法が解決した問題は何ですか？"],
+     "o": [["How to tell hidden units how to change their weights", "隠れユニットに重みの直し方を伝える方法"], ["How to store data on disk", "データをディスクに保存する方法"], ["How to make networks with no layers", "層のないネットワークの作り方"], ["How to label training data", "学習データにラベルを付ける方法"]],
+     "a": 0,
+     "e": ["Hidden units have no target, so the error is sent backwards to tell each one how much it contributed.", "隠れユニットには正解がないので、誤差を後ろへ送り、それぞれがどれだけ関わったかを伝えます。"]},
+    {"q": ["Which idea from calculus does the backward pass rely on?", "逆伝播が頼っている微分の考え方はどれですか？"],
+     "o": [["Integration by parts", "部分積分"], ["The chain rule", "連鎖律"], ["Taylor series", "テイラー級数"], ["Limits at infinity", "無限大での極限"]],
+     "a": 1,
+     "e": ["The chain rule multiplies slopes layer by layer to find how each weight affects the final error.", "連鎖律で層ごとの傾きを掛け合わせ、各重みが最終的な誤差にどう影響するかを求めます。"]},
+    {"q": ["What did the family-tree experiment show?", "家系図の実験は何を示しましたか？"],
+     "o": [["Networks can only memorise examples", "ネットワークは例を暗記することしかできない"], ["One layer is enough for any task", "どんな課題も 1 層で十分"], ["Hidden units learned meaningful features nobody gave them", "隠れユニットが、誰も与えていない意味のある特徴を学んだ"], ["Training needs no examples", "学習には例が要らない"]],
+     "a": 2,
+     "e": ["Features like generation appeared in the hidden units on their own, which is what learning representations means.", "世代のような特徴が隠れユニットに自然に現れました。これが表現を学習するということです。"]}
+  ]
+}

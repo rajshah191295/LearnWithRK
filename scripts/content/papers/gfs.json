@@ -1,0 +1,80 @@
+{
+  "id": "gfs",
+  "kind": "paper",
+  "year": 2003,
+  "authors": "Ghemawat, Gobioff & Leung",
+  "org": "Google",
+  "venue": "SOSP 2003",
+  "url": "https://research.google/pubs/the-google-file-system/",
+  "family": "systems",
+  "builds": [],
+  "tracks": ["distributed-systems", "system-design", "operating-systems", "data-engineering", "cloud"],
+  "title": ["The Google File System", "The Google File System（GFS）"],
+  "short": ["GFS", "GFS"],
+  "one": [
+    "A file system built from many cheap machines that often fail can still store huge files reliably, if it is designed around failure and around how the data is really used.",
+    "よく故障する安いマシンを多数集めたファイルシステムでも、故障を前提にし、データの実際の使われ方に合わせて設計すれば、巨大なファイルを確実に保存できることを示しました。"
+  ],
+  "problem": [
+    "Google needed to store and process web crawls and logs far larger than any single machine could hold. Buying expensive, reliable servers did not scale, but with thousands of cheap machines some disk, machine or network link is broken at any moment. Classic file systems assumed failures were rare and files were small.",
+    "Google は、1 台のマシンには到底収まらない規模のクロールデータやログを保存し処理する必要がありました。高価で信頼性の高いサーバーを買うやり方は規模が広がりません。一方、安いマシンを何千台も使うと、どこかのディスク、マシン、ネットワークが常に壊れています。従来のファイルシステムは、故障はまれでファイルは小さいという前提で作られていました。"
+  ],
+  "idea": [
+    "Treat failure as normal, not as an exception. Split each file into large **chunks**, keep several copies of every chunk on different machines, and let one **master** hold only the metadata. Tune the design for the real workload: very large files that are mostly read in long streams and grown by appending, not rewritten in place.",
+    "故障を例外ではなく日常として扱います。各ファイルを大きな**チャンク**に分け、各チャンクの複製を別々のマシンに複数置き、メタデータだけを 1 台の**マスター**が管理します。さらに、実際の使われ方に合わせて設計します。つまり、ファイルはとても大きく、主に長く連続して読まれ、書き換えではなく追記で増えていく、という前提です。"
+  ],
+  "how": [
+    ["Files are cut into fixed, large chunks (64 MB each). Each chunk is stored as an ordinary file on several **chunkservers**, three copies by default.", "ファイルは固定サイズの大きなチャンク（1 つ 64 MB）に分けられます。各チャンクは複数の**チャンクサーバー**上に普通のファイルとして保存され、標準では 3 つの複製を持ちます。"],
+    ["A single master keeps the file names, the chunk list of each file and where each chunk lives, all in memory. Clients ask the master only where to go, then read and write data directly with the chunkservers.", "1 台のマスターが、ファイル名、各ファイルのチャンク一覧、各チャンクの置き場所をすべてメモリに持ちます。クライアントはマスターには行き先だけを尋ね、データの読み書きはチャンクサーバーと直接行います。"],
+    ["For each chunk the master gives a time-limited **lease** to one copy, the primary. The primary picks the order of changes, so all copies apply them in the same order.", "マスターは各チャンクについて、1 つの複製（プライマリ）に期限付きの**リース**を与えます。プライマリが変更の順番を決めるので、すべての複製が同じ順番で変更を適用します。"],
+    ["A special **record append** operation lets many clients add records to the same file at once. GFS chooses where each record goes and guarantees it is written at least once.", "特別な**レコード追記**操作により、多くのクライアントが同じファイルへ同時にレコードを追加できます。各レコードの位置は GFS が決め、少なくとも 1 回は書き込まれることを保証します。"],
+    ["The master writes every metadata change to an **operation log** that is copied to other machines, and takes regular checkpoints so it can restart quickly.", "マスターはメタデータの変更をすべて**操作ログ**に書き、そのログを他のマシンにも複製します。また定期的にチェックポイントを取り、すぐに再起動できるようにします。"],
+    ["Chunkservers send regular heartbeats. When one disappears, the master makes new copies of its chunks elsewhere, and checksums catch data that was silently corrupted on disk.", "チャンクサーバーは定期的にハートビートを送ります。あるサーバーが消えると、マスターはそのチャンクの新しい複製を別の場所に作ります。また、チェックサムでディスク上の気づかないデータ破損を見つけます。"]
+  ],
+  "results": [
+    ["At the time of the paper, GFS was already Google's main storage system for both production and research work.", "論文の時点で、GFS はすでに Google の本番業務と研究の両方で使われる主要なストレージでした。"],
+    ["The largest clusters described held hundreds of terabytes spread over more than a thousand machines, used by hundreds of clients at once.", "論文で紹介された最大のクラスタは、1,000 台を超えるマシンに数百テラバイトを保存し、数百のクライアントが同時に使っていました。"],
+    ["Measurements showed that the single master did not become a bottleneck for these workloads, because clients rarely talk to it and never send file data through it.", "測定の結果、これらの用途では 1 台のマスターがボトルネックにならないことがわかりました。クライアントがマスターと通信する機会は少なく、ファイルのデータはマスターを通らないからです。"]
+  ],
+  "why": [
+    "GFS showed that a reliable storage system can be built in software on top of unreliable hardware. Its open-source cousin HDFS became the storage layer of Hadoop, and the same ideas of chunks, replicas and a metadata service appear in today's cloud object stores and data lakes.",
+    "GFS は、信頼性の低いハードウェアの上に、ソフトウェアで信頼性の高いストレージを作れることを示しました。そのオープンソース版ともいえる HDFS は Hadoop のストレージ層になり、チャンク、複製、メタデータ管理という同じ考え方は、今日のクラウドのオブジェクトストレージやデータレイクにも見られます。"
+  ],
+  "limits": [
+    ["One master holds all metadata in memory, so the number of files is limited and many small files are costly. Google later replaced GFS with a system that spreads metadata across many machines.", "1 台のマスターがすべてのメタデータをメモリに持つため、ファイル数に上限があり、小さなファイルが大量にあると負担になります。Google は後に、メタデータを多数のマシンに分散する別のシステムへ GFS を置き換えました。"],
+    ["The consistency rules are relaxed: after failures, a file can contain duplicate or padded records, and applications must handle them themselves.", "一貫性の保証はゆるめです。故障の後には、ファイルに重複したレコードや埋め草のデータが残ることがあり、アプリケーション側で対処する必要があります。"],
+    ["It was built for large streaming reads and appends, not for small random writes or low-latency access.", "大きな連続読み込みと追記のために作られており、小さなランダム書き込みや低遅延のアクセスには向いていません。"]
+  ],
+  "next": [
+    ["MapReduce (2004) ran its computations on data stored in GFS, moving the work to the machines that held the chunks.", "MapReduce（2004）は GFS に保存されたデータの上で計算を行い、チャンクを持つマシンに処理を移しました。"],
+    ["Bigtable (2006) used GFS to store its data and logs, adding a structured table on top.", "Bigtable（2006）はデータとログの保存に GFS を使い、その上に構造化された表を載せました。"],
+    ["The Hadoop project built HDFS as an open-source design in the same spirit.", "Hadoop プロジェクトは、同じ考え方に基づくオープンソースの設計として HDFS を作りました。"]
+  ],
+  "read": [
+    ["Read the list of design assumptions in section 2 first; every later choice follows from it.", "まず 2 章の設計上の前提の一覧を読みましょう。その後のすべての選択はここから導かれます。"],
+    ["Keep the architecture figure open and trace one read and one write by hand: who talks to the master, and who moves the data.", "全体構成の図を開いたまま、読み込みと書き込みを 1 回ずつ手でたどりましょう。誰がマスターと話し、誰がデータを運ぶのかを確かめます。"],
+    ["Read the consistency model slowly; it is the part most people get wrong.", "一貫性モデルの節はゆっくり読みましょう。多くの人が誤解しやすい部分です。"],
+    ["Skim the measurement tables at the end, looking at how real workloads differed from the benchmarks.", "最後の測定結果の表は流し読みし、実際の負荷がベンチマークとどう違ったかに注目します。"]
+  ],
+  "terms": [
+    {"t": ["Chunk", "チャンク"], "d": ["A large, fixed-size piece of a file. It is the unit that GFS copies, moves and tracks.", "ファイルを大きな固定サイズで区切った一片。GFS が複製し、移動し、管理する単位です。"]},
+    {"t": ["Master", "マスター"], "d": ["The one server that knows the namespace and where every chunk is stored. It does not carry file data.", "名前空間と、各チャンクがどこにあるかを知っている 1 台のサーバー。ファイルのデータ自体は運びません。"]},
+    {"t": ["Chunkserver", "チャンクサーバー"], "d": ["A machine that stores chunks on its local disks and serves reads and writes for them.", "チャンクを自分のローカルディスクに保存し、その読み書きに応えるマシン。"]},
+    {"t": ["Lease", "リース"], "d": ["Permission, valid for a limited time, that makes one replica the primary and lets it order the writes to a chunk.", "期限付きの許可で、ある複製をプライマリにし、そのチャンクへの書き込みの順番を決められるようにします。"]},
+    {"t": ["Record append", "レコード追記"], "d": ["An operation that adds data to the end of a file at a place GFS picks, so many writers can append at once.", "GFS が選んだ位置でファイルの末尾にデータを加える操作。多くの書き手が同時に追記できます。"]}
+  ],
+  "quiz": [
+    {"q": ["What is the main job of the GFS master?", "GFS のマスターの主な役割は何ですか？"],
+     "o": [["Keeping metadata, such as which chunkservers hold each chunk", "各チャンクをどのチャンクサーバーが持つかなどのメタデータを管理すること"], ["Sending all file data to clients", "すべてのファイルデータをクライアントに送ること"], ["Compressing files", "ファイルを圧縮すること"], ["Running user programs", "ユーザーのプログラムを実行すること"]],
+     "a": 0,
+     "e": ["Clients ask the master where chunks are, then move the data directly with the chunkservers.", "クライアントはチャンクの場所をマスターに尋ね、データはチャンクサーバーと直接やり取りします。"]},
+    {"q": ["Why does GFS keep several copies of every chunk?", "GFS が各チャンクの複製を複数持つのはなぜですか？"],
+     "o": [["To make files smaller", "ファイルを小さくするため"], ["Because cheap machines fail often, and data must survive", "安いマシンはよく壊れるので、それでもデータを残すため"], ["To support more file names", "より多くのファイル名を扱うため"], ["To avoid using a network", "ネットワークを使わないため"]],
+     "a": 1,
+     "e": ["GFS treats failure as normal, so losing one machine must never lose data.", "GFS は故障を日常として扱うので、1 台を失ってもデータが失われてはいけません。"]},
+    {"q": ["Which workload was GFS designed for?", "GFS はどのような使われ方を想定して設計されましたか？"],
+     "o": [["Many tiny files changed at random places", "ランダムな場所が書き換えられる多数の小さなファイル"], ["Low-latency bank transactions", "低遅延の銀行取引"], ["Very large files read in long streams and grown by appending", "長く連続して読まれ、追記で増える非常に大きなファイル"], ["Files stored on a single laptop", "1 台のノートパソコンに保存されるファイル"]],
+     "a": 2,
+     "e": ["Its large chunks and record append fit big, mostly sequential data such as crawls and logs.", "大きなチャンクとレコード追記は、クロールデータやログのような大きく主に連続的なデータに向いています。"]}
+  ]
+}

@@ -1,0 +1,40 @@
+/* Startup Basics track: Real-world lessons (shared styles live in core.css). Every class and id starts with stb-. */
+
+/* ---------- pivot ---------- */
+.stb-bars { display: flex; align-items: flex-end; gap: 10px; height: 118px; padding: 0 4px; }
+.stb-bars div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+.stb-bars i { display: block; width: 100%; border-radius: 5px 5px 0 0; background: color-mix(in srgb, var(--blue) 70%, var(--card)); transition: background-color var(--t); }
+.stb-bars b { order: -1; font: 700 11.5px/1.3 var(--mono); color: var(--text); }
+.stb-bars span { font: 500 11px/1.4 var(--mono); color: var(--muted); }
+.stb-flat .stb-bars div:nth-child(n+3) i { background: color-mix(in srgb, var(--amber) 75%, var(--card)); }
+.stb-opt { box-sizing: border-box; padding: 8px 10px; transition: opacity var(--t), border-color var(--t), background-color var(--t), box-shadow var(--t); }
+.stb-opt .stb-txt { font-size: 12.5px; }
+.stb-vd { margin-top: 4px; font: 600 11.5px/1.25 var(--mono); color: var(--c, var(--gray)); }
+.stb-opt.stb-pick { box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 30%, transparent); }
+.stb-fade { opacity: .38; }
+.stb-fld.stb-bad { background: color-mix(in srgb, var(--red) 22%, transparent); }
+
+/* ---------- pitch deck ---------- */
+.stb-slide {
+  box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 10px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .5); transition: left calc(.9s / var(--spd)) cubic-bezier(.2, .8, .2, 1), top calc(.9s / var(--spd)) cubic-bezier(.2, .8, .2, 1), opacity var(--t), border-color var(--t), background-color var(--t), box-shadow var(--t);
+}
+.stb-slide b { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font: 700 12px/1 var(--mono); color: var(--badge-ink); background: var(--c, var(--gray)); }
+.stb-slide span { font: 600 12.5px/1.2 var(--sans); color: var(--text); }
+
+/* ---------- enterprise PoC ---------- */
+.stb-node2 {
+  box-sizing: border-box; padding: 7px 9px; border-radius: 12px; min-height: 66px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.stb-node2 b { display: block; font: 700 12.5px/1.25 var(--sans); color: var(--text); padding-right: 16px; }
+.stb-node2 span { display: block; font: 500 11px/1.3 var(--sans); color: var(--muted); margin-top: 2px; }
+.stb-stamp {
+  position: absolute; right: -8px; top: -10px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  font: 700 13px/1 var(--sans); font-style: normal; color: #fff; background: #c8102e; box-shadow: 0 4px 10px -4px #c8102e; transform: rotate(-12deg);
+}
+.stb-months { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; margin-bottom: 6px; }
+.stb-months span { text-align: center; padding: 4px 0; border-radius: 4px; font: 600 10.5px/1 var(--mono); color: var(--muted); background: var(--surface-2); }
+.stb-months span.stb-m0 { color: var(--badge-ink); background: var(--green); }
+.stb-months span.stb-mb { color: var(--text); background: color-mix(in srgb, var(--purple) 30%, var(--card)); }

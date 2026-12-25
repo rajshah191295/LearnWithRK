@@ -421,7 +421,7 @@
   var UI_WEEK = UI_COST.slots * UI_COST.price;
   check(UI_WEEK === 180, 'user-interviews cost');
   /* 30-minute plan: [label, minutes, tone] */
-  var UI_PLAN = [['導入', 3, 'gray'], ['文脈', 5, 'blue'], ['「最後に」の体験談', 15, 'purple'], ['次のステップ', 4, 'green'], ['まとめ', 3, 'gray']];
+  var UI_PLAN = [['導入', 3, 'gray'], ['文脈', 5, 'blue'], ['「最後に」の体験談', 15, 'purple'], ['今後', 4, 'green'], ['まとめ', 3, 'gray']];
   var UI_MIN = sum(UI_PLAN.map(function (p) { return p[1]; }));
   check(UI_MIN === 30, 'user-interviews plan');
   /* recruiting: 6 owners, 2 of whom left SlotWise */

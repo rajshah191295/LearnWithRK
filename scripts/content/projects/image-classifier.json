@@ -1,0 +1,81 @@
+{
+  "id": "image-classifier",
+  "group": "intermediate",
+  "level": "intermediate",
+  "school": "ai-data",
+  "hours": 30,
+  "stack": ["Python", "PyTorch", "torchvision", "scikit-learn", "matplotlib", "Google Colab"],
+  "skills": [
+    ["Transfer learning", "転移学習"],
+    ["Data augmentation", "データ拡張"],
+    ["Model evaluation", "モデルの評価"],
+    ["Error analysis", "誤りの分析"],
+    ["Reproducible experiments", "再現できる実験"]
+  ],
+  "title": ["Image classifier with transfer learning", "転移学習による画像分類器"],
+  "summary": [
+    "Fine-tune a pretrained vision model on a small public dataset, then write an honest evaluation report on what it gets right and wrong.",
+    "学習済みの画像モデルを小さな公開データセットで微調整し、何が得意で何を間違えるかを正直にまとめた評価レポートを書きます。"
+  ],
+  "learn": [
+    ["Explain why starting from a pretrained model needs far less data than training from scratch", "学習済みモデルから始めると、ゼロから学習するよりはるかに少ないデータで済む理由を説明する"],
+    ["Split data into train, validation and test sets and keep the test set untouched until the end", "データを学習・検証・テストに分け、テスト用は最後まで手を付けない"],
+    ["Freeze the backbone, train a new head, then unfreeze and fine-tune at a lower learning rate", "バックボーンを凍結して新しい出力層を学習し、その後凍結を解いて低い学習率で微調整する"],
+    ["Read a confusion matrix, per-class precision and recall, and look at the mistakes", "混同行列、クラスごとの適合率と再現率を読み、実際の誤りを見る"]
+  ],
+  "build": [
+    ["A training notebook or script using a pretrained model such as ResNet-18 or EfficientNet-B0 from torchvision", "torchvision の ResNet-18 や EfficientNet-B0 などの学習済みモデルを使う学習用ノートブックまたはスクリプト"],
+    ["A baseline result to beat (for example a frozen backbone with only the head trained)", "超えるべきベースライン（例：バックボーンを凍結し出力層だけを学習）"],
+    ["Training curves for loss and accuracy on train and validation sets", "学習用と検証用の損失・正解率の学習曲線"],
+    ["An evaluation report with test accuracy, a confusion matrix and per-class scores", "テスト正解率、混同行列、クラスごとのスコアを含む評価レポート"],
+    ["A gallery of the worst mistakes with your notes on why they happened", "最もひどい誤りの一覧と、その原因についての考察"],
+    ["A small `predict.py` that classifies one image file from the command line", "コマンドラインで画像ファイル 1 枚を分類する小さな `predict.py`"]
+  ],
+  "before": ["neural", "cv", "stats"],
+  "steps": [
+    {"t": ["Pick the dataset", "データセットを選ぶ"],
+     "d": ["Choose a small public dataset with 5 to 40 classes, such as Oxford-IIIT Pets, or 10 to 20 classes picked from Flowers102 or Food-101. All three are available through torchvision. Read the licence and note the image count per class.",
+           "クラス数が 5〜40 程度の小さな公開データセットを選びます。例：Oxford-IIIT Pets、または Flowers102 や Food-101 から選んだ 10〜20 クラスです。3 つとも torchvision から使えます。ライセンスを読み、クラスごとの枚数を記録します。"]},
+    {"t": ["Split and look", "分割して眺める"],
+     "d": ["Make fixed train, validation and test splits with a seed, stratified by class. Show a grid of sample images with labels and check for wrong labels, duplicates and class imbalance.",
+           "シードを固定し、クラスの比率を保って学習・検証・テストに分けます。ラベル付きのサンプル画像を並べて表示し、ラベル間違い、重複、クラスの偏りがないか確認します。"]},
+    {"t": ["Set up the input pipeline", "入力の流れを作る"],
+     "d": ["Use the model’s own preprocessing (size and normalisation from its weights). Add light augmentation, such as random crop and horizontal flip, to the training set only. Use a free GPU on Google Colab or Kaggle Notebooks.",
+           "モデル自身の前処理（重みに付属するサイズと正規化）を使います。学習用データにだけ、ランダムな切り抜きや左右反転などの軽いデータ拡張を加えます。Google Colab や Kaggle Notebooks の無料 GPU を使います。"]},
+    {"t": ["Train the head", "出力層を学習する"],
+     "d": ["Load pretrained weights, freeze all layers, and replace the final layer with one sized to your classes. Train for a few epochs and record validation accuracy. This is your baseline.",
+           "学習済みの重みを読み込み、すべての層を凍結し、最後の層を自分のクラス数に合わせたものに置き換えます。数エポック学習し、検証の正解率を記録します。これがベースラインです。"]},
+    {"t": ["Fine-tune", "微調整する"],
+     "d": ["Unfreeze the last block (or the whole model) and train with a learning rate about 10 times lower. Save the best checkpoint by validation score and stop early when it stops improving. Compare with the baseline.",
+           "最後のブロック（またはモデル全体）の凍結を解き、学習率を 10 分の 1 程度に下げて学習します。検証スコアが最も良いチェックポイントを保存し、改善しなくなったら早めに止めます。ベースラインと比べます。"]},
+    {"t": ["Evaluate once on test", "テストで一度だけ評価する"],
+     "d": ["Run the best model on the test set once. Use scikit-learn for the confusion matrix and `classification_report`. Plot the 16 most confident wrong predictions and write what they have in common.",
+           "最良のモデルでテストデータを一度だけ評価します。混同行列と `classification_report` には scikit-learn を使います。最も自信を持って間違えた 16 枚を表示し、その共通点を書きます。"]},
+    {"t": ["Write the report", "レポートを書く"],
+     "d": ["Write a one-page report: data, splits, model, settings, baseline versus fine-tuned scores, confusion matrix, the mistakes, and known limits. Record library versions and the seed so others can rerun it.",
+           "1 ページのレポートを書きます。データ、分割、モデル、設定、ベースラインと微調整後のスコア、混同行列、誤り、既知の限界です。他の人が再実行できるよう、ライブラリのバージョンとシードも記録します。"]}
+  ],
+  "done": [
+    ["The fine-tuned model beats the frozen baseline on the validation set", "微調整したモデルが、検証データで凍結ベースラインを上回る"],
+    ["No image appears in more than one of the train, validation and test splits", "同じ画像が学習・検証・テストの 2 つ以上に入っていない"],
+    ["The report shows test accuracy, a confusion matrix and per-class precision and recall", "レポートにテスト正解率、混同行列、クラスごとの適合率と再現率がある"],
+    ["Rerunning with the same seed gives scores within about 1 point of the report", "同じシードで再実行すると、レポートとの差がおよそ 1 ポイント以内のスコアになる"],
+    ["`predict.py` gives a label and confidence for an image it has never seen", "`predict.py` が、見たことのない画像に対してラベルと確信度を返す"]
+  ],
+  "pitfalls": [
+    ["Tuning on the test set by checking it after every change. Use validation for choices, and test only once at the end.", "変更のたびにテストデータを見て調整すること。選択は検証データで行い、テストは最後に一度だけ使います。"],
+    ["Using different preprocessing at prediction time than in training, so accuracy drops in real use. Reuse the same transforms.", "予測時に学習時と違う前処理を使い、実際の利用で精度が落ちること。同じ変換を使い回します。"],
+    ["Fine-tuning the whole model with a high learning rate, which wipes out what the pretrained weights knew.", "高い学習率でモデル全体を微調整し、学習済みの重みが持っていた知識を壊してしまうこと。"],
+    ["Reporting only overall accuracy on an imbalanced dataset. Show per-class recall too.", "偏りのあるデータで全体の正解率だけを報告すること。クラスごとの再現率も示します。"]
+  ],
+  "stretch": [
+    ["Compare 2 backbones and chart accuracy against model size and speed", "2 つのバックボーンを比べ、正解率とモデルの大きさ・速さをグラフにする"],
+    ["Show Grad-CAM heatmaps of what the model looks at", "Grad-CAM でモデルが注目している場所をヒートマップで示す"],
+    ["Wrap it in a Gradio demo on Hugging Face Spaces (free tier)", "Gradio のデモにして Hugging Face Spaces（無料枠）で公開する"],
+    ["Export to ONNX and measure CPU prediction time", "ONNX に書き出し、CPU での予測時間を測る"]
+  ],
+  "show": [
+    "Publish the notebook and report on GitHub. Lead the README with the result table (baseline versus fine-tuned), the confusion matrix image and 4 example mistakes, then link a live demo if you built one.",
+    "ノートブックとレポートを GitHub で公開します。README の冒頭に結果の表（ベースラインと微調整後）、混同行列の画像、誤りの例 4 つを載せ、デモを作った場合はリンクします。"
+  ]
+}

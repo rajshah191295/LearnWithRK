@@ -104,7 +104,7 @@
       I('ca1-cw-goal', 20, 12, 'task: <b>add a 10% discount code</b>', { cls: 'chip blue big hidden' }) +
       I('ca1-cw-rr', 20, 52, '<span class="region-l">repo · 6 files</span>', { w: 236, h: 330, cls: 'region hidden' }) +
       CW_F.map(function (f, k) {
-        return I('ca1-cw-f' + k, 32, 84 + k * 44, '<span class="ca1-ic">📄</span><span class="ca1-fn">' + f[0] + '</span><b>' + fmt(f[1]) + '</b>',
+        return I('ca1-cw-f' + k, 32, 84 + k * 44, '<span class="ca1-ic">📄</span><span class="ca1-fn">' + f[0].replace('/', '/<wbr>') + '</span><b>' + fmt(f[1]) + '</b>',
           { w: 212, h: 36, cls: 'ca1-file gray hidden' });
       }).join('') +
       I('ca1-cw-tot', 32, 350, 'whole repo: <b>' + fmt(CW_REPO) + '</b> tokens', { w: 212, cls: 'label ca1-center hidden' }) +
@@ -266,12 +266,12 @@
         ['What for?', 'Symbols?', 'Max length?'].map(function (t, k) {
           return '<span class="ca1-q amber" id="ca1-pr-q' + k + '"><b class="ca1-cm" id="ca1-pr-q' + k + 'm">?</b>' + t + '</span>';
         }).join('') + '</div>', { w: 340, cls: 'hidden' }) +
-      I('ca1-pr-cc', 372, 52, '<div class="hd">model wrote</div><div class="ca1-code" id="ca1-pr-cd">' + esc(PR_CODE.v) + '</div>', { w: 408, h: 92, cls: 'card purple hidden' }) +
-      I('ca1-pr-tc', 372, 156, '<div class="hd">tests · ' + PR_CASES.length + ' cases</div>' + PR_CASES.map(function (c, k) {
+      I('ca1-pr-cc', 364, 52, '<div class="hd">model wrote</div><div class="ca1-code" id="ca1-pr-cd">' + esc(PR_CODE.v) + '</div>', { w: 416, h: 92, cls: 'card purple hidden' }) +
+      I('ca1-pr-tc', 364, 156, '<div class="hd">tests · ' + PR_CASES.length + ' cases</div>' + PR_CASES.map(function (c, k) {
         return '<div class="ca1-tr gray" id="ca1-pr-r' + k + '"><b class="ca1-cm" id="ca1-pr-r' + k + 'm">…</b><div class="ca1-tb">' +
           '<div class="ca1-ti"><span class="ca1-in">' + esc('"' + c[0] + '"') + '</span><span class="ca1-ar">→</span><span class="ca1-w">' + esc(c[1]) + '</span></div>' +
           '<div class="ca1-tg">got: <span id="ca1-pr-r' + k + 'g">…</span></div></div></div>';
-      }).join(''), { w: 408, cls: 'card gray hidden' }) +
+      }).join(''), { w: 416, cls: 'card gray hidden' }) +
       moral('ca1-pr-moral', 398, 'Goal + examples + constraints = fewer guesses'),
     steps: [
       { line: 8, say: 'A vague request: “write slugify”. Quick to type — but the model must <b>guess</b> what you mean.', run: function (a) {

@@ -1,0 +1,70 @@
+/* Power Grid & Transmission: shared stage kit (used by all four level files) + Foundations lessons.
+ * Every class and id starts with tpowergrid-. Tone classes (gray/blue/...) set --c; these rules read it. */
+
+/* ---------- shared kit ---------- */
+.tpowergrid-box { white-space: normal; font-size: 13px; line-height: 1.35; box-sizing: border-box; }
+.tpowergrid-box .hd { white-space: normal; margin-bottom: 4px; }
+.tpowergrid-box small { display: block; font: 500 12px/1.3 var(--sans); color: var(--muted); }
+.tpowergrid-box .field { font-size: 12.5px; padding: 4px 8px; margin-top: 4px; }
+.tpowergrid-box .field b { white-space: nowrap; }
+.tpowergrid-node { text-align: center; padding: 8px; }
+.tpowergrid-chip {
+  --c: var(--gray); box-sizing: border-box; text-align: center; font: 600 12.5px/1.25 var(--mono); padding: 5px 8px;
+  border-radius: 999px; color: var(--text); z-index: 4;
+  border: 1.5px solid color-mix(in srgb, var(--c) 60%, transparent); background: color-mix(in srgb, var(--c) 14%, var(--card));
+}
+.tpowergrid-lbl { font: 500 11.5px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.tpowergrid-txt { font: 500 12.5px/1.35 var(--sans); color: var(--text); white-space: normal; }
+.tpowergrid-txt b { color: var(--c, var(--text)); }
+.tpowergrid-hl { border-color: var(--c) !important; box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 22%, transparent), 0 10px 22px -14px rgba(15, 20, 40, .55); }
+.tpowergrid-dim { opacity: .35; }
+.tpowergrid-red { --c: var(--red); }
+.tpowergrid-ok { --c: var(--green); }
+.tpowergrid-row { display: flex; align-items: center; gap: 8px; font: 500 12.5px/1.3 var(--sans); padding: 4px 6px; border-radius: 7px; margin-top: 3px; }
+.tpowergrid-row .tpowergrid-sw { width: 12px; height: 12px; border-radius: 3px; background: var(--c); flex: none; }
+.tpowergrid-row b { min-width: 0; }
+.tpowergrid-row span { margin-left: auto; font: 600 12px/1.2 var(--mono); white-space: nowrap; }
+.tpowergrid-row em { font-style: normal; color: var(--muted); font-size: 12px; display: none; white-space: nowrap; }
+.tpowergrid-to .tpowergrid-row em { display: inline; }
+
+/* bars: an item with --v (0-100) */
+.tpowergrid-vbar { box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; }
+.tpowergrid-vbar > i { display: block; height: calc(var(--v, 0) * 1%); background: color-mix(in srgb, var(--c, var(--blue)) 70%, transparent); border-radius: 4px 4px 0 0; transition: height var(--t), background-color var(--t); }
+.tpowergrid-hbar { display: block; height: 10px; border-radius: 999px; background: var(--surface-2); margin-top: 6px; }
+.tpowergrid-hbar > i { display: block; height: 100%; width: calc(var(--v, 0) * 1%); min-width: 3px; background: var(--c, var(--blue)); border-radius: 999px; transition: width var(--t); }
+.tpowergrid-blk { box-sizing: border-box; border-radius: 4px 4px 0 0; transition: left var(--t), top var(--t), width var(--t), height var(--t), opacity var(--t), background-color var(--t); }
+
+/* svg parts that fade in/out (wires use the player's .drawn) */
+.tpowergrid-sp { opacity: 0; transition: opacity var(--t); }
+.tpowergrid-sp.tpowergrid-on { opacity: 1; }
+.tpowergrid-area { fill: color-mix(in srgb, var(--blue) 20%, transparent); stroke: none; }
+.tpowergrid-area.tpowergrid-amber { fill: color-mix(in srgb, var(--amber) 28%, transparent); }
+.tpowergrid-area.tpowergrid-redf { fill: color-mix(in srgb, var(--red) 26%, transparent); }
+.tpowergrid-area.tpowergrid-greenf { fill: color-mix(in srgb, var(--green) 24%, transparent); }
+.tpowergrid-axis { stroke: var(--line-strong); stroke-width: 1.2; fill: none; }
+.tpowergrid-grid { stroke: var(--line); stroke-width: 1; fill: none; stroke-dasharray: 3 4; }
+.wire.tpowergrid-wb { stroke: var(--blue); }
+.wire.tpowergrid-wg { stroke: var(--green); }
+.wire.tpowergrid-wr { stroke: var(--red); }
+.wire.tpowergrid-wa { stroke: var(--amber); }
+.wire.tpowergrid-wp { stroke: var(--purple); }
+.wire.tpowergrid-wm { stroke: var(--muted); }
+.wire.tpowergrid-thick { stroke-width: 3.2; }
+.wire.tpowergrid-dash.drawn { stroke-dasharray: 6 5; }
+
+/* ---------- c1 value chain ---------- */
+.tpowergrid-c1-node { min-height: 74px; }
+.tpowergrid-c1-volt { text-align: center; }
+.tpowergrid-c1-br { box-sizing: border-box; text-align: center; font: 600 12px/1.25 var(--sans); color: var(--text); padding: 5px 6px; border-top: 3px solid var(--c); border-radius: 4px; background: color-mix(in srgb, var(--c) 9%, transparent); white-space: normal; }
+.tpowergrid-c1-bar { display: flex; height: 34px; border-radius: 8px; overflow: visible; }
+.tpowergrid-c1-bar > i { display: block; height: 100%; background: var(--c); opacity: .8; }
+.tpowergrid-c1-bar > i:first-child { border-radius: 8px 0 0 8px; }
+.tpowergrid-c1-bar > i:last-child { border-radius: 0 8px 8px 0; }
+
+/* ---------- c2 high voltage ---------- */
+.tpowergrid-c2-sc { padding: 8px 10px; }
+.tpowergrid-c2-big { font: 700 15px/1.3 var(--mono); color: var(--text); }
+.wire.tpowergrid-c2-line { stroke-width: 6; transition: stroke-dashoffset calc(.8s / var(--spd)) ease, opacity calc(.25s / var(--spd)), stroke-width var(--t), stroke var(--t); }
+
+/* ---------- c3 load curve ---------- */
+.tpowergrid-c3-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--c); border: 2px solid var(--card); box-shadow: 0 0 0 2px var(--c); z-index: 5; }

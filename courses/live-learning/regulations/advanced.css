@@ -1,0 +1,12 @@
+/* Industry Regulations Overview track: Advanced lessons (rgl3-*). Shared kit (rgl-*) is in core.css. */
+.rgl3-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+.rgl3-chips > span { font: 600 11.5px/1.2 var(--sans); color: var(--text); padding: 4px 8px; border-radius: 999px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  transition: background-color var(--t), border-color var(--t); }
+.rgl3-region { border: 2px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent); border-radius: 16px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 6%, transparent); }
+.rgl3-region > span { position: absolute; left: 12px; top: 8px; font: 700 12px/1.2 var(--mono); color: var(--c, var(--muted)); }
+.rgl3-blk { text-align: center; font: 600 12px/1.3 var(--mono); padding: 7px 6px; }
+.rgl3-blk b { display: block; font: 700 12.5px/1.25 var(--sans); color: var(--text); }
+.rgl3-blk small { display: block; font: 500 11px/1.3 var(--mono); color: var(--muted); }
+.rgl3-ev .rgl-row > span { font-family: var(--mono); font-size: 11.5px; }

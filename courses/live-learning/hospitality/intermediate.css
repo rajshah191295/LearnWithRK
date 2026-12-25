@@ -1,0 +1,30 @@
+/* Hospitality & Hotels track: Intermediate lessons (intermediate.js). Every class and id starts with thospitalit-. */
+/* room status board */
+.thospitalit-room {
+  box-sizing: border-box; border-radius: 10px; text-align: center; padding: 6px 4px;
+  border: 2px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card));
+  transition: background var(--t), border-color var(--t);
+}
+.thospitalit-room b { display: block; font: 700 14px/1.2 var(--mono); color: var(--text); }
+.thospitalit-room small { display: block; font: 600 11.5px/1.3 var(--mono); color: var(--c, var(--muted)); }
+.thospitalit-room.thospitalit-hot { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--gray)) 25%, transparent); }
+.thospitalit-leg { box-sizing: border-box; text-align: center; font: 600 11px/1.25 var(--sans); padding: 4px 4px; border-radius: 8px; color: var(--text); border: 1.5px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card)); }
+.thospitalit-leg b { font-family: var(--mono); }
+.thospitalit-clock b { font-size: 22px; }
+/* channel economics */
+.thospitalit-split { display: flex; height: 16px; border-radius: 5px; overflow: hidden; margin-top: 7px; border: 1.5px solid var(--line-strong); }
+.thospitalit-split i { display: block; height: 100%; }
+.thospitalit-split .thospitalit-net { background: color-mix(in srgb, var(--green) 55%, var(--card)); }
+.thospitalit-split .thospitalit-fee { background: color-mix(in srgb, var(--red) 55%, var(--card)); }
+.thospitalit-mix {
+  box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  background: color-mix(in srgb, var(--c, var(--gray)) 30%, var(--card)); border: 1.5px solid var(--c, var(--gray)); border-radius: 6px;
+  transition: width var(--t), left var(--t);
+}
+.thospitalit-mix b { font: 700 12.5px/1.15 var(--mono); color: var(--text); }
+.thospitalit-mix small { font: 500 11px/1.15 var(--sans); color: var(--muted); }
+.packet.thospitalit-pk { background: var(--green); color: var(--badge-ink); }
+.packet.thospitalit-pk2 { background: var(--amber); color: var(--badge-ink); }
+.thospitalit-ari .thospitalit-row b.thospitalit-x { color: var(--red); }
+.thospitalit-chsub { display: block; margin-top: 6px; font: 500 11.5px/1.3 var(--sans); color: var(--muted); }
+.card.thospitalit-on { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--gray)) 30%, transparent); }

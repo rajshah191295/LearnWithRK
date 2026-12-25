@@ -1,0 +1,6 @@
+/* mid lessons: every class and id starts with tmathml- */
+.tmathml-pt.red { fill: var(--red); }
+.tmathml-node { padding: 6px 10px; }
+.tmathml-node .hd { margin-bottom: 4px; }
+.tmathml-node .field { margin-top: 3px; padding: 4px 8px; }
+.tmathml-node .tmathml-gf b { color: var(--red); }

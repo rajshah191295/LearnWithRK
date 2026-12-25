@@ -1,0 +1,81 @@
+/* Python Deep Dive track: shared stage pieces (used by every level) + Foundations lessons.
+ * Every class and id starts with tpythondeep-. Tone classes (gray/blue/...) set --c; these rules read it. */
+
+/* small code snippet on stage */
+.tpythondeep-code {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 9px;
+  background: var(--code-bg); color: var(--code-text);
+  font: 500 12.5px/1.55 var(--mono); white-space: pre; letter-spacing: -.01em;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  transition: opacity var(--t), border-color var(--t), box-shadow var(--t);
+}
+.tpythondeep-code b { color: #fbbf24; font-weight: 600; }
+.tpythondeep-code i { color: var(--code-dim); font-style: normal; }
+.tpythondeep-code u { text-decoration: none; color: #86efac; }
+.tpythondeep-code s { text-decoration: none; color: #fca5a5; }
+
+/* dashed explanation note (wraps) */
+.tpythondeep-note {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 9px;
+  font: 500 13px/1.45 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+  transition: opacity var(--t), border-color var(--t), background-color var(--t);
+}
+.tpythondeep-note code, .tpythondeep-row code { font: 600 12px/1 var(--mono); }
+
+/* one-line row: label left, value right */
+.tpythondeep-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  box-sizing: border-box; padding: 0 12px; border-radius: 9px; color: var(--text);
+  font: 500 13px/1.25 var(--mono); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+  transition: opacity var(--t), border-color var(--t), background-color var(--t), box-shadow var(--t), left var(--t), top var(--t);
+}
+.tpythondeep-row > span:last-child { font-weight: 700; color: var(--c, var(--text)); }
+.tpythondeep-row.tpythondeep-wrap { white-space: normal; font-family: var(--sans); }
+
+/* square value cell */
+.tpythondeep-cell {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+  border-radius: 10px; font: 700 18px/1 var(--mono); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+  transition: opacity var(--t), border-color var(--t), background-color var(--t), left var(--t), top var(--t);
+}
+
+/* moving pointer / marker */
+.tpythondeep-ptr {
+  text-align: center; font: 700 12px/1.2 var(--mono); color: var(--c, var(--accent));
+  transition: left var(--t), top var(--t), opacity var(--t), color var(--t);
+}
+
+/* horizontal bar: label · bar · value */
+.tpythondeep-bars { display: flex; align-items: center; gap: 10px; font: 600 12.5px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.tpythondeep-bars > b { flex: none; width: 118px; }
+.tpythondeep-bars > em { flex: none; min-width: 70px; text-align: right; font-style: normal; color: var(--c, var(--text)); }
+.tpythondeep-track { flex: 1; height: 12px; border-radius: 6px; background: var(--surface-2, var(--line)); overflow: hidden; display: flex; }
+.tpythondeep-track i { display: block; height: 100%; width: 0; border-radius: 6px; background: var(--c, var(--accent)); transition: width calc(.8s / var(--spd)) ease; }
+
+/* timeline block (absolute bar whose left/width animate) */
+.tpythondeep-blk {
+  box-sizing: border-box; height: 30px; border-radius: 7px; padding: 0 8px;
+  display: flex; align-items: center; font: 600 12px/1 var(--mono); white-space: nowrap; color: var(--badge-ink);
+  background: var(--c, var(--accent));
+  transition: left var(--t), width var(--t), opacity var(--t), background-color var(--t);
+}
+.tpythondeep-axis { border-top: 1.5px solid var(--line-strong); font: 500 11px/1 var(--mono); color: var(--muted); }
+.tpythondeep-axis span { position: absolute; top: 5px; transform: translateX(-50%); white-space: nowrap; }
+
+/* small badge in a card */
+.tpythondeep-tag {
+  display: inline-block; font: 700 11px/1 var(--mono); padding: 4px 7px; border-radius: 6px;
+  background: var(--c, var(--gray)); color: var(--badge-ink); white-space: nowrap;
+}
+.tpythondeep-card { box-sizing: border-box; }
+.tpythondeep-card .hd { white-space: normal; }
+.tpythondeep-small { font: 500 12px/1.4 var(--sans); color: var(--muted); white-space: normal; }
+.tpythondeep-flow { text-align: center; font: 600 13px/1.3 var(--mono); }
+.tpythondeep-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.tpythondeep-k { font: 600 12px/1.2 var(--mono); color: var(--muted); }

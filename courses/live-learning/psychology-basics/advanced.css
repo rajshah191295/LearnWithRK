@@ -1,0 +1,59 @@
+/* Psychology Basics track: Advanced stage visuals (advanced.js). Every class and id starts with psy3-. */
+.psy3-sm { font: 500 12.5px/1.4 var(--sans); color: var(--muted); white-space: normal; }
+.psy3-cap { margin-top: 8px; font: 600 12.5px/1.3 var(--mono); color: var(--text); }
+
+/* people */
+.psy3-fig { text-align: center; z-index: 3; }
+.psy3-svg { display: block; width: 56px; height: 56px; }
+.psy3-svg .psy3-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.psy3-svg .psy3-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.psy3-svg .psy3-eye { fill: var(--text); }
+.psy3-svg .psy3-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; }
+.psy3-fig b { display: block; font: 700 12.5px/1.2 var(--sans); color: var(--text); margin-top: 2px; white-space: nowrap; }
+.psy3-say { min-width: 36px; padding: 5px 8px; border-radius: 10px; text-align: center; font: 700 14px/1 var(--mono); color: var(--text); background: var(--card); border: 2px solid var(--line-strong); z-index: 4; }
+.psy3-say.psy3-warn { border-color: var(--amber); background: color-mix(in srgb, var(--amber) 18%, var(--card)); }
+.psy3-say.psy3-good { border-color: var(--green); background: color-mix(in srgb, var(--green) 18%, var(--card)); }
+.psy3-wide { white-space: normal; line-height: 1.3; }
+
+/* two systems */
+.psy3-ans { --c: var(--gray); margin-top: 7px; padding: 6px 9px; border-radius: 8px; font: 600 13px/1.2 var(--mono); color: var(--text); background: color-mix(in srgb, var(--c) 14%, var(--card)); border-left: 3px solid var(--c); transition: opacity var(--t); }
+.psy3-eq { margin-top: 6px; font: 500 14px/1.3 var(--sans); color: var(--text); }
+.psy3-bars { position: relative; margin-top: 12px; padding: 4px 0; }
+.psy3-lim { position: absolute; top: -4px; bottom: -4px; width: 0; border-left: 2px dashed var(--text); }
+.psy3-pb { display: flex; height: 18px; margin: 6px 0; transition: opacity var(--t); }
+.psy3-pb i { display: block; height: 100%; }
+.psy3-pen { background: var(--purple); border-radius: 4px 0 0 4px; }
+.psy3-note { background: var(--c); border-radius: 0 4px 4px 0; }
+
+/* biases */
+.psy3-tiles { display: flex; gap: 8px; flex-wrap: wrap; }
+.psy3-arow { display: grid; grid-template-columns: 150px 1fr 170px; align-items: center; gap: 10px; margin-top: 16px; }
+.psy3-arow b { font: 700 13px/1.2 var(--mono); color: var(--text); white-space: nowrap; transition: opacity var(--t); }
+.psy3-atrk { height: 22px; border-radius: 6px; background: var(--surface-2); }
+.psy3-atrk i { display: block; height: 100%; border-radius: 6px; background: var(--c); transition: width var(--t); }
+#psy3-bs-ac { margin-top: 16px; }
+.psy3-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 10px; }
+.psy3-half { padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, var(--c) 10%, var(--card)); border: 2px solid color-mix(in srgb, var(--c) 50%, transparent); display: grid; gap: 6px; }
+.psy3-half b { font: 700 15px/1.3 var(--sans); color: var(--text); }
+.psy3-half span { font: 500 13px/1.35 var(--sans); color: var(--muted); }
+.psy3-ic { font-size: 30px; line-height: 1; }
+.psy3-tix { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 10px 0; }
+.psy3-tk { font: 600 12px/30px var(--mono); font-style: normal; text-align: center; border-radius: 8px; color: var(--text); background: var(--surface-2); transition: opacity var(--t), background-color var(--t); }
+.psy3-tk.psy3-hit { background: color-mix(in srgb, var(--green) 35%, var(--card)); box-shadow: inset 0 0 0 2px var(--green); }
+.psy3-scale { display: block; width: 400px; height: 130px; margin: 0 auto; overflow: visible; }
+.psy3-post { stroke: var(--line-strong); stroke-width: 4; }
+.psy3-beam { transform-origin: 200px 40px; transition: transform calc(1s / var(--spd)) ease; }
+.psy3-beam path { stroke: var(--text); stroke-width: 4; }
+.psy3-beam.psy3-tilt { transform: rotate(-12deg); }
+.psy3-pl { fill: color-mix(in srgb, var(--red) 30%, var(--card)); stroke: var(--red); stroke-width: 2; }
+.psy3-pg { fill: color-mix(in srgb, var(--green) 25%, var(--card)); stroke: var(--green); stroke-width: 2; }
+.psy3-scale text { font: 700 13px var(--mono); fill: var(--text); }
+#psy3-bs-ev { text-align: center; }
+.psy3-cms { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* social influence */
+.psy3-lines { display: block; width: 276px; height: 118px; overflow: visible; }
+.psy3-ln { stroke: var(--text); stroke-width: 6; stroke-linecap: round; transition: stroke var(--t); }
+.psy3-ln.psy3-ok { stroke: var(--green); }
+.psy3-lines text { font: 700 13px var(--mono); fill: var(--muted); }
+.psy3-lz { margin-top: 7px; color: var(--blue); font-weight: 700; transition: opacity var(--t); }

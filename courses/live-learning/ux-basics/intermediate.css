@@ -1,0 +1,50 @@
+/* UX Design Basics: Intermediate stage visuals. Every class and id starts with uxb2- (shared parts in core.css). */
+
+/* heuristics */
+.uxb2-ph { overflow: visible; }
+.uxb2-pp { position: absolute; right: -14px; }
+.uxb2-lbl { font: 700 13px/1.2 var(--mono); color: var(--muted); }
+.uxb2-find {
+  box-sizing: border-box; display: grid; grid-template-columns: 24px 1fr auto auto; align-items: center; gap: 7px; min-height: 38px;
+  padding: 4px 7px; border-radius: 9px; border: 1.5px solid var(--line); background: var(--card);
+  font: 500 12px/1.25 var(--sans); color: var(--text);
+}
+.uxb2-find.uxb2-top { border-color: var(--red); background: color-mix(in srgb, var(--red) 9%, var(--card)); }
+.uxb-pin.uxb2-in { position: static; box-shadow: none; }
+.uxb2-hn { font: 700 11.5px/1 var(--mono); color: var(--purple); }
+.uxb2-sv { display: inline-block; min-width: 20px; padding: 3px 0; border-radius: 6px; text-align: center; font: 700 11.5px/1 var(--mono); color: var(--badge-ink); background: var(--gray); }
+.uxb2-s2 { background: var(--amber); }
+.uxb2-s3 { background: color-mix(in srgb, var(--red) 70%, var(--amber)); }
+.uxb2-s4 { background: var(--red); }
+.uxb2-s1 { background: var(--blue); }
+.uxb2-rule { display: flex; gap: 7px; padding: 3px 6px; margin-top: 2px; border-radius: 6px; font: 500 12px/1.3 var(--sans); color: var(--muted); transition: background-color var(--t), color var(--t); }
+.uxb2-rule b { min-width: 16px; font: 700 11.5px/1.4 var(--mono); }
+.uxb2-rule.uxb2-hit { color: var(--text); background: color-mix(in srgb, var(--purple) 20%, var(--card)); }
+.uxb2-scale { font: 500 12px/1.9 var(--sans); color: var(--text); }
+.uxb2-scale .uxb2-sv { margin-left: 8px; }
+
+/* wireframes */
+.uxb2-blk {
+  box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-align: center; padding: 3px 5px; z-index: 3;
+  border: 1.5px dashed var(--line-strong); border-radius: 7px; background: var(--surface-2);
+  font: 500 11.5px/1.2 var(--sans); color: var(--text); transition: left var(--t), top var(--t), width var(--t), height var(--t), filter var(--t), background-color var(--t), opacity var(--t);
+}
+.uxb2-blk.uxb2-h1 { font: 800 15px/1.2 var(--sans); border-style: solid; justify-content: flex-start; }
+.uxb2-blk.uxb2-img { background: repeating-linear-gradient(135deg, var(--surface-2) 0 10px, transparent 10px 20px); color: var(--muted); }
+.uxb2-blk.uxb2-pri { border: 0; background: var(--blue); color: var(--badge-ink); font-weight: 700; font-size: 13px; }
+.uxb2-blk.uxb2-sec { border: 1.5px solid var(--blue); background: transparent; color: var(--blue); }
+.uxb2-blk.uxb2-link { border: 0; background: transparent; color: var(--blue); text-decoration: underline; font-size: 11px; }
+.uxb2-blk.uxb2-blur, .uxb-phone.uxb2-blur { filter: blur(3px); opacity: .7; }
+.uxb2-grp { box-sizing: border-box; border: 2px solid color-mix(in srgb, var(--green) 60%, transparent); border-radius: 10px; background: color-mix(in srgb, var(--green) 8%, transparent); z-index: 2; }
+.uxb2-lad { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.uxb2-lad i, .uxb2-loop i { font-style: normal; color: var(--muted); }
+
+/* usability test */
+.uxb2-strike { opacity: .55; text-decoration: line-through; }
+.uxb2-loop { display: flex; align-items: center; gap: 8px; }
+.uxb2-gr { display: grid; grid-template-columns: 1fr repeat(5, 26px) 38px; gap: 5px; align-items: center; margin-top: 5px; padding: 3px 6px; border-radius: 7px; font: 500 12px/1.25 var(--sans); }
+.uxb2-gr b { font: 700 12px/1 var(--mono); text-align: right; }
+.uxb2-gr.uxb2-worst { background: color-mix(in srgb, var(--red) 14%, var(--card)); box-shadow: inset 3px 0 0 var(--red); }
+.uxb2-cell { font-style: normal; text-align: center; height: 22px; border-radius: 6px; font: 700 12px/22px var(--mono); color: transparent; background: var(--surface-2); transition: background-color var(--t), color var(--t); }
+.uxb2-cell.uxb2-ok { color: var(--badge-ink); background: var(--green); }
+.uxb2-cell.uxb2-no { color: var(--badge-ink); background: var(--red); }

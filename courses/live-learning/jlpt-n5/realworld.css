@@ -1,0 +1,49 @@
+/* JLPT N5 (original) track — Real world (pro) lesson styles. Every class and id starts with tjlptn5-p-.
+ * Shared tjlptn5- styles (Japanese text, bubbles, figures, tiles) live in core.css. */
+.tjlptn5-p-ph { box-sizing: border-box; }
+.tjlptn5-p-parts { display: flex; flex-wrap: wrap; gap: 6px; }
+.tjlptn5-p-parts > span { padding: 3px 9px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--purple)) 12%, transparent); }
+.tjlptn5-p-parts b { display: block; font: 700 16px/1.3 var(--sans); color: var(--text); white-space: nowrap; }
+.tjlptn5-p-parts small { display: block; font: 500 11px/1.2 var(--sans); color: var(--muted); }
+.tjlptn5-p-ph .tjlptn5-note { margin-top: 5px; }
+[id^="tjlptn5-p-"].tjlptn5-bub .tjlptn5-jp { font-size: 16.5px; }
+.tjlptn5-fig.tjlptn5-p-bow .tjlptn5-svg { transform: rotate(14deg); }
+.tjlptn5-p-tot { font-weight: 700; }
+.tjlptn5-p-kso .tjlptn5-li b { font-size: 16px; color: var(--text); }
+
+/* 2. map */
+.tjlptn5-p-map { position: absolute; }
+.tjlptn5-p-msvg { position: absolute; left: 0; top: 0; width: 290px; height: 300px; }
+.tjlptn5-p-mbg { fill: color-mix(in srgb, var(--green) 6%, var(--card)); stroke: var(--line-strong); stroke-width: 2; }
+.tjlptn5-p-road { stroke: color-mix(in srgb, var(--muted) 45%, transparent); stroke-width: 22; fill: none; }
+.tjlptn5-p-bk { fill: color-mix(in srgb, var(--blue) 22%, var(--card)); stroke: var(--blue); stroke-width: 1.5; }
+.tjlptn5-p-po { fill: color-mix(in srgb, var(--red) 22%, var(--card)); stroke: var(--red); stroke-width: 2; }
+.tjlptn5-p-pk { fill: color-mix(in srgb, var(--green) 25%, var(--card)); stroke: var(--green); stroke-width: 1.5; }
+.tjlptn5-p-st { fill: color-mix(in srgb, var(--purple) 22%, var(--card)); stroke: var(--purple); stroke-width: 1.5; }
+.tjlptn5-p-ml { position: absolute; font: 700 12px/1.25 var(--sans); color: var(--text); white-space: nowrap; }
+.tjlptn5-p-ml rt { font-size: 8.5px; color: var(--muted); }
+.tjlptn5-p-goal { color: var(--red); }
+.tjlptn5-p-you { position: absolute; font: 16px/1 var(--sans); color: var(--accent); }
+.tjlptn5-p-leg { background: var(--accent); border-radius: 4px; z-index: 3; box-shadow: 0 0 10px -2px var(--accent); }
+.tjlptn5-p-g2 { grid-template-columns: 1fr 1fr; }
+
+/* 3. menu */
+.tjlptn5-p-mi { display: grid; grid-template-columns: 1fr 70px 70px; align-items: center; gap: 6px; padding: 6px 10px; }
+.tjlptn5-p-mi .tjlptn5-jp { font-size: 17px; }
+.tjlptn5-p-mi small { font: 500 11.5px/1.2 var(--mono); color: var(--muted); }
+.tjlptn5-p-mi b { text-align: right; font: 700 13px/1 var(--mono); color: var(--text); }
+.tjlptn5-p-mi.tjlptn5-on { --c: var(--amber); }
+
+/* 4. work */
+.tjlptn5-p-ck { display: grid; grid-template-columns: 16px 64px 1fr; align-items: center; gap: 6px; padding: 5px 8px; }
+.tjlptn5-p-ck i { font-style: normal; font-weight: 800; color: var(--green); }
+.tjlptn5-p-ck b { font: 600 11px/1.2 var(--mono); color: var(--muted); }
+.tjlptn5-p-ck span { font: 600 13px/1.3 var(--sans); color: var(--text); }
+.tjlptn5-p-meishi {
+  padding: 12px 14px; border-radius: 6px; background: #fdfcf7; color: #1d1d24; text-align: center;
+  box-shadow: 0 10px 22px -14px rgba(0, 0, 0, .6); border: 1px solid #d9d4c4;
+}
+.tjlptn5-p-meishi small { display: block; font: 500 10.5px/1.4 var(--sans); color: #5a5a66; }
+.tjlptn5-p-meishi rt { font-size: 8px; color: #5a5a66; }
+.tjlptn5-p-co { font: 700 13px/1.5 var(--sans); color: #b02e5a; }
+.tjlptn5-p-nm { font: 800 22px/1.4 var(--sans); margin: 4px 0 2px; letter-spacing: .04em; }

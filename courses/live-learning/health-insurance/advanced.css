@@ -1,0 +1,11 @@
+/* Health Insurance & Claims track: Advanced lessons (advanced.js). Shared look comes from core.css (hic1-);
+ * classes of this level start with hic3-. */
+.hic3-line { box-sizing: border-box; border-radius: 2px; background: var(--line-strong); z-index: 1; }
+.hic3-dot {
+  box-sizing: border-box; z-index: 3; text-align: center; padding: 34px 2px 0; white-space: normal;
+  background: radial-gradient(circle at 50% 54px, var(--accent) 0 7px, transparent 8px);
+}
+.hic3-dot b { display: block; font: 700 14px/1.2 var(--mono); color: var(--text); position: absolute; top: 0; left: 0; right: 0; }
+.hic3-dot small { display: block; margin-top: 30px; font: 500 12.5px/1.25 var(--sans); color: var(--muted); }
+.hic3-dot.hic1-hl small { color: var(--text); font-weight: 700; }
+.hic3-lbar { justify-content: flex-start; padding-left: 10px; }

@@ -1,0 +1,7 @@
+/* Physics for Programmers: Intermediate lessons. Every class and id starts with tphysicspro-. */
+.stage .item.tphysicspro-box.tphysicspro-fast { transition: left calc(.15s / var(--spd)) linear, opacity var(--t), transform var(--t); }
+.wire.tphysicspro-spring { stroke: var(--muted); stroke-width: 2.5; stroke-linejoin: round; }
+.tphysicspro-wall {
+  border-radius: 3px; border: 2px solid var(--line-strong);
+  background: repeating-linear-gradient(45deg, var(--surface-2) 0 6px, color-mix(in srgb, var(--surface-2) 60%, var(--line-strong)) 6px 12px);
+}

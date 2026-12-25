@@ -1,0 +1,57 @@
+/* Public Speaking track: Intermediate visuals (pbs2*-). Shared kit (pbs-) is in core.css. */
+
+/* ---------- 1. voice: pace, pause, emphasis ---------- */
+.pbs2a-wave { display: flex; align-items: center; gap: 4px; height: 50px; padding: 0 2px; }
+.pbs2a-wave i { flex: 1; display: block; height: 4px; border-radius: 3px; background: var(--surface-2); transition: height var(--t), background-color var(--t); }
+.pbs2a-wave i.pbs2a-on { height: var(--h); background: var(--blue); }
+.pbs2a-wave i.pbs2a-on.pbs2a-fast { background: var(--red); }
+.pbs2a-wave i.pbs2a-gap { height: 46px; background: transparent; border: 2px dashed var(--green); box-sizing: border-box; }
+.pbs2a-axis { display: flex; justify-content: space-between; font: 500 11px/1 var(--mono); color: var(--muted); margin-top: 6px; }
+.pbs2a-big { font: 600 12.5px/1 var(--sans); color: var(--muted); }
+.pbs2a-big b { font: 800 30px/1.1 var(--sans); color: var(--text); margin-right: 4px; }
+.pbs2a-gauge { position: relative; height: 12px; border-radius: 6px; background: var(--surface-2); margin-top: 10px; }
+.pbs2a-zone { position: absolute; left: 30%; width: 20%; top: 0; bottom: 0; border-radius: 6px; background: color-mix(in srgb, var(--green) 45%, transparent); }
+.pbs2a-gauge em { position: absolute; top: -5px; bottom: -5px; width: 4px; margin-left: -2px; border-radius: 2px; background: var(--c, var(--text)); left: 0; transition: left var(--t); }
+.pbs2a-ticks { display: flex; justify-content: space-between; font: 500 10.5px/1 var(--mono); color: var(--muted); margin-top: 6px; }
+.pbs2a-say { font: 500 15px/1.6 var(--sans); color: var(--text); }
+.pbs2a-say s { text-decoration: none; font: 700 12px/1 var(--mono); color: var(--badge-ink); background: var(--red); padding: 3px 6px; border-radius: 6px; }
+.pbs2a-say i { font-style: normal; font: 800 15px/1 var(--mono); color: var(--green); padding: 0 6px; }
+.pbs2a-words { font: 500 19px/1.5 var(--sans); color: var(--text); }
+.pbs2a-words span { display: inline-block; padding: 0 2px; border-radius: 6px; transition: transform var(--t), background-color var(--t), color var(--t); }
+.pbs2a-words span.pbs2a-hit { font-weight: 800; color: var(--badge-ink); background: var(--purple); transform: scale(1.15); }
+.pbs2a-room { position: relative; height: 40px; }
+.pbs2a-me { position: absolute; left: 4px; top: 10px; width: 18px; height: 18px; border-radius: 50%; background: var(--green); }
+.pbs2a-arc { position: absolute; top: 4px; height: 30px; border-right: 3px solid var(--green); border-radius: 0 50% 50% 0; opacity: .7; }
+.pbs2a-arc.a1 { left: 20px; width: 70px; }
+.pbs2a-arc.a2 { left: 20px; width: 220px; }
+.pbs2a-arc.a3 { left: 20px; width: 400px; }
+.pbs2a-room b { position: absolute; top: 12px; font: 600 11px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.pbs2a-room b.r1 { left: 100px; }
+.pbs2a-room b.r2 { left: 250px; }
+.pbs2a-room b.r3 { left: 410px; }
+
+/* ---------- 2. rehearsing without a script ---------- */
+.pbs2b-lines { display: flex; flex-direction: column; gap: 9px; padding: 4px 0; }
+.pbs2b-lines i { display: block; height: 7px; border-radius: 4px; background: var(--line-strong); transition: background-color var(--t), opacity var(--t); }
+.pbs2b-lines i.pbs2b-lost { background: var(--red); }
+.pbs2b-lines i.pbs2b-hot { background: var(--green); }
+.pbs2b-lines i.pbs2b-mid { opacity: .35; }
+.pbs2b-kw { display: flex; flex-direction: column; gap: 5px; font: 600 13px/1.3 var(--mono); color: var(--text); }
+.pbs2b-runs { position: relative; padding: 2px 0 4px; }
+.pbs2b-run { display: grid; grid-template-columns: 162px 300px 1fr; align-items: center; gap: 8px; margin-top: 10px; font: 500 12px/1.25 var(--sans); transition: opacity var(--t); }
+.pbs2b-run span { color: var(--text); }
+.pbs2b-run i { position: relative; display: block; height: 16px; border-radius: 5px; background: var(--surface-2); }
+.pbs2b-run em { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; background: var(--c); }
+.pbs2b-run b { font: 700 12.5px/1 var(--mono); color: var(--text); }
+.pbs2b-goal { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px dashed var(--amber); }
+
+/* ---------- 3. handling questions ---------- */
+.pbs2c-li { font: 500 12.5px/1.3 var(--sans); color: var(--text); padding: 3px 0; }
+.pbs2c-more { color: var(--muted); font-size: 12px; }
+.pbs2c-step { box-sizing: border-box; text-align: center; padding: 9px 4px; border-radius: 10px; font: 700 12.5px/1.15 var(--mono); color: var(--muted);
+  border: 2px solid var(--line-strong); background: var(--card); transition: background-color var(--t), color var(--t), border-color var(--t); }
+.pbs2c-step.pbs2c-done { color: var(--green); border-color: var(--green); }
+.pbs2c-step.pbs2c-on { color: var(--badge-ink); background: var(--green); border-color: var(--green); }
+.pbs2c-q { font: 600 15px/1.35 var(--sans); color: var(--text); }
+#pbs2c-ans { font: 500 14px/1.4 var(--sans); }
+#pbs2c-end { font-size: 12.5px; }

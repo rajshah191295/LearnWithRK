@@ -1,0 +1,13 @@
+/* Advanced lessons: every class and id starts with tlocalmodel- (shared pieces live in core.css). */
+.tlocalmodel-lomat { box-sizing: border-box; }
+.tlocalmodel-lomat .hd { font-size: 18px; }
+.tlocalmodel-kvf {
+  box-sizing: border-box; display: grid; place-items: center; border-radius: 9px; text-align: center;
+  font: 600 12.5px/1.2 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--purple) 50%, transparent);
+  background: color-mix(in srgb, var(--purple) 9%, var(--card));
+}
+.tlocalmodel-kvf.tlocalmodel-kvr { border-color: var(--purple); background: color-mix(in srgb, var(--purple) 22%, var(--card)); }
+.tlocalmodel-kvb { color: var(--blue); }
+.tlocalmodel-kvg { color: var(--gray); }
+.tlocalmodel-kvp { color: var(--purple); }

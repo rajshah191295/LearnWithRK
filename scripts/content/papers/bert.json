@@ -1,0 +1,78 @@
+{
+  "id": "bert",
+  "kind": "paper",
+  "year": 2018,
+  "authors": "Devlin et al.",
+  "org": "Google AI Language",
+  "venue": "NAACL 2019",
+  "url": "https://arxiv.org/abs/1810.04805",
+  "family": "transformer",
+  "builds": ["attention"],
+  "tracks": ["nlp", "llm", "fine-tuning"],
+  "title": ["BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding", "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding"],
+  "short": ["BERT", "BERT"],
+  "one": [
+    "Pre-training a Transformer encoder to fill in hidden words, using context from both sides, and then fine-tuning it briefly set new records on a wide range of language-understanding tasks.",
+    "隠した単語を左右両方の文脈から当てるように Transformer のエンコーダを事前学習し、その後に短くファインチューニングするだけで、幅広い言語理解タスクで新記録を出しました。"
+  ],
+  "problem": [
+    "Before BERT, most pre-trained language models read text in one direction, left to right, because they were trained to predict the next word. For tasks such as question answering, a word's meaning often depends on what comes after it as well. Many tasks also still needed their own special model architecture.",
+    "BERT 以前の事前学習済み言語モデルの多くは、次の単語を予測するように学習するため、テキストを左から右への一方向にしか読みませんでした。しかし質問応答などのタスクでは、単語の意味が後ろの語にも左右されます。また、多くのタスクでは依然としてタスク専用のモデル構造が必要でした。"
+  ],
+  "idea": [
+    "Hide some words in a sentence and train the model to guess them from the words on both sides. This **masked language model** lets every layer use left and right context together. After pre-training, add one small output layer and fine-tune the whole model for each task.",
+    "文の一部の単語を隠し、左右両側の単語から当てるようにモデルを学習します。この**マスク言語モデル**により、すべての層で左右の文脈を同時に使えます。事前学習の後は、小さな出力層を 1 つ加え、タスクごとにモデル全体をファインチューニングします。"
+  ],
+  "how": [
+    ["The model is the encoder part of the Transformer. Text is split into WordPiece sub-word tokens, and a special `[CLS]` token is put at the start.", "モデルは Transformer のエンコーダ部分です。テキストを WordPiece のサブワードのトークンに分け、先頭に特別なトークン `[CLS]` を置きます。"],
+    ["**Masked language modelling:** about 15% of tokens are chosen; most are replaced by `[MASK]`, some by a random token and some left unchanged, and the model predicts the original tokens.", "**マスク言語モデリング：**トークンの約 15% を選び、その多くを `[MASK]` に、一部をランダムなトークンに置き換え、一部はそのままにして、元のトークンを予測させます。"],
+    ["**Next sentence prediction:** the model also sees two text segments and guesses whether the second really followed the first, to learn links between sentences.", "**次文予測：**さらに 2 つの文章のまとまりを見せ、2 つ目が本当に 1 つ目の続きかどうかを当てさせ、文どうしの関係を学ばせます。"],
+    ["Pre-training used a large book corpus and English Wikipedia.", "事前学習には大規模な書籍コーパスと英語版 Wikipedia を使いました。"],
+    ["For each task, a small layer is added on top (for example a classifier on the `[CLS]` output, or start and end pointers for answer spans) and all weights are fine-tuned for a few epochs.", "タスクごとに、上に小さな層を加えます（例：`[CLS]` の出力に分類器を付ける、解答範囲の開始・終了位置を指す層を付ける）。そしてすべての重みを数エポックだけファインチューニングします。"]
+  ],
+  "results": [
+    ["New best results on eleven language tasks, including the GLUE benchmark, the SQuAD question-answering sets and SWAG.", "GLUE ベンチマーク、SQuAD の質問応答データセット、SWAG を含む 11 の言語タスクで当時の最高結果を出しました。"],
+    ["Two sizes were released: BERT-Base with about 110 million parameters and BERT-Large with about 340 million. The larger model did better, even on small tasks.", "2 つの大きさが公開されました。約 1 億 1,000 万パラメータの BERT-Base と、約 3 億 4,000 万パラメータの BERT-Large です。小さなタスクでも、大きいモデルのほうが良い結果でした。"],
+    ["Ablations showed that the two-sided masked objective clearly beat a left-to-right objective of the same setup.", "アブレーションにより、同じ条件の左から右への目的関数と比べて、両方向のマスク型目的関数がはっきり優れていることが示されました。"]
+  ],
+  "why": [
+    "BERT made \"pre-train once, fine-tune for each task\" the standard recipe in NLP. Encoder models in its family still power much search, classification and embedding work, and the masked-word idea influenced later models for images and speech.",
+    "BERT は「一度事前学習し、タスクごとにファインチューニングする」というやり方を NLP の標準にしました。その系統のエンコーダモデルは今も検索、分類、埋め込みの多くの仕事を支えており、単語を隠して当てるという考えは、後の画像や音声のモデルにも影響を与えました。"
+  ],
+  "limits": [
+    ["BERT is not built to generate text; it reads and labels text rather than writing it.", "BERT はテキストを生成するようには作られていません。文章を書くのではなく、読んで分類したりラベルを付けたりするモデルです。"],
+    ["The `[MASK]` token appears in pre-training but never in fine-tuning, a mismatch the paper only partly works around.", "`[MASK]` トークンは事前学習には現れますが、ファインチューニングでは現れません。この食い違いへの対策は部分的なものにとどまります。"],
+    ["Later work found that next sentence prediction adds little, and that BERT was under-trained.", "後の研究で、次文予測の効果は小さく、BERT は学習が足りていなかったことがわかりました。"]
+  ],
+  "next": [
+    ["RoBERTa (2019) trained longer on more data and dropped next sentence prediction.", "RoBERTa（2019）はより多くのデータでより長く学習し、次文予測をやめました。"],
+    ["Smaller and more efficient versions, such as DistilBERT and ALBERT, followed.", "DistilBERT や ALBERT など、より小さく効率的な版が続きました。"],
+    ["GPT-2 and GPT-3 took the other path: decoder-only models that generate text.", "GPT-2 と GPT-3 は別の道を進み、テキストを生成するデコーダだけのモデルを採用しました。"]
+  ],
+  "read": [
+    ["Start with the overview figure that shows pre-training and fine-tuning side by side.", "まず、事前学習とファインチューニングを並べて示した概要図から見ます。"],
+    ["Read the pre-training part slowly, especially how tokens are masked and why.", "事前学習の部分はゆっくり読みます。特にトークンをどう隠すか、なぜそうするかに注目します。"],
+    ["Look at the figure on input representation: token, segment and position embeddings are added together.", "入力表現の図を見ます。トークン・セグメント・位置の埋め込みが足し合わされています。"],
+    ["Finish with the ablation studies on the pre-training tasks and model size.", "最後に、事前学習タスクとモデルの大きさに関するアブレーションを読みます。"]
+  ],
+  "terms": [
+    {"t": ["Masked language model", "マスク言語モデル"], "d": ["A model trained to guess hidden words from the words around them on both sides.", "隠した単語を、その左右の単語から当てるように学習したモデル。"]},
+    {"t": ["Bidirectional", "双方向"], "d": ["Using context from both the left and the right of a word at once.", "単語の左右両方の文脈を同時に使うこと。"]},
+    {"t": ["Fine-tuning", "ファインチューニング"], "d": ["Training a pre-trained model a little more on a specific task's labelled data.", "事前学習済みモデルを、特定のタスクのラベル付きデータでもう少し学習させること。"]},
+    {"t": ["Encoder", "エンコーダ"], "d": ["The part of a Transformer that reads the whole input and builds a vector for each token.", "入力全体を読み、各トークンのベクトルを作る Transformer の部分。"]}
+  ],
+  "quiz": [
+    {"q": ["What does BERT's main pre-training task ask the model to do?", "BERT の主な事前学習タスクでは、モデルに何をさせますか？"],
+     "o": [["Predict the next word only", "次の単語だけを予測する"], ["Guess hidden words using context on both sides", "左右両方の文脈を使って隠した単語を当てる"], ["Translate English to German", "英語をドイツ語に翻訳する"], ["Generate images", "画像を生成する"]],
+     "a": 1,
+     "e": ["Masked language modelling lets every layer use left and right context.", "マスク言語モデリングにより、すべての層で左右の文脈を使えます。"]},
+    {"q": ["Which part of the Transformer does BERT use?", "BERT は Transformer のどの部分を使いますか？"],
+     "o": [["Only the decoder", "デコーダだけ"], ["Only the encoder", "エンコーダだけ"], ["Both, as in translation", "翻訳と同じく両方"], ["Neither", "どちらも使わない"]],
+     "a": 1,
+     "e": ["BERT is an encoder stack: it reads the whole input at once.", "BERT はエンコーダを積み重ねたもので、入力全体を一度に読みます。"]},
+    {"q": ["What did later work such as RoBERTa find about next sentence prediction?", "RoBERTa などの後の研究は、次文予測について何を見つけましたか？"],
+     "o": [["It was the most important part", "最も重要な部分だった"], ["It added little and could be dropped", "効果は小さく、なくしてもよかった"], ["It should replace masking", "マスキングの代わりにすべきだった"], ["It made models generate text", "モデルがテキストを生成できるようになった"]],
+     "a": 1,
+     "e": ["RoBERTa removed it and trained longer on more data, and did better.", "RoBERTa は次文予測をなくし、より多くのデータで長く学習して、より良い結果を出しました。"]}
+  ]
+}

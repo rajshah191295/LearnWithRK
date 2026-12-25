@@ -1,0 +1,28 @@
+/* Clean Code & Refactoring track: Real world lessons. Shared pieces are in core.css (and the commit dots in advanced.css);
+ * every class and id starts with tcleancode-. */
+
+/* invoice table (refactor-incident) */
+.tcleancode-pro-tr { display: flex; align-items: center; gap: 6px; box-sizing: border-box; padding: 0 10px; border-radius: 6px;
+  font: 500 12px/1 var(--mono); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--c, var(--gray)) 40%, transparent); }
+.tcleancode-pro-tr span { flex: 1; text-align: right; white-space: nowrap; }
+.tcleancode-pro-tr span:first-child { text-align: left; }
+.tcleancode-pro-th { font: 700 10.5px/1.2 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; background: none; border-color: transparent; }
+.tcleancode-pro-th span { white-space: normal; }
+
+/* PR card and review bubbles (code-review) */
+.tcleancode-pro-pr .field b { font-family: var(--mono); }
+.tcleancode-pro-pr p { margin: 0 0 6px; font: 600 13px/1.35 var(--sans); white-space: normal; }
+.tcleancode-pro-bub { border-radius: 12px 12px 12px 3px; }
+
+/* churn x complexity chart (when-not) */
+.tcleancode-pro-q { box-sizing: border-box; border-radius: 6px; padding: 6px 8px;
+  font: 700 11px/1.25 var(--sans); color: var(--c, var(--muted)); white-space: normal;
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, transparent); }
+.tcleancode-pro-q.tcleancode-pro-qr { text-align: right; }
+.tcleancode-pro-ax { background: var(--line-strong); }
+.tcleancode-pro-axl { font: 600 11px/1.2 var(--sans); color: var(--muted); white-space: nowrap; }
+.tcleancode-pro-pt { display: flex; align-items: center; gap: 5px; font: 600 11px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.tcleancode-pro-pt i { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--c, var(--gray)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c, var(--gray)) 25%, transparent); }
+.tcleancode-pro-pt.tcleancode-pro-left { flex-direction: row-reverse; }

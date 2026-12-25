@@ -1,0 +1,19 @@
+/* intermediate lessons: every class and id starts with hgx- (shared styles are in core.css) */
+
+/* ---------- 4. scopes ---------- */
+.hgx-scope .hgx-chips { margin-top: 4px; }
+.hgx-scope .chip { font-size: 12px; }
+.hgx-rg { font: 600 11px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; text-align: center; }
+.hgx-gases { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.hgx-gases .chip { font-size: 12px; padding: 4px 8px; }
+
+/* ---------- 5. worked calculation ---------- */
+#hgx-m2-tbl .hgx-tbl td:last-child, #hgx-m2-tbl .hgx-tbl th:last-child { text-align: center; }
+.hgx-sc { display: inline-block; min-width: 26px; padding: 1px 6px; border-radius: 6px; font: 700 11.5px var(--mono); color: var(--badge-ink); background: var(--c); }
+.hgx-sc.s1 { --c: var(--red); } .hgx-sc.s2 { --c: var(--blue); } .hgx-sc.s3 { --c: var(--purple); }
+#hgx-m2-tot { --lw: 86px; --vw: 108px; }
+
+/* ---------- 6. MRV architecture ---------- */
+.hgx-node { padding: 7px 10px; }
+.hgx-node .hd { margin-bottom: 2px; font-size: 13px; }
+.hgx-plat .field { font-size: 12px; }

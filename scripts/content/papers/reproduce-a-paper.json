@@ -1,0 +1,95 @@
+{
+  "id": "reproduce-a-paper",
+  "kind": "skill",
+  "n": 3,
+  "family": "skills",
+  "tracks": ["mlops", "ai-evaluation", "neural"],
+  "title": ["Reproducing a Paper", "論文を再現する"],
+  "short": ["Reproduce a paper", "論文を再現する"],
+  "one": [
+    "Turn a paper into working code, aim to match its numbers on a small scale first, and log every difference so you know why your results differ.",
+    "論文を動くコードにし、まず小さな規模で論文の数値に近づけることを目指します。違いはすべて記録し、結果がずれる理由がわかるようにします。"
+  ],
+  "sections": [
+    {
+      "h": ["Pick the target and the scale", "目標と規模を決める"],
+      "p": [
+        ["Decide exactly which result you want to reproduce: one table row, one figure, one dataset. Most papers were run on hardware you do not have, so pick a setting you can afford, such as the smallest model or a smaller dataset the paper also reports.", "再現したい結果を正確に決めます。表の 1 行、図 1 つ、データセット 1 つなどです。多くの論文は手元にない計算資源で実験しているので、論文が報告している最小のモデルや小さいデータセットなど、自分にまかなえる設定を選びます。"]
+      ],
+      "list": [
+        ["Write down the target number and where it appears in the paper.", "目標とする数値と、それが論文のどこにあるかを書き留めます。"],
+        ["Estimate compute: model size × data size × epochs, and check it fits your budget.", "計算量を見積もります：モデルの大きさ × データ量 × エポック数。予算に収まるかを確かめます。"],
+        ["Decide what \"success\" means, for example within the reported spread across seeds.", "「成功」の基準を決めます。例：論文が報告したシード間のばらつきの範囲内。"]
+      ]
+    },
+    {
+      "h": ["Collect every detail first", "まず細部をすべて集める"],
+      "p": [
+        ["Before writing code, build a checklist of every setting the paper gives. Details are often split between the main text, the appendix, the figure captions and the code.", "コードを書く前に、論文が示す設定をすべてチェックリストにします。細部は本文、付録、図の説明文、コードに散らばっていることがよくあります。"]
+      ],
+      "list": [
+        ["Data: source, version, splits, preprocessing and tokenizer.", "データ：出典、バージョン、分割、前処理、トークナイザ。"],
+        ["Model: layer sizes, initialisation, normalisation and activation.", "モデル：層の大きさ、初期化、正規化、活性化関数。"],
+        ["Training: optimiser, learning rate and schedule, batch size, steps, warm-up, regularisation.", "学習：最適化手法、学習率とスケジュール、バッチサイズ、ステップ数、ウォームアップ、正則化。"],
+        ["Evaluation: exact metric, which checkpoint, and any post-processing.", "評価：正確な指標、どのチェックポイントを使うか、後処理の有無。"],
+        ["Mark every setting the paper does not state; these are your first suspects later.", "論文に書かれていない設定にはすべて印を付けます。後でずれが出たとき、最初に疑う候補になります。"]
+      ]
+    },
+    {
+      "h": ["Official code or your own?", "公式コードか、自分で実装するか"],
+      "p": [
+        ["Official code is the fastest way to a matching number and shows details the paper leaves out. A re-implementation teaches you far more and tests whether the paper alone is enough to rebuild the method. Doing both is best: run the official code, then build your own and compare.", "公式コードを使うのが数値を合わせる最速の方法で、論文に書かれていない細部もわかります。自分で実装すると学ぶことははるかに多く、論文だけで手法を作り直せるかも確かめられます。理想は両方です：公式コードを動かし、次に自分で実装して比べます。"]
+      ],
+      "list": [
+        ["Pin the exact commit of the official code and record library versions.", "公式コードの正確なコミットを固定し、ライブラリのバージョンを記録します。"],
+        ["Where code and paper disagree, note it; the code is what produced the numbers.", "コードと論文が食い違うところは記録します。数値を出したのはコードのほうです。"],
+        ["In your own version, build in small pieces and test each against the official one.", "自分の実装では小さな部品ごとに作り、公式版と一つずつ比べて確かめます。"]
+      ]
+    },
+    {
+      "h": ["Debug from small to large", "小さいものから大きいものへデバッグする"],
+      "p": [
+        ["Training bugs are often silent: the loss still goes down, just not far enough. Prove each part works on a tiny case before spending money on a full run.", "学習のバグは気づきにくいことが多く、損失は下がるものの十分には下がらない、という形で現れます。本番の実行にお金をかける前に、各部分が小さな例で動くことを確かめます。"]
+      ],
+      "list": [
+        ["Overfit a single small batch; the loss should fall to near zero.", "小さなバッチ 1 つに過学習させます。損失はほぼ 0 まで下がるはずです。"],
+        ["Check tensor shapes and print a few real inputs and outputs.", "テンソルの形を確かめ、実際の入力と出力をいくつか表示します。"],
+        ["Fix random seeds so two runs of the same code give the same result.", "乱数シードを固定し、同じコードを 2 回実行すると同じ結果になるようにします。"],
+        ["Compare loss curves, not only final numbers, with any curves the paper or code provides.", "最終的な数値だけでなく、論文やコードが示す損失曲線とも比べます。"],
+        ["Scale up one step at a time: more data, then a bigger model, then longer training.", "規模は 1 段ずつ上げます：データを増やし、次にモデルを大きくし、最後に学習を長くします。"]
+      ]
+    },
+    {
+      "h": ["Log every difference", "違いをすべて記録する"],
+      "p": [
+        ["Keep a reproduction log next to your code. When your number differs, the log lets you and others see why, and it is useful even if you never match the paper.", "コードの隣に再現ログを置きます。数値がずれたとき、ログがあれば自分も他の人も理由がわかります。論文の数値に届かなかった場合でも役に立ちます。"]
+      ],
+      "list": [
+        ["A table: setting, paper value, your value, reason for any change.", "表：設定、論文の値、自分の値、変えた理由。"],
+        ["Report your result as a mean and spread over several seeds.", "結果は複数のシードの平均とばらつきで報告します。"],
+        ["Track runs with a tool such as `Weights & Biases` or `MLflow`, or at least a CSV.", "`Weights & Biases` や `MLflow` などのツール、少なくとも CSV で実行を記録します。"],
+        ["Publish your code, config and log; a careful failed reproduction is still a contribution.", "コード、設定、ログを公開します。丁寧に行った再現の失敗も、立派な貢献です。"]
+      ]
+    }
+  ],
+  "terms": [
+    {"t": ["Reproduction", "再現"], "d": ["Getting the same result as a paper by running its method again.", "論文の手法をもう一度実行して、同じ結果を得ること。"]},
+    {"t": ["Re-implementation", "再実装"], "d": ["Writing the method again from the paper, without using the authors' code.", "著者のコードを使わずに、論文をもとに手法を書き直すこと。"]},
+    {"t": ["Random seed", "乱数シード"], "d": ["A number that fixes the random choices in a run, so it can be repeated exactly.", "実行中の乱数による選択を固定する数。同じ実行を正確に繰り返せるようになります。"]},
+    {"t": ["Hyperparameter", "ハイパーパラメータ"], "d": ["A setting chosen before training, such as learning rate or batch size.", "学習率やバッチサイズなど、学習の前に決める設定。"]}
+  ],
+  "quiz": [
+    {"q": ["Why overfit one small batch before a full run?", "本番の実行の前に、小さなバッチ 1 つに過学習させるのはなぜですか？"],
+     "o": [["To get the final result faster", "最終結果を早く得るため"], ["To prove the model and training loop can learn at all", "モデルと学習ループがそもそも学習できることを確かめるため"], ["To save disk space", "ディスク容量を節約するため"], ["Because the paper says so", "論文にそう書いてあるから"]],
+     "a": 1,
+     "e": ["If the loss cannot drop to near zero on one batch, there is a bug.", "バッチ 1 つで損失がほぼ 0 まで下がらないなら、どこかにバグがあります。"]},
+    {"q": ["The paper and its official code disagree on a setting. What should you do?", "論文と公式コードで設定が食い違っています。どうすべきですか？"],
+     "o": [["Ignore it", "無視する"], ["Always follow the paper", "常に論文に従う"], ["Note it in your log; the code is what produced the reported numbers", "ログに記録する。報告された数値を出したのはコードのほう"], ["Pick at random", "どちらかをランダムに選ぶ"]],
+     "a": 2,
+     "e": ["Recording the gap explains differences later and helps others.", "食い違いを記録しておくと、後で違いを説明でき、他の人の役にも立ちます。"]},
+    {"q": ["How should you report a reproduced result?", "再現した結果はどう報告すべきですか？"],
+     "o": [["The single best run", "最も良かった 1 回の実行"], ["A mean and spread over several seeds", "複数のシードの平均とばらつき"], ["Only if it matches the paper", "論文と一致したときだけ"], ["As a percentage of the paper's number", "論文の数値に対する割合として"]],
+     "a": 1,
+     "e": ["One run can be lucky; several seeds show how stable the result is.", "1 回の実行は偶然かもしれません。複数のシードで結果の安定性がわかります。"]}
+  ]
+}

@@ -65,7 +65,9 @@
   transition: left calc(.8s / var(--spd)) ease, width calc(.8s / var(--spd)) ease, opacity var(--t), transform var(--t),
     background-color var(--t), border-color var(--t), box-shadow var(--t) !important;
 }
-.ddo-p-seg b { font-weight: 600; overflow: hidden; text-overflow: clip; min-width: 0; }
+.ddo-p-seg b { font-weight: 600; overflow: hidden; text-overflow: clip; min-width: 0; animation: ddo-p-late calc(.8s / var(--spd)) linear; }
+/* a label shown again on a growing bar waits until the bar has finished widening, so it is never seen cut off */
+@keyframes ddo-p-late { from { opacity: 0; } to { opacity: 0; } }
 .ddo-p-seg i { font-style: normal; font-weight: 700; color: var(--c, var(--text)); flex: none; }
 .ddo-p-seg.gray i { color: var(--muted); }
 .ddo-p-seg.gray b { color: var(--muted); font-weight: 500; }

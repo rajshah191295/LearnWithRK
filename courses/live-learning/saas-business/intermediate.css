@@ -1,0 +1,62 @@
+/* SaaS Business track — Intermediate lessons. Every class and id starts with tsaasbusine-. Shared styles: core.css */
+.tsaasbusine-lost { background: transparent; border-style: dashed; opacity: .85; }
+.tsaasbusine-ghost { background: transparent; border-style: dashed; }
+.tsaasbusine-out {
+  position: absolute; width: 100px; text-align: center; font: 600 11.5px/1.2 var(--sans); color: var(--red);
+  transition: opacity var(--t), transform var(--t);
+}
+.tsaasbusine-kps { display: flex; gap: 10px; }
+.tsaasbusine-kp { flex: 1; text-align: center; transition: opacity var(--t), transform var(--t); }
+.tsaasbusine-kp i { display: block; font: 600 13px var(--mono); font-style: normal; color: var(--muted); }
+.tsaasbusine-kp span { display: block; font-size: 11.5px; color: var(--muted); }
+.tsaasbusine-sr {
+  display: grid; grid-template-columns: 1.3fr 1fr .8fr .8fr; gap: 6px; align-items: center;
+  font: 12.5px/1.25 var(--mono); padding: 5px 8px; border-radius: 7px; margin-top: 4px;
+  background: color-mix(in srgb, var(--c) 10%, transparent); transition: opacity var(--t), transform var(--t);
+}
+.tsaasbusine-sr i { font-style: normal; }
+.tsaasbusine-sr span { color: var(--muted); }
+.tsaasbusine-sr b { text-align: right; }
+.tsaasbusine-srh { background: none; color: var(--muted); font-size: 11.5px; }
+.tsaasbusine-srh b { font-weight: 600; }
+
+/* unit economics */
+.tsaasbusine-dots { display: grid; grid-template-columns: repeat(10, 14px); gap: 5px; margin: 8px 0 6px; transition: opacity var(--t), transform var(--t); }
+.tsaasbusine-dots i { width: 14px; height: 14px; border-radius: 50%; background: color-mix(in srgb, var(--blue) 70%, transparent); }
+.tsaasbusine-cells { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; margin: 4px 0 6px; }
+.tsaasbusine-cell {
+  height: 34px; border-radius: 7px; border: 1.5px dashed var(--line-strong); position: relative;
+  transition: background-color var(--t), border-color var(--t);
+}
+.tsaasbusine-cell span { position: absolute; inset: 0; display: grid; place-items: center; font: 600 12px var(--mono); color: var(--muted); }
+.tsaasbusine-cell.tsaasbusine-fill { background: color-mix(in srgb, var(--green) 55%, transparent); border: 1.5px solid var(--green); }
+.tsaasbusine-cell.tsaasbusine-fill span { color: var(--text); }
+.tsaasbusine-chip-l {
+  font: 600 12px/1.3 var(--sans); padding: 4px 8px; border-radius: 8px; margin-bottom: 4px;
+  background: color-mix(in srgb, var(--c) 14%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c) 55%, transparent);
+}
+
+/* growth motions */
+.tsaasbusine-hr { display: grid; grid-template-columns: 82px 1fr 92px; gap: 8px; align-items: center; margin-top: 6px; transition: opacity var(--t), transform var(--t); }
+.tsaasbusine-hr i { font-style: normal; font-size: 13px; }
+.tsaasbusine-hr span { font: 600 13px var(--mono); text-align: right; white-space: nowrap; }
+.tsaasbusine-hr em { font-style: normal; color: var(--muted); font-size: 11.5px; }
+.tsaasbusine-ht { height: 16px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+.tsaasbusine-ht b { display: block; height: 100%; border-radius: 6px; background: color-mix(in srgb, var(--c) 75%, transparent); }
+.tsaasbusine-c { text-align: center; }
+
+/* billing */
+.tsaasbusine-mcs { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; align-items: end; height: 120px; margin: 6px 0 4px; }
+.tsaasbusine-mc { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.tsaasbusine-mc b {
+  display: block; width: 100%; height: 86px; border-radius: 6px; border: 1.5px dashed var(--amber); box-sizing: border-box;
+  transition: background-color var(--t), border-color var(--t);
+}
+.tsaasbusine-mc.tsaasbusine-fill b { background: color-mix(in srgb, var(--green) 60%, transparent); border: 1.5px solid var(--green); }
+.tsaasbusine-mc span { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.tsaasbusine-plain { --c: var(--gray); }
+.tsaasbusine-trio { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.tsaasbusine-trio div { text-align: center; }
+.tsaasbusine-trio i { display: block; font-style: normal; font-size: 12.5px; color: var(--muted); }
+.tsaasbusine-trio b { display: block; font: 700 20px/1.3 var(--mono); color: var(--c); }
+.tsaasbusine-trio span { display: block; font-size: 11.5px; color: var(--muted); }

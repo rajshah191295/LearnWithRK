@@ -1,0 +1,22 @@
+/* Interview Prep track: Real-world visuals (realworld.js). Shared pieces live in core.css. Prefix ipp-. */
+
+/* day axis for spaced review */
+.ipp-days { display: flex; gap: 3px; margin-top: 8px; }
+.ipp-days span {
+  flex: 1; height: 26px; border-radius: 5px; display: grid; place-items: center; font: 600 10.5px/1 var(--mono); color: var(--muted);
+  background: color-mix(in srgb, var(--gray) 10%, transparent); transition: background-color var(--t), color var(--t);
+}
+.ipp-days span.ipp-miss { background: var(--red); color: var(--badge-ink); }
+.ipp-days span.ipp-rev { background: var(--green); color: var(--badge-ink); }
+
+/* hiring lanes */
+.ipp-lane .hd { margin-bottom: 2px; }
+.ipp-box { text-align: center; padding: 7px 8px; }
+.ipp-box .hd { font-size: 12.5px; margin-bottom: 2px; }
+.ipp-box .ipp-sm { font-size: 11px; }
+.ipp-box.ipp-now { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 30%, transparent); }
+
+/* offers: variable pay shown striped when risk is on */
+.ipp-seg.ipp-risk { background: repeating-linear-gradient(45deg, var(--c), var(--c) 6px, color-mix(in srgb, var(--c) 45%, transparent) 6px, color-mix(in srgb, var(--c) 45%, transparent) 12px); }
+.ipp-legend { display: flex; gap: 12px; font: 500 12px/1 var(--sans); color: var(--muted); margin-top: 8px; }
+.ipp-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; background: var(--c); vertical-align: -1px; }

@@ -1,0 +1,191 @@
+/* Recommender Systems — advanced lessons (advanced.js). Self-contained: every class and id starts with
+ * trecsys-a-. Tone classes (gray/blue/green/red/amber/purple) set --c; these rules only read it. */
+
+/* ---------- shared ---------- */
+.trecsys-a-center { text-align: center; }
+.trecsys-a-tiny { font: 600 11px/1.2 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; }
+.trecsys-a-kv {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  font: 12px/21px var(--mono); white-space: nowrap; padding: 0 4px; border-radius: 5px;
+}
+.trecsys-a-kv i { font-style: normal; color: var(--muted); }
+.trecsys-a-kv b { font-weight: 700; color: var(--text); }
+.trecsys-a-kv.trecsys-a-key { background: color-mix(in srgb, var(--c, var(--amber)) 16%, transparent); }
+.trecsys-a-kv.trecsys-a-key b { color: var(--c, var(--text)); }
+.trecsys-a-note {
+  box-sizing: border-box; padding: 6px 12px; border-radius: 8px;
+  font: 500 12.5px/1.45 var(--sans); color: var(--text);
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.trecsys-a-note b { color: var(--c, var(--text)); }
+.trecsys-a-panel {
+  box-sizing: border-box; padding: 6px 10px; border-radius: 10px;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 6%, var(--card));
+}
+.trecsys-a-leg { margin-top: 5px; font: 11px/1.3 var(--mono); color: var(--muted); white-space: nowrap; }
+.trecsys-a-sub { margin: -3px 0 6px; font: 11px/1.3 var(--mono); color: var(--muted); white-space: nowrap; }
+.trecsys-a-eq { font: 500 12px/1.6 var(--mono); color: var(--text); white-space: nowrap; }
+.trecsys-a-nm { flex: none; white-space: nowrap; font-weight: 600; color: var(--text); }
+.trecsys-a-bt { position: relative; flex: 1; min-width: 30px; height: 9px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.trecsys-a-bt u { position: absolute; left: 0; top: 0; height: 100%; width: 0; border-radius: 5px; background: var(--c, var(--blue)); transition: width calc(.7s / var(--spd)) ease; }
+.trecsys-a-bad { color: var(--red) !important; }
+.wire.trecsys-a-axis { stroke: var(--line-strong); stroke-width: 1.5; }
+.wire.trecsys-a-vec { stroke: var(--blue); stroke-width: 3; }
+.wire.trecsys-a-line { stroke: var(--c, var(--accent)); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.trecsys-a-vmark { box-sizing: border-box; border-left: 2px dashed var(--amber); }
+
+/* ---------- 1. ranking metrics ---------- */
+.trecsys-a-mr {
+  display: flex; align-items: center; gap: 5px; height: 26px; margin-top: 4px; padding: 0 6px; border-radius: 7px;
+  font: 12px/1 var(--mono); white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, transparent);
+  transition: background-color var(--t), opacity var(--t);
+}
+.trecsys-a-mr.trecsys-a-mhead { height: 18px; background: none; color: var(--muted); font-size: 11px; }
+.trecsys-a-mr.trecsys-a-mhead .trecsys-a-nm { color: var(--muted); font-weight: 500; }
+.trecsys-a-mr.trecsys-a-late { opacity: .55; }
+.trecsys-a-rk { flex: none; width: 24px; color: var(--muted); }
+.trecsys-a-mr .trecsys-a-nm { width: 84px; }
+.trecsys-a-mk { flex: none; width: 46px; text-align: center; font-weight: 700; color: var(--c, var(--muted)); }
+.trecsys-a-gc { flex: none; width: 36px; text-align: right; opacity: 0; transition: opacity var(--t); color: var(--muted); }
+.trecsys-a-gc + .trecsys-a-gc { width: 66px; }
+.trecsys-a-gc.trecsys-a-gp { width: 44px; font-weight: 700; color: var(--text); }
+.trecsys-a-ndcg .trecsys-a-gc { opacity: 1; }
+.trecsys-a-hr {
+  display: flex; align-items: center; gap: 6px; height: 25px; margin-top: 4px; padding: 0 6px; border-radius: 7px;
+  font: 12px/1 var(--mono); white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, transparent);
+}
+.trecsys-a-hr .trecsys-a-nm { flex: 1; }
+.trecsys-a-miss { flex: none; display: none; font: 600 10.5px/1 var(--mono); font-style: normal; color: var(--red); }
+.trecsys-a-out .trecsys-a-miss { display: inline; }
+.trecsys-a-gb {
+  flex: none; width: 18px; height: 18px; border-radius: 50%; text-align: center; font: 700 11px/18px var(--mono);
+  color: var(--card); background: var(--c, var(--gray));
+}
+.trecsys-a-ip { flex: none; width: 0; overflow: hidden; text-align: right; color: var(--purple); font-weight: 700; transition: width var(--t); }
+.trecsys-a-ideal .trecsys-a-ip { width: 36px; }
+.trecsys-a-ur { display: flex; align-items: center; gap: 10px; height: 26px; font: 12px/1 var(--mono); white-space: nowrap; }
+.trecsys-a-un { flex: none; width: 52px; color: var(--text); }
+.trecsys-a-dots { flex: none; display: flex; gap: 4px; }
+.trecsys-a-dots i { width: 12px; height: 12px; border-radius: 3px; background: var(--surface-2); border: 1px solid var(--line-strong); box-sizing: border-box; }
+.trecsys-a-dots i.trecsys-a-on { background: var(--green); border-color: var(--green); }
+.trecsys-a-nr { flex: none; width: 96px; color: var(--muted); }
+.trecsys-a-ur .trecsys-a-bt { --c: var(--amber); height: 12px; }
+.trecsys-a-uv { flex: none; width: 40px; text-align: right; color: var(--text); }
+
+/* ---------- 2. two towers ---------- */
+.trecsys-a-tb {
+  padding: 4px 6px; border-radius: 7px; font: 11px/1.3 var(--mono); white-space: nowrap; text-align: center;
+  background: color-mix(in srgb, var(--c, var(--gray)) 13%, transparent); color: var(--text);
+}
+.trecsys-a-ar { text-align: center; font: 700 12px/16px var(--mono); color: var(--c, var(--muted)); }
+.trecsys-a-dot { position: absolute; left: 0; top: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--c, var(--purple)); box-shadow: 0 0 0 2px var(--card); }
+.trecsys-a-dl { position: absolute; font: 600 11px/13px var(--mono); color: var(--text); white-space: nowrap; }
+.trecsys-a-sr { display: flex; align-items: center; gap: 8px; height: 22px; margin-top: 2px; padding: 0 6px; border-radius: 6px; font: 12px/1 var(--mono); white-space: nowrap; }
+.trecsys-a-sr .trecsys-a-nm { width: 92px; }
+.trecsys-a-sr b { flex: none; width: 40px; text-align: right; color: var(--text); }
+#trecsys-a-ttb .trecsys-a-sr { background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); }
+.trecsys-a-fr { display: flex; align-items: center; gap: 8px; height: 40px; margin-top: 4px; }
+.trecsys-a-fl { flex: none; width: 112px; font: 12px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.trecsys-a-fz { flex: 1; display: flex; justify-content: center; }
+.trecsys-a-fb {
+  display: block; height: 32px; border-radius: 6px; text-align: center; font: 700 12.5px/32px var(--mono); color: var(--text); white-space: nowrap;
+  background: color-mix(in srgb, var(--blue) 22%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--blue) 55%, transparent);
+  transition: background-color var(--t), box-shadow var(--t);
+}
+.trecsys-a-fb.trecsys-a-hot { background: color-mix(in srgb, var(--amber) 30%, var(--card)); border-color: var(--amber); box-shadow: 0 0 0 4px color-mix(in srgb, var(--amber) 22%, transparent); }
+.trecsys-a-kr { display: flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; font: 12px/1 var(--mono); white-space: nowrap; }
+.trecsys-a-kr > span, .trecsys-a-kr > b { flex: none; width: 50px; text-align: right; }
+.trecsys-a-kr > .trecsys-a-nm { width: 78px; text-align: left; }
+.trecsys-a-kr > b { width: 52px; color: var(--c, var(--text)); }
+.trecsys-a-khd { color: var(--muted); font-size: 11px; }
+.trecsys-a-khd > .trecsys-a-nm { color: var(--muted); font-weight: 500; }
+.trecsys-a-krow { box-sizing: border-box; border-radius: 7px; background: color-mix(in srgb, var(--c, var(--blue)) 12%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c, var(--blue)) 40%, transparent); }
+.trecsys-a-krow > .trecsys-a-kr { height: 21px; }
+.trecsys-a-strike .trecsys-a-nm { text-decoration: line-through; color: var(--red); }
+#trecsys-a-trl { padding: 8px 12px; }
+.trecsys-a-rl { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 20px; font: 12px/1 var(--mono); white-space: nowrap; }
+.trecsys-a-rl i { font-style: normal; color: var(--muted); }
+.trecsys-a-rl b { color: var(--text); }
+.trecsys-a-fin { margin-top: 4px; padding: 0 6px; border-radius: 6px; background: color-mix(in srgb, var(--green) 14%, transparent); }
+.trecsys-a-fin b { color: var(--green); }
+.trecsys-a-lh { display: flex; justify-content: space-between; gap: 12px; font: 12px/18px var(--mono); white-space: nowrap; color: var(--muted); }
+.trecsys-a-lh > b { color: var(--text); }
+.trecsys-a-lt { position: relative; display: flex; width: 700px; height: 16px; margin: 6px 0 8px; border-radius: 5px; background: var(--surface-2); }
+.trecsys-a-lt > i { display: block; height: 100%; width: 0; background: var(--c); transition: width calc(.5s / var(--spd)) ease; }
+.trecsys-a-lt > i:first-child { border-radius: 5px 0 0 5px; }
+.trecsys-a-lt > s { position: absolute; top: -5px; height: 26px; width: 0; border-left: 2.5px solid var(--red); text-decoration: none; }
+.trecsys-a-lt > s u { position: absolute; left: 6px; top: 6px; font: 700 10.5px/1 var(--mono); color: var(--red); text-decoration: none; white-space: nowrap; }
+.trecsys-a-lg { display: flex; align-items: center; gap: 14px; font: 11.5px/18px var(--mono); white-space: nowrap; color: var(--muted); }
+.trecsys-a-lg span i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 3px; background: var(--c); vertical-align: -1px; }
+.trecsys-a-lg b { margin-left: auto; color: var(--text); }
+
+/* ---------- 3. cold start ---------- */
+.trecsys-a-cx { font: 12.5px/1.4 var(--sans); color: var(--text); }
+.trecsys-a-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.trecsys-a-chips .chip { font-size: 12px; padding: 5px 9px; }
+.trecsys-a-li { display: flex; align-items: center; gap: 8px; height: 24px; font: 12.5px/1 var(--mono); white-space: nowrap; color: var(--text); }
+.trecsys-a-li span { flex: none; width: 18px; height: 18px; border-radius: 50%; text-align: center; font: 700 11px/18px var(--mono); color: var(--card); background: var(--c, var(--gray)); }
+.trecsys-a-wb { height: 8px; margin: 2px 4px 4px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.trecsys-a-wb u { display: block; height: 100%; width: 0; background: var(--purple); transition: width calc(.7s / var(--spd)) ease; }
+.trecsys-a-cross { box-sizing: border-box; border-radius: 50%; border: 2.5px solid var(--purple); background: var(--card); transition: box-shadow var(--t), transform var(--t); }
+.trecsys-a-cross.trecsys-a-hot { box-shadow: 0 0 0 5px color-mix(in srgb, var(--purple) 30%, transparent); transform: scale(1.25); }
+.trecsys-a-slots { display: flex; gap: 3px; margin-bottom: 6px; }
+.trecsys-a-slots i {
+  flex: 1; height: 22px; border-radius: 4px; text-align: center; font: 600 10.5px/22px var(--mono); font-style: normal; color: var(--muted);
+  background: var(--surface-2);
+}
+.trecsys-a-slots i.trecsys-a-new { color: var(--card); background: var(--amber); }
+.trecsys-a-go .trecsys-a-slots i.trecsys-a-new { animation: trecsys-a-blink calc(1.2s / var(--spd)) ease-in-out 2; }
+@keyframes trecsys-a-blink { 50% { transform: scale(1.18); } }
+
+/* ---------- 4. diversity / MMR ---------- */
+.trecsys-a-dr { display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 8px; font: 12px/1 var(--mono); white-space: nowrap; }
+.trecsys-a-dr .trecsys-a-nm { width: 112px; }
+.trecsys-a-dc { flex: none; width: 72px; }
+.trecsys-a-dc i {
+  display: inline-block; padding: 3px 6px; border-radius: 5px; font: 600 10.5px/1 var(--mono); font-style: normal;
+  color: var(--c); background: color-mix(in srgb, var(--c) 15%, transparent);
+}
+.trecsys-a-dv { flex: none; width: 104px; display: flex; align-items: center; gap: 6px; }
+.trecsys-a-dv .trecsys-a-bt { --c: var(--gray); }
+.trecsys-a-dv b { flex: none; width: 34px; text-align: right; color: var(--text); }
+.trecsys-a-dn { flex: none; width: 52px; text-align: right; color: var(--muted); }
+.trecsys-a-dn.trecsys-a-dg { font-weight: 700; color: var(--c, var(--text)); }
+.trecsys-a-dk { flex: none; width: 26px; text-align: right; font-weight: 700; color: var(--c, var(--text)); }
+.trecsys-a-dhd { height: 18px; color: var(--muted); font-size: 11px; }
+.trecsys-a-dhd .trecsys-a-nm, .trecsys-a-dhd .trecsys-a-dn { color: var(--muted); font-weight: 500; }
+.trecsys-a-drow { box-sizing: border-box; border-radius: 7px; background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 30%, transparent); }
+.trecsys-a-drow > .trecsys-a-dr { height: 23px; }
+.trecsys-a-sl { display: flex; align-items: center; gap: 8px; height: 22px; margin-top: 2px; font: 12px/1 var(--mono); white-space: nowrap; transition: opacity var(--t); }
+.trecsys-a-sl span { flex: none; width: 16px; color: var(--muted); }
+.trecsys-a-sl b { flex: 1; color: var(--text); }
+.trecsys-a-sl i { flex: none; font: 600 10.5px/1 var(--mono); font-style: normal; color: var(--c); padding: 3px 6px; border-radius: 5px; background: color-mix(in srgb, var(--c) 15%, transparent); }
+.trecsys-a-dup .trecsys-a-sl b { color: var(--amber); }
+.trecsys-a-ft { margin-top: 5px; padding-top: 5px; border-top: 1px dashed var(--line-strong); font: 11.5px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.trecsys-a-ft b { color: var(--c, var(--text)); }
+.trecsys-a-cg { display: flex; align-items: center; gap: 6px; height: 22px; font: 12px/1 var(--mono); white-space: nowrap; }
+.trecsys-a-cg > b, .trecsys-a-cg > span:first-child { flex: none; width: 128px; color: var(--text); }
+.trecsys-a-cg > span { flex: 1; text-align: right; color: var(--text); }
+.trecsys-a-cg.trecsys-a-chd > span { color: var(--muted); font-size: 11px; }
+.trecsys-a-cg.trecsys-a-sw > b, .trecsys-a-cg.trecsys-a-sw > span:first-child { width: 40px; }
+.trecsys-a-cg.trecsys-a-sw > span:nth-child(2) { flex: 1.6; text-align: left; }
+.trecsys-a-sq { display: flex; gap: 4px; }
+.trecsys-a-sq i { width: 14px; height: 14px; border-radius: 3px; background: var(--c); }
+
+/* ---------- additions ---------- */
+.trecsys-a-leg.trecsys-a-wrap { white-space: normal; }
+.trecsys-a-ideal .trecsys-a-miss { display: none; }
+.trecsys-a-db { display: flex; align-items: center; gap: 8px; height: 30px; font: 12px/1 var(--mono); white-space: nowrap; }
+.trecsys-a-dbl { flex: none; width: 140px; color: var(--muted); }
+.trecsys-a-dbt { flex: 1; height: 22px; }
+.trecsys-a-dbw { display: flex; height: 100%; width: 0; overflow: hidden; gap: 2px; transition: width calc(.8s / var(--spd)) ease; }
+.trecsys-a-dbw i {
+  flex: none; height: 100%; border-radius: 4px; font: 700 10.5px/22px var(--mono); font-style: normal; text-align: center;
+  color: var(--card); background: color-mix(in srgb, var(--purple) 75%, var(--card));
+}
+.trecsys-a-db b { flex: none; width: 40px; text-align: right; color: var(--text); }
+.trecsys-a-cx.trecsys-a-cxh { height: 52px; }

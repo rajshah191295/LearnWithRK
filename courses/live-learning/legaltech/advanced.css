@@ -1,0 +1,34 @@
+/* Legal & LegalTech track: Advanced lessons (advanced.js). Every class and id starts with lgt3-.
+ * Shared node / list / side-panel classes (lgt1-*) come from core.css. */
+.stage .item[id^="lgt3-"] .hd { white-space: normal; }
+
+/* lesson 1: funnel rows */
+.lgt3-frow { box-sizing: border-box; display: flex; align-items: center; gap: 10px; font: 600 13px/1.2 var(--sans); color: var(--text); }
+.lgt3-frow i { display: block; flex: none; height: 26px; border-radius: 6px; background: color-mix(in srgb, var(--c, var(--gray)) 45%, var(--card)); border: 1.5px solid var(--c, var(--gray)); }
+.lgt3-frow span { flex: 1; }
+.lgt3-frow b { font: 700 13px/1 var(--mono); white-space: nowrap; }
+
+/* lesson 2: clauses + confusion matrix */
+.lgt3-cl { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 10px; border-radius: 8px;
+  font: 500 13px/1.2 var(--sans); color: var(--text); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card)); transition: background var(--t), border-color var(--t); }
+.lgt3-cl em { font: 700 11.5px/1 var(--mono); font-style: normal; white-space: nowrap; padding: 4px 8px; border-radius: 999px; background: var(--c, var(--gray)); color: var(--badge-ink, #fff); }
+.lgt3-cmg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lgt3-cm { box-sizing: border-box; border-radius: 10px; padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card)); }
+.lgt3-cm small { font: 600 12.5px/1.25 var(--sans); color: var(--text); }
+.lgt3-cm b { font: 800 22px/1 var(--mono); color: var(--text); }
+
+/* lesson 3: heat map, dots, risk list */
+.lgt3-grid { position: absolute; left: 44px; top: 34px; width: 220px; height: 220px; display: grid; grid-template-columns: repeat(5, 44px); grid-template-rows: repeat(5, 44px); }
+.lgt3-grid i { box-sizing: border-box; border: 1px solid var(--card); background: color-mix(in srgb, var(--c, var(--gray)) 28%, var(--card)); }
+.lgt3-ax { position: absolute; font: 600 12px/1.2 var(--sans); color: var(--muted); white-space: nowrap; }
+.lgt3-axx { left: 44px; top: 262px; }
+.lgt3-axy { left: 44px; top: 12px; }
+.lgt3-dot { box-sizing: border-box; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 4;
+  font: 800 11px/1 var(--mono); color: var(--text); background: var(--card); border: 2px solid var(--text); }
+.lgt3-rk { display: flex; align-items: center; gap: 6px; margin-top: 5px; padding: 4px 6px; border-radius: 7px; font: 500 12px/1.25 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, transparent); }
+.lgt3-rk em { font: 800 11px/1 var(--mono); font-style: normal; flex: none; width: 16px; }
+.lgt3-rk span { flex: 1; }
+.lgt3-rk b { font: 800 13px/1 var(--mono); }

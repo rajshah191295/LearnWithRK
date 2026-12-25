@@ -1,0 +1,44 @@
+/* Physics for Programmers: shared stage pieces (used by all four levels) + Foundations lessons.
+ * Every class and id starts with tphysicspro-. Tone classes (gray/blue/...) set --c. */
+
+/* ---------- plots ---------- */
+.tphysicspro-axes path { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+.tphysicspro-axes text { font: 500 11px var(--mono); fill: var(--muted); }
+.tphysicspro-axes text.tphysicspro-axl { font: 700 11.5px var(--mono); fill: var(--text); }
+.tphysicspro-axes .tphysicspro-zero { stroke-dasharray: 4 4; stroke-width: 1; }
+.tphysicspro-axes, .tphysicspro-dot, .tphysicspro-svt { transition: opacity var(--t); }
+.wire.tphysicspro-curve { stroke: var(--c, var(--blue)); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.wire.tphysicspro-curve.thin { stroke-width: 2; }
+.wire.tphysicspro-curve.dash.drawn { stroke-dasharray: .012 .01; }
+.wire.tphysicspro-line { stroke: var(--c, var(--line-strong)); stroke-width: 2; }
+.wire.tphysicspro-vec { stroke: var(--c, var(--accent)); stroke-width: 3.5; }
+.tphysicspro-dot { fill: var(--c, var(--blue)); fill-opacity: .35; stroke: var(--c, var(--blue)); stroke-width: 1.5; }
+.tphysicspro-svt { font: 700 12px var(--mono); fill: var(--c, var(--text)); }
+
+/* ---------- moving bodies ---------- */
+.stage .item.tphysicspro-ball {
+  border-radius: 50%; background: var(--c, var(--blue)); box-sizing: border-box;
+  border: 2px solid color-mix(in srgb, var(--c, var(--blue)) 60%, #000);
+  box-shadow: 0 6px 14px -6px color-mix(in srgb, var(--c, var(--blue)) 80%, transparent);
+  transition: left calc(.28s / var(--spd)) linear, top calc(.28s / var(--spd)) linear, opacity var(--t), transform var(--t), background-color var(--t);
+}
+.stage .item.tphysicspro-box {
+  box-sizing: border-box; border-radius: 6px; display: flex; align-items: center; justify-content: center;
+  font: 700 13px var(--mono); color: var(--badge-ink); background: var(--c, var(--amber));
+  border: 2px solid color-mix(in srgb, var(--c, var(--amber)) 60%, #000);
+  transition: left calc(.9s / var(--spd)) ease-out, top var(--t), opacity var(--t), transform var(--t), background-color var(--t);
+}
+
+/* ---------- text pieces ---------- */
+.tphysicspro-note {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 8px;
+  font: 500 13px/1.4 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.tphysicspro-tag { font: 600 12px/1.25 var(--mono); color: var(--c, var(--muted)); white-space: nowrap; }
+.tphysicspro-card .field { font-size: 12.5px; padding: 5px 8px; }
+.tphysicspro-card .field i { white-space: nowrap; }
+.tphysicspro-card .field b { white-space: nowrap; }
+.tphysicspro-card .hd { white-space: normal; }
+.tphysicspro-ruler { font: 600 11px var(--mono); color: var(--muted); }

@@ -1,0 +1,10 @@
+/* Web Performance track: Advanced lesson styles (shared wpf- styles are in core.css). */
+.stage .wpf-blk { transition: left var(--t) cubic-bezier(.2, .8, .2, 1), top var(--t) cubic-bezier(.2, .8, .2, 1), opacity var(--t), transform var(--t), filter var(--t); }
+.stage .wpf-blk.wpf-a-dash { border-style: dashed; background: transparent; color: var(--green); font-family: var(--mono); font-size: 11px; }
+.stage .wpf-a-win { box-sizing: border-box; height: 24px; padding: 0 6px; border: 1.5px solid var(--amber); border-top: none; border-radius: 0 0 8px 8px;
+  font: 600 11px/20px var(--mono); color: var(--amber); text-align: center; white-space: nowrap; }
+.stage .wpf-blk.wpf-a-hero { display: flex; align-items: center; justify-content: center; font: 600 13px var(--mono); }
+.stage .wpf-blk.wpf-a-big { box-shadow: 0 0 0 3px color-mix(in srgb, var(--red) 55%, transparent); }
+.stage .wpf-blk.wpf-a-img { padding: 0; }
+.stage .wpf-blk.wpf-a-off { opacity: .25; filter: grayscale(1); border-style: dashed; }
+.stage .wpf-a-fold { box-sizing: border-box; border-top: 2px dashed var(--red); padding-top: 3px; font: 600 11px var(--sans); color: var(--red); text-align: right; white-space: nowrap; }

@@ -1,0 +1,77 @@
+{
+  "id": "lora",
+  "kind": "paper",
+  "year": 2021,
+  "authors": "Hu et al.",
+  "org": "Microsoft",
+  "venue": "ICLR 2022",
+  "url": "https://arxiv.org/abs/2106.09685",
+  "family": "efficiency",
+  "builds": ["gpt3"],
+  "tracks": ["fine-tuning", "llm", "mlops"],
+  "title": ["LoRA: Low-Rank Adaptation of Large Language Models", "LoRA: Low-Rank Adaptation of Large Language Models（低ランク適応）"],
+  "short": ["LoRA", "LoRA"],
+  "one": [
+    "You can adapt a huge language model to a new task by freezing its weights and training only small low-rank matrices added beside them, matching full fine-tuning at a tiny fraction of the cost.",
+    "巨大な言語モデルの重みを固定し、その横に加えた小さな低ランク行列だけを学習することで、全体のファインチューニングと同等の性能を、ごく一部の費用で新しいタスクに適応できることを示しました。"
+  ],
+  "problem": [
+    "Full fine-tuning updates every weight, so each task needs its own full copy of the model. For a model the size of GPT-3, that means hundreds of gigabytes per task and a lot of GPU memory for training. Earlier cheaper methods, such as adapter layers or prompt tuning, slowed down inference or used up part of the input length.",
+    "全体のファインチューニングはすべての重みを更新するので、タスクごとにモデル全体のコピーが必要です。GPT-3 ほどの大きさでは、タスクごとに数百ギガバイトになり、学習には多くの GPU メモリが必要です。それまでの安価な方法、たとえばアダプタ層やプロンプトチューニングは、推論を遅くしたり入力の長さの一部を使ってしまったりしました。"
+  ],
+  "idea": [
+    "Assume the change a task needs has a **low rank**: it can be described with far fewer numbers than the full weight matrix. Keep the original weight W frozen and learn the change as the product of two thin matrices, B times A. Only A and B are trained.",
+    "タスクに必要な変化は**低ランク**である、つまり重み行列全体よりずっと少ない数で表せると仮定します。元の重み W は固定し、変化を 2 つの細い行列の積 B×A として学習します。学習するのは A と B だけです。"
+  ],
+  "how": [
+    ["Pick weight matrices to adapt; in the paper these were mainly the query and value projections in attention.", "適応させる重み行列を選びます。論文では主に注意機構のクエリとバリューの射影でした。"],
+    ["For a matrix of size d × d, add B (d × r) and A (r × d) with a small rank r, such as 4 or 8, so the update is B A.", "d × d の行列に対して、小さなランク r（4 や 8 など）の B（d × r）と A（r × d）を加え、更新を B A とします。"],
+    ["Start A with random values and B with zeros, so training begins exactly from the original model.", "A は乱数、B はゼロで初期化するので、学習は元のモデルとまったく同じ状態から始まります。"],
+    ["Train only A and B with the usual optimiser; the frozen weights need no gradients or optimiser state.", "通常の最適化手法で A と B だけを学習します。固定した重みには勾配も最適化手法の状態も要りません。"],
+    ["For deployment, add B A into W once. The model then runs exactly as fast as before, and you can switch tasks by swapping the small matrices.", "デプロイ時には B A を W に一度足し込みます。するとモデルは以前とまったく同じ速さで動き、小さな行列を入れ替えるだけでタスクを切り替えられます。"]
+  ],
+  "results": [
+    ["On GPT-3 175B, LoRA cut the number of trainable parameters by roughly 10,000 times and training GPU memory by about 3 times compared with full fine-tuning.", "GPT-3 175B で、LoRA は全体のファインチューニングに比べて、学習するパラメータ数を約 1 万分の 1 に、学習時の GPU メモリを約 3 分の 1 に減らしました。"],
+    ["Quality was on par with or better than full fine-tuning on RoBERTa, DeBERTa, GPT-2 and GPT-3 tasks.", "RoBERTa、DeBERTa、GPT-2、GPT-3 のタスクで、品質は全体のファインチューニングと同等かそれ以上でした。"],
+    ["Very small ranks, even 1 or 2, often worked well, which supports the idea that the needed update is low-rank.", "1 や 2 といった非常に小さなランクでもうまくいくことが多く、必要な更新は低ランクであるという考えを裏付けました。"]
+  ],
+  "why": [
+    "LoRA is the default way to fine-tune open models on a single GPU. A shared base model can carry many small LoRA files, one per task or style, and image models use the same trick for custom styles and characters.",
+    "LoRA は、オープンなモデルを 1 台の GPU でファインチューニングするときの定番の方法です。共通のベースモデルに、タスクやスタイルごとの小さな LoRA ファイルをいくつも載せられ、画像モデルでも独自のスタイルやキャラクターに同じ手法が使われています。"
+  ],
+  "limits": [
+    ["You still need to load the whole frozen model in memory during training, which is large for the biggest models.", "学習中も固定したモデル全体をメモリに載せる必要があり、最大級のモデルではそれが大きな負担です。"],
+    ["Serving many different LoRAs in one batch is tricky if their updates are merged into the weights.", "更新を重みに足し込むと、異なる複数の LoRA を 1 つのバッチで処理するのが難しくなります。"],
+    ["Which matrices to adapt and which rank to use were chosen by experiment; there is no firm rule.", "どの行列を適応させるか、どのランクを使うかは実験で決めたもので、確かなルールはありません。"]
+  ],
+  "next": [
+    ["QLoRA (2023) quantised the frozen model to 4 bits, so even very large models can be fine-tuned on one GPU.", "QLoRA（2023）は固定したモデルを 4 ビットに量子化し、非常に大きなモデルでも 1 台の GPU でファインチューニングできるようにしました。"],
+    ["Later variants such as DoRA changed how the update is split up, and serving systems learned to run many LoRAs side by side.", "DoRA などの後の変種は更新の分け方を変え、推論システムは多数の LoRA を並べて動かせるようになりました。"]
+  ],
+  "read": [
+    ["Start with the small diagram of the frozen weight and the two low-rank matrices beside it.", "固定した重みと、その横の 2 つの低ランク行列を描いた小さな図から始めましょう。"],
+    ["Read the method section and write out the update rule by hand once.", "手法の節を読み、更新の式を一度手で書いてみましょう。"],
+    ["Look at the GPT-3 results table comparing LoRA with full fine-tuning and other methods.", "LoRA と全体のファインチューニングや他の手法を比べた GPT-3 の結果の表を見ます。"],
+    ["Read the analysis of which ranks and which weight types matter most.", "どのランクとどの種類の重みが最も重要かを分析した部分を読みます。"]
+  ],
+  "terms": [
+    {"t": ["Fine-tuning", "ファインチューニング"], "d": ["Further training a pre-trained model on data for a specific task.", "事前学習済みのモデルを、特定のタスク用のデータでさらに学習すること。"]},
+    {"t": ["Rank", "ランク"], "d": ["Roughly, how many independent directions a matrix uses; a low-rank matrix can be written with far fewer numbers.", "おおまかに言えば、行列が使う独立な方向の数。低ランクの行列はずっと少ない数で書けます。"]},
+    {"t": ["Adapter", "アダプタ"], "d": ["A small trainable piece added to a frozen model so it can learn a new task.", "固定したモデルに加えて新しいタスクを学べるようにする、学習可能な小さな部品。"]},
+    {"t": ["Parameter-efficient fine-tuning (PEFT)", "パラメータ効率の良いファインチューニング（PEFT）"], "d": ["Methods that adapt a model by training only a small share of its parameters.", "パラメータのごく一部だけを学習してモデルを適応させる方法の総称。"]}
+  ],
+  "quiz": [
+    {"q": ["What does LoRA train?", "LoRA は何を学習しますか？"],
+     "o": [["All model weights", "モデルのすべての重み"], ["Only two small low-rank matrices per adapted weight", "適応させる重みごとに 2 つの小さな低ランク行列だけ"], ["Only the input embeddings", "入力の埋め込みだけ"], ["A new model from scratch", "ゼロから新しいモデル"]],
+     "a": 1,
+     "e": ["The original weights stay frozen; only A and B are learned.", "元の重みは固定のままで、学習するのは A と B だけです。"]},
+    {"q": ["Why does LoRA add no extra inference latency?", "LoRA が推論の遅れを生まないのはなぜですか？"],
+     "o": [["It uses a faster GPU", "より速い GPU を使うから"], ["It skips attention", "注意機構を飛ばすから"], ["The update B A can be added into W before serving", "更新 B A を推論前に W に足し込めるから"], ["It makes the model smaller", "モデルを小さくするから"]],
+     "a": 2,
+     "e": ["After merging, the model has the same shape and speed as the original.", "足し込んだ後のモデルは、元と同じ形と速さです。"]},
+    {"q": ["Why is B started at zero?", "B をゼロで初期化するのはなぜですか？"],
+     "o": [["So training starts exactly from the original model", "学習が元のモデルとまったく同じ状態から始まるように"], ["To save memory", "メモリを節約するため"], ["Because random values are not allowed", "乱数が使えないから"], ["To make the rank higher", "ランクを高くするため"]],
+     "a": 0,
+     "e": ["With B at zero, B A is zero, so the adapted model first behaves like the base model.", "B がゼロなら B A もゼロなので、適応したモデルは最初ベースモデルと同じように振る舞います。"]}
+  ]
+}

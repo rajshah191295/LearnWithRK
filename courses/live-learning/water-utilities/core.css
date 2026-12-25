@@ -1,0 +1,74 @@
+/* Water & Utilities: shared stage kit (used by all four level files) + Foundations lessons.
+ * Every class and id starts with twaterutili-. Tone classes (gray/blue/...) set --c; these rules read it. */
+
+/* ---------- shared kit ---------- */
+.twaterutili-box { white-space: normal; font-size: 13px; line-height: 1.35; box-sizing: border-box; }
+.twaterutili-box .hd { white-space: normal; margin-bottom: 4px; font-size: 13px; }
+.twaterutili-box small { display: block; font: 500 11.5px/1.3 var(--sans); color: var(--muted); }
+.twaterutili-box .field { font-size: 12px; padding: 3px 7px; margin-top: 3px; }
+.twaterutili-box .field b { white-space: nowrap; }
+.twaterutili-node { text-align: center; padding: 7px 8px; }
+.twaterutili-chip {
+  --c: var(--gray); box-sizing: border-box; text-align: center; font: 600 12px/1.25 var(--mono); padding: 4px 8px;
+  border-radius: 999px; color: var(--text); z-index: 4; white-space: normal;
+  border: 1.5px solid color-mix(in srgb, var(--c) 60%, transparent); background: color-mix(in srgb, var(--c) 14%, var(--card));
+}
+.twaterutili-lbl { font: 500 11px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.twaterutili-txt { font: 500 12px/1.35 var(--sans); color: var(--text); white-space: normal; }
+.twaterutili-txt b { color: var(--c, var(--text)); }
+.twaterutili-hl { border-color: var(--c) !important; box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 22%, transparent), 0 10px 22px -14px rgba(15, 20, 40, .55); }
+.twaterutili-dim { opacity: .35; }
+.twaterutili-row { display: flex; align-items: center; gap: 7px; font: 500 12px/1.25 var(--sans); padding: 2px 4px; border-radius: 6px; margin-top: 2px; }
+.twaterutili-row .twaterutili-sw { width: 11px; height: 11px; border-radius: 3px; background: var(--c); flex: none; }
+.twaterutili-row b { min-width: 0; font-weight: 600; }
+.twaterutili-row span { margin-left: auto; font: 600 11.5px/1.2 var(--mono); white-space: nowrap; }
+.twaterutili-grid2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
+.twaterutili-big { font: 700 20px/1.2 var(--mono); color: var(--c); }
+.twaterutili-cell { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; text-align: center; padding: 4px 6px; white-space: normal; }
+.twaterutili-cell b { font: 700 13px/1.25 var(--mono); }
+
+/* bars: an item with --v (0-100) */
+.twaterutili-vbar { box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; }
+.twaterutili-vbar > i { display: block; height: calc(var(--v, 0) * 1%); background: color-mix(in srgb, var(--c, var(--blue)) 70%, transparent); border-radius: 4px 4px 0 0; transition: height var(--t), background-color var(--t); }
+.twaterutili-hbar { display: block; height: 9px; border-radius: 999px; background: var(--surface-2); margin-top: 4px; }
+.twaterutili-hbar > i { display: block; height: 100%; width: calc(var(--v, 0) * 1%); min-width: 3px; background: var(--c, var(--blue)); border-radius: 999px; transition: width var(--t); }
+.twaterutili-stack { display: flex; height: 26px; border-radius: 7px; overflow: hidden; }
+.twaterutili-stack > i { display: block; height: 100%; background: var(--c); opacity: .85; }
+
+/* svg parts that fade in/out (wires use the player's .drawn) */
+.twaterutili-sp { opacity: 0; transition: opacity var(--t); }
+.twaterutili-sp.twaterutili-on { opacity: 1; }
+.twaterutili-axis { stroke: var(--line-strong); stroke-width: 1.2; fill: none; }
+.twaterutili-gl { stroke: var(--line); stroke-width: 1; fill: none; stroke-dasharray: 3 4; }
+.twaterutili-curve { stroke: var(--blue); stroke-width: 2.6; fill: none; stroke-linejoin: round; }
+.twaterutili-fillb { fill: color-mix(in srgb, var(--blue) 18%, transparent); stroke: none; }
+.twaterutili-fillr { fill: color-mix(in srgb, var(--red) 26%, transparent); stroke: none; }
+.twaterutili-fillg { fill: color-mix(in srgb, var(--green) 24%, transparent); stroke: none; }
+.twaterutili-fillp { fill: color-mix(in srgb, var(--purple) 22%, transparent); stroke: none; }
+.twaterutili-thr { stroke: var(--red); stroke-width: 1.6; stroke-dasharray: 6 4; fill: none; }
+.twaterutili-svt { font: 500 11px var(--mono); fill: var(--muted); }
+.wire.twaterutili-wb { stroke: var(--blue); }
+.wire.twaterutili-wg { stroke: var(--green); }
+.wire.twaterutili-wr { stroke: var(--red); }
+.wire.twaterutili-wa { stroke: var(--amber); }
+.wire.twaterutili-wp { stroke: var(--purple); }
+.wire.twaterutili-wm { stroke: var(--muted); }
+.wire.twaterutili-thick { stroke-width: 3.2; }
+.wire.twaterutili-dash.drawn { stroke-dasharray: 6 5; }
+.twaterutili-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--c); border: 2px solid var(--card); box-shadow: 0 0 0 2px var(--c); z-index: 5; }
+
+/* ---------- c1 water cycle ---------- */
+.twaterutili-c1-node { min-height: 56px; }
+
+/* ---------- c2 tariffs ---------- */
+.twaterutili-c2-tbl { width: 100%; border-collapse: collapse; font: 500 12px/1.25 var(--mono); color: var(--text); }
+.twaterutili-c2-tbl td { padding: 3px 4px; border-bottom: 1px solid var(--line); }
+.twaterutili-c2-tbl td:last-child { text-align: right; }
+.twaterutili-c2-bar { box-sizing: border-box; }
+.twaterutili-c2-bar > i { position: absolute; left: 0; bottom: 0; width: 100%; height: calc(var(--v, 0) * 1%); background: color-mix(in srgb, var(--c) 70%, transparent); border-radius: 5px 5px 0 0; transition: height var(--t); }
+.twaterutili-c2-bar > em { position: absolute; left: 0; width: 100%; bottom: calc(var(--v, 0) * 1% + 2px); text-align: center; font: 700 12px/1.2 var(--mono); font-style: normal; color: var(--text); transition: bottom var(--t); }
+.twaterutili-c2-cap { text-align: center; font: 500 11px/1.25 var(--sans); color: var(--muted); white-space: normal; }
+
+/* ---------- c3 water balance ---------- */
+.twaterutili-c3-cell { border-radius: 10px; padding: 4px 8px; }
+.twaterutili-c3-cell small { font-size: 11px; }

@@ -98,7 +98,7 @@
         SW_FACT.map(function (f) { return [f.o, f.d, swKey(f.key), '' + f.amt]; }), { cls: 'green hidden' }) +
       I(P + 'wh-dim', 262, 246, '<div class="hd">dim_product keys</div>' +
         '<div class="den-b-code">P1 → 1 · P2 → 2 · P3 → 3</div>' +
-        '<div class="den-b-code" id="' + P + 'wh-dim2">anything else → −1 (unknown)</div>', { w: 222, cls: 'card purple hidden' }) +
+        '<div class="den-b-code" id="' + P + 'wh-dim2">other keys → −1 (unknown)</div>', { w: 222, cls: 'card purple hidden' }) +
       I(P + 'wh-n1', 16, 270, '<div class="hd">if you just add up raw</div>' + field('sum of amount', 'wh-n1v'), { w: 228, cls: 'card red hidden' }) +
       I(P + 'wh-n2', 16, 270, '<div class="hd">with an inner join</div>' + field('revenue', 'wh-n2v') + field('lost', 'wh-n2l'), { w: 228, cls: 'card red hidden' }) +
       I(P + 'wh-rep', 16, 270, '<div class="hd">report · revenue by day</div>' +

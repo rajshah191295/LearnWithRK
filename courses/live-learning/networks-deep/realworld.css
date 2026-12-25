@@ -1,0 +1,10 @@
+/* real-world lessons: every class and id starts with tnetworksde- */
+.tnetworksde-tick { box-sizing: border-box; text-align: center; font: 600 12px/26px var(--mono); border-radius: 7px; white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent); }
+.tnetworksde-split { display: flex; height: 34px; border-radius: 9px; overflow: hidden; font: 600 13px/34px var(--mono); }
+.tnetworksde-split i, .tnetworksde-split b { display: block; white-space: nowrap; text-indent: 10px; font-style: normal; transition: width var(--t); }
+.tnetworksde-split i { width: var(--old, 100%); min-width: 92px; background: color-mix(in srgb, var(--amber) 35%, var(--card)); }
+.tnetworksde-split b { flex: 1; min-width: 92px; background: color-mix(in srgb, var(--green) 35%, var(--card)); }
+.tnetworksde-lane2 { font: 600 13px/30px var(--sans); color: var(--text); white-space: nowrap; }
+.tnetworksde-dash { border-style: dashed !important; }
+.wire.tnetworksde-conn { stroke: var(--blue); stroke-width: 4; }

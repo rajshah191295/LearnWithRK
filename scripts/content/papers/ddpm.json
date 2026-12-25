@@ -1,0 +1,79 @@
+{
+  "id": "ddpm",
+  "kind": "paper",
+  "year": 2020,
+  "authors": "Ho et al.",
+  "org": "UC Berkeley",
+  "venue": "NeurIPS 2020",
+  "url": "https://arxiv.org/abs/2006.11239",
+  "family": "generative",
+  "builds": [],
+  "tracks": ["generative-media", "neural", "cv"],
+  "title": ["Denoising Diffusion Probabilistic Models", "Denoising Diffusion Probabilistic Models（ノイズ除去拡散確率モデル）"],
+  "short": ["DDPM", "DDPM"],
+  "one": [
+    "A model trained only to remove a little noise from images can generate high-quality new images by starting from pure noise and denoising step by step.",
+    "画像から少しのノイズを取り除くことだけを学習したモデルが、純粋なノイズから出発して段階的にノイズを除くことで、高品質な新しい画像を生成できることを示しました。"
+  ],
+  "problem": [
+    "In 2020 the best image generators were GANs, which pit a generator against a discriminator. GANs made sharp images but were unstable to train and could collapse to a narrow range of outputs. Diffusion models had been proposed in 2015 with a sound theory, but nobody had shown them producing images that could compete.",
+    "2020 年当時、最良の画像生成モデルは、生成器と識別器を競わせる GAN でした。GAN はくっきりした画像を作れましたが、学習が不安定で、出力の種類が狭く偏る（崩壊する）ことがありました。拡散モデルは 2015 年にしっかりした理論とともに提案されていましたが、GAN に匹敵する画像を生成できることは誰も示していませんでした。"
+  ],
+  "idea": [
+    "Define a fixed **forward process** that slowly adds Gaussian noise to an image over many steps until only noise remains. Then train a neural network to run the **reverse process**: at each step, predict the noise that was added, so it can be subtracted. To generate, start from random noise and apply the learned denoising step again and again.",
+    "画像にガウスノイズを何段階もかけて少しずつ加え、最後にはノイズだけになる固定の**順過程**を決めます。そして、ニューラルネットワークに**逆過程**を学習させます。各段階で、加えられたノイズを予測して差し引けるようにするのです。生成するときは、ランダムなノイズから始め、学習したノイズ除去の段階を何度も繰り返します。"
+  ],
+  "how": [
+    ["Choose a noise schedule over T steps (1,000 in the paper); at each step a little more noise is mixed in and a little of the image is scaled down.", "T 段階（論文では 1,000）にわたるノイズのスケジュールを決めます。各段階で少しずつノイズを混ぜ、画像の成分を少しずつ小さくします。"],
+    ["Because the noise is Gaussian, you can jump straight to any step t in one formula, without running all the earlier steps.", "ノイズがガウス分布なので、それまでの段階をすべて実行しなくても、1 つの式で任意の段階 t に直接飛べます。"],
+    ["Training: take a real image, pick a random step t, add the matching amount of noise, and train a U-Net to predict that noise, using a simple mean squared error loss.", "学習：本物の画像を取り、ランダムに段階 t を選び、それに応じた量のノイズを加え、U-Net にそのノイズを予測させます。損失は単純な平均二乗誤差です。"],
+    ["The network is told the step t through an embedding, so one network handles all noise levels.", "段階 t は埋め込みとしてネットワークに伝えるので、1 つのネットワークですべてのノイズの強さを扱えます。"],
+    ["Sampling: start from pure noise and, for t from T down to 1, subtract the predicted noise and add a small amount of fresh noise.", "サンプリング：純粋なノイズから始め、t を T から 1 まで下げながら、予測したノイズを差し引き、少しだけ新しいノイズを加えます。"]
+  ],
+  "results": [
+    ["On CIFAR-10, unconditional samples reached an FID of about 3.2, a new best score at the time.", "CIFAR-10 では、条件なしの生成で FID が約 3.2 となり、当時の最高スコアでした。"],
+    ["On 256 × 256 LSUN images, such as bedrooms and churches, sample quality was similar to strong GANs like ProgressiveGAN.", "寝室や教会などの 256 × 256 の LSUN 画像では、生成の品質が ProgressiveGAN のような強力な GAN と同程度でした。"],
+    ["The authors showed that predicting the noise links diffusion to denoising score matching, and that the simplified loss gave better samples than the full theoretical one.", "著者たちは、ノイズを予測することが拡散モデルとノイズ除去スコアマッチングを結び付けることを示し、単純化した損失のほうが理論どおりの完全な損失より良い画像を生むことも示しました。"]
+  ],
+  "why": [
+    "DDPM made diffusion practical, and diffusion became the main approach for image, video and audio generation. Stable Diffusion, DALL·E 2, Imagen and many video models all build on the same idea of learning to remove noise step by step.",
+    "DDPM は拡散モデルを実用的なものにし、拡散モデルは画像・動画・音声生成の主要な手法になりました。Stable Diffusion、DALL·E 2、Imagen、多くの動画モデルはどれも、段階的にノイズを除くことを学ぶという同じ考え方の上に作られています。"
+  ],
+  "limits": [
+    ["Sampling is slow: making one image needs hundreds to a thousand passes through the network, while a GAN needs one.", "サンプリングが遅く、画像 1 枚を作るのにネットワークを数百〜1,000 回通す必要があります。GAN なら 1 回です。"],
+    ["Its log-likelihood scores were not as good as those of other likelihood-based models, even though the images looked good.", "画像の見た目は良いものの、対数尤度のスコアは他の尤度ベースのモデルほど良くありませんでした。"],
+    ["Working directly on pixels is costly for high-resolution images.", "ピクセルを直接扱うため、高解像度の画像では費用がかかります。"]
+  ],
+  "next": [
+    ["DDIM (2020) allowed sampling in far fewer steps with the same trained model.", "DDIM（2020）は、同じ学習済みモデルでずっと少ない段階でのサンプリングを可能にしました。"],
+    ["Improved DDPM and 'Diffusion Models Beat GANs' (2021) refined training and added guidance, overtaking GANs on ImageNet.", "Improved DDPM や「Diffusion Models Beat GANs」（2021）は学習を改良し、ガイダンスを加えて、ImageNet で GAN を追い越しました。"],
+    ["Latent diffusion (2021) moved the process into a compressed latent space, making high-resolution text-to-image practical.", "Latent diffusion（2021）は過程を圧縮した潜在空間に移し、高解像度のテキストからの画像生成を実用的にしました。"]
+  ],
+  "read": [
+    ["Start with the small figure of the chain from image to noise and back.", "画像からノイズへ、そしてノイズから画像へと戻る連鎖を描いた小さな図から始めましょう。"],
+    ["Read the background on the forward and reverse processes, and write the forward formula out by hand.", "順過程と逆過程の背景を読み、順過程の式を手で書いてみましょう。"],
+    ["Then compare the training and sampling algorithm boxes side by side; they are short and clear.", "次に、学習とサンプリングのアルゴリズムの枠を並べて比べます。短くわかりやすく書かれています。"],
+    ["Look at the progressive generation figures to see coarse shapes appear before fine details.", "段階的な生成の図を見て、大まかな形が細部より先に現れる様子を確かめましょう。"]
+  ],
+  "terms": [
+    {"t": ["Diffusion model", "拡散モデル"], "d": ["A generative model that learns to reverse a gradual noising process, turning noise into data.", "少しずつノイズを加える過程を逆にたどることを学び、ノイズをデータに変える生成モデル。"]},
+    {"t": ["Forward process", "順過程"], "d": ["The fixed procedure that adds a bit of Gaussian noise at each step until the image becomes pure noise.", "各段階でガウスノイズを少しずつ加え、画像を純粋なノイズにする固定の手順。"]},
+    {"t": ["Reverse process", "逆過程"], "d": ["The learned procedure that removes noise step by step to create an image.", "段階的にノイズを除いて画像を作る、学習された手順。"]},
+    {"t": ["U-Net", "U-Net"], "d": ["A convolutional network that shrinks an image to coarse features and expands it back, with skip links between matching sizes.", "画像を粗い特徴まで縮めてから元の大きさに戻す畳み込みネットワーク。同じ大きさの層どうしをスキップ接続でつなぎます。"]},
+    {"t": ["FID", "FID"], "d": ["Fréchet Inception Distance: a score comparing generated and real images using features from an image network; lower is better.", "Fréchet Inception Distance。画像ネットワークの特徴を使って生成画像と本物の画像を比べるスコアで、低いほど良いです。"]}
+  ],
+  "quiz": [
+    {"q": ["What does the DDPM network learn to predict?", "DDPM のネットワークは何を予測するよう学習しますか？"],
+     "o": [["The image label", "画像のラベル"], ["The noise that was added at a step", "ある段階で加えられたノイズ"], ["Whether an image is real or fake", "画像が本物か偽物か"], ["The next pixel", "次のピクセル"]],
+     "a": 1,
+     "e": ["Predicting the noise lets you subtract it and move one step closer to a clean image.", "ノイズを予測できれば、それを差し引いてきれいな画像に 1 段階近づけます。"]},
+    {"q": ["How does DDPM generate a new image?", "DDPM は新しい画像をどう生成しますか？"],
+     "o": [["By copying a training image", "学習画像をコピーして"], ["In one pass, like a GAN", "GAN のように 1 回で"], ["By starting from random noise and denoising step by step", "ランダムなノイズから始めて段階的にノイズを除いて"], ["By editing a photo", "写真を編集して"]],
+     "a": 2,
+     "e": ["The learned reverse process is applied many times, from pure noise to an image.", "学習した逆過程を、純粋なノイズから画像になるまで何度も適用します。"]},
+    {"q": ["What is DDPM's main practical drawback?", "DDPM の実用上の主な欠点は何ですか？"],
+     "o": [["Slow sampling: many network passes per image", "サンプリングが遅い：画像 1 枚にネットワークを何度も通す"], ["Unstable adversarial training", "敵対的な学習が不安定"], ["It cannot make images", "画像を作れない"], ["It needs labelled data", "ラベル付きデータが必要"]],
+     "a": 0,
+     "e": ["Hundreds to a thousand steps per image; later work like DDIM cut this down.", "画像 1 枚に数百〜1,000 段階が必要で、DDIM などの後の研究がこれを減らしました。"]}
+  ]
+}

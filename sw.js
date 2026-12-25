@@ -9,12 +9,12 @@
  * Bump VERSION when the caching rules change: old caches are deleted on activate.
  */
 'use strict';
-var VERSION = 'rk-v1';
+var VERSION = 'rk-v4';
 var SHELL = 'shell-' + VERSION, PAGES = 'pages-' + VERSION, ASSETS = 'assets-' + VERSION;
 var MAX_PAGES = 400, MAX_ASSETS = 1200;
 var PRECACHE = [
   './', 'index.html', 'manifest.webmanifest',
-  'assets/js/rk.js', 'assets/js/site.ja.js', 'assets/css/rk.css', 'assets/css/hub.css',
+  'assets/js/rk.js', 'assets/js/site.ja.js', 'assets/css/rk.css', 'assets/css/hub.css', 'assets/css/schools.css', 'assets/css/learn.css', 'assets/js/site-schools.js', 'assets/js/site-learn.js',
   'courses/live-learning/assets/js/player.js', 'courses/live-learning/assets/css/style.css',
   'assets/img/icon-192.png',
   'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap'

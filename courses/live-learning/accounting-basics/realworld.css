@@ -1,0 +1,34 @@
+/* Real-world lessons: every class and id starts with taccounting- (shared pieces in core.css) */
+
+/* p1: business case */
+.stage .item.taccounting-bar .taccounting-inbar { display: block; text-align: center; margin-top: 6px; font: 700 13px/1 var(--mono); color: var(--text); }
+.taccounting-pvv { color: var(--purple); }
+.taccounting-stamps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.taccounting-stamps span {
+  font: 600 12.5px/1.2 var(--sans); padding: 6px 10px; border-radius: 999px; color: var(--muted);
+  border: 2px dashed var(--line-strong); transition: color var(--t), border-color var(--t), background-color var(--t);
+}
+.taccounting-stamps span.taccounting-on { color: var(--text); border: 2px solid var(--red); background: color-mix(in srgb, var(--red) 14%, var(--card)); }
+.taccounting-stamps span.taccounting-on::before { content: '㊞ '; color: var(--red); }
+
+/* p2: earnings summary */
+.taccounting-p2-row {
+  display: grid; grid-template-columns: 1fr 76px 76px; align-items: center; gap: 6px;
+  padding: 6px 10px; border-radius: 10px; font: 600 13px/1.2 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--gray) 10%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--gray) 40%, transparent);
+}
+.taccounting-p2-row b { font: 700 13px/1 var(--mono); text-align: right; }
+.taccounting-p2-row .taccounting-tag { padding: 4px 6px; }
+.taccounting-p2-row.taccounting-p2-th { background: transparent; border-color: transparent; padding-top: 0; padding-bottom: 0; font: 600 11.5px/1 var(--mono); color: var(--muted); }
+.taccounting-p2-th span { text-align: right; }
+.taccounting-prog { display: grid; grid-template-columns: 96px 1fr 50px; align-items: center; gap: 8px; margin: 7px 0; font: 600 12px/1.2 var(--sans); }
+.taccounting-prog i { position: relative; height: 12px; border-radius: 6px; background: var(--surface-2); }
+.taccounting-prog em { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: var(--amber); }
+.taccounting-prog u { position: absolute; left: 75%; top: -4px; bottom: -4px; width: 2px; background: var(--text); }
+.taccounting-prog b { font: 700 12px/1 var(--mono); text-align: right; }
+
+/* p3: team budget */
+.stage .item.taccounting-seg { border-radius: 3px; }
+.taccounting-onbar { font-weight: 700; color: var(--text); pointer-events: none; }
+.taccounting-tline { background: var(--red); border-radius: 2px; }
+.taccounting-chips.taccounting-right { justify-content: flex-end; }

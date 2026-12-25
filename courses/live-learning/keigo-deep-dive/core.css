@@ -1,0 +1,182 @@
+/* Keigo Deep Dive track: shared stage styles for every level (the engine lives in core.js) + Foundations.
+ * Every class and id starts with tkeigodeepd-. Tone classes (gray/blue/...) set --c; these rules only read it.
+ * Entry animations use the --d delay; when the player jumps (.stage.instant) animations are off, so the
+ * resting style below is always the finished picture. */
+
+/* ---------- entry animations ---------- */
+.tkeigodeepd-pop { animation: tkeigodeepd-in calc(.5s / var(--spd, 1)) cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--d, 0ms) / var(--spd, 1)); }
+@keyframes tkeigodeepd-in { from { opacity: 0; transform: translateY(10px) scale(.96); } to { opacity: 1; transform: none; } }
+.tkeigodeepd-fill { display: inline-block; animation: tkeigodeepd-drop calc(.45s / var(--spd, 1)) ease-out both; animation-delay: calc(var(--d, 0ms) / var(--spd, 1)); }
+@keyframes tkeigodeepd-drop { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) { .tkeigodeepd-pop, .tkeigodeepd-fill { animation: none; } }
+
+
+/* ---------- Japanese · kana · romaji · English ---------- */
+.tkeigodeepd-jp { display: block; font: 700 16px/1.35 var(--sans); color: var(--text); }
+.tkeigodeepd-rd { display: block; margin-top: 1px; }
+.tkeigodeepd-ka { font: 500 12.5px/1.3 var(--sans); color: var(--muted); margin-right: 8px; }
+.tkeigodeepd-ro { font: 500 12.5px/1.3 var(--mono); color: var(--c, var(--accent)); }
+.tkeigodeepd-en { display: block; font: 500 12.5px/1.3 var(--sans); color: var(--muted); margin-top: 2px; font-style: italic; }
+.tkeigodeepd-h { font: 700 12.5px/1.25 var(--mono); color: var(--c, var(--muted)); margin-bottom: 4px; }
+.tkeigodeepd-note { font: 500 14px/1.4 var(--sans); color: var(--muted); margin-top: 14px; text-align: center; }
+.tkeigodeepd-note b { color: var(--text); }
+
+/* title strip */
+.tkeigodeepd-strip {
+  box-sizing: border-box; text-align: center; padding: 6px 14px; border-radius: 12px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--purple)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--purple)) 9%, var(--card));
+}
+.tkeigodeepd-strip .tkeigodeepd-jp { display: inline; font-size: 19px; }
+.tkeigodeepd-strip .tkeigodeepd-rd { display: inline; margin-left: 8px; }
+.tkeigodeepd-strip .tkeigodeepd-en { display: inline; margin-left: 8px; }
+
+/* ---------- cards ---------- */
+.tkeigodeepd-cards { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 16px; align-items: stretch; margin-top: 26px; }
+.tkeigodeepd-cd { box-sizing: border-box; transition: opacity var(--t), box-shadow var(--t), background-color var(--t); }
+.tkeigodeepd-cd { padding: 14px 16px; }
+.tkeigodeepd-cd .tkeigodeepd-jp { font-size: 20px; }
+.tkeigodeepd-cd .tkeigodeepd-h { font-size: 13px; margin-bottom: 6px; }
+.tkeigodeepd-cd.tkeigodeepd-on { background: color-mix(in srgb, var(--c) 17%, var(--card)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 26%, transparent); }
+.tkeigodeepd-cd.tkeigodeepd-dim { opacity: .4; }
+.tkeigodeepd-big { display: block; font: 800 30px/1.2 var(--sans); color: var(--text); margin: 4px 0 6px; }
+.tkeigodeepd-nt { font: 500 13px/1.35 var(--sans); color: var(--muted); margin-top: 6px; }
+.tkeigodeepd-nt b { color: var(--text); }
+
+/* ---------- flow: from → via → to ---------- */
+.tkeigodeepd-flow { display: grid; grid-template-columns: 1fr 180px 1fr; gap: 0 32px; align-items: center; margin-top: 50px; }
+.tkeigodeepd-fb { box-sizing: border-box; min-height: 112px; padding: 14px 16px; }
+.tkeigodeepd-fb .tkeigodeepd-jp { font-size: 27px; }
+.tkeigodeepd-fb .tkeigodeepd-ka, .tkeigodeepd-fb .tkeigodeepd-ro, .tkeigodeepd-fb .tkeigodeepd-en { font-size: 14px; }
+.tkeigodeepd-to { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 22%, transparent); }
+.tkeigodeepd-via {
+  position: relative; box-sizing: border-box; text-align: center; padding: 8px 8px; border-radius: 999px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 70%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 18%, var(--card));
+}
+.tkeigodeepd-via b { display: block; font: 800 19px/1.2 var(--sans); color: var(--text); }
+.tkeigodeepd-via small { display: block; font: 600 12.5px/1.25 var(--mono); color: var(--c, var(--muted)); }
+.tkeigodeepd-via::before, .tkeigodeepd-via::after { content: ''; position: absolute; top: 50%; height: 2px; width: 24px; background: var(--line-strong); }
+.tkeigodeepd-via::before { left: -28px; }
+.tkeigodeepd-via::after { right: -28px; }
+.tkeigodeepd-chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 40px; }
+.tkeigodeepd-chips .chip { font: 600 16px/1.1 var(--sans); padding: 8px 13px; }
+.tkeigodeepd-chips .chip small { font: 500 11.5px/1 var(--mono); color: var(--muted); }
+
+/* ---------- rows (tables) ---------- */
+.tkeigodeepd-grid { display: grid; gap: 6px 12px; align-items: center; margin-top: 10px; }
+.tkeigodeepd-grid > div { padding: 6px 12px; border-radius: 7px; transition: background-color var(--t), box-shadow var(--t); }
+.tkeigodeepd-grid .tkeigodeepd-th { font: 700 13px/1.2 var(--mono); color: var(--c, var(--muted)); text-transform: uppercase; letter-spacing: .04em; padding-bottom: 2px; }
+.tkeigodeepd-grid b { display: block; font: 700 19px/1.25 var(--sans); color: var(--text); }
+.tkeigodeepd-grid small { display: block; font: 500 13px/1.25 var(--mono); color: var(--muted); }
+.tkeigodeepd-grid .tkeigodeepd-c { background: color-mix(in srgb, var(--c, var(--gray)) 15%, transparent); }
+.tkeigodeepd-grid .tkeigodeepd-c small { color: var(--c, var(--muted)); }
+.tkeigodeepd-grid .tkeigodeepd-c.tkeigodeepd-on { background: color-mix(in srgb, var(--c, var(--amber)) 24%, transparent); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c, var(--amber)) 60%, transparent); }
+
+/* ---------- talk (chat transcript) ---------- */
+.tkeigodeepd-talk { display: flex; flex-direction: column; gap: 8px; }
+.tkeigodeepd-tl { display: flex; align-items: flex-start; gap: 10px; }
+.tkeigodeepd-tl.tkeigodeepd-s1 { flex-direction: row-reverse; }
+.tkeigodeepd-who { flex: none; width: 74px; text-align: center; }
+.tkeigodeepd-who b { display: block; font: 700 12px/1.15 var(--sans); color: var(--text); margin-top: 1px; }
+.tkeigodeepd-who small { display: block; font: 500 10.5px/1.15 var(--mono); color: var(--muted); }
+.tkeigodeepd-bub {
+  position: relative; box-sizing: border-box; max-width: 620px; padding: 7px 12px; border-radius: 12px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.tkeigodeepd-bub .tkeigodeepd-jp { font-size: 16px; }
+
+/* person (SVG) */
+.tkeigodeepd-svg { display: block; width: 40px; height: 40px; margin: 0 auto; overflow: visible; }
+.tkeigodeepd-big-fig .tkeigodeepd-svg { width: 64px; height: 64px; }
+.tkeigodeepd-svg .tkeigodeepd-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.tkeigodeepd-svg .tkeigodeepd-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.tkeigodeepd-svg .tkeigodeepd-eye { fill: var(--text); }
+.tkeigodeepd-svg .tkeigodeepd-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: 0; }
+.tkeigodeepd-svg .tkeigodeepd-tie { fill: var(--card); stroke: var(--c, var(--gray)); stroke-width: 1.4; opacity: 0; }
+.tkeigodeepd-mgr .tkeigodeepd-tie { opacity: 1; }
+.tkeigodeepd-who:not(.tkeigodeepd-hap):not(.tkeigodeepd-sad) .tkeigodeepd-mo-ok, .tkeigodeepd-hap .tkeigodeepd-mo-hap, .tkeigodeepd-sad .tkeigodeepd-mo-sad { opacity: 1; }
+
+/* ---------- pairs ✗ / ✓ ---------- */
+.tkeigodeepd-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+.tkeigodeepd-li { font: 500 13px/1.35 var(--sans); padding: 7px 10px; border-radius: 9px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); }
+.tkeigodeepd-li .tkeigodeepd-jp { display: inline; font-size: 16px; }
+.tkeigodeepd-li.tkeigodeepd-no { background: color-mix(in srgb, var(--red) 13%, transparent); }
+.tkeigodeepd-li.tkeigodeepd-yes { background: color-mix(in srgb, var(--green) 18%, transparent); }
+.tkeigodeepd-why { grid-column: 1 / -1; font: 500 12.5px/1.3 var(--sans); color: var(--muted); padding: 0 4px; }
+.tkeigodeepd-why b { color: var(--text); }
+
+/* ---------- gap (fill in) ---------- */
+.tkeigodeepd-q { margin-top: 10px; padding: 8px 12px; }
+.tkeigodeepd-q .tkeigodeepd-jp { display: block; font-size: 18px; }
+.tkeigodeepd-gap {
+  display: inline-block; min-width: 70px; text-align: center; font-style: normal; margin: 0 4px; padding: 0 6px; border-radius: 6px;
+  border-bottom: 2px solid var(--c, var(--line-strong)); background: color-mix(in srgb, var(--c, var(--gray)) 20%, transparent);
+}
+
+/* ---------- board (notice) + callouts ---------- */
+.tkeigodeepd-bwrap { display: grid; grid-template-columns: 460px 1fr; margin-top: 8px; gap: 18px; align-items: start; }
+.tkeigodeepd-board {
+  box-sizing: border-box; padding: 12px 16px; border-radius: 6px; background: var(--card);
+  border: 1.5px solid var(--line-strong); box-shadow: 0 10px 22px -14px rgba(15, 20, 40, .55); position: relative;
+}
+.tkeigodeepd-board::before { content: ''; position: absolute; top: -7px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--red); }
+.tkeigodeepd-bt { font: 800 20px/1.35 var(--sans); text-align: center; color: var(--text); margin-bottom: 6px; }
+.tkeigodeepd-bl { font: 600 17.5px/1.65 var(--sans); color: var(--text); }
+.tkeigodeepd-mk { border-radius: 4px; padding: 0 2px; transition: background-color var(--t), box-shadow var(--t); }
+.tkeigodeepd-mk.tkeigodeepd-on { background: color-mix(in srgb, var(--c) 30%, transparent); box-shadow: 0 2px 0 var(--c); }
+.tkeigodeepd-calls { display: flex; flex-direction: column; gap: 8px; }
+.tkeigodeepd-call { box-sizing: border-box; padding: 7px 10px; border-radius: 10px; font: 500 12.5px/1.35 var(--sans); color: var(--text);
+  border-left: 5px solid var(--c); background: color-mix(in srgb, var(--c) 12%, var(--card)); }
+.tkeigodeepd-call b { display: block; font: 700 12px/1.2 var(--mono); color: var(--c); margin-bottom: 2px; }
+
+/* ---------- ladder (politeness steps) ---------- */
+.tkeigodeepd-lad { display: flex; flex-direction: column; gap: 6px; }
+.tkeigodeepd-st { box-sizing: border-box; width: 600px; padding: 5px 12px; border-radius: 10px; transition: opacity var(--t), box-shadow var(--t);
+  border: 2px solid color-mix(in srgb, var(--c) 55%, transparent); background: color-mix(in srgb, var(--c) 9%, var(--card)); }
+.tkeigodeepd-st .tkeigodeepd-jp { display: inline; font-size: 16px; }
+.tkeigodeepd-st .tkeigodeepd-rd { display: inline; margin-left: 8px; }
+.tkeigodeepd-st .tkeigodeepd-en { margin-top: 0; }
+.tkeigodeepd-st i { float: right; font: 700 11.5px/1.6 var(--mono); font-style: normal; color: var(--c); }
+.tkeigodeepd-st.tkeigodeepd-on { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 28%, transparent); background: color-mix(in srgb, var(--c) 18%, var(--card)); }
+.tkeigodeepd-st.tkeigodeepd-dim { opacity: .55; }
+
+.tkeigodeepd-grid.tkeigodeepd-tight { gap: 4px 12px; }
+.tkeigodeepd-grid.tkeigodeepd-tight > div { padding: 3px 12px; }
+.tkeigodeepd-grid.tkeigodeepd-tight b { font-size: 17px; }
+.tkeigodeepd-grid.tkeigodeepd-tight small { font-size: 12px; }
+
+/* ---------- zones: ウチ (my side) and ソト (their side) ---------- */
+.tkeigodeepd-zones { display: grid; grid-template-columns: 1fr 120px 1fr; gap: 0 14px; align-items: stretch; margin-top: 6px; }
+.tkeigodeepd-zone {
+  box-sizing: border-box; min-height: 168px; padding: 10px 12px; border-radius: 16px;
+  border: 2px dashed color-mix(in srgb, var(--c) 60%, transparent); background: color-mix(in srgb, var(--c) 7%, transparent);
+}
+.tkeigodeepd-zone .tkeigodeepd-h { font-size: 13px; }
+.tkeigodeepd-ppl { display: flex; flex-wrap: wrap; gap: 6px 10px; justify-content: center; }
+.tkeigodeepd-ppl .tkeigodeepd-who { width: 92px; }
+.tkeigodeepd-ppl .tkeigodeepd-svg { width: 52px; height: 52px; }
+.tkeigodeepd-mid { display: flex; flex-direction: column; justify-content: center; gap: 10px; text-align: center; }
+.tkeigodeepd-mid span { display: block; font: 700 12.5px/1.25 var(--sans); padding: 6px 4px; border-radius: 10px; color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c) 60%, transparent); background: color-mix(in srgb, var(--c) 14%, var(--card)); }
+.tkeigodeepd-zs { margin-top: 14px; }
+.tkeigodeepd-zs .tkeigodeepd-jp { font-size: 19px; }
+.tkeigodeepd-zs { padding: 10px 14px; }
+
+/* ---------- mail: an email window with marked parts ---------- */
+.tkeigodeepd-mail { padding: 0; overflow: visible; }
+.tkeigodeepd-mail::before { display: none; }
+.tkeigodeepd-mbar { display: flex; gap: 5px; align-items: center; padding: 6px 10px; border-bottom: 1.5px solid var(--line-strong);
+  font: 700 11.5px/1 var(--mono); color: var(--muted); }
+.tkeigodeepd-mbar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); }
+.tkeigodeepd-mbar span { margin-left: 8px; }
+.tkeigodeepd-mail .tkeigodeepd-bt { font-size: 15.5px; text-align: left; padding: 6px 14px 4px; margin: 0; border-bottom: 1px dashed var(--line-strong); }
+.tkeigodeepd-mail .tkeigodeepd-bl { font-size: 16.5px; line-height: 1.65; padding: 0 14px; }
+.tkeigodeepd-mail .tkeigodeepd-bl:last-child { padding-bottom: 8px; }
+.tkeigodeepd-bwrap.tkeigodeepd-wide { grid-template-columns: 470px 1fr; }
+
+/* step numbers on cards */
+.tkeigodeepd-num { display: inline-block; width: 22px; height: 22px; border-radius: 50%; text-align: center; margin-right: 6px;
+  font: 800 13px/22px var(--sans); color: var(--card); background: var(--c, var(--gray)); }

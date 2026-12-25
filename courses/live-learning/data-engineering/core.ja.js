@@ -237,7 +237,7 @@
       node('el-l1', 160, 258, 112, 54, '📤', 'ロード', '生データのまま', 'gray') +
       elTable('el-tb1', 300, 244, 176, 'raw (id, amt, cur)', EL_RAW.map(function (r) { return r[0] + '  ' + elAmt(r) + ' ' + r[2]; }), 'blue') +
       node('el-t1', 502, 258, 112, 54, '🧮', '変換', 'SQL で', 'gray') +
-      elTotal('el-k1', 640, 244, 132, 'USD での SUM', 'green') +
+      elTotal('el-k1', 640, 244, 140, 'USD での SUM', 'green') +
       I('el-p1', 28, 364, '+ 生データが残る &nbsp;·&nbsp; + ルール変更時は SQL を再実行するだけ &nbsp;·&nbsp; − ストレージが増え、生データの保護が必要', { w: 744, cls: 'label hidden' }) +
       moral('el-moral', 398, '生データを残しておけば、ルールが変わっても再実行するだけ'),
     steps: [
@@ -253,7 +253,7 @@
       { line: [10, 11, 12], say: 'ウェアハウスが受け取るのは換算後の行だけです：合計 <b>' + EL_T0.toFixed(2) + '</b> USD。小さく整っていますが、元の円の金額は保存されていません。', run: function (a) {
         tone(a, 'el-t0', 'green');
         a.show('el-l0'); tone(a, 'el-l0', 'green'); a.draw('el-a1 el-a2');
-        a.show('el-tb0 el-k0'); a.set('el-k0v', EL_T0.toFixed(2)); a.text('el-k0s', 'rate ' + EL_R0 + ' を固定で適用');
+        a.show('el-tb0 el-k0'); a.set('el-k0v', EL_T0.toFixed(2)); a.text('el-k0s', '固定レート ' + EL_R0);
       }, wait: 3200 },
       { line: [13, 14, 15, 16], say: '<b>ELT</b>：抽出し、次に<b>生の行をそのまま raw テーブルにロード</b>します。取り込みの途中では何も変更しません。', run: function (a) {
         a.show('el-e1 el-l1 el-tb1'); a.draw('el-b0 el-b1');
@@ -261,7 +261,7 @@
       }, wait: 2800 },
       { line: [17, 18, 19, 20, 21, 22, 23], say: '次に SQL で<b>ウェアハウス内で変換</b>します。答えは同じ：<b>' + EL_T0.toFixed(2) + '</b>.', run: function (a) {
         a.show('el-t1 el-k1'); a.draw('el-b2 el-b3'); tone(a, 'el-t1', 'green');
-        a.set('el-k1v', EL_T0.toFixed(2)); a.text('el-k1s', 'SQL · レート ' + EL_R0);
+        a.set('el-k1v', EL_T0.toFixed(2)); a.text('el-k1s', 'SQL レート ' + EL_R0);
       }, wait: 2800 },
       { line: 24, say: '1 週間後、経理が円のレートを訂正します： ' + EL_R0 + ' → <b>' + EL_R1.toFixed(4) + '</b>。古いレートで計算した合計はすべて誤りになりました。', run: function (a) {
         a.set('el-rv', EL_R1.toFixed(4)); a.add('el-rate', 'glow');

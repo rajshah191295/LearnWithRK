@@ -1,0 +1,29 @@
+/* Manufacturing track — Intermediate stage visuals (intermediate.js). Every class and id starts with mfg2-.
+ * Shared pieces (mfg-brow, mfg-tbl, mfg-node ...) live in core.css. */
+
+/* ---------- MPS / MRP ---------- */
+.mfg2-mrp { grid-template-columns: 172px repeat(4, 1fr); }
+.mfg2-mps { grid-template-columns: 172px repeat(4, 1fr); }
+.mfg2-par .field { margin-top: 4px; padding: 5px 8px; }
+
+/* ---------- MES stack ---------- */
+.mfg2-lay { display: flex; align-items: center; gap: 10px; padding: 7px 12px; }
+.mfg2-lay b { font: 700 12px/1 var(--mono); color: var(--c); min-width: 26px; }
+.mfg2-lay span { font: 700 13.5px/1.2 var(--sans); white-space: nowrap; }
+.mfg2-lay small { font: 500 11.5px/1.25 var(--sans); color: var(--muted); margin-left: auto; text-align: right; }
+.mfg2-clk { font: 600 11.5px/1 var(--mono); text-align: center; }
+
+/* ---------- OEE ---------- */
+.mfg2-oee .mfg-big { font-size: 30px; margin: 6px 0 2px; }
+.mfg2-loss .chip { font-size: 12px; }
+.mfg2-six { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.mfg2-six > div { font: 500 11.5px/1.35 var(--sans); padding: 6px 7px; border-radius: 8px; background: color-mix(in srgb, var(--c) 12%, transparent); }
+.mfg2-six > div b { display: block; font: 700 12px/1.2 var(--mono); color: var(--c); margin-bottom: 3px; }
+
+/* ---------- TPS house ---------- */
+.mfg2-roof { text-align: center; font: 600 13px/1.3 var(--sans); padding: 12px 18px 10px; clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%); border-radius: 4px; }
+.mfg2-pil { text-align: center; font: 700 13.5px/1.25 var(--sans); padding: 10px 6px; }
+.mfg2-pil small { display: block; font: 500 11.5px/1.35 var(--sans); color: var(--muted); margin-top: 6px; }
+.mfg2-base { text-align: center; font: 600 12.5px/1.35 var(--sans); padding: 8px 10px; }
+.mfg2-stk { font: 700 12px/1.2 var(--mono); text-align: center; margin-top: 4px; }
+.mfg2-andon { width: 22px; height: 22px; border-radius: 50%; background: var(--c, var(--green)); box-shadow: 0 0 14px var(--c, var(--green)); }

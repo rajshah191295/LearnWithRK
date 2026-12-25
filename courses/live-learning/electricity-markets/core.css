@@ -1,0 +1,75 @@
+/* Electricity Markets & Retail: shared stage kit (used by all four level files) + Foundations lessons.
+ * Every class and id starts with telectricit-. Tone classes (gray/blue/...) set --c; these rules read it. */
+
+/* ---------- shared kit ---------- */
+.telectricit-box { white-space: normal; font-size: 13px; line-height: 1.35; box-sizing: border-box; }
+.telectricit-box .hd { white-space: normal; margin-bottom: 4px; }
+.telectricit-box small { display: block; font: 500 12px/1.3 var(--sans); color: var(--muted); }
+.telectricit-box .field { font-size: 12.5px; padding: 4px 8px; margin-top: 4px; }
+.telectricit-box .field b { white-space: nowrap; }
+.telectricit-box .field i { min-width: 0; }
+.telectricit-node { text-align: center; padding: 8px; }
+.telectricit-chip {
+  --c: var(--gray); box-sizing: border-box; text-align: center; font: 600 12.5px/1.25 var(--mono); padding: 5px 8px;
+  border-radius: 999px; color: var(--text); z-index: 4; white-space: normal;
+  border: 1.5px solid color-mix(in srgb, var(--c) 60%, transparent); background: color-mix(in srgb, var(--c) 14%, var(--card));
+}
+.telectricit-lbl { font: 500 11.5px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.telectricit-lbl.telectricit-c { text-align: center; }
+.telectricit-txt { font: 500 12.5px/1.35 var(--sans); color: var(--text); white-space: normal; }
+.telectricit-txt b { color: var(--c, var(--text)); }
+.telectricit-hl { border-color: var(--c) !important; box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 22%, transparent), 0 10px 22px -14px rgba(15, 20, 40, .55); }
+.telectricit-dim { opacity: .35; }
+.telectricit-row { display: flex; align-items: center; gap: 8px; font: 500 12.5px/1.3 var(--sans); padding: 3px 6px; border-radius: 7px; margin-top: 2px; transition: opacity var(--t), background-color var(--t); }
+.telectricit-row .telectricit-sw { width: 12px; height: 12px; border-radius: 3px; background: var(--c); flex: none; }
+.telectricit-row b { min-width: 0; font-weight: 600; }
+.telectricit-row span { margin-left: auto; font: 600 12px/1.2 var(--mono); white-space: nowrap; }
+.telectricit-row.telectricit-off { opacity: 0; }
+.telectricit-row.telectricit-hl { background: color-mix(in srgb, var(--c) 16%, transparent); box-shadow: none; }
+.telectricit-tot { border-top: 1.5px solid var(--line-strong); margin-top: 5px; padding-top: 5px; }
+
+/* extra tone */
+.telectricit-teal { --c: #0d9488; }
+
+/* bars: an item with --v (0-100) */
+.telectricit-vbar { box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; }
+.telectricit-vbar > i { display: block; height: calc(var(--v, 0) * 1%); background: color-mix(in srgb, var(--c, var(--blue)) 70%, transparent); border-radius: 3px 3px 0 0; transition: height var(--t), background-color var(--t); }
+.telectricit-hbar { display: block; height: 10px; border-radius: 999px; background: var(--surface-2); margin-top: 6px; }
+.telectricit-hbar > i { display: block; height: 100%; width: calc(var(--v, 0) * 1%); min-width: 3px; background: var(--c, var(--blue)); border-radius: 999px; transition: width var(--t); }
+.telectricit-blk { box-sizing: border-box; border-radius: 3px; background: color-mix(in srgb, var(--c) 72%, transparent); border: 1px solid var(--card);
+  transition: left var(--t), top var(--t), width var(--t), height var(--t), opacity var(--t), background-color var(--t), transform var(--t); }
+
+/* svg parts that fade in/out (wires use the player's .drawn) */
+.telectricit-sp { opacity: 0; transition: opacity var(--t); }
+.telectricit-sp.telectricit-on { opacity: 1; }
+.telectricit-axis { stroke: var(--line-strong); stroke-width: 1.2; fill: none; }
+.telectricit-grid { stroke: var(--line); stroke-width: 1; fill: none; stroke-dasharray: 3 4; }
+.telectricit-pline { fill: none; stroke: var(--red); stroke-width: 2.4; stroke-linejoin: round; }
+.telectricit-pline.telectricit-b { stroke: var(--blue); }
+.telectricit-pline.telectricit-g { stroke: var(--green); }
+.telectricit-pline.telectricit-p { stroke: var(--purple); }
+.telectricit-pline.telectricit-a { stroke: var(--amber); }
+.telectricit-pline.telectricit-dashl { stroke-dasharray: 6 5; }
+.wire.telectricit-wb { stroke: var(--blue); }
+.wire.telectricit-wg { stroke: var(--green); }
+.wire.telectricit-wr { stroke: var(--red); }
+.wire.telectricit-wa { stroke: var(--amber); }
+.wire.telectricit-wp { stroke: var(--purple); }
+.wire.telectricit-wm { stroke: var(--muted); }
+.wire.telectricit-thick { stroke-width: 3; }
+
+/* ---------- c1 retailer money ---------- */
+.telectricit-c1-price { border-top: 2px dashed var(--text); height: 0; z-index: 5; }
+.telectricit-c1-tag { font: 700 12px/1.2 var(--mono); color: var(--text); white-space: nowrap; }
+.telectricit-c1-neg { background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--red) 55%, transparent) 0 6px, color-mix(in srgb, var(--red) 25%, transparent) 6px 12px); }
+
+/* ---------- c2 slots ---------- */
+.telectricit-c2-bar { --c: var(--blue); }
+.telectricit-c2-bar.telectricit-hl { --c: var(--amber); box-shadow: none; }
+.telectricit-c2-bar.telectricit-cheap { --c: var(--green); }
+.telectricit-c2-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); border: 2px solid var(--card); box-shadow: 0 0 0 2px var(--c); z-index: 6; }
+.telectricit-c2-bars > i { position: absolute; }
+
+/* ---------- c3 bill ---------- */
+.telectricit-c3-bill .field { margin-top: 3px; }
+.telectricit-c3-meter { text-align: center; font: 700 22px/1.2 var(--mono); }

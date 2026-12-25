@@ -1,0 +1,6 @@
+/* Agriculture & AgriTech: Intermediate extras (shared styles are in core.css). Every class starts with agr-m-. */
+.agr-m-tbl { width: 100%; border-collapse: collapse; margin-top: 6px; font: 500 12px/1.3 var(--sans); color: var(--text); }
+.agr-m-tbl th { text-align: left; font: 600 11px/1.2 var(--mono); color: var(--muted); padding: 3px 6px; border-bottom: 1.5px solid var(--line-strong); }
+.agr-m-tbl td { padding: 4px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.agr-m-tbl td b { color: var(--text); }
+.agr-m-tbl td:first-child, .agr-m-tbl th:first-child { white-space: nowrap; }

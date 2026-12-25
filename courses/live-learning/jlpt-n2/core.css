@@ -1,0 +1,148 @@
+/* JLPT N2 track — shared stage kit (used by all four level files) + Foundations (core.js) visuals.
+ * Every class and id starts with tjlptn2-. Tone classes (gray/blue/...) set --c; rules here only read it. */
+
+/* ---------- Japanese · kana reading · English ---------- */
+.tjlptn2-jp { display: block; font: 700 16px/1.4 var(--sans); color: var(--text); }
+.tjlptn2-ka { display: block; font: 500 12px/1.3 var(--sans); color: var(--muted); margin-top: 1px; }
+.tjlptn2-en { display: block; font: 500 12.5px/1.3 var(--sans); color: var(--muted); margin-top: 2px; font-style: italic; }
+.tjlptn2-jp mark, .tjlptn2-mk { background: color-mix(in srgb, var(--c, var(--accent)) 26%, transparent); color: var(--text); border-radius: 4px; padding: 0 2px; }
+.tjlptn2-strip {
+  box-sizing: border-box; text-align: center; padding: 6px 14px; border-radius: 12px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--purple)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--purple)) 9%, var(--card));
+}
+.tjlptn2-strip .tjlptn2-jp { display: inline; font-size: 19px; }
+.tjlptn2-strip .tjlptn2-ka { display: inline; margin-left: 8px; }
+.tjlptn2-strip .tjlptn2-en { display: inline; margin-left: 8px; }
+.tjlptn2-box { box-sizing: border-box; }
+.tjlptn2-box .hd { font-size: 12px; margin-bottom: 4px; white-space: normal; }
+.tjlptn2-box .tjlptn2-jp { font-size: 17px; }
+.tjlptn2-note { font: 500 12.5px/1.4 var(--sans); color: var(--muted); margin-top: 6px; }
+.tjlptn2-note b { color: var(--text); }
+.tjlptn2-tag {
+  box-sizing: border-box; text-align: center; font: 600 12.5px/1.3 var(--sans); padding: 5px 10px; border-radius: 999px; z-index: 4;
+  color: var(--text); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card));
+}
+
+/* ---------- connector pill between two boxes ---------- */
+.tjlptn2-conn {
+  box-sizing: border-box; text-align: center; padding: 8px 6px; border-radius: 999px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 70%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 18%, var(--card));
+}
+.tjlptn2-conn b { display: block; font: 800 19px/1.2 var(--sans); color: var(--text); }
+.tjlptn2-conn small { display: block; font: 600 11.5px/1.25 var(--sans); color: var(--c, var(--muted)); }
+
+/* ---------- people ---------- */
+.tjlptn2-fig { text-align: center; z-index: 3; }
+.tjlptn2-svg { display: block; width: 64px; height: 64px; overflow: visible; }
+.tjlptn2-svg .tjlptn2-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.tjlptn2-svg .tjlptn2-hd { fill: color-mix(in srgb, var(--c, var(--gray)) 16%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.tjlptn2-svg .tjlptn2-eye { fill: var(--text); }
+.tjlptn2-svg .tjlptn2-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity var(--t); }
+.tjlptn2-svg .tjlptn2-tie { fill: var(--card); stroke: var(--c, var(--gray)); stroke-width: 1.4; }
+.tjlptn2-fig:not(.tjlptn2-hap):not(.tjlptn2-sad) .tjlptn2-mo-ok,
+.tjlptn2-fig.tjlptn2-hap .tjlptn2-mo-hap,
+.tjlptn2-fig.tjlptn2-sad .tjlptn2-mo-sad { opacity: 1; }
+.tjlptn2-fig b, .tjlptn2-fig small { display: block; width: 150px; margin-left: -43px; text-align: center; white-space: nowrap; }
+.tjlptn2-fig b { font: 700 13px/1.2 var(--sans); color: var(--text); margin-top: 3px; }
+.tjlptn2-fig small { font: 500 11.5px/1.2 var(--sans); color: var(--muted); }
+
+/* ---------- speech bubbles (tail: bl / br = down-left / down-right, l / r = pointing left / right) ---------- */
+.tjlptn2-bub {
+  box-sizing: border-box; padding: 7px 12px; border-radius: 12px; z-index: 4;
+  font: 500 13.5px/1.35 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .5);
+}
+.tjlptn2-bub::after {
+  content: ''; position: absolute; width: 11px; height: 11px; transform: rotate(45deg);
+  background: inherit; border: 0 solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+}
+.tjlptn2-bub.tjlptn2-bl::after { bottom: -7.5px; left: 26px; border-right-width: 2px; border-bottom-width: 2px; }
+.tjlptn2-bub.tjlptn2-br::after { bottom: -7.5px; right: 26px; border-right-width: 2px; border-bottom-width: 2px; }
+.tjlptn2-bub.tjlptn2-l::after { left: -7.5px; top: 18px; border-left-width: 2px; border-bottom-width: 2px; }
+.tjlptn2-bub.tjlptn2-r::after { right: -7.5px; top: 18px; border-right-width: 2px; border-top-width: 2px; }
+.tjlptn2-bub .tjlptn2-jp { font-size: 15.5px; }
+
+/* ---------- a sentence made of segments ---------- */
+.tjlptn2-sgs { display: block; font: 700 19px/1.9 var(--sans); color: var(--text); }
+.tjlptn2-sg {
+  padding: 2px 3px; border-radius: 6px; border-bottom: 3px solid transparent;
+  transition: background-color var(--t), border-color var(--t), opacity var(--t), color var(--t);
+}
+.tjlptn2-sg.tjlptn2-on { background: color-mix(in srgb, var(--c, var(--accent)) 22%, transparent); border-bottom-color: var(--c, var(--accent)); }
+.tjlptn2-sg.tjlptn2-dim { opacity: .25; }
+.tjlptn2-sg.tjlptn2-add { color: var(--green); background: color-mix(in srgb, var(--green) 16%, transparent); border-bottom: 3px dashed var(--green); }
+.tjlptn2-sg.tjlptn2-cut { text-decoration: line-through; text-decoration-thickness: 2px; opacity: .45; }
+
+/* ---------- lists: ✗ / ✓ pairs and fill-the-gap ---------- */
+.tjlptn2-li { font: 500 13px/1.35 var(--sans); padding: 6px 9px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); }
+.tjlptn2-li .tjlptn2-jp { font-size: 15px; }
+.tjlptn2-li .tjlptn2-en { font-size: 12px; }
+.tjlptn2-li.tjlptn2-no { background: color-mix(in srgb, var(--red) 13%, transparent); }
+.tjlptn2-li.tjlptn2-yes { background: color-mix(in srgb, var(--green) 17%, transparent); }
+.tjlptn2-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.tjlptn2-pair .tjlptn2-li { margin-top: 0; }
+.tjlptn2-pair .tjlptn2-why { grid-column: 1 / -1; font: 500 12px/1.3 var(--sans); color: var(--muted); padding: 0 4px; }
+.tjlptn2-q { margin-top: 7px; padding: 7px 10px; }
+.tjlptn2-q .tjlptn2-jp { font-size: 16.5px; }
+.tjlptn2-gap {
+  display: inline-block; min-width: 64px; text-align: center; font-style: normal; margin: 0 3px; padding: 0 6px; border-radius: 6px;
+  border-bottom: 2px dashed var(--line-strong); color: var(--muted); transition: background-color var(--t), color var(--t);
+}
+.tjlptn2-gap.tjlptn2-on { color: var(--text); border-bottom-style: solid; border-color: var(--c, var(--green)); background: color-mix(in srgb, var(--c, var(--green)) 22%, transparent); }
+.tjlptn2-why2 { display: inline-block; margin-left: 8px; font: 600 11.5px/1.2 var(--sans); color: var(--c, var(--green)); opacity: 0; transition: opacity var(--t); }
+.tjlptn2-why2.tjlptn2-on { opacity: 1; }
+
+/* ---------- tables ---------- */
+.tjlptn2-grid { display: grid; gap: 4px 8px; align-items: center; }
+.tjlptn2-grid > div { padding: 4px 8px; border-radius: 7px; transition: background-color var(--t), box-shadow var(--t); }
+.tjlptn2-grid .tjlptn2-th { font: 700 11.5px/1.2 var(--sans); color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+.tjlptn2-grid b { display: block; font: 700 15px/1.3 var(--sans); color: var(--text); }
+.tjlptn2-grid small { display: block; font: 500 11.5px/1.3 var(--sans); color: var(--muted); }
+.tjlptn2-grid .tjlptn2-c { background: color-mix(in srgb, var(--c) 11%, transparent); }
+.tjlptn2-grid .tjlptn2-on { box-shadow: 0 0 0 2px color-mix(in srgb, var(--c, var(--accent)) 55%, transparent); background: color-mix(in srgb, var(--c, var(--accent)) 20%, transparent); }
+
+/* ---------- chips row ---------- */
+.tjlptn2-chips { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.tjlptn2-chips .chip { font: 600 12px/1.15 var(--sans); white-space: normal; transition: opacity var(--t), box-shadow var(--t), background-color var(--t); }
+.tjlptn2-chips .chip b { font: 700 14px/1 var(--sans); color: var(--text); }
+.tjlptn2-chips .chip.tjlptn2-dim { opacity: .35; }
+.tjlptn2-chips .chip.tjlptn2-on { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 35%, transparent); background: color-mix(in srgb, var(--c) 26%, var(--card)); }
+
+/* ---------- a highlighted card / dimmed card ---------- */
+.tjlptn2-hl { transition: opacity var(--t), box-shadow var(--t), background-color var(--t); }
+.tjlptn2-hl.tjlptn2-on { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 28%, transparent); background: color-mix(in srgb, var(--c) 15%, var(--card)); }
+.tjlptn2-hl.tjlptn2-dim:not(.hidden) { opacity: .35; }
+
+/* ======================= core lessons ======================= */
+/* 1. である体: three register columns */
+.tjlptn2-core-reg { min-height: 150px; }
+.tjlptn2-core-reg .tjlptn2-jp { font-size: 18px; margin: 4px 0; }
+.tjlptn2-core-use { font: 500 12px/1.35 var(--sans); color: var(--muted); margin-top: 6px; }
+.tjlptn2-core-doc .tjlptn2-jp { font-size: 15.5px; line-height: 1.6; font-weight: 600; }
+.tjlptn2-core-doc mark { background: color-mix(in srgb, var(--c) 24%, transparent); color: var(--text); border-radius: 4px; padding: 0 2px; }
+.tjlptn2-core-arrow { font: 800 30px/1 var(--sans); color: var(--muted); text-align: center; }
+
+/* 2. contrast: expectation chip */
+.tjlptn2-core-exp { text-align: center; }
+.tjlptn2-core-exp s { text-decoration-thickness: 2px; text-decoration-color: var(--red); }
+
+/* 3. うえで: steps on a line, a frame, two lenses */
+.tjlptn2-core-gate { text-align: center; font: 800 15px/1.2 var(--sans); }
+.tjlptn2-core-frame { min-height: 150px; border-style: dashed; }
+.tjlptn2-core-frame .tjlptn2-core-in { margin: 8px auto 0; width: 78%; }
+
+/* 4. nominalisation: capsule */
+.tjlptn2-core-cap { border-radius: 999px; text-align: center; }
+.tjlptn2-core-cap .tjlptn2-jp { font-size: 19px; }
+.tjlptn2-core-adj { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.tjlptn2-core-adj > div { text-align: center; padding: 8px 6px; border-radius: 10px; background: color-mix(in srgb, var(--blue) 9%, transparent); }
+.tjlptn2-core-adj b { display: block; font: 800 20px/1.3 var(--sans); color: var(--text); }
+.tjlptn2-core-adj i { display: block; font: 700 14px/1.2 var(--sans); font-style: normal; color: var(--muted); }
+.tjlptn2-core-adj small { display: block; font: 500 11.5px/1.3 var(--sans); color: var(--muted); }
+.tjlptn2-core-adj .tjlptn2-core-sa { color: var(--blue); }
+.tjlptn2-core-adj .tjlptn2-core-mi { color: var(--purple); }

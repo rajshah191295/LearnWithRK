@@ -1,0 +1,78 @@
+{
+  "id": "route-optimisation",
+  "group": "intermediate",
+  "level": "advanced",
+  "school": "industries",
+  "hours": 35,
+  "stack": ["Python", "OR-Tools", "OSRM", "OpenStreetMap", "Folium", "FastAPI"],
+  "skills": [
+    ["Vehicle routing", "配送ルートの最適化"],
+    ["Optimisation modelling", "最適化のモデル化"],
+    ["Geospatial data", "地理空間データ"],
+    ["Heuristics versus solvers", "ヒューリスティックとソルバーの比較"]
+  ],
+  "title": ["Delivery route optimisation", "配送ルートの最適化"],
+  "summary": [
+    "Plan routes for a small fleet of vans that must visit every delivery stop within its time window, using real road distances.",
+    "実際の道路距離を使い、すべての配達先を時間指定どおりに回る、小さな配送車隊のルートを計画します。"
+  ],
+  "learn": [
+    ["Describe a routing problem as stops, vehicles, capacities and time windows", "ルート問題を配達先、車両、積載量、時間指定として記述する"],
+    ["Build a travel-time matrix from open map data", "オープンな地図データから移動時間の行列を作る"],
+    ["Solve it with Google OR-Tools and compare with a simple greedy plan", "Google OR-Tools で解き、単純な貪欲法の計画と比べる"],
+    ["Explain the plan with maps and cost numbers a dispatcher can check", "配車担当者が確認できる地図とコストの数値で計画を説明する"]
+  ],
+  "build": [
+    ["A generator of synthetic delivery orders with addresses, parcel sizes and time windows", "住所、荷物の大きさ、時間指定を持つ合成の配送注文の生成器"],
+    ["A travel-time matrix from a local OSRM server on OpenStreetMap data", "OpenStreetMap のデータで動くローカルの OSRM サーバーから作る移動時間の行列"],
+    ["A nearest-neighbour baseline plan", "最近傍法による基準の計画"],
+    ["An OR-Tools plan that respects van capacity and time windows", "車両の積載量と時間指定を守る OR-Tools の計画"],
+    ["A map of each van’s route and a table of distance, time and late stops", "各車両のルートの地図と、距離、時間、遅れた配達先の表"],
+    ["An API that takes a day’s orders and returns the routes", "1 日分の注文を受け取り、ルートを返す API"]
+  ],
+  "before": ["logistics", "datasci"],
+  "steps": [
+    {"t": ["Define the problem", "問題を定める"],
+     "d": ["Write down the rules: one depot, 3–5 vans with a capacity, 50–100 stops, each with a time window, and a working day length. Decide what you minimise: total driving time.",
+           "ルールを書き出します。拠点は 1 つ、積載量のある車両が 3〜5 台、配達先が 50〜100 か所でそれぞれ時間指定があり、1 日の勤務時間が決まっています。最小化するもの（総運転時間）を決めます。"]},
+    {"t": ["Make synthetic orders", "合成の注文を作る"],
+     "d": ["Pick a city area and place stops at random points on roads from OpenStreetMap. Give each stop a parcel size and a 2-hour time window. Use a fixed random seed so results can be repeated.",
+           "都市の一地域を選び、OpenStreetMap の道路上のランダムな地点に配達先を置きます。各配達先に荷物の大きさと 2 時間の時間指定を与えます。結果を再現できるよう乱数の種を固定します。"]},
+    {"t": ["Travel-time matrix", "移動時間の行列"],
+     "d": ["Run OSRM locally with Docker on a regional OpenStreetMap extract, and use its table service to get driving times between every pair of stops. Check a few times against a map by hand.",
+           "Docker でローカルに OSRM を動かし、地域の OpenStreetMap データを読み込みます。table サービスで全配達先の組の運転時間を取得します。いくつかの時間を地図で手作業で確かめます。"]},
+    {"t": ["Greedy baseline", "貪欲法の基準"],
+     "d": ["Build a nearest-neighbour plan: each van always drives to the closest unvisited stop it can still carry. Record total time, number of late stops and van use.",
+           "最近傍法の計画を作ります。各車両は、まだ積める範囲で最も近い未訪問の配達先へ向かいます。総時間、遅れた配達先の数、車両の使用状況を記録します。"]},
+    {"t": ["Solve with OR-Tools", "OR-Tools で解く"],
+     "d": ["Model the problem with the OR-Tools routing library: add the capacity dimension and the time dimension with windows. Give the solver a time limit, then compare its plan with the baseline.",
+           "OR-Tools のルーティングライブラリで問題をモデル化し、積載量の次元と時間指定付きの時間の次元を加えます。ソルバーに制限時間を与え、計画を基準と比べます。"]},
+    {"t": ["Map and explain", "地図にして説明する"],
+     "d": ["Draw each route on a `Folium` map in its own colour, with stop numbers in visit order. Add a table per van with stops, load, start and end time.",
+           "`Folium` の地図に各ルートを色分けして描き、訪問順の番号を付けます。車両ごとに配達先、積載量、開始と終了の時刻の表を加えます。"]},
+    {"t": ["Wrap it in an API", "API に包む"],
+     "d": ["Build a `FastAPI` endpoint that takes orders as JSON and returns routes and the map. Test what happens when the orders cannot all fit: the answer must list the dropped stops.",
+           "注文を JSON で受け取り、ルートと地図を返す `FastAPI` のエンドポイントを作ります。注文がすべては収まらない場合を試し、外れた配達先を答えに必ず含めます。"]}
+  ],
+  "done": [
+    ["No van carries more than its capacity at any point", "どの車両も、どの時点でも積載量を超えない"],
+    ["Every planned stop is reached inside its time window, or listed as late or dropped", "計画したすべての配達先に時間指定内に着くか、遅れまたは除外として示される"],
+    ["The OR-Tools plan has a lower total time than the greedy plan", "OR-Tools の計画の総時間が貪欲法の計画より短い"],
+    ["Running twice with the same seed gives the same orders", "同じ乱数の種で 2 回実行すると同じ注文になる"],
+    ["The map shows every route with numbered stops", "地図に番号付きの配達先とすべてのルートが表示される"]
+  ],
+  "pitfalls": [
+    ["Using straight-line distance. Roads, one-way streets and rivers make real times very different.", "直線距離を使うこと。道路、一方通行、川があるので、実際の時間は大きく違います。"],
+    ["Letting the solver run with no time limit. Set a limit and report how good the plan is at that limit.", "制限時間なしでソルバーを動かすこと。制限時間を決め、その時間での計画の良さを報告します。"],
+    ["Hiding stops that do not fit. Always return them so a dispatcher can act.", "収まらない配達先を隠すこと。配車担当者が対応できるよう、必ず返します。"]
+  ],
+  "stretch": [
+    ["Add driver breaks and different van types", "運転手の休憩と、種類の違う車両を加える"],
+    ["Re-plan during the day when a new urgent order arrives", "急ぎの注文が入ったら、日中にルートを組み直す"],
+    ["Estimate fuel or CO2 per route and add it to the cost", "ルートごとの燃料や CO2 を推定し、コストに加える"]
+  ],
+  "show": [
+    "Lead the README with a screenshot of the route map, then the comparison table of greedy versus OR-Tools and a short note on how the problem is modelled.",
+    "README の先頭にルートの地図のスクリーンショットを置き、続けて貪欲法と OR-Tools の比較表と、問題のモデル化の短い説明を載せます。"
+  ]
+}

@@ -1,0 +1,24 @@
+/* Financial Investing Basics: Advanced lessons (advanced.js). Every class and id starts with ivb-. */
+
+/* split bar: --w sets the left part; the container's tone is the right part */
+.ivb-mix {
+  box-sizing: border-box; border-radius: 10px; overflow: visible;
+  background: color-mix(in srgb, var(--c, var(--gray)) 40%, var(--card)); border: 1.5px solid var(--c, var(--gray));
+}
+.ivb-mix .ivb-ms {
+  position: absolute; left: 0; top: 0; bottom: 0; width: var(--w, 0px); border-radius: 9px 0 0 9px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 55%, var(--card)); border-right: 2px solid var(--card);
+  transition: width var(--t);
+}
+.ivb-mix .ivb-mlab { position: absolute; top: 50%; transform: translateY(-50%); font: 700 13px/1 var(--mono); color: var(--text); white-space: nowrap; z-index: 2; }
+.ivb-mix .ivb-ml { left: 10px; }
+.ivb-mix .ivb-mr { right: 10px; }
+.ivb-target { border-left: 2.5px dashed var(--text); opacity: .7; z-index: 4; }
+
+/* compare table */
+.ivb-row { display: grid; grid-template-columns: 66px repeat(3, 1fr); gap: 4px; align-items: center; margin-top: 5px; }
+.ivb-row span { font: 600 12px/1.2 var(--sans); color: var(--muted); }
+.ivb-row b { font: 600 11.5px/1.2 var(--mono); text-align: center; padding: 4px 2px; border-radius: 6px; background: color-mix(in srgb, var(--gray) 12%, transparent); }
+.ivb-row.ivb-rh b { background: none; color: var(--text); font: 700 12px/1.2 var(--sans); }
+.ivb-row b.ok { background: color-mix(in srgb, var(--green) 18%, transparent); color: var(--text); }
+.ivb-row b.no { background: color-mix(in srgb, var(--red) 14%, transparent); color: var(--text); }

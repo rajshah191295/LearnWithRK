@@ -1,0 +1,31 @@
+/* Startup Basics track: Advanced lessons (shared styles live in core.css). Every class and id starts with stb-. */
+
+/* ---------- chart lines ---------- */
+.stb-ln { stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; transition: stroke-dashoffset calc(1.4s / var(--spd)) ease, opacity var(--t); }
+.stb-lred { stroke: var(--red); }
+.stb-lgreen { stroke: var(--green); }
+.wire.stb-ln.drawn.stb-dim { opacity: .35; }
+.stb-key { background: color-mix(in srgb, var(--green) 22%, transparent) !important; }
+
+/* ---------- runway ---------- */
+.stb-fband {
+  box-sizing: border-box; padding: 6px; border-radius: 6px; font: 600 11.5px/1.3 var(--sans); color: var(--text); text-align: center;
+  background: color-mix(in srgb, var(--amber) 16%, transparent); border: 1.5px dashed var(--amber);
+}
+
+/* ---------- dilution ---------- */
+.stb-rowl { font: 600 13px/1.25 var(--sans); color: var(--text); }
+.stb-cap { display: flex; border-radius: 10px; overflow: hidden; box-shadow: 0 8px 20px -14px rgba(15, 20, 40, .5); }
+.stb-cap i {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; font-style: normal; min-width: 0;
+  background: color-mix(in srgb, var(--c, var(--gray)) 75%, var(--card)); border-right: 2px solid var(--card); transition: width var(--t);
+}
+.stb-cap i:last-child { border-right: 0; }
+.stb-cap b { font: 700 12px/1.15 var(--sans); color: var(--badge-ink); }
+.stb-cap span { font: 700 12px/1.2 var(--mono); color: var(--badge-ink); }
+
+/* ---------- product-market fit ---------- */
+.stb-srow { display: grid; grid-template-columns: 26px 1fr 40px; align-items: center; gap: 8px; margin-top: 9px; }
+.stb-srow > span { font: 700 12px/1 var(--mono); color: var(--text); }
+.stb-srow > b { font: 700 13px/1 var(--mono); color: var(--text); text-align: right; }
+.stb-cmp .field { padding: 4px 8px; margin-top: 3px; }

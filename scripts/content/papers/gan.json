@@ -1,0 +1,79 @@
+{
+  "id": "gan",
+  "kind": "paper",
+  "year": 2014,
+  "authors": "Goodfellow et al.",
+  "org": "Université de Montréal",
+  "venue": "NeurIPS 2014 (then NIPS)",
+  "url": "https://arxiv.org/abs/1406.2661",
+  "family": "generative",
+  "builds": ["backprop", "dropout"],
+  "tracks": ["generative-media", "neural", "cv"],
+  "title": ["Generative Adversarial Nets", "Generative Adversarial Nets（敵対的生成ネットワーク）"],
+  "short": ["GAN", "GAN"],
+  "one": [
+    "You can train a network to create realistic data by pitting it against a second network that tries to tell its fakes from real examples, so each one pushes the other to improve.",
+    "本物と偽物を見分けようとする 2 つ目のネットワークと競わせることで、1 つ目のネットワークにリアルなデータを作らせることができ、互いが相手の改善を促すことを示しました。"
+  ],
+  "problem": [
+    "Deep networks were already good at recognising things, but much weaker at creating new data such as images. Most generative models of the time needed to write down or approximate a probability for every possible example. That often required slow sampling methods such as Markov chains, or approximations that were hard to get right.",
+    "当時の深層ネットワークは物を認識するのは得意でしたが、画像のような新しいデータを作るのはずっと苦手でした。当時の生成モデルの多くは、あり得るすべての例について確率を書き下すか近似する必要がありました。そのため、マルコフ連鎖のような遅いサンプリング手法や、正しく扱うのが難しい近似がよく必要になりました。"
+  ],
+  "idea": [
+    "Set up a game between two networks. The **generator** turns random noise into a fake example. The **discriminator** sees real and fake examples and outputs how likely each one is to be real. The generator is trained to fool the discriminator, so it never needs an explicit probability formula, only gradients that flow back through the discriminator.",
+    "2 つのネットワークの間でゲームを行います。**生成器**はランダムなノイズを偽の例に変えます。**識別器**は本物と偽物の例を見て、それぞれが本物である確率を出力します。生成器は識別器をだますように学習するので、明示的な確率の式は要らず、識別器を通って戻ってくる勾配だけで学べます。"
+  ],
+  "how": [
+    ["Sample a batch of random noise vectors and pass them through the generator to get fake examples.", "ランダムなノイズベクトルのバッチをサンプリングし、生成器に通して偽の例を作ります。"],
+    ["Show the discriminator a mix of real data and these fakes, and update it with backpropagation so it labels real as real and fake as fake.", "識別器に本物のデータとこの偽物を混ぜて見せ、本物を本物、偽物を偽物と判定できるよう誤差逆伝播で更新します。"],
+    ["Then update the generator: pass new fakes through the fixed discriminator and change the generator so the discriminator is more likely to call them real.", "次に生成器を更新します。新しい偽物を固定した識別器に通し、識別器がそれを本物と判断しやすくなるように生成器を変えます。"],
+    ["Repeat these two steps in turn. The paper suggests training the generator to make the discriminator say \"real\" rather than to lower its \"fake\" score, because this gives stronger gradients early on.", "この 2 つのステップを交互に繰り返します。論文では、学習初期により強い勾配が得られるため、識別器の「偽物」のスコアを下げるのではなく「本物」と言わせるように生成器を学習することを勧めています。"],
+    ["The paper proves that, with enough capacity, the game has a best point where the generator's output matches the real data and the discriminator can only guess with equal odds.", "論文は、十分な表現力があれば、このゲームには生成器の出力が本物のデータと一致し、識別器が五分五分で当てずっぽうに答えるしかなくなる最適な点があることを証明しています。"]
+  ],
+  "results": [
+    ["Simple multilayer networks trained this way produced recognisable samples of handwritten digits (MNIST) and faces (the Toronto Face Database), and rougher samples on CIFAR-10 small photos.", "この方法で学習した単純な多層ネットワークは、手書き数字（MNIST）や顔（Toronto Face Database）の見分けられるサンプルを作り、CIFAR-10 の小さな写真ではより粗いサンプルを作りました。"],
+    ["Measured with an approximate likelihood estimate, the results were competitive with other generative models of the time, though the authors noted this measure is unreliable.", "近似的な尤度の推定で測ると、当時の他の生成モデルと肩を並べる結果でしたが、著者らはこの尺度が当てにならないことも指摘しています。"],
+    ["Sampling needed only one forward pass through the generator, with no Markov chain, so making new examples was fast.", "サンプリングは生成器を 1 回順方向に通すだけでよく、マルコフ連鎖が要らないため、新しい例を素早く作れました。"]
+  ],
+  "why": [
+    "GANs started a wave of work on realistic image creation, from face generators to image-to-image translation and super-resolution. The idea of training one model against another, a learned critic instead of a fixed loss, still appears in many areas, even though diffusion models now lead in image generation.",
+    "GAN は、顔の生成から画像間の変換や超解像まで、リアルな画像生成の研究の波を起こしました。決まった損失の代わりに学習した批評役を使い、あるモデルを別のモデルと競わせて学習するという考えは、画像生成の主役が拡散モデルに移った今も多くの分野に現れます。"
+  ],
+  "limits": [
+    ["Training is unstable: the two networks must stay balanced, and small changes in settings can make learning fail.", "学習が不安定です。2 つのネットワークの釣り合いを保つ必要があり、設定を少し変えただけで学習が失敗することがあります。"],
+    ["The generator can fall into **mode collapse**, producing only a few kinds of output instead of the full variety of the data; the paper already warns about this.", "生成器が**モード崩壊**に陥り、データの多様さ全体ではなく数種類の出力しか作らなくなることがあります。論文でもすでにこの点を警告しています。"],
+    ["There is no explicit probability for each example, which makes the model hard to evaluate and compare.", "各例に対する明示的な確率がないため、モデルの評価や比較が難しくなります。"]
+  ],
+  "next": [
+    ["DCGAN (2015) gave convolutional designs and training tips that made GANs work much better on images.", "DCGAN（2015）は、GAN を画像でずっとうまく動かすための畳み込みの設計と学習のコツを示しました。"],
+    ["Wasserstein GAN (2017) changed the training objective to make learning more stable, and StyleGAN later produced very realistic high-resolution faces.", "Wasserstein GAN（2017）は学習を安定させるために目的関数を変え、後の StyleGAN は非常にリアルな高解像度の顔を生成しました。"],
+    ["Diffusion models such as DDPM (2020) later overtook GANs for most image generation tasks.", "その後、DDPM（2020）などの拡散モデルが、ほとんどの画像生成タスクで GAN を追い越しました。"]
+  ],
+  "read": [
+    ["Start with the introduction's analogy of counterfeiters and police; it explains the whole game in a few lines.", "まず序論にある偽造者と警察のたとえを読みましょう。ゲーム全体が数行で説明されています。"],
+    ["Read the section with the value function and the training algorithm box, and write the two update steps in your own words.", "価値関数と学習アルゴリズムの枠がある節を読み、2 つの更新ステップを自分の言葉で書いてみましょう。"],
+    ["Look at the figure showing how the generator's distribution moves toward the data while the discriminator's curve flattens.", "生成器の分布がデータに近づき、識別器の曲線が平らになっていく様子を示した図を見ます。"],
+    ["Skim the proofs on a first pass, then read the sample images and the list of advantages and disadvantages near the end.", "最初は証明を流し読みし、そのあとサンプル画像と、終わり近くの長所と短所の一覧を読みます。"]
+  ],
+  "terms": [
+    {"t": ["Generator", "生成器"], "d": ["The network that turns random noise into new examples.", "ランダムなノイズを新しい例に変えるネットワーク。"]},
+    {"t": ["Discriminator", "識別器"], "d": ["The network that judges whether an example is real data or made by the generator.", "例が本物のデータか、生成器が作ったものかを判定するネットワーク。"]},
+    {"t": ["Minimax game", "ミニマックスゲーム"], "d": ["A contest where one player tries to make a score as large as possible and the other tries to make it as small as possible.", "一方のプレイヤーがスコアをできるだけ大きくしようとし、もう一方ができるだけ小さくしようとする競い合い。"]},
+    {"t": ["Mode collapse", "モード崩壊"], "d": ["When a generator keeps producing a small set of similar outputs and ignores much of the data's variety.", "生成器が似た出力の小さな集まりばかりを作り、データの多様さの多くを無視してしまう状態。"]},
+    {"t": ["Latent noise", "潜在ノイズ"], "d": ["The random input vector the generator starts from; different vectors give different outputs.", "生成器の出発点となるランダムな入力ベクトル。ベクトルが違えば出力も変わります。"]}
+  ],
+  "quiz": [
+    {"q": ["What does the discriminator learn to do?", "識別器は何をするように学習しますか？"],
+     "o": [["Turn noise into images", "ノイズを画像に変える"], ["Tell real examples from generated ones", "本物の例と生成された例を見分ける"], ["Compress images into codes", "画像を符号に圧縮する"], ["Label images with classes", "画像にクラスのラベルを付ける"]],
+     "a": 1,
+     "e": ["The discriminator scores how likely an example is to be real; the generator tries to fool it.", "識別器は例が本物である確率を採点し、生成器はそれをだまそうとします。"]},
+    {"q": ["At the ideal end point of the game, what does the discriminator output?", "ゲームの理想的な終点で、識別器は何を出力しますか？"],
+     "o": [["Always 1", "常に 1"], ["Always 0", "常に 0"], ["One half for every example, because real and fake look the same", "本物と偽物が同じに見えるので、どの例にも 2 分の 1"], ["The class of the image", "画像のクラス"]],
+     "a": 2,
+     "e": ["When the generator matches the data perfectly, the discriminator can do no better than guessing.", "生成器がデータと完全に一致すると、識別器は当てずっぽう以上のことができません。"]},
+    {"q": ["What is mode collapse?", "モード崩壊とは何ですか？"],
+     "o": [["The generator produces only a few kinds of output", "生成器が数種類の出力しか作らなくなること"], ["The discriminator stops training", "識別器の学習が止まること"], ["The GPU runs out of memory", "GPU のメモリが足りなくなること"], ["The images become too sharp", "画像がくっきりしすぎること"]],
+     "a": 0,
+     "e": ["A collapsed generator can still fool the discriminator for a while but misses most of the data's variety.", "崩壊した生成器はしばらく識別器をだませても、データの多様さの大部分を取りこぼします。"]}
+  ]
+}

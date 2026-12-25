@@ -311,7 +311,7 @@
       }, wait: 3200 },
       { line: 18, say: 'amount は<b>加算可能</b>です：4 グループの合計は ¥' + thousands(SS_GSUM) + 'で、6 件のファクト全体と同じです。単価はそうではありません。平均はとっても、合計はしません。', run: function (a) {
         a.add('ss-res', 'glow');
-        a.set('ss-resl4', '✓ 合計 <b>¥' + thousands(SS_GSUM) + '</b> = 6 件のファクト全体');
+        a.set('ss-resl4', '✓ 合計 <b>¥' + thousands(SS_GSUM) + '</b> = 全 6 件のファクト');
       }, wait: 3200 },
       { line: [8, 24, 25], say: '12-04 から、大阪の店舗は新しい地域 <b>Central</b> の所属になります。<b>タイプ 2</b> の変更では古い行を閉じ、キー 3 を追加します。過去の売上はキー 1 のままなので、先週分は引き続き West として集計されます。', run: function (a) {
         a.rm('ss-res', 'glow');
@@ -450,7 +450,7 @@
       { line: 25, say: '<b>素朴な</b>ロードは単純な INSERT を行い、ウォーターマークは後で別のステップとして保存します。注文 3 がターゲットに<b>2 回</b>入りました。しかも、ウォーターマークを保存する前にジョブがクラッシュします。', run: function (a) {
         a.rm(ilSrc, 'glow dim');
         ilTarget(a, IL_N8, ilDupTone(IL_N8));
-        tone(a, 'il-wm', 'red'); a.set('il-ws', '✗ クラッシュ：まだ ' + IL_WM1);
+        tone(a, 'il-wm', 'red'); a.set('il-ws', '✗ 失敗：まだ ' + IL_WM1);
         ilCount(a, IL_N8, 'red');
         a.show('il-nt'); tone(a, 'il-nt', 'red'); a.text('il-ntt', '単純な INSERT：変更された行が 2 行目になる');
       }, wait: 3800 },

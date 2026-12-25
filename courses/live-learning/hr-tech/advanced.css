@@ -1,0 +1,16 @@
+/* adv lessons: every class and id starts with thrtech- */
+/* access grid (roles x fields) */
+.thrtech-acgrid { grid-template-columns: 96px repeat(5, 1fr); }
+.thrtech-acgrid > div { min-height: 30px; }
+.thrtech-grid .thrtech-gh.thrtech-hot { color: var(--amber); background: color-mix(in srgb, var(--amber) 14%, transparent); }
+.thrtech-cell.thrtech-open { background: color-mix(in srgb, var(--amber) 24%, transparent); color: var(--text); font-weight: 700; }
+.thrtech-cell.thrtech-hotc { box-shadow: inset 0 0 0 2px var(--amber); }
+.thrtech-log .field { font-size: 12px; padding: 4px 8px; }
+/* overtime chart */
+.thrtech-axis { box-sizing: border-box; border-top: 2px solid var(--line-strong); z-index: 2; }
+.thrtech-mid { text-align: center; }
+.thrtech-bar.thrtech-vbar { flex-direction: column; justify-content: flex-start; align-items: center; padding: 4px 0 0; }
+/* AI features */
+.thrtech-feats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.thrtech-feats .chip { font-size: 12px; white-space: normal; }
+.thrtech-feats .chip.thrtech-cut { text-decoration: line-through; opacity: .55; }

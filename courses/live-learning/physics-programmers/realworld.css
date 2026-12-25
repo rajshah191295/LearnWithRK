@@ -1,0 +1,7 @@
+/* Physics for Programmers: Real world lessons. Every class and id starts with tphysicspro-. */
+.tphysicspro-frame {
+  box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 6px;
+  font: 600 11px/1 var(--mono); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--blue)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--blue)) 14%, var(--card));
+}

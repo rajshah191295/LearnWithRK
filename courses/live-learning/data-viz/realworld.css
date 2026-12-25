@@ -1,0 +1,28 @@
+/* Data Visualization track: Real-world lessons. Every class and id starts with tdataviz-.
+ * Shared chart pieces (axes, bars, lines, notes, KPI tiles) live in core.css. */
+
+/* ---------- exec-dashboard ---------- */
+.tdataviz-mess { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.tdataviz-mess .tdataviz-mt {
+  box-sizing: border-box; height: 92px; padding: 8px; border-radius: 8px; border: 1.5px solid var(--line);
+  font: 600 12px/1.3 var(--sans); color: var(--muted);
+  background: repeating-linear-gradient(135deg, var(--card) 0 8px, color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card)) 8px 16px);
+}
+.tdataviz-mt.t0 { --c: var(--red); } .tdataviz-mt.t1 { --c: var(--purple); } .tdataviz-mt.t2 { --c: var(--amber); } .tdataviz-mt.t3 { --c: var(--blue); }
+.tdataviz-r-pad { padding: 10px 0 0 10px; }
+.tdataviz-kpi svg { margin-top: 4px; }
+.tdataviz-badge {
+  width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--accent-ink);
+  font: 800 13px/22px var(--sans); text-align: center; z-index: 5;
+}
+
+/* ---------- chart-postmortem ---------- */
+.tdataviz-r-area { fill: color-mix(in srgb, #009E73 14%, transparent); }
+.tdataviz-sml3 { font: 500 12px/1.4 var(--sans); color: var(--text); margin-top: 8px; }
+
+/* ---------- report-charts-japan ---------- */
+.tdataviz-r-file { font: 600 12px/1.3 var(--mono); padding: 6px 8px; margin-top: 5px; border-radius: 6px; background: color-mix(in srgb, var(--c) 11%, transparent); }
+.tdataviz-r-alt { font: 600 13px/1.5 var(--sans); padding: 6px 8px; border-radius: 6px; background: color-mix(in srgb, var(--c) 11%, transparent); }
+.tdataviz-kpi.red { --c: var(--red); }
+.tdataviz-kpi.green { --c: var(--green); }
+.tdataviz-kpi.gray { --c: var(--gray); }

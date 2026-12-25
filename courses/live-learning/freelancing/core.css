@@ -1,0 +1,89 @@
+/* Freelancing & Consulting track. Shared stage pieces (fz-*, used by all four level files) and the
+ * Foundations lessons (fz1-*). Tone classes (gray/blue/...) set --c; these rules only read it. */
+
+/* ---------- shared pieces ---------- */
+.fz-node { text-align: center; font: 600 13px/1.25 var(--sans); padding: 8px 8px; z-index: 2; }
+.fz-node .hd { margin-bottom: 2px; font-size: 13px; }
+.fz-node small { display: block; font: 500 11.5px/1.25 var(--mono); color: var(--muted); }
+.fz-tok {
+  font: 700 12px/1 var(--mono); padding: 7px 10px; border-radius: 999px; text-align: center; z-index: 6;
+  background: var(--c, var(--accent)); color: var(--badge-ink, #fff); box-shadow: 0 8px 18px -8px var(--c, var(--accent));
+}
+.fz-bar { position: relative; height: 16px; border-radius: 8px; background: var(--surface-2); }
+.fz-bar > i {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 8px;
+  background: var(--c, var(--blue)); transition: width var(--t), background-color var(--t);
+}
+.fz-cap { font: 500 12px/1.35 var(--mono); color: var(--muted); }
+.fz-big { font: 800 26px/1.1 var(--mono); color: var(--text); }
+.fz-line {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  font: 13px/1.3 var(--mono); padding: 5px 8px; border-radius: 7px; margin-top: 4px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent);
+  transition: opacity var(--t), background-color var(--t);
+}
+.fz-line b { white-space: nowrap; }
+.fz-line.fz-hi { background: color-mix(in srgb, var(--c, var(--gray)) 26%, var(--card)); box-shadow: inset 3px 0 0 var(--c, var(--gray)); }
+.fz-off { opacity: .3; }
+.fz-strike { opacity: .45; text-decoration: line-through; text-decoration-color: var(--red); }
+.fz-note { font: 500 13px/1.35 var(--sans); }
+.fz-tag {
+  font: 700 12px/1 var(--mono); text-align: center; padding: 6px 10px; border-radius: 999px; z-index: 5;
+  color: var(--badge-ink, #fff); background: var(--c, var(--gray)); box-shadow: 0 6px 14px -8px var(--c, var(--gray));
+}
+/* vertical column chart: .fz-cols holds .fz-colw (one per column); bar height via --h */
+.fz-colw { position: absolute; bottom: 0; }
+.fz-colw > i {
+  position: absolute; left: 0; right: 0; bottom: 0; height: var(--h, 0px); border-radius: 6px 6px 0 0;
+  background: color-mix(in srgb, var(--c, var(--blue)) 75%, var(--card)); border: 2px solid var(--c, var(--blue));
+  transition: height var(--t), background-color var(--t), border-color var(--t);
+}
+.fz-axis { border-top: 2px solid var(--line-strong); }
+.fz-dash { border-top: 2px dashed var(--c, var(--red)); z-index: 4; }
+.fz-dash span {
+  position: absolute; right: 0; top: -20px; font: 700 11.5px/1 var(--mono); color: var(--c, var(--red)); white-space: nowrap;
+}
+
+/* ---------- 1. the independent loop ---------- */
+#fz1-lp-emp .fz-line { justify-content: flex-start; }
+.fz1-ring { stroke-width: 2.4; }
+.fz1-week { display: flex; height: 26px; border-radius: 8px; overflow: visible; margin-top: 8px; }
+.fz1-week span { display: block; height: 100%; transition: width var(--t); }
+.fz1-week span:first-child { border-radius: 8px 0 0 8px; }
+.fz1-week span:last-child { border-radius: 0 8px 8px 0; }
+.fz1-leg { display: grid; grid-template-columns: 1fr; gap: 3px; margin-top: 8px; font: 12px/1.3 var(--mono); }
+.fz1-leg i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.fz1-model { margin-top: 6px; font: 13px/1.3 var(--sans); }
+.fz1-model b { display: inline-block; min-width: 96px; font-family: var(--mono); }
+
+/* ---------- 2. billable hours ---------- */
+.fz1-grid { display: grid; grid-template-columns: repeat(13, 20px); gap: 4px; margin-top: 4px; }
+.fz1-cell {
+  width: 20px; height: 20px; border-radius: 5px; background: color-mix(in srgb, var(--green) 70%, var(--card));
+  border: 1.5px solid var(--green); transition: background-color var(--t), border-color var(--t), opacity var(--t);
+}
+.fz1-cell.fz1-vac { background: color-mix(in srgb, var(--amber) 35%, var(--card)); border-color: var(--amber); }
+.fz1-cell.fz1-hol { background: color-mix(in srgb, var(--purple) 35%, var(--card)); border-color: var(--purple); }
+.fz1-cell.fz1-sick { background: color-mix(in srgb, var(--red) 35%, var(--card)); border-color: var(--red); }
+.fz1-hours { position: relative; height: 34px; border-radius: 9px; background: var(--surface-2); }
+.fz1-seg {
+  position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center;
+  font: 700 12px/1 var(--mono); color: var(--badge-ink, #fff); background: var(--c); transition: opacity var(--t);
+}
+.fz1-seg:first-child { border-radius: 9px 0 0 9px; }
+.fz1-seg:last-child { border-radius: 0 9px 9px 0; }
+.fz1-cmp { display: grid; grid-template-columns: 170px 1fr 70px; align-items: center; gap: 10px; margin-top: 8px; font: 13px/1.2 var(--mono); }
+.fz1-cmp b { text-align: right; }
+
+/* ---------- 3. floor rate ---------- */
+.fz1-blk {
+  display: flex; flex-direction: column; justify-content: center; text-align: center; box-sizing: border-box;
+  font: 700 13px/1.2 var(--mono); border-radius: 8px; border: 2px solid var(--c); color: var(--text);
+  background: color-mix(in srgb, var(--c) 22%, var(--card)); transition: top var(--t), height var(--t), opacity var(--t);
+}
+.fz1-blk small { font: 500 11px/1.2 var(--mono); color: var(--muted); }
+.fz1-div { font: 800 20px/1.2 var(--mono); text-align: center; }
+.fz1-scale { position: relative; height: 14px; border-radius: 7px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--red) 40%, var(--card)), color-mix(in srgb, var(--amber) 40%, var(--card)), color-mix(in srgb, var(--green) 45%, var(--card))); }
+.fz1-pin { position: absolute; top: -6px; width: 4px; height: 26px; border-radius: 2px; background: var(--c); transform: translateX(-2px); }
+.fz1-pinl { position: absolute; top: 24px; transform: translateX(-50%); font: 600 11.5px/1.25 var(--mono); text-align: center; white-space: nowrap; }

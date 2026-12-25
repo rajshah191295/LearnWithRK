@@ -1,0 +1,79 @@
+{
+  "id": "raft",
+  "kind": "paper",
+  "year": 2014,
+  "authors": "Ongaro & Ousterhout",
+  "org": "Stanford University",
+  "venue": "USENIX ATC 2014",
+  "url": "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
+  "family": "systems",
+  "builds": ["paxos"],
+  "tracks": ["distributed-systems", "system-design", "db-internals"],
+  "title": ["In Search of an Understandable Consensus Algorithm", "In Search of an Understandable Consensus Algorithm（Raft）"],
+  "short": ["Raft", "Raft"],
+  "one": [
+    "A consensus algorithm can be designed mainly for understandability, and Raft, built that way with a strong leader and a few clear rules, gives the same safety as Paxos while being easier to learn and to implement.",
+    "合意アルゴリズムは理解しやすさを第一に設計でき、そうして強いリーダーと少数の明確な規則で作られた Raft は、Paxos と同じ安全性を保ちながら、学ぶのも実装するのも容易であることを示しました。"
+  ],
+  "problem": [
+    "Paxos was the standard consensus algorithm, but students and engineers found it hard to understand. Its core decides only one value, and the paper leaves out much of what a real replicated log needs. As a result, each production system built its own unproven variant.",
+    "Paxos は標準的な合意アルゴリズムでしたが、学生も技術者も理解に苦しんでいました。その中心は 1 つの値を決めるだけで、実際の複製ログに必要なことの多くが論文に書かれていません。その結果、本番のシステムはそれぞれ証明のない独自の変種を作っていました。"
+  ],
+  "idea": [
+    "Make understandability the main design goal. Split consensus into separate parts, **leader election**, **log replication** and **safety**, and shrink the number of states to think about. All new entries flow from one leader to the followers, never the other way.",
+    "理解しやすさを設計の主な目標にします。合意を**リーダー選出**、**ログ複製**、**安全性**という別々の部分に分け、考えるべき状態の数を減らします。新しいエントリはすべて 1 人のリーダーからフォロワーへ流れ、逆向きには流れません。"
+  ],
+  "how": [
+    ["Each server is a **follower**, a **candidate** or the **leader**. Time is split into numbered **terms**, and each term has at most one leader.", "各サーバーは**フォロワー**、**候補者**、**リーダー**のどれかです。時間は番号付きの**ターム**に分かれ、各タームのリーダーは高々 1 人です。"],
+    ["A follower that hears nothing from a leader for a randomised timeout becomes a candidate, starts a new term and asks the others for votes. A majority of votes makes it leader. Random timeouts make split votes rare.", "一定のランダムなタイムアウトの間リーダーから何も届かないフォロワーは候補者になり、新しいタームを始めて他のサーバーに投票を求めます。過半数の票を得るとリーダーになります。タイムアウトがランダムなので、票が割れることはまれです。"],
+    ["The leader appends each client command to its log and sends it to followers. Every message names the entry just before the new ones; a follower rejects it if its log does not match there, and the leader steps back until the logs agree.", "リーダーはクライアントのコマンドを自分のログに追加し、フォロワーに送ります。各メッセージは新しいエントリの直前のエントリを示し、フォロワーはそこで自分のログが一致しなければ拒否します。リーダーはログが一致するまでさかのぼります。"],
+    ["An entry is committed once the leader has stored it on a majority. A server only votes for a candidate whose log is at least as up to date as its own, so a new leader always holds every committed entry.", "リーダーがエントリを過半数に保存した時点で、そのエントリはコミットされます。サーバーは自分のログと少なくとも同じくらい新しいログを持つ候補者にだけ投票するので、新しいリーダーは必ずコミット済みのエントリをすべて持っています。"],
+    ["Cluster membership changes go through a transition phase called **joint consensus**, where decisions need majorities of both the old and the new set. Old log entries are trimmed by taking snapshots.", "クラスタのメンバー変更は、**共同合意（joint consensus）**という移行段階を通ります。この間の決定には古い集合と新しい集合の両方の過半数が必要です。古いログのエントリはスナップショットを取って削除します。"]
+  ],
+  "results": [
+    ["In a user study with students at two universities, most participants scored higher on a quiz about Raft than on one about Paxos, and most said Raft was easier to implement and explain.", "2 つの大学の学生を対象としたユーザー調査で、参加者の多くは Paxos よりも Raft の理解度テストで高い点を取り、多くが Raft のほうが実装も説明も容易だと答えました。"],
+    ["The authors gave a safety argument and a formal specification, and showed by experiment that randomised timeouts let a new leader be elected quickly after a crash.", "著者は安全性の論証と形式仕様を示し、ランダムなタイムアウトによってクラッシュ後すぐに新しいリーダーが選ばれることを実験で示しました。"],
+    ["Its performance is similar to Multi-Paxos with a stable leader, since both need one round trip to a majority per command.", "どちらもコマンドごとに過半数との 1 往復を必要とするので、性能は安定したリーダーを持つ Multi-Paxos と同程度です。"]
+  ],
+  "why": [
+    "Raft became the most widely used consensus algorithm in new systems. etcd, which stores the state of Kubernetes clusters, Consul, CockroachDB and TiKV all use it. Its clear rules mean that many engineers can read, test and reason about the code that keeps their data consistent.",
+    "Raft は新しいシステムで最も広く使われる合意アルゴリズムになりました。Kubernetes クラスタの状態を保存する etcd、Consul、CockroachDB、TiKV はいずれも Raft を使っています。規則が明確なので、多くの技術者がデータの一貫性を守るコードを読み、テストし、推論できます。"
+  ],
+  "limits": [
+    ["Every write goes through the single leader, which limits throughput and adds a hop for clients far from it.", "すべての書き込みが 1 人のリーダーを通るので、スループットが制限され、リーダーから遠いクライアントには余分な経路が加わります。"],
+    ["While a new leader is being elected, the cluster cannot accept writes, usually for a short pause.", "新しいリーダーを選んでいる間、クラスタは書き込みを受け付けられません。通常は短い停止です。"],
+    ["Like Paxos, it handles crashed machines but not machines that lie or act maliciously.", "Paxos と同じく、クラッシュしたマシンには対応しますが、嘘をつくマシンや悪意のあるマシンには対応しません。"]
+  ],
+  "next": [
+    ["Ongaro's PhD thesis extended the design, including a simpler way to change membership one server at a time.", "Ongaro の博士論文は設計を拡張し、サーバーを 1 台ずつ変えるより簡単なメンバー変更の方法などを加えました。"],
+    ["Production systems added features such as pre-vote, leader leases and learner nodes to cut needless elections and speed up reads.", "本番のシステムは、不要な選挙を減らし読み取りを速くするために、pre-vote、リーダーリース、学習者ノードなどの機能を加えました。"],
+    ["Multi-Raft designs, used in databases like CockroachDB and TiKV, run many Raft groups side by side to spread load.", "CockroachDB や TiKV のようなデータベースで使われる Multi-Raft の設計は、負荷を分散するために多数の Raft グループを並べて動かします。"]
+  ],
+  "read": [
+    ["Start with the one-page summary figure that lists the state each server keeps and the rules for each message. Keep it open while you read.", "各サーバーが持つ状態と各メッセージの規則を 1 ページにまとめた図から始めましょう。読む間ずっと開いておきます。"],
+    ["Read the sections on leader election and log replication, and step through the figure that shows how follower logs can differ from the leader's.", "リーダー選出とログ複製の節を読み、フォロワーのログがリーダーのログとどう食い違いうるかを示す図を一つずつ追いましょう。"],
+    ["Read the safety section on why the voting rule keeps committed entries.", "投票の規則がなぜコミット済みのエントリを守るのかを述べた安全性の節を読みます。"],
+    ["Try an interactive Raft visualisation, then implement it yourself, for example in a course lab, using the summary figure as your checklist.", "Raft の対話型の可視化を試してから、要約の図をチェックリストにして、たとえば講義の演習で自分で実装してみましょう。"]
+  ],
+  "terms": [
+    {"t": ["Term", "ターム"], "d": ["A numbered period of time in Raft; each term begins with an election and has at most one leader.", "Raft の番号付きの期間。各タームは選挙で始まり、リーダーは高々 1 人です。"]},
+    {"t": ["Leader election", "リーダー選出"], "d": ["The process of choosing one server to coordinate all writes.", "すべての書き込みを取りまとめる 1 台のサーバーを選ぶ手続き。"]},
+    {"t": ["Replicated log", "複製ログ"], "d": ["An ordered list of commands copied to every server, so each can apply them in the same order.", "全サーバーにコピーされる順序付きのコマンドの列。各サーバーが同じ順序で適用できます。"]},
+    {"t": ["Commit", "コミット"], "d": ["The point at which an entry is stored on a majority and is guaranteed never to be lost or changed.", "エントリが過半数に保存され、失われたり変わったりしないことが保証された時点。"]},
+    {"t": ["Heartbeat", "ハートビート"], "d": ["A regular, often empty, message from the leader that tells followers it is still alive.", "リーダーがまだ生きていることをフォロワーに伝える、定期的でしばしば空のメッセージ。"]}
+  ],
+  "quiz": [
+    {"q": ["Why does Raft use randomised election timeouts?", "Raft がランダムな選挙タイムアウトを使うのはなぜですか？"],
+     "o": [["To save power", "電力を節約するため"], ["So servers rarely start elections at the same moment and split the vote", "サーバーが同時に選挙を始めて票が割れることがめったに起きないように"], ["To encrypt votes", "票を暗号化するため"], ["Because clocks are always wrong", "時計は常に狂っているから"]],
+     "a": 1,
+     "e": ["One server usually times out first, wins the vote and sends heartbeats before others try.", "たいてい 1 台が最初にタイムアウトして票を得て、他が試す前にハートビートを送ります。"]},
+    {"q": ["When is a log entry committed?", "ログのエントリがコミットされるのはいつですか？"],
+     "o": [["When the leader writes it locally", "リーダーが自分のログに書いたとき"], ["When every server has it", "すべてのサーバーが持ったとき"], ["When the leader has stored it on a majority of servers", "リーダーがそれを過半数のサーバーに保存したとき"], ["When the client confirms it", "クライアントが確認したとき"]],
+     "a": 2,
+     "e": ["A majority is enough, because any future leader must win votes from a majority that overlaps this one.", "過半数で十分です。将来のリーダーは、これと重なる過半数から票を得なければならないからです。"]},
+    {"q": ["What was Raft's main design goal?", "Raft の主な設計目標は何でしたか？"],
+     "o": [["Understandability", "理解しやすさ"], ["Tolerating malicious servers", "悪意のあるサーバーへの耐性"], ["Using no leader", "リーダーを使わないこと"], ["The highest possible throughput", "可能な限り高いスループット"]],
+     "a": 0,
+     "e": ["The authors chose each design option by asking which one would be easier to explain and reason about.", "著者は、どちらが説明しやすく推論しやすいかを基準に、それぞれの設計の選択をしました。"]}
+  ]
+}

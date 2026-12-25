@@ -1,0 +1,67 @@
+/* User Research track, Foundations stage visuals (core.js). Every class and id starts with uxr1-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it. */
+.uxr1-off { display: none !important; }
+.uxr1-cap { font: 500 12px/1.3 var(--mono); color: var(--muted); margin-top: 8px; }
+.uxr1-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* assumption rows */
+.uxr1-claim { font: italic 500 13px/1.3 var(--sans); color: var(--muted); margin-bottom: 4px; }
+.uxr1-arow {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  font: 500 13px/1.25 var(--sans); padding: 6px 8px; margin-top: 5px; border-radius: 8px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, transparent); transition: box-shadow var(--t);
+}
+.uxr1-arow.uxr1-hit { box-shadow: 0 0 0 2px var(--red); }
+.uxr1-st {
+  flex: none; font: 700 11.5px/1 var(--mono); padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+  color: var(--badge-ink); background: var(--c, var(--gray)); transition: background-color var(--t);
+}
+
+/* avatars */
+.uxr1-avs { display: flex; gap: 10px; margin-top: 6px; }
+.uxr1-av {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font: 700 13px var(--mono); font-style: normal;
+  border: 2px solid var(--purple); background: color-mix(in srgb, var(--purple) 12%, var(--card)); color: var(--text);
+  transition: background-color var(--t), border-color var(--t);
+}
+.uxr1-av.uxr1-done { border-color: var(--green); background: color-mix(in srgb, var(--green) 18%, var(--card)); }
+
+/* speech bubble */
+.uxr1-bub {
+  box-sizing: border-box; padding: 9px 12px; border-radius: 12px;
+  font: 500 13.5px/1.35 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .5);
+}
+
+/* bars */
+.uxr1-brow { display: flex; align-items: center; gap: 8px; margin-top: 7px; font: 500 12.5px/1.2 var(--sans); }
+.uxr1-brow > span { flex: none; width: 92px; color: var(--muted); }
+.uxr1-brow > b { flex: none; width: 46px; text-align: right; font: 700 13px var(--mono); }
+.uxr1-track { flex: 1; height: 14px; border-radius: 7px; background: color-mix(in srgb, var(--text) 8%, transparent); position: relative; }
+.uxr1-fill {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 7px;
+  background: var(--c, var(--accent)); transition: width calc(.9s / var(--spd)) ease;
+}
+
+/* methods map */
+.uxr1-axl { font: 700 11.5px/1.2 var(--mono); color: var(--muted); letter-spacing: .03em; }
+.uxr1-axl.uxr1-r { text-align: right; }
+.uxr1-meth {
+  box-sizing: border-box; padding: 8px 10px; border-radius: 12px; text-align: center;
+  border: 2px solid var(--c); background: color-mix(in srgb, var(--c) 12%, var(--card));
+}
+.uxr1-meth b { display: block; font: 700 13.5px/1.25 var(--sans); color: var(--text); }
+.uxr1-meth small { display: block; font: 500 12px/1.25 var(--sans); color: var(--muted); }
+.uxr1-qcard {
+  box-sizing: border-box; padding: 7px 10px; border-radius: 10px; z-index: 5;
+  font: 600 12.5px/1.3 var(--sans); color: var(--text);
+  border: 2px dashed var(--c); background: color-mix(in srgb, var(--c) 10%, var(--card));
+}
+
+/* question / answer rows */
+.uxr1-qt { font: 500 13.5px/1.35 var(--sans); color: var(--text); min-height: 36px; }
+.uxr1-depth { display: flex; align-items: center; gap: 8px; margin-top: 6px; font: 600 11px var(--mono); color: var(--muted); }
+.uxr1-depth .uxr1-track { height: 8px; }
+.uxr1-depth .uxr1-fill { background: var(--c, var(--gray)); }

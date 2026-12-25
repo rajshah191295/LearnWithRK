@@ -1,0 +1,25 @@
+/* Renewable Energy track: Intermediate visuals (forecast, monitoring, KPIs). Every class and id starts with rnw-.
+ * Shared pieces (bars, lines, chips, notes) live in core.css. */
+
+/* ---------- 5. forecast ---------- */
+.rnw-ln.rnw-dash { stroke-width: 2.6; opacity: .9; }
+.rnw-err { transition: opacity var(--t); opacity: .8; }
+.rnw-short { fill: var(--red); } .rnw-long { fill: var(--green); }
+.rnw-legend { position: absolute; right: 14px; top: 10px; display: flex; gap: 12px; font: 600 12px var(--mono); }
+.rnw-k { display: inline-flex; align-items: center; gap: 5px; color: var(--text); transition: opacity var(--t); }
+.rnw-k::before { content: ''; width: 16px; height: 4px; border-radius: 2px; background: var(--c); }
+.rnw-k.hidden { opacity: 0; }
+.rnw-kb { --c: var(--blue); } .rnw-ka { --c: var(--amber); }
+.rnw-cloudbox { z-index: 5; }
+.rnw-cloud { position: relative; width: 84px; height: 34px; margin-top: 18px; border-radius: 20px; background: #cbd5e1; box-shadow: 0 6px 16px -6px rgba(0,0,0,.45); }
+.rnw-cloud::before, .rnw-cloud::after { content: ''; position: absolute; border-radius: 50%; background: #cbd5e1; }
+.rnw-cloud::before { width: 38px; height: 38px; left: 12px; top: -20px; }
+.rnw-cloud::after { width: 30px; height: 30px; left: 40px; top: -13px; }
+.rnw-big { font: 800 20px/1.3 var(--mono); color: var(--red); }
+
+/* ---------- 6. monitoring: region boxes reuse the shared .region style ---------- */
+#rnw-m2-vol .rnw-sm, #rnw-m2-tech .rnw-sm { text-align: center; }
+
+/* ---------- 7. KPIs ---------- */
+.rnw-wfb { fill: var(--amber); }
+.field.rnw-good { background: color-mix(in srgb, var(--green) 24%, var(--card)); box-shadow: inset 3px 0 0 var(--green); }

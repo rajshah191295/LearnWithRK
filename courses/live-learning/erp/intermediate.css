@@ -1,0 +1,45 @@
+/* ERP Basics — Intermediate lessons (intermediate.js). Every class and id starts with terp-.
+ * Shared stage styles live in core.css. */
+
+/* document chain (order to cash, procure to pay) */
+.terp-chain { box-sizing: border-box; }
+.terp-chain b { font-size: 13px; }
+.terp-chain small { white-space: normal; }
+.terp-chain.terp-done { --c: var(--green); }
+.terp-chain.terp-stop { --c: var(--red); border-color: var(--red); box-shadow: 0 0 0 4px color-mix(in srgb, var(--red) 18%, transparent); }
+
+/* journal entry / table */
+.terp-je { display: grid; grid-template-columns: 34px 1fr auto auto; gap: 4px 10px; font: 500 12.5px/1.3 var(--mono); margin-top: 4px; }
+.terp-je i { font-style: normal; color: var(--muted); }
+.terp-je span { color: var(--text); }
+.terp-je em { font-style: normal; color: var(--text); text-align: right; white-space: nowrap; }
+.terp-je .terp-cr { padding-left: 14px; }
+.terp-je .terp-sum { border-top: 1.5px solid var(--line-strong); padding-top: 3px; font-weight: 700; }
+.terp-tb { display: grid; grid-template-columns: 1fr auto auto; gap: 3px 14px; font: 500 12.5px/1.3 var(--mono); margin-top: 4px; }
+.terp-tb i { font-style: normal; color: var(--muted); }
+.terp-tb em { font-style: normal; color: var(--text); text-align: right; min-width: 80px; }
+.terp-tb .terp-sum { border-top: 1.5px solid var(--line-strong); padding-top: 3px; font-weight: 700; }
+.terp-tb .terp-hi { color: var(--accent); font-weight: 700; }
+
+/* event list */
+.terp-ev { display: flex; flex-direction: column; gap: 5px; }
+.terp-ev div { font: 500 12.5px/1.3 var(--sans); padding: 5px 8px; border-radius: 8px; color: var(--muted);
+  background: color-mix(in srgb, var(--gray) 10%, transparent); border: 1.5px solid transparent; }
+.terp-ev div.terp-now { color: var(--text); font-weight: 700; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.terp-ev div.terp-past { color: var(--text); }
+
+/* stock layers (inventory valuation) */
+.terp-layer { box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 6px;
+  font: 700 12px/1 var(--mono); color: var(--text); white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 40%, var(--card)); border: 1.5px solid var(--c, var(--gray)); }
+.terp-used { box-sizing: border-box; border-radius: 6px; z-index: 4; border: 1.5px dashed var(--muted);
+  background: repeating-linear-gradient(45deg, var(--card) 0 6px, color-mix(in srgb, var(--muted) 30%, var(--card)) 6px 12px);
+  transition: width var(--t), opacity var(--t), transform var(--t); }
+.terp-tb.terp-tb2 { grid-template-columns: 1fr auto; }
+.terp-mv { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; font: 500 12.5px/1.3 var(--mono); margin-top: 4px; }
+.terp-mv i { font-style: normal; color: var(--muted); }
+.terp-mv span { color: var(--text); }
+.terp-mv em { font-style: normal; color: var(--text); text-align: right; }
+.terp-mv .terp-out { color: var(--red); }
+.terp-mv .terp-in { color: var(--green); }
+.terp-mv .terp-now { color: var(--accent); font-weight: 700; }

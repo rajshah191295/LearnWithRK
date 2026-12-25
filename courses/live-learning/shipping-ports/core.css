@@ -1,0 +1,117 @@
+/* Shipping & Ports track: shared stage styles (used by all four level files) + Foundations lessons.
+ * Every class and id in this track starts with shp (shp- shared, shp1- core, shp2- mid, shp3- adv, shp4- pro).
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* ---------- text ---------- */
+.shp-li { font: 500 13px/1.35 var(--sans); color: var(--text); padding: 5px 9px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); white-space: normal; }
+.shp-li b { color: var(--text); font-weight: 700; }
+.shp-li.shp-ok { background: color-mix(in srgb, var(--green) 16%, transparent); }
+.shp-li.shp-bad { background: color-mix(in srgb, var(--red) 14%, transparent); }
+.shp-card { box-sizing: border-box; }
+.shp-card .hd { white-space: normal; }
+.shp-cap { font: 600 13px/1.3 var(--mono); color: var(--muted); white-space: normal; }
+.shp-ax { font: 500 11.5px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.shp-c { text-align: center; }
+.shp-r { text-align: right; }
+.shp-tag {
+  box-sizing: border-box; text-align: center; font: 600 12.5px/1.3 var(--mono); padding: 5px 10px; border-radius: 999px; z-index: 6;
+  color: var(--text); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card)); white-space: normal;
+}
+.shp-tag b { color: var(--c, var(--text)); }
+.shp-big { font: 800 26px/1.1 var(--sans); color: var(--c, var(--text)); letter-spacing: -.02em; }
+.shp-moral span { font-size: 15px; }
+
+/* ---------- boxes ---------- */
+.shp-node {
+  box-sizing: border-box; border-radius: 12px; z-index: 3;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; padding: 4px 6px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.shp-node b { font: 700 13px/1.2 var(--sans); color: var(--text); }
+.shp-node small { font: 500 11.5px/1.25 var(--mono); color: var(--muted); }
+.shp-node .shp-ico { font-size: 20px; line-height: 1; }
+.shp-node.shp-on {
+  border-color: var(--c, var(--gray));
+  background: color-mix(in srgb, var(--c, var(--gray)) 18%, var(--card));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--gray)) 16%, transparent), 0 10px 22px -14px rgba(15, 20, 40, .55);
+}
+.shp-node.shp-dim { opacity: .3; }
+.shp-zone {
+  box-sizing: border-box; border-radius: 12px; border: 1.5px dashed var(--line-strong);
+  background: color-mix(in srgb, var(--c, var(--gray)) 6%, transparent);
+  display: flex; flex-direction: column; align-items: center; padding-top: 6px; text-align: center;
+}
+.shp-zone b { font: 700 13px/1.2 var(--sans); color: var(--text); }
+.shp-zone small { font: 500 11px/1.25 var(--mono); color: var(--muted); padding: 0 4px; }
+.shp-zone.shp-on { border-style: solid; border-color: var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 15%, transparent); }
+.shp-sea { box-sizing: border-box; border-radius: 14px; background: color-mix(in srgb, var(--blue) 12%, transparent); border: 1.5px solid color-mix(in srgb, var(--blue) 30%, transparent); }
+.shp-land { box-sizing: border-box; border-radius: 14px; background: color-mix(in srgb, var(--amber) 9%, transparent); border: 1.5px solid color-mix(in srgb, var(--amber) 30%, transparent); }
+.shp-tok {
+  box-sizing: border-box; z-index: 9; border-radius: 6px; display: flex; align-items: center; justify-content: center; gap: 4px;
+  font: 700 11.5px/1.1 var(--mono); color: var(--text); text-align: center; padding: 2px 5px;
+  background: color-mix(in srgb, var(--c, var(--amber)) 30%, var(--card)); border: 2px solid var(--c, var(--amber));
+  box-shadow: 0 8px 16px -10px rgba(15, 20, 40, .6);
+}
+.shp-tok.item { transition: left calc(1.1s / var(--spd)) cubic-bezier(.4, 0, .2, 1), top calc(1.1s / var(--spd)) cubic-bezier(.4, 0, .2, 1), opacity var(--t), transform var(--t), background-color var(--t), border-color var(--t); }
+.shp-dot {
+  box-sizing: border-box; z-index: 5; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font: 700 11px/1 var(--mono); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--blue)) 25%, var(--card)); border: 2px solid var(--c, var(--blue));
+}
+.shp-dot.shp-on { background: color-mix(in srgb, var(--c, var(--blue)) 60%, var(--card)); }
+.shp-dot.item { transition: left calc(1.2s / var(--spd)) ease-in-out, top calc(1.2s / var(--spd)) ease-in-out, opacity var(--t), transform var(--t), background-color var(--t), border-color var(--t); }
+.shp-svg { display: block; width: 100%; height: auto; }
+.shp-svg .hull { fill: color-mix(in srgb, var(--c, var(--blue)) 55%, var(--card)); stroke: var(--c, var(--blue)); stroke-width: 1.5; }
+.shp-svg .deck { fill: color-mix(in srgb, var(--c, var(--blue)) 20%, var(--card)); stroke: var(--c, var(--blue)); stroke-width: 1; }
+.shp-svg .bx { stroke: var(--card); stroke-width: 1; }
+.shp-svg .b0 { fill: var(--blue); } .shp-svg .b1 { fill: var(--amber); } .shp-svg .b2 { fill: var(--green); } .shp-svg .b3 { fill: var(--red); } .shp-svg .b4 { fill: var(--purple); }
+.shp-svg .pipe { stroke: var(--c, var(--blue)); stroke-width: 2; fill: none; }
+.shp-svg .sea { fill: none; stroke: color-mix(in srgb, var(--blue) 50%, transparent); stroke-width: 1.5; }
+
+/* ---------- bars and charts ---------- */
+.shp-blab { display: flex; align-items: center; justify-content: flex-end; font: 600 12.5px/1.15 var(--sans); color: var(--text); text-align: right; }
+.shp-bar {
+  box-sizing: border-box; border-radius: 6px; display: flex; align-items: center; justify-content: flex-end; padding: 0 7px; overflow: visible;
+  background: color-mix(in srgb, var(--c, var(--gray)) 42%, var(--card)); border: 1.5px solid var(--c, var(--gray));
+  transition: width var(--t), height var(--t), left var(--t), top var(--t), opacity var(--t), transform var(--t);
+}
+.shp-bar span { font: 700 12px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.shp-bar.shp-out { background: transparent; border-style: dashed; }
+.shp-seg {
+  box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 4px;
+  font: 600 11.5px/1.15 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 34%, var(--card)); border: 1.5px solid var(--c, var(--gray));
+  transition: width var(--t), height var(--t), left var(--t), top var(--t), opacity var(--t), transform var(--t);
+}
+.shp-tbl { border-collapse: collapse; width: 100%; font: 500 12.5px/1.3 var(--sans); color: var(--text); }
+.shp-tbl th { font: 600 11.5px/1.2 var(--mono); color: var(--muted); text-align: left; padding: 3px 6px; border-bottom: 1.5px solid var(--line); }
+.shp-tbl td { padding: 4px 6px; border-bottom: 1px solid var(--line); }
+.shp-tbl td.shp-n, .shp-tbl th.shp-n { text-align: right; font-family: var(--mono); white-space: nowrap; }
+.shp-tbl tr.shp-bad td { color: var(--red); font-weight: 700; }
+.shp-tbl tr.shp-ok td { color: var(--green); font-weight: 700; }
+.wire.shp-wr { stroke: var(--red); }
+.wire.shp-wg { stroke: var(--green); }
+.wire.shp-wb { stroke: var(--blue); }
+.wire.shp-wa { stroke: var(--amber); }
+.wire.shp-wl { stroke: var(--muted); }
+.wire.shp-thick { stroke-width: 3.5; }
+
+/* ---------- core lessons (shp1-) ---------- */
+.shp1-ship { box-sizing: border-box; }
+.shp1-ship .shp-svg { margin: 2px 0 6px; }
+.shp1-cargo { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.shp1-cargo .chip { font-size: 11.5px; padding: 4px 8px; }
+.shp1-box {
+  box-sizing: border-box; border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--c, var(--blue)) 40%, var(--card)) 0 9px, color-mix(in srgb, var(--c, var(--blue)) 28%, var(--card)) 9px 12px);
+  border: 2px solid var(--c, var(--blue)); font: 700 13px/1.2 var(--mono); color: var(--text); text-align: center;
+}
+.shp1-box small { font: 500 11px/1.2 var(--mono); color: var(--text); }
+.shp1-port { box-sizing: border-box; z-index: 4; border-radius: 999px; padding: 3px 8px; font: 600 11.5px/1.2 var(--mono); text-align: center; color: var(--text);
+  background: var(--card); border: 1.5px solid var(--line-strong); white-space: nowrap; }
+.shp1-fill { box-sizing: border-box; border-radius: 8px; height: 100%; display: flex; align-items: center; justify-content: flex-end; padding: 0 8px;
+  background: color-mix(in srgb, var(--green) 45%, var(--card)); border: 1.5px solid var(--green); font: 700 12px/1 var(--mono); color: var(--text);
+  transition: width var(--t); }
+.shp1-chain { box-sizing: border-box; font: 600 11.5px/1.2 var(--sans); }

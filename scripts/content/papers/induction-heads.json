@@ -1,0 +1,78 @@
+{
+  "id": "induction-heads",
+  "kind": "paper",
+  "year": 2022,
+  "authors": "Olsson et al.",
+  "org": "Anthropic",
+  "venue": "Transformer Circuits Thread",
+  "url": "https://arxiv.org/abs/2209.11895",
+  "family": "interpretability",
+  "builds": ["attention", "gpt3"],
+  "tracks": ["ai-safety", "llm", "neural"],
+  "title": ["In-context Learning and Induction Heads", "In-context Learning and Induction Heads（文脈内学習と帰納ヘッド）"],
+  "short": ["Induction heads", "帰納ヘッド"],
+  "one": [
+    "A simple two-head circuit that copies patterns from earlier in the text, the induction head, forms suddenly during training, and the paper argues it may be the main mechanism behind much of in-context learning.",
+    "文中の前に出てきたパターンを写す、2 つのヘッドからなる単純な回路である帰納ヘッドが学習中に突然形成されること、そしてそれが文脈内学習の大部分を支える主な仕組みかもしれないことを論じました。"
+  ],
+  "problem": [
+    "Large language models get better at predicting later words in a long text by using what appeared earlier: they learn from the context itself. This **in-context learning** is central to how models like GPT-3 follow examples in a prompt, but nobody knew what inside the network made it happen.",
+    "大規模言語モデルは、長い文章では前に出てきた内容を使って、後の単語をよりうまく予測できるようになります。つまり文脈そのものから学ぶのです。この**文脈内学習**は、GPT-3 のようなモデルがプロンプト内の例に従う仕組みの中心ですが、ネットワークの内部の何がそれを起こしているのかは誰にもわかっていませんでした。"
+  ],
+  "idea": [
+    "Look for a specific circuit called an **induction head**. When the current token is A, it searches back for an earlier A, looks at the token B that came right after it, and predicts B again: [A][B] … [A] → [B]. It needs two attention heads in different layers working together. The authors then collect several lines of evidence that these heads drive in-context learning.",
+    "**帰納ヘッド**と呼ばれる特定の回路を探します。現在のトークンが A のとき、前に出てきた A を探し、その直後にあったトークン B を見て、もう一度 B を予測します。つまり [A][B] … [A] → [B] です。これには、異なる層にある 2 つの注意ヘッドが協力する必要があります。著者たちは、これらのヘッドが文脈内学習を動かしていることを示す証拠をいくつもの角度から集めました。"
+  ],
+  "how": [
+    ["Measure in-context learning simply: how much lower the loss is on a token late in the context (around the 500th) than on one early in it (around the 50th).", "文脈内学習を単純に測ります。文脈の後ろのほう（500 番目あたり）のトークンの損失が、前のほう（50 番目あたり）のトークンの損失よりどれだけ低いかです。"],
+    ["Find induction heads by behaviour: on repeated random token sequences, they attend to the token after the previous copy and raise its probability.", "振る舞いから帰納ヘッドを見つけます。ランダムなトークンの並びを繰り返したとき、前のコピーで次に来たトークンに注意を向け、その確率を上げるヘッドです。"],
+    ["Explain the mechanism: a **previous-token head** in an earlier layer writes 'the token before me was A' into each position, and the induction head uses that to find where A appeared before.", "仕組みを説明します。前の層の**直前トークンヘッド**が各位置に「自分の直前のトークンは A だった」という情報を書き込み、帰納ヘッドはそれを使って A が前に出てきた位置を見つけます。"],
+    ["Train many models of different sizes, from small attention-only models to large ones with MLP layers, and track loss and heads over the course of training.", "注意だけの小さなモデルから MLP 層を持つ大きなモデルまで、さまざまな規模のモデルを学習させ、学習の途中の損失とヘッドを追跡します。"],
+    ["Test the link with interventions: change the architecture so the circuit can form earlier, and remove the heads in small models to see what is lost.", "介入によって関係を検証します。回路がより早く形成できるように構造を変えたり、小さなモデルでヘッドを取り除いて何が失われるかを見たりします。"]
+  ],
+  "results": [
+    ["Early in training, every model went through a short **phase change**: induction heads appeared, and in-context learning ability jumped at the same moment, visible as a bump in the loss curve.", "学習の初期に、どのモデルも短い**相転移**を経ました。帰納ヘッドが現れ、それと同じ時期に文脈内学習の能力が急に伸び、損失の曲線にはこぶとして見えました。"],
+    ["An architecture change that makes induction heads easier to form moved the phase change earlier, and removing induction heads in small models removed most of their in-context learning.", "帰納ヘッドを形成しやすくする構造の変更で相転移が早まり、小さなモデルで帰納ヘッドを取り除くと文脈内学習の大部分が失われました。"],
+    ["In large models, induction heads also did fuzzier, more abstract copying, such as following a pattern across languages, which suggests they do more than literal copying.", "大きなモデルでは、帰納ヘッドは言語をまたいでパターンをたどるなど、より曖昧で抽象的な写し取りもしていました。これは単純な文字どおりのコピー以上のことをしている可能性を示します。"]
+  ],
+  "why": [
+    "It was one of the first convincing links between a specific, understandable circuit and a broad model ability. It also showed that abilities can appear suddenly during training, which matters for safety: we want to know what a model can do before it surprises us.",
+    "特定の理解できる回路と、モデルの幅広い能力を結び付けた、最初の説得力ある例の 1 つでした。また、能力が学習中に突然現れうることも示しました。モデルが私たちを驚かせる前に何ができるかを知りたい、という安全性の観点から重要な点です。"
+  ],
+  "limits": [
+    ["The strongest, causal evidence comes from small models; for large models the evidence is mostly correlational.", "最も強い因果的な証拠は小さなモデルから得られたもので、大きなモデルについては主に相関的な証拠です。"],
+    ["Induction heads probably do not explain all in-context learning, especially in large models with MLP layers.", "帰納ヘッドで文脈内学習のすべてを説明できるわけではないでしょう。特に MLP 層を持つ大きなモデルではそうです。"],
+    ["The heads were defined by behaviour, so a head can pass the test while doing other things too.", "ヘッドは振る舞いで定義されているので、テストに合格しても他のこともしている場合があります。"]
+  ],
+  "next": [
+    ["Towards Monosemanticity (2023) tackled the MLP layers, using sparse autoencoders to find interpretable features.", "Towards Monosemanticity（2023）は MLP 層に取り組み、スパースオートエンコーダで解釈しやすい特徴を見つけました。"],
+    ["Later circuit studies traced larger behaviours, such as indirect object identification and multi-step reasoning, through many heads and features.", "後の回路研究は、間接目的語の特定や多段階の推論のような、より大きな振る舞いを、多くのヘッドや特徴を通してたどりました。"]
+  ],
+  "read": [
+    ["Read 'A Mathematical Framework for Transformer Circuits' (2021) first, or at least its part on induction heads; this paper builds on it.", "先に「A Mathematical Framework for Transformer Circuits」（2021）、少なくとも帰納ヘッドの部分を読みましょう。この論文はその上に成り立っています。"],
+    ["Start with the overview of the phase change and the loss-curve plots.", "相転移の概要と、損失の曲線のグラフから始めましょう。"],
+    ["Read the summary of the lines of evidence and note which are causal and which are only correlational.", "証拠の各系統をまとめた部分を読み、どれが因果的でどれが相関的にとどまるかを書き留めましょう。"],
+    ["Try the induction pattern yourself: repeat a random sequence in a prompt and watch a model continue it.", "自分で帰納パターンを試しましょう。プロンプトでランダムな並びを繰り返し、モデルがそれを続ける様子を見てください。"]
+  ],
+  "terms": [
+    {"t": ["In-context learning", "文脈内学習"], "d": ["A model using information earlier in its input to predict better later on, without any weight updates.", "重みを更新せずに、入力の前のほうの情報を使って後の予測を良くすること。"]},
+    {"t": ["Induction head", "帰納ヘッド"], "d": ["An attention head that finds an earlier copy of the current token and predicts the token that followed it.", "現在のトークンが前に出てきた箇所を見つけ、その後に続いたトークンを予測する注意ヘッド。"]},
+    {"t": ["Circuit", "回路"], "d": ["A small group of model parts, such as heads and neurons, that together carry out one understandable function.", "ヘッドやニューロンなど、モデルの少数の部品が協力して 1 つの理解できる働きをするまとまり。"]},
+    {"t": ["Phase change", "相転移"], "d": ["A short period in training when a model's behaviour changes sharply rather than gradually.", "学習の中で、モデルの振る舞いが徐々にではなく急に変わる短い期間。"]},
+    {"t": ["Mechanistic interpretability", "機械論的解釈可能性"], "d": ["Research that reverse-engineers a neural network into understandable parts and algorithms.", "ニューラルネットワークを、理解できる部品とアルゴリズムへ逆に分解して読み解く研究。"]}
+  ],
+  "quiz": [
+    {"q": ["What does an induction head do?", "帰納ヘッドは何をしますか？"],
+     "o": [["Translates text", "テキストを翻訳する"], ["Finds an earlier copy of the current token and predicts what followed it", "現在のトークンが前に出てきた箇所を見つけ、その後に続いたものを予測する"], ["Counts the words in a sentence", "文の単語数を数える"], ["Removes noise from images", "画像からノイズを取り除く"]],
+     "a": 1,
+     "e": ["The pattern is [A][B] … [A] → [B].", "パターンは [A][B] … [A] → [B] です。"]},
+    {"q": ["What happens during the phase change?", "相転移の間に何が起こりますか？"],
+     "o": [["The model forgets everything", "モデルがすべてを忘れる"], ["Training stops", "学習が止まる"], ["Induction heads form and in-context learning jumps at the same time", "帰納ヘッドが形成され、同時に文脈内学習が急に伸びる"], ["The model doubles in size", "モデルの大きさが倍になる"]],
+     "a": 2,
+     "e": ["The timing match, seen as a bump in the loss curve, is one key line of evidence.", "損失の曲線のこぶとして見える時期の一致が、重要な証拠の 1 つです。"]},
+    {"q": ["Where is the paper's causal evidence strongest?", "この論文の因果的な証拠が最も強いのはどこですか？"],
+     "o": [["In small, attention-only models", "注意だけの小さなモデル"], ["In the largest models", "最大級のモデル"], ["In image models", "画像モデル"], ["In human brains", "人間の脳"]],
+     "a": 0,
+     "e": ["In small models the heads can be removed and studied fully; large models give mostly correlational evidence.", "小さなモデルではヘッドを取り除いて十分に調べられますが、大きなモデルでは主に相関的な証拠です。"]}
+  ]
+}

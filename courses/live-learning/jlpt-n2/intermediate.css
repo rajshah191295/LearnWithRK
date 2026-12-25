@@ -1,0 +1,60 @@
+/* JLPT N2 track — Intermediate (intermediate.js) stage visuals. Every class and id starts with tjlptn2-mid-. */
+
+/* 1. ばかりか: two steps and an arrow */
+.tjlptn2-mid-step { border-radius: 10px 10px 0 0; background: linear-gradient(180deg, color-mix(in srgb, var(--line-strong) 55%, transparent), color-mix(in srgb, var(--line-strong) 15%, transparent)); }
+.tjlptn2-mid-wire { pointer-events: none; }
+.tjlptn2-mid-wire .wire { stroke: var(--purple); stroke-width: 3; }
+.tjlptn2-mid-reg { position: relative; display: flex; justify-content: space-between; align-items: center; font: 600 12px/1 var(--sans); color: var(--muted); padding: 6px 0; }
+.tjlptn2-mid-reg i { position: absolute; left: 80px; right: 80px; top: 50%; height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--green), var(--blue), var(--purple)); }
+.tjlptn2-mid-rev { display: grid; grid-template-columns: 1fr 130px 1fr; gap: 10px; align-items: center; }
+.tjlptn2-mid-rev s { text-decoration-thickness: 2px; text-decoration-color: var(--red); }
+.tjlptn2-mid-flip { text-align: center; font: 800 20px/1.2 var(--sans); color: var(--red); }
+.tjlptn2-mid-flip small { display: block; font: 600 11.5px/1.2 var(--sans); color: var(--muted); }
+
+/* 2. わけ: arrow, group of five, the meter */
+.tjlptn2-mid-arrow { font: 800 30px/1 var(--sans); color: var(--muted); text-align: center; }
+.tjlptn2-mid-group { display: flex; gap: 14px; justify-content: center; margin: 10px 0 4px; }
+.tjlptn2-mid-dot {
+  display: inline-flex; align-items: center; justify-content: center; width: 72px; height: 72px; border-radius: 50%;
+  font: 700 15px/1 var(--sans); color: var(--text); opacity: .25; transform: scale(.85);
+  border: 3px solid color-mix(in srgb, var(--c) 70%, transparent); background: color-mix(in srgb, var(--c) 16%, var(--card));
+  transition: opacity var(--t), transform var(--t);
+}
+.tjlptn2-mid-dot.tjlptn2-on { opacity: 1; transform: scale(1); }
+.tjlptn2-mid-meter { height: 100px; }
+.tjlptn2-mid-track { position: absolute; left: 20px; right: 20px; bottom: 30px; height: 10px; border-radius: 6px; background: linear-gradient(90deg, var(--green), var(--amber), var(--red)); opacity: .75; }
+.tjlptn2-mid-ticks { position: absolute; left: 0; right: 0; bottom: 0; height: 22px; }
+.tjlptn2-mid-ticks span { position: absolute; transform: translateX(-50%); font: 700 13px/1.2 var(--sans); color: var(--text); white-space: nowrap; }
+.tjlptn2-mid-ends { display: flex; justify-content: space-between; font: 600 12px/1.2 var(--sans); color: var(--muted); padding: 0 20px; }
+.tjlptn2-mid-ptr { height: 18px; }
+.tjlptn2-mid-ptr::before { content: ''; position: absolute; left: 0; top: 0; border-left: 9px solid transparent; border-right: 9px solid transparent; border-top: 16px solid var(--text); }
+.tjlptn2-mid-big { display: block; font: 800 26px/1.2 var(--mono); color: var(--text); }
+
+/* 3. certainty: scale chips over a track */
+#tjlptn2-mid-n-me { height: 74px; }
+.tjlptn2-mid-scale { position: relative; height: 40px; }
+.tjlptn2-mid-scale .chip { position: absolute; top: 4px; transform: translateX(-50%); font: 700 13px/1.1 var(--sans); transition: box-shadow var(--t), background-color var(--t); }
+.tjlptn2-mid-scale .chip.tjlptn2-on { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 40%, transparent); background: color-mix(in srgb, var(--c) 30%, var(--card)); }
+#tjlptn2-mid-n-me .tjlptn2-mid-track { bottom: 14px; }
+.tjlptn2-mid-plan { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.tjlptn2-mid-plan span { text-align: center; padding: 8px 12px; border-radius: 10px; font: 700 15px/1.3 var(--sans); background: color-mix(in srgb, var(--gray) 12%, transparent); }
+.tjlptn2-mid-plan span.green { background: color-mix(in srgb, var(--green) 20%, transparent); }
+.tjlptn2-mid-plan small { display: block; font: 500 11.5px/1.2 var(--sans); color: var(--muted); }
+.tjlptn2-mid-plan i { font: 800 20px/1 var(--sans); font-style: normal; color: var(--muted); }
+.tjlptn2-mid-shops { display: flex; gap: 16px; justify-content: center; margin: 6px 0 8px; }
+.tjlptn2-mid-shop { width: 110px; text-align: center; padding: 6px; border-radius: 10px; border: 2px solid color-mix(in srgb, var(--c) 60%, transparent); background: color-mix(in srgb, var(--c) 10%, var(--card)); }
+.tjlptn2-mid-shop b { display: block; font: 700 15px/1.2 var(--sans); }
+.tjlptn2-mid-shop small { display: block; font: 500 11.5px/1.2 var(--sans); color: var(--muted); }
+.tjlptn2-mid-shop i { display: block; font: 800 20px/1.2 var(--sans); font-style: normal; color: var(--c); }
+
+/* 4. keigo: two zones, a speech line, pattern label */
+.tjlptn2-mid-zone {
+  box-sizing: border-box; border-radius: 16px; border: 2px dashed color-mix(in srgb, var(--c) 45%, transparent);
+  background: color-mix(in srgb, var(--c) 6%, transparent); padding: 8px 12px;
+}
+.tjlptn2-mid-zone span { display: block; font: 600 12px/1.2 var(--sans); color: var(--c); }
+.tjlptn2-mid-zone b { display: block; font: 800 16px/1.3 var(--sans); color: var(--text); }
+.tjlptn2-mid-say { text-align: center; }
+.tjlptn2-mid-say::after { display: none; }
+.tjlptn2-mid-pat { display: block; font: 700 13px/1.3 var(--mono); color: var(--c); margin-bottom: 2px; }
+#tjlptn2-mid-k-me, #tjlptn2-mid-k-bo, #tjlptn2-mid-k-cl { z-index: 3; }

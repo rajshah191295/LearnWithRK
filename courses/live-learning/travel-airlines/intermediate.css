@@ -1,0 +1,5 @@
+/* Travel & Airlines: Intermediate lessons (prefix tvl-). Shared styles are in core.css. */
+.tvl-tile { box-sizing: border-box; padding: 8px 10px; }
+.tvl-tile .hd { font-size: 12.5px; margin-bottom: 2px; }
+.tvl-kv { font: 800 22px/1.15 var(--sans); color: var(--text); }
+.tvl-kf { font: 500 11px/1.25 var(--mono); color: var(--muted); white-space: normal; margin-top: 2px; }

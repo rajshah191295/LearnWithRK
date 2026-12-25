@@ -1,0 +1,54 @@
+/* Strategy & Business Models — Advanced stage visuals (advanced.js). Every class and id starts with stm3-. */
+.stm3-cap { font: 700 13px/1.2 var(--mono); color: var(--muted); }
+.stm3-r { text-align: right; }
+.stm3-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.stm3-lbl { font: 700 12px/1 var(--mono); color: var(--muted); }
+
+/* ---------- VRIO ---------- */
+.stm3-gate { text-align: center; font: 600 11.5px/1.25 var(--sans); color: var(--muted); }
+.stm3-gate b { display: block; font: 800 16px/1.1 var(--mono); color: var(--text); }
+.stm3-gate.stm3-on b { color: var(--accent); }
+.stm3-gline { background: repeating-linear-gradient(180deg, var(--line-strong) 0 6px, transparent 6px 12px); opacity: .7; }
+.stm3-res { box-sizing: border-box; display: flex; align-items: center; padding: 6px 10px; font: 600 12.5px/1.2 var(--sans); color: var(--text); }
+.stm3-mark { box-sizing: border-box; border-radius: 8px; text-align: center; font: 800 15px/22px var(--sans); color: var(--c); background: color-mix(in srgb, var(--c) 16%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c) 55%, transparent); z-index: 2; }
+.stm3-tok { box-sizing: border-box; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent); z-index: 3; }
+.stm3-tok.stm3-stop { background: var(--red); box-shadow: 0 0 0 4px color-mix(in srgb, var(--red) 25%, transparent); opacity: 0; }
+.stm3-tok.stm3-win { background: var(--green); box-shadow: 0 0 0 5px color-mix(in srgb, var(--green) 30%, transparent); opacity: 0; }
+.stm3-res-tag { box-sizing: border-box; padding: 6px 10px; border-radius: 999px; text-align: center; font: 700 12px/1.2 var(--mono); color: var(--badge-ink); background: var(--c); }
+
+/* ---------- platforms ---------- */
+.stm3-side { text-align: center; font: 700 12.5px/1 var(--mono); color: var(--c); }
+.wire.stm3-match { stroke: color-mix(in srgb, var(--purple) 55%, transparent); stroke-width: 1.4; }
+.wire.stm3-loop { stroke: var(--amber); stroke-width: 2.2; }
+.wire.stm3-bypass { stroke: var(--red); stroke-width: 2.2; }
+.stm3-node { box-sizing: border-box; border-radius: 50%; text-align: center; font: 700 15px/24px var(--sans); color: var(--c); background: color-mix(in srgb, var(--c) 18%, var(--card)); border: 2px solid var(--c); z-index: 2; }
+.stm3-hub { text-align: center; z-index: 3; }
+.stm3-hub b { display: block; font: 800 16px/1.2 var(--sans); color: var(--c); }
+.stm3-hub small { font: 500 11px/1.2 var(--mono); color: var(--muted); }
+.stm3-warn { text-align: center; font: 700 12.5px/1.25 var(--sans); color: var(--red); padding: 6px 8px; border-radius: 10px; border: 1.5px dashed var(--red); background: color-mix(in srgb, var(--red) 10%, var(--card)); z-index: 3; }
+.stm3-badge { text-align: center; font: 700 11.5px/1.2 var(--mono); color: var(--badge-ink); background: var(--c); padding: 5px 8px; border-radius: 999px; z-index: 3; }
+.stm3-badge2 { text-align: center; font: 700 12px/1.2 var(--mono); color: var(--purple); padding: 4px 8px; border-radius: 999px; border: 1.5px dashed var(--purple); background: var(--card); z-index: 3; }
+.stm3-tot { font-weight: 700; }
+.stm3-eq { font: 500 12px/1.45 var(--mono); color: var(--text); }
+.stm3-eq b { color: var(--c); }
+
+/* ---------- LTV / CAC ---------- */
+.stm3-kpi { box-sizing: border-box; padding: 8px 12px; }
+.stm3-kpi .field { margin-top: 3px; padding: 4px 8px; }
+.stm3-ltv b { color: var(--blue); }
+.stm3-cac b { color: var(--red); }
+.stm3-chart { border-radius: 14px; background: color-mix(in srgb, var(--surface-2, #eef0f6) 55%, transparent); }
+.wire.stm3-axis { stroke: var(--muted); stroke-width: 1.6; }
+.wire.stm3-l-ltv { stroke: var(--blue); stroke-width: 1.8; }
+.wire.stm3-l-ltv2 { stroke: var(--amber); stroke-width: 1.8; }
+.wire.stm3-l-cac { stroke: var(--red); stroke-width: 2.4; }
+.wire.stm3-l-cur { stroke: var(--green); stroke-width: 2.8; }
+.wire.stm3-l-cur2 { stroke: var(--amber); stroke-width: 2.8; }
+.wire.stm3-l-pb, .wire.stm3-l-pb2 { stroke: var(--muted); stroke-width: 1.4; }
+.stm3-tick { font: 500 11px/1 var(--mono); color: var(--muted); text-align: center; }
+.stm3-ll { font: 700 11.5px/1.25 var(--mono); padding: 2px 4px; border-radius: 5px; background: color-mix(in srgb, var(--stage) 85%, transparent); }
+.stm3-c-ltv { color: var(--blue); }
+.stm3-c-ltv2 { color: var(--amber); }
+.stm3-c-cac { color: var(--red); }
+.stm3-c-cur { color: var(--green); }
+.stm3-c-cur2 { color: var(--amber); }

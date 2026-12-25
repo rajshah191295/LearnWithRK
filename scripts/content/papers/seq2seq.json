@@ -1,0 +1,77 @@
+{
+  "id": "seq2seq",
+  "kind": "paper",
+  "year": 2014,
+  "authors": "Sutskever, Vinyals & Le",
+  "org": "Google",
+  "venue": "NeurIPS 2014 (then called NIPS)",
+  "url": "https://arxiv.org/abs/1409.3215",
+  "family": "deep-learning",
+  "builds": ["backprop"],
+  "tracks": ["nlp", "neural", "llm"],
+  "title": ["Sequence to Sequence Learning with Neural Networks", "Sequence to Sequence Learning with Neural Networks"],
+  "short": ["Seq2seq", "Seq2seq"],
+  "one": [
+    "One neural network read a whole sentence into a single vector and a second network wrote the translation from it, reaching quality close to the best phrase-based systems of the time.",
+    "1 つのニューラルネットワークが文全体を 1 本のベクトルに読み込み、もう 1 つのネットワークがそこから訳文を書くことで、当時最良のフレーズベース翻訳に近い品質に届くことを示しました。"
+  ],
+  "problem": [
+    "Deep networks were good at tasks with a fixed-size input and output, such as classifying an image. Translation is different: the input and the output are sequences of different, unknown lengths. Machine translation was done by large statistical systems with many hand-built parts.",
+    "深層ネットワークは、画像分類のように入力と出力の大きさが決まった問題を得意としていました。翻訳は違い、入力も出力も長さがばらばらで事前にわからない系列です。機械翻訳は、多くの手作りの部品からなる大きな統計的システムで行われていました。"
+  ],
+  "idea": [
+    "Use two **LSTM** networks. The **encoder** reads the source sentence word by word and ends with one fixed-size vector that sums it up. The **decoder** starts from that vector and produces the target sentence one word at a time until it outputs an end-of-sentence token. The whole thing is trained end to end on sentence pairs.",
+    "2 つの **LSTM** ネットワークを使います。**エンコーダ**は原文を 1 語ずつ読み、文をまとめた固定長のベクトルを 1 本作ります。**デコーダ**はそのベクトルから出発し、文末記号を出すまで訳文を 1 語ずつ生成します。全体を文の対でまとめて学習します。"
+  ],
+  "how": [
+    ["Turn every word into a vector and feed the source sentence into a deep LSTM, one word per step.", "各単語をベクトルにし、原文を 1 ステップに 1 語ずつ深い LSTM に入れます。"],
+    ["Keep the LSTM's final hidden state as the summary vector of the whole sentence.", "LSTM の最後の隠れ状態を、文全体をまとめたベクトルとして使います。"],
+    ["A second deep LSTM starts from that state and predicts the next target word, feeding each word it outputs back in as the next input.", "2 つめの深い LSTM がその状態から出発して次の訳語を予測し、出した語を次の入力として戻します。"],
+    ["**Reverse the order of the source words** before feeding them in, so the first source words sit close to the first target words; this made learning much easier.", "入力する前に**原文の語順を逆にします**。すると原文の最初の語が訳文の最初の語の近くに来て、学習がずっと楽になりました。"],
+    ["At test time, use a small **beam search** that keeps a few of the most likely partial translations at each step.", "テスト時には小さな**ビームサーチ**を使い、各ステップで確率の高い途中の訳をいくつか残します。"]
+  ],
+  "results": [
+    ["On the WMT 2014 English→French task, an ensemble of deep LSTMs scored about 34.8 BLEU, above a phrase-based statistical baseline of about 33.3.", "WMT 2014 の英→仏タスクで、深い LSTM のアンサンブルは BLEU で約 34.8 を出し、フレーズベースの統計的なベースライン（約 33.3）を上回りました。"],
+    ["Using the LSTM to re-rank the statistical system's candidate translations raised the score further, close to the best published result then.", "LSTM で統計的システムの訳の候補を並べ替えると、スコアはさらに上がり、当時の最高記録に近づきました。"],
+    ["Contrary to expectations, the model handled long sentences well, which the authors credit largely to reversing the input.", "予想に反して長い文もうまく扱えました。著者らはその主な理由を入力の反転にあると考えています。"]
+  ],
+  "why": [
+    "The encoder–decoder pattern became the basic shape of neural translation, summarisation, speech recognition and chatbots. It led directly to attention and then to the Transformer, which kept the encoder–decoder idea but changed what is inside.",
+    "エンコーダ・デコーダという形は、ニューラル翻訳、要約、音声認識、チャットボットの基本形になりました。これがそのまま注意機構へ、さらに Transformer へとつながりました。Transformer はエンコーダ・デコーダの考え方を残しつつ、中身を変えたものです。"
+  ],
+  "limits": [
+    ["Squeezing a whole sentence into one fixed-size vector loses detail, especially for long or complex sentences.", "文全体を 1 本の固定長ベクトルに押し込むため、特に長く複雑な文では細かい情報が失われます。"],
+    ["LSTMs process words one after another, so training is slow and hard to run in parallel.", "LSTM は単語を順番に処理するため、学習が遅く、並列化しにくいです。"],
+    ["A fixed vocabulary meant rare words were replaced by an unknown-word token.", "語彙が固定なので、まれな語は「未知語」の記号に置き換えられました。"]
+  ],
+  "next": [
+    ["Bahdanau, Cho and Bengio (2014) added attention, letting the decoder look back at every source word instead of one summary vector.", "Bahdanau、Cho、Bengio（2014）は注意機構を加え、デコーダが 1 本の要約ベクトルではなく原文のすべての語を見返せるようにしました。"],
+    ["The Transformer (2017) kept the encoder–decoder shape but replaced the LSTMs with attention.", "Transformer（2017）はエンコーダ・デコーダの形を保ちつつ、LSTM を注意機構に置き換えました。"]
+  ],
+  "read": [
+    ["Start with the small diagram near the beginning that shows the input sentence, the end token and the output sentence.", "まず冒頭近くにある、入力文・文末記号・出力文を示した小さな図を見ましょう。"],
+    ["Read the part on reversing the source sentence and the authors' guess about why it helps.", "原文の反転と、それがなぜ効くのかについての著者の推測を述べた部分を読みます。"],
+    ["Look at the 2D projections of the sentence vectors, which show that similar meanings end up close together.", "文ベクトルを 2 次元に投影した図を見ると、意味の近い文が近くに集まることがわかります。"],
+    ["Skim the training details, then read the results table against the statistical baseline.", "学習の詳細は流し読みし、統計的なベースラインと比べた結果の表を読みます。"]
+  ],
+  "terms": [
+    {"t": ["Encoder–decoder", "エンコーダ・デコーダ"], "d": ["A pair of networks: one turns the input into an internal representation, the other turns that into the output.", "2 つのネットワークの組。一方が入力を内部表現に変え、もう一方がそれを出力に変えます。"]},
+    {"t": ["LSTM", "LSTM"], "d": ["A recurrent network with gates that decide what to remember and forget, so it can keep information over many steps.", "何を覚え何を忘れるかを決めるゲートを持つ再帰型ネットワークで、多くのステップにわたって情報を保てます。"]},
+    {"t": ["Beam search", "ビームサーチ"], "d": ["A decoding method that keeps the few best partial outputs at each step instead of only the single best one.", "各ステップで最良の 1 つだけでなく、上位いくつかの途中出力を残して進める生成方法。"]},
+    {"t": ["BLEU", "BLEU"], "d": ["A score that measures how many word sequences a machine translation shares with human reference translations.", "機械翻訳が人の参照訳と単語の並びをどれだけ共有しているかを測るスコア。"]}
+  ],
+  "quiz": [
+    {"q": ["In this model, how does the decoder get information about the source sentence?", "このモデルで、デコーダはどうやって原文の情報を受け取りますか？"],
+     "o": [["It reads the source again word by word", "原文をもう一度 1 語ずつ読む"], ["From one fixed-size vector made by the encoder", "エンコーダが作った 1 本の固定長ベクトルから"], ["From a phrase table", "フレーズ表から"], ["From a dictionary lookup", "辞書を引いて"]],
+     "a": 1,
+     "e": ["The encoder's final state is the only link between the two networks, which is also the model's main bottleneck.", "エンコーダの最後の状態が 2 つのネットワークをつなぐ唯一の経路で、これがモデルの主なボトルネックでもあります。"]},
+    {"q": ["What simple trick made training much easier?", "学習をずっと楽にした簡単な工夫は何ですか？"],
+     "o": [["Using a larger vocabulary", "語彙を大きくする"], ["Removing the decoder", "デコーダを取り除く"], ["Reversing the order of the source words", "原文の語順を逆にする"], ["Training on images", "画像で学習する"]],
+     "a": 2,
+     "e": ["Reversal puts the first source words near the first target words, creating many short-range links for learning.", "反転すると原文の最初の語が訳文の最初の語の近くに来て、学習しやすい短い距離のつながりが多くできます。"]},
+    {"q": ["Which later idea removed the single-vector bottleneck?", "後に 1 本のベクトルというボトルネックを取り除いた考え方はどれですか？"],
+     "o": [["Attention over all encoder states", "エンコーダの全状態への注意"], ["Dropout", "ドロップアウト"], ["Bigger beam size", "ビーム幅の拡大"], ["Word2vec", "word2vec"]],
+     "a": 0,
+     "e": ["Attention lets the decoder look back at every source position at each step.", "注意機構により、デコーダは各ステップで原文のすべての位置を見返せます。"]}
+  ]
+}

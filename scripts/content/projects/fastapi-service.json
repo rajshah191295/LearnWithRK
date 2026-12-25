@@ -1,0 +1,82 @@
+{
+  "id": "fastapi-service",
+  "group": "intermediate",
+  "level": "intermediate",
+  "school": "software",
+  "hours": 30,
+  "stack": ["Python", "FastAPI", "Pydantic", "SQLAlchemy", "PostgreSQL", "pytest", "Docker", "Docker Compose"],
+  "skills": [
+    ["REST API design", "REST API の設計"],
+    ["Data validation", "データの検証"],
+    ["Automated testing", "自動テスト"],
+    ["Containers", "コンテナ"],
+    ["Database migrations", "データベースのマイグレーション"]
+  ],
+  "title": ["REST API with FastAPI, tests and Docker", "FastAPI・テスト・Docker で作る REST API"],
+  "summary": [
+    "A small, well-tested REST API for a book library, built with FastAPI, checked with pytest and run anywhere with Docker.",
+    "本の貸し出し管理用の小さな REST API を FastAPI で作り、pytest でしっかりテストし、Docker でどこでも動かせるようにします。"
+  ],
+  "learn": [
+    ["Define request and response shapes with Pydantic models and get validation for free", "Pydantic のモデルでリクエストとレスポンスの形を定義し、検証を自動で行う"],
+    ["Organise an API into routers, a service layer and a database layer", "API をルーター、サービス層、データベース層に分けて整理する"],
+    ["Change the database schema safely with Alembic migrations", "Alembic のマイグレーションでデータベースの構造を安全に変える"],
+    ["Write fast, isolated tests with `pytest` and FastAPI’s `TestClient`", "`pytest` と FastAPI の `TestClient` で、速く独立したテストを書く"],
+    ["Package the app and its database with a `Dockerfile` and Docker Compose", "`Dockerfile` と Docker Compose でアプリとデータベースをまとめる"]
+  ],
+  "build": [
+    ["CRUD endpoints for books and members", "本と会員の CRUD エンドポイント"],
+    ["Borrow and return endpoints that refuse to lend a book that is already out", "貸し出し中の本は貸さない、貸し出し・返却のエンドポイント"],
+    ["Paging and filtering on list endpoints, such as `?author=` and `?limit=`", "一覧のページ分けと絞り込み（`?author=`、`?limit=` など）"],
+    ["Consistent error responses with the right status codes (400, 404, 409, 422)", "正しいステータスコード（400、404、409、422）でそろったエラーレスポンス"],
+    ["Interactive docs at `/docs`, generated from the code", "コードから生成される `/docs` の対話型ドキュメント"],
+    ["A test suite and a one-command start with `docker compose up`", "テスト一式と、`docker compose up` 1 つでの起動"]
+  ],
+  "before": ["sql", "devops", "git"],
+  "steps": [
+    {"t": ["Design the resources", "リソースを設計する"],
+     "d": ["List the resources (books, members, loans), their fields and the rules, such as “a book can have only one open loan”. Write the endpoint table with methods, paths and status codes.",
+           "リソース（本、会員、貸し出し）とその項目、「1 冊の本に未返却の貸し出しは 1 件だけ」などのルールを書き出します。メソッド、パス、ステータスコードを含むエンドポイントの表を作ります。"]},
+    {"t": ["First endpoint and tests", "最初のエンドポイントとテスト"],
+     "d": ["Set up a virtual environment, install FastAPI and Uvicorn, and build `GET /health`. Write its first test with `TestClient` and run `pytest`. From here on, write the test with each endpoint.",
+           "仮想環境を作り、FastAPI と Uvicorn を入れ、`GET /health` を作ります。`TestClient` で最初のテストを書き、`pytest` を実行します。ここからは、エンドポイントごとにテストも一緒に書きます。"]},
+    {"t": ["Models and database", "モデルとデータベース"],
+     "d": ["Define SQLAlchemy tables and separate Pydantic schemas for input and output. Use SQLite while developing. Create the tables with an Alembic migration, not with `create_all`.",
+           "SQLAlchemy の表と、入力用・出力用で分けた Pydantic のスキーマを定義します。開発中は SQLite を使います。表は `create_all` ではなく Alembic のマイグレーションで作ります。"]},
+    {"t": ["CRUD and business rules", "CRUD と業務ルール"],
+     "d": ["Build the book and member endpoints, then borrow and return. Put the rules in a service module, not in the route functions. Test the unhappy paths: missing ids give 404, lending a lent book gives 409.",
+           "本と会員のエンドポイントを作り、次に貸し出しと返却を作ります。ルールはルート関数ではなくサービス用のモジュールに置きます。うまくいかない場合もテストします。存在しない ID は 404、貸し出し中の本の貸し出しは 409 です。"]},
+    {"t": ["Isolate the tests", "テストを独立させる"],
+     "d": ["Use a pytest fixture that gives each test a fresh database and override FastAPI’s database dependency with `app.dependency_overrides`. Tests must pass in any order. Add `pytest-cov` and aim for 80% coverage or more.",
+           "テストごとに新しいデータベースを渡す pytest のフィクスチャを作り、`app.dependency_overrides` で FastAPI のデータベース依存を差し替えます。テストはどの順番でも通るようにします。`pytest-cov` を加え、カバレッジ 80% 以上を目指します。"]},
+    {"t": ["Containerise", "コンテナ化する"],
+     "d": ["Write a `Dockerfile` using a slim Python base image, installing dependencies before copying code so builds are cached. Add a `compose.yaml` with the API and PostgreSQL, and run migrations on start.",
+           "slim 版の Python ベースイメージを使い、コードより先に依存パッケージを入れてビルドのキャッシュが効く `Dockerfile` を書きます。API と PostgreSQL を含む `compose.yaml` を加え、起動時にマイグレーションを実行します。"]},
+    {"t": ["Check and document", "確認して文書化する"],
+     "d": ["Run `docker compose up` on a clean machine or after `docker system prune`, and walk through `/docs`. Add Ruff for linting and a GitHub Actions workflow that runs the tests on every push.",
+           "まっさらな環境か `docker system prune` の後で `docker compose up` を実行し、`/docs` で一通り操作します。Lint 用に Ruff を加え、push のたびにテストを実行する GitHub Actions のワークフローを作ります。"]}
+  ],
+  "done": [
+    ["`docker compose up` starts the API and database with no manual steps", "`docker compose up` だけで、手作業なしに API とデータベースが起動する"],
+    ["Sending a book with a missing title returns 422 with a clear field error", "タイトルのない本を送ると、どの項目かが分かるエラーとともに 422 が返る"],
+    ["Borrowing a book that is already out returns 409", "貸し出し中の本を借りようとすると 409 が返る"],
+    ["`pytest` passes in random order (with `pytest-randomly`), and coverage is at least 80%", "`pytest` が順不同（`pytest-randomly` を使用）でも通り、カバレッジが 80% 以上"],
+    ["Every endpoint appears in `/docs` with example request and response bodies", "すべてのエンドポイントが、リクエストとレスポンスの例付きで `/docs` に表示される"]
+  ],
+  "pitfalls": [
+    ["Using one Pydantic model for input and output, so clients can set fields like `id` or see internal fields. Keep separate schemas.", "入力と出力に同じ Pydantic のモデルを使い、クライアントが `id` などを設定できたり内部の項目が見えたりすること。スキーマは分けます。"],
+    ["Tests that share one database and depend on each other’s data. Give each test a fresh database.", "1 つのデータベースを共有し、互いのデータに依存するテスト。テストごとに新しいデータベースを使います。"],
+    ["Copying the whole project before `pip install` in the `Dockerfile`, so every code change reinstalls all packages.", "`Dockerfile` で `pip install` の前にプロジェクト全体をコピーし、コードを変えるたびに全パッケージを入れ直すこと。"],
+    ["Hard-coding the database URL. Read it from an environment variable with `pydantic-settings`.", "データベースの URL を直書きすること。`pydantic-settings` で環境変数から読みます。"]
+  ],
+  "stretch": [
+    ["API key or OAuth2 password-flow login for write endpoints", "書き込み系のエンドポイントに API キーまたは OAuth2 パスワードフローの認証"],
+    ["Switch to async database access with `asyncpg` and compare", "`asyncpg` で非同期のデータベースアクセスに切り替えて比べる"],
+    ["Structured JSON logs with a request id on every line", "すべての行にリクエスト ID を持つ構造化 JSON ログ"],
+    ["A load test with Locust and a note on the results", "Locust で負荷テストを行い、結果をまとめる"]
+  ],
+  "show": [
+    "In the README, show the endpoint table, a screenshot of `/docs`, the coverage number and the single command to run it. Add the CI badge and a short section on how the tests stay isolated.",
+    "README にエンドポイントの表、`/docs` のスクリーンショット、カバレッジの数値、起動用の 1 つのコマンドを載せます。CI のバッジと、テストを独立させている方法の短い説明も加えましょう。"
+  ]
+}

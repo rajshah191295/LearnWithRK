@@ -1,0 +1,5 @@
+/* adv lessons: every class and id starts with tregex- */
+.tregex-grow { display: flex; align-items: center; gap: 10px; font: 13px/1 var(--mono); margin-top: 7px; }
+.tregex-grow .tregex-gn { width: 56px; flex: none; color: var(--muted); }
+.tregex-grow .tregex-gb { height: 12px; border-radius: 6px; background: var(--red); flex: none; }
+.tregex-grow b { font-weight: 600; }

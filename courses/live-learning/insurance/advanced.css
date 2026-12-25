@@ -1,0 +1,61 @@
+/* Insurance track: Advanced lessons (advanced.js). Every class and id starts with isr3-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it as var(--c, fallback). */
+
+/* side panel and its list items */
+.isr3-side { box-sizing: border-box; z-index: 5; }
+.isr3-side .hd { white-space: normal; }
+.isr3-li { font: 500 13px/1.35 var(--sans); color: var(--text); padding: 5px 8px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); white-space: normal; }
+.isr3-li b { font-weight: 700; }
+.isr3-cap { font: 600 12.5px/1.3 var(--mono); color: var(--muted); white-space: normal; }
+.isr3-ax { font: 500 11px/1.2 var(--mono); color: var(--muted); text-align: center; white-space: nowrap; }
+.isr3-moral span { font-size: 15px; }
+
+/* boxes in a flow or a diagram */
+.isr3-node {
+  box-sizing: border-box; border-radius: 12px; z-index: 3; padding: 5px 7px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.isr3-node b { font: 700 13px/1.2 var(--sans); color: var(--text); }
+.isr3-node small { font: 500 11px/1.25 var(--mono); color: var(--muted); }
+.isr3-node.isr3-on { border-color: var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 18%, var(--card)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--gray)) 16%, transparent); }
+.isr3-node.isr3-off { opacity: .35; }
+
+/* numbers and tags */
+.isr3-big { font: 800 24px/1.1 var(--sans); color: var(--text); letter-spacing: -.02em; }
+.isr3-tag {
+  box-sizing: border-box; text-align: center; font: 600 12.5px/1.3 var(--mono); padding: 5px 10px; border-radius: 12px; z-index: 4; white-space: normal;
+  color: var(--text); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card));
+}
+.isr3-tag b { color: var(--c, var(--text)); }
+
+/* bars (width or height set inline from data) */
+.isr3-bar {
+  box-sizing: border-box; border-radius: 5px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 45%, var(--card)); border: 1.5px solid var(--c, var(--gray));
+  transition: width var(--t), height var(--t), left var(--t), top var(--t), opacity var(--t), transform var(--t);
+}
+.isr3-bl { font: 600 12px/1.2 var(--mono); color: var(--text); white-space: nowrap; }
+.isr3-bl.isr3-r { text-align: right; }
+.isr3-bl.isr3-c { text-align: center; }
+
+/* small table */
+.isr3-tbl { width: 100%; border-collapse: collapse; font: 500 12.5px/1.3 var(--sans); }
+.isr3-tbl td, .isr3-tbl th { padding: 4px 6px; border-bottom: 1px solid color-mix(in srgb, var(--c, var(--gray)) 25%, transparent); text-align: left; }
+.isr3-tbl th { font: 600 11.5px/1.2 var(--mono); color: var(--muted); }
+.isr3-tbl td.isr3-n, .isr3-tbl th.isr3-n { text-align: right; font-family: var(--mono); }
+.isr3-tbl tr.isr3-sum td { font-weight: 700; border-bottom: none; }
+.isr3-tbl tr.isr3-hl td { background: color-mix(in srgb, var(--c, var(--gray)) 14%, transparent); }
+
+
+/* ---------- actuarial triangle ---------- */
+.isr3-cell {
+  box-sizing: border-box; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  font: 700 14px/1 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--blue) 50%, transparent); background: color-mix(in srgb, var(--blue) 12%, var(--card));
+}
+.isr3-cell.isr3-proj { border-style: dashed; border-color: var(--amber); background: color-mix(in srgb, var(--amber) 16%, var(--card)); }
+.isr3-cell.isr3-empty { color: var(--muted); border-style: dashed; background: transparent; }
+.isr3-cell.isr3-res { border-color: var(--green); background: color-mix(in srgb, var(--green) 16%, var(--card)); }

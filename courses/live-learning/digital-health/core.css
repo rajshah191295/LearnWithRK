@@ -1,0 +1,50 @@
+/* Digital Health & Telemedicine track: shared stage classes (used by all four level files) + Foundations extras.
+ * Every class and id starts with tdigitalhea-. Tone classes (gray/blue/...) set --c; these rules read var(--c). */
+.tdigitalhea-side .hd, .tdigitalhea-card .hd { white-space: normal; line-height: 1.2; }
+.tdigitalhea-li { font: 500 13px/1.35 var(--sans); color: var(--text); padding: 5px 9px; margin-top: 5px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); white-space: normal; }
+.tdigitalhea-li b { font-weight: 700; }
+.tdigitalhea-cap { font: 600 13px/1.3 var(--mono); color: var(--muted); white-space: normal; }
+.tdigitalhea-moral span { font-size: 15px; }
+.tdigitalhea-tag {
+  box-sizing: border-box; text-align: center; font: 600 12.5px/1.25 var(--mono); padding: 5px 10px; border-radius: 999px; z-index: 4;
+  color: var(--text); border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card)); white-space: normal;
+}
+.tdigitalhea-node {
+  box-sizing: border-box; border-radius: 12px; z-index: 3; padding: 4px 8px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 40%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}
+.tdigitalhea-node b { font: 700 13px/1.2 var(--sans); color: var(--text); }
+.tdigitalhea-node small { font: 500 11px/1.2 var(--mono); color: var(--muted); }
+.tdigitalhea-node.tdigitalhea-on {
+  border-color: var(--c, var(--gray));
+  background: color-mix(in srgb, var(--c, var(--gray)) 18%, var(--card));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--gray)) 16%, transparent);
+}
+.tdigitalhea-dim { opacity: .3; }
+.tdigitalhea-blab { display: flex; align-items: center; justify-content: flex-end; text-align: right; font: 600 12.5px/1.15 var(--sans); color: var(--text); white-space: normal; }
+.tdigitalhea-bar {
+  box-sizing: border-box; border-radius: 6px; display: flex; align-items: center; justify-content: flex-end; padding: 0 6px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 45%, var(--card)); border: 1.5px solid var(--c, var(--gray));
+  transition: width var(--t), left var(--t), top var(--t), opacity var(--t), transform var(--t);
+}
+.tdigitalhea-bar span { font: 700 12px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.tdigitalhea-bar.tdigitalhea-mid { justify-content: center; padding: 0 2px; }
+.tdigitalhea-sq { box-sizing: border-box; border-radius: 5px; border: 1.5px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 35%, var(--card)); }
+.tdigitalhea-dot { box-sizing: border-box; border-radius: 50%; border: 1.5px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 55%, var(--card)); }
+.tdigitalhea-mono { font: 500 12px/1.45 var(--mono); color: var(--text); white-space: pre; }
+.tdigitalhea-ring { box-sizing: border-box; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; padding-top: 18px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card)); }
+.tdigitalhea-ring b { font: 700 14px/1.2 var(--sans); color: var(--text); }
+.tdigitalhea-ring small { font: 500 11.5px/1.3 var(--mono); color: var(--muted); padding: 0 24px; }
+.tdigitalhea-frame { box-sizing: border-box; border: 1.5px dashed var(--line-strong); border-radius: 14px; background: color-mix(in srgb, var(--surface-2) 45%, transparent); }
+.tdigitalhea-axis { font: 700 11px/1.2 var(--mono); color: var(--muted); letter-spacing: .04em; white-space: normal; }
+.tdigitalhea-bar.tdigitalhea-out { overflow: visible; }
+.tdigitalhea-bar.tdigitalhea-out span { position: absolute; left: calc(100% + 6px); top: 50%; transform: translateY(-50%); }
+.tdigitalhea-col { box-sizing: border-box; border-radius: 5px 5px 2px 2px; border: 1.5px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 40%, var(--card));
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 3px; overflow: visible;
+  transition: height var(--t), top var(--t), opacity var(--t), transform var(--t), background-color var(--t), border-color var(--t); }
+.tdigitalhea-col span { font: 700 10.5px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.tdigitalhea-xl { font: 600 11px/1 var(--mono); color: var(--muted); text-align: center; }

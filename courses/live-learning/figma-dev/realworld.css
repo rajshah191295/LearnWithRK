@@ -1,0 +1,49 @@
+/* Figma for Developers track: Real-world visuals (realworld.js). Every class and id starts with fgd4-.
+ * Shared pieces (fgd-art, fgd-code, fgd-row ...) live in core.css. */
+
+/* ---------- handoff review ---------- */
+.fgd4-mock { display: flex; flex-direction: column; gap: 9px; padding: 12px; box-sizing: border-box; height: 100%; }
+.fgd4-mock .fgd4-h { font: 700 14px/1.2 var(--sans); color: var(--text); }
+.fgd4-mock .fgd4-li { display: flex; justify-content: space-between; font: 500 12px/1.2 var(--sans); color: var(--text); padding: 7px 8px; border-radius: 6px; background: var(--surface-2); white-space: nowrap; }
+.fgd4-mock .fgd4-tot { display: flex; justify-content: space-between; font: 700 13px/1.2 var(--sans); color: var(--text); padding: 4px 8px; }
+.fgd4-mock .fgd4-pay { margin-top: auto; text-align: center; font: 600 13px/1 var(--sans); padding: 11px; border-radius: 8px; background: var(--blue); color: var(--badge-ink); }
+.fgd4-pin {
+  width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 6;
+  font: 700 11px/1 var(--mono); background: var(--c, var(--red)); color: var(--badge-ink); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c, var(--red)) 30%, transparent);
+}
+.fgd4-log .fgd-row { justify-content: flex-start; }
+.fgd4-log .fgd-row em { margin-left: auto; font-style: normal; font: 700 10.5px/1 var(--mono); color: var(--muted); }
+.fgd4-bin .fgd4-n { font: 800 34px/1 var(--mono); color: var(--c, var(--text)); text-align: center; margin: 8px 0 4px; }
+.fgd4-bin .fgd-note { text-align: center; }
+
+/* ---------- Japanese UI ---------- */
+.fgd4-brow { display: flex; align-items: center; gap: 12px; margin-top: 10px; font: 600 11.5px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.fgd4-jb {
+  box-sizing: border-box; height: 38px; padding: 0 12px; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  font: 600 14px/1 var(--sans); white-space: nowrap; background: var(--blue); color: var(--badge-ink); transition: width var(--t), background-color var(--t);
+}
+.fgd4-jb.fgd4-over { justify-content: flex-start; background: color-mix(in srgb, var(--red) 70%, var(--card)); }
+.fgd4-para { font: 500 13px/1.5 var(--sans); color: var(--text); padding: 6px 8px; border-radius: 6px; background: var(--surface-2); margin-top: 6px; }
+.fgd4-para.fgd4-lh { line-height: 1.8; }
+.fgd4-lbl { font: 700 11px/1 var(--mono); color: var(--muted); margin-top: 8px; }
+.fgd4-brk { display: inline-block; font: 500 14px/1.6 var(--sans); color: var(--text); padding: 6px 10px; border-radius: 6px; background: var(--surface-2); margin-top: 6px; }
+.fgd4-brk mark { background: color-mix(in srgb, var(--red) 35%, transparent); color: inherit; border-radius: 3px; }
+.fgd4-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.fgd4-fmt .field { white-space: nowrap; }
+
+/* ---------- token drift incident ---------- */
+.fgd4-box {
+  box-sizing: border-box; height: 64px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  font: 700 12.5px/1.2 var(--sans); color: var(--text); text-align: center; white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card)); border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  transition: border-color var(--t), background-color var(--t), opacity var(--t), transform var(--t);
+}
+.fgd4-box small { font: 500 10.5px/1 var(--mono); color: var(--muted); }
+.fgd4-app { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+.fgd4-app span {
+  font: 600 12px/1 var(--sans); text-align: center; padding: 9px 4px; border-radius: 7px; white-space: nowrap;
+  background: #BE123C; color: #ffffff; border: 1.5px dashed transparent; transition: background-color var(--t), color var(--t), border-color var(--t);
+}
+.fgd4-app.fgd4-broken span { background: transparent; color: var(--muted); border-color: var(--line-strong); }
+.fgd4-tl .field { white-space: nowrap; transition: opacity var(--t); }
+.fgd4-sev { font: 800 12px/1 var(--mono); padding: 6px 10px; border-radius: 6px; background: var(--red); color: var(--badge-ink); white-space: nowrap; z-index: 6; }

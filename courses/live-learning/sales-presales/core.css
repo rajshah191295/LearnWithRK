@@ -1,0 +1,76 @@
+/* Sales & Pre-sales track: shared stage parts (used by all four level files) + Foundations lessons.
+ * Every class and id starts with spx-. Tone classes (gray/blue/...) set --c; these rules read var(--c). */
+
+.spx-c { box-sizing: border-box; }
+.spx-c .hd { white-space: normal; }
+.spx-dim { opacity: .3; }
+.spx-body { font: 500 13px/1.4 var(--sans); color: var(--text); }
+.spx-cap .hd { margin: 0; }
+
+/* people */
+.spx-av { text-align: center; z-index: 3; }
+.spx-face {
+  position: relative; display: flex; align-items: center; justify-content: center; width: 50px; height: 50px; margin: 0 auto 4px;
+  border-radius: 50%; font: 700 15px/1 var(--mono); font-style: normal; color: var(--c);
+  background: color-mix(in srgb, var(--c) 16%, var(--card)); border: 2.5px solid var(--c);
+  transition: background-color var(--t), border-color var(--t), box-shadow var(--t);
+}
+.spx-av b { display: block; font: 700 13px/1.2 var(--sans); color: var(--text); }
+.spx-av small { display: block; font: 500 11.5px/1.25 var(--mono); color: var(--muted); }
+.spx-av.spx-sad .spx-face::after, .spx-av.spx-hap .spx-face::after {
+  position: absolute; right: -10px; top: -8px; font: 400 20px/1 var(--sans); color: var(--text);
+}
+.spx-av.spx-sad .spx-face::after { content: '\2639'; }
+.spx-av.spx-hap .spx-face::after { content: '\263A'; }
+.spx-av.glow { border-radius: 14px; }
+
+/* speech bubble, notes, tips */
+.spx-bub {
+  box-sizing: border-box; padding: 7px 11px; border-radius: 12px; z-index: 4;
+  font: 500 13px/1.4 var(--sans); color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--c) 65%, transparent);
+  background: color-mix(in srgb, var(--c) 10%, var(--card));
+  box-shadow: 0 8px 18px -14px rgba(15, 20, 40, .5);
+}
+.spx-note { box-sizing: border-box; text-align: center; font: 600 12px/1.3 var(--sans); color: var(--c); }
+.spx-tip {
+  box-sizing: border-box; padding: 5px 10px; border-radius: 8px; font: 600 12.5px/1.3 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c) 14%, var(--card)); border-left: 4px solid var(--c);
+}
+.spx-chips { gap: 6px; }
+.spx-chips .chip { white-space: normal; line-height: 1.25; }
+.spx-verdict {
+  box-sizing: border-box; text-align: center; padding: 8px 10px; border-radius: 10px;
+  font: 700 13.5px/1.3 var(--sans); color: var(--badge-ink); background: var(--c);
+}
+
+/* bars */
+.spx-bar { position: relative; height: 14px; border-radius: 7px; background: var(--surface-2); overflow: hidden; }
+.spx-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 7px; background: var(--c); transition: width calc(.8s / var(--spd)) ease, left calc(.8s / var(--spd)) ease; }
+.spx-split { display: flex; height: 18px; border-radius: 9px; overflow: hidden; background: var(--surface-2); margin-top: 4px; }
+.spx-split i { display: block; height: 100%; background: var(--c); transition: width calc(.8s / var(--spd)) ease; }
+.spx-lr { display: flex; justify-content: space-between; gap: 10px; margin-top: 5px; font: 600 12px/1.3 var(--mono); color: var(--text); }
+
+/* lesson 1: funnel rows */
+.spx-fr { display: grid; grid-template-columns: 92px 1fr 40px 46px; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 9px; border-left: 4px solid transparent; }
+.spx-fr .spx-fl { font: 600 12.5px/1.2 var(--sans); color: var(--text); }
+.spx-fr b { font: 700 13px/1 var(--mono); text-align: right; color: var(--text); }
+.spx-fr em { font: 600 12px/1 var(--mono); font-style: normal; color: var(--muted); }
+.spx-fr.green { background: color-mix(in srgb, var(--green) 12%, transparent); }
+.spx-fr.spx-se { border-left-color: var(--blue); background: color-mix(in srgb, var(--blue) 10%, transparent); }
+
+/* lesson 3: score rows */
+.spx-sr { display: grid; grid-template-columns: 80px 1fr 34px; align-items: center; gap: 8px; padding: 6px 7px; margin-top: 5px; border-radius: 7px;
+  background: color-mix(in srgb, var(--c) 9%, transparent); transition: opacity var(--t); }
+.spx-sr span { font: 600 12.5px/1.2 var(--sans); color: var(--text); }
+.spx-sr em { font: 500 12px/1.25 var(--sans); font-style: normal; color: var(--muted); }
+.spx-sr b { font: 700 13px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.spx-sr.spx-tot { background: color-mix(in srgb, var(--c) 18%, transparent); }
+.spx-dots { display: inline-flex; gap: 4px; }
+.spx-dots i { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--c); }
+.spx-dots i.spx-dot-full { background: var(--c); }
+
+/* lesson 4: trust rows */
+.spx-trow { display: grid; grid-template-columns: 1fr 110px 16px; align-items: center; gap: 8px; margin: 4px 0; }
+.spx-trow span { font: 600 12px/1.3 var(--sans); color: var(--text); }
+.spx-trow b { font: 700 14px/1 var(--mono); color: var(--text); }

@@ -1,0 +1,194 @@
+/* Idioms & Yojijukugo track: shared stage styles for every level (the engine lives in core.js) + Foundations.
+ * Every class and id starts with tyojijukugo-. Tone classes (gray/blue/...) set --c; these rules only read it.
+ * Entry animations use the --d delay; when the player jumps, animations are off, so the resting style below
+ * is always the finished picture. */
+
+/* ---------- entry animations ---------- */
+.tyojijukugo-pop { animation: tyojijukugo-in calc(.5s / var(--spd, 1)) cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--d, 0ms) / var(--spd, 1)); }
+@keyframes tyojijukugo-in { from { opacity: 0; transform: translateY(10px) scale(.96); } to { opacity: 1; transform: none; } }
+.tyojijukugo-drop { animation: tyojijukugo-drop calc(.55s / var(--spd, 1)) cubic-bezier(.3, 1.4, .5, 1) both; animation-delay: calc(var(--d, 0ms) / var(--spd, 1)); }
+@keyframes tyojijukugo-drop { from { opacity: 0; transform: translateY(-40px) rotate(-6deg); } to { opacity: 1; transform: none; } }
+.tyojijukugo-fill { display: inline-block; animation: tyojijukugo-fill calc(.45s / var(--spd, 1)) ease-out both; animation-delay: calc(var(--d, 0ms) / var(--spd, 1)); }
+@keyframes tyojijukugo-fill { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+.tyojijukugo-grow { transform-origin: 0 50%; animation: tyojijukugo-grow calc(.8s / var(--spd, 1)) ease-out both; animation-delay: calc(var(--d, 0ms) / var(--spd, 1)); }
+@keyframes tyojijukugo-grow { from { transform: scaleX(0); opacity: 0; } to { transform: none; opacity: 1; } }
+.tyojijukugo-slide { animation: tyojijukugo-slide calc(.9s / var(--spd, 1)) cubic-bezier(.3, .9, .3, 1) both; animation-delay: calc(var(--d, 0ms) / var(--spd, 1)); }
+@keyframes tyojijukugo-slide { from { opacity: 0; transform: translateX(var(--dx, 0px)); } 30% { opacity: 1; } to { opacity: 1; transform: none; } }
+.stage.instant .tyojijukugo-pop, .stage.instant .tyojijukugo-drop, .stage.instant .tyojijukugo-fill,
+.stage.instant .tyojijukugo-grow, .stage.instant .tyojijukugo-slide { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .tyojijukugo-pop, .tyojijukugo-drop, .tyojijukugo-fill, .tyojijukugo-grow, .tyojijukugo-slide { animation: none; }
+}
+
+/* ---------- Japanese · kana · romaji · English ---------- */
+.tyojijukugo-jp { display: block; font: 700 16px/1.35 var(--sans); color: var(--text); }
+.tyojijukugo-rd { display: block; margin-top: 1px; }
+.tyojijukugo-ka { font: 500 12px/1.3 var(--sans); color: var(--muted); margin-right: 8px; }
+.tyojijukugo-ro { font: 500 12px/1.3 var(--mono); color: var(--c, var(--accent)); }
+.tyojijukugo-en { display: block; font: 500 12.5px/1.3 var(--sans); color: var(--muted); margin-top: 2px; font-style: italic; }
+.tyojijukugo-h { font: 700 12px/1.25 var(--mono); color: var(--c, var(--muted)); margin-bottom: 4px; text-transform: uppercase; letter-spacing: .04em; }
+.tyojijukugo-note { font: 500 14px/1.4 var(--sans); color: var(--muted); margin-top: 12px; text-align: center; }
+.tyojijukugo-note b { color: var(--text); }
+
+/* title strip */
+.tyojijukugo-strip {
+  box-sizing: border-box; text-align: center; padding: 6px 14px; border-radius: 12px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--purple)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--purple)) 9%, var(--card));
+}
+.tyojijukugo-strip .tyojijukugo-jp { display: inline; font-size: 19px; }
+.tyojijukugo-strip .tyojijukugo-rd { display: inline; margin-left: 8px; }
+.tyojijukugo-strip .tyojijukugo-en { display: inline; margin-left: 8px; }
+
+/* ---------- yoji: four tiles, 2 + 2 brackets, meaning cards ---------- */
+.tyojijukugo-yoji { display: grid; grid-template-columns: 432px 1fr; gap: 20px; align-items: start; margin-top: 6px; }
+.tyojijukugo-tiles { display: grid; grid-template-columns: repeat(4, 102px); gap: 8px; }
+.tyojijukugo-tile {
+  box-sizing: border-box; height: 124px; border-radius: 12px; text-align: center; padding-top: 6px;
+  border: 2.5px solid color-mix(in srgb, var(--c, var(--purple)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--purple)) 11%, var(--card));
+  box-shadow: 0 8px 18px -12px rgba(15, 20, 40, .55);
+}
+.tyojijukugo-tile b { display: block; font: 800 62px/1.15 var(--sans); color: var(--text); }
+.tyojijukugo-tile span { display: block; font: 600 15px/1.2 var(--sans); color: var(--c, var(--muted)); margin-top: 2px; }
+.tyojijukugo-tile.tyojijukugo-mk { box-shadow: 0 0 0 4px color-mix(in srgb, var(--amber) 35%, transparent); }
+.tyojijukugo-pairs { display: grid; grid-template-columns: 212px 212px; gap: 8px; margin-top: 10px; }
+.tyojijukugo-br { box-sizing: border-box; height: 34px; border: 2.5px solid var(--line-strong); border-top: none; border-radius: 0 0 12px 12px; text-align: center; }
+.tyojijukugo-br span { position: relative; top: 14px; display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--card);
+  font: 600 13px/1.2 var(--sans); color: var(--text); border: 1.5px solid var(--line-strong); white-space: nowrap; }
+.tyojijukugo-yro { margin-top: 26px; text-align: center; font: 600 17px/1.2 var(--mono); color: var(--accent); }
+.tyojijukugo-yr { display: flex; flex-direction: column; gap: 10px; }
+.tyojijukugo-ym { box-sizing: border-box; padding: 9px 13px; font: 500 15px/1.35 var(--sans); color: var(--text); }
+.tyojijukugo-ym.tyojijukugo-on { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 24%, transparent); background: color-mix(in srgb, var(--c) 14%, var(--card)); }
+.tyojijukugo-ex { box-sizing: border-box; margin-top: 14px; padding: 9px 14px; }
+.tyojijukugo-ex .tyojijukugo-jp { font-size: 18px; }
+
+/* ---------- cards ---------- */
+.tyojijukugo-cards { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 14px; align-items: stretch; margin-top: 22px; }
+.tyojijukugo-cd { box-sizing: border-box; padding: 13px 15px; transition: opacity var(--t), box-shadow var(--t), background-color var(--t); }
+.tyojijukugo-cd .tyojijukugo-jp { font-size: 18px; }
+.tyojijukugo-cd.tyojijukugo-on { background: color-mix(in srgb, var(--c) 17%, var(--card)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 26%, transparent); }
+.tyojijukugo-cd.tyojijukugo-dim { opacity: .4; }
+.tyojijukugo-big { display: block; font: 800 30px/1.2 var(--sans); color: var(--text); margin: 2px 0 6px; }
+.tyojijukugo-c4 .tyojijukugo-big { font-size: 22px; }
+.tyojijukugo-c4 .tyojijukugo-cd { padding: 12px 12px; }
+.tyojijukugo-nt { font: 500 13.5px/1.4 var(--sans); color: var(--muted); margin-top: 6px; }
+.tyojijukugo-nt b { color: var(--text); }
+
+/* ---------- flow: from → via → to ---------- */
+.tyojijukugo-flow { display: grid; grid-template-columns: 1fr 170px 1fr; gap: 0 32px; align-items: center; margin-top: 40px; }
+.tyojijukugo-fb { box-sizing: border-box; min-height: 112px; padding: 13px 15px; }
+.tyojijukugo-fb .tyojijukugo-jp { font-size: 22px; }
+.tyojijukugo-fb .tyojijukugo-ka, .tyojijukugo-fb .tyojijukugo-ro, .tyojijukugo-fb .tyojijukugo-en { font-size: 13px; }
+.tyojijukugo-to { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 22%, transparent); }
+.tyojijukugo-via {
+  position: relative; box-sizing: border-box; text-align: center; padding: 8px; border-radius: 999px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 70%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 18%, var(--card));
+}
+.tyojijukugo-via b { display: block; font: 800 18px/1.2 var(--sans); color: var(--text); }
+.tyojijukugo-via small { display: block; font: 600 12px/1.25 var(--mono); color: var(--c, var(--muted)); }
+.tyojijukugo-via::before, .tyojijukugo-via::after { content: ''; position: absolute; top: 50%; height: 2px; width: 24px; background: var(--line-strong); }
+.tyojijukugo-via::before { left: -28px; }
+.tyojijukugo-via::after { right: -28px; }
+.tyojijukugo-chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 34px; }
+.tyojijukugo-chips .chip { font: 600 15px/1.1 var(--sans); padding: 8px 13px; }
+
+/* ---------- rows (tables) ---------- */
+.tyojijukugo-grid { display: grid; gap: 6px 12px; align-items: center; margin-top: 8px; }
+.tyojijukugo-grid > div { padding: 6px 12px; border-radius: 7px; }
+.tyojijukugo-grid .tyojijukugo-th { font: 700 12.5px/1.2 var(--mono); color: var(--c, var(--muted)); text-transform: uppercase; letter-spacing: .04em; padding-bottom: 2px; }
+.tyojijukugo-grid b { display: block; font: 700 17px/1.25 var(--sans); color: var(--text); }
+.tyojijukugo-grid small { display: block; font: 500 12.5px/1.25 var(--mono); color: var(--muted); }
+.tyojijukugo-grid .tyojijukugo-c { background: color-mix(in srgb, var(--c, var(--gray)) 14%, transparent); }
+.tyojijukugo-grid .tyojijukugo-c small { color: var(--c, var(--muted)); }
+.tyojijukugo-grid .tyojijukugo-c.tyojijukugo-on { background: color-mix(in srgb, var(--c, var(--amber)) 24%, transparent); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c, var(--amber)) 60%, transparent); }
+.tyojijukugo-grid.tyojijukugo-tight { gap: 4px 12px; }
+.tyojijukugo-grid.tyojijukugo-tight > div { padding: 4px 10px; }
+.tyojijukugo-grid.tyojijukugo-tight b { font-size: 15.5px; }
+
+/* ---------- talk (chat transcript) ---------- */
+.tyojijukugo-talk { display: flex; flex-direction: column; gap: 6px; }
+.tyojijukugo-tl { display: flex; align-items: flex-start; gap: 10px; }
+.tyojijukugo-tl.tyojijukugo-s1 { flex-direction: row-reverse; }
+.tyojijukugo-who { flex: none; width: 82px; text-align: center; }
+.tyojijukugo-who i {
+  display: block; width: 36px; height: 36px; margin: 0 auto; border-radius: 50%; font: 800 16px/32px var(--sans); font-style: normal;
+  color: var(--c, var(--gray)); border: 2px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 15%, var(--card)); box-sizing: border-box;
+}
+.tyojijukugo-who.tyojijukugo-hap i { box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 30%, transparent); }
+.tyojijukugo-who.tyojijukugo-sad i { box-shadow: 0 0 0 4px color-mix(in srgb, var(--amber) 35%, transparent); }
+.tyojijukugo-who b { display: block; font: 700 12px/1.15 var(--sans); color: var(--text); margin-top: 2px; }
+.tyojijukugo-who small { display: block; font: 500 10.5px/1.15 var(--mono); color: var(--muted); }
+.tyojijukugo-bub {
+  position: relative; box-sizing: border-box; max-width: 600px; padding: 5px 12px; border-radius: 12px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+.tyojijukugo-bub .tyojijukugo-jp { font-size: 15.5px; }
+.tyojijukugo-bub .tyojijukugo-ka, .tyojijukugo-bub .tyojijukugo-ro { font-size: 11px; }
+.tyojijukugo-bub .tyojijukugo-en { font-size: 12px; margin-top: 1px; }
+
+/* ---------- pairs ✗ / ✓ ---------- */
+.tyojijukugo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; margin: 4px 0 10px; }
+.tyojijukugo-li { font: 500 13px/1.3 var(--sans); padding: 6px 10px; border-radius: 9px; background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); }
+.tyojijukugo-li .tyojijukugo-jp { display: inline; font-size: 17px; }
+.tyojijukugo-li.tyojijukugo-no { background: color-mix(in srgb, var(--red) 13%, transparent); }
+.tyojijukugo-li.tyojijukugo-no .tyojijukugo-jp { text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+.tyojijukugo-li.tyojijukugo-yes { background: color-mix(in srgb, var(--green) 18%, transparent); }
+.tyojijukugo-why { grid-column: 1 / -1; font: 500 13px/1.3 var(--sans); color: var(--muted); padding: 0 4px; }
+.tyojijukugo-why b { color: var(--text); }
+
+/* ---------- gap (fill in) ---------- */
+.tyojijukugo-q { margin-top: 10px; padding: 8px 12px; }
+.tyojijukugo-q .tyojijukugo-jp { display: block; font-size: 17px; }
+.tyojijukugo-gap {
+  display: inline-block; min-width: 70px; text-align: center; font-style: normal; margin: 0 4px; padding: 0 6px; border-radius: 6px;
+  border-bottom: 2px solid var(--c, var(--line-strong)); background: color-mix(in srgb, var(--c, var(--gray)) 20%, transparent);
+}
+
+/* ---------- meter: a scale with pins ---------- */
+.tyojijukugo-meter { position: relative; height: 250px; margin: 6px 72px 0; }
+.tyojijukugo-axis { position: absolute; left: 0; right: 0; top: 124px; height: 6px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--red), var(--amber) 50%, var(--green)); opacity: .75; }
+.tyojijukugo-end { position: absolute; top: 140px; font: 700 12.5px/1.2 var(--mono); color: var(--muted); width: 150px; }
+.tyojijukugo-e0 { left: -50px; text-align: left; top: 230px; }
+.tyojijukugo-e1 { right: -50px; text-align: right; top: 230px; }
+.tyojijukugo-em { left: 50%; margin-left: -75px; text-align: center; top: 230px; }
+.tyojijukugo-pin { position: absolute; top: 127px; width: 0; transition: opacity var(--t); }
+.tyojijukugo-pin::before { content: ''; position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: var(--c); border: 2px solid var(--card); }
+.tyojijukugo-pin::after { content: ''; position: absolute; left: -1px; width: 2px; height: 34px; background: var(--c); }
+.tyojijukugo-up::after { top: -40px; }
+.tyojijukugo-dn::after { top: 6px; }
+.tyojijukugo-pl {
+  position: absolute; left: -82px; width: 164px; box-sizing: border-box; text-align: center; padding: 5px 6px; border-radius: 10px;
+  border: 2px solid color-mix(in srgb, var(--c) 65%, transparent); background: color-mix(in srgb, var(--c) 12%, var(--card));
+}
+.tyojijukugo-up .tyojijukugo-pl { bottom: 38px; }
+.tyojijukugo-dn .tyojijukugo-pl { top: 38px; }
+.tyojijukugo-pl b { display: block; font: 800 17px/1.2 var(--sans); color: var(--text); }
+.tyojijukugo-pl small { display: block; font: 500 11.5px/1.25 var(--sans); color: var(--muted); }
+.tyojijukugo-pin.tyojijukugo-dim { opacity: .35; }
+.tyojijukugo-pin.tyojijukugo-on .tyojijukugo-pl { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 30%, transparent); }
+
+/* ---------- body: figure + callouts ---------- */
+.tyojijukugo-body { position: relative; height: 300px; }
+.tyojijukugo-fig { position: absolute; left: 0; top: 0; width: 760px; height: 300px; overflow: visible; }
+.tyojijukugo-fig .tyojijukugo-fh { fill: color-mix(in srgb, var(--green) 16%, var(--card)); stroke: var(--muted); stroke-width: 2.5; }
+.tyojijukugo-fig .tyojijukugo-fb { fill: color-mix(in srgb, var(--green) 24%, var(--card)); stroke: var(--muted); stroke-width: 2.5; }
+.tyojijukugo-fig .tyojijukugo-fe { fill: var(--text); }
+.tyojijukugo-fig .tyojijukugo-fl { fill: none; stroke: var(--muted); stroke-width: 2.5; stroke-linecap: round; }
+.tyojijukugo-fig .tyojijukugo-fw { stroke-width: 9; }
+.tyojijukugo-fig .tyojijukugo-bl { stroke: var(--green); stroke-width: 2; stroke-dasharray: 5 4; fill: none; }
+.tyojijukugo-fig .tyojijukugo-bd { fill: var(--green); }
+.tyojijukugo-fig .tyojijukugo-dim { opacity: .4; }
+.tyojijukugo-call {
+  position: absolute; width: 240px; box-sizing: border-box; padding: 7px 11px; border-radius: 11px;
+  border: 2px solid color-mix(in srgb, var(--green) 60%, transparent); background: color-mix(in srgb, var(--green) 9%, var(--card));
+  transition: opacity var(--t), box-shadow var(--t);
+}
+.tyojijukugo-call b { display: block; font: 800 18px/1.25 var(--sans); color: var(--text); }
+.tyojijukugo-call .tyojijukugo-ro { display: block; --c: var(--green); }
+.tyojijukugo-call small { display: block; font: 500 13px/1.3 var(--sans); color: var(--muted); }
+.tyojijukugo-call.tyojijukugo-dim { opacity: .5; }
+.tyojijukugo-call.tyojijukugo-on { box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 30%, transparent); background: color-mix(in srgb, var(--green) 18%, var(--card)); }

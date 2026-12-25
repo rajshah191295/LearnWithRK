@@ -1,0 +1,82 @@
+{
+  "id": "app-i18n-japanese",
+  "group": "japanese",
+  "level": "intermediate",
+  "school": "japanese",
+  "hours": 16,
+  "stack": ["JavaScript", "i18next", "Intl API", "JSON", "Playwright"],
+  "skills": [
+    ["Internationalisation (i18n)", "国際化（i18n）"],
+    ["String extraction", "文字列の抽出"],
+    ["Choosing tone and keigo for UI", "UI の口調と敬語の選択"],
+    ["Japanese typography and line breaks", "日本語の組版と改行"],
+    ["Date and number formats", "日付と数値の形式"]
+  ],
+  "title": ["Translate a small app's UI into Japanese", "小さなアプリの UI を日本語に翻訳する"],
+  "summary": [
+    "Take a small web app, move every piece of UI text into translation files, write natural Japanese for it, and fix the layout, line breaks and formats for Japanese users.",
+    "小さな Web アプリの UI の文字をすべて翻訳ファイルに移し、自然な日本語を書き、日本のユーザー向けにレイアウト、改行、表示形式を直します。"
+  ],
+  "learn": [
+    ["Explain **i18n** (making an app ready for many languages) and **l10n** (adapting it for one)", "**i18n**（アプリを多言語に対応できるようにすること）と **l10n**（特定の言語向けに合わせること）を説明する"],
+    ["Move hard-coded text into translation files with `i18next`", "`i18next` を使い、コードに直接書かれた文字を翻訳ファイルに移す"],
+    ["Choose one consistent tone for Japanese UI text and keep to it", "日本語の UI 文の口調を 1 つに決め、それを守る"],
+    ["Format dates, numbers and currency with the `Intl` API", "`Intl` API で日付、数値、通貨を整形する"],
+    ["Find and fix layout problems that only appear in Japanese", "日本語のときだけ起こるレイアウトの問題を見つけて直す"]
+  ],
+  "build": [
+    ["A language switch (English / 日本語) that remembers the choice", "選択を記憶する言語切り替え（English / 日本語）"],
+    ["Every visible string, including buttons, errors and empty states, comes from a translation file", "ボタン、エラー、空の状態を含むすべての表示文字が翻訳ファイルから来る"],
+    ["A short style guide for the Japanese text: tone, terms, punctuation", "日本語の文のための短いスタイルガイド（口調、用語、句読点）"],
+    ["Dates like 2026年12月24日（木） and prices like ¥1,280 in Japanese mode", "日本語モードで 2026年12月24日（木） のような日付と ¥1,280 のような価格を表示"],
+    ["Correct plurals and counts in English and natural counters in Japanese", "英語では正しい単数・複数、日本語では自然な数え方"],
+    ["No cut-off or badly broken text at phone width", "スマホの幅でも、文字の切れや不自然な改行がない"]
+  ],
+  "before": ["japanese-it", "business-japanese", "cross-cultural"],
+  "steps": [
+    {"t": ["Pick an app and list the strings", "アプリを選び、文字列を洗い出す"],
+     "d": ["Use a small app you built (such as a to-do app) or a small open-source app whose license allows changes. Search the code for every piece of visible text, including `alt`, `title`, placeholder and error text. Count them.",
+           "自分で作った小さなアプリ（ToDo アプリなど）か、変更が許されるライセンスの小さなオープンソースアプリを使います。`alt`、`title`、プレースホルダー、エラーの文も含め、表示されるすべての文字をコードから探して数えます。"]},
+    {"t": ["Extract into translation files", "翻訳ファイルに抽出する"],
+     "d": ["Add `i18next` and move each string into `en.json` with a clear key such as `task.add.button`. Use placeholders for values (`{{count}}`) instead of joining strings. Check the English app looks exactly as before.",
+           "`i18next` を加え、各文字列を `task.add.button` のようなわかりやすいキーで `en.json` に移します。文字列をつなげるのではなく、値にはプレースホルダー（`{{count}}`）を使います。英語のアプリが以前とまったく同じに見えることを確認します。"]},
+    {"t": ["Write a Japanese style guide", "日本語のスタイルガイドを書く"],
+     "d": ["Decide the tone: most apps use polite です/ます for messages and short noun forms for buttons (保存, 削除). Decide key terms (タスク or 作業?), whether to use full-width punctuation (、。) and how to write numbers. Write these rules on one page.",
+           "口調を決めます。多くのアプリでは、メッセージは丁寧な です/ます、ボタンは短い名詞形（保存、削除）です。主な用語（タスクか、作業か）、全角の句読点（、。）を使うか、数字の書き方を決めます。これらのルールを 1 ページにまとめます。"]},
+    {"t": ["Translate", "翻訳する"],
+     "d": ["Write `ja.json` yourself, following the style guide. Translate meaning, not word order: \"No tasks yet\" might become タスクはまだありません. Avoid overly stiff keigo such as `させていただきます` in simple buttons. Ask a fluent reader to check ten of the strings if you can.",
+           "スタイルガイドに沿って `ja.json` を自分で書きます。語順ではなく意味を訳します。\"No tasks yet\" なら タスクはまだありません のようになります。簡単なボタンに `させていただきます` のような堅すぎる敬語は使いません。できれば日本語が堪能な人に 10 個ほど確認してもらいます。"]},
+    {"t": ["Formats", "表示形式"],
+     "d": ["Replace hand-made date and number text with `Intl.DateTimeFormat` and `Intl.NumberFormat` using the `ja-JP` locale. Check dates, weekdays, yen (which has no decimal places) and large numbers.",
+           "手作りの日付や数値の文字を、`ja-JP` ロケールの `Intl.DateTimeFormat` と `Intl.NumberFormat` に置き換えます。日付、曜日、円（小数点以下がない）、大きな数を確認します。"]},
+    {"t": ["Fix layout and line breaks", "レイアウトと改行を直す"],
+     "d": ["View every screen in Japanese at desktop and phone width. Japanese has no spaces, so long text can break in odd places or overflow; try CSS such as `word-break: auto-phrase` where the browser supports it, or `overflow-wrap`. Set a Japanese font stack and a slightly larger line height.",
+           "すべての画面を日本語で、デスクトップとスマホの幅で表示します。日本語には空白がないため、長い文が変な所で改行されたり、はみ出したりします。対応ブラウザでは `word-break: auto-phrase`、または `overflow-wrap` などの CSS を試します。日本語のフォント指定を設定し、行の高さを少し大きくします。"]},
+    {"t": ["Test both languages", "両方の言語を確認する"],
+     "d": ["Write a `Playwright` test that opens each screen in both languages and fails if any translation key appears on screen as raw text. Add a check that both JSON files have the same keys.",
+           "各画面を両方の言語で開き、翻訳キーがそのまま画面に出ていたら失敗する `Playwright` のテストを書きます。2 つの JSON ファイルのキーが一致しているかのチェックも加えます。"]}
+  ],
+  "done": [
+    ["Searching the code finds no visible English text outside the translation files", "コードを検索しても、翻訳ファイル以外に表示用の英語の文が見つからない"],
+    ["`en.json` and `ja.json` have exactly the same keys", "`en.json` と `ja.json` のキーが完全に一致している"],
+    ["In Japanese mode, dates show the year, month, day and weekday in Japanese form", "日本語モードで、日付が年・月・日・曜日の日本語形式で表示される"],
+    ["No text is cut off or overflows at 375 px width in Japanese", "日本語で幅 375 px のとき、文字の切れやはみ出しがない"],
+    ["All Japanese messages follow the style guide's tone", "日本語のメッセージがすべてスタイルガイドの口調に従っている"],
+    ["The chosen language is still active after reloading the page", "ページを再読み込みしても、選んだ言語のままである"]
+  ],
+  "pitfalls": [
+    ["Building sentences by joining pieces (\"You have \" + n + \" tasks\"). Japanese word order differs; use one string with a placeholder.", "文を部品のつなぎ合わせで作ること（\"You have \" + n + \" tasks\"）。日本語は語順が違うので、プレースホルダー付きの 1 つの文字列を使います。"],
+    ["Mixing tones: one message in だ/である, another in です/ます. Decide once in the style guide.", "口調が混ざること。あるメッセージは だ/である、別のものは です/ます、という状態です。スタイルガイドで一度決めましょう。"],
+    ["Fixing button widths for English. Japanese can be shorter or longer; let buttons size to their text.", "英語に合わせてボタンの幅を固定すること。日本語は短くも長くもなるので、文字に合わせて大きさが変わるようにします。"],
+    ["Using machine translation without review. It often picks the wrong word for UI terms and the wrong politeness level.", "確認せずに機械翻訳を使うこと。UI の用語の選び方や丁寧さの度合いを間違えることがよくあります。"]
+  ],
+  "stretch": [
+    ["Detect the browser's language on first visit", "初回訪問時にブラウザの言語を判定する"],
+    ["Add a third language to prove the setup scales", "3 つ目の言語を加え、仕組みが広げられることを示す"],
+    ["Show furigana on difficult kanji for learners, as an option", "学習者向けに、難しい漢字にふりがなを付けるオプション"]
+  ],
+  "show": [
+    "Publish the app with the language switch. In the README, add before/after screenshots in Japanese at phone width, link the style guide, and list three translation decisions you made and why.",
+    "言語切り替え付きでアプリを公開します。README には、スマホ幅の日本語画面の改善前後のスクリーンショットを載せ、スタイルガイドへのリンクを置き、自分が決めた翻訳の判断を 3 つ、理由とともに書きます。"
+  ]
+}

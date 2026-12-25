@@ -1,0 +1,79 @@
+{
+  "id": "graded-reader-story",
+  "group": "japanese",
+  "level": "intermediate",
+  "school": "japanese",
+  "hours": 15,
+  "stack": ["Jisho.org", "fugashi", "Google Docs", "HTML ruby"],
+  "skills": [
+    ["Writing at a set level", "決まったレベルで書く力"],
+    ["Vocabulary and grammar control", "語彙と文法の管理"],
+    ["Furigana", "ふりがな"],
+    ["Writing comprehension questions", "読解問題の作成"]
+  ],
+  "title": ["Write an original graded reader story", "オリジナルの段階別読み物を書く"],
+  "summary": [
+    "Write a short, original story in Japanese that only uses grammar and words at your JLPT level, with furigana, a glossary and comprehension questions.",
+    "自分の JLPT レベルの文法と語彙だけを使った、短いオリジナルの日本語の物語を書き、ふりがな、語彙リスト、読解問題を付けます。"
+  ],
+  "learn": [
+    ["Set and follow limits for vocabulary, kanji and grammar at one JLPT level", "1 つの JLPT レベルに合わせて、語彙・漢字・文法の範囲を決めて守る"],
+    ["Check your own text against those limits with a word list and a tokenizer", "語彙リストとトークナイザーで、自分の文章が範囲内か確認する"],
+    ["Add furigana correctly, including with HTML `ruby` tags", "HTML の `ruby` タグも使って、ふりがなを正しく付ける"],
+    ["Write comprehension questions that test understanding, not just finding words", "単語探しではなく理解を確かめる読解問題を書く"]
+  ],
+  "build": [
+    ["An original story of about 800–1,500 characters, split into 3–5 short chapters", "3〜5 の短い章に分けた、約 800〜1,500 字のオリジナルの物語"],
+    ["A level sheet: the JLPT level, allowed grammar points and the few words above the level", "レベル表：JLPT レベル、使ってよい文法、レベルを超える少数の語"],
+    ["Furigana on every kanji above the level", "レベルを超えるすべての漢字にふりがな"],
+    ["A glossary of words above the level, with reading and meaning", "レベルを超える語の、読みと意味付きの語彙リスト"],
+    ["5–8 comprehension questions with an answer key", "解答付きの読解問題 5〜8 問"],
+    ["A web page or PDF version that is easy to read on a phone", "スマホで読みやすい Web ページ版または PDF 版"]
+  ],
+  "before": ["jlpt-n3", "japanese-culture"],
+  "steps": [
+    {"t": ["Choose the level and the limits", "レベルと範囲を決める"],
+     "d": ["Pick the level you are studying (for example N4 or N3). List the grammar points you will allow and decide a rule for words, such as \"at most 15 words above the level, all in the glossary\". Write this on the level sheet before writing the story.",
+           "学習中のレベル（例えば N4 や N3）を選びます。使ってよい文法を書き出し、語彙のルールを決めます。例えば「レベルを超える語は 15 個まで、すべて語彙リストに入れる」などです。物語を書く前に、これをレベル表に書きます。"]},
+    {"t": ["Plan the story", "物語を計画する"],
+     "d": ["Invent your own characters and a simple plot with a clear problem and ending, set somewhere you know, such as a station, a part-time job or a festival. Outline each chapter in two or three sentences. Do not retell an existing story or book.",
+           "自分で登場人物を作り、はっきりした問題と結末のある簡単な筋を考えます。舞台は駅、アルバイト先、お祭りなど、よく知っている場所にします。各章の内容を 2〜3 文でまとめます。既存の物語や本を書き直してはいけません。"]},
+    {"t": ["Write the first draft", "初稿を書く"],
+     "d": ["Write in short sentences, using mostly the allowed grammar. Choose one style, plain form or です/ます, for the narration and keep it. Use dialogue to keep it lively. Do not worry about the limits yet; finish the draft.",
+           "短い文で、主に使ってよい文法で書きます。地の文は普通体か です/ます のどちらかに決めて統一します。会話を入れて生き生きとさせます。この段階では範囲を気にしすぎず、初稿を書き上げます。"]},
+    {"t": ["Check against the limits", "範囲を確認する"],
+     "d": ["Split the text into words with `fugashi`, then compare the word list with a JLPT-level vocabulary list you trust. Mark every word and grammar point above the level. Replace most of them with easier ones; keep only those the story needs and add them to the glossary.",
+           "`fugashi` で文章を単語に分け、信頼できる JLPT レベル別の語彙リストと比べます。レベルを超える語と文法にすべて印を付けます。ほとんどは易しいものに言い換え、物語に必要なものだけを残して語彙リストに加えます。"]},
+    {"t": ["Add furigana and the glossary", "ふりがなと語彙リストを付ける"],
+     "d": ["Add furigana to kanji above the level, checking each reading in `Jisho.org`. For a web version, use HTML `ruby` and `rt` tags. Write the glossary in story order with reading, meaning and the chapter where it appears.",
+           "レベルを超える漢字にふりがなを付け、読みは `Jisho.org` で 1 つずつ確認します。Web 版では HTML の `ruby` と `rt` タグを使います。語彙リストは物語の順に、読み、意味、出てくる章を付けて書きます。"]},
+    {"t": ["Write the questions", "問題を書く"],
+     "d": ["Write 5–8 questions in Japanese at the same level: some on facts, some on why a character did something, and one on the ending. Write the answer key. Make sure each question can be answered only by understanding the story.",
+           "同じレベルの日本語で 5〜8 問を書きます。事実を問うもの、登場人物の行動の理由を問うもの、結末についてのものを 1 問入れます。解答も書きます。物語を理解しないと答えられない問題になっているか確かめます。"]},
+    {"t": ["Test with a reader", "読者に試してもらう"],
+     "d": ["Ask a learner at the same level to read it and answer the questions, and time them. Note where they got stuck. If they missed a question because of a word, simplify the text, not the question.",
+           "同じレベルの学習者に読んでもらい、問題に答えてもらい、時間を計ります。どこでつまずいたかを記録します。ある語のせいで問題を間違えたなら、問題ではなく本文を易しくします。"]}
+  ],
+  "done": [
+    ["The number of words above the level is within the limit on the level sheet", "レベルを超える語の数が、レベル表で決めた上限以内である"],
+    ["Every word above the level is in the glossary with its reading and meaning", "レベルを超えるすべての語が、読みと意味付きで語彙リストにある"],
+    ["Every kanji above the level has furigana, and the readings are checked", "レベルを超えるすべての漢字にふりがながあり、読みは確認済みである"],
+    ["The narration uses one style (plain or です/ます) throughout", "地の文が最初から最後まで 1 つの文体（普通体か です/ます）である"],
+    ["A reader at the level answers at least 70% of the questions correctly", "そのレベルの読者が、問題の 70% 以上に正しく答えられる"]
+  ],
+  "pitfalls": [
+    ["Writing the story first and \"fixing the level\" at the end. Set the limits first; it saves a lot of rewriting.", "物語を先に書き、最後に「レベルを直す」こと。先に範囲を決めると、書き直しがずっと少なくなります。"],
+    ["Putting furigana on every kanji. It makes the text harder to read for learners who know them; add it only above the level.", "すべての漢字にふりがなを付けること。その漢字を知っている学習者にはかえって読みにくくなります。レベルを超えるものだけに付けます。"],
+    ["Questions answered by copying one phrase from the text. Ask about reasons and feelings too.", "本文の一句を写すだけで答えられる問題。理由や気持ちについても問いましょう。"],
+    ["Mixing plain form and です/ます in the narration. Choose one, and keep the other for dialogue only.", "地の文で普通体と です/ます が混ざること。一方に決め、もう一方は会話だけで使います。"]
+  ],
+  "stretch": [
+    ["Record yourself reading the story aloud as audio", "物語を音読して音声を録音する"],
+    ["Write a second version of the same story one level higher", "同じ物語を 1 つ上のレベルで書いた版を作る"],
+    ["Add a few simple illustrations you drew yourself", "自分で描いた簡単な挿絵を何枚か加える"]
+  ],
+  "show": [
+    "Publish the story as a web page or PDF with furigana, the glossary and the questions, and keep the answer key separate. Include the level sheet and a short note on what you changed after the reader test.",
+    "ふりがな、語彙リスト、問題を付けて、物語を Web ページか PDF で公開し、解答は別にします。レベル表と、読者テストの後に何を変えたかの短いメモも付けます。"
+  ]
+}

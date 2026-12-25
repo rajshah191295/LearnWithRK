@@ -1,0 +1,327 @@
+/* Japanese Grammar Visualized track: shared stage styles for every level (the engine lives in core.js).
+ * Every class and id starts with tgrammarvis-. Tone classes (gray/blue/...) set --c; these rules only read it.
+ * Entry animations use the --d delay; when the player jumps (.stage.instant) animations are off, so the
+ * resting style below is always the finished picture. */
+
+/* ---------- entry animations ---------- */
+.tgrammarvis-pop { animation: tgrammarvis-in calc(.5s / var(--spd, 1)) cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--d, 0ms) / var(--spd, 1)); }
+@keyframes tgrammarvis-in { from { opacity: 0; transform: translateY(10px) scale(.96); } to { opacity: 1; transform: none; } }
+.tgrammarvis-drop, .tgrammarvis-fill { display: inline-block; animation: tgrammarvis-drop calc(.5s / var(--spd, 1)) cubic-bezier(.3, 1.4, .5, 1) both; animation-delay: calc(var(--d, 0ms) / var(--spd, 1)); }
+@keyframes tgrammarvis-drop { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: none; } }
+.tgrammarvis-slide { animation: tgrammarvis-slide calc(1.2s / var(--spd, 1)) cubic-bezier(.5, 0, .2, 1) both; animation-delay: calc(var(--d, 0ms) / var(--spd, 1)); }
+@keyframes tgrammarvis-slide { from { transform: translateX(var(--dx, 0px)); } to { transform: none; } }
+.tgrammarvis-vslide { animation: tgrammarvis-vslide calc(.9s / var(--spd, 1)) cubic-bezier(.5, 0, .2, 1) both; animation-delay: calc(200ms / var(--spd, 1)); }
+@keyframes tgrammarvis-vslide { from { transform: translateY(var(--dy, 0px)); } to { transform: none; } }
+.tgrammarvis-vslidex { animation: tgrammarvis-vslidex calc(.9s / var(--spd, 1)) cubic-bezier(.5, 0, .2, 1) both; animation-delay: calc(300ms / var(--spd, 1)); }
+@keyframes tgrammarvis-vslidex { from { transform: translateX(var(--dx, 0px)); } to { transform: none; } }
+.tgrammarvis-fly { animation: tgrammarvis-fly calc(1.2s / var(--spd, 1)) cubic-bezier(.4, 0, .2, 1) both; animation-delay: calc(var(--d, 400ms) / var(--spd, 1)); }
+@keyframes tgrammarvis-fly { from { transform: translateX(var(--dx, 0px)); } to { transform: none; } }
+.tgrammarvis-grow { transform-origin: 0 50%; animation: tgrammarvis-grow calc(.9s / var(--spd, 1)) ease-out both; animation-delay: calc(var(--d, 0ms) / var(--spd, 1)); }
+@keyframes tgrammarvis-grow { from { transform: scaleX(0); } to { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tgrammarvis-pop, .tgrammarvis-drop, .tgrammarvis-fill, .tgrammarvis-slide, .tgrammarvis-vslide, .tgrammarvis-vslidex,
+  .tgrammarvis-fly, .tgrammarvis-grow, .tgrammarvis-walk, .tgrammarvis-bob .tgrammarvis-walk, .tgrammarvis-pulse, .tgrammarvis-gear svg { animation: none; }
+}
+
+/* ---------- Japanese · kana · romaji · English ---------- */
+.tgrammarvis-jp { display: block; font: 700 17px/1.35 var(--sans); color: var(--text); }
+.tgrammarvis-rd { display: block; margin-top: 1px; }
+.tgrammarvis-ka { font: 500 12.5px/1.3 var(--sans); color: var(--muted); margin-right: 8px; }
+.tgrammarvis-ro { font: 500 12.5px/1.3 var(--mono); color: var(--c, var(--accent)); }
+.tgrammarvis-en { display: block; font: 500 13px/1.3 var(--sans); color: var(--muted); margin-top: 2px; font-style: italic; }
+.tgrammarvis-h { font: 700 12.5px/1.25 var(--mono); color: var(--c, var(--muted)); margin-bottom: 4px; }
+.tgrammarvis-note { font: 500 14px/1.4 var(--sans); color: var(--muted); margin-top: 12px; text-align: center; }
+.tgrammarvis-note b { color: var(--text); }
+.tgrammarvis-main b { font-weight: 700; }
+
+/* title strip */
+.tgrammarvis-strip {
+  box-sizing: border-box; text-align: center; padding: 6px 14px; border-radius: 12px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--purple)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--purple)) 9%, var(--card));
+}
+.tgrammarvis-strip .tgrammarvis-jp { display: inline; font-size: 19px; }
+.tgrammarvis-strip .tgrammarvis-rd { display: inline; margin-left: 8px; }
+.tgrammarvis-strip .tgrammarvis-en { display: inline; margin-left: 8px; }
+
+/* sentence card under a picture */
+.tgrammarvis-sc { box-sizing: border-box; width: fit-content; max-width: 640px; margin: 12px auto 0; padding: 8px 18px; text-align: center; }
+.tgrammarvis-sc .tgrammarvis-jp { font-size: 20px; }
+
+/* ---------- blocks ---------- */
+.tgrammarvis-brow { position: relative; height: 96px; margin-top: 8px; }
+.tgrammarvis-ck { position: absolute; top: 6px; text-align: center; transition: opacity var(--t); }
+.tgrammarvis-w {
+  display: flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; height: 52px; padding: 0 10px;
+  font: 700 24px/1 var(--sans); color: var(--text); white-space: nowrap;
+}
+.tgrammarvis-pt {
+  font: 800 20px/1 var(--sans); padding: 5px 7px; border-radius: 8px; color: var(--text);
+  background: color-mix(in srgb, var(--amber) 30%, var(--card)); border: 2px solid color-mix(in srgb, var(--amber) 75%, transparent);
+}
+.tgrammarvis-role { display: block; margin-top: 6px; font: 600 12.5px/1.2 var(--mono); color: var(--muted); }
+.tgrammarvis-ck.tgrammarvis-on .tgrammarvis-w { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 30%, transparent); }
+.tgrammarvis-ck.tgrammarvis-on .tgrammarvis-role { color: var(--text); }
+.tgrammarvis-ck.tgrammarvis-dim { opacity: .4; }
+.tgrammarvis-ck.tgrammarvis-ghost { opacity: .45; }
+.tgrammarvis-ck.tgrammarvis-ghost .tgrammarvis-w { border-style: dashed; background: transparent; box-shadow: none; }
+.tgrammarvis-gl { text-align: center; font: 500 14.5px/1.4 var(--sans); color: var(--muted); margin-top: 2px; margin-bottom: 8px; }
+.tgrammarvis-gl b { color: var(--text); }
+
+/* ---------- map ---------- */
+.tgrammarvis-map { position: relative; height: 200px; }
+.tgrammarvis-place { position: absolute; top: 14px; height: 82px; box-sizing: border-box; text-align: center; padding: 8px 6px; border-radius: 10px 10px 4px 4px; }
+.tgrammarvis-place b { display: block; font: 800 26px/1.15 var(--sans); color: var(--text); }
+.tgrammarvis-place small { display: block; font: 600 12.5px/1.2 var(--mono); color: var(--muted); margin-top: 4px; }
+.tgrammarvis-place.tgrammarvis-on { box-shadow: 0 0 0 5px color-mix(in srgb, var(--c) 28%, transparent); }
+.tgrammarvis-ground { position: absolute; left: 0; right: 0; top: 112px; height: 4px; border-radius: 2px; background: var(--line-strong); opacity: .6; }
+.tgrammarvis-msvg { position: absolute; left: 0; top: 0; width: 760px; height: 200px; overflow: visible; }
+.tgrammarvis-mline { fill: none; stroke: var(--amber); stroke-width: 4; stroke-linecap: round; }
+.tgrammarvis-mline.tgrammarvis-dash { stroke-dasharray: 10 8; }
+.tgrammarvis-mhead { fill: var(--amber); }
+.tgrammarvis-mhead.tgrammarvis-open { fill: var(--card); stroke: var(--amber); stroke-width: 3; }
+.tgrammarvis-flag { stroke: var(--purple); stroke-width: 3; }
+.tgrammarvis-walker { position: absolute; top: 95px; width: 38px; height: 38px; z-index: 2; }
+.tgrammarvis-walk {
+  display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%;
+  font: 700 12px/1 var(--sans); color: var(--accent-ink); background: var(--accent); box-shadow: 0 6px 14px -6px var(--accent);
+  animation: tgrammarvis-fly calc(1.6s / var(--spd, 1)) cubic-bezier(.45, 0, .2, 1) both; animation-delay: calc(400ms / var(--spd, 1));
+}
+.tgrammarvis-bob .tgrammarvis-walk { animation: tgrammarvis-bob calc(.7s / var(--spd, 1)) ease-in-out infinite alternate; }
+@keyframes tgrammarvis-bob { from { transform: translateY(0); } to { transform: translateY(-9px); } }
+.tgrammarvis-mp {
+  position: absolute; top: 150px; transform: translateX(-50%); z-index: 3;
+  font: 800 22px/1 var(--sans); padding: 6px 13px; border-radius: 999px; color: var(--text);
+  background: color-mix(in srgb, var(--amber) 28%, var(--card)); border: 2px solid var(--amber);
+}
+.tgrammarvis-act { position: absolute; top: 124px; transform: translateX(-50%); margin-left: 88px; font-size: 13px; z-index: 3; }
+.tgrammarvis-fl { position: absolute; top: 122px; transform: translateX(-50%); font: 800 16px/1 var(--sans); color: var(--purple); }
+.tgrammarvis-rbar { position: absolute; top: 176px; height: 10px; border-radius: 5px; background: color-mix(in srgb, var(--purple) 45%, transparent); }
+
+/* ---------- frame (は) ---------- */
+.tgrammarvis-frames { display: grid; grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr)); gap: 22px; margin: 26px auto 0; max-width: 680px; }
+.tgrammarvis-frame {
+  position: relative; box-sizing: border-box; min-height: 160px; padding: 46px 18px 16px; border-radius: 16px;
+  border: 3px dashed color-mix(in srgb, var(--c) 65%, transparent); background: color-mix(in srgb, var(--c) 7%, var(--card)); text-align: center;
+}
+.tgrammarvis-ftag {
+  position: absolute; left: 14px; top: -16px; padding: 6px 12px; border-radius: 10px; text-align: left;
+  background: color-mix(in srgb, var(--c) 22%, var(--card)); border: 2px solid var(--c);
+}
+.tgrammarvis-ftag b { display: block; font: 800 22px/1.1 var(--sans); color: var(--text); }
+.tgrammarvis-ftag small { display: block; font: 600 11.5px/1.2 var(--mono); color: var(--c); }
+.tgrammarvis-fbody .tgrammarvis-jp { font-size: 26px; }
+.tgrammarvis-fin { margin-top: 12px; }
+
+/* ---------- spot (が) ---------- */
+.tgrammarvis-spotw { position: relative; height: 150px; }
+.tgrammarvis-beam {
+  position: absolute; top: -10px; width: 140px; height: 160px; border-radius: 0 0 50% 50% / 0 0 20% 20%;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--amber) 8%, transparent), color-mix(in srgb, var(--amber) 34%, transparent));
+  clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%);
+}
+.tgrammarvis-sp { position: absolute; top: 18px; width: 120px; transition: opacity var(--t); }
+.tgrammarvis-sp.tgrammarvis-dim2 { opacity: .45; }
+.tgrammarvis-qa { display: flex; gap: 18px; justify-content: center; }
+.tgrammarvis-qa .tgrammarvis-sc { margin: 4px 0 0; }
+
+/* people */
+.tgrammarvis-who { text-align: center; }
+.tgrammarvis-svg { display: block; width: 64px; height: 64px; margin: 0 auto; }
+.tgrammarvis-bd { fill: color-mix(in srgb, var(--c, var(--gray)) 55%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 2; }
+.tgrammarvis-hd { fill: var(--card); stroke: var(--c, var(--gray)); stroke-width: 2.4; }
+.tgrammarvis-eye { fill: var(--text); }
+.tgrammarvis-mo { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; display: none; }
+.tgrammarvis-who .tgrammarvis-mo-ok { display: inline; }
+.tgrammarvis-who.tgrammarvis-hap .tgrammarvis-mo-ok, .tgrammarvis-who.tgrammarvis-sad .tgrammarvis-mo-ok { display: none; }
+.tgrammarvis-who.tgrammarvis-hap .tgrammarvis-mo-hap, .tgrammarvis-who.tgrammarvis-sad .tgrammarvis-mo-sad { display: inline; }
+.tgrammarvis-who b { display: block; font: 700 14px/1.2 var(--sans); color: var(--text); margin-top: 3px; }
+.tgrammarvis-who small { display: block; font: 500 12px/1.2 var(--mono); color: var(--muted); }
+
+/* ---------- cards ---------- */
+.tgrammarvis-cards { display: flex; gap: 14px; align-items: stretch; justify-content: center; margin-top: 24px; }
+.tgrammarvis-cd { box-sizing: border-box; flex: 1 1 0; max-width: 340px; padding: 14px 16px; transition: opacity var(--t), box-shadow var(--t); }
+.tgrammarvis-cd .tgrammarvis-jp { font-size: 19px; }
+.tgrammarvis-cd.tgrammarvis-on { background: color-mix(in srgb, var(--c) 17%, var(--card)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 26%, transparent); }
+.tgrammarvis-cd.tgrammarvis-dim { opacity: .4; }
+.tgrammarvis-big { display: block; font: 800 28px/1.2 var(--sans); color: var(--text); margin: 4px 0 6px; }
+.tgrammarvis-nt { font: 500 13px/1.35 var(--sans); color: var(--muted); margin-top: 6px; }
+.tgrammarvis-nt b { color: var(--text); }
+.tgrammarvis-carr { align-self: center; font: 800 28px/1 var(--sans); color: var(--muted); }
+
+/* ---------- rows (tables) ---------- */
+.tgrammarvis-grid { display: grid; gap: 6px 10px; align-items: center; margin-top: 6px; }
+.tgrammarvis-grid > div { padding: 6px 12px; border-radius: 7px; }
+.tgrammarvis-grid .tgrammarvis-th { font: 700 12.5px/1.2 var(--mono); color: var(--c, var(--muted)); text-transform: uppercase; letter-spacing: .04em; padding-bottom: 2px; }
+.tgrammarvis-grid b { display: block; font: 700 17px/1.25 var(--sans); color: var(--text); }
+.tgrammarvis-grid small { display: block; font: 500 12.5px/1.25 var(--mono); color: var(--c, var(--muted)); }
+.tgrammarvis-grid .tgrammarvis-c { background: color-mix(in srgb, var(--c, var(--gray)) 14%, transparent); }
+.tgrammarvis-grid .tgrammarvis-c.tgrammarvis-on { background: color-mix(in srgb, var(--c, var(--amber)) 26%, transparent); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c, var(--amber)) 60%, transparent); }
+.tgrammarvis-grid.tgrammarvis-tight > div { padding-top: 4px; padding-bottom: 4px; }
+.tgrammarvis-grid.tgrammarvis-tight b { font-size: 15.5px; }
+
+/* ---------- machine ---------- */
+.tgrammarvis-mach { display: grid; grid-template-columns: 1fr 170px 1fr; gap: 0 26px; align-items: center; margin-top: 30px; }
+.tgrammarvis-mi, .tgrammarvis-mo2 { box-sizing: border-box; min-height: 120px; padding: 14px 16px; text-align: center; }
+.tgrammarvis-mo2 { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 22%, transparent); }
+.tgrammarvis-mw { display: block; font: 800 34px/1.25 var(--sans); color: var(--text); }
+.tgrammarvis-mw i { font-style: normal; padding: 0 3px; border-radius: 6px; }
+.tgrammarvis-mw .tgrammarvis-old { color: var(--red); background: color-mix(in srgb, var(--red) 14%, transparent); text-decoration: underline wavy color-mix(in srgb, var(--red) 60%, transparent); text-underline-offset: 6px; }
+.tgrammarvis-mw .tgrammarvis-new { color: var(--c, var(--green)); background: color-mix(in srgb, var(--c, var(--green)) 16%, transparent); }
+.tgrammarvis-mach .tgrammarvis-ro { display: block; font-size: 14px; margin-top: 4px; }
+.tgrammarvis-gear {
+  position: relative; box-sizing: border-box; text-align: center; padding: 10px 8px; border-radius: 16px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 70%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card));
+}
+.tgrammarvis-gear svg { display: block; width: 44px; height: 44px; margin: 0 auto 4px; animation: tgrammarvis-spin calc(2.4s / var(--spd, 1)) linear 2; }
+@keyframes tgrammarvis-spin { to { transform: rotate(360deg); } }
+.tgrammarvis-cog { fill: color-mix(in srgb, var(--c, var(--gray)) 60%, var(--card)); stroke: var(--c, var(--gray)); stroke-width: 1.2; }
+.tgrammarvis-hole { fill: var(--card); }
+.tgrammarvis-gear b { display: block; font: 800 18px/1.2 var(--sans); color: var(--text); }
+.tgrammarvis-gear small { display: block; font: 600 12px/1.25 var(--mono); color: var(--c, var(--muted)); margin-top: 2px; }
+.tgrammarvis-gear::before, .tgrammarvis-gear::after { content: ''; position: absolute; top: 50%; height: 3px; width: 20px; background: var(--line-strong); }
+.tgrammarvis-gear::before { left: -24px; }
+.tgrammarvis-gear::after { right: -24px; }
+.tgrammarvis-chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 26px; }
+.tgrammarvis-chips .chip { font: 600 15px/1.1 var(--sans); padding: 8px 13px; }
+
+/* ---------- vowel rows ---------- */
+.tgrammarvis-vw { display: grid; grid-template-columns: 330px 1fr; gap: 24px; align-items: center; margin-top: 8px; }
+.tgrammarvis-vcol { position: relative; height: 250px; }
+.tgrammarvis-vr {
+  position: absolute; left: 0; width: 330px; height: 44px; box-sizing: border-box; display: grid;
+  grid-template-columns: 34px 56px 44px 46px 1fr; align-items: center; border-radius: 10px; padding-right: 8px;
+  background: color-mix(in srgb, var(--gray) 10%, transparent); transition: background-color var(--t);
+}
+.tgrammarvis-vr i { font: 700 13px/1 var(--mono); color: var(--muted); font-style: normal; text-align: center; }
+.tgrammarvis-vr b { grid-column: 3; font: 800 24px/1 var(--sans); color: var(--text); }
+.tgrammarvis-vr span { font: 500 12px/1 var(--mono); color: var(--muted); }
+.tgrammarvis-vr em { font: 600 13px/1.2 var(--sans); color: var(--muted); font-style: normal; }
+.tgrammarvis-vr.tgrammarvis-on { background: color-mix(in srgb, var(--green) 22%, transparent); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--green) 60%, transparent); }
+.tgrammarvis-vr.tgrammarvis-on em { color: var(--text); }
+.tgrammarvis-stem {
+  position: absolute; left: 36px; width: 50px; height: 44px; display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+  font: 800 24px/1 var(--sans); color: var(--text); border-radius: 10px; background: color-mix(in srgb, var(--blue) 26%, var(--card)); border: 2px solid var(--blue);
+}
+.tgrammarvis-vres .tgrammarvis-sc { margin: 0 auto; }
+.tgrammarvis-vres .tgrammarvis-jp { font-size: 26px; }
+
+/* ---------- time ---------- */
+.tgrammarvis-time { position: relative; height: 170px; margin: 6px 30px 0; }
+.tgrammarvis-rail { position: absolute; left: 0; right: 0; top: 100px; height: 4px; border-radius: 2px; background: var(--line-strong); }
+.tgrammarvis-rail::after { content: ''; position: absolute; right: -10px; top: -6px; border: 8px solid transparent; border-left: 11px solid var(--line-strong); }
+.tgrammarvis-tick { position: absolute; top: 112px; transform: translateX(-50%); font: 600 12.5px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.tgrammarvis-now { position: absolute; top: 14px; bottom: 34px; width: 0; border-left: 3px dashed var(--red); }
+.tgrammarvis-now span { position: absolute; top: -14px; left: 0; transform: translateX(-50%); font: 700 12.5px/1 var(--mono); color: var(--red); white-space: nowrap; }
+.tgrammarvis-bar {
+  position: absolute; top: 72px; height: 26px; box-sizing: border-box; border-radius: 7px; padding: 0 8px;
+  display: flex; align-items: center; font: 700 13px/1 var(--sans); color: var(--text); white-space: nowrap;
+  background: color-mix(in srgb, var(--c) 32%, var(--card)); border: 2px solid var(--c);
+}
+.tgrammarvis-bar.tgrammarvis-hatch { background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--c) 30%, var(--card)) 0 6px, var(--card) 6px 12px); border-style: dashed; }
+.tgrammarvis-dot { position: absolute; top: 92px; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px var(--card); }
+.tgrammarvis-dot.tgrammarvis-ring { background: var(--card); border: 3px dashed var(--c); box-sizing: border-box; }
+.tgrammarvis-dl { position: absolute; top: 42px; transform: translateX(-50%); font: 700 13px/1.2 var(--sans); color: var(--c); white-space: nowrap; }
+
+/* ---------- cond ---------- */
+.tgrammarvis-cond { position: relative; height: 196px; }
+.tgrammarvis-ca, .tgrammarvis-cbx { position: absolute; top: 18px; width: 230px; box-sizing: border-box; min-height: 104px; text-align: center; padding: 10px 12px; }
+.tgrammarvis-ca { left: 0; }
+.tgrammarvis-cbx { right: 0; box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 22%, transparent); }
+.tgrammarvis-ca b, .tgrammarvis-cbx b { display: block; font: 800 21px/1.3 var(--sans); color: var(--text); }
+.tgrammarvis-ca small, .tgrammarvis-cbx small { display: block; font: 500 13px/1.3 var(--sans); color: var(--muted); font-style: italic; margin-top: 3px; }
+.tgrammarvis-csvg { position: absolute; left: 230px; top: 0; width: 300px; height: 81px; overflow: visible; }
+.tgrammarvis-cl { fill: none; stroke: var(--line-strong); stroke-width: 4; stroke-linecap: round; }
+.tgrammarvis-cl.tgrammarvis-dash { stroke-dasharray: 12 10; }
+.tgrammarvis-ch { fill: var(--line-strong); }
+.tgrammarvis-cmid { position: absolute; left: 230px; top: 0; width: 300px; height: 90px; }
+.tgrammarvis-pulse {
+  position: absolute; top: 34px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--blue);
+  animation: tgrammarvis-run calc(1.8s / var(--spd, 1)) linear infinite; animation-delay: calc(var(--k) * .6s / var(--spd, 1)); opacity: 0;
+}
+@keyframes tgrammarvis-run { 0% { transform: translateX(6px); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateX(280px); opacity: 0; } }
+.tgrammarvis-gate { position: absolute; left: 120px; top: 30px; width: 60px; height: 44px; }
+.tgrammarvis-gate i { position: absolute; top: 0; width: 6px; height: 44px; border-radius: 3px; background: var(--amber); }
+.tgrammarvis-gate i:first-child { left: 0; }
+.tgrammarvis-gate i:nth-child(2) { right: 0; }
+.tgrammarvis-bar2 {
+  position: absolute; left: 3px; top: 8px; width: 54px; height: 6px; border-radius: 3px; background: var(--amber); transform-origin: 0 50%;
+  transform: rotate(-60deg); animation: tgrammarvis-gate calc(.8s / var(--spd, 1)) ease-in-out both; animation-delay: calc(1.2s / var(--spd, 1));
+}
+@keyframes tgrammarvis-gate { from { transform: none; } to { transform: rotate(-60deg); } }
+.tgrammarvis-x { position: absolute; left: 150px; top: 46px; transform: translateX(-50%); font: 800 34px/1 var(--sans); color: var(--red); }
+.tgrammarvis-cp {
+  position: absolute; left: 380px; top: 86px; transform: translateX(-50%); text-align: center; padding: 6px 16px; border-radius: 14px;
+  border: 2px solid var(--c); background: color-mix(in srgb, var(--c) 18%, var(--card)); max-width: 220px;
+}
+.tgrammarvis-cp b { display: block; font: 800 22px/1.15 var(--sans); color: var(--text); }
+.tgrammarvis-cp small { display: block; font: 600 12px/1.25 var(--mono); color: var(--c); }
+.tgrammarvis-ctl { position: absolute; left: 60px; right: 60px; top: 150px; height: 40px; }
+.tgrammarvis-ctr { position: absolute; left: 0; right: 0; top: 18px; height: 3px; background: var(--line-strong); opacity: .6; }
+.tgrammarvis-cb {
+  position: absolute; top: 6px; height: 28px; box-sizing: border-box; border-radius: 7px; padding: 0 10px; display: flex; align-items: center; gap: 6px;
+  font: 600 13px/1 var(--sans); color: var(--text); white-space: nowrap; background: color-mix(in srgb, var(--c) 26%, var(--card)); border: 2px solid var(--c);
+}
+.tgrammarvis-ok { position: absolute; top: 4px; transform: translateX(-50%); font: 800 22px/1 var(--sans); color: var(--green); }
+
+/* ---------- arrows (people) ---------- */
+.tgrammarvis-arw { position: relative; height: 204px; }
+.tgrammarvis-ap { position: absolute; top: 58px; width: 120px; z-index: 2; transition: opacity var(--t); }
+.tgrammarvis-ap.tgrammarvis-dim { opacity: .4; }
+.tgrammarvis-asvg { position: absolute; left: 0; top: 0; width: 760px; height: 240px; overflow: visible; }
+.tgrammarvis-asvg path { fill: none; stroke: var(--c); stroke-width: 4; stroke-linecap: round; }
+.tgrammarvis-asvg polygon { fill: var(--c); }
+.tgrammarvis-al {
+  position: absolute; transform: translateX(-50%); padding: 4px 11px; border-radius: 999px; white-space: nowrap; z-index: 3;
+  font: 700 14px/1.2 var(--sans); color: var(--text); background: color-mix(in srgb, var(--c) 22%, var(--card)); border: 2px solid var(--c);
+}
+.tgrammarvis-zone {
+  position: absolute; top: 44px; height: 120px; border-radius: 20px; border: 2px dashed color-mix(in srgb, var(--green) 70%, transparent);
+  background: color-mix(in srgb, var(--green) 8%, transparent);
+}
+.tgrammarvis-zone span { position: absolute; left: 0; right: 0; top: 6px; text-align: center; font: 600 11.5px/1 var(--mono); color: var(--green); }
+.tgrammarvis-obj {
+  position: absolute; top: 14px; min-width: 44px; padding: 4px 8px; box-sizing: border-box; text-align: center; border-radius: 8px; z-index: 4;
+  font: 700 14px/1.2 var(--sans); color: var(--text); background: var(--card); border: 2px solid var(--amber); box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .5);
+}
+
+/* ---------- scale ---------- */
+.tgrammarvis-scale { position: relative; height: 196px; }
+.tgrammarvis-strk { position: absolute; left: 20px; right: 20px; top: 92px; height: 8px; border-radius: 4px; background: var(--line); }
+.tgrammarvis-sfill { position: absolute; left: 0; top: 92px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--blue), var(--purple)); }
+.tgrammarvis-stop { position: absolute; top: 0; box-sizing: border-box; padding: 0 6px; text-align: center; transition: opacity var(--t); }
+.tgrammarvis-stop b { display: flex; align-items: flex-end; justify-content: center; height: 76px; font: 700 15.5px/1.3 var(--sans); color: var(--text); }
+.tgrammarvis-stop i { display: block; width: 20px; height: 20px; margin: 4px auto 0; border-radius: 50%; background: var(--card); border: 4px solid var(--c); box-sizing: border-box; }
+.tgrammarvis-stop small { display: block; margin-top: 10px; font: 500 12.5px/1.3 var(--sans); color: var(--muted); }
+.tgrammarvis-stop.tgrammarvis-on b { color: var(--c); }
+.tgrammarvis-stop.tgrammarvis-on small { color: var(--text); font-weight: 600; }
+.tgrammarvis-stop.tgrammarvis-on i { background: var(--c); transform: scale(1.3); }
+.tgrammarvis-stop.tgrammarvis-dim { opacity: .45; }
+.tgrammarvis-mark { position: absolute; top: 140px; width: 0; height: 0; border: 11px solid transparent; border-bottom: 14px solid var(--red); margin-top: -4px; }
+.tgrammarvis-ax { position: absolute; left: 4px; top: 178px; font: 600 11.5px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.tgrammarvis-ax.tgrammarvis-axr { left: auto; right: 4px; }
+
+/* ---------- doc (email, chat, spec) ---------- */
+.tgrammarvis-dwrap { display: grid; grid-template-columns: 1fr 290px; gap: 18px; align-items: start; margin-top: 4px; }
+.tgrammarvis-doc { box-sizing: border-box; padding: 12px 16px; border-radius: 12px; background: var(--card); border: 1.5px solid var(--line-strong); box-shadow: 0 8px 20px -14px rgba(15, 20, 40, .45); }
+.tgrammarvis-dt { font: 700 12.5px/1.3 var(--mono); color: var(--muted); padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1px solid var(--line); }
+.tgrammarvis-dln { font: 500 16px/1.75 var(--sans); color: var(--text); }
+.tgrammarvis-mk { border-radius: 5px; padding: 1px 2px; transition: background-color var(--t), box-shadow var(--t); }
+.tgrammarvis-mk.tgrammarvis-on { background: color-mix(in srgb, var(--c) 26%, transparent); box-shadow: 0 2px 0 var(--c); font-weight: 700; }
+.tgrammarvis-calls { display: flex; flex-direction: column; gap: 9px; }
+.tgrammarvis-call { padding: 8px 12px; border-radius: 10px; border-left: 4px solid var(--c); background: color-mix(in srgb, var(--c) 10%, var(--card)); font: 500 13px/1.35 var(--sans); color: var(--muted); }
+.tgrammarvis-call b { display: block; font: 700 14.5px/1.3 var(--sans); color: var(--text); margin-bottom: 2px; }
+
+/* ---------- pairs and gap fill ---------- */
+.tgrammarvis-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; margin-top: 10px; }
+.tgrammarvis-li { box-sizing: border-box; padding: 8px 14px; border-radius: 10px; font: 700 15px/1.3 var(--sans); }
+.tgrammarvis-no { color: var(--red); background: color-mix(in srgb, var(--red) 9%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--red) 45%, transparent); }
+.tgrammarvis-no .tgrammarvis-jp { display: inline; text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--red) 70%, transparent); }
+.tgrammarvis-yes { color: var(--green); background: color-mix(in srgb, var(--green) 9%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--green) 45%, transparent); }
+.tgrammarvis-yes .tgrammarvis-jp { display: inline; }
+.tgrammarvis-why { grid-column: 1 / 3; font: 500 13.5px/1.35 var(--sans); color: var(--muted); text-align: center; }
+.tgrammarvis-q { margin-top: 10px; background: color-mix(in srgb, var(--gray) 8%, var(--card)); border: 1.5px solid var(--line); }
+.tgrammarvis-gap { display: inline-block; min-width: 64px; margin: 0 4px; padding: 0 6px; border-bottom: 3px solid var(--c); text-align: center; font-style: normal; }
+.tgrammarvis-fill { color: var(--c); }
+.tgrammarvis-pact { position: absolute; top: 170px; transform: translateX(-50%); z-index: 3; font: 700 13.5px/1.1 var(--sans); }

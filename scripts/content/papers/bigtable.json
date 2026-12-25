@@ -1,0 +1,80 @@
+{
+  "id": "bigtable",
+  "kind": "paper",
+  "year": 2006,
+  "authors": "Chang et al.",
+  "org": "Google",
+  "venue": "OSDI 2006",
+  "url": "https://www.usenix.org/legacy/event/osdi06/tech/chang.html",
+  "family": "systems",
+  "builds": ["gfs", "paxos"],
+  "tracks": ["system-design", "data-engineering", "cloud"],
+  "title": ["Bigtable: A Distributed Storage System for Structured Data", "Bigtable: A Distributed Storage System for Structured Data（Bigtable）"],
+  "short": ["Bigtable", "Bigtable"],
+  "one": [
+    "A simple sorted map from row, column and time to a value, split into ranges and spread over many cheap servers, can store petabytes of structured data for many very different products at once.",
+    "行・列・時刻から値への単純なソート済みマップを範囲ごとに分割し、多数の安価なサーバーに分散させることで、性質のまったく違う多くのサービスのペタバイト級の構造化データを同時に保存できることを示しました。"
+  ],
+  "problem": [
+    "Google had huge amounts of structured data, such as web pages, user settings and map tiles. A single relational database could not grow to that size, and commercial systems that might scale were too expensive. Each team also had very different needs: some wanted fast single-row reads, others wanted to scan large ranges in batch jobs.",
+    "Google には、Web ページ、ユーザー設定、地図のタイルなど、大量の構造化データがありました。1 台のリレーショナルデータベースではその規模まで大きくできず、規模を広げられそうな商用システムは高価すぎました。さらにチームごとに必要なものが大きく違い、1 行を素早く読みたいチームもあれば、バッチ処理で広い範囲をまとめて読みたいチームもありました。"
+  ],
+  "idea": [
+    "Give up the full relational model and offer a smaller data model: a sparse, sorted, multi-dimensional map. Rows are kept in key order and cut into contiguous ranges called **tablets**, which are the unit of distribution and load balancing. Storage files live on GFS, and a lock service called Chubby keeps the cluster in agreement about who serves what.",
+    "完全なリレーショナルモデルをあきらめ、もっと小さなデータモデル、つまり疎でソート済みの多次元マップを提供します。行はキーの順に保たれ、**タブレット**と呼ぶ連続した範囲に分割されます。タブレットが分散と負荷分散の単位です。保存ファイルは GFS に置き、Chubby というロックサービスで、どのサーバーが何を担当するかについてクラスター全体の合意を保ちます。"
+  ],
+  "how": [
+    ["Each value is addressed by a row key, a column key and a timestamp. Columns are grouped into **column families**, which control access and storage settings, and several timestamped versions of a cell can be kept.", "各値は、行キー、列キー、タイムスタンプで指定します。列は**列ファミリー**にまとめられ、アクセス権や保存の設定は列ファミリーごとに決めます。1 つのセルにタイムスタンプ付きの複数のバージョンを残せます。"],
+    ["The table is sorted by row key and split into tablets. A master assigns tablets to tablet servers and moves them when a server is busy or fails; clients read and write data directly with the tablet servers, not through the master.", "テーブルは行キーでソートされ、タブレットに分割されます。マスターがタブレットをタブレットサーバーに割り当て、サーバーが混んだり故障したりすると移します。クライアントはマスターを通さず、タブレットサーバーと直接データを読み書きします。"],
+    ["A write first goes to a commit log on GFS and then into a sorted in-memory buffer called the memtable. When the memtable grows large, it is written out as an immutable sorted file called an **SSTable**.", "書き込みはまず GFS 上のコミットログに記録され、次に memtable というメモリ上のソート済みバッファに入ります。memtable が大きくなると、**SSTable** という変更されないソート済みファイルとして書き出されます。"],
+    ["A read merges the memtable with the SSTables. Background **compactions** merge SSTables together so reads stay fast and deleted data is really removed.", "読み込みでは memtable と SSTable を合わせて結果を作ります。裏で行う**コンパクション**が SSTable 同士をまとめるので、読み込みは速いまま保たれ、削除したデータも実際に消えます。"],
+    ["Tablet locations are found through a three-level lookup that starts from a file stored in Chubby, and clients cache the locations so most requests need no lookup at all.", "タブレットの場所は、Chubby に保存されたファイルから始まる 3 段階の検索で見つけます。クライアントは場所をキャッシュするので、ほとんどのリクエストでは検索自体が要りません。"],
+    ["Extra tricks make it practical: Bloom filters skip SSTables that cannot hold a row, locality groups store related column families together, and data can be compressed per block.", "実用のための工夫もあります。ブルームフィルターでその行を含まない SSTable を読まずに済ませ、ローカリティグループで関連する列ファミリーをまとめて保存し、ブロック単位でデータを圧縮できます。"]
+  ],
+  "results": [
+    ["At the time of the paper, Bigtable was already used by many Google products, including web indexing, Google Earth and Google Finance.", "論文の時点で、Bigtable はすでに Web のインデックス作成、Google Earth、Google Finance など、Google の多くのサービスで使われていました。"],
+    ["Throughput grew as tablet servers were added, though not perfectly in proportion, because load was uneven and the network between servers became a limit.", "タブレットサーバーを増やすとスループットも伸びましたが、完全な比例ではありませんでした。負荷の偏りや、サーバー間のネットワークが制約になったためです。"],
+    ["The same system served both latency-sensitive user requests and large batch jobs, such as MapReduce reading whole tables.", "同じシステムが、待ち時間に敏感なユーザーのリクエストと、MapReduce でテーブル全体を読むような大きなバッチ処理の両方をこなしました。"]
+  ],
+  "why": [
+    "Bigtable gave the industry the wide-column data model and the memtable-plus-SSTable storage design. Apache HBase copied it closely, Cassandra borrowed its storage engine, and the **LSM-tree** style of storage it popularised is now used in many databases and key-value stores. Google still offers it as Cloud Bigtable.",
+    "Bigtable は、ワイドカラム型のデータモデルと、memtable と SSTable を組み合わせた保存方式を業界に広めました。Apache HBase はこれをほぼそのまま再現し、Cassandra は保存エンジンを取り入れました。また、Bigtable が広めた **LSM ツリー**型の保存方式は、今では多くのデータベースやキーバリューストアで使われています。Google は現在も Cloud Bigtable として提供しています。"
+  ],
+  "limits": [
+    ["Transactions cover only a single row; there are no general multi-row transactions or secondary indexes, so applications must design their row keys carefully.", "トランザクションは 1 行の中だけで、複数行にまたがる一般的なトランザクションやセカンダリインデックスはありません。そのためアプリケーションは行キーを慎重に設計する必要があります。"],
+    ["It depends heavily on other services, GFS and Chubby; if Chubby is unavailable, Bigtable becomes unavailable too.", "GFS と Chubby という別のサービスに強く依存しています。Chubby が使えなくなると、Bigtable も使えなくなります。"],
+    ["Replication across data centres was not part of the design described in the paper.", "データセンターをまたぐレプリケーションは、論文で説明された設計には含まれていませんでした。"]
+  ],
+  "next": [
+    ["Megastore and then Spanner (2012) added cross-row transactions, SQL-like queries and replication across data centres on top of similar ideas.", "Megastore、そして Spanner（2012）は、似た考え方の上に、複数行のトランザクション、SQL に近いクエリ、データセンター間のレプリケーションを加えました。"],
+    ["Open-source systems such as HBase, Cassandra and later RocksDB-based stores spread the design far beyond Google.", "HBase、Cassandra、のちの RocksDB を使ったストアなどのオープンソースのシステムが、この設計を Google の外へ広く広めました。"],
+    ["Dynamo (2007), published soon after, took a different path that put availability first; the two papers are often read together.", "少し後に発表された Dynamo（2007）は、可用性を最優先する別の道を選びました。2 つの論文はよく一緒に読まれます。"]
+  ],
+  "read": [
+    ["Start with the data model section and its example of a web table keyed by reversed URL; draw the row, column and timestamp axes yourself.", "まずデータモデルの節と、逆順の URL をキーにした Web テーブルの例を読みましょう。行・列・タイムスタンプの軸を自分で描いてみます。"],
+    ["Read the implementation section on tablet serving, and trace one write and one read through the commit log, memtable and SSTables.", "実装の節のタブレットの処理を読み、1 回の書き込みと 1 回の読み込みが、コミットログ、memtable、SSTable をどう通るかを追いましょう。"],
+    ["Skim the refinements section for Bloom filters, locality groups and compression.", "改良の節は、ブルームフィルター、ローカリティグループ、圧縮の部分をざっと読みます。"],
+    ["Finish with the lessons section, which explains what the team learned about failures and simple designs.", "最後に教訓の節を読みます。故障や単純な設計についてチームが学んだことが書かれています。"]
+  ],
+  "terms": [
+    {"t": ["Tablet", "タブレット"], "d": ["A contiguous range of rows of a table; the unit that is moved between servers.", "テーブルの連続した行の範囲。サーバー間で移す単位です。"]},
+    {"t": ["Column family", "列ファミリー"], "d": ["A named group of columns that share access rules and storage settings.", "アクセスのルールや保存の設定を共有する、名前の付いた列のグループ。"]},
+    {"t": ["SSTable", "SSTable"], "d": ["An immutable file of key-value pairs sorted by key, with an index for fast lookups.", "キーでソートされたキーと値の組を収めた変更されないファイルで、素早く探すためのインデックスが付いています。"]},
+    {"t": ["Memtable", "memtable"], "d": ["A sorted buffer in memory that holds recent writes before they are written to an SSTable.", "最近の書き込みを、SSTable に書き出す前に保持するメモリ上のソート済みバッファ。"]},
+    {"t": ["Compaction", "コンパクション"], "d": ["A background job that merges sorted files into fewer, larger ones and drops deleted or old data.", "ソート済みファイルをより少なく大きなファイルにまとめ、削除済みや古いデータを捨てる裏の処理。"]}
+  ],
+  "quiz": [
+    {"q": ["What three keys address a value in Bigtable?", "Bigtable で値を指定する 3 つのキーは何ですか？"],
+     "o": [["Table, user and password", "テーブル、ユーザー、パスワード"], ["Row key, column key and timestamp", "行キー、列キー、タイムスタンプ"], ["Server, disk and offset", "サーバー、ディスク、オフセット"], ["Primary key, foreign key and index", "主キー、外部キー、インデックス"]],
+     "a": 1,
+     "e": ["Bigtable is a sorted map from (row, column, timestamp) to a value.", "Bigtable は（行, 列, タイムスタンプ）から値へのソート済みマップです。"]},
+    {"q": ["Where does a new write go before it reaches an SSTable?", "新しい書き込みは SSTable に入る前にどこへ行きますか？"],
+     "o": [["Straight into the oldest SSTable", "いちばん古い SSTable に直接"], ["To the master server", "マスターサーバーへ"], ["To a commit log and then the in-memory memtable", "コミットログへ、次にメモリ上の memtable へ"], ["Into Chubby", "Chubby の中へ"]],
+     "a": 2,
+     "e": ["Writes are logged for safety and buffered in the memtable, which is later flushed as a new SSTable.", "書き込みは安全のためにログに記録され、memtable にためられ、後で新しい SSTable として書き出されます。"]},
+    {"q": ["Why do clients rarely talk to the master?", "クライアントがマスターとほとんど通信しないのはなぜですか？"],
+     "o": [["They find tablet locations through a lookup and cache them, then talk to tablet servers directly", "タブレットの場所を検索してキャッシュし、その後はタブレットサーバーと直接通信するから"], ["The master is turned off after start-up", "起動後にマスターを止めるから"], ["All data is stored on the client", "すべてのデータをクライアントに保存するから"], ["The master only handles deletes", "マスターは削除だけを扱うから"]],
+     "a": 0,
+     "e": ["Keeping the master out of the data path stops it from becoming a bottleneck.", "マスターをデータの経路から外すことで、マスターがボトルネックになるのを防ぎます。"]}
+  ]
+}

@@ -1,0 +1,10 @@
+/* Media & Entertainment track: Advanced lessons (ids mda-). Kit classes mde- live in core.css. */
+#mda-pa-req .hd { margin-bottom: 2px; }
+#mda-pa-req .mde-li, #mda-ai-ctl .mde-li { margin-top: 4px; padding: 4px 8px; }
+.mda-ai-grid {
+  box-sizing: border-box; border-radius: 10px; border: 1.5px solid var(--line-strong);
+  background:
+    linear-gradient(to right, transparent calc(33.33% - 1px), var(--line) calc(33.33% - 1px), var(--line) 33.33%, transparent 33.33%, transparent calc(66.66% - 1px), var(--line) calc(66.66% - 1px), var(--line) 66.66%, transparent 66.66%),
+    linear-gradient(to bottom, color-mix(in srgb, var(--red) 10%, transparent), color-mix(in srgb, var(--green) 10%, transparent));
+}
+#mda-ai-ctl .hd { margin-bottom: 2px; }

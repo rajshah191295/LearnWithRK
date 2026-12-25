@@ -1,0 +1,80 @@
+{
+  "id": "mapreduce",
+  "kind": "paper",
+  "year": 2004,
+  "authors": "Dean & Ghemawat",
+  "org": "Google",
+  "venue": "OSDI 2004",
+  "url": "https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/",
+  "family": "systems",
+  "builds": ["gfs"],
+  "tracks": ["distributed-systems", "data-engineering", "spark", "system-design", "cloud"],
+  "title": ["MapReduce: Simplified Data Processing on Large Clusters", "MapReduce: Simplified Data Processing on Large Clusters（MapReduce）"],
+  "short": ["MapReduce", "MapReduce"],
+  "one": [
+    "Many large data jobs can be written as two simple functions, map and reduce, while a library spreads the work over thousands of machines and handles failures for you.",
+    "多くの大規模データ処理は map と reduce という 2 つの単純な関数で書くことができ、作業を何千台ものマシンに分ける処理や故障への対処はライブラリが代わりに行えることを示しました。"
+  ],
+  "problem": [
+    "Google ran many jobs over huge data sets, such as building the search index or counting how often pages are linked. Each job was simple in idea, but the code to split the data, run on many machines, move results between them and recover from crashes was long and hard. Every team kept writing that same difficult code again.",
+    "Google では、検索インデックスの作成やページへのリンク数の集計など、巨大なデータに対する処理が数多く動いていました。どれも考え方は単純ですが、データを分割し、多数のマシンで実行し、結果をマシン間で移し、クラッシュから復旧するためのコードは長く難しいものでした。各チームが同じ難しいコードを何度も書いていました。"
+  ],
+  "idea": [
+    "Let the programmer write only two functions. **Map** turns each input record into key–value pairs. **Reduce** receives all values for one key and combines them. Everything else, including splitting the input, scheduling, moving data and retrying failed work, is done once by a shared library.",
+    "プログラマーには 2 つの関数だけを書いてもらいます。**Map** は各入力レコードをキーと値の組に変えます。**Reduce** は 1 つのキーに集まったすべての値を受け取ってまとめます。入力の分割、スケジューリング、データの移動、失敗した処理のやり直しなど、それ以外はすべて共通のライブラリが一度だけ実装します。"
+  ],
+  "how": [
+    ["The input, usually stored in GFS, is split into many pieces. A **master** process hands out map tasks to worker machines, preferring machines that already hold the data.", "入力（通常は GFS に保存）を多数の断片に分けます。**マスター**のプロセスがワーカーのマシンに map タスクを配り、そのデータをすでに持っているマシンを優先します。"],
+    ["Each map task reads its piece, calls the user's map function, and writes the key–value pairs to local disk, split into groups by key.", "各 map タスクは自分の断片を読み、ユーザーの map 関数を呼び、出たキーと値の組をキーごとのグループに分けてローカルディスクに書きます。"],
+    ["In the **shuffle**, each reduce task fetches its group from every map worker and sorts the pairs so that equal keys sit together.", "**シャッフル**では、各 reduce タスクがすべての map ワーカーから自分の担当グループを取得し、同じキーが並ぶように並べ替えます。"],
+    ["Each reduce task calls the user's reduce function once per key and writes the final output files.", "各 reduce タスクはキーごとにユーザーの reduce 関数を 1 回呼び、最終的な出力ファイルを書きます。"],
+    ["The master pings workers. If one stops answering, its tasks are simply run again on another machine, which is safe because map and reduce have no side effects.", "マスターはワーカーに定期的に問い合わせます。応答がなくなったワーカーのタスクは、単に別のマシンで再実行します。map と reduce には副作用がないので、これで安全です。"],
+    ["Near the end of a job, the master starts **backup tasks** for the last slow tasks and takes whichever copy finishes first.", "ジョブの終わり近くになると、マスターは最後まで残った遅いタスクの**バックアップタスク**を起動し、先に終わったほうの結果を使います。"]
+  ],
+  "results": [
+    ["On a cluster of roughly 1,800 machines, a search through about 1 TB of data took a few minutes, and sorting about 1 TB took roughly 15 minutes.", "約 1,800 台のクラスタで、約 1 TB のデータの検索は数分、約 1 TB の並べ替えはおよそ 15 分で終わりました。"],
+    ["Turning off backup tasks made the sort clearly slower, showing how much a few slow machines can delay a whole job.", "バックアップタスクを無効にすると並べ替えは明らかに遅くなり、少数の遅いマシンがジョブ全体をどれだけ遅らせるかを示しました。"],
+    ["Google rewrote its production indexing system with MapReduce, and the code became much shorter and easier to change. Thousands of different MapReduce programs were already in use inside the company.", "Google は本番の検索インデックス作成システムを MapReduce で書き直し、コードは大幅に短く、変更しやすくなりました。社内ではすでに数千もの MapReduce プログラムが使われていました。"]
+  ],
+  "why": [
+    "MapReduce made large-scale data processing something an ordinary programmer could do. Its open-source version in Hadoop started the big data era, and its ideas of splitting work, moving code to the data and re-running failed tasks still shape Spark, cloud data warehouses and data pipelines today.",
+    "MapReduce によって、大規模データ処理は普通のプログラマーにもできるものになりました。Hadoop によるオープンソース版がビッグデータの時代を始め、作業の分割、データのある場所への処理の移動、失敗したタスクの再実行という考え方は、今日の Spark、クラウドのデータウェアハウス、データパイプラインにも受け継がれています。"
+  ],
+  "limits": [
+    ["Every job writes its results to disk, so multi-step jobs and repeated passes over the same data, as in machine learning, are slow.", "各ジョブは結果をディスクに書くため、複数段のジョブや、機械学習のように同じデータを何度も処理する場合は遅くなります。"],
+    ["Many problems, such as joins and graph algorithms, do not fit naturally into a single map and reduce, so they become chains of awkward jobs.", "結合やグラフアルゴリズムなど多くの問題は、1 組の map と reduce に自然には収まらず、扱いにくいジョブの連鎖になってしまいます。"],
+    ["It is built for large batch jobs and gives results only after the whole job ends, not interactive or streaming answers.", "大きなバッチ処理向けであり、結果はジョブ全体が終わってから得られます。対話的な問い合わせやストリーミング処理には向いていません。"]
+  ],
+  "next": [
+    ["Apache Hadoop rebuilt MapReduce and GFS as open source, and many companies adopted it.", "Apache Hadoop は MapReduce と GFS をオープンソースとして作り直し、多くの企業が採用しました。"],
+    ["Bigtable (2006) gave Google a structured store that MapReduce jobs could read and write.", "Bigtable（2006）は、MapReduce のジョブが読み書きできる構造化ストレージを Google にもたらしました。"],
+    ["Apache Spark later kept data in memory between steps, making multi-step and iterative jobs much faster.", "その後 Apache Spark は段階の間でデータをメモリに保持し、複数段や反復的な処理を大幅に速くしました。"]
+  ],
+  "read": [
+    ["Read the programming model and the word-count example first; write your own map and reduce for it in pseudocode.", "まずプログラミングモデルと単語数カウントの例を読み、自分で map と reduce を疑似コードで書いてみましょう。"],
+    ["Follow the execution overview figure step by step, noting where data is written to disk and where it crosses the network.", "実行の流れを示す図を 1 段ずつ追い、データがどこでディスクに書かれ、どこでネットワークを渡るかを確かめます。"],
+    ["Read the fault tolerance and backup task parts closely; they are the main reason the system works at scale.", "耐障害性とバックアップタスクの部分はていねいに読みましょう。大規模で動く主な理由がそこにあります。"],
+    ["Then skim the performance graphs and the short section on how indexing was rewritten.", "その後、性能のグラフと、インデックス作成を書き直した話の短い節を流し読みします。"]
+  ],
+  "terms": [
+    {"t": ["Map function", "map 関数"], "d": ["A user function that reads one input record and emits zero or more key–value pairs.", "入力レコードを 1 つ読み、0 個以上のキーと値の組を出力するユーザー定義の関数。"]},
+    {"t": ["Reduce function", "reduce 関数"], "d": ["A user function that gets one key with all its values and combines them into the result.", "1 つのキーとそのすべての値を受け取り、まとめて結果にするユーザー定義の関数。"]},
+    {"t": ["Shuffle", "シャッフル"], "d": ["The step between map and reduce that moves each key's pairs to the reduce task in charge of it and sorts them.", "map と reduce の間の段階で、各キーの組を担当の reduce タスクに運び、並べ替えます。"]},
+    {"t": ["Data locality", "データの局所性"], "d": ["Running a task on the machine that already stores its input, so less data crosses the network.", "入力をすでに保存しているマシンでタスクを実行し、ネットワークを渡るデータを減らすこと。"]},
+    {"t": ["Straggler", "ストラグラー（遅いタスク）"], "d": ["A task that runs much slower than the others, often because of a bad disk or a busy machine.", "他よりずっと遅く動くタスク。ディスクの不調やマシンの混雑が原因のことが多いです。"]}
+  ],
+  "quiz": [
+    {"q": ["In MapReduce, what does the programmer have to write?", "MapReduce でプログラマーが書く必要があるのは何ですか？"],
+     "o": [["The scheduler and the network code", "スケジューラとネットワークのコード"], ["A map function and a reduce function", "map 関数と reduce 関数"], ["A new file system", "新しいファイルシステム"], ["The crash recovery logic", "クラッシュからの復旧処理"]],
+     "a": 1,
+     "e": ["The library handles splitting, scheduling, shuffling and failures; the user writes only map and reduce.", "分割、スケジューリング、シャッフル、故障への対処はライブラリが行い、ユーザーは map と reduce だけを書きます。"]},
+    {"q": ["What happens when a worker machine fails during a job?", "ジョブの途中でワーカーのマシンが故障するとどうなりますか？"],
+     "o": [["The whole job is cancelled", "ジョブ全体が中止される"], ["The user must restart it by hand", "ユーザーが手で再起動する必要がある"], ["Its tasks are run again on another machine", "そのタスクが別のマシンで再実行される"], ["The output is lost for good", "出力が永久に失われる"]],
+     "a": 2,
+     "e": ["Map and reduce have no side effects, so the master can safely re-run the lost tasks elsewhere.", "map と reduce には副作用がないので、マスターは失われたタスクを別の場所で安全に再実行できます。"]},
+    {"q": ["Why does MapReduce start backup tasks near the end of a job?", "MapReduce がジョブの終わり近くでバックアップタスクを起動するのはなぜですか？"],
+     "o": [["A few slow machines would otherwise delay the whole job", "そうしないと少数の遅いマシンがジョブ全体を遅らせるから"], ["To use less disk space", "ディスクの使用量を減らすため"], ["To check the user's code for bugs", "ユーザーのコードのバグを調べるため"], ["To encrypt the output", "出力を暗号化するため"]],
+     "a": 0,
+     "e": ["The job ends only when its last task ends, so racing a copy of each slow task cuts the waiting time.", "ジョブは最後のタスクが終わるまで終わらないので、遅いタスクの複製を並行して走らせることで待ち時間を減らせます。"]}
+  ]
+}

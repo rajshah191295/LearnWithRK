@@ -1,0 +1,5 @@
+/* MCP & Agent Tooling track: Real world lessons. Every class and id starts with tmcptooling-. */
+.tmcptooling-p-tool { margin-top: 7px; padding: 6px 9px; border-radius: 8px; font: 500 12px/1.35 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); }
+.tmcptooling-p-tool b { font: 700 12.5px/1.3 var(--mono); color: var(--c, var(--text)); }
+.tmcptooling-p-tool span { color: var(--muted); }

@@ -1,0 +1,9 @@
+/* MCP & Agent Tooling track: Advanced lessons. Every class and id starts with tmcptooling-. */
+.tmcptooling-a-inj { background: color-mix(in srgb, var(--red) 22%, transparent); border-bottom: 2px solid var(--red); font-weight: 600; }
+.tmcptooling-a-bar, .tmcptooling-a-ctx { height: 14px; border-radius: 7px; background: var(--surface-2); overflow: hidden; display: flex; }
+.tmcptooling-a-bar i, .tmcptooling-a-ctx i {
+  display: block; height: 100%; width: 0; border-radius: 7px; background: var(--c, var(--accent));
+  transition: width calc(.8s / var(--spd)) ease;
+}
+.tmcptooling-a-bar i { background: var(--amber); }
+.tmcptooling-a-ctx { height: 18px; margin-top: 6px; }

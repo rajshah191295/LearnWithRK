@@ -1,0 +1,18 @@
+/* Site Reliability Engineering track: Intermediate lessons. Every class and id starts with tsre-. */
+.tsre-col.tsre-thin { padding: 0; border-radius: 3px; overflow: visible; }
+.tsre-col.tsre-thin span { position: relative; top: -18px; font-size: 11px; }
+.tsre-amb { color: var(--amber); font-weight: 700; }
+.tsre-gauge { box-sizing: border-box; display: flex; align-items: center; gap: 10px; font: 600 13px/1.2 var(--mono); }
+.tsre-gauge i { font-style: normal; width: 130px; text-align: right; color: var(--text); flex: none; }
+.tsre-gauge span { display: block; height: 26px; border-radius: 6px; flex: none; background: color-mix(in srgb, var(--c, var(--green)) 45%, var(--card)); border: 1.5px solid var(--c, var(--green)); }
+.tsre-gauge b { color: var(--c, var(--text)); }
+.tsre-pg { display: inline-flex; width: 18px; height: 18px; align-items: center; justify-content: center; border-radius: 5px; font: 700 11px/1 var(--mono); background: color-mix(in srgb, var(--gray) 25%, var(--card)); color: var(--muted); }
+.tsre-pg.tsre-real { background: var(--red); color: var(--badge-ink); }
+.tsre-cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.tsre-cols > div { display: flex; flex-direction: column; gap: 5px; align-items: flex-start; }
+.tsre-cols .chip { white-space: normal; line-height: 1.25; font-size: 12px; }
+.tsre-pk { justify-content: flex-start; color: var(--blue); }
+.tsre-ticks { display: flex; justify-content: space-between; }
+.tsre-col.tsre-thin span { position: absolute; }
+.tsre-col.tsre-thin span.tsre-sc { left: 50%; top: -18px; transform: translateX(-50%); }
+.tsre-col.tsre-thin span.tsre-sl { right: calc(100% + 4px); top: 0; }

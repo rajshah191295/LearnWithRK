@@ -1,0 +1,80 @@
+{
+  "id": "dropout",
+  "kind": "paper",
+  "year": 2014,
+  "authors": "Srivastava et al.",
+  "org": "University of Toronto",
+  "venue": "Journal of Machine Learning Research (JMLR) 2014",
+  "url": "https://jmlr.org/papers/v15/srivastava14a.html",
+  "family": "deep-learning",
+  "builds": ["backprop"],
+  "tracks": ["neural", "ai", "cv"],
+  "title": ["Dropout: A Simple Way to Prevent Neural Networks from Overfitting", "Dropout: A Simple Way to Prevent Neural Networks from Overfitting（ドロップアウト）"],
+  "short": ["Dropout", "ドロップアウト"],
+  "one": [
+    "Randomly switching off units during training stops a neural network from relying on fragile combinations of units, and it reduced overfitting across vision, speech, text and biology tasks.",
+    "学習中にユニットをランダムに止めると、ニューラルネットワークが壊れやすいユニットの組み合わせに頼らなくなり、画像、音声、文章、生物学のタスクで過学習が減ることを示しました。"
+  ],
+  "problem": [
+    "Large neural networks have many parameters, so they can memorise the training data and then do poorly on new data. This is called **overfitting**. A good fix is to average the predictions of many different models, but training and running many big networks is far too slow.",
+    "大きなニューラルネットワークはパラメータが多いので、学習データを丸暗記してしまい、新しいデータでは性能が落ちることがあります。これを**過学習**と呼びます。よい対策は多くの異なるモデルの予測を平均することですが、大きなネットワークをたくさん学習して動かすのはあまりに時間がかかります。"
+  ],
+  "idea": [
+    "On every training step, drop each unit, with its connections, at random. Each step then trains a different thinned network, and all these networks share the same weights. Units cannot count on specific partners being present, so each one has to learn features that are useful on their own. At test time, use the full network with scaled-down weights, which acts like a cheap average of all the thinned networks.",
+    "学習の各ステップで、各ユニットをその接続ごとランダムに取り除きます。するとステップごとに異なる「間引かれた」ネットワークを学習することになり、それらはすべて同じ重みを共有します。ユニットは特定の相手がいることを当てにできないので、それぞれが単独でも役立つ特徴を学ぶ必要があります。テスト時には重みを縮めた完全なネットワークを使い、これがすべての間引かれたネットワークの手軽な平均として働きます。"
+  ],
+  "how": [
+    ["Choose a probability of keeping each unit; the paper often kept hidden units with probability about 0.5 and input units with a higher probability, around 0.8.", "各ユニットを残す確率を決めます。論文では隠れユニットはおよそ 0.5、入力ユニットはそれより高いおよそ 0.8 の確率で残すことがよくありました。"],
+    ["For each training example, sample a random mask that says which units are kept, and set the dropped units' outputs to zero.", "学習の例ごとに、どのユニットを残すかを示すランダムなマスクを作り、取り除いたユニットの出力をゼロにします。"],
+    ["Run the forward and backward passes through this thinned network and update only the weights that were used.", "この間引かれたネットワークで順伝播と逆伝播を行い、使われた重みだけを更新します。"],
+    ["At test time keep all units, but multiply the outgoing weights by the keep probability, so each unit's expected output matches training.", "テスト時はすべてのユニットを使いますが、出ていく重みに残す確率を掛けて、各ユニットの出力の期待値を学習時とそろえます。"],
+    ["The authors found it worked best together with a **max-norm** limit on each unit's incoming weights and a fairly high learning rate.", "著者たちは、各ユニットに入る重みに**最大ノルム**の制限をかけ、学習率をやや高めにすると最もよく働くことを見つけました。"]
+  ],
+  "results": [
+    ["Dropout improved results on image benchmarks such as MNIST, CIFAR, SVHN and ImageNet compared with the same networks trained without it.", "MNIST、CIFAR、SVHN、ImageNet などの画像のベンチマークで、ドロップアウトなしで学習した同じネットワークより結果がよくなりました。"],
+    ["It also helped on speech recognition (TIMIT), text classification (Reuters) and predicting gene splicing in biology, showing the idea is not tied to one domain.", "音声認識（TIMIT）、文章分類（Reuters）、生物学の遺伝子スプライシング予測でも効果があり、特定の分野に限らない考え方だと示しました。"],
+    ["Learned features with dropout looked cleaner and more independent, and hidden activations became sparser.", "ドロップアウトで学習した特徴はより整っていて互いに独立に見え、隠れ層の活性化もまばらになりました。"],
+    ["Training took noticeably longer to converge because each update sees a noisy, thinned network.", "各更新がノイズの多い間引かれたネットワークを見るため、学習が収束するまでの時間ははっきり長くなりました。"]
+  ],
+  "why": [
+    "Dropout became one of the standard tools for regularising neural networks, and one line of code adds it in every major framework. It is still used in Transformer language models and many vision models. It also shaped how people think about training with noise and about a single network as an implicit ensemble.",
+    "ドロップアウトはニューラルネットワークを正則化する標準的な道具の 1 つになり、主要なフレームワークならどれでも 1 行で加えられます。Transformer の言語モデルや多くの画像モデルでも今も使われています。また、ノイズを加えて学習するという考え方や、1 つのネットワークを暗黙のアンサンブルとして見る考え方にも影響を与えました。"
+  ],
+  "limits": [
+    ["It slows training, often needing many more steps to reach the same training loss.", "学習が遅くなり、同じ学習損失に届くまでに多くのステップが必要になることがよくあります。"],
+    ["The best keep probability depends on the layer and the task, so it is one more setting to tune.", "最適な残す確率は層やタスクによって違うので、調整すべき設定が 1 つ増えます。"],
+    ["With very large datasets, or when other methods such as batch normalisation are used, its benefit can shrink.", "非常に大きなデータセットの場合や、バッチ正規化などの他の手法を使う場合は、効果が小さくなることがあります。"]
+  ],
+  "next": [
+    ["Batch normalisation (2015) also had a regularising effect, and many convolutional networks used less dropout after it.", "バッチ正規化（2015）にも正則化の効果があり、その後の多くの畳み込みネットワークではドロップアウトの使用が減りました。"],
+    ["Variants dropped other things: DropConnect drops weights, spatial dropout drops whole feature maps, and stochastic depth drops whole layers.", "他のものを取り除く変種も生まれました。DropConnect は重みを、spatial dropout は特徴マップ全体を、stochastic depth は層全体を取り除きます。"],
+    ["Later work linked dropout to Bayesian ideas, using it at test time to estimate how uncertain a model is.", "後の研究はドロップアウトをベイズ的な考え方と結び付け、テスト時にも使ってモデルの不確かさを見積もる方法を示しました。"]
+  ],
+  "read": [
+    ["Start with the figure comparing a full network with a thinned one; it explains the method in one picture.", "完全なネットワークと間引かれたネットワークを比べた図から始めましょう。手法が 1 枚の絵でわかります。"],
+    ["Read the short motivation section, which links the idea to how sexual reproduction mixes genes.", "動機を述べた短い節を読みましょう。この考えを、有性生殖で遺伝子が混ざる仕組みと結び付けています。"],
+    ["Skim the results tables for two or three datasets rather than reading all of them.", "結果の表はすべて読まず、2〜3 個のデータセットだけ流し読みします。"],
+    ["Finish with the appendix of practical tips on keep probabilities, learning rates and max-norm values.", "最後に、残す確率や学習率、最大ノルムの値についての実践的なヒントをまとめた付録を読みましょう。"]
+  ],
+  "terms": [
+    {"t": ["Overfitting", "過学習"], "d": ["When a model fits the training data too closely and does worse on new data.", "モデルが学習データに合わせすぎて、新しいデータで性能が落ちること。"]},
+    {"t": ["Regularisation", "正則化"], "d": ["Any method that limits a model during training so it generalises better to new data.", "学習中にモデルを制限し、新しいデータへの汎化をよくする手法の総称。"]},
+    {"t": ["Ensemble", "アンサンブル"], "d": ["Combining the predictions of several models, which is usually more accurate than any one of them.", "複数のモデルの予測を組み合わせること。ふつうはどの 1 つのモデルよりも正確になります。"]},
+    {"t": ["Keep probability", "保持確率"], "d": ["The chance that a unit stays active on a training step; one minus the dropout rate.", "学習のあるステップでユニットが残る確率。1 からドロップアウト率を引いた値です。"]},
+    {"t": ["Max-norm constraint", "最大ノルム制約"], "d": ["A rule that caps the size of each unit's incoming weight vector.", "各ユニットに入る重みベクトルの大きさに上限を設ける決まり。"]}
+  ],
+  "quiz": [
+    {"q": ["What does dropout do during training?", "ドロップアウトは学習中に何をしますか？"],
+     "o": [["Removes training examples at random", "学習データの例をランダムに取り除く"], ["Switches off random units on each step", "各ステップでランダムにユニットを止める"], ["Lowers the learning rate", "学習率を下げる"], ["Deletes layers permanently", "層を永久に削除する"]],
+     "a": 1,
+     "e": ["Each step trains a different thinned network that shares the same weights.", "各ステップで、同じ重みを共有する異なる間引かれたネットワークを学習します。"]},
+    {"q": ["What happens at test time in the original method?", "元の手法では、テスト時に何をしますか？"],
+     "o": [["Units are still dropped at random", "まだユニットをランダムに止める"], ["Only half the network is used", "ネットワークの半分だけを使う"], ["All units are used and the weights are scaled by the keep probability", "すべてのユニットを使い、重みに保持確率を掛ける"], ["The model is retrained", "モデルを学習し直す"]],
+     "a": 2,
+     "e": ["Scaling keeps each unit's expected output the same as in training and approximates averaging all thinned networks.", "重みを縮めると各ユニットの出力の期待値が学習時と同じになり、すべての間引かれたネットワークの平均に近くなります。"]},
+    {"q": ["Why does dropout reduce overfitting?", "ドロップアウトが過学習を減らすのはなぜですか？"],
+     "o": [["Units cannot rely on specific partners, so they learn more robust features", "ユニットが特定の相手を当てにできず、より頑健な特徴を学ぶから"], ["It makes the network smaller forever", "ネットワークを永久に小さくするから"], ["It adds more training data", "学習データを増やすから"], ["It speeds up training", "学習を速くするから"]],
+     "a": 0,
+     "e": ["It breaks fragile co-adaptations between units and acts like training a large ensemble cheaply.", "ユニットどうしの壊れやすい依存関係を断ち、大きなアンサンブルを安く学習するように働きます。"]}
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "turing-1950",
+  "kind": "paper",
+  "year": 1950,
+  "authors": "Alan M. Turing",
+  "org": "University of Manchester",
+  "venue": "Mind, 1950",
+  "url": "https://doi.org/10.1093/mind/LIX.236.433",
+  "family": "cs-classics",
+  "builds": [],
+  "tracks": ["ai", "history-computing", "philosophy"],
+  "title": ["Computing Machinery and Intelligence", "Computing Machinery and Intelligence（計算する機械と知能）"],
+  "short": ["Turing test", "チューリング・テスト"],
+  "one": [
+    "Turing replaced the vague question \"Can machines think?\" with a concrete test based on conversation, answered the main objections to thinking machines, and suggested that machines could learn like children.",
+    "チューリングは「機械は考えられるか」というあいまいな問いを、会話にもとづく具体的なテストに置き換え、考える機械への主な反論に答え、機械が子どものように学べるかもしれないと提案しました。"
+  ],
+  "problem": [
+    "In 1950 digital computers were new, and people argued about whether a machine could ever think. The argument went in circles, because nobody agreed on what \"machine\" or \"think\" meant. Without a shared definition, the question could not be studied.",
+    "1950 年当時、デジタル計算機は生まれたばかりで、機械が考えることができるかどうかが議論されていました。しかし「機械」や「考える」の意味について誰も合意していなかったため、議論は堂々めぐりでした。共通の定義がなければ、この問いを研究することはできません。"
+  ],
+  "idea": [
+    "Turn the question into a game. In the **imitation game**, a human judge talks by typed messages with two hidden players, one a person and one a machine, and tries to tell which is which. If the machine is hard to tell apart from the person, we have good reason to call its behaviour intelligent.",
+    "問いをゲームに変えます。**模倣ゲーム**では、人間の審査員が隠れた 2 人の相手（1 人は人間、もう 1 人は機械）と文字のやり取りで会話し、どちらがどちらかを見分けようとします。機械が人間と見分けにくければ、その振る舞いを知的と呼ぶ十分な理由がある、という考え方です。"
+  ],
+  "how": [
+    ["The judge can only see typed answers, so looks, voice and handwriting do not matter. Only the content of the conversation counts.", "審査員には文字の答えしか見えないので、外見や声や筆跡は関係ありません。会話の中身だけが問われます。"],
+    ["Turing explains what a **digital computer** is: a store, an executive unit and a control that follows a table of instructions.", "チューリングは**デジタル計算機**とは何かを説明します。記憶装置、実行装置、そして命令表に従う制御装置からなる機械です。"],
+    ["He points out that one digital computer can imitate any other discrete-state machine if it has enough memory and the right program, so the question is about programs, not special hardware.", "十分な記憶と適切なプログラムがあれば、1 台のデジタル計算機はほかのどんな離散状態の機械もまねできると指摘します。そのため問題は特別な装置ではなく、プログラムにあります。"],
+    ["He lists objections one by one, such as religious arguments, limits from mathematical logic, the claim that machines lack consciousness, and the view that machines can only do what we tell them, and replies to each.", "宗教的な主張、数理論理学による限界、機械には意識がないという主張、機械は命じられたことしかできないという見方などの反論を 1 つずつ挙げ、それぞれに答えます。"],
+    ["In the last section he suggests building a **child machine** and teaching it, with rewards and punishments, instead of programming an adult mind directly.", "最後の章では、大人の心を直接プログラムする代わりに、**子どもの機械**を作り、報酬と罰を使って教えていくことを提案します。"]
+  ],
+  "results": [
+    ["This is an argument paper, not an experiment. Its main result is a way to ask the question that people could actually test.", "これは実験ではなく論証の論文です。主な成果は、実際に確かめることのできる形で問いを立てたことです。"],
+    ["Turing predicted that in about 50 years, computers with far more memory would play the game well enough that an average judge would often fail to spot them after a short conversation.", "チューリングは、約 50 年後には記憶量がはるかに大きい計算機が、短い会話のあとで平均的な審査員がしばしば見抜けないほど、うまくこのゲームをこなすだろうと予測しました。"],
+    ["His replies to objections, especially to the claim that a machine cannot surprise us or learn, are still used in debates about AI.", "反論への答え、とくに機械は人を驚かせたり学んだりできないという主張への答えは、今も AI をめぐる議論で使われています。"]
+  ],
+  "why": [
+    "The \"Turing test\" became the best-known idea about machine intelligence. Today chatbots built on large language models can hold long, fluent conversations, so the paper's questions about what conversation shows, and whether learning machines are the right path, are more practical than ever.",
+    "「チューリング・テスト」は、機械の知能について最もよく知られた考えになりました。今では大規模言語モデルによるチャットボットが長く自然な会話をこなせるため、会話から何がわかるのか、学習する機械が正しい道なのか、というこの論文の問いはかつてなく現実的になっています。"
+  ],
+  "limits": [
+    ["The test measures only whether behaviour looks human. A system can fool a judge with tricks while understanding little, and a very capable system might fail because it does not act human.", "このテストは振る舞いが人間らしく見えるかどうかしか測りません。ほとんど理解していなくても小手先の工夫で審査員をだませることがあり、逆にとても有能なシステムでも人間らしく振る舞わないために不合格になることがあります。"],
+    ["The paper gives no exact rules for the judge, the time limit or the topics, so later \"Turing test\" contests used very different setups.", "論文には審査員、制限時間、話題についての厳密なルールがないため、後の「チューリング・テスト」の大会はまったく異なる条件で行われました。"],
+    ["Some sections, such as the discussion of extra-sensory perception, reflect ideas of the time that do not hold up today.", "超感覚的知覚についての議論など、一部の章には今日では通用しない当時の考えが反映されています。"]
+  ],
+  "next": [
+    ["The 1956 Dartmouth workshop gave the field the name \"artificial intelligence\" and set out to build thinking programs.", "1956 年のダートマス会議で、この分野は「人工知能」と名づけられ、考えるプログラム作りが始まりました。"],
+    ["Searle's \"Chinese Room\" argument (1980) challenged the idea that passing such a test means real understanding.", "サールの「中国語の部屋」の議論（1980）は、こうしたテストに合格することが本当の理解を意味するという考えに異議を唱えました。"],
+    ["Turing's child machine idea foreshadows machine learning, from early learning programs to today's neural networks trained on data.", "チューリングの子どもの機械という考えは、初期の学習プログラムからデータで学習する今日のニューラルネットワークまで、機械学習を先取りしています。"]
+  ],
+  "read": [
+    ["Read section 1 first: the setup of the imitation game is short and the rest depends on it.", "まず 1 章を読みましょう。模倣ゲームの設定は短く、残りの部分はすべてそれにもとづいています。"],
+    ["Pick two or three objections in section 6, for example Lady Lovelace's objection, and decide whether you agree with Turing's reply.", "6 章の反論から 2〜3 個、たとえばラヴレス夫人の反論を選び、チューリングの答えに賛成できるか考えてみましょう。"],
+    ["Finish with section 7 on learning machines and compare it with how models are trained today.", "最後に学習する機械についての 7 章を読み、今日のモデルの学習方法と比べてみましょう。"]
+  ],
+  "terms": [
+    {"t": ["Imitation game", "模倣ゲーム"], "d": ["Turing's test: a judge chats by text with a hidden person and a hidden machine and tries to tell them apart.", "チューリングのテスト。審査員が隠れた人間と隠れた機械と文字で会話し、両者を見分けようとします。"]},
+    {"t": ["Discrete-state machine", "離散状態機械"], "d": ["A machine that jumps between a fixed set of distinct states, as a digital computer does, instead of changing smoothly.", "なめらかに変化するのではなく、決まった数の区別できる状態の間を移る機械。デジタル計算機がその例です。"]},
+    {"t": ["Universality", "万能性"], "d": ["The property that one digital computer, given enough memory and a suitable program, can imitate any other discrete-state machine.", "十分な記憶と適切なプログラムがあれば、1 台のデジタル計算機がほかのどんな離散状態機械もまねできるという性質。"]},
+    {"t": ["Child machine", "子どもの機械"], "d": ["Turing's proposal to build a simple learning machine and educate it, instead of writing an adult mind by hand.", "大人の心を手で書く代わりに、単純な学習する機械を作って教育するというチューリングの提案。"]}
+  ],
+  "quiz": [
+    {"q": ["What did Turing replace the question \"Can machines think?\" with?", "チューリングは「機械は考えられるか」という問いを何に置き換えましたか？"],
+     "o": [["A game where a judge tries to tell a machine from a person by typed conversation", "審査員が文字の会話で機械と人間を見分けようとするゲーム"], ["A test of how fast a machine can calculate", "機械の計算の速さを測るテスト"], ["A chess match against a world champion", "世界チャンピオンとのチェスの対局"], ["A measurement of the machine's memory size", "機械の記憶容量の測定"]],
+     "a": 0,
+     "e": ["The imitation game judges only the conversation, which gives a concrete way to study the question.", "模倣ゲームは会話だけで判断するので、この問いを研究する具体的な方法になります。"]},
+    {"q": ["Why does Turing say the question is about programs, not special hardware?", "チューリングが、問題は特別な装置ではなくプログラムにあると言うのはなぜですか？"],
+     "o": [["Hardware was too expensive in 1950", "1950 年には装置が高すぎたから"], ["A digital computer with enough memory can imitate any discrete-state machine", "十分な記憶があればデジタル計算機はどんな離散状態機械もまねできるから"], ["Programs never contain errors", "プログラムには誤りがないから"], ["The judge can see the hardware", "審査員には装置が見えるから"]],
+     "a": 1,
+     "e": ["Because of universality, what matters is the right program and enough memory, not a new kind of machine.", "万能性があるので、大事なのは新しい種類の機械ではなく、適切なプログラムと十分な記憶です。"]},
+    {"q": ["What is a common criticism of the Turing test?", "チューリング・テストへのよくある批判は何ですか？"],
+     "o": [["It takes too long to run", "実施に時間がかかりすぎる"], ["It needs special hardware", "特別な装置が必要"], ["It checks only human-like behaviour, which can be faked without understanding", "人間らしい振る舞いしか確かめず、理解がなくてもごまかせる"], ["It can only be used for chess", "チェスにしか使えない"]],
+     "a": 2,
+     "e": ["Critics such as Searle argue that looking human in conversation does not prove real understanding.", "サールなどの批判者は、会話で人間らしく見えても本当の理解の証明にはならないと主張します。"]}
+  ]
+}

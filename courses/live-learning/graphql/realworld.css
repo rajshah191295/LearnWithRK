@@ -1,0 +1,6 @@
+/* GraphQL track: Real-world level styles. Shared stage styles live in core.css. Every class starts with gql. */
+.gql-col { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 3px; transition: opacity var(--t), left var(--t), top var(--t); }
+.gql-colv { font: 600 11px/1.2 var(--mono); color: var(--c, var(--text)); }
+.gql-colb { width: 30px; border-radius: 5px 5px 0 0; background: var(--c, var(--blue)); transition: height var(--t); }
+.gql-colt { font: 500 11px/1.2 var(--mono); color: var(--muted); padding-top: 3px; }
+.chip.gql-chs { font-size: 11px; padding: 4px 8px; }

@@ -1,0 +1,74 @@
+/* Renewable Energy track: shared stage styles (used by all four levels) + Foundations visuals.
+ * Every class and id starts with rnw-. Tone classes (gray/blue/...) set --c; rules read var(--c). */
+
+/* ---------- shared ---------- */
+.rnw-sm { font: 500 12.5px/1.4 var(--sans); color: var(--text); }
+.rnw-sm b { font-weight: 700; }
+.rnw-arrow { font: 700 28px/1 var(--sans); color: var(--muted); text-align: center; }
+.rnw-fd { white-space: nowrap; }
+.rnw-fd i { margin-right: 6px; }
+.rnw-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.rnw-chips .chip { font-size: 12.5px; }
+.rnw-chips .chip.red { --c: var(--red); } .rnw-chips .chip.green { --c: var(--green); } .rnw-chips .chip.blue { --c: var(--blue); }
+.rnw-chips .chip.amber { --c: var(--amber); } .rnw-chips .chip.purple { --c: var(--purple); } .rnw-chips .chip.gray { --c: var(--gray); }
+.rnw-svg { display: block; overflow: visible; }
+.rnw-tick { font: 500 11px var(--mono); fill: var(--muted); }
+.rnw-lbl { font: 600 11.5px var(--sans); fill: var(--text); }
+.rnw-axis { stroke: var(--line-strong); stroke-width: 1.5; }
+.rnw-mark { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 5 4; opacity: .75; }
+.rnw-mark.rnw-red { stroke: var(--red); opacity: 1; }
+.rnw-note { position: absolute; top: 34px; width: 150px; text-align: right; font: 700 12px/1.2 var(--mono); color: var(--text); white-space: nowrap; }
+.rnw-note.rnw-red { color: var(--red); width: auto; }
+.rnw-note.hidden { opacity: 0; }
+
+/* SVG parts: fade instead of the generic scale; bars grow from their base */
+.stage .rnw-svg .hidden { transform: none; opacity: 0; }
+.rnw-bar { transform-box: fill-box; transform-origin: 50% 100%; transition: transform var(--t), opacity var(--t), fill var(--t); }
+.rnw-bar.rnw-neg { transform-origin: 50% 0; }
+.stage .rnw-svg .rnw-bar.hidden { transform: scaleY(0); opacity: 0; }
+.rnw-pos { fill: var(--green); } .rnw-neg { fill: var(--red); }
+.rnw-ln { fill: none; stroke: var(--green); stroke-width: 3.2; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0;
+  transition: stroke-dashoffset calc(1s / var(--spd)) ease, opacity var(--t); }
+.stage .rnw-svg .rnw-ln.hidden { stroke-dashoffset: 1; opacity: 0; }
+.rnw-ln.rnw-redln { stroke: var(--red); }
+.rnw-ln.rnw-blueln { stroke: var(--blue); }
+.rnw-ln.rnw-amberln { stroke: var(--amber); }
+.rnw-ln.rnw-grayln { stroke: var(--muted); stroke-dasharray: 1; }
+.rnw-dot { fill: var(--accent); stroke: var(--card); stroke-width: 2.5; transition: transform var(--t), opacity var(--t); }
+.rnw-readout { position: absolute; right: 14px; top: 40px; font: 700 14px/1 var(--mono); color: var(--text);
+  padding: 6px 10px; border-radius: 8px; background: color-mix(in srgb, var(--c) 14%, var(--card)); white-space: nowrap; }
+.rnw-moralfix { z-index: 5; }
+
+/* ---------- 1. money: chain + cash chart ---------- */
+
+/* ---------- 2. solar ---------- */
+.rnw-sunbox { text-align: center; }
+.rnw-sunbox small { display: block; font: 500 12px var(--mono); color: var(--muted); margin-top: 4px; }
+.rnw-sunball { width: 58px; height: 58px; margin: 0 auto; border-radius: 50%; background: radial-gradient(circle, #fde68a 0 45%, #f59e0b 46% 60%, transparent 61%);
+  box-shadow: 0 0 26px 6px color-mix(in srgb, #f59e0b 45%, transparent); }
+.rnw-sun { fill: var(--amber); }
+.rnw-over { fill: var(--amber); transition: fill var(--t); }
+.rnw-clipon .rnw-over { fill: var(--red); }
+
+/* ---------- 3. wind turbine ---------- */
+.rnw-turbbox { text-align: center; }
+.rnw-turb { display: block; width: 180px; height: 207px; margin: 0 auto; overflow: visible; }
+.rnw-tower { fill: color-mix(in srgb, var(--gray) 30%, var(--card)); stroke: var(--gray); stroke-width: 1.5; }
+.rnw-blade { fill: color-mix(in srgb, var(--blue) 20%, var(--card)); stroke: var(--blue); stroke-width: 1.5; }
+.rnw-hub { fill: var(--blue); }
+.rnw-sweep { fill: none; stroke: var(--blue); stroke-width: 1.5; stroke-dasharray: 4 5; opacity: .6; }
+.rnw-rotor { transform-origin: 100px 80px; animation: rnw-spin calc(3s / var(--spd)) linear infinite; }
+.rnw-slow .rnw-rotor { animation-duration: calc(6s / var(--spd)); }
+.rnw-fast .rnw-rotor { animation-duration: calc(1.6s / var(--spd)); }
+.rnw-stop .rnw-rotor { animation-play-state: paused; }
+.rnw-cap { display: block; font: 500 12px var(--mono); color: var(--muted); }
+@keyframes rnw-spin { to { transform: rotate(360deg); } }
+
+/* ---------- 4. capacity factor: one box per plant-year ---------- */
+.rnw-yearbox { box-sizing: border-box; border: 2px dashed var(--line-strong); border-radius: 8px; overflow: visible;
+  background: color-mix(in srgb, var(--surface-2) 60%, transparent); }
+.rnw-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 6px; background: var(--c);
+  transition: width calc(1s / var(--spd)) ease; }
+.rnw-fill.amber { --c: var(--amber); } .rnw-fill.blue { --c: var(--blue); } .rnw-fill.green { --c: var(--green); }
+.rnw-maxl { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font: 500 11.5px var(--mono); color: var(--muted); white-space: nowrap; }
+.rnw-cf { font: 700 15px/1.2 var(--mono); color: var(--text); white-space: nowrap; }

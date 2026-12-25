@@ -1,0 +1,101 @@
+/* React track: Foundations lessons (core.js). Every class and id starts with treact-c-.
+ * Tone classes (gray/blue/...) set --c; these rules only read it with a fallback. */
+
+.treact-c-note {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 8px;
+  font: 500 13px/1.4 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.treact-c-note b { color: var(--text); }
+.treact-c-note code { font: 600 12px/1 var(--mono); }
+.treact-c-sm { font: 500 12px/1.35 var(--sans); color: var(--muted); }
+.treact-c-sm.center { text-align: center; }
+.treact-c-cap { font: 500 12px/1.35 var(--mono); color: var(--muted); white-space: normal; }
+.treact-c-cap b { color: var(--text); }
+
+/* field values that light up */
+.field b.amber, .field b.green, .field b.red { background: color-mix(in srgb, var(--c) 22%, transparent); }
+
+/* ---------- components & JSX ---------- */
+.treact-c-h1 { font: 800 22px/1.2 var(--sans); color: var(--text); margin: 6px 0 4px; }
+.treact-c-p { font: 500 14px/1.3 var(--sans); color: var(--text); }
+.treact-c-node {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 9px;
+  font: 700 13.5px/1 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 12%, var(--card));
+  transition: background-color var(--t), border-color var(--t);
+}
+
+/* ---------- props ---------- */
+.treact-c-out {
+  margin-top: 8px; padding: 7px 8px; border-radius: 7px; min-height: 18px;
+  font: 700 15px/1.2 var(--mono); color: var(--text); background: var(--surface-2); white-space: nowrap;
+}
+.treact-c-sale {
+  display: inline-block; font: 800 10.5px/1 var(--sans); padding: 3px 6px; border-radius: 5px; margin-left: 4px;
+  background: var(--amber); color: var(--badge-ink); vertical-align: middle;
+}
+.treact-c-wrap { outline: 2px dashed color-mix(in srgb, var(--purple) 70%, transparent); outline-offset: 5px; }
+.wire.treact-c-down { stroke: var(--green); }
+.treact-c-flag {
+  box-sizing: border-box; padding: 6px 10px; border-radius: 8px; white-space: normal;
+  font: 600 12.5px/1.3 var(--mono); color: var(--c, var(--text));
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, var(--card));
+}
+
+/* ---------- state & events ---------- */
+.treact-c-btn {
+  display: inline-block; margin-top: 6px; padding: 10px 14px; border-radius: 9px;
+  font: 700 15px/1 var(--sans); white-space: nowrap; background: var(--blue); color: var(--badge-ink);
+  box-shadow: 0 6px 14px -8px var(--blue);
+}
+.treact-c-row {
+  display: flex; align-items: center; box-sizing: border-box; padding: 0 10px; border-radius: 8px; white-space: nowrap;
+  font: 500 12.5px/1 var(--mono); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 50%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+  transition: background-color var(--t), border-color var(--t);
+}
+.treact-c-row b { margin: 0 3px; }
+.treact-c-step {
+  box-sizing: border-box; text-align: center; padding: 7px 8px; border-radius: 999px;
+  font: 600 12.5px/1 var(--mono); color: var(--text); white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--amber) 60%, transparent);
+  background: color-mix(in srgb, var(--amber) 12%, var(--card));
+}
+.treact-c-queue {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 10px;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 7%, var(--card));
+}
+.treact-c-qh { font: 600 11.5px/1.3 var(--mono); color: var(--muted); margin-bottom: 6px; }
+.treact-c-qrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.treact-c-qi {
+  display: inline-block; margin-right: 8px; padding: 5px 9px; border-radius: 7px; white-space: nowrap;
+  font: 600 12.5px/1 var(--mono); color: var(--text); background: var(--surface-2);
+}
+.treact-c-qr { font: 600 14px/1 var(--mono); color: var(--text); white-space: nowrap; }
+.treact-c-qr b { padding: 3px 8px; border-radius: 6px; background: var(--c, var(--gray)); color: var(--badge-ink); }
+
+/* ---------- lists & keys ---------- */
+.treact-c-lrow {
+  display: flex; align-items: center; gap: 8px; box-sizing: border-box; padding: 0 9px; border-radius: 8px; white-space: nowrap;
+  font: 500 13px/1 var(--sans); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+  transition: background-color var(--t), border-color var(--t);
+}
+.treact-c-key {
+  flex: none; min-width: 22px; text-align: center; padding: 3px 5px; border-radius: 5px;
+  font: 700 11.5px/1 var(--mono); background: var(--c, var(--gray)); color: var(--badge-ink);
+}
+.treact-c-cb {
+  flex: none; width: 14px; height: 14px; border-radius: 3px; border: 1.5px solid var(--line-strong); background: var(--card);
+  display: inline-flex; align-items: center; justify-content: center; font: 800 11px/1 var(--sans);
+}
+.treact-c-cb.on { background: var(--green); border-color: var(--green); color: var(--badge-ink); }
+.treact-c-cb.on::after { content: '✓'; }
+.treact-c-tx { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }

@@ -10,17 +10,38 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="assets/css/hub.css">
+  <link rel="stylesheet" href="assets/css/schools.css">
+  <link rel="stylesheet" href="assets/css/learn.css">
 <!--rk:css--><link rel="stylesheet" href="assets/css/rk.css"><!--/rk:css-->
 </head>
 <body>
 <!--rk:header--><header class="rk-bar" id="rk-bar">
   <a class="rk-brand" href="index.html"><span class="rk-logo" aria-hidden="true">RK</span><span class="rk-titles"><b>RK Innovation</b><small>Learn With RK</small></span></a>
   <nav class="rk-nav" id="rk-nav" aria-label="Courses">
-    <a href="index.html" data-rk="home" data-sec="home">Home</a>
-    <a href="courses/live-learning/index.html" data-rk="live" data-sec="live-learning">Live Learning</a>
-    <a href="courses/aws-ai-strategist/index.html" data-rk="aws" data-sec="aws-ai-strategist">AWS AI Strategist</a>
-    <a href="courses/japanese-jlpt/index.html" data-rk="jlpt" data-sec="japanese-jlpt">Japanese JLPT</a>
-    <a href="about.html" data-rk="about" data-sec="about">About</a>
+    <div class="rk-dd" data-sec="schools">
+      <button class="rk-dd-btn" type="button" aria-expanded="false" aria-controls="rk-dd-schools"><span data-rk="schools">Schools</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg></button>
+      <div class="rk-dd-panel" id="rk-dd-schools">
+        <a class="s-ai-data" href="schools/ai-data.html" data-ja="AI &amp; データ"><i aria-hidden="true">◆</i><span>AI &amp; Data</span></a>
+        <a class="s-software" href="schools/software.html" data-ja="ソフトウェアエンジニアリング"><i aria-hidden="true">⌘</i><span>Software Engineering</span></a>
+        <a class="s-cloud-security" href="schools/cloud-security.html" data-ja="クラウド・DevOps・セキュリティ"><i aria-hidden="true">☁</i><span>Cloud, DevOps &amp; Security</span></a>
+        <a class="s-product-delivery" href="schools/product-delivery.html" data-ja="プロダクト・デザイン・デリバリー"><i aria-hidden="true">▣</i><span>Product, Design &amp; Delivery</span></a>
+        <a class="s-business-career" href="schools/business-career.html" data-ja="ビジネスとキャリア"><i aria-hidden="true">▲</i><span>Business &amp; Career</span></a>
+        <a class="s-japanese" href="schools/japanese.html" data-ja="日本語と言語"><i aria-hidden="true">あ</i><span>Japanese &amp; Languages</span></a>
+        <a class="s-mind-life" href="schools/mind-life.html" data-ja="心と暮らし"><i aria-hidden="true">●</i><span>Mind &amp; Life</span></a>
+        <a class="s-industries" href="schools/industries.html" data-ja="業界とドメイン"><i aria-hidden="true">▦</i><span>Industries &amp; Domains</span></a>
+        <span class="rk-dd-sep" role="presentation"></span>
+        <a class="rk-dd-more" href="schools/index.html" data-rk="s-all">All schools</a>
+        <a class="rk-dd-more" href="courses/live-learning/index.html" data-rk="live-all">All Live Learning tracks</a>
+        <a class="rk-dd-more" href="courses/aws-ai-strategist/index.html" data-rk="aws">AWS AI Strategist</a>
+      </div>
+    </div>
+    <a href="paths.html" data-rk="nav-paths" data-sec="paths">Paths</a>
+    <a href="projects/index.html" data-rk="nav-projects" data-sec="projects">Projects</a>
+    <a href="research/index.html" data-rk="nav-research" data-sec="research">Research</a>
+    <a href="practice.html" data-rk="nav-practice" data-sec="practice">Practice</a>
+    <a href="exams.html" data-rk="nav-exams" data-sec="exams">Exams</a>
+    <a href="progress.html" data-rk="progress" data-sec="progress">My progress</a>
+    <a href="courses/japanese-jlpt/index.html" data-rk="jlpt" data-sec="japanese-jlpt">JLPT Books</a>
   </nav>
   <div class="rk-tools">
     <label class="rk-lang"><span class="rk-sr" data-rk="language">Language</span>
@@ -35,23 +56,178 @@
       <div class="hub-hero-text">
         <p data-i18n="1cf546c80f" class="rk-kicker">RK Innovation</p>
         <h1 data-i18n="e813840eab" class="hub-title">Learn With RK</h1>
-        <p data-i18n="5ad29ca562" class="hub-lead">Free lessons in programming and AI, AWS AI exam prep and Japanese from N5 to N1, in English and 日本語, on any screen.</p>
-        <div data-i18n="73a0a5ba00" class="hub-cta">
-          <a class="rk-btn-p" href="courses/live-learning/index.html">Start learning</a>
-          <a class="rk-btn-g" href="#courses">Browse courses</a>
+        <p data-i18n="427b481f24" class="hub-lead">Free lessons in eight schools, from AI, software and the cloud to business, Japanese and everyday life skills. In English and 日本語, on any screen.</p>
+        <div data-i18n="c521736caf" class="hub-cta">
+          <a class="rk-btn-p" href="#schools">Choose a school</a>
+          <a class="rk-btn-g" href="paths.html">Follow a learning path</a>
         </div>
       </div>
       <div data-i18n-a="aria-label:25f89be9cc" class="hub-stats" aria-label="Site at a glance">
-        <div data-i18n="43c03dcea7" class="rk-card hub-stat"><b>3</b><span>Courses</span></div>
-        <div data-i18n="11b6cda187" class="rk-card hub-stat"><b>3,900+</b><span>Lessons and study pages</span></div>
-        <div data-i18n="7e088749a0" class="rk-card hub-stat"><b>2</b><span>Site languages</span></div>
-        <div data-i18n="ba534c936d" class="rk-card hub-stat"><b>¥0</b><span>Always free</span></div>
+      <!--sc:stats-->
+        <div data-i18n="01093563f2" class="rk-card hub-stat"><b>8</b><span>Schools</span></div>
+        <div data-i18n="cd3bd6ae68" class="rk-card hub-stat"><b>220</b><span>Animated tracks</span></div>
+        <div data-i18n="e3578b3b46" class="rk-card hub-stat"><b>2972</b><span>Live lessons</span></div>
+        <div data-i18n="244b9557c8" class="rk-card hub-stat"><b>17</b><span>Learning paths</span></div>
+      <!--/sc:stats-->
       </div>
     </section>
 
     <section class="hub-continue" id="hub-continue" hidden>
       <div class="hub-sec-title"><h2 data-i18n="fe2d8685df" id="hub-continue-h">Continue where you left off</h2></div>
       <div class="hub-recent" id="hub-recent"></div>
+    </section>
+
+    <section data-i18n-a="aria-label:24345a1437" class="rk-card td-card td-home" id="hub-today" aria-label="Today" hidden></section>
+    <section data-i18n-a="aria-label:e28645f07f" class="rk-card pw-card" id="hub-paper" aria-label="Paper of the week" hidden></section>
+
+    <div class="hub-sec-title" id="start"><h2 data-i18n="469f936784">Start here if you’re new to…</h2><span data-i18n="80b96839ce">Pick a topic: four tracks to begin with, in order</span></div>
+    <section data-i18n-a="aria-label:54acc2806d" class="sc-start" aria-label="Start here">
+      <!--sc:start-->
+      <div data-i18n-a="aria-label:07e4f9c278" class="sc-start-tabs" role="tablist" aria-label="Topics">
+        <button data-i18n="224abff6ca" type="button" role="tab" id="st-t-coding" aria-controls="st-coding" aria-selected="true">Coding</button>
+        <button data-i18n="560040c54a" type="button" role="tab" id="st-t-ai" aria-controls="st-ai" aria-selected="false" tabindex="-1">AI</button>
+        <button data-i18n="e5e429bcc9" type="button" role="tab" id="st-t-data" aria-controls="st-data" aria-selected="false" tabindex="-1">Data</button>
+        <button data-i18n="61b9b544b0" type="button" role="tab" id="st-t-cloud" aria-controls="st-cloud" aria-selected="false" tabindex="-1">Cloud &amp; DevOps</button>
+        <button data-i18n="d0754f4ad4" type="button" role="tab" id="st-t-delivery" aria-controls="st-delivery" aria-selected="false" tabindex="-1">Running projects</button>
+        <button data-i18n="aedcb47e8d" type="button" role="tab" id="st-t-lead" aria-controls="st-lead" aria-selected="false" tabindex="-1">Leading people</button>
+        <button data-i18n="c1c32db860" type="button" role="tab" id="st-t-japan" aria-controls="st-japan" aria-selected="false" tabindex="-1">Working with Japan</button>
+        <button data-i18n="84e84d707a" type="button" role="tab" id="st-t-growth" aria-controls="st-growth" aria-selected="false" tabindex="-1">Personal growth</button>
+      </div>
+        <div class="rk-card sc-start-panel" role="tabpanel" id="st-coding" aria-labelledby="st-t-coding">
+          <ol class="sc-start-steps">
+            <li data-i18n="6fda09cbb7" data-track="oops"><a href="courses/live-learning/oops/index.html"><b>Object-Oriented Programming</b><span>About 3 h · 19 lessons</span></a></li>
+            <li data-i18n="095cf83753" data-track="ds"><a href="courses/live-learning/ds/index.html"><b>Data Structures</b><span>About 3 h · 17 lessons</span></a></li>
+            <li data-i18n="964c39e834" data-track="sql"><a href="courses/live-learning/sql/index.html"><b>Databases &amp; SQL</b><span>About 3 h · 17 lessons</span></a></li>
+            <li data-i18n="59293ebdd2" data-track="git"><a href="courses/live-learning/git/index.html"><b>Git</b><span>About 3 h · 17 lessons</span></a></li>
+          </ol>
+          <p data-i18n="35a0672500" class="sc-start-more">Want the full route? Follow the <a href="paths.html#software-craftsman">Software craftsman</a> learning path →</p>
+        </div>
+        <div class="rk-card sc-start-panel" role="tabpanel" id="st-ai" aria-labelledby="st-t-ai">
+          <ol class="sc-start-steps">
+            <li data-i18n="be4d3f130c" data-track="ai"><a href="courses/live-learning/ai/index.html"><b>AI &amp; Machine Learning</b><span>About 4.5 h · 27 lessons</span></a></li>
+            <li data-i18n="9b1ace7f43" data-track="neural"><a href="courses/live-learning/neural/index.html"><b>Neural Networks: Brain to AI</b><span>About 4 h · 23 lessons</span></a></li>
+            <li data-i18n="b9dd921ced" data-track="llm"><a href="courses/live-learning/llm/index.html"><b>Transformers &amp; LLMs</b><span>About 4 h · 23 lessons</span></a></li>
+            <li data-i18n="9dfd014f5e" data-track="rag"><a href="courses/live-learning/rag/index.html"><b>RAG &amp; Knowledge Systems</b><span>About 2.5 h · 16 lessons</span></a></li>
+          </ol>
+          <p data-i18n="9335be6d53" class="sc-start-more">Want the full route? Follow the <a href="paths.html#ai-engineer">AI engineer</a> learning path →</p>
+        </div>
+        <div class="rk-card sc-start-panel" role="tabpanel" id="st-data" aria-labelledby="st-t-data">
+          <ol class="sc-start-steps">
+            <li data-i18n="f576a87ecb" data-track="stats"><a href="courses/live-learning/stats/index.html"><b>Statistics</b><span>About 3 h · 17 lessons</span></a></li>
+            <li data-i18n="75342dd479" data-track="datasci"><a href="courses/live-learning/datasci/index.html"><b>Data Science</b><span>About 3 h · 17 lessons</span></a></li>
+            <li data-i18n="964c39e834" data-track="sql"><a href="courses/live-learning/sql/index.html"><b>Databases &amp; SQL</b><span>About 3 h · 17 lessons</span></a></li>
+            <li data-i18n="dd13ffaaa0" data-track="data-engineering"><a href="courses/live-learning/data-engineering/index.html"><b>Data Engineering</b><span>About 2 h · 12 lessons</span></a></li>
+          </ol>
+          <p data-i18n="1cbd47c55b" class="sc-start-more">Want the full route? Follow the <a href="paths.html#data-scientist">Data scientist</a> learning path →</p>
+        </div>
+        <div class="rk-card sc-start-panel" role="tabpanel" id="st-cloud" aria-labelledby="st-t-cloud">
+          <ol class="sc-start-steps">
+            <li data-i18n="774c89b349" data-track="networking"><a href="courses/live-learning/networking/index.html"><b>Networking</b><span>About 3 h · 17 lessons</span></a></li>
+            <li data-i18n="07bd71d2e6" data-track="cloud"><a href="courses/live-learning/cloud/index.html"><b>Cloud Computing</b><span>About 3 h · 17 lessons</span></a></li>
+            <li data-i18n="1e0d7267ad" data-track="devops"><a href="courses/live-learning/devops/index.html"><b>DevOps</b><span>About 3 h · 17 lessons</span></a></li>
+            <li data-i18n="47add92c08" data-track="security"><a href="courses/live-learning/security/index.html"><b>Cybersecurity</b><span>About 3 h · 17 lessons</span></a></li>
+          </ol>
+          <p data-i18n="bda576951e" class="sc-start-more">Want the full route? Follow the <a href="paths.html#cloud-devops">Cloud &amp; DevOps engineer</a> learning path →</p>
+        </div>
+        <div class="rk-card sc-start-panel" role="tabpanel" id="st-delivery" aria-labelledby="st-t-delivery">
+          <ol class="sc-start-steps">
+            <li data-i18n="8a5aed836a" data-track="methodologies"><a href="courses/live-learning/methodologies/index.html"><b>Software Development Methodologies</b><span>About 2.5 h · 16 lessons</span></a></li>
+            <li data-i18n="e9526150bd" data-track="project-management"><a href="courses/live-learning/project-management/index.html"><b>Project Management</b><span>About 2 h · 12 lessons</span></a></li>
+            <li data-i18n="e9d8d118db" data-track="product-management"><a href="courses/live-learning/product-management/index.html"><b>Product Management</b><span>About 2 h · 12 lessons</span></a></li>
+            <li data-i18n="9b74c56cfd" data-track="ai-product"><a href="courses/live-learning/ai-product/index.html"><b>AI Product Management</b><span>About 2 h · 12 lessons</span></a></li>
+          </ol>
+          <p data-i18n="cab1de599d" class="sc-start-more">Want the full route? Follow the <a href="paths.html#delivery-lead">Project &amp; product delivery</a> learning path →</p>
+        </div>
+        <div class="rk-card sc-start-panel" role="tabpanel" id="st-lead" aria-labelledby="st-t-lead">
+          <ol class="sc-start-steps">
+            <li data-i18n="1dbac01f57" data-track="communication"><a href="courses/live-learning/communication/index.html"><b>Communication &amp; Influence</b><span>About 2 h · 12 lessons</span></a></li>
+            <li data-i18n="0d73c9e1c8" data-track="teams"><a href="courses/live-learning/teams/index.html"><b>Managing Teams</b><span>About 3 h · 17 lessons</span></a></li>
+            <li data-i18n="27d3b87073" data-track="leadership"><a href="courses/live-learning/leadership/index.html"><b>Leadership &amp; Strategy</b><span>About 2 h · 12 lessons</span></a></li>
+            <li data-i18n="d758c786e2" data-track="coaching"><a href="courses/live-learning/coaching/index.html"><b>Coaching &amp; Mentoring</b><span>About 2 h · 12 lessons</span></a></li>
+          </ol>
+          <p data-i18n="f3ab7c1d39" class="sc-start-more">Want the full route? Follow the <a href="paths.html#team-lead">Team lead</a> learning path →</p>
+        </div>
+        <div class="rk-card sc-start-panel" role="tabpanel" id="st-japan" aria-labelledby="st-t-japan">
+          <ol class="sc-start-steps">
+            <li data-i18n="1637e6dcc1" data-track="japanese-culture"><a href="courses/live-learning/japanese-culture/index.html"><b>Japanese Culture</b><span>About 2.5 h · 16 lessons</span></a></li>
+            <li data-i18n="43b85fe8ca" data-track="business-japanese"><a href="courses/live-learning/business-japanese/index.html"><b>Business Japanese &amp; Keigo</b><span>About 2 h · 12 lessons</span></a></li>
+            <li data-i18n="fb92bcae87" data-track="japanese-it"><a href="courses/live-learning/japanese-it/index.html"><b>Japanese for IT Work</b><span>About 2 h · 12 lessons</span></a></li>
+            <li data-i18n="f6c63712bd" data-track="jlpt-n3"><a href="courses/live-learning/jlpt-n3/index.html"><b>JLPT N3 (original practice)</b><span>About 2 h · 12 lessons</span></a></li>
+          </ol>
+          <p data-i18n="fe3d582261" class="sc-start-more">Want the full route? Follow the <a href="paths.html#working-in-japan">Working in Japan</a> learning path →</p>
+        </div>
+        <div class="rk-card sc-start-panel" role="tabpanel" id="st-growth" aria-labelledby="st-t-growth">
+          <ol class="sc-start-steps">
+            <li data-i18n="507cdf78af" data-track="learning-to-learn"><a href="courses/live-learning/learning-to-learn/index.html"><b>Learning How to Learn</b><span>About 2 h · 12 lessons</span></a></li>
+            <li data-i18n="afe7c07fbc" data-track="productivity"><a href="courses/live-learning/productivity/index.html"><b>Productivity &amp; Habits</b><span>About 2 h · 12 lessons</span></a></li>
+            <li data-i18n="3ef556700b" data-track="decision-making"><a href="courses/live-learning/decision-making/index.html"><b>Decision Making &amp; Critical Thinking</b><span>About 2 h · 12 lessons</span></a></li>
+            <li data-i18n="9872c5c1ec" data-track="wellbeing"><a href="courses/live-learning/wellbeing/index.html"><b>Mindfulness &amp; Wellbeing</b><span>About 2 h · 12 lessons</span></a></li>
+          </ol>
+          <p data-i18n="cf517ce9d4" class="sc-start-more">Want the full route? Follow the <a href="paths.html#personal-growth">Personal effectiveness</a> learning path →</p>
+        </div>
+      <!--/sc:start-->
+    </section>
+
+    <div class="hub-sec-title" id="schools"><h2 data-i18n="06c76a46e4">Schools</h2><span data-i18n="bf7ccdee8d">Pick a school to see its tracks, courses and paths · <a href="schools/index.html">All schools →</a></span></div>
+    <section data-i18n-a="aria-label:06c76a46e4" class="sc-tiles" aria-label="Schools">
+      <!--sc:schools-->
+      <a class="rk-card sc-tile s-ai-data" href="schools/ai-data.html" data-school="ai-data">
+        <span class="sc-ic" aria-hidden="true">◆</span>
+        <h3 data-i18n="bed6e25948">AI &amp; Data</h3>
+        <p data-i18n="71f07560aa">Machine learning, neural networks, LLMs, RAG and agents, responsible AI, and the data and MLOps work behind them.</p>
+        <p data-i18n="23bf2c3df7" class="sc-count"><b>41</b> tracks · <b>603</b> lessons</p>
+        <p data-i18n="5e7f79495a" class="sc-top">AI &amp; Machine Learning · Neural Networks: Brain to AI · Transformers &amp; LLMs · Natural Language Processing · …</p>
+      </a>
+      <a class="rk-card sc-tile s-software" href="schools/software.html" data-school="software">
+        <span class="sc-ic" aria-hidden="true">⌘</span>
+        <h3 data-i18n="d2be36b9ea">Software Engineering</h3>
+        <p data-i18n="5888a6c675">Object-oriented code, data structures and algorithms, design patterns, databases, Git and system design.</p>
+        <p data-i18n="03b7101056" class="sc-count"><b>33</b> tracks · <b>469</b> lessons</p>
+        <p data-i18n="ce951c12eb" class="sc-top">Object-Oriented Programming · Data Structures · Algorithms · Design Patterns · …</p>
+      </a>
+      <a class="rk-card sc-tile s-cloud-security" href="schools/cloud-security.html" data-school="cloud-security">
+        <span class="sc-ic" aria-hidden="true">☁</span>
+        <h3 data-i18n="d931c2a0b9">Cloud, DevOps &amp; Security</h3>
+        <p data-i18n="89f31dd16c">How networks and the cloud work, shipping with DevOps, keeping cloud costs in check, and defending systems.</p>
+        <p data-i18n="1eab006d4d" class="sc-count"><b>17</b> tracks · <b>247</b> lessons</p>
+        <p data-i18n="e8b986aa99" class="sc-top">Networking · Cybersecurity · Computer Networks Deep Dive · OWASP Top 10 Hands-on · …</p>
+      </a>
+      <a class="rk-card sc-tile s-product-delivery" href="schools/product-delivery.html" data-school="product-delivery">
+        <span class="sc-ic" aria-hidden="true">▣</span>
+        <h3 data-i18n="78a73279fc">Product, Design &amp; Delivery</h3>
+        <p data-i18n="fdfc951e16">Development methodologies, project and product management, and building AI products people want.</p>
+        <p data-i18n="3fda3e139c" class="sc-count"><b>11</b> tracks · <b>138</b> lessons</p>
+        <p data-i18n="8c3bdf5bc2" class="sc-top">Software Development Methodologies · Project Management · Agile Coaching &amp; Scrum Master · Product Management · …</p>
+      </a>
+      <a class="rk-card sc-tile s-business-career" href="schools/business-career.html" data-school="business-career">
+        <span class="sc-ic" aria-hidden="true">▲</span>
+        <h3 data-i18n="8e5658ed5c">Business &amp; Career</h3>
+        <p data-i18n="bba9a7fb82">Communicating and negotiating, working across cultures, and leading, managing and coaching people.</p>
+        <p data-i18n="47726ea1d7" class="sc-count"><b>18</b> tracks · <b>234</b> lessons</p>
+        <p data-i18n="133e3b124d" class="sc-top">Communication &amp; Influence · Negotiation · Cross-Cultural Collaboration · Leadership &amp; Strategy · …</p>
+      </a>
+      <a class="rk-card sc-tile s-japanese" href="schools/japanese.html" data-school="japanese">
+        <span class="sc-ic" aria-hidden="true">あ</span>
+        <h3 data-i18n="a3d4aa6808">Japanese &amp; Languages</h3>
+        <p data-i18n="8e372d51b4">Japanese culture, business Japanese and keigo, Japanese for IT work, and original animated JLPT practice.</p>
+        <p data-i18n="dc3865b1b5" class="sc-count"><b>25</b> tracks · <b>320</b> lessons</p>
+        <p data-i18n="28aeda39e1" class="sc-top">Japanese Culture · Business Japanese &amp; Keigo · Japanese for IT Work · Keigo Deep Dive · …</p>
+      </a>
+      <a class="rk-card sc-tile s-mind-life" href="schools/mind-life.html" data-school="mind-life">
+        <span class="sc-ic" aria-hidden="true">●</span>
+        <h3 data-i18n="b691d88fe6">Mind &amp; Life</h3>
+        <p data-i18n="99fd7693cd">How people think and decide, learning how to learn, philosophy, emotional intelligence, habits and wellbeing.</p>
+        <p data-i18n="6b957804bc" class="sc-count"><b>16</b> tracks · <b>203</b> lessons</p>
+        <p data-i18n="433c844d28" class="sc-top">Decision Making &amp; Critical Thinking · Learning How to Learn · How Human Behaviour Works · Human Philosophy · …</p>
+      </a>
+      <a class="rk-card sc-tile s-industries" href="schools/industries.html" data-school="industries">
+        <span class="sc-ic" aria-hidden="true">▦</span>
+        <h3 data-i18n="3e31be8959">Industries &amp; Domains</h3>
+        <p data-i18n="b89a882084">How industries work, from retail and energy to healthcare and finance, so you can speak your client's language.</p>
+        <p data-i18n="418558daf8" class="sc-count"><b>59</b> tracks · <b>758</b> lessons</p>
+        <p data-i18n="4299640e0b" class="sc-top">How to Learn a New Domain Fast · ERP Basics · CRM &amp; Customer Service · Industry Regulations Overview · …</p>
+      </a>
+      <!--/sc:schools-->
     </section>
 
     <div class="hub-sec-title" id="courses"><h2 data-i18n="a16536d78d">Courses</h2><span data-i18n="b0832980a6">Each course has its own colour</span></div>
@@ -86,8 +262,8 @@
 
       <a class="rk-card hub-card c-jlpt" href="courses/japanese-jlpt/index.html">
         <span class="hub-ic hub-ic-jp" aria-hidden="true">あ</span>
-        <span data-i18n="c5d5bb1438" class="hub-badge">Japanese · JLPT</span>
-        <h3 data-i18n="e8aa5a576f">Japanese JLPT N5–N1</h3>
+        <span data-i18n="17caec2129" class="hub-badge">Separate section · Book-based</span>
+        <h3 data-i18n="13277ac0f0">JLPT Books Learning (N5–N1)</h3>
         <p data-i18n="b390196b81">Study pages for every JLPT level: vocabulary, kanji, grammar, reading and listening, explained in English, Hindi and Gujarati, with romaji under each line.</p>
         <ul class="hub-facts">
           <li data-i18n="225e5d06f6"><b>5</b> levels</li>
@@ -131,6 +307,8 @@
 
   <!--rk:tr--><script>RK.tr()</script><!--/rk:tr-->
 <script src="assets/js/site-pages.js"></script>
+<script src="assets/js/site-schools.js"></script>
+<script src="assets/js/site-learn.js"></script>
 <script>
     /* "Continue where you left off": the last page of each course (saved by rk.js) and the last
        Live Learning lesson (saved by its player). Shown only when there is something to continue. */
@@ -141,7 +319,7 @@
       var NAMES = {
         'live-learning': ja ? 'ライブラーニング' : 'Live Learning',
         'aws-ai-strategist': ja ? 'AWS AI ストラテジスト' : 'AWS AI Strategist',
-        'japanese-jlpt': ja ? '日本語 JLPT' : 'Japanese JLPT'
+        'japanese-jlpt': ja ? 'JLPT 書籍学習' : 'JLPT Books Learning'
       };
       var CLS = { 'live-learning': 'c-live', 'aws-ai-strategist': 'c-aws', 'japanese-jlpt': 'c-jlpt' };
       var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };

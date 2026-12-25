@@ -1,0 +1,14 @@
+/* Food & Beverage track: Real world lessons. Every class and id starts with tfoodbevera-.
+ * Shared kit styles live in core.css (node, tile, tag, seg, tbl), intermediate.css (chips) and advanced.css (ok/ng). */
+.tfoodbevera-seg.tfoodbevera-tl { padding: 2px 4px; font: 600 11.5px/1.2 var(--sans); color: var(--text); transition: box-shadow var(--t), background var(--t); }
+.tfoodbevera-seg.tfoodbevera-tl small { font: 600 10.5px/1.1 var(--mono); }
+.tfoodbevera-seg.tfoodbevera-tl.tfoodbevera-on { background: color-mix(in srgb, var(--c, var(--gray)) 55%, var(--card)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c, var(--gray)) 25%, transparent); }
+#tfoodbevera-r1-kpi .tfoodbevera-tbl td, #tfoodbevera-r1-kpi .tfoodbevera-tbl th { padding: 3px 6px; }
+#tfoodbevera-r2-ob .field { font-size: 12.5px; }
+#tfoodbevera-r3-tr .tfoodbevera-tbl th, #tfoodbevera-r3-tr .tfoodbevera-tbl td { text-align: center; padding: 3px 4px; }
+#tfoodbevera-r3-tr .tfoodbevera-tbl th:first-child, #tfoodbevera-r3-tr .tfoodbevera-tbl td:first-child { text-align: left; }
+#tfoodbevera-r3-tl .tfoodbevera-li { font-size: 12.5px; }
+#tfoodbevera-r2-tx .tfoodbevera-tbl { font-size: 13px; }
+#tfoodbevera-r2-tx .tfoodbevera-tbl td, #tfoodbevera-r2-tx .tfoodbevera-tbl th { padding: 3px 8px; }
+#tfoodbevera-r3-tr .tfoodbevera-tbl td, #tfoodbevera-r3-tr .tfoodbevera-tbl th { padding: 2px 4px; }
+#tfoodbevera-r1-rk .tfoodbevera-li { font-size: 12.5px; }

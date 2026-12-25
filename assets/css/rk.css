@@ -337,3 +337,62 @@ main[tabindex="-1"]:focus { outline: none; }
 :root[data-rk-course="aws-ai-strategist"]:not([data-theme="dark"]) .rk-search input::placeholder { opacity: 1; }
 @media print { .rk-bar, .rk-foot { display: none; } }
 @media (prefers-reduced-motion: reduce) { .rk-search input { transition: none; } html { scroll-behavior: auto; } }
+
+/* ================= Schools menu (header dropdown) ================= */
+/* School colours: --c (accent), --c-soft (tint), --c-ink (text on light). Used by the menu, tiles and school pages. */
+.s-ai-data { --c: #7c3aed; --c-soft: #ede4fe; --c-ink: #6d28d9; }
+.s-software { --c: #2563eb; --c-soft: #e0eaff; --c-ink: #1d4ed8; }
+.s-cloud-security { --c: #0e7490; --c-soft: #d9f2f7; --c-ink: #0e6377; }
+.s-product-delivery { --c: #d97706; --c-soft: #fdf0d9; --c-ink: #a35a05; }
+.s-business-career { --c: #059669; --c-soft: #dcf5ea; --c-ink: #047857; }
+.s-japanese { --c: #c0392b; --c-soft: #f8e4df; --c-ink: #b03224; }
+.s-mind-life { --c: #db2777; --c-soft: #fde4ef; --c-ink: #be185d; }
+.s-industries { --c: #78716c; --c-soft: #efebe7; --c-ink: #57534e; }
+:root[data-theme="dark"] .s-ai-data { --c: #a78bfa; --c-soft: #2b1d4d; --c-ink: #c4b5fd; }
+:root[data-theme="dark"] .s-software { --c: #60a5fa; --c-soft: #142a4d; --c-ink: #93c5fd; }
+:root[data-theme="dark"] .s-cloud-security { --c: #22d3ee; --c-soft: #0b3440; --c-ink: #67e8f9; }
+:root[data-theme="dark"] .s-product-delivery { --c: #fbbf24; --c-soft: #3d2c0a; --c-ink: #fcd34d; }
+:root[data-theme="dark"] .s-business-career { --c: #34d399; --c-soft: #0c3628; --c-ink: #6ee7b7; }
+:root[data-theme="dark"] .s-japanese { --c: #e5533f; --c-soft: #3a1f1a; --c-ink: #f07a68; }
+:root[data-theme="dark"] .s-mind-life { --c: #f472b6; --c-soft: #3d1027; --c-ink: #f9a8d4; }
+:root[data-theme="dark"] .s-industries { --c: #a8a29e; --c-soft: #2c2926; --c-ink: #d6d3d1; }
+
+.rk-dd { position: relative; display: flex; align-items: stretch; }
+.rk-dd-btn {
+  display: flex; align-items: center; gap: 3px; padding: 0 10px 0 12px; margin-bottom: -1px;
+  font: 500 14px var(--rk-font); color: inherit; background: none; border: 0; border-bottom: 2px solid transparent;
+  opacity: .82; cursor: pointer; white-space: nowrap;
+}
+.rk-dd-btn svg { width: 18px; height: 18px; fill: currentColor; transition: transform .15s; }
+.rk-dd-btn:hover, .rk-dd-open .rk-dd-btn { opacity: 1; }
+.rk-dd-open .rk-dd-btn svg { transform: rotate(180deg); }
+.rk-dd.rk-on .rk-dd-btn { opacity: 1; font-weight: 700; color: var(--rk-bar-on); border-bottom-color: var(--rk-bar-on); }
+.rk-dd-panel {
+  display: none; position: absolute; top: 100%; left: 0; z-index: 1001; width: max-content; min-width: 300px;
+  grid-template-columns: 1fr 1fr; gap: 2px; padding: 8px; margin-top: 1px;
+  background: var(--rk-surface); color: var(--rk-text); border: 1px solid var(--rk-line); border-radius: 12px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .16);
+}
+.rk-dd-open .rk-dd-panel { display: grid; }
+.rk-nav .rk-dd-panel a {
+  display: flex; align-items: center; gap: 10px; padding: 9px 12px 9px 9px; margin: 0; border: 0; border-radius: 8px;
+  font-size: 14px; font-weight: 500; opacity: 1; color: var(--rk-text);
+}
+.rk-nav .rk-dd-panel a:hover { background: var(--rk-surface-2); }
+.rk-nav .rk-dd-panel a[aria-current="page"] { background: var(--c-soft, var(--rk-accent-soft)); color: var(--c-ink, var(--rk-accent-strong)); font-weight: 700; }
+.rk-dd-panel i {
+  flex: none; width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center;
+  font-style: normal; font-size: 13px; background: var(--c-soft); color: var(--c-ink);
+}
+.rk-dd-sep { grid-column: 1 / -1; height: 1px; background: var(--rk-line); margin: 6px 4px; }
+.rk-nav .rk-dd-panel .rk-dd-more { font-weight: 600; color: var(--rk-accent-strong); }
+:root[data-rk-course="aws-ai-strategist"]:not([data-theme="dark"]) .rk-dd-btn { opacity: 1; }
+@media (max-width: 1020px) {
+  .rk-nav { max-height: calc(100vh - var(--rk-bar-h)); overflow-y: auto; }
+  .rk-dd { flex-direction: column; }
+  .rk-dd-btn { justify-content: flex-start; padding: 13px 4px 13px 12px; font-size: 16px; border-bottom: 0; margin: 0; border-left: 3px solid transparent; }
+  .rk-dd.rk-on .rk-dd-btn { border-left-color: var(--rk-bar-on); }
+  .rk-dd-panel { position: static; width: auto; min-width: 0; grid-template-columns: 1fr; margin: 0 0 6px 14px; padding: 4px; box-shadow: none; }
+  .rk-nav .rk-dd-panel a { padding: 11px 10px 11px 8px; font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .rk-dd-btn svg { transition: none; } }

@@ -1,0 +1,33 @@
+/* Agile Coaching & Scrum Master track: Advanced lessons. Every class and id starts with tagilecoach-. */
+
+/* coaching-grow */
+.tagilecoach-a1-st {
+  box-sizing: border-box; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 3;
+  border: 2px solid color-mix(in srgb, var(--c, var(--gray)) 45%, transparent); background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.tagilecoach-a1-st b { font: 800 20px/1 var(--sans); color: var(--c, var(--text)); }
+.tagilecoach-a1-st small { font: 500 11.5px/1.2 var(--mono); color: var(--muted); margin-top: 3px; white-space: nowrap; }
+.tagilecoach-a1-st.tagilecoach-on { background: color-mix(in srgb, var(--c, var(--gray)) 22%, var(--card)); border-color: var(--c, var(--gray)); }
+.tagilecoach-a1-past { opacity: .6; }
+.tagilecoach-a1-link { stroke-width: 3; }
+.tagilecoach-a1-br { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.tagilecoach-a1-br span { flex: none; width: 64px; font: 600 12.5px/1.2 var(--sans); color: var(--text); }
+.tagilecoach-a1-br .tagilecoach-bar { font-style: normal; }
+.tagilecoach-a1-br b { font: 700 13px/1 var(--mono); color: var(--text); }
+
+/* flow-metrics */
+.tagilecoach-a2-dot { box-sizing: border-box; border-radius: 50%; background: var(--blue); border: 2px solid var(--card); z-index: 4; }
+.tagilecoach-a2-dot span { position: absolute; left: 50%; top: -18px; transform: translateX(-50%); font: 700 11px/1 var(--mono); color: var(--text); }
+.tagilecoach-a2-dot.tagilecoach-a2-out { background: var(--red); box-shadow: 0 0 0 5px color-mix(in srgb, var(--red) 30%, transparent); }
+.tagilecoach-a2-line { border-top: 2px dashed var(--purple); z-index: 3; }
+.tagilecoach-a2-line span { position: absolute; right: 0; top: -20px; font: 700 12px/1 var(--mono); color: var(--purple); background: var(--card); padding: 2px 4px; border-radius: 4px; }
+
+/* scaling-carefully */
+.tagilecoach-a3-ch { display: block; overflow: visible; }
+.tagilecoach-a3-ch path { fill: none; stroke: color-mix(in srgb, var(--c, var(--gray)) 55%, transparent); stroke-width: 1; }
+.tagilecoach-a3-ch.green path { stroke-width: 2; }
+.tagilecoach-a3-ch circle { fill: var(--c, var(--gray)); stroke: var(--card); stroke-width: 1.5; }
+.tagilecoach-a3-fw { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.tagilecoach-a3-fw div { padding: 6px 9px; border-radius: 8px; background: color-mix(in srgb, var(--blue) 10%, transparent); }
+.tagilecoach-a3-fw b { display: block; font: 700 14px/1.2 var(--sans); color: var(--text); }
+.tagilecoach-a3-fw small { display: block; font: 500 12px/1.3 var(--sans); color: var(--muted); margin-top: 2px; }

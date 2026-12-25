@@ -1,0 +1,11 @@
+/* Node.js & Express APIs track: Real world lessons (nx-d-). Shared pieces are in core.css. */
+.nx-d-col {
+  box-sizing: border-box; border-radius: 6px 6px 0 0; text-align: center; padding-top: 3px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 70%, transparent);
+  transition: opacity var(--t), background-color var(--t);
+}
+.nx-d-col small { font: 700 11px/1 var(--mono); color: var(--badge-ink); }
+.nx-d-limit { background: repeating-linear-gradient(90deg, var(--red) 0 8px, transparent 8px 14px); }
+.nx-d-lane { position: relative; box-sizing: border-box; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--gray)) 8%, transparent); }
+.nx-d-lane .nx-a-seg { top: 4px; height: 20px; }
+.nx-d-vline { background: var(--c, var(--red)); border-radius: 2px; }

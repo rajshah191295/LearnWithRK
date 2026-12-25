@@ -1,0 +1,13 @@
+/* Real-world lessons: every class and id starts with tadtech- (shared styles are in core.css) */
+/* lift-test-case */
+.tadtech-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 4px; }
+.tadtech-grid .card { padding: 5px 0; text-align: center; font: 600 13px var(--mono); border-radius: 9px; box-shadow: none; transition: background var(--t), border-color var(--t); }
+/* japan-launch, tracking-incident */
+.tadtech-thin { height: 7px; margin: 2px 0 4px; }
+.tadtech-check { font-size: 12.5px; line-height: 1.35; padding: 3px 0 3px 22px; position: relative; color: var(--muted); }
+.tadtech-check::before {
+  content: ''; position: absolute; left: 0; top: 4px; width: 13px; height: 13px; border-radius: 4px;
+  border: 1.5px solid var(--line-strong);
+}
+.tadtech-check.tadtech-done { color: var(--text); }
+.tadtech-check.tadtech-done::before { content: '✓'; background: var(--green); border-color: var(--green); color: #fff; font: 700 10px/13px var(--sans); text-align: center; }

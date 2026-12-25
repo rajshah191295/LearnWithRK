@@ -1,0 +1,60 @@
+/* Software Testing track. Shared pieces for every level live here (all four level CSS files load on the page).
+ * Every class and id starts with tst-. Tone classes (gray/blue/...) set --c; these rules read it with a fallback. */
+
+.tst-box {
+  box-sizing: border-box; padding: 9px 12px; border-radius: 11px; color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+  font: 500 13.5px/1.4 var(--sans); white-space: normal;
+}
+.tst-box .hd { margin-bottom: 4px; white-space: normal; }
+.tst-note {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 9px; color: var(--text);
+  font: 500 14px/1.45 var(--sans); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.tst-sm { font: 500 12px/1.35 var(--sans); color: var(--muted); }
+.tst-m { font: 500 12.5px/1.45 var(--mono); }
+.tst-big { font: 700 20px/1.2 var(--mono); }
+
+/* terminal */
+.tst-term {
+  box-sizing: border-box; padding: 9px 12px; border-radius: 10px;
+  background: #101826; color: #dbe4f0; border: 1.5px solid #2a3a52;
+  font: 500 12px/1.55 var(--mono); white-space: pre-wrap; word-break: break-word;
+}
+.tst-term .tst-ok { color: #4ade80; font-weight: 700; }
+.tst-term .tst-bad { color: #f87171; font-weight: 700; }
+.tst-term .tst-dimt { color: #8a9ab0; }
+
+/* status badge */
+.tst-st {
+  display: inline-block; flex: none; font: 700 11px/1 var(--mono); padding: 4px 7px; border-radius: 6px; white-space: nowrap;
+  background: var(--c, var(--gray)); color: var(--badge-ink);
+}
+
+/* test rows: name · status */
+.tst-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; box-sizing: border-box;
+  padding: 6px 9px; border-radius: 8px; margin-top: 5px;
+  font: 500 12px/1.3 var(--mono); color: var(--text); word-break: break-word;
+  background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent);
+  transition: background-color var(--t), opacity var(--t);
+}
+.tst-row > span:first-child { min-width: 0; }
+
+/* bars */
+.tst-bar { display: block; height: 9px; border-radius: 6px; background: var(--surface-2); overflow: hidden; margin-top: 6px; }
+.tst-bar i { display: block; height: 100%; width: 0; border-radius: 6px; background: var(--c, var(--accent)); transition: width calc(.8s / var(--spd)) ease; }
+
+/* chips row inside a box */
+.tst-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.tst-chip {
+  display: inline-block; font: 600 12px/1 var(--mono); padding: 5px 8px; border-radius: 999px; white-space: nowrap;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, var(--card)); color: var(--text);
+}
+
+/* Foundations: Arrange, Act, Assert */
+.tst-c-a-lbl { font: 700 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--c, var(--muted)); }

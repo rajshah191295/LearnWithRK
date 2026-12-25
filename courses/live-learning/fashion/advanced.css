@@ -1,0 +1,16 @@
+/* Fashion & Apparel track: Advanced lessons. Shared kit styles live in core.css. Every class and id starts with tfashion-. */
+.tfashion-xl.tfashion-rl { text-align: right; font-size: 12.5px; line-height: 26px; color: var(--text); }
+.tfashion-cap.tfashion-c { text-align: center; font-size: 14px; color: var(--text); }
+.tfashion-law { font-size: 11.5px; }
+.tfashion-law td, .tfashion-law td:first-child { text-align: left; font: 500 11.5px/1.3 var(--sans); vertical-align: top; }
+.tfashion-law td:first-child { font-weight: 700; color: var(--text); white-space: nowrap; }
+.tfashion-law tr:last-child td { font: 500 11.5px/1.3 var(--sans); }
+.tfashion-law th { text-align: left; }
+.tfashion-lbl { z-index: 3; }
+.tfashion-label {
+  box-sizing: border-box; background: #fbfaf6; color: #1d1d1f; border: 1.5px solid #c9c3b4; border-radius: 6px;
+  padding: 16px 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.12);
+}
+.tfashion-label b { font: 700 14px/1.3 var(--sans); }
+.tfashion-label .tfashion-care { font: 400 22px/1 var(--mono); letter-spacing: 6px; }
+.tfashion-label small { font: 500 11px/1.3 var(--mono); color: #55524a; white-space: normal; }

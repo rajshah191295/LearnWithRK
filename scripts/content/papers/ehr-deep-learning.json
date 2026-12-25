@@ -1,0 +1,77 @@
+{
+  "id": "ehr-deep-learning",
+  "kind": "paper",
+  "year": 2018,
+  "authors": "Rajkomar et al.",
+  "org": "Google, UC San Francisco, Stanford University, University of Chicago Medicine",
+  "venue": "npj Digital Medicine, 2018",
+  "url": "https://doi.org/10.1038/s41746-018-0029-1",
+  "family": "applied",
+  "builds": [],
+  "tracks": ["healthcare", "ai"],
+  "title": ["Scalable and accurate deep learning with electronic health records", "Scalable and accurate deep learning with electronic health records（電子カルテと深層学習）"],
+  "short": ["EHR deep learning", "電子カルテの深層学習"],
+  "one": [
+    "Deep learning models that read a patient’s whole electronic health record, including doctors’ notes, predicted hospital outcomes better than standard clinical scores, without hand-picking variables for each task.",
+    "医師のメモを含む患者の電子カルテ全体を読む深層学習モデルが、タスクごとに変数を手で選ぶことなく、標準的な臨床スコアより良く入院の結果を予測しました。"
+  ],
+  "problem": [
+    "Hospital prediction models usually used a small set of variables chosen and cleaned by hand for each question. That takes a lot of work, throws away most of the record, and has to be redone for every hospital because their data formats differ.",
+    "病院の予測モデルは、問いごとに人が選んで整えた少数の変数を使うのが普通でした。手間が大きく、カルテの大部分を捨ててしまい、病院ごとにデータの形式が違うためにやり直しが必要でした。"
+  ],
+  "idea": [
+    "Convert the raw record into a standard format based on **FHIR** (a health data standard), keep everything as a timeline of events, and let deep learning models learn which events matter for each prediction.",
+    "生のカルテを医療データの標準 **FHIR** に基づく形式に変換し、すべてを出来事の時系列として残し、どの出来事が各予測に重要かを深層学習モデルに学ばせます。"
+  ],
+  "how": [
+    ["Take de-identified records from two US academic hospitals and map them into a FHIR-based format, with no hospital-specific cleaning.", "米国の 2 つの大学病院の匿名化したカルテを、病院ごとの整形をせずに FHIR に基づく形式へ変換します。"],
+    ["Represent each patient as a sequence of time-stamped events: lab results, medications, diagnoses, procedures, vital signs and words in notes.", "各患者を時刻付きの出来事の列として表します。検査結果、薬、診断、処置、バイタルサイン、メモの単語です。"],
+    ["Train three kinds of models, including a recurrent (LSTM) network, and combine them into an ensemble.", "再帰型（LSTM）ネットワークを含む 3 種類のモデルを学習し、アンサンブルにまとめます。"],
+    ["Predict four things: death in hospital, unplanned readmission within 30 days, long hospital stay, and the patient’s diagnoses at discharge.", "4 つを予測します。院内死亡、30 日以内の予定外の再入院、長期入院、退院時の診断です。"],
+    ["Use attention to highlight which parts of the record drove a prediction, so clinicians can check it.", "注意機構で、カルテのどの部分が予測に効いたかを強調し、医師が確認できるようにします。"]
+  ],
+  "results": [
+    ["For in-hospital death, the models reached an AUROC above 0.9 at both hospitals, higher than a standard early-warning score.", "院内死亡について、モデルは両方の病院で 0.9 を超える AUROC に達し、標準的な早期警告スコアを上回りました。"],
+    ["Readmission and long-stay predictions also beat the traditional clinical models used for comparison.", "再入院と長期入院の予測も、比較に使った従来の臨床モデルを上回りました。"],
+    ["The same pipeline worked for every task and both hospitals, without choosing variables by hand.", "同じ処理の流れが、変数を手で選ぶことなく、すべてのタスクと両方の病院で機能しました。"]
+  ],
+  "why": [
+    "The paper showed that a standard data format plus deep learning can use the whole health record at scale. It shaped how hospitals and companies think about FHIR as a base for AI, and it is a good case study in what healthcare AI must prove before use.",
+    "標準のデータ形式と深層学習を組み合わせれば、カルテ全体を大規模に使えることを示しました。AI の土台としての FHIR の考え方に影響を与え、医療 AI が実用の前に何を証明すべきかを学ぶ良い事例でもあります。"
+  ],
+  "limits": [
+    ["It is a look back at past records from two hospitals; it does not show that patients do better when doctors use the model.", "2 つの病院の過去のカルテを振り返った研究であり、医師がモデルを使うと患者の結果が良くなることは示していません。"],
+    ["Models trained at one hospital may not carry over to others with different patients and practices.", "ある病院で学習したモデルが、患者や診療のやり方が違う他の病院でも通用するとは限りません。"],
+    ["Large models on full records are hard to audit for bias, and the attention highlights are only a partial explanation.", "カルテ全体を使う大きなモデルは偏りの検査が難しく、注意機構による強調は部分的な説明にすぎません。"]
+  ],
+  "next": [
+    ["Later work trained Transformer models on health records and on clinical notes, such as BERT-style models for medicine.", "後の研究では、医療向けの BERT 型モデルなど、カルテや診療メモで Transformer モデルを学習しました。"],
+    ["Prospective studies and external validation became the expected next step before clinical use.", "前向き研究と外部での検証が、臨床で使う前に求められる次の段階になりました。"]
+  ],
+  "read": [
+    ["Start with the figure that shows how raw records become a timeline of FHIR-style events.", "生のカルテが FHIR 形式の出来事の時系列になる様子を示す図から始めましょう。"],
+    ["Read the results table for each prediction task and compare with the baselines.", "予測タスクごとの結果の表を読み、基準と比べます。"],
+    ["Look at the example of attention over one patient’s record and ask whether it would convince a doctor.", "1 人の患者のカルテに対する注意機構の例を見て、医師が納得するかを考えます。"],
+    ["Read the limitations section closely; it is as important as the results.", "限界の節を丁寧に読みます。結果と同じくらい重要です。"]
+  ],
+  "terms": [
+    {"t": ["Electronic health record (EHR)", "電子カルテ（EHR）"], "d": ["The digital record of a patient’s care: diagnoses, tests, medicines, notes and more.", "診断、検査、薬、メモなど、患者の診療のデジタルの記録。"]},
+    {"t": ["FHIR", "FHIR"], "d": ["Fast Healthcare Interoperability Resources: an HL7 standard for exchanging health data as resources such as Patient and Observation.", "Fast Healthcare Interoperability Resources。Patient や Observation などのリソースとして医療データをやり取りするための HL7 の標準。"]},
+    {"t": ["AUROC", "AUROC"], "d": ["Area under the ROC curve: how well a score ranks positive cases above negative ones; 0.5 is chance and 1.0 is perfect.", "ROC 曲線の下の面積。陽性の例を陰性の例より上に並べられる度合いで、0.5 は偶然、1.0 は完璧です。"]},
+    {"t": ["De-identification", "匿名化"], "d": ["Removing details that could identify a patient before data is used for research.", "研究にデータを使う前に、患者を特定できる情報を取り除くこと。"]}
+  ],
+  "quiz": [
+    {"q": ["What was the main change from earlier hospital prediction models?", "従来の病院の予測モデルからの主な変化は何ですか？"],
+     "o": [["Using fewer variables", "変数を減らした"], ["Using the whole record in a standard format instead of hand-picked variables", "手で選んだ変数ではなく、標準形式のカルテ全体を使った"], ["Using only images", "画像だけを使った"], ["Asking patients to fill in forms", "患者にフォームを記入させた"]],
+     "a": 1,
+     "e": ["Raw data was mapped to a FHIR-based format and the models learned from all of it.", "生データを FHIR に基づく形式に変換し、モデルはそのすべてから学びました。"]},
+    {"q": ["Which of these was NOT one of the predicted outcomes?", "予測した結果に含まれないものはどれですか？"],
+     "o": [["Death in hospital", "院内死亡"], ["Readmission within 30 days", "30 日以内の再入院"], ["Long hospital stay", "長期入院"], ["The patient’s insurance cost", "患者の保険費用"]],
+     "a": 3,
+     "e": ["The tasks were mortality, readmission, length of stay and discharge diagnoses.", "タスクは死亡、再入院、入院期間、退院時の診断でした。"]},
+    {"q": ["What does the study not show?", "この研究が示していないことは何ですか？"],
+     "o": [["That the models beat standard scores on past data", "過去のデータで標準的なスコアを上回ること"], ["That one pipeline worked at two hospitals", "1 つの処理の流れが 2 つの病院で機能したこと"], ["That patients do better when doctors use the model", "医師がモデルを使うと患者の結果が良くなること"], ["That notes can be used as input", "メモを入力に使えること"]],
+     "a": 2,
+     "e": ["It was a retrospective study; a benefit to patients needs a prospective trial.", "これは後ろ向き研究です。患者への利益を示すには前向きの試験が必要です。"]}
+  ]
+}

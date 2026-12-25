@@ -1,0 +1,81 @@
+{
+  "id": "alexnet",
+  "kind": "paper",
+  "year": 2012,
+  "authors": "Krizhevsky, Sutskever & Hinton",
+  "org": "University of Toronto",
+  "venue": "NeurIPS 2012",
+  "url": "https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html",
+  "family": "deep-learning",
+  "builds": ["lenet", "backprop"],
+  "tracks": ["neural", "cv", "ai"],
+  "title": ["ImageNet Classification with Deep Convolutional Neural Networks", "ImageNet Classification with Deep Convolutional Neural Networks（AlexNet）"],
+  "short": ["AlexNet", "AlexNet"],
+  "one": [
+    "A large convolutional neural network trained on GPUs with lots of labelled images beat every other method in the 2012 ImageNet challenge by a wide margin, which started the deep learning boom.",
+    "大量のラベル付き画像を使い、GPU で学習した大きな畳み込みニューラルネットワークが、2012 年の ImageNet コンテストで他のすべての手法を大きく引き離して勝ち、深層学習ブームのきっかけになりました。"
+  ],
+  "problem": [
+    "Before 2012, most image recognition systems used features designed by hand, such as edge and texture descriptors, followed by a simple classifier. Neural networks were known to work on small tasks like reading digits, but people doubted they could scale to photos of a thousand everyday object classes. Training a big network on more than a million images also looked far too slow.",
+    "2012 年以前の画像認識の多くは、エッジやテクスチャの記述子のような人が設計した特徴量を作り、その後に単純な分類器を置く方式でした。ニューラルネットワークは数字の読み取りのような小さなタスクでは動くと知られていましたが、日常の物体 1000 クラスの写真まで拡大できるかは疑われていました。100 万枚を超える画像で大きなネットワークを学習するのも、時間がかかりすぎると思われていました。"
+  ],
+  "idea": [
+    "Let the network learn its own features straight from pixels, and make it big enough to use a dataset as large as ImageNet. Two practical choices made this possible: fast GPU code for convolutions, and tricks that kept a large model from overfitting. The result was a deep **convolutional neural network (CNN)** trained end to end.",
+    "特徴量をネットワーク自身にピクセルから直接学ばせ、ImageNet ほどの大きなデータセットを活かせるだけの大きさにします。それを可能にしたのは 2 つの実用的な工夫です。畳み込みを高速に計算する GPU 用のコードと、大きなモデルの過学習を防ぐ技法です。その結果が、端から端まで学習する深い**畳み込みニューラルネットワーク（CNN）**でした。"
+  ],
+  "how": [
+    ["Stack five convolutional layers, some followed by max pooling, and then three fully connected layers that end in a 1000-way softmax.", "5 つの畳み込み層（一部の後に最大値プーリング）を重ね、その後に 3 つの全結合層を置き、最後は 1000 クラスの softmax にします。"],
+    ["Use the **ReLU** activation, which simply clips negative values to zero, instead of tanh or sigmoid; the paper showed it trains several times faster.", "tanh や sigmoid の代わりに、負の値をゼロにするだけの **ReLU** 活性化関数を使います。論文では学習が数倍速くなることを示しました。"],
+    ["Split the network across two GPUs, because one GPU of that time did not have enough memory; the halves talk to each other only at certain layers.", "当時の GPU 1 台ではメモリが足りなかったので、ネットワークを 2 台の GPU に分けます。2 つの半分は特定の層でだけやり取りします。"],
+    ["Fight overfitting with **data augmentation**: random crops, horizontal flips and small colour changes create many new training images from each photo.", "**データ拡張**で過学習を防ぎます。ランダムな切り抜き、左右反転、わずかな色の変化によって、1 枚の写真から多くの新しい学習画像を作ります。"],
+    ["Apply **dropout** in the first two fully connected layers: during training, each unit is switched off at random so units cannot rely too much on each other.", "最初の 2 つの全結合層に **dropout** を使います。学習中は各ユニットをランダムに止めるので、ユニット同士が互いに頼りすぎなくなります。"],
+    ["Train with stochastic gradient descent with momentum for several days on two consumer GPUs, lowering the learning rate when progress stalls.", "モメンタム付きの確率的勾配降下法で、一般向け GPU 2 台を使って数日間学習し、改善が止まったら学習率を下げます。"]
+  ],
+  "results": [
+    ["In the ILSVRC-2012 competition, an ensemble of these networks reached a top-5 error of about 15%, while the next best entry was around 26%.", "ILSVRC-2012 のコンテストで、このネットワークのアンサンブルは top-5 誤り率が約 15% になり、2 位の手法は約 26% でした。"],
+    ["The model had about 60 million parameters, far larger than earlier neural networks for vision.", "モデルのパラメータは約 6000 万個で、それまでの画像用ニューラルネットワークよりはるかに大きなものでした。"],
+    ["Removing any single convolutional layer made results clearly worse, which suggested that depth itself mattered.", "畳み込み層を 1 つでも取り除くと結果がはっきり悪くなり、深さそのものが重要であることを示しました。"],
+    ["The features from the last hidden layer grouped visually similar images together, even when their pixels were very different.", "最後の隠れ層の特徴は、ピクセルが大きく違っていても、見た目の似た画像を近くにまとめました。"]
+  ],
+  "why": [
+    "AlexNet convinced the computer vision community, and soon the rest of AI, that learned features plus big data plus GPUs beat hand-designed pipelines. ReLU, dropout, data augmentation and GPU training all became standard practice, and the same recipe later spread to speech and language.",
+    "AlexNet は、学習した特徴量と大量のデータと GPU の組み合わせが、人が設計した処理の流れに勝つことを、コンピュータビジョンの研究者、そしてやがて AI 全体に納得させました。ReLU、dropout、データ拡張、GPU での学習はどれも標準的な方法になり、同じやり方が後に音声や言語にも広がりました。"
+  ],
+  "limits": [
+    ["The design choices, such as filter sizes and the two-GPU split, were tuned by hand and were partly forced by the hardware of the time.", "フィルタの大きさや 2 台の GPU への分割などの設計は人が調整したもので、一部は当時のハードウェアの制約によるものでした。"],
+    ["It needed a very large labelled dataset; it did not show how to learn well from few labels.", "非常に大きなラベル付きデータセットが必要で、少ないラベルからうまく学ぶ方法は示していません。"],
+    ["Some parts, such as local response normalisation, turned out to matter little and were dropped by later models.", "局所応答正規化などの一部の工夫は、後にあまり重要でないとわかり、後のモデルでは使われなくなりました。"]
+  ],
+  "next": [
+    ["VGG (2014) showed that a simpler design with many small 3×3 filters, stacked deeper, worked even better.", "VGG（2014）は、小さな 3×3 のフィルタを多数使い、より深く重ねた単純な設計がさらに良く動くことを示しました。"],
+    ["Batch normalisation and ResNet (2015) made networks with dozens or even hundreds of layers trainable.", "バッチ正規化と ResNet（2015）によって、数十層、さらには数百層のネットワークも学習できるようになりました。"],
+    ["Features from ImageNet-trained CNNs became the starting point for detection, segmentation and transfer learning in general.", "ImageNet で学習した CNN の特徴は、物体検出やセグメンテーション、そして転移学習全般の出発点になりました。"]
+  ],
+  "read": [
+    ["Start with the architecture figure and trace how an image shrinks in size and grows in channels through each layer.", "まず構造の図を見て、画像が各層を通るごとに大きさが小さくなり、チャネル数が増えていく様子をたどりましょう。"],
+    ["Read the short sections on ReLU, data augmentation and dropout; these are the ideas that lasted.", "ReLU、データ拡張、dropout についての短い節を読みましょう。これらが後まで残ったアイデアです。"],
+    ["Look at the results table comparing the network with the other ILSVRC entries.", "このネットワークと他の ILSVRC の参加手法を比べた結果の表を見ます。"],
+    ["Finish with the figures of learned first-layer filters and of nearest-neighbour images in feature space.", "最後に、1 層目で学習されたフィルタの図と、特徴空間で近い画像を並べた図を見ましょう。"]
+  ],
+  "terms": [
+    {"t": ["Convolutional neural network (CNN)", "畳み込みニューラルネットワーク（CNN）"], "d": ["A network that slides small learned filters across an image, so the same pattern detector is reused at every position.", "学習した小さなフィルタを画像の上で滑らせ、同じパターン検出器をすべての位置で使い回すネットワーク。"]},
+    {"t": ["ReLU", "ReLU"], "d": ["An activation function that outputs the input if it is positive and zero otherwise.", "入力が正ならそのまま出力し、それ以外はゼロを出力する活性化関数。"]},
+    {"t": ["Dropout", "ドロップアウト"], "d": ["A training trick that switches off random units at each step to reduce overfitting.", "各ステップでランダムなユニットを止めて、過学習を減らす学習の工夫。"]},
+    {"t": ["Data augmentation", "データ拡張"], "d": ["Making extra training examples by changing existing ones in ways that keep the label, such as flipping or cropping.", "反転や切り抜きなど、ラベルが変わらない方法で既存のデータを変えて、学習データを増やすこと。"]},
+    {"t": ["Top-5 error", "top-5 誤り率"], "d": ["The share of test images whose correct label is not among the model's five best guesses.", "モデルが挙げた上位 5 つの候補に正解ラベルが含まれないテスト画像の割合。"]}
+  ],
+  "quiz": [
+    {"q": ["What was the main change AlexNet brought to image recognition?", "AlexNet が画像認識にもたらした主な変化は何ですか？"],
+     "o": [["Better hand-designed features", "より良い手作りの特徴量"], ["Learning features directly from pixels with a large CNN trained on GPUs", "GPU で学習した大きな CNN でピクセルから直接特徴を学ぶこと"], ["Using smaller datasets", "より小さなデータセットを使うこと"], ["Replacing neural networks with decision trees", "ニューラルネットワークを決定木に置き換えること"]],
+     "a": 1,
+     "e": ["The network learned its own features end to end, which beat hand-designed pipelines.", "ネットワークが端から端まで自分で特徴を学び、人が設計した処理の流れに勝ちました。"]},
+    {"q": ["Why did the authors use ReLU instead of tanh?", "著者が tanh ではなく ReLU を使ったのはなぜですか？"],
+     "o": [["It uses less memory on disk", "ディスク上のメモリが少なくて済むから"], ["It makes the model smaller", "モデルが小さくなるから"], ["It made training several times faster", "学習が数倍速くなったから"], ["It removes the need for labels", "ラベルが不要になるから"]],
+     "a": 2,
+     "e": ["ReLU does not saturate for positive inputs, so gradients flow well and training speeds up.", "ReLU は正の入力で飽和しないので、勾配がよく流れ、学習が速くなります。"]},
+    {"q": ["Why was the network split across two GPUs?", "ネットワークを 2 台の GPU に分けたのはなぜですか？"],
+     "o": [["One GPU of the time did not have enough memory for it", "当時の GPU 1 台ではメモリが足りなかったから"], ["To make two separate predictions", "2 つの別々の予測をするため"], ["Because the dataset had two parts", "データセットが 2 つに分かれていたから"], ["To avoid using dropout", "dropout を使わないため"]],
+     "a": 0,
+     "e": ["The split was a practical answer to the memory limits of 2012 hardware.", "この分割は、2012 年のハードウェアのメモリ制約への実用的な対処でした。"]}
+  ]
+}

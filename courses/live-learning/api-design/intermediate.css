@@ -1,0 +1,10 @@
+/* API Design track: Intermediate lessons. Every class and id starts with tapidesign-. */
+.tapidesign-pg-r { justify-content: space-between; }
+.tapidesign-pg-r small { font: 500 11px var(--sans); color: var(--muted); }
+.tapidesign-pg-l { font: 500 12px var(--sans); color: var(--muted); margin: 8px 0 4px; }
+.tapidesign-pg-v { font: 600 13px var(--mono); color: var(--text); margin-top: 3px; text-align: right; }
+.stage .tapidesign-fs-q { font-size: 13.5px; white-space: nowrap; }
+.tapidesign-oa-secs { font: 500 13px/1.75 var(--mono); white-space: pre; color: var(--text); }
+.tapidesign-oa-secs .off { opacity: .25; }
+.tapidesign-oa-secs .hl { color: var(--c, var(--accent)); background: color-mix(in srgb, var(--c, var(--accent)) 18%, transparent); border-radius: 4px; padding: 0 4px; }
+.tapidesign-oa-out > span { display: block; font: 500 12.5px/1.4 var(--sans); color: var(--muted); }

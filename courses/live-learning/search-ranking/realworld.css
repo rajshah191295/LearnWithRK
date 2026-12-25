@@ -1,0 +1,11 @@
+/* Search & Ranking track, real-world lessons. Shared pieces live in core.css; every selector starts with tsrk-. */
+.tsrk-kv.tsrk-ab-hl b { background: color-mix(in srgb, var(--amber) 30%, transparent); }
+.tsrk-kv.tsrk-ab-warn b { background: color-mix(in srgb, var(--red) 28%, transparent); }
+.tsrk-zr-th { stroke: var(--red) !important; stroke-dasharray: 5 4; }
+.tsrk-chart text.tsrk-zr-tht { fill: var(--red); }
+.tsrk-zr-mk { stroke: var(--amber); stroke-width: 2; stroke-dasharray: 4 4; transition: opacity var(--t); }
+.tsrk-zr-mk.g { stroke: var(--green); }
+.tsrk-kv.tsrk-zr-ev { justify-content: flex-start; gap: 10px; transition: opacity var(--t); }
+.tsrk-kv.tsrk-zr-ev i { color: var(--text); white-space: normal; }
+.tsrk-kv.tsrk-zr-ev.tsrk-zr-off { opacity: 0; }
+.tsrk-bar.tsrk-cb-bar { flex: none; width: 96px; }

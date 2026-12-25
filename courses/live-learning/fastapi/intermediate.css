@@ -1,0 +1,18 @@
+/* Python & FastAPI track — Intermediate lessons. Every class and id starts with tfastapi-.
+ * Shared pieces (box, json, row, note, st, srv) live in core.css. */
+.tfastapi-mid-chip {
+  flex: none; display: inline-block; min-width: 54px; text-align: center; box-sizing: border-box;
+  font: 700 11px/1 var(--mono); padding: 5px 8px; border-radius: 999px; white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--gray)) 22%, var(--card)); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  transition: background-color var(--t), border-color var(--t);
+}
+.tfastapi-db-slots { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0 6px; align-items: center; }
+.tfastapi-db-slots i {
+  width: 14px; height: 14px; border-radius: 4px; box-sizing: border-box;
+  border: 1.5px solid color-mix(in srgb, var(--purple) 60%, transparent); background: var(--card);
+}
+.tfastapi-db-slots i.x { border-style: dashed; opacity: .6; }
+.tfastapi-db-slots i.u { background: var(--purple); }
+.tfastapi-db-slots i.o { background: var(--amber); border-color: var(--amber); }
+.tfastapi-db-slots em { font: 700 11px/1 var(--mono); font-style: normal; color: var(--red); margin-left: 2px; }

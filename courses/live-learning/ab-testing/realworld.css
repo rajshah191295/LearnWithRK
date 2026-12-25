@@ -1,0 +1,11 @@
+/* Experimentation & A/B Testing track: Real world (realworld.js). Every class and id starts with abx-. */
+
+/* ---------- marketplace-interference: switchback slots ---------- */
+.abx-slots { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; }
+
+/* ---------- ship-decision: the business bar ---------- */
+.wire.abx-barline { stroke: var(--purple); stroke-width: 2.4; }
+
+/* ---------- winners-curse: stacked lifts ---------- */
+.abx-seg { box-sizing: border-box; border-radius: 4px; background: var(--c, var(--blue)); border: 1px solid var(--card); }
+.abx-colv.abx-big { font: 800 17px/1 var(--mono); }

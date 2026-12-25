@@ -1,0 +1,138 @@
+/* Kanji Builder track: shared stage styles for every level (the engine lives in core.js) + Foundations.
+ * Every class and id starts with tkanjibuild-. Tone classes (gray/blue/...) set --c; these rules only read it.
+ * Entry animations use the --d delay. When the player jumps (.stage.instant) animations are off, so the
+ * resting style below is always the finished picture. */
+
+/* ---------- entry animations ---------- */
+.tkanjibuild-pop { animation: tkanjibuild-in calc(.5s / var(--spd, 1)) cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--d, 0ms) / var(--spd, 1)); }
+@keyframes tkanjibuild-in { from { opacity: 0; transform: translateY(10px) scale(.94); } to { opacity: 1; transform: none; } }
+.tkanjibuild-fill { display: inline-block; animation: tkanjibuild-drop calc(.45s / var(--spd, 1)) ease-out both; animation-delay: calc(var(--d, 0ms) / var(--spd, 1)); }
+@keyframes tkanjibuild-drop { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+.tkanjibuild-fly { animation: tkanjibuild-fly calc(.9s / var(--spd, 1)) cubic-bezier(.4, 0, .2, 1) both; animation-delay: calc(var(--d, 0ms) / var(--spd, 1)); }
+@keyframes tkanjibuild-fly { from { opacity: 0; transform: translateX(var(--dx, 0px)) scale(.6); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
+.tkanjibuild-grow { transform-origin: 0 50%; animation: tkanjibuild-grow calc(.9s / var(--spd, 1)) ease-out both; animation-delay: calc(var(--d, 0ms) / var(--spd, 1)); }
+@keyframes tkanjibuild-grow { from { transform: scaleX(0); } to { transform: none; } }
+.tkanjibuild-draw { stroke-dasharray: 1; stroke-dashoffset: 0; animation: tkanjibuild-draw calc(.7s / var(--spd, 1)) ease-in-out both; animation-delay: calc(var(--d, 0ms) / var(--spd, 1)); }
+@keyframes tkanjibuild-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .tkanjibuild-pop, .tkanjibuild-fill, .tkanjibuild-fly, .tkanjibuild-grow, .tkanjibuild-draw { animation: none; } }
+
+/* ---------- Japanese · kana · romaji · English ---------- */
+.tkanjibuild-jp { display: block; font: 700 16px/1.35 var(--sans); color: var(--text); }
+.tkanjibuild-rd { display: block; margin-top: 1px; }
+.tkanjibuild-ka { font: 500 12.5px/1.3 var(--sans); color: var(--muted); margin-right: 8px; }
+.tkanjibuild-ro { font: 500 12.5px/1.3 var(--mono); color: var(--c, var(--accent)); }
+.tkanjibuild-en { display: block; font: 500 12.5px/1.3 var(--sans); color: var(--muted); margin-top: 2px; font-style: italic; }
+.tkanjibuild-h { font: 700 12.5px/1.25 var(--mono); color: var(--c, var(--muted)); margin-bottom: 4px; }
+.tkanjibuild-note { font: 500 14px/1.4 var(--sans); color: var(--muted); margin-top: 14px; text-align: center; }
+.tkanjibuild-note b { color: var(--text); }
+
+/* title strip */
+.tkanjibuild-strip {
+  box-sizing: border-box; text-align: center; padding: 6px 14px; border-radius: 12px;
+  border: 2px solid color-mix(in srgb, var(--c, var(--purple)) 55%, transparent);
+  background: color-mix(in srgb, var(--c, var(--purple)) 9%, var(--card));
+}
+.tkanjibuild-strip .tkanjibuild-jp { display: inline; font-size: 19px; }
+.tkanjibuild-strip .tkanjibuild-rd { display: inline; margin-left: 8px; }
+.tkanjibuild-strip .tkanjibuild-en { display: inline; margin-left: 8px; }
+.tkanjibuild-strip .tkanjibuild-ro, .tkanjibuild-strip .tkanjibuild-ka, .tkanjibuild-strip .tkanjibuild-en { font-size: 12px; }
+
+/* ---------- cards ---------- */
+.tkanjibuild-cards { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 16px; align-items: stretch; margin-top: 22px; }
+.tkanjibuild-cd { box-sizing: border-box; padding: 14px 16px; transition: opacity var(--t), box-shadow var(--t), background-color var(--t); }
+.tkanjibuild-cd .tkanjibuild-jp { font-size: 20px; }
+.tkanjibuild-cd .tkanjibuild-h { font-size: 13px; margin-bottom: 6px; }
+.tkanjibuild-cd.tkanjibuild-on { background: color-mix(in srgb, var(--c) 17%, var(--card)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 26%, transparent); }
+.tkanjibuild-cd.tkanjibuild-dim { opacity: .4; }
+.tkanjibuild-big { display: block; font: 800 30px/1.2 var(--sans); color: var(--text); margin: 4px 0 6px; }
+.tkanjibuild-big.tkanjibuild-kj { font-size: 56px; line-height: 1.1; text-align: center; }
+.tkanjibuild-nt { font: 500 13px/1.4 var(--sans); color: var(--muted); margin-top: 6px; }
+.tkanjibuild-nt b { color: var(--text); }
+
+/* ---------- build: parts + parts = kanji ---------- */
+.tkanjibuild-bd { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 30px; }
+.tkanjibuild-pt { box-sizing: border-box; width: 118px; text-align: center; padding: 10px 6px; }
+.tkanjibuild-pt b { display: block; font: 700 52px/1.1 var(--sans); color: var(--text); }
+.tkanjibuild-pt small { display: block; font: 600 12.5px/1.3 var(--mono); color: var(--c); margin-top: 4px; }
+.tkanjibuild-op { font: 800 30px/1 var(--sans); color: var(--muted); }
+.tkanjibuild-res { box-sizing: border-box; min-width: 190px; text-align: center; padding: 10px 14px;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--c) 24%, transparent); }
+.tkanjibuild-res .tkanjibuild-jp { font-size: 64px; line-height: 1.1; }
+.tkanjibuild-hook { box-sizing: border-box; margin: 26px auto 0; width: 640px; padding: 10px 16px; border-radius: 12px; text-align: center;
+  font: 500 15px/1.4 var(--sans); color: var(--text); border-left: 5px solid var(--c); background: color-mix(in srgb, var(--c) 11%, var(--card)); }
+.tkanjibuild-hook b { color: var(--c); }
+
+/* ---------- family: a part in the middle, kanji around it ---------- */
+.tkanjibuild-fam { position: relative; height: 290px; }
+.tkanjibuild-fam svg { position: absolute; left: 0; top: 0; width: 760px; height: 290px; overflow: visible; pointer-events: none; }
+.tkanjibuild-fam line { stroke: color-mix(in srgb, var(--c, var(--gray)) 60%, transparent); stroke-width: 2.2; }
+.tkanjibuild-ctr { position: absolute; width: 170px; margin-left: -85px; text-align: center; display: flex; flex-direction: column-reverse; }
+.tkanjibuild-ctr b { display: block; width: 92px; height: 92px; margin: 0 auto; border-radius: 50%; font: 800 50px/92px var(--sans); color: var(--text);
+  border: 3px solid var(--c); background: color-mix(in srgb, var(--c) 18%, var(--card)); }
+.tkanjibuild-ctr small { display: block; font: 700 12.5px/1.3 var(--mono); color: var(--c); margin-bottom: 4px; }
+.tkanjibuild-fi { position: absolute; box-sizing: border-box; width: 140px; margin-left: -70px; text-align: center; padding: 5px 6px; }
+.tkanjibuild-fi .tkanjibuild-jp { font-size: 25px; line-height: 1.15; }
+.tkanjibuild-fi .tkanjibuild-ka, .tkanjibuild-fi .tkanjibuild-ro { display: inline-block; font-size: 11.5px; margin: 0 2px; }
+.tkanjibuild-fi .tkanjibuild-en { font-size: 11.5px; margin-top: 0; }
+
+/* ---------- radical positions ---------- */
+.tkanjibuild-pos { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-top: 16px; }
+.tkanjibuild-pc { box-sizing: border-box; text-align: center; padding: 10px 4px 8px; transition: opacity var(--t), box-shadow var(--t); }
+.tkanjibuild-pc.tkanjibuild-dim { opacity: .35; }
+.tkanjibuild-pc.tkanjibuild-on { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 30%, transparent); background: color-mix(in srgb, var(--c) 14%, var(--card)); }
+.tkanjibuild-sq { position: relative; width: 62px; height: 62px; margin: 0 auto 6px; border: 2px solid var(--line-strong); border-radius: 6px; background: var(--card); }
+.tkanjibuild-sq u { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%; text-decoration: none; font: 700 24px/1 var(--sans); color: var(--text); opacity: .75; }
+.tkanjibuild-sq i { position: absolute; background: color-mix(in srgb, var(--c) 55%, transparent); border-radius: 3px; }
+.tkanjibuild-pc .tkanjibuild-jp { font-size: 15px; }
+.tkanjibuild-pc .tkanjibuild-ro { display: block; font-size: 11.5px; }
+.tkanjibuild-pc .tkanjibuild-en { font-size: 11.5px; }
+.tkanjibuild-pc .tkanjibuild-ex { display: block; font: 700 30px/1.2 var(--sans); color: var(--text); margin-top: 4px; }
+.tkanjibuild-pc .tkanjibuild-exr { display: block; font: 600 11.5px/1.2 var(--mono); color: var(--c); }
+
+/* ---------- strokes ---------- */
+.tkanjibuild-sks { display: flex; justify-content: center; gap: 34px; margin-top: 8px; }
+.tkanjibuild-skb { text-align: center; width: 200px; }
+.tkanjibuild-skb svg { display: block; width: 180px; height: 180px; margin: 0 auto 6px; overflow: visible;
+  border: 2px solid var(--line-strong); border-radius: 8px; background: var(--card); }
+.tkanjibuild-skb .tkanjibuild-gd { stroke: var(--line-strong); stroke-width: .6; stroke-dasharray: 2 2; fill: none; }
+.tkanjibuild-skb .tkanjibuild-sk { fill: none; stroke: var(--text); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.tkanjibuild-skb .tkanjibuild-sk.tkanjibuild-k0 { stroke: var(--c); }
+.tkanjibuild-skb circle { fill: var(--c); }
+.tkanjibuild-skb text { fill: #fff; font: 700 6.5px/1 var(--sans); text-anchor: middle; dominant-baseline: central; }
+.tkanjibuild-skb .tkanjibuild-jp { font-size: 22px; }
+
+/* ---------- rows (tables) ---------- */
+.tkanjibuild-grid { display: grid; gap: 6px 12px; align-items: center; margin-top: 10px; }
+.tkanjibuild-grid > div { padding: 6px 12px; border-radius: 7px; transition: background-color var(--t), box-shadow var(--t); }
+.tkanjibuild-grid .tkanjibuild-th { font: 700 13px/1.2 var(--mono); color: var(--c, var(--muted)); text-transform: uppercase; letter-spacing: .04em; padding-bottom: 2px; }
+.tkanjibuild-grid b { display: block; font: 700 19px/1.25 var(--sans); color: var(--text); }
+.tkanjibuild-grid small { display: block; font: 500 13px/1.25 var(--mono); color: var(--muted); }
+.tkanjibuild-grid .tkanjibuild-c { background: color-mix(in srgb, var(--c, var(--gray)) 15%, transparent); }
+.tkanjibuild-grid .tkanjibuild-c small { color: var(--c, var(--muted)); }
+.tkanjibuild-grid .tkanjibuild-c.tkanjibuild-on { background: color-mix(in srgb, var(--c, var(--amber)) 26%, transparent); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c, var(--amber)) 60%, transparent); }
+.tkanjibuild-grid.tkanjibuild-tight { gap: 4px 12px; }
+.tkanjibuild-grid.tkanjibuild-tight > div { padding: 3px 12px; }
+.tkanjibuild-grid.tkanjibuild-tight b { font-size: 17px; }
+.tkanjibuild-grid.tkanjibuild-tight small { font-size: 12px; }
+
+/* ---------- pairs ✗ / ✓ ---------- */
+.tkanjibuild-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0 16px; }
+.tkanjibuild-li { font: 500 14px/1.4 var(--sans); padding: 9px 12px; border-radius: 10px; color: var(--text); background: color-mix(in srgb, var(--c, var(--gray)) 10%, transparent); }
+.tkanjibuild-li .tkanjibuild-jp { display: inline; font-size: 17px; }
+.tkanjibuild-li.tkanjibuild-no { background: color-mix(in srgb, var(--red) 13%, transparent); }
+.tkanjibuild-li.tkanjibuild-yes { background: color-mix(in srgb, var(--green) 18%, transparent); }
+.tkanjibuild-li > b:first-child { font: 700 12px/1.2 var(--mono); display: block; margin-bottom: 3px; }
+.tkanjibuild-li.tkanjibuild-no > b:first-child { color: var(--red); }
+.tkanjibuild-li.tkanjibuild-yes > b:first-child { color: var(--green); }
+.tkanjibuild-why { grid-column: 1 / -1; font: 500 13px/1.35 var(--sans); color: var(--muted); padding: 0 4px; }
+.tkanjibuild-why b { color: var(--text); }
+
+/* ---------- guess: kanji · hint · answer ---------- */
+.tkanjibuild-gs { display: grid; grid-template-columns: 90px 1fr 150px 1fr; gap: 10px 14px; align-items: center; margin-top: 20px; }
+.tkanjibuild-gs > div { padding: 8px 12px; border-radius: 10px; background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent); }
+.tkanjibuild-gs .tkanjibuild-gk { font: 800 40px/1.1 var(--sans); text-align: center; color: var(--text); }
+.tkanjibuild-gs .tkanjibuild-gh { font: 500 14px/1.35 var(--sans); color: var(--muted); }
+.tkanjibuild-gs .tkanjibuild-gh b { color: var(--text); font-size: 16px; }
+.tkanjibuild-gs .tkanjibuild-ga { text-align: center; font: 800 22px/1.2 var(--sans); color: var(--text);
+  border-bottom: 3px solid var(--c); background: color-mix(in srgb, var(--c) 20%, transparent); }
+.tkanjibuild-gs .tkanjibuild-gm { font: 500 14px/1.3 var(--sans); color: var(--muted); font-style: italic; }

@@ -1,0 +1,62 @@
+/* Japanese Onomatopoeia track: Intermediate (mid) visuals. Every class and id starts with onm-. Shared pieces: core.css. */
+
+/* ---------- 4. glue words: a sentence rail ---------- */
+.onm-rail { border-bottom: 3px dashed var(--line-strong); }
+.onm-pc { font-size: 20px; padding: 8px 14px; }
+.onm-pc.onm-glue { --c: var(--red); box-shadow: 0 0 0 3px color-mix(in srgb, var(--red) 30%, transparent); }
+.onm-pc.onm-word { --c: var(--purple); }
+.onm-sum { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; }
+.onm-sum div { font: 500 13px/1.3 var(--sans); padding: 4px 8px; border-radius: 8px; color: var(--muted); }
+.onm-sum div b { font: 700 15px/1.2 var(--sans); color: var(--red); margin-right: 6px; }
+.onm-sum div.onm-on { color: var(--text); background: color-mix(in srgb, var(--red) 12%, transparent); }
+
+/* ---------- 5. feelings: a mood map ---------- */
+.onm-map { box-sizing: border-box; border-radius: 16px; border: 2px solid var(--line); background: color-mix(in srgb, var(--surface-2, #222) 40%, transparent); }
+.onm-map::before, .onm-map::after { content: ''; position: absolute; background: var(--line-strong); }
+.onm-map::before { left: 50%; top: 14px; bottom: 14px; width: 2px; }
+.onm-map::after { top: 50%; left: 14px; right: 14px; height: 2px; }
+.onm-ax { font: 600 12px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }
+.onm-side { box-sizing: border-box; }
+.onm-side .onm-jp { font-size: 24px; }
+.onm-side .onm-exj { font: 600 15px/1.45 var(--sans); margin-top: 8px; }
+.onm-side .onm-exr { font: 500 12px/1.35 var(--mono); color: var(--c, var(--accent)); margin-top: 3px; }
+.onm-side .onm-exe { font: 500 13px/1.35 var(--sans); color: var(--muted); margin-top: 3px; }
+.onm-suru { position: absolute; right: -8px; top: -12px; font: 700 10px/1 var(--mono); padding: 3px 5px; border-radius: 6px; background: var(--red); color: #fff; opacity: 0; transition: opacity var(--t); }
+.onm-showsuru .onm-suru { opacity: 1; }
+
+/* ---------- 6. weather: a window ---------- */
+.onm-win { box-sizing: border-box; overflow: hidden; border-radius: 16px; border: 6px solid color-mix(in srgb, var(--blue) 40%, var(--card));
+  background: linear-gradient(color-mix(in srgb, var(--blue) 22%, var(--card)), color-mix(in srgb, var(--blue) 8%, var(--card))); transition: background var(--t); }
+.onm-win.onm-sunny { background: linear-gradient(color-mix(in srgb, var(--amber) 30%, var(--card)), color-mix(in srgb, var(--amber) 10%, var(--card))); }
+.onm-win.onm-humid { background: linear-gradient(color-mix(in srgb, var(--green) 26%, var(--card)), color-mix(in srgb, var(--gray) 20%, var(--card))); }
+.onm-win.onm-night { background: linear-gradient(color-mix(in srgb, var(--purple) 26%, var(--card)), color-mix(in srgb, var(--blue) 14%, var(--card))); }
+.onm-win i { position: absolute; display: block; opacity: 0; }
+.onm-drop { width: 2px; height: 14px; border-radius: 2px; background: color-mix(in srgb, var(--blue) 80%, white); top: -20px; }
+.onm-win.onm-rain .onm-drop { animation: onm-fall calc(var(--d, 1s) / var(--spd)) linear infinite; animation-delay: calc(var(--dl, 0s) / var(--spd)); }
+.onm-win.onm-lv1 .onm-drop:nth-child(-n+4),
+.onm-win.onm-lv2 .onm-drop:nth-child(-n+9),
+.onm-win.onm-lv3 .onm-drop:nth-child(-n+15),
+.onm-win.onm-lv4 .onm-drop { opacity: .9; }
+.onm-win.onm-lv1 .onm-drop { --d: 1.6s; }
+.onm-win.onm-lv2 .onm-drop { --d: 1.1s; }
+.onm-win.onm-lv3 .onm-drop { --d: 1.4s; height: 10px; width: 1.5px; }
+.onm-win.onm-lv4 .onm-drop { --d: .5s; height: 26px; width: 3px; }
+@keyframes onm-fall { from { transform: translateY(0); } to { transform: translateY(290px); } }
+.onm-flake { width: 7px; height: 7px; border-radius: 50%; background: #fff; top: -10px; box-shadow: 0 0 4px rgba(255,255,255,.7); }
+.onm-win.onm-snow .onm-flake { opacity: .95; animation: onm-fall calc(var(--d, 4s) / var(--spd)) linear infinite; animation-delay: calc(var(--dl, 0s) / var(--spd)); }
+.onm-win.onm-snow.onm-light .onm-flake:nth-child(n+19) { opacity: 0; }
+.onm-sun { width: 70px; height: 70px; border-radius: 50%; left: 30px; top: 24px; background: radial-gradient(#ffd45a, #f59e0b); box-shadow: 0 0 0 10px rgba(245,158,11,.18), 0 0 0 22px rgba(245,158,11,.08); }
+.onm-win.onm-sunny .onm-sun { opacity: 1; }
+.onm-win.onm-hot .onm-sun { box-shadow: 0 0 0 14px rgba(239,68,68,.25), 0 0 0 34px rgba(239,68,68,.12); animation: onm-throb calc(1.2s / var(--spd)) ease-in-out infinite; }
+@keyframes onm-throb { 50% { transform: scale(1.08); } }
+.onm-gust { height: 3px; border-radius: 3px; background: color-mix(in srgb, var(--text) 50%, transparent); left: -120px; }
+.onm-win.onm-wind .onm-gust { opacity: .8; animation: onm-blow calc(var(--d, 3s) / var(--spd)) linear infinite; animation-delay: calc(var(--dl, 0s) / var(--spd)); }
+.onm-win.onm-wind.onm-strong .onm-gust { --d: .9s; height: 4px; }
+@keyframes onm-blow { from { transform: translateX(0); } to { transform: translateX(480px); } }
+.onm-haze { left: 0; right: 0; top: 0; bottom: 0; background: repeating-linear-gradient(135deg, rgba(255,255,255,.08) 0 8px, transparent 8px 16px); }
+.onm-win.onm-humid .onm-haze { opacity: 1; }
+.onm-ground { left: 0; right: 0; bottom: 0; height: 26px; background: color-mix(in srgb, var(--green) 35%, var(--card)); opacity: 1 !important; }
+.onm-win.onm-snow .onm-ground { background: #e9eef5; }
+.onm-ladder div { display: grid; grid-template-columns: 96px 1fr; gap: 8px; align-items: center; font: 500 12.5px/1.3 var(--sans); color: var(--muted); padding: 3px 6px; border-radius: 8px; }
+.onm-ladder div b { font: 700 15px/1.3 var(--sans); color: var(--text); }
+.onm-ladder div.onm-on { background: color-mix(in srgb, var(--blue) 16%, transparent); color: var(--text); }

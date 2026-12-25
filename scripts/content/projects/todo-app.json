@@ -1,0 +1,78 @@
+{
+  "id": "todo-app",
+  "group": "beginner",
+  "level": "beginner",
+  "school": "software",
+  "hours": 10,
+  "stack": ["HTML", "CSS", "JavaScript", "localStorage"],
+  "skills": [
+    ["DOM events", "DOM イベント"],
+    ["Browser storage", "ブラウザのストレージ"],
+    ["JavaScript arrays", "JavaScript の配列"],
+    ["Accessible forms", "アクセシブルなフォーム"]
+  ],
+  "title": ["To-do app with local storage", "ローカルストレージを使う ToDo アプリ"],
+  "summary": [
+    "A to-do list that remembers your tasks after you close the browser, built with plain JavaScript.",
+    "ブラウザを閉じてもタスクを覚えている ToDo リストを、素の JavaScript で作ります。"
+  ],
+  "learn": [
+    ["Keep the app’s data in one array and draw the page from it", "アプリのデータを 1 つの配列で持ち、そこから画面を描く"],
+    ["Handle clicks, key presses and form submits", "クリック、キー入力、フォーム送信を処理する"],
+    ["Save and load data with `localStorage` and `JSON`", "`localStorage` と `JSON` でデータを保存・読み込みする"],
+    ["Build a form that works with the keyboard and a screen reader", "キーボードとスクリーンリーダーで使えるフォームを作る"]
+  ],
+  "build": [
+    ["Add a task by typing and pressing Enter", "入力して Enter キーでタスクを追加"],
+    ["Tick a task as done, and untick it", "タスクを完了にする・元に戻す"],
+    ["Edit a task’s text", "タスクの文字を編集"],
+    ["Delete one task, or clear all finished tasks", "タスクを 1 件削除、または完了済みをまとめて削除"],
+    ["Filter: all, active, done, with a count of tasks left", "すべて・未完了・完了で絞り込み、残りの件数を表示"],
+    ["Everything is still there after a page reload", "ページを再読み込みしても内容が残る"]
+  ],
+  "before": ["git"],
+  "steps": [
+    {"t": ["Plan the data", "データを設計する"],
+     "d": ["Decide what one task looks like, for example `{ id, text, done }`, and keep all tasks in one array. Write it down before any code.",
+           "1 件のタスクの形（例：`{ id, text, done }`）を決め、すべてのタスクを 1 つの配列で持ちます。コードを書く前に書き出しておきましょう。"]},
+    {"t": ["Build the page", "画面を作る"],
+     "d": ["Write the HTML: a form with a labelled text box and a button, an empty list, and the filter buttons. Style it with CSS. Check it works at phone width.",
+           "HTML を書きます。ラベル付きの入力欄とボタンのあるフォーム、空のリスト、絞り込みボタンです。CSS で見た目を整え、スマホの幅でも使えるか確認します。"]},
+    {"t": ["Draw the list from the array", "配列からリストを描く"],
+     "d": ["Write one `render()` function that clears the list and draws every task from the array. Every later change only updates the array, then calls `render()`.",
+           "リストを空にしてから配列のすべてのタスクを描く `render()` 関数を 1 つ作ります。以後の変更はすべて配列を更新してから `render()` を呼ぶだけにします。"]},
+    {"t": ["Add, tick and delete", "追加・完了・削除"],
+     "d": ["Handle the form’s submit event to add a task, and use one click handler on the list for tick and delete (event delegation). Ignore empty text.",
+           "フォームの submit イベントでタスクを追加し、完了と削除はリストに付けた 1 つのクリック処理で扱います（イベント委譲）。空の入力は無視します。"]},
+    {"t": ["Save and load", "保存と読み込み"],
+     "d": ["After every change, save the array with `localStorage.setItem` and `JSON.stringify`. On page load, read it back and handle the case where nothing is saved yet.",
+           "変更のたびに `localStorage.setItem` と `JSON.stringify` で配列を保存します。ページを開いたら読み戻し、まだ何も保存されていない場合にも対応します。"]},
+    {"t": ["Edit and filter", "編集と絞り込み"],
+     "d": ["Double-click (or press Enter on) a task to edit it; Escape cancels. Add the all / active / done filter and the count of tasks left.",
+           "タスクをダブルクリック（または Enter）で編集し、Esc で取り消します。すべて・未完了・完了の絞り込みと、残り件数を加えます。"]},
+    {"t": ["Test and publish", "確認して公開する"],
+     "d": ["Go through the done-when list with the mouse, then again with the keyboard only. Publish it for free on GitHub Pages.",
+           "「完了の条件」をマウスで確認し、次にキーボードだけでもう一度確認します。GitHub Pages で無料公開します。"]}
+  ],
+  "done": [
+    ["Refreshing the page keeps every task and its done state", "ページを再読み込みしても、すべてのタスクと完了状態が残る"],
+    ["An empty task cannot be added", "空のタスクは追加できない"],
+    ["Everything works with the keyboard alone", "キーボードだけですべての操作ができる"],
+    ["The count of tasks left is always right", "残り件数がいつも正しい"],
+    ["The app works on a phone screen", "スマホの画面でも使える"]
+  ],
+  "pitfalls": [
+    ["Changing the page directly in many places. Change the array, then redraw from it.", "画面をあちこちで直接書き換えること。配列を変えてから、そこから描き直します。"],
+    ["Saving objects without `JSON.stringify`: you get the text \"[object Object]\".", "`JSON.stringify` を使わずにオブジェクトを保存すること。\"[object Object]\" という文字列になってしまいます。"],
+    ["Using the list position as the id: it breaks after a delete. Give each task its own id.", "リスト内の位置を ID にすること。削除すると崩れます。タスクごとに固有の ID を付けましょう。"]
+  ],
+  "stretch": [
+    ["Drag and drop to reorder tasks", "ドラッグ＆ドロップで並べ替え"],
+    ["Due dates, with overdue tasks highlighted", "期限を付け、期限切れを強調表示"],
+    ["Export and import the list as a JSON file", "リストを JSON ファイルで書き出し・読み込み"]
+  ],
+  "show": [
+    "Publish it on GitHub Pages and write a README with a screenshot, the features list, and one paragraph on how the data is stored. Link the live demo at the top.",
+    "GitHub Pages で公開し、README にスクリーンショット、機能一覧、データの保存方法を説明する 1 段落を書きます。先頭にデモへのリンクを置きましょう。"
+  ]
+}

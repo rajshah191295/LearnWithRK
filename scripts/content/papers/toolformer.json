@@ -1,0 +1,77 @@
+{
+  "id": "toolformer",
+  "kind": "paper",
+  "year": 2023,
+  "authors": "Schick et al.",
+  "org": "Meta AI Research, Universitat Pompeu Fabra",
+  "venue": "NeurIPS 2023",
+  "url": "https://arxiv.org/abs/2302.04761",
+  "family": "reasoning",
+  "builds": ["gpt3"],
+  "tracks": ["agents", "llm"],
+  "title": ["Toolformer: Language Models Can Teach Themselves to Use Tools", "Toolformer: Language Models Can Teach Themselves to Use Tools（ツールを自分で学ぶ言語モデル）"],
+  "short": ["Toolformer", "Toolformer"],
+  "one": [
+    "A language model can teach itself when and how to call tools such as a calculator or a search engine, using only a few examples per tool and its own judgement of which calls help.",
+    "言語モデルは、ツールごとに少しの例と、どの呼び出しが役立つかという自分自身の判断だけで、計算機や検索エンジンなどのツールをいつ・どう呼ぶかを自分で学べることを示しました。"
+  ],
+  "problem": [
+    "Large language models write fluent text but are weak at things that simple tools do well: exact arithmetic, up-to-date facts and dates. Earlier ways of adding tools relied on lots of human-labelled examples or were built for one specific task.",
+    "大規模言語モデルは流暢な文章を書けますが、正確な計算、最新の事実、日付など、簡単なツールが得意なことは苦手です。それまでのツール追加の方法は、人が付けた大量のラベル付きデータに頼るか、特定のタスク専用に作られていました。"
+  ],
+  "idea": [
+    "Let the model label its own training data. It proposes **API calls** inside ordinary text, the calls are run, and a call is kept only if its result makes the following words easier for the model to predict. The model is then fine-tuned on the text with the useful calls left in.",
+    "モデル自身に学習データのラベルを付けさせます。モデルが普通の文章の中に **API 呼び出し**を提案し、それを実行して、結果によって後に続く語を予測しやすくなった呼び出しだけを残します。その後、役立つ呼び出しを含んだ文章でモデルをファインチューニングします。"
+  ],
+  "how": [
+    ["For each tool, write a short prompt with a few examples of text containing calls, such as a calculator call inside a sentence about prices.", "ツールごとに、呼び出しを含む文章の例をいくつか載せた短いプロンプトを書きます。たとえば値段についての文の中に計算機の呼び出しを入れた例です。"],
+    ["Use this prompt to have the model suggest positions and calls across a large plain-text dataset.", "このプロンプトを使い、大量の普通の文章に対して、モデルに呼び出しの位置と内容を提案させます。"],
+    ["Execute each call and insert its result into the text.", "各呼び出しを実行し、その結果を文章に挿入します。"],
+    ["Filter: keep a call only if having the call and its result lowers the model's loss on the next tokens by enough, compared with no call.", "選別します。呼び出しとその結果があると、ない場合に比べて次のトークンに対する損失が十分に下がるときだけ、その呼び出しを残します。"],
+    ["Fine-tune the model on the kept examples. At inference time, when it writes a call, decoding pauses, the tool runs and the result is inserted.", "残った例でモデルをファインチューニングします。推論時にモデルが呼び出しを書くと、生成をいったん止めてツールを実行し、結果を挿入します。"]
+  ],
+  "results": [
+    ["The base model was GPT-J with about 6.7B parameters. Tools included a calculator, a Wikipedia search, a question-answering model, a translator and a calendar.", "元のモデルは約 67 億パラメータの GPT-J です。ツールには計算機、Wikipedia 検索、質問応答モデル、翻訳器、カレンダーが含まれていました。"],
+    ["Toolformer clearly improved on its base model in zero-shot math, fact lookup and date questions, and on several of them beat the much larger GPT-3.", "Toolformer はゼロショットの算数、事実の調べもの、日付の質問で元のモデルを明らかに上回り、そのいくつかでははるかに大きな GPT-3 にも勝ちました。"],
+    ["Ordinary language modelling did not get worse, and the ability to use tools well appeared only once models reached a certain size.", "通常の言語モデルとしての性能は落ちず、ツールをうまく使う能力はモデルがある程度の規模になって初めて現れました。"]
+  ],
+  "why": [
+    "It showed that tool use can be learned, not just prompted, and that a model can choose by itself when a tool is worth calling. Today's models are trained to call functions and tools, and that line of work traces back to ideas like this one.",
+    "ツールの使い方はプロンプトで与えるだけでなく学習でき、モデルがツールを呼ぶ価値があるときを自分で選べることを示しました。今日のモデルは関数やツールを呼ぶよう学習されており、その流れはこのような考え方にさかのぼります。"
+  ],
+  "limits": [
+    ["Tools cannot be chained: the output of one call is never fed into another, because each call was sampled on its own.", "ツールを連鎖できません。各呼び出しは独立にサンプリングされたため、ある呼び出しの出力を別の呼び出しに渡すことはありません。"],
+    ["The model cannot use a tool interactively, for example by refining a search after seeing the results.", "ツールを対話的に使うこともできず、たとえば結果を見て検索をやり直すことはできません。"],
+    ["Building the training data is costly for some tools, since many candidate calls must be run and most are thrown away.", "ツールによっては学習データ作りの費用が大きく、多数の候補の呼び出しを実行しても大半は捨てられます。"]
+  ],
+  "next": [
+    ["Function calling became a standard feature of chat model APIs, with tools described in a structured format.", "関数呼び出しはチャットモデルの API の標準機能となり、ツールは構造化された形式で記述されるようになりました。"],
+    ["Agent work combined tool calls with planning loops like ReAct, so tools can be chained and used interactively.", "エージェントの研究はツール呼び出しを ReAct のような計画のループと組み合わせ、ツールを連鎖させたり対話的に使ったりできるようにしました。"]
+  ],
+  "read": [
+    ["Start with the overview figure that shows the three steps: sample calls, execute them, filter them.", "呼び出しのサンプリング、実行、選別という 3 つの段階を示した概要図から始めましょう。"],
+    ["Read the filtering rule slowly; it is the heart of the method.", "選別のルールはゆっくり読みましょう。これが手法の核心です。"],
+    ["Look at the example prompts for each tool in the appendix.", "付録にあるツールごとのプロンプトの例を見てください。"],
+    ["Then read the results per tool and the section on how model size affects tool use.", "その後、ツールごとの結果と、モデルの規模がツール利用にどう影響するかを述べた部分を読みます。"]
+  ],
+  "terms": [
+    {"t": ["API call", "API 呼び出し"], "d": ["A request to an outside program, written as text, that returns a result such as a number or a search snippet.", "外部のプログラムへの要求をテキストで書いたもの。数値や検索結果の抜粋などの結果が返ります。"]},
+    {"t": ["Self-supervised", "自己教師あり"], "d": ["Training where the labels come from the data or the model itself, not from human annotators.", "ラベルを人の作業ではなく、データやモデル自身から得る学習。"]},
+    {"t": ["Loss", "損失"], "d": ["A number that measures how badly the model predicts the actual next tokens; lower is better.", "モデルが実際の次のトークンをどれだけうまく予測できないかを表す数値。低いほど良いです。"]},
+    {"t": ["Zero-shot", "ゼロショット"], "d": ["Doing a task with no examples of that task in the prompt or in training.", "プロンプトにも学習にもそのタスクの例がない状態でタスクを行うこと。"]}
+  ],
+  "quiz": [
+    {"q": ["How does Toolformer decide which API calls to keep for training?", "Toolformer は学習に残す API 呼び出しをどう決めますか？"],
+     "o": [["Humans label each call", "人が各呼び出しにラベルを付ける"], ["A call is kept if it makes the next words easier to predict", "次の語を予測しやすくする呼び出しを残す"], ["All calls are kept", "すべての呼び出しを残す"], ["GPT-3 grades the calls", "GPT-3 が呼び出しを採点する"]],
+     "a": 1,
+     "e": ["The filter compares the model's loss on the following tokens with and without the call.", "選別では、呼び出しがある場合とない場合で、後に続くトークンに対する損失を比べます。"]},
+    {"q": ["Which of these was NOT a limitation noted for Toolformer?", "Toolformer の限界として挙げられていないものはどれですか？"],
+     "o": [["It cannot chain tools", "ツールを連鎖できない"], ["It cannot refine a search interactively", "検索を対話的にやり直せない"], ["It made the model much worse at normal text", "普通の文章の性能が大きく落ちた"], ["Making data is costly for some tools", "ツールによってはデータ作りの費用が大きい"]],
+     "a": 2,
+     "e": ["Normal language modelling stayed about the same; the other three are real limits.", "通常の言語モデルの性能はほぼ変わりませんでした。他の 3 つは実際の限界です。"]},
+    {"q": ["What was surprising about Toolformer's size?", "Toolformer の規模について驚くべき点は何でしたか？"],
+     "o": [["A 6.7B model beat much larger GPT-3 on several tasks", "67 億パラメータのモデルが、いくつかのタスクではるかに大きな GPT-3 に勝った"], ["It needed a trillion parameters", "1 兆パラメータが必要だった"], ["Small models used tools best", "小さなモデルほどツールをうまく使った"], ["Size made no difference at all", "規模はまったく関係なかった"]],
+     "a": 0,
+     "e": ["Tools such as a calculator and search filled gaps that sheer size could not.", "計算機や検索などのツールが、規模だけでは埋められない弱点を補いました。"]}
+  ]
+}

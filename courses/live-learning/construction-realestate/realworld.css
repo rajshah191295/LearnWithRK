@@ -1,0 +1,4 @@
+/* Construction & Real Estate: Real world (pro) lessons. Shared styles live in core.css; every class and id starts with crx-. */
+.crx-p-bl { display: flex; align-items: center; justify-content: flex-end; }
+.crx-node .crx-big { margin: 2px 0; }
+.crx-cell b { font: 700 13px/1.2 var(--sans); }

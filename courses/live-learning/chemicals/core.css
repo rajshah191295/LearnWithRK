@@ -1,0 +1,71 @@
+/* Chemicals & Materials track — shared stage pieces (chm-*) used by every level, plus Foundations visuals (chm1-*). */
+
+/* ---------- shared ---------- */
+.chm-c .hd { white-space: normal; }
+.chm-node { text-align: center; font: 600 13px/1.25 var(--sans); padding: 8px 7px; min-height: 96px; }
+.chm-node small { display: block; font: 500 11.5px/1.3 var(--sans); color: var(--muted); margin-top: 4px; }
+.chm-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chm-chips .chip { white-space: normal; line-height: 1.25; }
+.chm-txt { font: 500 12.5px/1.4 var(--sans); color: var(--text); }
+.chm-txt b { font-weight: 700; }
+.chm-cap { font: 500 11.5px/1.35 var(--sans); color: var(--muted); margin: 2px 0 4px; }
+.chm-big { font: 800 24px/1.1 var(--mono); color: var(--c, var(--text)); text-align: center; }
+.chm-tag { font: 700 12px/1 var(--mono); text-align: center; padding: 5px 9px; border-radius: 999px; white-space: nowrap;
+  color: var(--badge-ink); background: var(--c, var(--gray)); box-shadow: 0 6px 14px -8px var(--c, var(--gray)); }
+.chm-c .field { margin-top: 4px; padding: 5px 8px; }
+.chm-c .field i { flex: 1; }
+.chm-c .field b { white-space: nowrap; }
+.chm-brow { display: grid; grid-template-columns: var(--lw, 100px) 1fr auto; align-items: center; gap: 8px; margin-top: 7px; }
+.chm-brow > span { font: 500 12px/1.25 var(--sans); color: var(--text); }
+.chm-btr { position: relative; height: 14px; border-radius: 7px; background: var(--surface-2); }
+.chm-bf { position: absolute; left: 0; top: 0; bottom: 0; width: 0; max-width: 100%; border-radius: 7px; background: var(--c, var(--gray)); transition: width var(--t); }
+.chm-brow > b { font: 700 12.5px/1 var(--mono); color: var(--text); min-width: 58px; text-align: right; white-space: nowrap; }
+.chm-tbl { display: grid; gap: 3px; font: 12px/1.25 var(--sans); }
+.chm-tbl > div { padding: 5px 6px; border-radius: 6px; text-align: center; color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, transparent); transition: background-color var(--t), color var(--t), opacity var(--t); }
+.chm-tbl > .chm-th { font-weight: 700; color: var(--muted); background: transparent; }
+.chm-tbl > .chm-rh { text-align: left; font-weight: 600; background: transparent; }
+.chm-tbl > .chm-ok { background: color-mix(in srgb, var(--green) 24%, var(--card)); font-weight: 700; }
+.chm-tbl > .chm-bad { background: color-mix(in srgb, var(--red) 24%, var(--card)); font-weight: 700; }
+.chm-tbl > .chm-hot { background: color-mix(in srgb, var(--amber) 28%, var(--card)); font-weight: 700; }
+.chm-off { opacity: .18; }
+.wire.chm-w-blue { stroke: var(--blue); }
+.wire.chm-w-green { stroke: var(--green); }
+.wire.chm-w-red { stroke: var(--red); }
+.wire.chm-w-amber { stroke: var(--amber); }
+.wire.chm-w-purple { stroke: var(--purple); }
+.wire.chm-w-gray { stroke: var(--line-strong); }
+
+/* ---------- 2. commodity vs specialty ---------- */
+.chm1-stack { display: flex; height: 22px; border-radius: 7px; overflow: hidden; background: var(--surface-2); margin: 4px 0 6px; }
+.chm1-stack i { display: block; height: 100%; width: 0; transition: width var(--t); }
+.chm1-s-f { background: var(--blue); }
+.chm1-s-c { background: var(--amber); }
+.chm1-s-r { background: var(--purple); }
+.chm1-s-m { background: var(--green); }
+.chm1-key { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.chm1-cyc { display: flex; align-items: flex-end; gap: 10px; height: 82px; padding: 0 6px; border-bottom: 2px solid var(--line-strong); }
+.chm1-cb { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+.chm1-cb b { font: 700 11px/1 var(--mono); color: var(--muted); margin-bottom: 3px; }
+.chm1-cb i { display: block; width: 100%; height: 0; border-radius: 4px 4px 0 0; background: var(--blue); transition: height var(--t), background-color var(--t); }
+.chm1-cb i.chm1-low { background: var(--red); }
+
+/* ---------- 3. continuous vs batch ---------- */
+.chm1-flow { display: flex; align-items: center; gap: 4px; margin: 6px 0 4px; }
+.chm1-pipe { flex: 1; height: 4px; min-width: 12px; border-radius: 2px; background: color-mix(in srgb, var(--blue) 45%, transparent); }
+.chm1-trend { display: flex; align-items: center; gap: 8px; margin-top: 10px; font: 500 11.5px/1.2 var(--sans); color: var(--muted); }
+.chm1-trend i { flex: 1; height: 18px; border-top: 2px solid var(--green); border-bottom: 1px dashed var(--line-strong); transform: translateY(8px); }
+.chm1-gantt { display: flex; height: 24px; margin: 6px 0 6px; gap: 0; }
+.chm1-gantt i { display: block; height: 100%; background: var(--c); border-right: 2px solid var(--card); transition: opacity var(--t); }
+.chm1-gantt i:first-child { border-radius: 6px 0 0 6px; }
+.chm1-gantt i:last-child { border-radius: 0 6px 6px 0; }
+.chm1-leg { display: flex; flex-wrap: wrap; gap: 4px 10px; font: 500 11.5px/1.3 var(--sans); color: var(--text); }
+.chm1-leg span { transition: opacity var(--t); white-space: nowrap; }
+.chm1-leg span i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--c); margin-right: 4px; vertical-align: -1px; }
+.chm1-gantt i.chm1-off, .chm1-leg span.chm1-off { opacity: .15; }
+.chm1-sqs { display: flex; gap: 3px; flex: 0 0 auto; }
+.chm1-sqs i { display: block; width: 15px; height: 15px; border-radius: 4px; background: var(--blue); transition: opacity var(--t), background-color var(--t); }
+.chm1-sqs i.chm1-col.chm1-pa { background: var(--blue); }
+.chm1-sqs i.chm1-col.chm1-pb { background: var(--purple); }
+.chm1-sqs i.chm1-gap { margin-right: 7px; }
+.chm1-sqs i.chm1-off { opacity: .12; }

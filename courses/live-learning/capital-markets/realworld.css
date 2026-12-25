@@ -1,0 +1,9 @@
+/* Capital Markets & Trading track: Real-world lessons. Ids and classes cmtp-; kit classes cmtk- are in core.css. */
+.cmtp-dash { box-sizing: border-box; border-top: 2px dashed var(--line-strong); z-index: 1; }
+.cmtp-frame { box-sizing: border-box; border: 2px dashed color-mix(in srgb, var(--green) 55%, transparent); border-radius: 14px; z-index: 1;
+  background: color-mix(in srgb, var(--green) 5%, transparent); }
+.cmtp-seg { box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-align: center; border-radius: 8px; z-index: 2;
+  font: 700 12px/1.2 var(--sans); color: var(--text); border: 1.5px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 22%, var(--card)); }
+.cmtp-mark { background: var(--text); border-radius: 2px; z-index: 3; }
+#cmtp-ff-k0, #cmtp-ff-k1, #cmtp-ff-k2, #cmtp-t1-k0, #cmtp-t1-k1, #cmtp-t1-k2 { min-height: 70px; }
+.cmtp-ghost { box-sizing: border-box; border: 1.5px dashed var(--line-strong); border-radius: 6px; z-index: 1; }

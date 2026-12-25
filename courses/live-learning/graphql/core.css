@@ -1,0 +1,37 @@
+/* GraphQL track: shared stage styles (every level uses them). Every class and id starts with gql. */
+.gql-pre { font: 500 12px/1.5 var(--mono); white-space: pre; color: var(--text); }
+.gql-pre.gql-dim { color: var(--muted); }
+.gql-hd { font: 600 13px/1.3 var(--sans); color: var(--c, var(--muted)); margin-bottom: 5px; }
+.gql-sm { font: 500 12px/1.4 var(--sans); color: var(--muted); }
+.gql-tx { font: 500 13px/1.4 var(--sans); color: var(--text); }
+.gql-big { font: 700 24px/1.15 var(--sans); color: var(--text); }
+.gql-mono { font: 600 12.5px/1.4 var(--mono); }
+.gql-note {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 9px;
+  font: 500 13px/1.4 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.gql-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font: 500 12.5px/1.55 var(--mono); }
+.gql-row i { font-style: normal; color: var(--muted); }
+.gql-bar { position: relative; height: 12px; margin: 4px 0 6px; border-radius: 6px; background: color-mix(in srgb, var(--c, var(--gray)) 14%, transparent); }
+.gql-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 6px; background: var(--c, var(--blue)); transition: width var(--t); }
+.gql-bar.gql-red i { background: var(--red); }
+.gql-bar.gql-green i { background: var(--green); }
+.gql-bar.gql-amber i { background: var(--amber); }
+.gql-bar.gql-blue i { background: var(--blue); }
+.gql-sq { display: inline-block; width: 26px; height: 26px; margin: 2px; border-radius: 6px; text-align: center; font: 600 11px/26px var(--mono); color: var(--badge-ink); }
+.stage .gql-hot { box-shadow: 0 0 0 4px color-mix(in srgb, var(--amber) 50%, transparent), 0 10px 24px -12px var(--amber) !important; }
+.stage .wire.gql-hot, .stage .wire.gql-wa { stroke: var(--amber); }
+.stage .wire.gql-wg { stroke: var(--green); }
+.stage .wire.gql-wr { stroke: var(--red); }
+.stage .wire.gql-wb { stroke: var(--blue); }
+.stage .wire.gql-wp { stroke: var(--purple); }
+.stage .gql-dimmed { opacity: .35; }
+.gql-tag { display: inline-block; font: 600 11px/1 var(--mono); padding: 3px 6px; border-radius: 5px; background: color-mix(in srgb, var(--c, var(--gray)) 20%, transparent); }
+.gql-grid { display: grid; grid-template-columns: 96px 1fr 1fr; gap: 3px 8px; font: 500 12.5px/1.6 var(--sans); align-items: center; }
+.gql-grid b { font: 600 12px/1.3 var(--sans); color: var(--muted); }
+.gql-grid span { border-radius: 5px; padding: 0 4px; }
+.gql-ln { border-radius: 4px; padding: 0 3px; margin: 0 -3px; transition: background-color var(--t), box-shadow var(--t); }
+.stage .gql-ln.gql-hot, .stage .gql-grid span.gql-hot { background: color-mix(in srgb, var(--amber) 28%, transparent); box-shadow: none !important; }
+.gql-tl { border-radius: 5px; background: var(--c, var(--blue)); box-shadow: 0 4px 10px -6px var(--c, var(--blue)); }

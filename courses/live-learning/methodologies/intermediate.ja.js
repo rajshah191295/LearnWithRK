@@ -360,7 +360,7 @@
   ];
   var kbAt = finder(kbCode, 'kanban');
   var KCOL = [['未着手', 0, 'gray'], ['作業中', 3, 'blue'], ['見直し', 2, 'purple'], ['完了', 0, 'green']];
-  var KC = ['#31 ログイン', '#32 検索', '#33 返金', '#34 エクスポート', '#35 メール', '#36 クーポン', '#37 キャッシュ', '#38 監査', '#39 レポート', '#40 請求書', '#29 新規登録', '#30 ログアウト'];
+  var KC = ['#31 ログイン', '#32 検索', '#33 返金', '#34 書き出し', '#35 メール', '#36 クーポン', '#37 キャッシュ', '#38 監査', '#39 レポート', '#40 請求書', '#29 新規登録', '#30 ログアウト'];
   /* board states: card indexes per column (To do, Doing, Review, Done) */
   var KS = {
     see: [[0, 1, 2, 3, 4], [5, 6, 7], [8, 9], [10, 11]],
@@ -454,7 +454,7 @@
         a.later(900, function () { place(a, KS.pull2); });
         a.later(1500, function () { place(a, KS.pull3); });
       }, wait: 3800 },
-      { line: kbAt('- ブロックされたカード'), say: '「#34 エクスポート」が<b>ブロック</b>されています。制限があるので誰も別の仕事を始められず、チーム全員でブロックの解消に取り組みます。', run: function (a) {
+      { line: kbAt('- ブロックされたカード'), say: '「#34 書き出し」が<b>ブロック</b>されています。制限があるので誰も別の仕事を始められず、チーム全員でブロックの解消に取り組みます。', run: function (a) {
         place(a, KS.pull3); a.add('sm2-kb-c3', 'sm2-blk'); a.show('sm2-kb-blk'); a.flash('sm2-kb-c3', 'shake');
       }, wait: 3400 },
       { line: kbAt('- リトルの法則', kbLine(WIP_A).trim(), kbLine(WIP_B).trim()), say: '<b>リトルの法則</b>：リードタイム = WIP ÷ スループット。1 日あたり同じ ' + KB_TP + ' 件を終えても、WIP が半分なら待ち時間も半分です： ' + LT_A + ' → ' + LT_B + ' 日。', run: function (a) {

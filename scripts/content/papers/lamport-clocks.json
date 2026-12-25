@@ -1,0 +1,79 @@
+{
+  "id": "lamport-clocks",
+  "kind": "paper",
+  "year": 1978,
+  "authors": "Leslie Lamport",
+  "org": "Massachusetts Computer Associates",
+  "venue": "Communications of the ACM, 1978",
+  "url": "https://doi.org/10.1145/359545.359563",
+  "family": "systems",
+  "builds": [],
+  "tracks": ["system-design"],
+  "title": ["Time, Clocks, and the Ordering of Events in a Distributed System", "Time, Clocks, and the Ordering of Events in a Distributed System（論理時計）"],
+  "short": ["Logical clocks", "論理時計"],
+  "one": [
+    "In a distributed system you can order events without a shared clock by using simple counters that follow cause and effect, and that order is enough to coordinate machines.",
+    "分散システムでは、共有の時計がなくても、原因と結果に沿って進む単純なカウンタを使えば出来事に順序を付けられ、その順序だけでマシン間の協調ができることを示しました。"
+  ],
+  "problem": [
+    "Machines in a network each have their own clock, and those clocks drift apart. Messages take an unknown time to arrive. So it is unclear what it even means for one event on one machine to happen before an event on another, yet many tasks, such as granting a lock fairly, need such an order.",
+    "ネットワーク上のマシンはそれぞれ自分の時計を持ち、その時計は少しずつずれていきます。メッセージが届くまでの時間もわかりません。そのため、あるマシンの出来事が別のマシンの出来事より先に起きたとはどういう意味かさえはっきりしません。しかし、ロックを公平に与えるなど、多くの作業にはそうした順序が必要です。"
+  ],
+  "idea": [
+    "Define order by cause, not by wall-clock time. Event a **happens before** event b if a comes earlier on the same machine, or if a is the sending of a message that b receives, or through a chain of such steps. Events with no such chain are **concurrent**. Simple counters, called **logical clocks**, can respect this order.",
+    "順序を、時刻ではなく因果関係で定義します。出来事 a が同じマシンで先に起きた場合、または a がメッセージの送信で b がその受信である場合、あるいはそうした段階の連鎖でつながる場合に、a は b に**先行する（happens before）**と言います。そうした連鎖がない出来事どうしは**並行（concurrent）**です。**論理時計**と呼ぶ単純なカウンタで、この順序を守れます。"
+  ],
+  "how": [
+    ["Each process keeps a counter and increases it before every event it performs.", "各プロセスはカウンタを持ち、出来事を起こす前に毎回それを増やします。"],
+    ["When a process sends a message, it attaches its current counter value as a timestamp.", "プロセスがメッセージを送るときは、現在のカウンタの値をタイムスタンプとして付けます。"],
+    ["When a process receives a message, it sets its counter to more than both its own value and the timestamp it received.", "メッセージを受け取ったプロセスは、自分の値と受け取ったタイムスタンプのどちらよりも大きい値にカウンタを設定します。"],
+    ["Break ties between equal counter values with a fixed order of process ids, which gives one **total order** of all events that agrees with cause and effect.", "カウンタの値が同じ場合はプロセス番号の固定の順で決め、因果関係と矛盾しない、すべての出来事の**全順序**を得ます。"],
+    ["Use that total order to build a **state machine** that every process runs in the same order, for example to grant a shared lock in request order.", "その全順序を使い、すべてのプロセスが同じ順で実行する**状態機械**を作ります。たとえば、共有ロックを要求された順に与えます。"]
+  ],
+  "results": [
+    ["The paper gave a precise definition of happens-before and proved that logical clocks always respect it.", "論文は先行関係の正確な定義を示し、論理時計が必ずそれを守ることを証明しました。"],
+    ["It showed a mutual-exclusion algorithm, built on the total order, that needs no central coordinator.", "全順序に基づき、中央の調整役を必要としない相互排除のアルゴリズムを示しました。"],
+    ["It also discussed physical clocks and gave conditions under which synchronised real clocks can keep anomalies bounded.", "物理的な時計についても論じ、同期された実時間の時計で異常を一定の範囲に抑えられる条件を示しました。"]
+  ],
+  "why": [
+    "Happens-before is the basic vocabulary for reasoning about distributed systems, from databases to message queues. Version vectors, conflict detection in replicated stores, and the idea of replicating a state machine behind consensus protocols such as Paxos and Raft all start here.",
+    "先行関係は、データベースからメッセージキューまで、分散システムを考えるための基本の言葉です。バージョンベクトル、複製されたストアでの衝突の検出、そして Paxos や Raft などの合意プロトコルの背後にある状態機械の複製という考えは、すべてここから始まっています。"
+  ],
+  "limits": [
+    ["A logical timestamp cannot tell you whether two events were concurrent; a smaller number does not prove one caused the other.", "論理的なタイムスタンプからは、2 つの出来事が並行だったかどうかはわかりません。数が小さいからといって、一方が他方の原因だとは言えません。"],
+    ["The mutual-exclusion algorithm assumes no machine fails and every message arrives, which real networks do not guarantee.", "相互排除のアルゴリズムは、マシンが故障せずすべてのメッセージが届くことを前提にしていますが、実際のネットワークはそれを保証しません。"],
+    ["Ordering events outside the system, such as a user's phone call, needs physical clocks, not logical ones.", "利用者の電話のように、システムの外の出来事に順序を付けるには、論理時計ではなく物理的な時計が必要です。"]
+  ],
+  "next": [
+    ["Vector clocks, developed later in the 1980s, track one counter per process so they can detect concurrency.", "1980 年代後半に考えられたベクトル時計は、プロセスごとに 1 つのカウンタを持ち、並行性を検出できます。"],
+    ["Lamport's later Paxos work, and Raft after it, made the replicated state machine work even when machines fail.", "Lamport の後の Paxos の研究と、それに続く Raft は、マシンが故障しても状態機械の複製が動くようにしました。"],
+    ["Amazon's Dynamo used version vectors to find conflicting updates, and Google's Spanner later combined tight physical clocks with ordering.", "Amazon の Dynamo はバージョンベクトルで衝突する更新を見つけ、後に Google の Spanner は精度の高い物理時計と順序付けを組み合わせました。"]
+  ],
+  "read": [
+    ["Start with the space-time diagram of processes and messages; draw one with three processes yourself.", "プロセスとメッセージの時空図から始めましょう。3 つのプロセスの図を自分で描いてみます。"],
+    ["Read the definition of happens-before slowly and check it against your drawing.", "先行関係の定義をゆっくり読み、自分の図と照らし合わせます。"],
+    ["Then read the clock rules and the mutual-exclusion example, tracing a few messages by hand.", "次に時計の規則と相互排除の例を読み、いくつかのメッセージを手でたどります。"],
+    ["Leave the physical-clocks section for later; it is more mathematical.", "物理時計の節はより数学的なので、後回しにしましょう。"]
+  ],
+  "terms": [
+    {"t": ["Happens-before", "先行関係（happens-before）"], "d": ["The order between events that could have influenced one another, through the same process or through messages.", "同じプロセスやメッセージを通じて、互いに影響し得た出来事どうしの順序。"]},
+    {"t": ["Concurrent events", "並行な出来事"], "d": ["Two events where neither happens before the other, so neither could have affected the other.", "どちらも他方に先行しない 2 つの出来事。互いに影響し得なかったものです。"]},
+    {"t": ["Logical clock", "論理時計"], "d": ["A counter that moves forward with events and messages, not with real time.", "実際の時間ではなく、出来事とメッセージに合わせて進むカウンタ。"]},
+    {"t": ["Total order", "全順序"], "d": ["An order in which every pair of events is ranked, with no ties left.", "どの 2 つの出来事にも順位が付き、同順位が残らない順序。"]},
+    {"t": ["State machine replication", "状態機械の複製"], "d": ["Running the same commands in the same order on several machines so they all reach the same state.", "複数のマシンで同じ命令を同じ順に実行し、すべてを同じ状態にすること。"]}
+  ],
+  "quiz": [
+    {"q": ["What must a process do when it receives a message?", "メッセージを受け取ったとき、プロセスは何をしなければなりませんか？"],
+     "o": [["Reset its counter to zero", "カウンタを 0 に戻す"], ["Copy the wall-clock time from the sender", "送信者の実時間をそのまま写す"], ["Ignore the timestamp", "タイムスタンプを無視する"], ["Move its counter past both its own value and the message's timestamp", "カウンタを自分の値とメッセージのタイムスタンプの両方より先に進める"]],
+     "a": 3,
+     "e": ["This keeps the receive event later than the send event in the clock order.", "これにより、時計の順序で受信が送信より後になります。"]},
+    {"q": ["If event a has a smaller logical timestamp than event b, what can you conclude?", "出来事 a の論理タイムスタンプが b より小さいとき、何が言えますか？"],
+     "o": [["a caused b", "a が b を引き起こした"], ["Nothing certain: a may have happened before b, or they may be concurrent", "確かなことは言えない。a が b に先行したかもしれないし、並行かもしれない"], ["a and b are on the same machine", "a と b は同じマシン上にある"], ["b happened before a", "b が a に先行した"]],
+     "a": 1,
+     "e": ["Logical clocks respect happens-before, but the reverse does not hold; vector clocks fix this.", "論理時計は先行関係を守りますが、逆は成り立ちません。これを解決したのがベクトル時計です。"]},
+    {"q": ["Why break ties with process ids?", "同じ値をプロセス番号で決めるのはなぜですか？"],
+     "o": [["To get one total order that every process agrees on", "すべてのプロセスが合意できる 1 つの全順序を得るため"], ["To make the clocks run faster", "時計を速く進めるため"], ["To detect failed machines", "故障したマシンを見つけるため"], ["To save memory", "メモリを節約するため"]],
+     "a": 0,
+     "e": ["With a fixed tie-break, every pair of events is ranked the same way everywhere.", "決まった方法で同順位を決めれば、どこでもすべての出来事の組が同じ順に並びます。"]}
+  ]
+}

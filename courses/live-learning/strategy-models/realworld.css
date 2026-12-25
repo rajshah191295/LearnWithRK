@@ -1,0 +1,54 @@
+/* Strategy & Business Models — Real-world stage visuals (realworld.js). Every class and id starts with stm4-. */
+.stm4-txt { font: 500 12.5px/1.35 var(--sans); color: var(--text); }
+.stm4-li { padding-left: 14px; position: relative; margin-top: 3px; }
+.stm4-li::before { content: '▸'; position: absolute; left: 0; color: var(--c); }
+.stm4-eq { font: 500 12px/1.5 var(--mono); color: var(--text); }
+.stm4-eq b { color: var(--c); }
+.stm4-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+#stm4-je-loc .chip { font-size: 12px; padding: 5px 9px; }
+.stm4-lbl { font: 700 12px/1 var(--mono); color: var(--muted); }
+
+/* ---------- one-page strategy ---------- */
+.stm4-dl { display: flex; justify-content: space-between; align-items: center; margin-top: 5px; padding: 5px 8px; border-radius: 7px;
+  font: 600 13px/1.25 var(--sans); color: var(--text); background: color-mix(in srgb, var(--gray) 12%, transparent); transition: opacity var(--t); }
+.stm4-dl em { font: 700 11px/1 var(--mono); font-style: normal; color: var(--badge-ink); background: var(--red); padding: 3px 7px; border-radius: 999px; }
+.stm4-dl.stm4-bad { text-decoration: line-through; text-decoration-color: var(--red); }
+.stm4-occ { text-align: center; }
+.stm4-ob { position: relative; height: 110px; width: 56px; margin: 0 auto; border-radius: 8px 8px 0 0; background: color-mix(in srgb, var(--line) 70%, transparent); }
+.stm4-ob i { position: absolute; left: 0; right: 0; bottom: 0; height: 0; border-radius: 8px 8px 0 0; transition: height var(--t), background-color var(--t); }
+.stm4-occ b { display: block; font: 700 16px/1.3 var(--mono); color: var(--text); margin-top: 3px; }
+.stm4-occ span { font: 500 12px/1.2 var(--sans); color: var(--muted); }
+.stm4-red { background: var(--red); }
+.stm4-green { background: var(--green); }
+.stm4-amber { background: var(--amber); }
+
+/* ---------- Japan entry ---------- */
+.stm4-goal { margin-top: 4px; font: 700 12px/1.3 var(--mono); color: var(--c); }
+.stm4-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.stm4-fs { font: 600 12.5px/1 var(--sans); color: var(--muted); padding: 7px 10px; border-radius: 9px; border: 1.5px solid var(--line-strong); background: var(--card); transition: background-color var(--t), color var(--t), border-color var(--t); }
+.stm4-fs.stm4-on { color: var(--text); border-color: var(--purple); background: color-mix(in srgb, var(--purple) 18%, var(--card)); }
+.stm4-arr { font-style: normal; color: var(--muted); }
+.stm4-fn { margin-left: 8px; font: 500 11.5px/1.2 var(--mono); color: var(--amber); }
+.stm4-plan { font: 500 12.5px/1.6 var(--sans); color: var(--text); padding: 6px 10px; border-radius: 10px; border: 1.5px solid color-mix(in srgb, var(--green) 55%, transparent); background: color-mix(in srgb, var(--green) 8%, var(--card)); }
+.stm4-ph { font: 700 11.5px/1 var(--mono); color: var(--badge-ink); background: var(--green); padding: 3px 8px; border-radius: 999px; margin: 0 4px 0 6px; }
+.stm4-tbl { width: 100%; border-collapse: separate; border-spacing: 0 2px; font: 500 12.5px/1.2 var(--sans); color: var(--text); }
+.stm4-tbl th { text-align: left; font: 600 11.5px/1.2 var(--mono); color: var(--muted); padding: 2px 8px; vertical-align: bottom; }
+.stm4-tbl th b { display: block; font: 700 13px/1.2 var(--sans); color: var(--text); }
+.stm4-tbl th small { display: block; font: 500 11px/1.2 var(--mono); color: var(--muted); }
+.stm4-tbl th.stm4-win b { color: var(--green); }
+.stm4-tbl td { padding: 5px 8px; background: color-mix(in srgb, var(--surface-2, #eef0f6) 60%, transparent); transition: opacity var(--t); }
+.stm4-tbl tr.hidden td { opacity: 0; }
+.stm4-tbl td.stm4-w { font: 600 12px/1 var(--mono); color: var(--muted); }
+.stm4-tbl td.stm4-sc { text-align: center; font: 700 13px/1 var(--mono); width: 120px; }
+.stm4-totr td { background: color-mix(in srgb, var(--purple) 12%, var(--card)); font-weight: 700; }
+.stm4-totr b.stm4-win { color: var(--green); font-size: 15px; }
+
+/* ---------- price increase ---------- */
+.stm4-ch { box-sizing: border-box; }
+.stm4-bar { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.stm4-bar i { display: block; width: 100%; height: 0; border-radius: 6px 6px 0 0; background: color-mix(in srgb, var(--c) 75%, var(--card)); transition: height var(--t); }
+.stm4-bx { text-align: center; font: 600 12px/1.2 var(--sans); color: var(--muted); }
+.stm4-bx b { display: block; margin-top: 2px; font: 700 12.5px/1.2 var(--mono); color: var(--c); }
+.wire.stm4-beline { stroke: var(--purple); stroke-width: 1.6; }
+.stm4-memo { font: 500 12.5px/1.35 var(--sans); color: var(--text); padding: 7px 10px; border-radius: 10px; border: 1.5px solid var(--green); background: color-mix(in srgb, var(--green) 10%, var(--card)); }
+.stm4-memo b { color: var(--green); }

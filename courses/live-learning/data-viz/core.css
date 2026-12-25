@@ -1,0 +1,102 @@
+/* Data Visualization track: shared chart pieces (used by every level) + Foundations lessons.
+ * Every class and id starts with tdataviz-. Tone classes (gray/blue/...) set --c; rules read it with a fallback. */
+
+/* ---------- SVG charts drawn on the stage ---------- */
+.tdataviz-svg { display: block; overflow: visible; }
+.tdataviz-svg .hidden { transform: none; }
+.tdataviz-svg rect, .tdataviz-svg path, .tdataviz-svg circle, .tdataviz-svg line, .tdataviz-svg text, .tdataviz-svg g {
+  transition: opacity var(--t), fill var(--t), stroke var(--t), height var(--t), width var(--t), x var(--t), y var(--t),
+    cx var(--t), cy var(--t), r var(--t), transform var(--t), d var(--t);
+}
+.tdataviz-or { --c: #E69F00; }
+.tdataviz-sky { --c: #56B4E9; }
+.tdataviz-teal { --c: #009E73; }
+.tdataviz-pink { --c: #CC79A7; }
+.tdataviz-ver { --c: #D55E00; }
+.tdataviz-ok { --c: #0072B2; }
+.tdataviz-mute { --c: var(--line-strong); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tdataviz-ok { --c: #3d9be0; } }
+:root[data-theme="dark"] .tdataviz-ok { --c: #3d9be0; }
+
+.tdataviz-ax { stroke: var(--line-strong); stroke-width: 1.5; fill: none; }
+.tdataviz-gr { stroke: var(--line); stroke-width: 1; fill: none; }
+.tdataviz-gr.tdataviz-heavy { stroke: var(--line-strong); stroke-width: 1.5; }
+.tdataviz-tx { fill: var(--muted); font: 500 11px var(--mono); }
+.tdataviz-tl { fill: var(--text); font: 600 12px var(--sans); }
+.tdataviz-tv { fill: var(--text); font: 700 11.5px var(--mono); }
+.tdataviz-tt { fill: var(--text); font: 700 14px var(--sans); }
+.tdataviz-ts { fill: var(--muted); font: 500 11.5px var(--sans); }
+.tdataviz-tc { fill: var(--c, var(--text)); font: 700 12px var(--sans); }
+.tdataviz-bad { fill: var(--red); font: 700 12px var(--sans); }
+.tdataviz-bar { fill: var(--c, var(--blue)); }
+.tdataviz-ln { fill: none; stroke: var(--c, var(--blue)); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.tdataviz-ln.tdataviz-thin { stroke-width: 1.4; }
+.tdataviz-dash { fill: none; stroke: var(--c, var(--muted)); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.tdataviz-dot { fill: var(--c, var(--blue)); stroke: var(--card); stroke-width: 1.5; }
+.tdataviz-frame { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+.tdataviz-box { fill: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card)); stroke: color-mix(in srgb, var(--c, var(--gray)) 55%, transparent); stroke-width: 1.5; }
+.tdataviz-faint { opacity: .2; }
+.tdataviz-red { --c: var(--red); }
+
+/* grow / draw-in animations (skipped automatically when jumping: .stage.instant turns animations off) */
+.tdataviz-gy { transform-box: fill-box; transform-origin: 50% 100%; }
+.tdataviz-gx { transform-box: fill-box; transform-origin: 0 50%; }
+.tdataviz-pop { transform-box: fill-box; transform-origin: 50% 50%; }
+g:not(.hidden) > .tdataviz-gy { animation: tdataviz-gy calc(.7s / var(--spd)) ease-out both; }
+g:not(.hidden) > .tdataviz-gx { animation: tdataviz-gx calc(.7s / var(--spd)) ease-out both; }
+g:not(.hidden) > .tdataviz-pop { animation: tdataviz-pop calc(.5s / var(--spd)) ease-out both; }
+g:not(.hidden) > .tdataviz-draw { stroke-dasharray: 1; animation: tdataviz-draw calc(1.1s / var(--spd)) ease-out both; }
+@keyframes tdataviz-gy { from { transform: scaleY(0); } }
+@keyframes tdataviz-gx { from { transform: scaleX(0); } }
+@keyframes tdataviz-pop { from { transform: scale(0); } }
+@keyframes tdataviz-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* ---------- HTML pieces ---------- */
+.tdataviz-note {
+  box-sizing: border-box; padding: 7px 12px; border-radius: 8px;
+  font: 500 13px/1.4 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 60%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 8%, var(--card));
+}
+.tdataviz-panel {
+  box-sizing: border-box; border-radius: 12px; background: var(--card);
+  border: 1.5px solid var(--line); box-shadow: 0 8px 20px -16px rgba(15, 20, 40, .45);
+}
+.tdataviz-q {
+  --c: var(--gray); box-sizing: border-box; padding: 6px 10px; border-radius: 10px;
+  font: 500 12.5px/1.35 var(--sans); color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--c) 50%, transparent);
+  background: color-mix(in srgb, var(--c) 7%, var(--card));
+}
+.tdataviz-qk { font: 700 11px/1.3 var(--mono); color: var(--c); text-transform: uppercase; letter-spacing: .05em; }
+.tdataviz-ans {
+  display: inline-block; margin-top: 3px; font: 700 11px/1 var(--mono); padding: 3px 7px; border-radius: 5px;
+  background: var(--c); color: var(--badge-ink); transition: opacity var(--t);
+}
+.tdataviz-ans.hidden { opacity: 0; }
+.tdataviz-list { box-sizing: border-box; padding: 9px 12px; font: 500 12.5px/1.45 var(--sans); }
+.tdataviz-list ol, .tdataviz-list ul { margin: 4px 0 0; padding-left: 20px; }
+.tdataviz-list li { margin: 1px 0; }
+.tdataviz-list li.on { font-weight: 700; color: var(--green); }
+.tdataviz-kpi {
+  --c: var(--gray); box-sizing: border-box; padding: 8px 11px; border-radius: 11px; background: var(--card);
+  border: 1.5px solid var(--line); border-top: 4px solid var(--c);
+}
+.tdataviz-kpi .k { font: 600 11px/1.2 var(--sans); color: var(--muted); white-space: nowrap; }
+.tdataviz-kpi .v { font: 800 24px/1.15 var(--sans); color: var(--text); white-space: nowrap; }
+.tdataviz-kpi .v small { font: 600 12px var(--sans); color: var(--muted); margin-left: 2px; }
+.tdataviz-kpi .d { font: 700 11px/1.3 var(--mono); color: var(--c); white-space: nowrap; }
+.tdataviz-kpi .t { font: 500 10.5px/1.3 var(--mono); color: var(--muted); white-space: nowrap; }
+
+/* ---------- Foundations: chart-from-question ---------- */
+.tdataviz-c-q { width: 250px; height: 50px; }
+.tdataviz-c-q.on { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 25%, transparent); }
+.tdataviz-c-tbl { border-collapse: collapse; font: 500 13px var(--sans); }
+.tdataviz-c-tbl td, .tdataviz-c-tbl th { padding: 6px 14px; border-bottom: 1px solid var(--line); text-align: left; }
+.tdataviz-c-tbl th { font: 700 11px var(--mono); color: var(--muted); text-transform: uppercase; }
+.tdataviz-c-tbl td.r, .tdataviz-c-tbl th.r { text-align: right; font-family: var(--mono); }
+
+/* ---------- Foundations: position-beats-angle ---------- */
+.tdataviz-c-pl { text-align: center; font: 700 12px/1.2 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.tdataviz-c-score { text-align: center; font: 700 12.5px/1.3 var(--sans); }
+.tdataviz-c-score b { color: var(--c); }

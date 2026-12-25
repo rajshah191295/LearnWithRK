@@ -1,0 +1,41 @@
+/* Marketing Basics & Digital Marketing track: Real world lessons (mkb4-*). Shared pieces (mkb-*) live in core.css. */
+
+/* ---------- 10. Japan launch ---------- */
+.mkb4-cl .mkb-chips { margin-top: 6px; }
+.mkb4-cl .chip { font-size: 12px; }
+.mkb4-loc .mkb-ln { font-size: 12.5px; }
+.mkb4-ch .mkb-chips .chip { font-size: 12px; }
+.mkb4-gantt { height: 180px; box-sizing: border-box; }
+.mkb4-gr { display: grid; grid-template-columns: 118px 1fr; align-items: center; gap: 6px; margin-top: 3px; font: 500 12px/1.2 var(--sans); color: var(--text); }
+.mkb4-gw { position: relative; height: 16px; border-radius: 5px; background: var(--surface-2); }
+.mkb4-gb { position: absolute; top: 0; bottom: 0; border-radius: 5px; background: var(--c, var(--blue)); transition: opacity var(--t), transform var(--t); transform-origin: left center; }
+.mkb4-gb.hidden { transform: scaleX(0); }
+.mkb4-gb.mkb4-ms { width: 12px !important; border-radius: 50%; margin-left: -6px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--red) 35%, transparent); }
+.mkb4-gax { display: grid; grid-template-columns: 118px 1fr; gap: 6px; font: 600 10.5px/1 var(--mono); color: var(--muted); margin-top: 2px; }
+.mkb4-gax div { display: flex; justify-content: space-between; }
+.mkb4-bud .mkb-tr { grid-template-columns: 1fr 56px 34px; padding: 3px 6px; }
+.mkb4-bud .mkb-tr span:not(:first-child) { text-align: right; font-family: var(--mono); }
+.mkb4-kpi .mkb-ln { font-size: 12.5px; }
+
+/* ---------- 11. Campaign rescue ---------- */
+.mkb4-db .field { font-size: 12.5px; padding: 4px 8px; margin-top: 4px; }
+.mkb4-src .mkb-tr { grid-template-columns: 1fr 70px; }
+.mkb4-tab .mkb-tr { grid-template-columns: 1.2fr 1fr .8fr 1fr; }
+.mkb4-tab .mkb-tr span:not(:first-child) { text-align: right; font-family: var(--mono); }
+.mkb4-tab .mkb-tr.mkb4-tot { font-weight: 700; border-top: 1.5px solid var(--line-strong); border-radius: 0; }
+
+/* ---------- 12. Creators in Japan ---------- */
+.mkb4-cr .field { font-size: 12px; }
+.mkb4-post { padding: 8px 10px; }
+.mkb4-ph { display: flex; align-items: center; gap: 6px; font: 700 12.5px/1.2 var(--sans); color: var(--text); }
+.mkb4-av { width: 22px; height: 22px; border-radius: 50%; background: color-mix(in srgb, var(--pink, var(--purple)) 45%, var(--card)); flex: none; }
+.mkb4-lab { font: 700 11px/1 var(--sans); padding: 3px 6px; border-radius: 5px; background: var(--amber); color: var(--badge-ink); }
+.mkb4-pimg { height: 40px; border-radius: 7px; margin: 6px 0; background: linear-gradient(120deg, color-mix(in srgb, var(--purple) 30%, var(--card)), color-mix(in srgb, var(--blue) 25%, var(--card))); }
+.mkb4-ptx { font: 500 12px/1.35 var(--sans); color: var(--text); }
+.mkb4-verdict { font: 700 12px/1.25 var(--sans); margin-top: 6px; padding: 4px 8px; border-radius: 7px; }
+.mkb4-ck .mkb-ln { font-size: 12px; padding: 3px 8px; }
+.mkb4-cmp .mkb-tr { grid-template-columns: 1.4fr 1fr 1fr; padding: 2px 6px; margin-top: 2px; }
+.mkb4-cmp .mkb-tr span:not(:first-child) { text-align: right; font-family: var(--mono); }
+.mkb4-cmp .mkb-tr span.mkb-good { padding: 1px 4px; border-radius: 5px; }
+.mkb4-ch .mkb-ln { font-size: 12.5px; }
+.mkb4-ins { font-size: 12px !important; background: color-mix(in srgb, var(--amber) 14%, transparent) !important; }

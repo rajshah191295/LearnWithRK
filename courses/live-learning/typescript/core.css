@@ -1,0 +1,44 @@
+/* TypeScript track: shared stage styles (all levels use them). Every class and id starts with tsl-. */
+.tsl-code { font: 500 12.5px/1.5 var(--mono); white-space: pre-wrap; word-break: break-word; color: var(--text); }
+.tsl-code.tsl-dim { color: var(--muted); }
+.tsl-hd { font: 600 13px/1.3 var(--sans); color: var(--c, var(--muted)); margin-bottom: 6px; }
+.tsl-sub { font: 500 12px/1.35 var(--sans); color: var(--muted); margin-top: 4px; }
+.tsl-note {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 9px;
+  font: 500 13px/1.4 var(--sans); color: var(--text); white-space: normal;
+  border: 1.5px dashed color-mix(in srgb, var(--c, var(--gray)) 65%, transparent);
+  background: color-mix(in srgb, var(--c, var(--gray)) 9%, var(--card));
+}
+.tsl-err {
+  box-sizing: border-box; padding: 8px 12px; border-radius: 8px; white-space: normal;
+  font: 500 12px/1.45 var(--mono); color: var(--text);
+  border-left: 4px solid var(--red);
+  background: color-mix(in srgb, var(--red) 10%, var(--card));
+  box-shadow: 0 8px 20px -14px rgba(15, 20, 40, .45);
+}
+.tsl-err.tsl-okbox { border-left-color: var(--green); background: color-mix(in srgb, var(--green) 10%, var(--card)); }
+.tsl-type {
+  display: inline-block; font: 600 12px/1.2 var(--mono); padding: 3px 8px; border-radius: 6px; white-space: nowrap;
+  background: color-mix(in srgb, var(--c, var(--purple)) 16%, transparent); color: var(--text);
+}
+.stage .field.tsl-hot { background: color-mix(in srgb, var(--amber) 22%, transparent); box-shadow: inset 0 0 0 1.5px var(--amber); }
+.stage .field.tsl-badf { background: color-mix(in srgb, var(--red) 16%, transparent); box-shadow: inset 0 0 0 1.5px var(--red); }
+.stage .field.tsl-goodf { background: color-mix(in srgb, var(--green) 16%, transparent); }
+.stage .field.tsl-gone { opacity: .35; text-decoration: line-through; }
+.stage .field.tsl-miss { background: none; box-shadow: inset 0 0 0 1.5px var(--red); border-radius: 7px; outline: none; }
+.stage .field.tsl-miss i, .stage .field.tsl-miss b { opacity: .55; }
+.stage .wire.tsl-ok { stroke: var(--green); }
+.stage .wire.tsl-bad { stroke: var(--red); }
+.stage .wire.tsl-blue { stroke: var(--blue); }
+.tsl-bar { position: relative; height: 12px; border-radius: 6px; background: color-mix(in srgb, var(--c, var(--gray)) 14%, transparent); }
+.tsl-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 6px; background: var(--c, var(--gray)); transition: width var(--t); }
+.tsl-col { position: absolute; bottom: 0; left: 0; right: 0; height: 0; border-radius: 6px 6px 0 0; background: var(--c, var(--blue)); transition: height var(--t); }
+.tsl-cell { display: inline-block; box-sizing: border-box; padding: 0 6px; vertical-align: middle; }
+.tsl-row { display: flex; align-items: center; box-sizing: border-box; border-radius: 8px; padding: 0 4px; font: 500 12.5px/1.3 var(--sans); }
+.tsl-row.tsl-head { font: 600 11px/1.2 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.tsl-row .tsl-cell.m { font: 600 12px/1.3 var(--mono); }
+.tsl-row.card { padding: 4px 4px; border-radius: 9px; }
+.tsl-yes { color: var(--green); font-weight: 700; }
+.tsl-no { color: var(--red); font-weight: 700; }
+.tsl-sm .field { font-size: 11.5px; padding: 5px 7px; }
+.stage .tsl-cell.tsl-on { background: color-mix(in srgb, var(--amber) 24%, transparent); border-radius: 6px; }

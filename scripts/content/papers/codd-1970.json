@@ -1,0 +1,80 @@
+{
+  "id": "codd-1970",
+  "kind": "paper",
+  "year": 1970,
+  "authors": "E. F. Codd",
+  "org": "IBM Research Laboratory, San Jose",
+  "venue": "Communications of the ACM, 1970",
+  "url": "https://doi.org/10.1145/362384.362685",
+  "family": "cs-classics",
+  "builds": [],
+  "tracks": ["sql"],
+  "title": ["A Relational Model of Data for Large Shared Data Banks", "A Relational Model of Data for Large Shared Data Banks（関係モデル）"],
+  "short": ["Relational model", "関係モデル"],
+  "one": [
+    "Data can be stored as simple tables of rows and columns, called relations, so that programs ask for data by its values instead of following how it is laid out on disk.",
+    "データを行と列からなる単純な表（関係）として保存すれば、プログラムはディスク上の配置をたどるのではなく、値によってデータを求められることを示しました。"
+  ],
+  "problem": [
+    "Databases of the 1960s stored records in trees or networks of pointers. A program had to know that structure and walk it step by step to find data. When the storage layout, ordering or indexes changed, programs broke, and some questions were awkward to ask because the data was arranged for other questions.",
+    "1960 年代のデータベースは、レコードを木構造やポインタの網の目として保存していました。プログラムはその構造を知り、一歩ずつたどってデータを探す必要がありました。保存の配置や順序、索引が変わるとプログラムは動かなくなり、データが別の質問向けに並べられているため、尋ねにくい質問もありました。"
+  ],
+  "idea": [
+    "Separate what the data means from how it is stored. Users see only **relations**: sets of rows where each column holds one kind of value. Rows are found by matching values, not by position or pointers, so the storage can change without breaking programs. A small set of operations on whole relations is enough to express questions.",
+    "データの意味と保存の仕方を切り離します。利用者に見えるのは**関係**だけで、それは各列が 1 種類の値を持つ行の集合です。行は位置やポインタではなく値の一致で見つけるので、保存方法を変えてもプログラムは壊れません。関係全体に対する少数の操作だけで、質問を表現できます。"
+  ],
+  "how": [
+    ["Describe each kind of fact as a relation: a set of rows (tuples) over named columns (attributes), with no meaning in row order.", "それぞれの種類の事実を関係として表します。名前付きの列（属性）を持つ行（タプル）の集合で、行の順序には意味がありません。"],
+    ["Give each relation a **primary key**, a column or set of columns whose values identify each row uniquely.", "各関係に**主キー**を決めます。これは各行を一意に識別する値を持つ列、または列の組です。"],
+    ["Link relations by storing the key of one row as a value in another row, instead of storing a pointer.", "関係どうしは、ポインタを保存する代わりに、ある行のキーを別の行の値として保存することでつなぎます。"],
+    ["Normalise the design so each column holds simple values, not nested groups, which keeps the tables easy to query and update.", "各列が入れ子のグループではなく単純な値を持つように設計を正規化し、表を問い合わせやすく更新しやすい形に保ちます。"],
+    ["Answer questions with operations that take whole relations and return new relations, such as selecting rows, keeping some columns, and joining two relations on matching values.", "関係全体を受け取って新しい関係を返す操作で質問に答えます。行の選択、一部の列の取り出し、値が一致する 2 つの関係の結合などです。"]
+  ],
+  "results": [
+    ["The paper was a theoretical proposal; it did not report a working system or performance numbers.", "この論文は理論的な提案であり、動くシステムや性能の数値は報告していません。"],
+    ["It showed that the relational view gives **data independence**: programs keep working when indexes, ordering or physical layout change.", "関係による見方が**データ独立性**をもたらすこと、つまり索引や順序、物理的な配置が変わってもプログラムが動き続けることを示しました。"],
+    ["It also gave a way to reason about redundancy and consistency in stored data, which later grew into normalisation theory.", "保存されたデータの冗長性と一貫性を考える方法も示し、これは後に正規化の理論へと発展しました。"]
+  ],
+  "why": [
+    "Almost every business system today stores its core data in relational databases such as PostgreSQL, MySQL, Oracle and SQL Server. SQL, tables, keys, joins and normal forms all come from this line of work, and even many newer data tools offer an SQL interface on top.",
+    "現在のほぼすべての業務システムは、PostgreSQL、MySQL、Oracle、SQL Server などのリレーショナルデータベースに中心のデータを保存しています。SQL、表、キー、結合、正規形はすべてこの研究の流れから来ており、新しいデータツールの多くも SQL のインターフェースを上に備えています。"
+  ],
+  "limits": [
+    ["Many people at the time doubted that a system working this way could be fast enough; it took years of work on query optimisers to prove it could.", "当時は、この方式のシステムが十分に速く動くのか疑う人が多くいました。それが可能だと示すには、何年にもわたるクエリ最適化の研究が必要でした。"],
+    ["The paper is mathematical and gives no concrete query language for everyday users.", "論文は数学的な内容で、日常の利用者向けの具体的な問い合わせ言語は示していません。"],
+    ["Data that is deeply nested, like documents or graphs, does not always fit neatly into flat tables.", "文書やグラフのように深く入れ子になったデータは、平らな表にいつもきれいに収まるとは限りません。"]
+  ],
+  "next": [
+    ["IBM's System R and Berkeley's Ingres in the 1970s built working relational systems, and System R led to the SQL language.", "1970 年代に IBM の System R とバークレーの Ingres が実際に動くリレーショナルシステムを作り、System R から SQL 言語が生まれました。"],
+    ["Codd and others developed normal forms further, and commercial products such as Oracle and DB2 followed.", "Codd らは正規形の理論をさらに発展させ、Oracle や DB2 などの商用製品が続きました。"],
+    ["Later systems such as Bigtable and Dynamo relaxed parts of the relational model to scale across many machines.", "後の Bigtable や Dynamo などのシステムは、多数のマシンに広げるために関係モデルの一部をゆるめました。"]
+  ],
+  "read": [
+    ["Start with the first section on data independence and the problems with tree and network storage.", "データ独立性と、木構造や網構造による保存の問題を述べた最初の節から始めましょう。"],
+    ["Read the definition of a relation and the examples of tables with keys, and redraw one example yourself.", "関係の定義と、キーを持つ表の例を読み、例を 1 つ自分で描き直してみましょう。"],
+    ["Skim the part on normal form and compare it with how you would design tables in SQL today.", "正規形の部分にざっと目を通し、今日 SQL で表を設計する方法と比べてみましょう。"],
+    ["Leave the later sections on redundancy and consistency for a second reading.", "冗長性と一貫性を扱う後半の節は、2 回目に読むときに回しましょう。"]
+  ],
+  "terms": [
+    {"t": ["Relation", "関係（リレーション）"], "d": ["A set of rows that all have the same named columns; in practice, a table.", "すべて同じ名前付きの列を持つ行の集合。実際には表のこと。"]},
+    {"t": ["Tuple", "タプル"], "d": ["One row of a relation, holding one value for each column.", "関係の 1 行で、各列に 1 つずつ値を持つもの。"]},
+    {"t": ["Primary key", "主キー"], "d": ["A column or set of columns whose values pick out exactly one row.", "その値によってちょうど 1 行を特定できる列、または列の組。"]},
+    {"t": ["Data independence", "データ独立性"], "d": ["The property that programs keep working when the way data is stored changes.", "データの保存方法が変わってもプログラムが動き続ける性質。"]},
+    {"t": ["Normalisation", "正規化"], "d": ["Designing tables so each fact is stored once and each column holds simple values.", "各事実が 1 回だけ保存され、各列が単純な値を持つように表を設計すること。"]},
+    {"t": ["Join", "結合（ジョイン）"], "d": ["An operation that combines rows from two relations where chosen columns have matching values.", "選んだ列の値が一致する 2 つの関係の行を組み合わせる操作。"]}
+  ],
+  "quiz": [
+    {"q": ["How does a program find data in the relational model?", "関係モデルでは、プログラムはどのようにデータを見つけますか？"],
+     "o": [["By following pointers between records", "レコード間のポインタをたどって"], ["By matching values in columns", "列の値を一致させて"], ["By reading rows in their stored order", "保存された順に行を読んで"], ["By knowing the disk address of each row", "各行のディスク上の番地を知って"]],
+     "a": 1,
+     "e": ["Rows are found by their values, so the physical layout can change freely.", "行は値によって見つけるので、物理的な配置は自由に変えられます。"]},
+    {"q": ["What does data independence mean?", "データ独立性とは何ですか？"],
+     "o": [["Each table is stored on its own server", "各表がそれぞれ別のサーバーに保存されること"], ["Data has no owner", "データに所有者がいないこと"], ["Programs keep working when the storage layout changes", "保存の配置が変わってもプログラムが動き続けること"], ["Tables cannot refer to each other", "表どうしが互いを参照できないこと"]],
+     "a": 2,
+     "e": ["Separating meaning from storage lets indexes and layouts change without rewriting programs.", "意味と保存を切り離すことで、プログラムを書き直さずに索引や配置を変えられます。"]},
+    {"q": ["How are two relations linked?", "2 つの関係はどのようにつながりますか？"],
+     "o": [["One row stores the key value of a row in the other relation", "ある行が、もう一方の関係の行のキーの値を保存する"], ["A hidden pointer is stored in each row", "各行に隠れたポインタを保存する"], ["They must be stored in the same file", "同じファイルに保存しなければならない"], ["They cannot be linked", "つなぐことはできない"]],
+     "a": 0,
+     "e": ["Links are ordinary values, which is the basis of what we now call foreign keys and joins.", "つながりは普通の値であり、これが今日の外部キーと結合の基礎です。"]}
+  ]
+}

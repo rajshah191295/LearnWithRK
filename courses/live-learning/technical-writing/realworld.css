@@ -1,0 +1,46 @@
+/* Technical Writing track: Real world lessons (realworld.js). Shared tw- toolkit lives in core.css. */
+
+/* ======================= incident postmortem ======================= */
+.tw-pm-axis { height: 3px; border-radius: 2px; background: var(--line-strong); }
+.tw-pm-win { height: 18px; border-radius: 4px; background: color-mix(in srgb, var(--red) 28%, transparent); border: 1.5px dashed var(--red); box-sizing: border-box; }
+.tw-pm-ev { text-align: center; z-index: 3; }
+.tw-pm-ev i { display: block; width: 12px; height: 12px; margin: 0 auto; border-radius: 50%; background: var(--c, var(--gray)); box-shadow: 0 0 0 3px var(--card); }
+.tw-pm-ev b { display: block; font: 700 11px/1.2 var(--mono); color: var(--text); margin-top: 3px; }
+.tw-pm-ev small { display: block; font: 500 10.5px/1.2 var(--sans); color: var(--muted); white-space: nowrap; }
+.tw-pm-ev.tw-up b { margin-top: 0; }
+.tw-pm-ev.tw-up i { margin-top: 3px; }
+.tw-pm-num { font: 700 18px/1.2 var(--mono); color: var(--text); margin-top: 4px; }
+.tw-pm-num small { font: 500 11px/1.2 var(--sans); color: var(--muted); margin-left: 8px; }
+.tw-pm-ca .tw-ln, .tw-pm-act .tw-ln { padding: 3px 7px; margin-top: 3px; font-size: 11.5px; }
+.tw-pm-act .tw-ln { display: grid; grid-template-columns: 1fr 44px 78px; gap: 6px; font-size: 11.5px; padding: 4px 7px; }
+.tw-pm-act .tw-ln span { font: 600 11px/1.3 var(--mono); color: var(--muted); }
+.tw-pm-act .tw-ln.tw-strike { display: block; }
+
+/* ======================= migration guide ======================= */
+.tw-mg-ms { text-align: center; }
+.tw-mg-ms b { display: block; font: 700 12px/1.2 var(--mono); color: var(--c, var(--text)); }
+.tw-mg-ms small { display: block; font: 500 11px/1.25 var(--sans); color: var(--text); margin-top: 2px; }
+.tw-mg-ba { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+.tw-mg-ba div { font: 500 11px/1.4 var(--mono); padding: 6px 8px; border-radius: 8px; color: var(--text); }
+.tw-mg-ba div em { display: block; font: 700 10.5px/1.2 var(--sans); font-style: normal; color: var(--muted); margin-bottom: 2px; }
+.tw-mg-old { background: color-mix(in srgb, var(--red) 13%, transparent); }
+.tw-mg-new { background: color-mix(in srgb, var(--green) 15%, transparent); }
+.tw-mg .tw-ln { font-size: 11.5px; padding: 3px 8px; }
+.tw-mg-hdr { font: 500 10.5px/1.35 var(--mono); color: var(--text); background: var(--surface-2); border-radius: 6px; padding: 4px 6px; margin-top: 5px; word-break: break-all; }
+
+/* ======================= docs for a Japanese client ======================= */
+.tw-jp-doc { font: 700 14px/1.2 var(--sans); padding: 5px 10px; }
+.tw-jp-doc small { display: block; font: 500 10.5px/1.2 var(--mono); color: var(--muted); margin-top: 2px; }
+.tw-jp-tb { width: 100%; border-collapse: collapse; font: 500 11px/1.3 var(--mono); color: var(--text); }
+.tw-jp-tb th, .tw-jp-tb td { text-align: left; padding: 3px 5px; border-bottom: 1px solid var(--line); }
+.tw-jp-tb th { color: var(--muted); font-weight: 600; }
+.tw-jp-tb tr.tw-new td { background: color-mix(in srgb, var(--green) 18%, transparent); }
+.tw-jp-ids { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 6px; }
+.tw-jp-ids i {
+  font: 700 10.5px/1 var(--mono); font-style: normal; padding: 4px 5px; border-radius: 5px; color: var(--badge-ink);
+  background: var(--red); transition: background-color var(--t);
+}
+.tw-jp-ids i.tw-done { background: var(--green); }
+.tw-jp-ids i.tw-ans { background: var(--blue); }
+.tw-jp-ids i.tw-wait { background: var(--amber); }
+.tw-jp-tr .tw-ln { font-size: 12px; }

@@ -1,0 +1,39 @@
+/* Japanese Email & Chat Writing: Intermediate lessons (intermediate.js). Every class and id starts with tjpemailcha-.
+ * Shared kit styles (mail, chat, meter, line builder) are in core.css. */
+
+/* ending ladders (request-email, replies) */
+.tjpemailcha-er { display: grid; grid-template-columns: 290px 1fr 150px; grid-template-rows: auto auto; column-gap: 12px; align-items: center; padding: 8px 10px; margin-top: 6px; border-radius: 10px; background: color-mix(in srgb, var(--gray) 8%, transparent); transition: background-color var(--t), box-shadow var(--t); }
+.tjpemailcha-er .tjpemailcha-j { grid-row: 1 / 3; font-size: 18px; }
+.tjpemailcha-er .tjpemailcha-ro { margin: 0; grid-column: 2; }
+.tjpemailcha-er small { grid-column: 2; font: 500 12px/1.3 var(--sans); color: var(--muted); }
+.tjpemailcha-er i { grid-column: 3; grid-row: 1 / 3; height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.tjpemailcha-er i b { display: block; height: 100%; background: linear-gradient(90deg, var(--green), var(--blue), var(--purple)); }
+.tjpemailcha-er.tjpemailcha-on { background: color-mix(in srgb, var(--accent) 16%, transparent); box-shadow: inset 4px 0 0 var(--accent); }
+
+/* reply types */
+.tjpemailcha-tp { display: flex; align-items: center; gap: 14px; padding: 12px 14px; margin-top: 8px; border-radius: 12px; border: 2px solid color-mix(in srgb, var(--c) 55%, transparent); background: color-mix(in srgb, var(--c) 9%, var(--card)); }
+.tjpemailcha-tp > b { flex: 0 0 62px; text-align: center; font: 700 20px/1.2 var(--sans); color: var(--c); }
+.tjpemailcha-tp .tjpemailcha-j { font-size: 17px; }
+
+/* inbox */
+.tjpemailcha-ibh { padding: 7px 12px; font: 600 12px/1.2 var(--mono); color: var(--muted); background: var(--surface-2); border-bottom: 1px solid var(--line); }
+.tjpemailcha-ib { display: flex; gap: 10px; align-items: center; padding: 9px 12px; border-bottom: 1px solid var(--line); transition: background-color var(--t); }
+.tjpemailcha-ib span { flex: 0 0 82px; font: 500 12px/1.2 var(--sans); color: var(--muted); }
+.tjpemailcha-ib b { font: 700 14px/1.3 var(--sans); color: var(--text); }
+.tjpemailcha-ib.tjpemailcha-bad { background: color-mix(in srgb, var(--red) 14%, transparent); }
+.tjpemailcha-ib.tjpemailcha-good { background: color-mix(in srgb, var(--green) 12%, transparent); }
+
+/* bracket tags */
+.tjpemailcha-tgs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.tjpemailcha-tgc { text-align: center; padding: 10px 6px; border-radius: 10px; border: 2px solid color-mix(in srgb, var(--c) 45%, transparent); background: color-mix(in srgb, var(--c) 8%, var(--card)); opacity: .45; transition: opacity var(--t), box-shadow var(--t); }
+.tjpemailcha-tgc b { display: block; font: 700 17px/1.3 var(--sans); color: var(--text); }
+.tjpemailcha-tgc small { font: 500 11.5px/1.3 var(--sans); color: var(--muted); }
+.tjpemailcha-tgc.tjpemailcha-on { opacity: 1; box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 25%, transparent); }
+
+/* PPAP vs share link */
+.tjpemailcha-ppw { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.tjpemailcha-pp { padding: 12px 14px; border-radius: 14px; border: 2px solid; }
+#tjpemailcha-sj-p0 { --c: var(--red); border-color: color-mix(in srgb, var(--red) 55%, transparent); background: color-mix(in srgb, var(--red) 7%, var(--card)); }
+#tjpemailcha-sj-p1 { --c: var(--green); border-color: color-mix(in srgb, var(--green) 55%, transparent); background: color-mix(in srgb, var(--green) 7%, var(--card)); }
+.tjpemailcha-pm { font: 600 13.5px/1.3 var(--mono); color: var(--text); padding: 9px 10px; margin-top: 8px; border-radius: 8px; background: var(--surface-2); }
+.tjpemailcha-pw { margin-top: 12px; font: 500 13px/1.4 var(--sans); color: var(--text); }

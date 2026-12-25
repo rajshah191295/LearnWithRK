@@ -1,0 +1,95 @@
+/* AI Use Cases by Industry — Intermediate stage visuals (intermediate.js). Every class is prefixed taibyindust-m-. */
+
+/* value chain */
+.taibyindust-m-chain { display: flex; gap: 8px; }
+.taibyindust-m-stage { box-sizing: border-box; position: relative; text-align: center; font: 600 13px/1.2 var(--sans); padding: 9px 6px;
+  border-radius: 9px; background: var(--surface-2); border: 1.5px solid var(--line-strong); transition: background var(--t), border-color var(--t), color var(--t); }
+.taibyindust-m-stage:not(:last-child)::after { content: '›'; position: absolute; right: -8px; top: 50%; transform: translateY(-50%); color: var(--muted); font-weight: 700; }
+.taibyindust-m-stage.taibyindust-m-pain { background: color-mix(in srgb, var(--red) 16%, var(--card)); border-color: var(--red); color: var(--red); }
+.taibyindust-m-stage.taibyindust-m-pain::before { content: '!'; position: absolute; top: -8px; right: 6px; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--red); color: #fff; font: 700 11px/16px var(--sans); }
+
+/* use-case card */
+.taibyindust-m-uc { min-height: 240px; padding: 9px 11px; }
+.taibyindust-m-uc .hd { margin-bottom: 4px; }
+.taibyindust-m-type { font-size: 11px; padding: 3px 8px; }
+.taibyindust-m-vis { height: 74px; margin-top: 7px; position: relative; }
+.taibyindust-m-cap { font: 500 11.5px/1.3 var(--sans); color: var(--muted); margin-top: 3px; min-height: 15px; }
+.taibyindust-m-cap b { color: var(--c); font-family: var(--mono); }
+.taibyindust-m-data { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; opacity: 0; transform: translateY(5px); transition: opacity var(--t), transform var(--t); }
+.taibyindust-m-data i { font: 600 11px/18px var(--mono); color: var(--muted); font-style: normal; margin-right: 2px; }
+.taibyindust-m-data span { font: 500 11.5px/1.2 var(--sans); padding: 3px 7px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--line-strong); }
+.taibyindust-m-l2 .taibyindust-m-data { opacity: 1; transform: none; }
+.taibyindust-m-val { margin-top: 8px; padding: 6px 9px; border-radius: 9px; background: color-mix(in srgb, var(--c) 14%, var(--card));
+  opacity: 0; transform: scale(.94); transition: opacity var(--t), transform var(--t); }
+.taibyindust-m-val b { display: block; font: 700 18px/1.15 var(--mono); color: var(--c); }
+.taibyindust-m-val span { display: block; font: 500 11.5px/1.3 var(--sans); color: var(--muted); margin-top: 2px; }
+.taibyindust-m-l3 .taibyindust-m-val { opacity: 1; transform: none; }
+
+/* bars */
+.taibyindust-m-bars { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 7px; padding: 0 4px; border-bottom: 1.5px solid var(--line-strong); }
+.taibyindust-m-bars i { flex: 1; height: 0; border-radius: 4px 4px 0 0; background: color-mix(in srgb, var(--c) 55%, var(--card));
+  transition: height calc(.7s / var(--spd)) ease; transition-delay: calc(var(--k) * .08s / var(--spd)); }
+.taibyindust-m-go .taibyindust-m-bars i { height: var(--h); }
+.taibyindust-m-bars i.taibyindust-m-fc { background: transparent; border: 2px dashed var(--c); border-bottom: 0; }
+.taibyindust-m-bars i.taibyindust-m-hot { background: var(--red); }
+.taibyindust-m-thr { position: absolute; left: 0; right: 0; height: 0; border-top: 2px dashed var(--red); opacity: 0; transition: opacity var(--t); }
+.taibyindust-m-go .taibyindust-m-thr { opacity: .9; }
+
+/* dots */
+.taibyindust-m-dots { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 2px; }
+.taibyindust-m-dots i { width: 16px; height: 16px; border-radius: 50%; background: color-mix(in srgb, var(--gray) 30%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--gray) 55%, transparent); transition: background var(--t), border-color var(--t), transform var(--t);
+  transition-delay: calc(var(--k) * .03s / var(--spd)); }
+.taibyindust-m-go .taibyindust-m-dots i.taibyindust-m-bad { background: var(--red); border-color: var(--red); transform: scale(1.2); }
+.taibyindust-m-go .taibyindust-m-dots i.taibyindust-m-warn { background: var(--amber); border-color: var(--amber); transform: scale(1.2); }
+
+/* ranked list */
+.taibyindust-m-rank { list-style: none; margin: 0; padding: 0; }
+.taibyindust-m-rank li { display: flex; justify-content: space-between; gap: 6px; font: 500 12px/1.2 var(--sans); padding: 4px 7px; margin-bottom: 3px;
+  border-radius: 6px; background: var(--surface-2); opacity: 0; transform: translateY(8px);
+  transition: opacity var(--t), transform var(--t), background var(--t); transition-delay: calc(var(--k) * .12s / var(--spd)); }
+.taibyindust-m-rank li b { font: 600 12px var(--mono); color: var(--c); }
+.taibyindust-m-go .taibyindust-m-rank li { opacity: 1; transform: none; }
+.taibyindust-m-go .taibyindust-m-rank li.taibyindust-m-top { background: color-mix(in srgb, var(--c) 22%, var(--card)); }
+
+/* document */
+.taibyindust-m-doc { position: relative; height: 66px; padding: 7px 9px; box-sizing: border-box; border-radius: 7px; background: var(--card);
+  border: 1.5px solid color-mix(in srgb, var(--c) 45%, transparent); }
+.taibyindust-m-doc i { display: block; height: 6px; width: 0; margin: 4px 0 6px; border-radius: 3px; background: color-mix(in srgb, var(--c) 50%, var(--card));
+  transition: width calc(.8s / var(--spd)) ease; }
+.taibyindust-m-go .taibyindust-m-doc i:nth-child(1) { width: 90%; }
+.taibyindust-m-go .taibyindust-m-doc i:nth-child(2) { width: 75%; transition-delay: calc(.2s / var(--spd)); }
+.taibyindust-m-go .taibyindust-m-doc i:nth-child(3) { width: 84%; transition-delay: calc(.4s / var(--spd)); }
+.taibyindust-m-go .taibyindust-m-doc i:nth-child(4) { width: 40%; transition-delay: calc(.6s / var(--spd)); }
+.taibyindust-m-doc u { position: absolute; right: 7px; bottom: 5px; text-decoration: none; font: 600 10.5px/1.2 var(--mono); color: var(--c);
+  padding: 2px 6px; border-radius: 999px; border: 1px solid var(--c); background: var(--card); opacity: 0; transition: opacity var(--t); transition-delay: calc(.8s / var(--spd)); }
+.taibyindust-m-go .taibyindust-m-doc u { opacity: 1; }
+
+/* flow */
+.taibyindust-m-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding-top: 8px; }
+.taibyindust-m-flow b { color: var(--muted); font-size: 12px; }
+.taibyindust-m-flow .chip { font-size: 11.5px; padding: 5px 8px; opacity: .3; transition: opacity var(--t); transition-delay: calc(var(--k) * .25s / var(--spd)); }
+.taibyindust-m-go .taibyindust-m-flow .chip { opacity: 1; }
+
+/* route */
+.taibyindust-m-route { width: 100%; height: 72px; overflow: visible; }
+.taibyindust-m-route path { fill: none; stroke-width: 2.4; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset calc(1.1s / var(--spd)) ease; }
+.taibyindust-m-route .taibyindust-m-r0 { stroke: var(--red); opacity: .55; stroke-dasharray: .02 .015; stroke-dashoffset: 0; }
+.taibyindust-m-route .taibyindust-m-r1 { stroke: var(--c); }
+.taibyindust-m-go .taibyindust-m-route .taibyindust-m-r1 { stroke-dashoffset: 0; }
+.taibyindust-m-route circle { fill: var(--card); stroke: var(--text); stroke-width: 1.6; }
+.taibyindust-m-route circle.taibyindust-m-depot { fill: var(--c); stroke: var(--c); }
+
+/* KPI + watch-out rows */
+.taibyindust-m-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.taibyindust-m-row .chip { font-size: 11.5px; padding: 4px 9px; }
+.taibyindust-m-lab { font: 700 11px/1 var(--mono); color: var(--muted); font-style: normal; text-transform: uppercase; letter-spacing: .06em; width: 52px; }
+
+/* three cards in one lesson: a more compact card */
+.taibyindust-m-uc.taibyindust-m-n3 { min-height: 0; padding: 8px 10px; }
+.taibyindust-m-n3 .taibyindust-m-vis { height: 54px; margin-top: 5px; }
+.taibyindust-m-n3 .taibyindust-m-route { height: 54px; }
+.taibyindust-m-n3 .taibyindust-m-data { margin-top: 5px; }
+.taibyindust-m-n3 .taibyindust-m-val { margin-top: 6px; padding: 5px 8px; }
+.taibyindust-m-n3 .taibyindust-m-val b { font-size: 16px; }

@@ -1,0 +1,80 @@
+{
+  "id": "llm-eval-harness",
+  "group": "ai",
+  "level": "advanced",
+  "school": "ai-data",
+  "hours": 35,
+  "stack": ["Python", "pytest", "pandas", "Ollama", "Jinja2", "python-dotenv"],
+  "skills": [
+    ["Test-set design", "テストセットの設計"],
+    ["Automatic scoring", "自動採点"],
+    ["LLM-as-judge", "LLM による評価（LLM-as-judge）"],
+    ["Regression testing", "回帰テスト"],
+    ["Reporting results", "結果のレポート"]
+  ],
+  "title": ["LLM evaluation harness", "LLM 評価ハーネス"],
+  "summary": [
+    "A tool that runs a prompt or model against a fixed test set, scores the answers, and produces a report showing what got better or worse.",
+    "プロンプトやモデルを決まったテストセットで実行し、回答を採点し、何が良くなり何が悪くなったかを示すレポートを作るツールです。"
+  ],
+  "learn": [
+    ["Design a test set that covers normal cases, edge cases and cases that should be refused", "通常のケース、境界のケース、断るべきケースを含むテストセットを設計する"],
+    ["Choose the simplest scoring that works: exact match, rules, then a model as judge", "うまくいく最も単純な採点を選ぶ：完全一致、ルール、最後にモデルによる判定"],
+    ["Use **LLM-as-judge** (one model grading another's answers) with a rubric, and check it against human grades", "**LLM-as-judge**（あるモデルが別のモデルの回答を採点する方法）を基準表と一緒に使い、人の採点と照らし合わせる"],
+    ["Compare two runs and spot regressions (cases that used to pass and now fail)", "2 回の実行を比べ、回帰（以前は合格で今は不合格のケース）を見つける"],
+    ["Keep evaluation runs cheap and repeatable", "評価の実行を安く、再現できるようにする"]
+  ],
+  "build": [
+    ["A test set file (JSONL) with an input, expected answer or rule, and tags for each case", "各ケースに入力、期待する回答またはルール、タグを持つテストセットファイル（JSONL）"],
+    ["A runner that sends every case to a chosen model and prompt and caches the answers", "すべてのケースを指定したモデルとプロンプトに送り、回答をキャッシュする実行部"],
+    ["Three scorers: exact match, rule checks (such as \"must be valid JSON\"), and an LLM judge with a rubric", "3 種類の採点：完全一致、ルールチェック（「正しい JSON であること」など）、基準表付きの LLM 判定"],
+    ["A report (HTML or Markdown) with scores per tag and a list of regressions", "タグ別のスコアと回帰の一覧を載せたレポート（HTML または Markdown）"],
+    ["A command that fails (non-zero exit) when the score drops below a threshold", "スコアがしきい値を下回るとエラー（0 以外の終了コード）で終わるコマンド"]
+  ],
+  "before": ["llm", "ai-evaluation", "stats"],
+  "steps": [
+    {"t": ["Pick a task and write the test set", "タスクを選び、テストセットを書く"],
+     "d": ["Choose one narrow task, for example \"extract the date and amount from a short email\". Write 50 cases by hand in a JSONL file: 35 normal, 10 edge cases, 5 that should be refused or answered \"unknown\". Tag each case.",
+           "1 つの狭いタスクを選びます。例えば「短いメールから日付と金額を抜き出す」です。JSONL ファイルに 50 ケースを手で書きます。通常 35、境界 10、断るか「不明」と答えるべきもの 5 です。各ケースにタグを付けます。"]},
+    {"t": ["Write the runner with a cache", "キャッシュ付きの実行部を書く"],
+     "d": ["Send each case to an LLM API (any provider) or a local model via `Ollama`. Store each answer keyed by model, prompt version and input, so re-running the scoring costs nothing. Keep keys in `.env`, out of git, and print the token count and estimated cost after each run.",
+           "各ケースを LLM の API（どのプロバイダーでも可）か `Ollama` のローカルモデルに送ります。回答はモデル・プロンプトの版・入力をキーにして保存し、採点をやり直しても費用がかからないようにします。キーは git に入れず `.env` に置き、実行のたびにトークン数と推定費用を表示します。"]},
+    {"t": ["Add simple scorers", "単純な採点を加える"],
+     "d": ["Write exact-match and rule-based scorers first (valid JSON, required fields present, number within range). Test the scorers themselves with `pytest` on a few hand-made right and wrong answers.",
+           "まず完全一致とルールによる採点を書きます（正しい JSON か、必須項目があるか、数値が範囲内か）。手で作った正しい回答と誤った回答をいくつか使い、`pytest` で採点処理そのものをテストします。"]},
+    {"t": ["Add an LLM judge, carefully", "LLM 判定を慎重に加える"],
+     "d": ["For answers that rules cannot check, write a rubric with clear pass/fail criteria and ask a judge model for a verdict and a one-line reason. Grade 30 answers yourself and measure how often the judge agrees with you. If agreement is low, fix the rubric before trusting it.",
+           "ルールで確認できない回答には、合否の基準がはっきりした基準表を書き、判定用モデルに判定と 1 行の理由を求めます。30 個の回答を自分でも採点し、判定モデルとの一致率を測ります。一致率が低ければ、信用する前に基準表を直します。"]},
+    {"t": ["Compare runs", "実行どうしを比べる"],
+     "d": ["Save each run's scores with a name. Write a compare step that lists cases that went from pass to fail and from fail to pass, and the score change per tag. Use `pandas` for the tables.",
+           "各実行のスコアを名前付きで保存します。合格から不合格になったケース、不合格から合格になったケース、タグ別のスコア変化を一覧にする比較処理を書きます。表には `pandas` を使います。"]},
+    {"t": ["Write the report", "レポートを作る"],
+     "d": ["Generate an HTML or Markdown report with `Jinja2`: overall score, score per tag, regressions with the input and both answers, and the run settings. Open it and check a reader can see what changed without reading code.",
+           "`Jinja2` で HTML か Markdown のレポートを作ります。全体スコア、タグ別スコア、入力と両方の回答を付けた回帰の一覧、実行設定を載せます。開いてみて、コードを読まなくても何が変わったかわかるか確認します。"]},
+    {"t": ["Make it a gate", "合否の関門にする"],
+     "d": ["Add a threshold option: the command exits with an error if the score drops below it or if any case tagged \"critical\" fails. Run it in GitHub Actions on a small subset so it stays fast and cheap.",
+           "しきい値のオプションを加えます。スコアがそれを下回るか、\"critical\" タグのケースが 1 つでも不合格なら、エラーで終了します。速く安く保つため、少数のケースだけを GitHub Actions で実行します。"]}
+  ],
+  "done": [
+    ["Re-scoring a finished run makes no new model calls", "済んだ実行を採点し直しても、新たなモデル呼び出しが起きない"],
+    ["The scorer tests pass with `pytest`", "採点処理のテストが `pytest` で通る"],
+    ["The README states how often the LLM judge agreed with your own grades on 30 answers", "README に、30 個の回答で LLM 判定が自分の採点と一致した割合が書かれている"],
+    ["Changing the prompt so one case breaks shows that case in the regression list", "プロンプトを変えて 1 ケースを壊すと、そのケースが回帰の一覧に出る"],
+    ["The command exits with an error when the score is below the threshold", "スコアがしきい値を下回ると、コマンドがエラーで終了する"]
+  ],
+  "pitfalls": [
+    ["Trusting the judge model without checking it. Judges favour longer answers and their own style; compare with human grades first.", "判定モデルを確認せずに信用すること。判定モデルは長い回答や自分に似た文体を好む傾向があります。先に人の採点と比べましょう。"],
+    ["Using the same model as both the answerer and the judge. It tends to rate itself well; use a different model or check carefully.", "回答するモデルと判定するモデルを同じにすること。自分を高く評価しがちなので、別のモデルを使うか慎重に確認します。"],
+    ["Tuning the prompt on the whole test set until it scores 100%. Keep some cases aside that you never look at while tuning.", "テストセット全体でスコアが 100% になるまでプロンプトを調整すること。調整中に見ないケースを別に取っておきましょう。"],
+    ["Comparing runs with different temperature or settings. Record every setting in the run and compare like with like.", "温度などの設定が違う実行どうしを比べること。実行ごとにすべての設定を記録し、同じ条件で比べます。"]
+  ],
+  "stretch": [
+    ["Run each case several times and report how stable the answers are", "各ケースを複数回実行し、回答の安定性を報告する"],
+    ["Compare two models side by side with cost and latency per case", "2 つのモデルを、ケースごとの費用と応答時間付きで並べて比べる"],
+    ["Add a small set of safety cases (prompt injection, personal data) as a separate tag", "安全性のケース（プロンプトインジェクション、個人情報）を別タグで少し加える"]
+  ],
+  "show": [
+    "Publish the repository with the test set, a sample report from two runs (before and after a prompt change), and the judge-agreement number. In the README, explain why you chose each scorer and what the harness cannot tell you.",
+    "テストセット、2 回の実行（プロンプト変更の前後）のサンプルレポート、判定の一致率を入れてリポジトリを公開します。README では、各採点方法を選んだ理由と、このハーネスでは判断できないことを説明します。"
+  ]
+}

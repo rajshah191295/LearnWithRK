@@ -1,0 +1,77 @@
+{
+  "id": "chinchilla",
+  "kind": "paper",
+  "year": 2022,
+  "authors": "Hoffmann et al.",
+  "org": "DeepMind",
+  "venue": "NeurIPS 2022",
+  "url": "https://arxiv.org/abs/2203.15556",
+  "family": "scaling",
+  "builds": ["scaling-laws", "gpt3"],
+  "tracks": ["llm", "neural", "stats"],
+  "title": ["Training Compute-Optimal Large Language Models", "Training Compute-Optimal Large Language Models"],
+  "short": ["Chinchilla", "Chinchilla"],
+  "one": [
+    "For a fixed compute budget, model size and training data should grow at about the same rate, so most large models of the time were too big and trained on too little text.",
+    "決まった計算予算のもとでは、モデルの大きさと学習データ量はほぼ同じ割合で増やすべきです。つまり、当時の大規模モデルの多くは大きすぎ、学習したテキストが少なすぎました。"
+  ],
+  "problem": [
+    "After the 2020 scaling-laws paper, labs mostly spent extra compute on bigger models while keeping the training data at roughly a few hundred billion tokens. Nobody had checked carefully whether this split of compute was really the best one.",
+    "2020 年のスケーリング則の論文以降、各研究機関は追加の計算量の大部分をモデルの拡大に使い、学習データは数千億トークン程度にとどめていました。この計算量の配分が本当に最適なのかを丁寧に確かめた人はいませんでした。"
+  ],
+  "idea": [
+    "Re-measure the trade-off directly. Train hundreds of models of different sizes on different amounts of data, with the learning-rate schedule matched to each run's length, and ask: for each compute budget, which size and data amount give the lowest loss?",
+    "トレードオフを直接測り直します。大きさの異なる数百のモデルを、異なる量のデータで、各実行の長さに合わせた学習率スケジュールを使って学習します。そして、各計算予算について、どの大きさとデータ量で損失が最も低くなるかを問います。"
+  ],
+  "how": [
+    ["Train over 400 language models, from tens of millions to over ten billion parameters, on varying numbers of tokens.", "数千万から 100 億を超えるパラメータまでの 400 以上の言語モデルを、さまざまなトークン数で学習します。"],
+    ["Use three separate methods to estimate the best size for each budget: the lowest point of many training curves, curves of loss at fixed compute, and a fitted formula for loss in terms of size and data.", "各予算での最適な大きさを 3 つの別々の方法で推定します。多数の学習曲線の最低点、計算量を固定したときの損失の曲線、そして大きさとデータ量で損失を表す当てはめ式です。"],
+    ["All three methods agree: parameters and tokens should be scaled up in roughly equal proportion.", "3 つの方法はすべて一致しました。パラメータ数とトークン数はほぼ同じ割合で増やすべきです。"],
+    ["Test the prediction by training **Chinchilla**: about 70 billion parameters on about 1.4 trillion tokens, using the same compute as the much larger Gopher model.", "予測を確かめるため **Chinchilla** を学習します。パラメータは約 700 億、トークンは約 1.4 兆で、ずっと大きな Gopher モデルと同じ計算量を使います。"]
+  ],
+  "results": [
+    ["Chinchilla outperformed Gopher (about 280 billion parameters) and other much larger models such as GPT-3 on a wide range of benchmarks.", "Chinchilla は、Gopher（約 2,800 億パラメータ）や GPT-3 など、ずっと大きなモデルを幅広いベンチマークで上回りました。"],
+    ["On the MMLU knowledge benchmark it improved clearly over Gopher, by several points on average.", "知識を問うベンチマーク MMLU では、Gopher を平均で数ポイントはっきり上回りました。"],
+    ["Being smaller, it is also cheaper to run and fine-tune after training.", "モデルが小さいため、学習後の実行やファインチューニングも安く済みます。"],
+    ["The results suggested a rule of thumb of roughly 20 training tokens per parameter for compute-optimal training.", "結果から、計算量に対して最適な学習ではパラメータ 1 つあたり約 20 トークンという目安が導かれました。"]
+  ],
+  "why": [
+    "Chinchilla changed how almost every lab plans training: since 2022, models are trained on far more data relative to their size. It also put data quality and quantity at the centre of model building, and made people ask whether high-quality text will run out.",
+    "Chinchilla はほぼすべての研究機関の学習計画を変えました。2022 年以降、モデルは大きさに比べてはるかに多くのデータで学習されています。また、データの質と量をモデル作りの中心に置き、質の高いテキストが尽きるのではないかという問いを生みました。"
+  ],
+  "limits": [
+    ["\"Compute-optimal\" only counts training cost. If a model will serve many users, it can pay to train a smaller model on even more data than Chinchilla suggests, because it is cheaper to run.", "「計算量に対して最適」とは学習のコストだけを数えたものです。多くのユーザーに提供するモデルなら、実行が安く済むため、Chinchilla の示す量よりさらに多くのデータで小さめのモデルを学習するほうが得になることがあります。"],
+    ["Only a few runs were done at the largest scales, so the fits rely on extrapolation.", "最大規模での実行はわずかしかなく、当てはめは外挿に頼っています。"],
+    ["The analysis assumes each token is seen about once; it does not answer what to do when unique data runs out.", "分析は各トークンをおよそ一度だけ見ることを前提にしており、重複のないデータが尽きたときにどうすべきかには答えていません。"]
+  ],
+  "next": [
+    ["Later open models, such as the LLaMA family, trained small models far beyond the Chinchilla ratio to make them cheap to run.", "LLaMA の系統など後のオープンなモデルは、実行コストを下げるため、小さなモデルを Chinchilla の比率をはるかに超えるデータで学習しました。"],
+    ["Follow-up work studied repeating data for several epochs when fresh text is limited.", "後続の研究は、新しいテキストが限られるときに、データを複数エポック繰り返して使う場合を調べました。"]
+  ],
+  "read": [
+    ["Start with the opening figure comparing the paper's predicted best model sizes with those of existing large models.", "まず、論文が予測する最適なモデルの大きさと、既存の大規模モデルの大きさを比べた冒頭の図を見ます。"],
+    ["Read the three estimation approaches and note how they agree.", "3 つの推定方法を読み、それらがどう一致するかを確かめます。"],
+    ["Look at the table of predicted parameters and tokens for different compute budgets.", "計算予算ごとに予測されたパラメータ数とトークン数の表を見ます。"],
+    ["Compare its conclusions with the 2020 scaling-laws paper to see exactly what changed.", "結論を 2020 年のスケーリング則の論文と比べ、何が変わったのかを正確に確かめます。"]
+  ],
+  "terms": [
+    {"t": ["Compute-optimal", "計算量に対して最適"], "d": ["The model size and data amount that give the lowest loss for a fixed training compute.", "決まった学習の計算量で、損失が最も低くなるモデルの大きさとデータ量。"]},
+    {"t": ["Token", "トークン"], "d": ["A piece of text, often a word or part of a word, that the model reads as one unit.", "モデルが 1 単位として読むテキストの断片。単語や単語の一部であることが多い。"]},
+    {"t": ["Under-trained model", "学習不足のモデル"], "d": ["A model that would reach a lower loss if trained on more data.", "より多くのデータで学習すれば、もっと低い損失に届くモデル。"]},
+    {"t": ["Inference cost", "推論コスト"], "d": ["The cost of running a trained model to answer requests.", "学習済みモデルを動かして要求に答えるためのコスト。"]}
+  ],
+  "quiz": [
+    {"q": ["What was the paper's main finding about scaling?", "スケーリングについての論文の主な発見は何ですか？"],
+     "o": [["Put all extra compute into model size", "追加の計算量はすべてモデルの大きさに使う"], ["Scale parameters and training tokens at about the same rate", "パラメータ数と学習トークン数をほぼ同じ割合で増やす"], ["Train on less data", "より少ないデータで学習する"], ["Size does not matter", "大きさは関係ない"]],
+     "a": 1,
+     "e": ["All three estimation methods agreed on roughly equal scaling.", "3 つの推定方法はすべて、ほぼ同じ割合での拡大で一致しました。"]},
+    {"q": ["How did Chinchilla compare with Gopher?", "Chinchilla は Gopher と比べてどうでしたか？"],
+     "o": [["Bigger and worse", "大きくて性能が低い"], ["Same compute, smaller, more data, and better", "同じ計算量で、より小さく、データが多く、性能が高い"], ["Same size, less data", "同じ大きさで、データが少ない"], ["Trained with human feedback", "人間のフィードバックで学習した"]],
+     "a": 1,
+     "e": ["About 70 billion parameters on about 1.4 trillion tokens beat about 280 billion parameters on far fewer tokens.", "約 1.4 兆トークンで学習した約 700 億パラメータのモデルが、ずっと少ないトークンで学習した約 2,800 億パラメータのモデルを上回りました。"]},
+    {"q": ["Why might a lab train a model on more data than Chinchilla suggests?", "研究機関が、Chinchilla の示す量より多くのデータでモデルを学習することがあるのはなぜですか？"],
+     "o": [["To make training cheaper", "学習を安くするため"], ["Because a smaller model is cheaper to run for many users", "小さいモデルのほうが多くのユーザーに提供する際に安く動かせるため"], ["Because data is free to store", "データの保存が無料だから"], ["To make the model bigger", "モデルを大きくするため"]],
+     "a": 1,
+     "e": ["Compute-optimal counts only training cost; inference cost also matters in practice.", "計算量に対する最適は学習コストだけを数えたものですが、実際には推論コストも重要です。"]}
+  ]
+}

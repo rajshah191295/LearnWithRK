@@ -1,0 +1,4 @@
+/* Construction & Real Estate: Intermediate (mid) lessons. Shared styles live in core.css; every class and id starts with crx-. */
+.crx-m-stat .field { padding: 4px 8px; margin-top: 4px; }
+.crx-m-stat .field i b { color: var(--c); padding: 0; margin-right: 4px; }
+.crx-cell .crx-big { font-size: 21px; margin-top: 4px; }

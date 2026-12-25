@@ -1,0 +1,6 @@
+/* Supply Chain Management: Real world (pro) lessons. Shared look is in core.css (scmc-); these rules start with scmr-. */
+.scmr-kb { min-width: 50px; transition: width var(--t), background-color var(--t), border-color var(--t); }
+.scmr-tgt { box-sizing: border-box; z-index: 5; border-radius: 2px; background: var(--text); opacity: .75; }
+.scmr-truck { font-size: 30px; line-height: 1; text-align: center; transition: left 1.6s ease, top var(--t); }
+.scmr-flip { transform: scaleX(-1); }
+.scmr-short { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--red) 40%, var(--card)) 0 4px, transparent 4px 8px); border-style: dashed; }

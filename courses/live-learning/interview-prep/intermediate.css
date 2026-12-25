@@ -1,0 +1,24 @@
+/* Interview Prep track: Intermediate visuals (intermediate.js). Shared pieces live in core.css. Prefix ipp-. */
+
+/* pattern buckets */
+.ipp-bk .hd { margin-bottom: 2px; }
+.ipp-bk.ipp-now { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 30%, transparent); }
+.ipp-clue { font: 600 13px/1.3 var(--sans); }
+
+/* system design boxes */
+.ipp-node { text-align: center; padding: 8px 10px; }
+.ipp-node .hd { margin-bottom: 2px; }
+.ipp-hot { box-shadow: 0 0 0 4px color-mix(in srgb, var(--red) 35%, transparent) !important; }
+
+/* story bank grid */
+.ipp-grid { display: grid; grid-template-columns: 176px repeat(5, 1fr); gap: 4px; font: 500 12.5px/1.2 var(--sans); color: var(--text); }
+.ipp-grid > .ipp-gh { font: 700 12px/1.2 var(--mono); color: var(--muted); text-align: center; align-self: end; padding-bottom: 2px; }
+.ipp-grid > .ipp-gs { align-self: center; padding: 2px 0; }
+.ipp-gc {
+  height: 26px; border-radius: 6px; display: grid; place-items: center; font: 800 14px/1 var(--mono); color: var(--green);
+  background: color-mix(in srgb, var(--gray) 10%, transparent); transition: background-color var(--t), color var(--t);
+}
+.ipp-gc.ipp-on { background: color-mix(in srgb, var(--green) 22%, transparent); }
+.ipp-gc.ipp-gap { background: color-mix(in srgb, var(--red) 22%, transparent); color: var(--red); }
+.ipp-gn { height: 26px; border-radius: 6px; display: grid; place-items: center; font: 700 13px/1 var(--mono); color: var(--badge-ink); background: var(--c, var(--gray)); }
+.ipp-grow { display: contents; }

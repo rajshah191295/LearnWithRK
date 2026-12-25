@@ -1,0 +1,77 @@
+{
+  "id": "gpt2",
+  "kind": "paper",
+  "year": 2019,
+  "authors": "Radford et al.",
+  "org": "OpenAI",
+  "venue": "OpenAI technical report",
+  "url": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",
+  "family": "transformer",
+  "builds": ["attention"],
+  "tracks": ["llm", "nlp", "ai-safety"],
+  "title": ["Language Models are Unsupervised Multitask Learners", "Language Models are Unsupervised Multitask Learners"],
+  "short": ["GPT-2", "GPT-2"],
+  "one": [
+    "A large Transformer trained only to predict the next word on a big, cleaner web dataset could do many tasks, such as answering questions and summarising, with no task-specific training at all.",
+    "大きくて質の良い Web データセットで、次の単語を予測するだけの学習をした大規模な Transformer が、タスク専用の学習を一切せずに、質問応答や要約など多くのタスクをこなせることを示しました。"
+  ],
+  "problem": [
+    "Language systems in 2019 were usually trained for one task on one labelled dataset, then fine-tuned again for every new task. Labelled data is slow and costly to collect, and such models often broke when the data changed slightly.",
+    "2019 年の言語システムは、たいてい 1 つのラベル付きデータセットで 1 つのタスクのために学習し、新しいタスクごとにまたファインチューニングしていました。ラベル付きデータは集めるのに時間も費用もかかり、こうしたモデルはデータが少し変わるだけで性能が落ちがちでした。"
+  ],
+  "idea": [
+    "Plain text already contains many tasks in natural form: questions followed by answers, articles followed by summaries, sentences next to translations. A big enough language model trained on varied text may learn to do these tasks just by predicting what comes next, if you phrase the task as a text prompt. The paper calls this **zero-shot** task transfer.",
+    "普通のテキストには、すでに多くのタスクが自然な形で含まれています。質問の後に答え、記事の後に要約、文の隣に訳文などです。十分に大きな言語モデルを多様なテキストで学習させれば、タスクをテキストのプロンプトとして書くだけで、次に来る語を予測することによってそのタスクをこなせるようになるかもしれません。論文はこれを**ゼロショット**のタスク転移と呼びます。"
+  ],
+  "how": [
+    ["Build **WebText**: text from millions of web pages linked from Reddit posts that users had rated well, as a cheap filter for quality. Wikipedia pages were removed to reduce overlap with test sets.", "**WebText** を作ります。ユーザーの評価が高かった Reddit の投稿からリンクされた数百万の Web ページのテキストで、安価な品質フィルタとして使いました。テストセットとの重複を減らすため、Wikipedia のページは除きました。"],
+    ["Use a decoder-only Transformer, like the first GPT, with small changes such as moving layer normalisation to the start of each block.", "最初の GPT と同様にデコーダだけの Transformer を使い、レイヤー正規化を各ブロックの最初に移すなどの小さな変更を加えます。"],
+    ["Split text with byte-level byte-pair encoding, so any string can be represented without unknown tokens.", "バイト単位のバイトペア符号化でテキストを分割し、未知のトークンなしにどんな文字列も表せるようにします。"],
+    ["Train four model sizes, the largest with about 1.5 billion parameters, only on next-word prediction.", "4 つの大きさのモデルを、次の単語の予測だけで学習します。最大のものは約 15 億パラメータです。"],
+    ["Test tasks by writing them as prompts, for example adding \"TL;DR:\" after an article to ask for a summary.", "タスクはプロンプトとして書いて試します。例えば、記事の後に「TL;DR:」と付けて要約を求めます。"]
+  ],
+  "results": [
+    ["Without any fine-tuning, the largest model set new best scores on most of the language-modelling benchmarks it was tested on.", "ファインチューニングなしで、最大のモデルは試した言語モデリングのベンチマークの大半で当時の最高スコアを出しました。"],
+    ["On reading comprehension it reached a level close to some supervised systems, but on summarisation and translation it stayed far behind dedicated models.", "読解では一部の教師あり手法に近い水準に達しましたが、要約や翻訳では専用モデルに大きく及びませんでした。"],
+    ["Performance rose steadily with model size, and the largest model still seemed to underfit WebText, hinting that bigger models would do better.", "性能はモデルが大きくなるほど着実に上がり、最大のモデルでもまだ WebText に十分に適合していないように見えました。これはさらに大きなモデルが有利であることを示唆していました。"]
+  ],
+  "why": [
+    "GPT-2 showed that one general model trained on raw text can be steered with prompts instead of task-specific training. That idea led directly to GPT-3 and today's chat assistants. Its staged release, citing concerns about misuse, also started a wide debate about how to publish powerful models responsibly.",
+    "GPT-2 は、生のテキストで学習した 1 つの汎用モデルを、タスク専用の学習ではなくプロンプトで動かせることを示しました。この考えは GPT-3 や今日のチャットアシスタントに直接つながりました。また、悪用への懸念を理由に段階的に公開したことで、強力なモデルを責任を持って公開する方法についての幅広い議論が始まりました。"
+  ],
+  "limits": [
+    ["Zero-shot results on many tasks were still far below fine-tuned systems.", "多くのタスクでのゼロショットの結果は、ファインチューニングしたシステムに大きく及びませんでした。"],
+    ["Generated text could drift off topic, repeat itself or state false things confidently.", "生成したテキストは話題がそれたり、同じことを繰り返したり、誤ったことを自信ありげに述べたりしました。"],
+    ["WebText inherits the biases of the web and of the users who chose the links.", "WebText には、Web の偏りや、リンクを選んだユーザーの偏りがそのまま入っています。"]
+  ],
+  "next": [
+    ["Scaling laws (2020) measured how loss improves with model size, data and compute.", "スケーリング則（2020）は、モデルの大きさ・データ量・計算量に応じて損失がどう改善するかを測りました。"],
+    ["GPT-3 (2020) scaled the same design about a hundred times further and added few-shot prompting.", "GPT-3（2020）は同じ設計を約 100 倍に拡大し、少数例のプロンプトを加えました。"]
+  ],
+  "read": [
+    ["Read the introduction and the approach section for the argument that language modelling is implicit multitask learning.", "序論と手法の章を読み、言語モデリングが暗黙のマルチタスク学習であるという主張をつかみます。"],
+    ["Read how WebText was built; it shows why data quality matters.", "WebText の作り方を読みます。データの質がなぜ重要かがわかります。"],
+    ["Look at the plots of task performance against model size.", "タスクの性能をモデルの大きさに対して描いたグラフを見ます。"],
+    ["Read the part on overlap between training data and test sets; it is an early look at contamination.", "学習データとテストセットの重なりを扱う部分を読みます。汚染（contamination）を早い時期に調べたものです。"]
+  ],
+  "terms": [
+    {"t": ["Zero-shot", "ゼロショット"], "d": ["Doing a task with no examples of it and no task-specific training, only an instruction or prompt.", "そのタスクの例も専用の学習もなしに、指示やプロンプトだけでタスクを行うこと。"]},
+    {"t": ["Language model", "言語モデル"], "d": ["A model that predicts the next token given the tokens before it.", "それまでのトークンから次のトークンを予測するモデル。"]},
+    {"t": ["Decoder-only Transformer", "デコーダだけの Transformer"], "d": ["A Transformer that reads left to right and generates text one token at a time.", "左から右へ読み、1 トークンずつテキストを生成する Transformer。"]},
+    {"t": ["Byte-pair encoding", "バイトペア符号化（BPE）"], "d": ["A way to split text into sub-word pieces by merging frequent pairs of symbols.", "よく現れる記号の組を結合していき、テキストをサブワードに分ける方法。"]}
+  ],
+  "quiz": [
+    {"q": ["How was GPT-2 trained?", "GPT-2 はどのように学習しましたか？"],
+     "o": [["On labelled data for each task", "タスクごとのラベル付きデータで"], ["Only on predicting the next word in web text", "Web テキストの次の単語を予測することだけで"], ["With human feedback", "人間のフィードバックで"], ["On images and text together", "画像とテキストを合わせて"]],
+     "a": 1,
+     "e": ["GPT-2 used only next-word prediction; tasks were posed later as prompts.", "GPT-2 は次の単語の予測だけで学習し、タスクは後からプロンプトとして与えました。"]},
+    {"q": ["What does \"zero-shot\" mean in this paper?", "この論文での「ゼロショット」とはどういう意味ですか？"],
+     "o": [["The model has zero parameters", "モデルのパラメータが 0 個"], ["The task is done with no task-specific training or examples", "タスク専用の学習や例なしでタスクを行う"], ["Training takes zero time", "学習に時間がかからない"], ["The model never makes mistakes", "モデルが決して間違えない"]],
+     "a": 1,
+     "e": ["The task is described in the prompt and the model answers directly.", "タスクはプロンプトで説明され、モデルはそのまま答えます。"]},
+    {"q": ["What trend did the paper see as models grew?", "モデルが大きくなるにつれて、論文はどんな傾向を見ましたか？"],
+     "o": [["Performance fell", "性能が下がった"], ["Performance stayed flat", "性能は変わらなかった"], ["Performance rose steadily", "性能が着実に上がった"], ["Models stopped training", "モデルが学習しなくなった"]],
+     "a": 2,
+     "e": ["Steady gains with size pointed toward even larger models such as GPT-3.", "大きさに応じた着実な改善は、GPT-3 のようなさらに大きなモデルへの道を示しました。"]}
+  ]
+}

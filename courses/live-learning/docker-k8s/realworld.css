@@ -1,0 +1,80 @@
+/* Docker & Kubernetes · Real world lessons (realworld.js). Every class and id starts with dk-p-. */
+
+/* shared */
+.dk-p-term { font: 12.5px/1.55 var(--mono); color: var(--muted); }
+.dk-p-term b { color: var(--c, var(--text)); font-weight: 600; }
+.dk-p-cap { margin-top: 6px; font: 12px/1.3 var(--sans); color: var(--muted); }
+.dk-p-cap b { color: var(--text); }
+.dk-p-tagx {
+  position: absolute; top: 8px; right: 10px; font: 700 11.5px/1 var(--mono); font-style: normal;
+  color: var(--badge-ink); background: var(--c, var(--gray)); padding: 4px 8px; border-radius: 999px;
+}
+.dk-p-tagx:empty { display: none; }
+
+/* crashloop: back-off bars */
+.dk-p-bars { display: flex; align-items: flex-end; justify-content: space-between; height: 88px; padding: 0 4px; }
+.dk-p-bc { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; width: 42px; height: 100%; }
+.dk-p-bc em { font: 600 11px/1 var(--mono); font-style: normal; color: var(--text); margin-bottom: 4px; }
+.dk-p-bc i {
+  display: block; width: 26px; height: 0; border-radius: 5px 5px 2px 2px;
+  background: color-mix(in srgb, var(--c) 55%, var(--card)); border: 1.5px solid var(--c);
+  transition: height calc(.7s / var(--spd)) ease;
+}
+.dk-p-bc small { font: 10.5px/1 var(--mono); color: var(--muted); margin-top: 4px; }
+
+/* requests & limits: node meters, slots, gauges */
+.dk-p-meter { margin-top: 6px; font: 12px/1.3 var(--sans); color: var(--muted); }
+.dk-p-meter b { font: 600 12px/1 var(--mono); color: var(--text); margin-left: 4px; }
+.dk-p-meter i, .dk-p-sev i { display: block; height: 10px; margin-top: 3px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.dk-p-meter u, .dk-p-sev u { display: block; height: 100%; width: 0; background: var(--c); transition: width calc(.8s / var(--spd)) ease; text-decoration: none; }
+.dk-p-slots { display: flex; gap: 5px; margin-top: 9px; }
+.dk-p-slots span {
+  flex: 1; text-align: center; font: 600 11px/22px var(--mono); border-radius: 6px; color: var(--text);
+  background: color-mix(in srgb, var(--blue) 18%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--blue) 55%, transparent);
+}
+.dk-p-gauge { position: relative; height: 18px; margin: 4px 0 6px; border-radius: 6px; background: var(--surface-2); }
+.dk-p-gauge u {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 6px; text-decoration: none;
+  background: color-mix(in srgb, var(--c) 60%, var(--card)); transition: width calc(.8s / var(--spd)) ease, background-color var(--t);
+}
+.dk-p-gauge s {
+  position: absolute; top: -4px; bottom: -4px; width: 0; border-left: 2.5px dashed var(--blue);
+  transition: left calc(.8s / var(--spd)) ease;
+}
+.dk-p-gauge s.dk-p-lim { border-left: 3px solid var(--red); }
+.dk-p-gl { display: flex; justify-content: space-between; gap: 8px; font: 11.5px/1.3 var(--sans); color: var(--muted); }
+.dk-p-gl b { font: 600 11.5px/1 var(--mono); color: var(--text); }
+
+/* autoscaling: replica chart, formula, nodes */
+.dk-p-plot { position: relative; display: flex; align-items: flex-end; justify-content: space-around; height: 214px; margin-top: 4px; }
+.dk-p-hl { position: absolute; left: 0; right: 0; margin-bottom: 20px; border-top: 1.5px dashed var(--line-strong); }
+.dk-p-hl small { position: absolute; right: 0; top: -15px; font: 10.5px/1 var(--mono); color: var(--muted); }
+.dk-p-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; width: 56px; height: 100%; transition: opacity var(--t); }
+.dk-p-col em { font: 600 11px/1 var(--mono); font-style: normal; color: var(--muted); margin-bottom: 4px; }
+.dk-p-col i {
+  display: flex; align-items: flex-start; justify-content: center; width: 36px; height: 0; border-radius: 6px 6px 2px 2px;
+  background: color-mix(in srgb, var(--c) 45%, var(--card)); border: 1.5px solid var(--c); overflow: visible;
+  transition: height calc(.8s / var(--spd)) ease, background-color var(--t), border-color var(--t);
+}
+.dk-p-col i b { font: 700 12px/18px var(--mono); color: var(--text); }
+.dk-p-col small { font: 10.5px/1 var(--mono); color: var(--muted); margin-top: 6px; height: 14px; }
+.dk-p-f { font: 600 13px/1.4 var(--mono); color: var(--text); margin-top: 4px; }
+.dk-p-fn { font: 600 13px/1.4 var(--sans); color: var(--c); margin-top: 8px; }
+.dk-p-nodes { display: flex; gap: 12px; }
+.dk-p-node { flex: 1; padding: 8px 10px; transition: opacity var(--t), background-color var(--t), border-color var(--t); }
+.dk-p-dots { display: flex; gap: 6px; }
+.dk-p-dots i {
+  flex: 1; height: 20px; border-radius: 5px; border: 1.5px dashed var(--line-strong);
+  transition: background-color var(--t), border-color var(--t);
+}
+.dk-p-dots i.on { border: 1.5px solid var(--blue); background: color-mix(in srgb, var(--blue) 35%, var(--card)); }
+
+/* image scanning: pipeline stages and severity rows */
+.dk-p-stg { display: flex; flex-direction: column; align-items: center; justify-content: center; box-sizing: border-box; padding: 6px 8px; transition: opacity var(--t); }
+.dk-p-stg b { font: 700 13.5px/1.2 var(--mono); color: var(--c); }
+.dk-p-stg small { font: 11.5px/1.3 var(--sans); color: var(--muted); }
+.dk-p-sev { display: flex; align-items: center; gap: 8px; margin-top: 4px; font: 600 11.5px/1 var(--mono); }
+.dk-p-sev span { flex: none; width: 74px; color: var(--c); }
+.dk-p-sev i { flex: 1; margin-top: 0; }
+.dk-p-sev b { flex: none; width: 34px; text-align: right; color: var(--text); }
+#dk-p-is-full .field, #dk-p-is-slim .field { padding: 4px 8px; }

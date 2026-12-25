@@ -1,0 +1,82 @@
+{
+  "id": "fullstack-notes",
+  "group": "intermediate",
+  "level": "intermediate",
+  "school": "software",
+  "hours": 40,
+  "stack": ["React", "Vite", "Node.js", "Express", "MongoDB", "Mongoose", "JWT", "bcrypt"],
+  "skills": [
+    ["REST API design", "REST API の設計"],
+    ["Authentication with JWT", "JWT による認証"],
+    ["React state and forms", "React の状態とフォーム"],
+    ["MongoDB data modelling", "MongoDB のデータモデリング"],
+    ["Full-stack debugging", "フルスタックのデバッグ"]
+  ],
+  "title": ["Full-stack notes app with login", "ログイン付きフルスタックのメモアプリ"],
+  "summary": [
+    "A notes app where each user signs up, logs in and manages only their own notes, with a React front end, an Express API and MongoDB.",
+    "ユーザーが登録・ログインして自分のメモだけを管理できるメモアプリを、React のフロントエンド、Express の API、MongoDB で作ります。"
+  ],
+  "learn": [
+    ["Design REST endpoints and status codes for create, read, update and delete", "作成・取得・更新・削除の REST エンドポイントとステータスコードを設計する"],
+    ["Hash passwords with `bcrypt` and issue and check JSON Web Tokens (JWT)", "`bcrypt` でパスワードをハッシュ化し、JSON Web Token（JWT）を発行・検証する"],
+    ["Make sure users can only read and change their own data", "ユーザーが自分のデータだけを読み書きできるようにする"],
+    ["Call an API from React and handle loading, errors and an expired login", "React から API を呼び、読み込み中・エラー・ログイン切れに対応する"],
+    ["Keep secrets in environment variables and out of Git", "秘密の値を環境変数に置き、Git に入れない"]
+  ],
+  "build": [
+    ["Sign up, log in and log out", "新規登録、ログイン、ログアウト"],
+    ["Create, edit and delete notes with a title, body and tags", "タイトル・本文・タグ付きのメモの作成・編集・削除"],
+    ["A search box that filters notes by text or tag", "テキストやタグでメモを絞り込む検索欄"],
+    ["Notes sorted by last edited, with the date shown", "最終編集日時順に並び、日時も表示"],
+    ["Pages that need a login send you to the login page", "ログインが必要なページはログイン画面へ移動"],
+    ["Server-side input checks with clear error messages", "サーバー側の入力チェックと分かりやすいエラーメッセージ"]
+  ],
+  "before": ["system-design", "security", "git"],
+  "steps": [
+    {"t": ["Plan the API and data", "API とデータを設計する"],
+     "d": ["Write a table of endpoints (method, path, request body, response, status codes) and the two Mongoose models, `User` and `Note`. Each note stores the id of its owner.",
+           "エンドポイントの表（メソッド、パス、リクエスト本文、レスポンス、ステータスコード）と、2 つの Mongoose モデル `User` と `Note` を書き出します。各メモには持ち主の ID を保存します。"]},
+    {"t": ["Start the API", "API を立ち上げる"],
+     "d": ["Create an Express app that connects to MongoDB, either a local install, a Docker container or the free MongoDB Atlas tier. Read the connection string from a `.env` file and add `.env` to `.gitignore`. A `GET /health` route should return 200.",
+           "MongoDB に接続する Express アプリを作ります。MongoDB はローカル、Docker コンテナ、MongoDB Atlas の無料枠のどれでも構いません。接続文字列は `.env` から読み、`.env` を `.gitignore` に入れます。`GET /health` が 200 を返せば OK です。"]},
+    {"t": ["Sign-up and login", "登録とログイン"],
+     "d": ["Add register and login routes. Hash the password with `bcrypt`, and on login return a JWT signed with a secret from `.env` and a short expiry. Test with Bruno, Postman or `curl`: a wrong password must return 401.",
+           "登録とログインのルートを加えます。パスワードは `bcrypt` でハッシュ化し、ログイン時には `.env` の秘密鍵で署名した、有効期限の短い JWT を返します。Bruno、Postman、`curl` で試し、パスワードが違えば 401 になることを確認します。"]},
+    {"t": ["Protected note routes", "保護されたメモのルート"],
+     "d": ["Write auth middleware that checks the token and sets the user id. Every note query must filter by that owner id. Test with two users: user B asking for user A’s note must get 404.",
+           "トークンを検証してユーザー ID をセットする認証ミドルウェアを書きます。メモの検索は必ずその持ち主 ID で絞り込みます。2 人のユーザーで試し、ユーザー B が A のメモを求めたら 404 になることを確認します。"]},
+    {"t": ["Build the React front end", "React のフロントエンドを作る"],
+     "d": ["Create the app with Vite and add React Router. Build login, sign-up, a notes list and a note editor. Put API calls in one module so the token is added in one place.",
+           "Vite でアプリを作り、React Router を加えます。ログイン、新規登録、メモ一覧、メモ編集の画面を作ります。API 呼び出しは 1 つのモジュールにまとめ、トークンを付ける処理を 1 か所にします。"]},
+    {"t": ["Handle the edges", "細かいケースに対応する"],
+     "d": ["Show loading and error states on every screen. When the API returns 401, clear the token and go to the login page. Validate input on the server with a library such as `zod` or `express-validator`.",
+           "すべての画面に読み込み中とエラーの表示を付けます。API が 401 を返したらトークンを消してログイン画面へ移ります。サーバー側の入力チェックには `zod` や `express-validator` などのライブラリを使います。"]},
+    {"t": ["Test and deploy", "テストして公開する"],
+     "d": ["Write API tests with Jest or Vitest and Supertest for login and note ownership. Deploy the API and the front end to free tiers, for example Render and Netlify, with MongoDB Atlas. Set the allowed CORS origin to your front end only.",
+           "Jest か Vitest と Supertest で、ログインとメモの持ち主チェックの API テストを書きます。API とフロントエンドを無料枠に公開します（例：Render と Netlify、データベースは MongoDB Atlas）。CORS で許可するオリジンは自分のフロントエンドだけにします。"]}
+  ],
+  "done": [
+    ["Passwords in the database are bcrypt hashes, never plain text", "データベースのパスワードは bcrypt のハッシュで、平文は 1 つもない"],
+    ["User B cannot read, edit or delete user A’s notes, even by guessing the id", "ユーザー B は、ID を推測しても A のメモを読む・編集する・削除することができない"],
+    ["A request with no token or an expired token gets 401", "トークンなし、または期限切れのトークンのリクエストは 401 になる"],
+    ["Empty titles and very long bodies are rejected by the server with a clear message", "空のタイトルや長すぎる本文はサーバーが分かりやすいメッセージで拒否する"],
+    ["The API tests pass, and the deployed app works from a fresh browser", "API テストが通り、公開したアプリが新しいブラウザからでも動く"]
+  ],
+  "pitfalls": [
+    ["Checking the login but not the owner, so any logged-in user can open any note by id. Always filter by owner.", "ログインは確認しても持ち主を確認せず、ログインした誰もが ID でどのメモでも開けてしまうこと。必ず持ち主で絞り込みます。"],
+    ["Committing `.env` with the database password and JWT secret. Add it to `.gitignore` before the first commit.", "データベースのパスワードや JWT の秘密鍵が入った `.env` をコミットすること。最初のコミットの前に `.gitignore` に入れます。"],
+    ["Putting private data in the JWT. Its payload is only encoded, not encrypted, so anyone can read it.", "JWT に秘密の情報を入れること。中身はエンコードされているだけで暗号化されていないので、誰でも読めます。"],
+    ["Setting CORS to allow every origin to “make it work”. Allow your front end’s address only.", "「とりあえず動かす」ために CORS ですべてのオリジンを許可すること。許可するのは自分のフロントエンドのアドレスだけにします。"]
+  ],
+  "stretch": [
+    ["Markdown preview for note bodies, with the output sanitised", "メモ本文の Markdown プレビュー（出力はサニタイズする）"],
+    ["Refresh tokens in an `httpOnly` cookie instead of a long-lived access token", "長期間有効なアクセストークンの代わりに、`httpOnly` クッキーのリフレッシュトークンを使う"],
+    ["Share a note read-only with a public link", "公開リンクでメモを閲覧専用で共有"],
+    ["Rate-limit the login route with `express-rate-limit`", "`express-rate-limit` でログインのルートに回数制限をかける"]
+  ],
+  "show": [
+    "Link the live app and a demo account in the README. Add an architecture diagram, the endpoint table, a short note on how login and ownership checks work, and how to run it locally with one command.",
+    "README に公開アプリとデモ用アカウントを載せます。構成図、エンドポイントの表、ログインと持ち主チェックの仕組みの短い説明、ローカルで 1 コマンドで動かす方法を加えましょう。"
+  ]
+}

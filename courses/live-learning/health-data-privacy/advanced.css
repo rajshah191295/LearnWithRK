@@ -1,0 +1,6 @@
+/* Healthcare Data & Privacy: Advanced lessons (hdp3-*). The shared kit (hdp-*) is in core.css. */
+.hdp3-dot { border-radius: 50%; box-sizing: border-box; border: 2px solid var(--c, var(--gray)); background: color-mix(in srgb, var(--c, var(--gray)) 55%, var(--card)); z-index: 4; }
+.hdp3-note { font: 500 12px/1.35 var(--sans); }
+.hdp3-chips { margin-top: 8px; gap: 6px; flex-wrap: wrap; }
+.hdp3-lab { flex-direction: column; align-items: flex-end; justify-content: center; }
+.hdp3-lab small { font: 500 11px/1.2 var(--mono); color: var(--muted); }

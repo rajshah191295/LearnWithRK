@@ -223,11 +223,11 @@
     ]).join('\n'),
     html:
       I('ca3-pa-task', 30, 14, '<span>ShopCo リポジトリ · <b>3 つのタスク</b>：CSV エクスポート · 日付バグの修正 · total() を subtotal() に名前変更</span>', { cls: 'chip amber hidden' }) +
-      I('ca3-pa-one', 30, 56, '<div class="hd">1 つのフォルダに 3 エージェント</div>' +
-        '<div class="ca3-ln">エージェント 1 が <b>export.py</b> に書き込み</div>' +
-        '<div class="ca3-ln">エージェント 2 が <b>cart.py</b> に書き込み</div>' +
-        '<div class="ca3-ln">エージェント 3 が <b>cart.py</b> に書き込み</div>' +
-        '<div class="ca3-sub red">同じファイル：最後の書き込みが勝つ</div>' +
+      I('ca3-pa-one', 30, 56, '<div class="hd">1 フォルダ・3 エージェント</div>' +
+        '<div class="ca3-ln">エージェント 1 → <b>export.py</b> を編集</div>' +
+        '<div class="ca3-ln">エージェント 2 → <b>cart.py</b> を編集</div>' +
+        '<div class="ca3-ln">エージェント 3 → <b>cart.py</b> を編集</div>' +
+        '<div class="ca3-sub red">同じファイルは後勝ちで上書き</div>' +
         '<div class="ca3-sub red">作業途中の状態でテストが走る</div>',
         { w: 220, h: 188, cls: 'card red ca3-card hidden' }) +
       I('ca3-pa-time', 30, 56, '<div class="hd">実時間</div>' +
@@ -425,7 +425,7 @@
       { line: [16, 17], say: '<b>post-edit フック</b>は、編集のたびに毎回実行されます：ファイルを整形し、テストを実行します — ' + GR_TESTS + ' 件が合格。コードが実行するので、モデルが忘れることはありません。', run: function (a) {
         grUnhot(a);
         a.show('ca3-gr-hk');
-        a.set('ca3-gr-h1', 'post-edit：整形 ✓ · <b class="ca3-ok">' + GR_TESTS + ' 件のテスト ✓</b>');
+        a.set('ca3-gr-h1', 'post-edit：整形 ✓ · <b class="ca3-ok">' + GR_TESTS + ' テスト ✓</b>');
         a.add('ca3-gr-hk', 'glow');
       }, wait: 3200 },
       { line: [3, 24], say: '誰も聞いたことのないパッケージの <b>pip install</b>：<b>確認（ask）</b>です。人が、そのパッケージが実在し信頼できるかを確かめます — 今回は実在しません。答えは「いいえ」です。', run: function (a) {
@@ -473,7 +473,7 @@
     [17, '    return order']
   ];
   var RV_F = [
-    { ln: 13, sev: 0, why: 'ユーザー入力から SQL を組み立て', conf: 0.92, real: true, v: 'fix' },
+    { ln: 13, sev: 0, why: '入力を SQL に直結', conf: 0.92, real: true, v: 'fix' },
     { ln: 15, sev: 0, why: '不明なコードだと None', conf: 0.81, real: true, v: 'fix' },
     { ln: 14, sev: 1, why: '有効期限を未チェック', conf: 0.74, real: true, v: 'fix' },
     { ln: 15, sev: 2, why: '名前「d」が不明瞭', conf: 0.55, real: true, v: 'nit' },

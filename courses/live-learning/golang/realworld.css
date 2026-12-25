@@ -1,0 +1,6 @@
+/* Go track: Real world lesson styles. Every class and id starts with tgolang-. */
+.tgolang-colbox { position: relative; box-sizing: border-box; }
+.tgolang-colv { position: absolute; left: 0; right: 0; text-align: center; font: 600 11px/1 var(--mono); color: var(--text); transition: bottom var(--t); }
+.tgolang-tall { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+.tgolang-yes { color: var(--green); font-weight: 700; }
+.tgolang-nay { color: var(--red); font-weight: 700; }

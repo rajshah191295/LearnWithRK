@@ -1,0 +1,56 @@
+/* Sales & Pre-sales track: Intermediate lessons. Every class and id starts with spx-. */
+.spx-off { display: none !important; }
+
+/* demo timeline */
+.spx-tl { display: flex; gap: 3px; height: 30px; margin-top: 4px; }
+.spx-tl i {
+  box-sizing: border-box; display: flex; align-items: center; justify-content: center; font: 600 11.5px/1.1 var(--mono); font-style: normal;
+  border-radius: 6px; color: var(--text); background: color-mix(in srgb, var(--c) 22%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c) 60%, transparent);
+  transition: opacity var(--t);
+}
+.spx-chart { display: block; width: 100%; height: 118px; }
+.spx-axis { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+.spx-line { fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0;
+  transition: stroke-dashoffset calc(1.2s / var(--spd)) ease, opacity calc(.3s / var(--spd)); }
+.spx-line.spx-drawn { stroke-dashoffset: 0; opacity: 1; }
+.spx-line.spx-drawn.spx-faint { opacity: .35; }
+.spx-red { stroke: var(--red); }
+.spx-green { stroke: var(--green); }
+
+/* PoC */
+.spx-cr { display: grid; grid-template-columns: 1fr 104px 84px; gap: 8px; align-items: center; padding: 7px 8px; margin-top: 6px; border-radius: 8px;
+  background: color-mix(in srgb, var(--c, var(--gray)) 11%, transparent); }
+.spx-cr span { font: 600 12.5px/1.25 var(--sans); color: var(--text); }
+.spx-cr em { font: 500 11.5px/1.25 var(--mono); font-style: normal; color: var(--muted); }
+.spx-cr b { font: 700 12.5px/1.2 var(--mono); color: var(--text); text-align: right; }
+.spx-bar.spx-tall { height: 20px; margin-top: 4px; }
+.spx-days { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; margin-top: 4px; }
+.spx-days i { display: flex; align-items: center; justify-content: center; height: 28px; border-radius: 6px; font: 600 12px/1 var(--mono); font-style: normal;
+  color: var(--muted); background: var(--surface-2); transition: background-color var(--t), color var(--t); }
+.spx-days i.spx-used { background: var(--blue); color: var(--badge-ink); }
+
+/* estimate table */
+.spx-er { display: grid; grid-template-columns: 1fr 38px 38px 38px 52px; gap: 6px; align-items: center; padding: 3px 8px; margin-top: 3px; border-radius: 6px;
+  font: 500 12.5px/1.25 var(--mono); color: var(--text); background: color-mix(in srgb, var(--c, var(--gray)) 9%, transparent); }
+.spx-er span { text-align: right; transition: opacity var(--t); }
+.spx-er span.spx-e0 { text-align: left; font-family: var(--sans); font-weight: 600; }
+.spx-er.spx-eh { background: transparent; color: var(--muted); font-weight: 700; }
+.spx-er.spx-es { font-weight: 700; background: color-mix(in srgb, var(--c, var(--gray)) 20%, transparent); }
+.spx-er.spx-ex { background: color-mix(in srgb, var(--amber) 12%, transparent); }
+.spx-er.blue { background: color-mix(in srgb, var(--blue) 22%, transparent); }
+.spx-es-tab .spx-er:not(.spx-eh) .spx-e1, .spx-es-tab .spx-er:not(.spx-eh) .spx-e2, .spx-es-tab .spx-er:not(.spx-eh) .spx-e3,
+.spx-es-tab .spx-er:not(.spx-eh) .spx-e4 { opacity: 0; }
+.spx-es-tab.spx-es-s1 .spx-er .spx-e1, .spx-es-tab.spx-es-s1 .spx-er .spx-e2, .spx-es-tab.spx-es-s1 .spx-er .spx-e3,
+.spx-es-tab.spx-es-s2 .spx-er .spx-e4 { opacity: 1; }
+.spx-range { display: grid; grid-template-columns: 30px 1fr 30px; gap: 8px; align-items: center; }
+.spx-range > i { font: 700 13px/1 var(--mono); font-style: normal; color: var(--text); text-align: center; }
+.spx-range .spx-bar { height: 16px; overflow: visible; }
+.spx-range .spx-bar i { opacity: .5; }
+.spx-range .spx-bar em { position: absolute; top: -5px; width: 6px; height: 26px; margin-left: -3px; border-radius: 3px; background: var(--green); }
+
+/* proposal */
+.spx-sec { display: flex; gap: 8px; align-items: center; padding: 6px 8px; margin-top: 5px; border-radius: 7px; font: 600 12.5px/1.25 var(--sans); color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--gray)) 14%, transparent); border-left: 4px solid color-mix(in srgb, var(--c, var(--gray)) 70%, transparent);
+  transition: background-color var(--t), border-color var(--t); }
+.spx-sec b { font: 700 12px/1 var(--mono); color: var(--muted); }
+.spx-as { margin-top: 8px; padding-top: 6px; border-top: 1.5px dashed var(--line-strong); }

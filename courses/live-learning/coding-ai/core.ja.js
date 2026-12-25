@@ -71,7 +71,7 @@
   var cwTools = function (a, n) {
     range(5).forEach(function (k) { if (k < n) a.show('ca1-cw-t' + k); else a.hide('ca1-cw-t' + k); });
   };
-  var CW_TL = [['search("discount")', '2 件ヒット', 'blue'], ['read pricing.py', '+700', 'green'],
+  var CW_TL = [['search("discount")', '2 件', 'blue'], ['read pricing.py', '+700', 'green'],
     ['read test_pricing.py', '+500', 'green'], ['read cart.py', '+900', 'green'], ['read db.py', '大きすぎ ✗', 'red']];
 
   S.push({
@@ -104,7 +104,7 @@
       I('ca1-cw-goal', 20, 12, 'タスク：<b>10% 割引コードを追加</b>', { cls: 'chip blue big hidden' }) +
       I('ca1-cw-rr', 20, 52, '<span class="region-l">リポジトリ · 6 ファイル</span>', { w: 236, h: 330, cls: 'region hidden' }) +
       CW_F.map(function (f, k) {
-        return I('ca1-cw-f' + k, 32, 84 + k * 44, '<span class="ca1-ic">📄</span><span class="ca1-fn">' + f[0] + '</span><b>' + fmt(f[1]) + '</b>',
+        return I('ca1-cw-f' + k, 32, 84 + k * 44, '<span class="ca1-ic">📄</span><span class="ca1-fn">' + f[0].replace('/', '/<wbr>') + '</span><b>' + fmt(f[1]) + '</b>',
           { w: 212, h: 36, cls: 'ca1-file gray hidden' });
       }).join('') +
       I('ca1-cw-tot', 32, 350, 'リポジトリ全体：<b>' + fmt(CW_REPO) + '</b> トークン', { w: 212, cls: 'label ca1-center hidden' }) +
@@ -143,7 +143,7 @@
         cwCtx(a, 2, false);
         cwTools(a, 1);
         cwFiles(a, 'gbbggg', false);
-        a.send('ca1-cw-t0', 'ca1-cw-f1', '2 件ヒット');
+        a.send('ca1-cw-t0', 'ca1-cw-f1', '2 件');
       }, wait: 2800 },
       { line: [16, 17], say: '両方のファイルをコンテキストに<b>読み込みます</b>： ' + CW_CUM[2] + ' + 700 + 500 = <b>' + fmt(CW_CUM[4]) + '</b> トークンです。', run: function (a) {
         cwTools(a, 3);
@@ -266,12 +266,12 @@
         ['用途は？', '記号は？', '最大長は？'].map(function (t, k) {
           return '<span class="ca1-q amber" id="ca1-pr-q' + k + '"><b class="ca1-cm" id="ca1-pr-q' + k + 'm">?</b>' + t + '</span>';
         }).join('') + '</div>', { w: 340, cls: 'hidden' }) +
-      I('ca1-pr-cc', 372, 52, '<div class="hd">モデルが書いたコード</div><div class="ca1-code" id="ca1-pr-cd">' + esc(PR_CODE.v) + '</div>', { w: 408, h: 92, cls: 'card purple hidden' }) +
-      I('ca1-pr-tc', 372, 156, '<div class="hd">テスト · ' + PR_CASES.length + ' 件</div>' + PR_CASES.map(function (c, k) {
+      I('ca1-pr-cc', 364, 52, '<div class="hd">モデルが書いたコード</div><div class="ca1-code" id="ca1-pr-cd">' + esc(PR_CODE.v) + '</div>', { w: 416, h: 92, cls: 'card purple hidden' }) +
+      I('ca1-pr-tc', 364, 156, '<div class="hd">テスト · ' + PR_CASES.length + ' 件</div>' + PR_CASES.map(function (c, k) {
         return '<div class="ca1-tr gray" id="ca1-pr-r' + k + '"><b class="ca1-cm" id="ca1-pr-r' + k + 'm">…</b><div class="ca1-tb">' +
           '<div class="ca1-ti"><span class="ca1-in">' + esc('"' + c[0] + '"') + '</span><span class="ca1-ar">→</span><span class="ca1-w">' + esc(c[1]) + '</span></div>' +
           '<div class="ca1-tg">結果：<span id="ca1-pr-r' + k + 'g">…</span></div></div></div>';
-      }).join(''), { w: 408, cls: 'card gray hidden' }) +
+      }).join(''), { w: 416, cls: 'card gray hidden' }) +
       moral('ca1-pr-moral', 398, '目的 + 例 + 制約 = 推測が減る'),
     steps: [
       { line: 8, say: '曖昧な依頼：「write slugify」。すぐに打てますが、モデルはあなたの意図を<b>推測</b>するしかありません。', run: function (a) {

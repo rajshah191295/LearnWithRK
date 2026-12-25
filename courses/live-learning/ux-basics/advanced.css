@@ -1,0 +1,39 @@
+/* UX Design Basics: Advanced stage visuals. Every class and id starts with uxb3- (shared parts in core.css). */
+
+/* accessibility */
+.uxb3-in { background: #FFFFFF; color: #333333; }
+.uxb3-srch { position: relative; margin-top: 8px; }
+.uxb3-srch .uxb-ph-in { padding-right: 34px; }
+.uxb3-icon { position: absolute; right: 4px; top: 1px; width: 26px; height: 24px; border-radius: 6px; text-align: center; font: 700 16px/24px var(--sans); color: var(--badge-ink); background: var(--gray); transition: background-color var(--t); }
+.uxb3-icon.uxb3-named { background: var(--green); }
+.uxb-ph-btn.uxb3-focus { outline: 3px solid var(--amber); outline-offset: 3px; }
+.uxb3-pour { display: flex; flex-wrap: wrap; gap: 6px; }
+.uxb3-sw { display: inline-block; width: 34px; padding: 2px 0; border-radius: 5px; text-align: center; font: 800 14px/1.2 var(--sans); background: #FFFFFF; }
+.uxb3-sr { font: 600 15px/1.3 var(--mono); color: var(--text); padding: 6px 0; }
+
+/* metrics */
+.uxb3-q { display: grid; grid-template-columns: 18px 1fr 92px 26px; gap: 6px; align-items: center; margin-top: 3px; padding: 2px 6px; border-radius: 6px; font: 500 12px/1.25 var(--sans); }
+.uxb3-q > b { font: 700 11.5px/1 var(--mono); color: var(--muted); }
+.uxb3-q.uxb3-pos { box-shadow: inset 3px 0 0 var(--green); }
+.uxb3-q.uxb3-neg { box-shadow: inset 3px 0 0 var(--red); }
+.uxb3-q em { display: flex; gap: 4px; }
+.uxb3-q strong { font: 700 12px/1 var(--mono); color: var(--blue); text-align: right; }
+.uxb3-dot { display: block; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--line-strong); transition: background-color var(--t), border-color var(--t); }
+.uxb3-dot.uxb3-on { background: var(--blue); border-color: var(--blue); }
+.uxb3-gauge { position: relative; height: 18px; margin-top: 30px; border-radius: 9px; background: var(--surface-2); }
+.uxb3-gfill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 9px; background: var(--blue); transition: width calc(.9s / var(--spd)) ease; }
+.uxb3-mark { position: absolute; top: -6px; bottom: -6px; width: 2px; background: var(--amber); }
+.uxb3-mark span { position: absolute; bottom: 26px; left: -50px; width: 100px; text-align: center; font: 700 11.5px/1.2 var(--mono); color: var(--amber); white-space: nowrap; }
+.uxb3-mark.uxb3-team { background: var(--green); }
+.uxb3-mark.uxb3-team span { color: var(--green); top: 28px; bottom: auto; }
+.uxb3-scale { display: flex; justify-content: space-between; margin-top: 4px; font: 500 11px/1 var(--mono); color: var(--muted); }
+
+/* deceptive patterns */
+.uxb3-lbl { font: 700 12.5px/1.2 var(--mono); color: var(--muted); }
+.uxb3-price { font: 800 18px/1.3 var(--sans); color: var(--text); margin: 4px 0 8px; }
+.uxb3-box { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px; font: 500 12px/1.25 var(--sans); color: var(--text); transition: background-color var(--t); }
+.uxb3-box i { display: inline-block; width: 16px; height: 16px; border-radius: 4px; border: 2px solid var(--line-strong); font: 700 12px/14px var(--sans); font-style: normal; text-align: center; color: var(--blue); }
+.uxb3-box.uxb3-bad { background: color-mix(in srgb, var(--red) 14%, var(--card)); box-shadow: inset 3px 0 0 var(--red); }
+.uxb-ph-btn.uxb3-shame { background: color-mix(in srgb, var(--red) 12%, transparent); border-color: var(--red); color: var(--red); font-size: 11px; }
+.uxb3-bill { margin-top: 8px; padding: 6px 8px; border-radius: 8px; font: 500 11.5px/1.3 var(--mono); color: var(--text); background: color-mix(in srgb, var(--red) 12%, var(--card)); }
+.uxb3-2col { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8px; }
